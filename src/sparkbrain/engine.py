@@ -29,6 +29,10 @@ from .validation import (
     validate_state_payload,
 )
 
+STABILITY_CLOCK_EVALUATION = "evaluation"
+STABILITY_CLOCK_EVIDENCE_COMPETITION = "evidence_competition"
+STABILITY_CLOCKS = frozenset({STABILITY_CLOCK_EVALUATION, STABILITY_CLOCK_EVIDENCE_COMPETITION})
+
 
 def _jsonable_tuple(value):
     if isinstance(value, tuple):
@@ -53,7 +57,19 @@ class SparkBrain:
     than to difficult training or hardware details.
     """
 
-    def __init__(self, config: BrainConfig | None = None) -> None:
+    def __init__(
+        self,
+        config: BrainConfig | None = None,
+        *,
+        stability_clock: str = STABILITY_CLOCK_EVALUATION,
+    ) -> None:
+        if stability_clock not in STABILITY_CLOCKS:
+            raise ValueError(f"Unknown stability_clock: {stability_clock!r}")
+        # "evaluation" (default) adds one stability step per Coalition evaluation with an
+        # unchanged top, so unrelated internal events can advance it (PR #166).
+        # "evidence_competition" adds one step only for a new external evidence ID or for
+        # negative lateral inhibition between hypotheses of one competition group.
+        self.stability_clock = stability_clock
         self.config = config or BrainConfig()
         validate_config(self.config)
         self.random = random.Random(self.config.random_seed)
@@ -69,6 +85,9 @@ class SparkBrain:
         self._active_hypotheses: set[str] = set()
         self._stability: dict[str, int] = defaultdict(int)
         self._last_top_hypothesis: str | None = None
+        self._stability_credited: set[str] = set()
+        self._stability_trigger: Event | None = None
+        self._stability_evidence_recorded = False
         self._last_ignition_time: float = -math.inf
         self._last_ignition_hypothesis: str | None = None
 
@@ -108,6 +127,9 @@ class SparkBrain:
         self._active_hypotheses = set()
         self._stability = defaultdict(int)
         self._last_top_hypothesis = None
+        self._stability_credited = set()
+        self._stability_trigger = None
+        self._stability_evidence_recorded = False
         self._last_ignition_time = -math.inf
         self._last_ignition_hypothesis = None
         self.workspace = []
@@ -281,6 +303,8 @@ class SparkBrain:
             processed += 1
 
     def _process_event(self, event: Event) -> None:
+        self._stability_trigger = event
+        self._stability_evidence_recorded = False
         self.stats.events_processed += 1
         if event.kind is EventKind.REWARD:
             self._apply_reward(event.strength)
@@ -324,6 +348,7 @@ class SparkBrain:
     def _record_evidence(self, spark: Spark, event: Event) -> None:
         if not event.evidence_id or event.metadata.get("origin_kind") != "external":
             return
+        self._stability_evidence_recorded = True
         record = EvidenceRecord(
             evidence_id=event.evidence_id,
             source=str(event.metadata.get("sensor", event.evidence_label or event.source)),
@@ -437,12 +462,17 @@ class SparkBrain:
         coalitions.sort(key=lambda coalition: coalition.score, reverse=True)
         top_id = coalitions[0].hypothesis_id
         if top_id == self._last_top_hypothesis:
-            self._stability[top_id] += 1
+            if self._stability_step_allowed():
+                self._stability[top_id] += 1
         else:
             for hypothesis_id in list(self._stability):
                 self._stability[hypothesis_id] = max(0, self._stability[hypothesis_id] - 1)
             self._stability[top_id] = 1
             self._last_top_hypothesis = top_id
+            self._stability_credited = set()
+            trigger = self._stability_trigger
+            if self._stability_evidence_recorded and trigger is not None and trigger.evidence_id:
+                self._stability_credited.add(trigger.evidence_id)
 
         enriched: list[Coalition] = []
         for coalition in coalitions:
@@ -465,6 +495,28 @@ class SparkBrain:
         enriched.sort(key=lambda coalition: coalition.score, reverse=True)
         self.last_coalitions = enriched
         self._maybe_ignite(now, enriched)
+
+    def _stability_step_allowed(self) -> bool:
+        if self.stability_clock == STABILITY_CLOCK_EVALUATION:
+            return True
+        event = self._stability_trigger
+        if event is None:
+            return False
+        if self._stability_evidence_recorded and event.evidence_id:
+            if event.evidence_id in self._stability_credited:
+                return False
+            self._stability_credited.add(event.evidence_id)
+            return True
+        if event.kind is EventKind.INHIBITION and event.strength < 0:
+            source = self.sparks.get(event.source)
+            target = self.sparks.get(event.target) if event.target is not None else None
+            return (
+                source is not None
+                and target is not None
+                and source.kind is SparkKind.HYPOTHESIS
+                and source.competition_group == target.competition_group
+            )
+        return False
 
     def _live_records(
         self, records: Iterable[EvidenceRecord], now: float
@@ -741,13 +793,25 @@ class SparkBrain:
             "active_edges_since_frame": [list(edge) for edge in self._active_edges_since_frame],
             "updated_since_frame": sorted(self._updated_since_frame),
             "random_state": _jsonable_tuple(self.random.getstate()),
+            # Non-default clocks only: default checkpoints stay byte-identical.
+            **(
+                {}
+                if self.stability_clock == STABILITY_CLOCK_EVALUATION
+                else {
+                    "stability_clock": self.stability_clock,
+                    "stability_credited": sorted(self._stability_credited),
+                }
+            ),
         }
 
     @classmethod
     def from_state_dict(cls, state: dict) -> SparkBrain:
         validate_state_payload(state)
         config_payload = dict(state["config"])
-        brain = cls(BrainConfig(**config_payload))
+        brain = cls(
+            BrainConfig(**config_payload),
+            stability_clock=state.get("stability_clock", STABILITY_CLOCK_EVALUATION),
+        )
 
         spark_payload = state["sparks"]
         for raw in spark_payload:
@@ -793,6 +857,7 @@ class SparkBrain:
             {str(key): int(value) for key, value in dict(state["stability"]).items()},
         )
         brain._last_top_hypothesis = state["last_top_hypothesis"]
+        brain._stability_credited = {str(item) for item in state.get("stability_credited", ())}
         last_ignition_time = state["last_ignition_time"]
         brain._last_ignition_time = (
             -math.inf if last_ignition_time is None else float(last_ignition_time)

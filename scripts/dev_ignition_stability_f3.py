@@ -32,6 +32,7 @@ class F3SparkBrain(base.ClockedSparkBrain):
     count_echo = False
     count_inhibition = False
     count_competitor = False
+    competitor_fresh = False  # F3c: one credit per (competitor, its latest external evidence)
     hysteresis = False
 
     def _process_event(self, event):  # type: ignore[no-untyped-def]
@@ -59,6 +60,14 @@ class F3SparkBrain(base.ClockedSparkBrain):
                 return "competitor"
             return "inhibition"
         return "other"
+
+    def _competitor_key(self) -> str | None:
+        source = self.sparks[self._f3_event.source]
+        records = [*source.supports.values(), *source.contradictions.values()]
+        if not records:
+            return None
+        latest = max(records, key=lambda record: (record.time, record.evidence_id))
+        return f"competitor:{source.id}:{latest.evidence_id}"
 
     def _evaluate_coalitions(self, now: float) -> None:
         credited: set[str] = self.__dict__.setdefault("_f3_credited", set())
@@ -117,6 +126,11 @@ class F3SparkBrain(base.ClockedSparkBrain):
                 advance = self.count_inhibition
             elif trigger == "competitor":
                 advance = self.count_inhibition or self.count_competitor
+                if advance and self.competitor_fresh and not self.count_inhibition:
+                    key = self._competitor_key()
+                    advance = key is not None and key not in credited
+                    if advance:
+                        credited.add(key)
             if advance:
                 self._stability[top_id] += 1
         else:
@@ -161,13 +175,16 @@ def f3(
     inhibition: bool = False,
     hysteresis: bool = False,
     competitor: bool = False,
+    fresh: bool = False,
 ) -> type:
-    name = ("F3b" if competitor else "F3") + ("+E" if echo else "") + ("+I" if inhibition else "")
+    name = "F3c" if fresh else "F3b" if competitor else "F3"
+    name += ("+E" if echo else "") + ("+I" if inhibition else "")
     name += "H" if hysteresis else ""
     attributes = {
         "count_echo": echo,
         "count_inhibition": inhibition,
-        "count_competitor": competitor,
+        "count_competitor": competitor or fresh,
+        "competitor_fresh": fresh,
         "hysteresis": hysteresis,
     }
     return type(name, (F3SparkBrain,), attributes)
