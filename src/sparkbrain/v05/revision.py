@@ -15,6 +15,10 @@ emits the same checkpoint payload. Enabling the flags adds two behaviours:
 * `split_moves_contradictions`: on a split, the contradicting events of the
   streak are moved from the old Assembly's readout to the new one, so the old
   judgment is kept intact instead of absorbing the evidence against it.
+* `cap_total_input_weight`: after each plasticity update, a unit whose total
+  positive incoming weight exceeds its initial total is scaled back to that
+  total. This stops continued potentiation from moving an already learned
+  pathway (representation drift) while still allowing redistribution.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from typing import Any
 from .assemblies import TemporalAssemblyMemory
 from .brain import IntegratedV05Brain
 from .contracts import ActivityPattern, AssemblyActivation
+from .plasticity import V05PlasticityController
 from .prediction import AssemblyPredictor
 
 
@@ -36,6 +41,7 @@ class AssemblyRevisionConfig:
     split_after_misses: int = 2
     readout_recency_decay: float = 1.0
     split_moves_contradictions: bool = False
+    cap_total_input_weight: bool = False
 
     def __post_init__(self) -> None:
         if self.split_after_misses < 1:
@@ -45,7 +51,11 @@ class AssemblyRevisionConfig:
 
     @property
     def active(self) -> bool:
-        return self.enable_contradiction_split or self.readout_recency_decay != 1.0
+        return (
+            self.enable_contradiction_split
+            or self.readout_recency_decay != 1.0
+            or self.cap_total_input_weight
+        )
 
 
 @dataclass(slots=True)
@@ -168,6 +178,38 @@ class ContradictionSplitter:
         return row
 
 
+class InputCapPlasticityController(V05PlasticityController):
+    """Plasticity whose per-unit total positive input weight never exceeds its initial value."""
+
+    __slots__ = ("initial_input", "scaled_targets")
+
+    def bind(self, field_state: Any) -> None:
+        self.initial_input = {
+            unit: sum(edge.weight for edge in field_state.incoming[unit] if edge.weight > 0)
+            for unit in field_state.units
+            if any(edge.weight > 0 for edge in field_state.incoming[unit])
+        }
+        self.scaled_targets = 0
+
+    def apply(self, field: Any, spikes: Any) -> int:
+        count = V05PlasticityController.apply(self, field, spikes)
+        for target, budget in self.initial_input.items():
+            positive = [edge for edge in field.incoming[target] if edge.weight > 0]
+            total = sum(edge.weight for edge in positive)
+            if total > budget + 1e-12:
+                factor = budget / total
+                for edge in positive:
+                    edge.weight *= factor
+                self.scaled_targets += 1
+        return count
+
+    def cap_state(self) -> dict[str, Any]:
+        return {
+            "initial_input": {str(k): v for k, v in sorted(self.initial_input.items())},
+            "scaled_targets": self.scaled_targets,
+        }
+
+
 class RevisingV05Brain(IntegratedV05Brain):
     """`IntegratedV05Brain` with opt-in contradiction split and recency readout."""
 
@@ -183,6 +225,10 @@ class RevisingV05Brain(IntegratedV05Brain):
             self.predictor = RecencyAssemblyPredictor(
                 recency_decay=self.revision_config.readout_recency_decay
             )
+        if self.revision_config.cap_total_input_weight:
+            controller = InputCapPlasticityController(self.plasticity.config)
+            controller.bind(self.base.field)
+            self.plasticity = controller
         self.splitter = ContradictionSplitter(self.revision_config)
         self._pending_pattern: ActivityPattern | None = None
         self._pending_episode_id: str | None = None
@@ -223,6 +269,8 @@ class RevisingV05Brain(IntegratedV05Brain):
                 ),
                 "pending_episode_id": self._pending_episode_id,
             }
+            if isinstance(self.plasticity, InputCapPlasticityController):
+                payload["revision"]["input_cap"] = self.plasticity.cap_state()
         return payload
 
     @classmethod
@@ -245,4 +293,12 @@ class RevisingV05Brain(IntegratedV05Brain):
                     row[key] = tuple(row[key])
                 brain._pending_pattern = ActivityPattern(**row)
             brain._pending_episode_id = revision["pending_episode_id"]
+            cap = revision.get("input_cap")
+            if cap is not None:
+                controller = InputCapPlasticityController.from_state_dict(payload["plasticity"])
+                controller.initial_input = {
+                    int(k): float(v) for k, v in cap["initial_input"].items()
+                }
+                controller.scaled_targets = int(cap["scaled_targets"])
+                brain.plasticity = controller
         return brain

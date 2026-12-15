@@ -168,3 +168,24 @@ def test_split_can_move_contradicting_events_to_the_new_assembly() -> None:
     child = splitter.after_outcome(memory, predictor, activation, new, "1", "e2")
     assert predictor.counts["assembly-0001"] == {"0": 5, "1": 0}
     assert predictor.counts[child] == {"1": 2}
+
+
+def test_input_cap_keeps_total_positive_input_at_or_below_initial(tmp_path) -> None:
+    config = V05BrainConfig(topology_seed=41, enable_action=False)
+    brain = RevisingV05Brain(
+        config,
+        assembly_config=AssemblyConfig(max_candidates=32),
+        revision_config=AssemblyRevisionConfig(cap_total_input_weight=True),
+    )
+    budgets = dict(brain.plasticity.initial_input)
+    _drive(brain, 12)
+    field = brain.base.field
+    for unit, budget in budgets.items():
+        total = sum(e.weight for e in field.incoming[unit] if e.weight > 0)
+        assert total <= budget + 1e-9
+    assert brain.plasticity.scaled_targets > 0
+    path = tmp_path / "brain.json"
+    brain.save_checkpoint(path)
+    restored = RevisingV05Brain.load_checkpoint(path)
+    assert restored.state_dict() == brain.state_dict()
+    assert restored.plasticity.initial_input == brain.plasticity.initial_input
