@@ -145,3 +145,74 @@ seed 5501 のスモークで次の 3 点を見つけ、評価実行の前に修�
 - 2 仮説、合成課題、8 シード。一般化・優位性・M1 接続・生物学的意味は主張しない。F3b は dev 版であり、
   src に入った版での再実行は別途行う。
 - CPU 目安: producer pass は 1 つ約 5 秒。合計 40 pass 前後、数分。
+
+---
+
+# 結果（2026-12-16 01:33 JST、評価実行後に追記。01:45 の中断前の区切り）
+
+状態: **実行済み**。EXPLORATORY / NON_EVIDENTIARY。8 シード × 4 ストリーム × 2 エンジン、31,488 行、497 秒。
+raw_rows SHA-256 `674bf644d69bf267…`。実行前修正の追記はコミット `55ec99eb`。
+
+## 結論
+
+1. **持ち越し（Q1）・結合（Q2）とも、Assembly 由来の基底は生の順序コードと完全に同じ成績だった。**
+   T1: `S_profile_hist_lin` 0.58 = `R_hist_lin` 0.58。T2: `S_profile_hist_conj` 0.62 = `R_hist_conj` 0.62
+   （8 シードすべて差 0）。同容量の明示的バッファを与えれば判断できるが、Assembly であることの利点はない。
+2. **現在窓だけの Assembly 出力は、220 ms 間隔では窓外履歴を一切持たない**（教示正答率 0.5、証拠ゼロ）。
+   **60 ms 間隔では持つ**: `S_profile_now` / `S_native_now` の教示正答率 0.75〜0.78（生の `R_now` は 0.5）。
+   ただし評価では正答 0.23〜0.31、誤り 0.34〜0.45 で、判断に使える精度ではない。受容器の slow trace
+   （τ 120 ms）による弱い文脈依存が substrate 内に残る、という条件が見つかった。
+3. **改訂の記憶（Q3）**: `S_revision`（#205、recency 0.8 + 矛盾 split）の反転後正答率 0.50 は、同じ減衰の
+   生オンライン表 `R_strong_online` 0.36 を 8/8 シードで上回り、事前基準（+0.05、6/8）を満たす。
+   ただし固定読出し（`S_native_now` / `R_strong` 0.47）とほぼ同じで、`R_strong_online` の低さは
+   オンライン表の遅れが入れ替え対照（0.64）に負ける形で現れたものである。split は全シードで 7 回。
+   「Assembly の改訂記憶が判断を良くする」と言うには、固定読出しに対する優位が必要で、それは示せていない。
+4. 線形読出しは XOR（T2）を解けず（`R_hist_lin`、`S_profile_hist_lin` とも教示正答率 0.5 → 証拠なし）、
+   外積の結合コードだけが解いた。生 raster の履歴連結は教示で 1.0 に過学習し評価では 0.06。
+5. 入れ替え対照は反転し、`none` は点火しない。F3b エンジンでも全表が legacy と同一だった。
+
+## 確認できた事実（8 シード平均、legacy エンジン。acc / wrong / withheld / 証拠発火率 / 初回遅れ / 訂正遅れ）
+
+| ストリーム | アーム | acc | wrong | withheld | evid | init | swlat |
+|---|---|---:|---:|---:|---:|---:|---:|
+| delayed_cue | S_profile_hist_lin, S_profile_hist_conj, R_hist_lin, R_hist_conj, R_raster_hist_lin | .58–.59 | .33 | .08 | 1.00 | 2.0 | 2.6–2.7 |
+| delayed_cue | S_native_now, S_profile_now, R_now | 0 | 0 | 1.00 | 0 | — | — |
+| context_probe (220 ms) | S_profile_hist_conj, R_hist_conj | .62 | .33 | .04 | 1.00 | 1.0 | 2.67 |
+| context_probe (220 ms) | S_profile_hist_lin, R_hist_lin, *_now | 0 | 0 | 1.00 | 0 | — | — |
+| context_probe (220 ms) | R_raster_hist_lin | .06 | .05 | .90 | .49 | — | — |
+| context_probe_gap60 | S_profile_now / S_native_now / S_profile_hist_lin / S_profile_hist_conj | .23 / .26 / .31 / .28 | .34 / .45 / .35 / .40 | .42 / .29 / .33 / .32 | 1.0 / .91 / .85 / .81 | 5–6 | 3.8–4.2 |
+| context_probe_gap60 | R_hist_conj | .62 | .33 | .04 | 1.00 | 1.0 | 2.67 |
+| rule_reversal | S_revision | .52（反転後 .50） | .46 | .02 | .67 | 1.0 | 5.5 |
+| rule_reversal | R_strong_online | .40（反転後 .36） | .56 | .04 | .71 | 2.0 | 6.75 |
+| rule_reversal | S_native_now / R_strong（固定） | .48（反転後 .47） | .48 | .04 | 1.00 | 1.9–2.0 | 1.75 |
+| rule_reversal | R_strong_online_swap | .56（反転後 .64） | .40 | .04 | .71 | — | — |
+
+教示正答率（seed 5501、全シード同一）: 220 ms の `*_now` と `*_hist_lin`（T2）は 0.5。60 ms の S 系は 0.75〜0.78。
+外積アームと T1 の履歴アームは 1.0。
+
+## 推測
+
+- 凍結 producer の窓間記憶は受容器の時定数で決まり、220 ms では消え、60 ms では弱く残る。field や
+  Assembly 辞書は窓をまたぐ状態を持たないので、「時間パターンの記憶」は現状、窓内のパターン型の辞書に限られる。
+- 判断エンジンの慣性（初回 1〜2、訂正 2.7 判断点）が今回も上限を決めている（24 判断点で 0.58〜0.62）。
+- `S_revision` の split は規則反転ごとに新 Assembly を作って新規則を乗せるが、エンジンへの効果は固定読出しと
+  同程度に留まった。オンライン表の遅れ（減衰 0.8）はエンジンの慣性と重なって不利に働く。
+
+## 未検証の点
+
+- F3b の src 版、λ 感度、3 仮説以上、Linux / CPython 3.11、窓間隔 60 ms 未満や受容器 τ の操作（記憶条件の
+  輪郭を出すための追加実験）。CI・PR マージは 01:45 の中断のため未実施。
+
+## 次にどこを作り込むべきか
+
+1. 60 ms 間隔で見えた弱い文脈依存を、受容器 slow τ と窓間隔の 2 軸でスキャンし、判断に使える精度に
+   なる条件があるかを調べる（producer 側の記憶条件の輪郭）。
+2. 窓をまたぐ Assembly（複数窓にまたがる cascade を 1 つのパターンとして束ねる）を producer に実装しないと、
+   明示バッファなしの履歴依存判断は原理的に出ない。これは src 変更になるので G0/M1 凍結契約の扱いをすみに相談する。
+3. 判断エンジンの慣性を下げた版（ラインB）で同じランナーを再実行する。
+
+## 再現
+
+```bash
+PYTHONPATH=src python -B scripts/exploratory_assembly_memory.py --output /tmp/assembly-memory
+```
