@@ -151,3 +151,20 @@ def test_active_revision_checkpoint_round_trip(tmp_path) -> None:
     assert restored.state_dict() == brain.state_dict()
     assert restored.revision_config == brain.revision_config
     assert isinstance(restored.predictor, RecencyAssemblyPredictor)
+
+
+def test_split_can_move_contradicting_events_to_the_new_assembly() -> None:
+    memory = TemporalAssemblyMemory(AssemblyConfig(max_candidates=8))
+    old, new = _pattern("old", (1, 2, 3)), _pattern("new", (3, 2, 1))
+    for episode in ("a", "b", "c"):
+        memory.observe(old, time_ms=1.0, episode_id=episode)
+    predictor = AssemblyPredictor(counts={"assembly-0001": {"0": 5}})
+    activation = _activation("assembly-0001", "new")
+    splitter = ContradictionSplitter(
+        AssemblyRevisionConfig(enable_contradiction_split=True, split_moves_contradictions=True)
+    )
+    assert splitter.after_outcome(memory, predictor, activation, new, "1", "e1") is None
+    predictor.observe(activation, "1")  # the brain lets the parent see the first miss
+    child = splitter.after_outcome(memory, predictor, activation, new, "1", "e2")
+    assert predictor.counts["assembly-0001"] == {"0": 5, "1": 0}
+    assert predictor.counts[child] == {"1": 2}

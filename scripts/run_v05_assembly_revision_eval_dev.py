@@ -27,6 +27,16 @@ ARMS = {
     "recency": (AssemblyRevisionConfig(readout_recency_decay=0.8), "base"),
     "split+recency": (_BOTH, "base"),
     "split+recency+cap": (_BOTH, "cap"),
+    # Post-hoc (added after the pre-registered results): contradictions move to the child.
+    "posthoc:split-move+recency+cap": (
+        AssemblyRevisionConfig(
+            enable_contradiction_split=True,
+            split_after_misses=2,
+            readout_recency_decay=0.8,
+            split_moves_contradictions=True,
+        ),
+        "cap",
+    ),
 }
 BUILT: list = []
 
