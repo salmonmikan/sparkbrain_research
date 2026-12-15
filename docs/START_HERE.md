@@ -61,6 +61,8 @@ SparkBrainは、現在のところ次ではありません。
 4. `docs/EXPERIMENT_PROTOCOL.md`
 5. `docs/CODEX_EXECUTION_BRIEF.md`
 
+実行環境をまたいで開発を続けるときは、[開発・探索の共通手順と引継ぎテンプレート](research/development-continuity-guide.md)を参照してください。
+
 ## 10分で見るデモ
 
 Python 3.11以上を使います。
