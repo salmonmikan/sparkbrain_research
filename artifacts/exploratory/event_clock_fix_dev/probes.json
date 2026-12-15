@@ -1,0 +1,961 @@
+{
+ "m1": [
+  {
+   "baseline_decisions": [
+    "abstain",
+    "act_alpha",
+    "abstain",
+    "act_beta",
+    "act_alpha",
+    "act_beta",
+    "act_alpha",
+    "act_beta",
+    "act_alpha",
+    "act_alpha",
+    "act_beta",
+    "act_beta",
+    "act_alpha",
+    "act_beta",
+    "act_alpha",
+    "act_beta"
+   ]
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 1,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 4,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 16,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 1,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 4,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: component_capacity_exhausted_out_of_support"
+    ]
+   ],
+   "inserted_count": 16,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 5.0,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: ambiguous_nearest_components"
+    ]
+   ],
+   "inserted_count": 1,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 0.2,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: ambiguous_nearest_components"
+    ]
+   ],
+   "inserted_count": 4,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 0.2,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 4,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "abstain",
+     "rejected: scope revision rejected: ambiguous_nearest_components"
+    ]
+   ],
+   "inserted_count": 16,
+   "inserted_outcome": 0.0,
+   "inserted_signal": 0.2,
+   "status": "stopped_pending_outcome"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_alpha",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 1,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 0.0,
+   "status": "completed"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 4,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 0.0,
+   "status": "completed"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ],
+    [
+     "act_alpha",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 16,
+   "inserted_outcome": 0.8,
+   "inserted_signal": 0.0,
+   "status": "completed"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_beta",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 1,
+   "inserted_outcome": -0.8,
+   "inserted_signal": 0.45,
+   "status": "completed"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 4,
+   "inserted_outcome": -0.8,
+   "inserted_signal": 0.45,
+   "status": "completed"
+  },
+  {
+   "compared_decisions": 16,
+   "decision_differences": [],
+   "inserted": [
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ],
+    [
+     "act_beta",
+     "accepted"
+    ]
+   ],
+   "inserted_count": 16,
+   "inserted_outcome": -0.8,
+   "inserted_signal": 0.45,
+   "status": "completed"
+  }
+ ],
+ "status": "EXPLORATORY / NON_EVIDENTIARY",
+ "v03": [
+  {
+   "first_ignition_phase": null,
+   "first_ignition_step": null,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 0,
+   "unrelated_support": 0.0
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 1,
+   "unrelated_support": 0.0
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 2.325,
+      "stability": {
+       "alpha": 3,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 2,
+   "unrelated_support": 0.0
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 2.325,
+      "stability": {
+       "alpha": 3,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 3.4466700000000006,
+      "stability": {
+       "alpha": 4,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 3.5,
+      "stability": {
+       "alpha": 5,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 4,
+   "unrelated_support": 0.0
+  },
+  {
+   "first_ignition_phase": null,
+   "first_ignition_step": null,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 0,
+   "unrelated_support": 0.05
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 1,
+   "unrelated_support": 0.05
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 2.325,
+      "stability": {
+       "alpha": 3,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 2,
+   "unrelated_support": 0.05
+  },
+  {
+   "first_ignition_phase": "unrelated",
+   "first_ignition_step": 2,
+   "steps": [
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "score_below_threshold",
+      "score": 0.675,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": null,
+      "ignited": false,
+      "reason": "insufficient_stability",
+      "score": 1.5,
+      "stability": {
+       "alpha": 1
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 1.5,
+      "stability": {
+       "alpha": 2,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 2.325,
+      "stability": {
+       "alpha": 3,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 3.4466700000000006,
+      "stability": {
+       "alpha": 4,
+       "gamma": 0
+      }
+     }
+    ],
+    [
+     {
+      "alpha_support_ids": [
+       [
+        "percept:48930114ba33ace2",
+        "percept:861593071659ccab"
+       ]
+      ],
+      "belief": "alpha",
+      "ignited": true,
+      "reason": "ignited",
+      "score": 3.5,
+      "stability": {
+       "alpha": 5,
+       "gamma": 0
+      }
+     }
+    ]
+   ],
+   "unrelated_count": 4,
+   "unrelated_support": 0.05
+  }
+ ]
+}
