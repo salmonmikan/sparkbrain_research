@@ -604,18 +604,31 @@ def _mean(values: list[float]) -> float | None:
     return None if not values else sum(values) / len(values)
 
 
+def _latency_from(rows: list[dict[str, Any]], start: int, cap: int) -> int:
+    """Episodes from ``start`` until belief matches the regime that begins there, capped."""
+    truth = rows[start]["truth"]
+    for offset in range(cap):
+        idx = start + offset
+        if idx >= len(rows) or rows[idx]["truth"] != truth:
+            break
+        if rows[idx]["belief"] == truth:
+            return offset
+    return cap
+
+
+def switch_boundaries(rows: list[dict[str, Any]]) -> list[int]:
+    """Indices where the regime truth actually changes; never the initial episode."""
+    return [i for i in range(1, len(rows)) if rows[i]["truth"] != rows[i - 1]["truth"]]
+
+
 def correction_latencies(rows: list[dict[str, Any]], block_length: int) -> list[int]:
-    out = []
-    for boundary in range(0, len(rows), block_length):
-        truth = rows[boundary]["truth"]
-        latency = block_length
-        for offset in range(block_length):
-            idx = boundary + offset
-            if idx < len(rows) and rows[idx]["belief"] == truth:
-                latency = offset
-                break
-        out.append(latency)
-    return out
+    """Post-switch correction latencies at real regime changes only."""
+    return [_latency_from(rows, boundary, block_length) for boundary in switch_boundaries(rows)]
+
+
+def initial_latency(rows: list[dict[str, Any]], block_length: int) -> int:
+    """Episodes until the first regime is believed; reported separately from corrections."""
+    return _latency_from(rows, 0, block_length)
 
 
 def summarize_cell(cell: list[dict[str, Any]], block_length: int) -> dict[str, Any]:
@@ -630,6 +643,8 @@ def summarize_cell(cell: list[dict[str, Any]], block_length: int) -> dict[str, A
     noise_rows = [r for r in cell if r["noise"]]
     latencies = correction_latencies(cell, block_length)
     return {
+        "initial_latency": initial_latency(cell, block_length),
+        "switch_count": len(latencies),
         "accuracy": sum(r["decision"] == "correct" for r in cell) / n,
         "wrong_rate": sum(r["decision"] == "wrong" for r in cell) / n,
         "withheld_rate": sum(r["decision"] == "withheld" for r in cell) / n,

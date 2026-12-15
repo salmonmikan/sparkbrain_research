@@ -92,3 +92,19 @@ def test_stream_plans_have_expected_shapes():
         assert all(spec["regime"] in {"motif_x", "motif_y"} for spec in plan)
     noise = runner.stream_plan("noise_interleaved", 6)
     assert sum(spec["noise"] for spec in noise) == 6
+
+
+def test_correction_latency_uses_real_switches_only():
+    def row(truth, belief):
+        return {"truth": truth, "belief": belief}
+
+    rows = [row("x", None), row("x", None), row("x", "x")]
+    rows += [row("y", "x"), row("y", "y"), row("y", "y")]
+    assert runner.switch_boundaries(rows) == [3]
+    assert runner.correction_latencies(rows, 6) == [1]
+    assert runner.initial_latency(rows, 6) == 2
+    constant = [row("x", None)] * 4 + [row("x", "x")] * 2
+    assert runner.correction_latencies(constant, 6) == []
+    assert runner.initial_latency(constant, 6) == 4
+    never = [row("x", None)] * 3 + [row("y", "x")] * 3
+    assert runner.correction_latencies(never, 6) == [6]
