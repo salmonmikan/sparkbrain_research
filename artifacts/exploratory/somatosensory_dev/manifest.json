@@ -1,0 +1,35 @@
+{
+ "acquire_rounds": 8,
+ "arms": [
+  "location",
+  "hash"
+ ],
+ "command": "PYTHONPATH=src python -B scripts/exploratory_somatosensory.py --output <dir>",
+ "eval_rounds": 4,
+ "platform": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "raw_rows_sha256": "02eb91f2356d1a2cf17da572665197305bf33ed8e41de0faa813862278343340",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "status": "EXPLORATORY / NON_EVIDENTIARY",
+ "stimuli": [
+  "tap_left",
+  "tap_right",
+  "press_left",
+  "stroke_forward",
+  "stroke_backward",
+  "wind",
+  "none"
+ ],
+ "summary_sha256": "3afbea648aef1af4a66e7e9dc7902b20c1805384ffca88a606e5ff5ad874a7f1",
+ "timing_similarity": "exact DP replacement installed (see fast_timing_similarity)",
+ "wall_seconds": 180.6
+}
