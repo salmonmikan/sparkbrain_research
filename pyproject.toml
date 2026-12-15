@@ -14,7 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
   "pytest>=8",
-  "ruff>=0.9",
+  "ruff==0.16.10",
   "jsonschema>=4.20",
   "fastapi>=0.115,<1",
   "uvicorn>=0.30,<1",
