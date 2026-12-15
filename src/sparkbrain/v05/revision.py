@@ -12,6 +12,13 @@ emits the same checkpoint payload. Enabling the flags adds two behaviours:
 * recency readout: before each new observation, the selected Assembly's
   readout table is multiplied by `readout_recency_decay` (< 1 weights recent
   outcomes more).
+* `split_moves_contradictions`: on a split, the contradicting events of the
+  streak are moved from the old Assembly's readout to the new one, so the old
+  judgment is kept intact instead of absorbing the evidence against it.
+* `cap_total_input_weight`: after each plasticity update, a unit whose total
+  positive incoming weight exceeds its initial total is scaled back to that
+  total. This stops continued potentiation from moving an already learned
+  pathway (representation drift) while still allowing redistribution.
 """
 
 from __future__ import annotations
@@ -24,6 +31,7 @@ from typing import Any
 from .assemblies import TemporalAssemblyMemory
 from .brain import IntegratedV05Brain
 from .contracts import ActivityPattern, AssemblyActivation
+from .plasticity import V05PlasticityController
 from .prediction import AssemblyPredictor
 
 
@@ -32,6 +40,8 @@ class AssemblyRevisionConfig:
     enable_contradiction_split: bool = False
     split_after_misses: int = 2
     readout_recency_decay: float = 1.0
+    split_moves_contradictions: bool = False
+    cap_total_input_weight: bool = False
 
     def __post_init__(self) -> None:
         if self.split_after_misses < 1:
@@ -41,7 +51,11 @@ class AssemblyRevisionConfig:
 
     @property
     def active(self) -> bool:
-        return self.enable_contradiction_split or self.readout_recency_decay != 1.0
+        return (
+            self.enable_contradiction_split
+            or self.readout_recency_decay != 1.0
+            or self.cap_total_input_weight
+        )
 
 
 @dataclass(slots=True)
@@ -81,6 +95,7 @@ class RecencyAssemblyPredictor(AssemblyPredictor):
 class ContradictionSplitter:
     config: AssemblyRevisionConfig = field(default_factory=AssemblyRevisionConfig)
     miss_streak: dict[str, int] = field(default_factory=dict)
+    miss_events: dict[str, list[str]] = field(default_factory=dict)
     splits: list[dict[str, Any]] = field(default_factory=list)
 
     def after_outcome(
@@ -107,8 +122,10 @@ class ContradictionSplitter:
         aid = activation.assembly_id
         if predicted == next_event:
             self.miss_streak.pop(aid, None)
+            self.miss_events.pop(aid, None)
             return None
         self.miss_streak[aid] = self.miss_streak.get(aid, 0) + 1
+        self.miss_events.setdefault(aid, []).append(next_event)
         if self.miss_streak[aid] < self.config.split_after_misses or pattern is None:
             return None
         if len(memory.candidates) >= memory.config.max_candidates:
@@ -116,7 +133,19 @@ class ContradictionSplitter:
         if len(memory.candidates) >= memory.config.max_candidates:
             return None
         child = memory._new_candidate(pattern, activation.time_ms, f"{episode_id}#split")
-        predictor.counts[child.assembly_id] = {next_event: 1}
+        events = self.miss_events.pop(aid, [next_event])
+        if self.config.split_moves_contradictions:
+            # Earlier misses were already observed by the parent; the current one
+            # is withheld from the parent by the caller.
+            parent = predictor.counts.setdefault(aid, {})
+            for event in events[:-1]:
+                parent[event] = max(0, parent.get(event, 0) - 1)
+            table: dict[str, Any] = {}
+            for event in events:
+                table[event] = table.get(event, 0) + 1
+            predictor.counts[child.assembly_id] = table
+        else:
+            predictor.counts[child.assembly_id] = {next_event: 1}
         self.miss_streak.pop(aid, None)
         self.splits.append(
             {
@@ -134,6 +163,7 @@ class ContradictionSplitter:
         return {
             "config": asdict(self.config),
             "miss_streak": dict(sorted(self.miss_streak.items())),
+            "miss_events": {k: list(v) for k, v in sorted(self.miss_events.items())},
             "splits": list(self.splits),
         }
 
@@ -141,8 +171,43 @@ class ContradictionSplitter:
     def from_state_dict(cls, value: dict[str, Any]) -> ContradictionSplitter:
         row = cls(AssemblyRevisionConfig(**value["config"]))
         row.miss_streak = {str(k): int(v) for k, v in value["miss_streak"].items()}
+        row.miss_events = {
+            str(k): [str(e) for e in v] for k, v in value.get("miss_events", {}).items()
+        }
         row.splits = [dict(item) for item in value["splits"]]
         return row
+
+
+class InputCapPlasticityController(V05PlasticityController):
+    """Plasticity whose per-unit total positive input weight never exceeds its initial value."""
+
+    __slots__ = ("initial_input", "scaled_targets")
+
+    def bind(self, field_state: Any) -> None:
+        self.initial_input = {
+            unit: sum(edge.weight for edge in field_state.incoming[unit] if edge.weight > 0)
+            for unit in field_state.units
+            if any(edge.weight > 0 for edge in field_state.incoming[unit])
+        }
+        self.scaled_targets = 0
+
+    def apply(self, field: Any, spikes: Any) -> int:
+        count = V05PlasticityController.apply(self, field, spikes)
+        for target, budget in self.initial_input.items():
+            positive = [edge for edge in field.incoming[target] if edge.weight > 0]
+            total = sum(edge.weight for edge in positive)
+            if total > budget + 1e-12:
+                factor = budget / total
+                for edge in positive:
+                    edge.weight *= factor
+                self.scaled_targets += 1
+        return count
+
+    def cap_state(self) -> dict[str, Any]:
+        return {
+            "initial_input": {str(k): v for k, v in sorted(self.initial_input.items())},
+            "scaled_targets": self.scaled_targets,
+        }
 
 
 class RevisingV05Brain(IntegratedV05Brain):
@@ -160,6 +225,10 @@ class RevisingV05Brain(IntegratedV05Brain):
             self.predictor = RecencyAssemblyPredictor(
                 recency_decay=self.revision_config.readout_recency_decay
             )
+        if self.revision_config.cap_total_input_weight:
+            controller = InputCapPlasticityController(self.plasticity.config)
+            controller.bind(self.base.field)
+            self.plasticity = controller
         self.splitter = ContradictionSplitter(self.revision_config)
         self._pending_pattern: ActivityPattern | None = None
         self._pending_episode_id: str | None = None
@@ -176,8 +245,9 @@ class RevisingV05Brain(IntegratedV05Brain):
         return result
 
     def learn_outcome(self, *, next_event: str | None, reward: float | None) -> None:
+        child = None
         if self.config.enable_prediction:
-            self.splitter.after_outcome(
+            child = self.splitter.after_outcome(
                 self.assemblies,
                 self.predictor,
                 self.pending_activation,
@@ -185,6 +255,8 @@ class RevisingV05Brain(IntegratedV05Brain):
                 next_event,
                 self._pending_episode_id or "",
             )
+        if child is not None and self.revision_config.split_moves_contradictions:
+            next_event = None  # the contradicting event belongs to the new Assembly
         super().learn_outcome(next_event=next_event, reward=reward)
 
     def state_dict(self) -> dict[str, Any]:
@@ -197,6 +269,8 @@ class RevisingV05Brain(IntegratedV05Brain):
                 ),
                 "pending_episode_id": self._pending_episode_id,
             }
+            if isinstance(self.plasticity, InputCapPlasticityController):
+                payload["revision"]["input_cap"] = self.plasticity.cap_state()
         return payload
 
     @classmethod
@@ -219,4 +293,12 @@ class RevisingV05Brain(IntegratedV05Brain):
                     row[key] = tuple(row[key])
                 brain._pending_pattern = ActivityPattern(**row)
             brain._pending_episode_id = revision["pending_episode_id"]
+            cap = revision.get("input_cap")
+            if cap is not None:
+                controller = InputCapPlasticityController.from_state_dict(payload["plasticity"])
+                controller.initial_input = {
+                    int(k): float(v) for k, v in cap["initial_input"].items()
+                }
+                controller.scaled_targets = int(cap["scaled_targets"])
+                brain.plasticity = controller
         return brain
