@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from sparkbrain.model import Coalition, EventKind
+from sparkbrain.model import Coalition, EventKind, SparkKind
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -31,6 +31,7 @@ HYSTERESIS_CAP = 4
 class F3SparkBrain(base.ClockedSparkBrain):
     count_echo = False
     count_inhibition = False
+    count_competitor = False
     hysteresis = False
 
     def _process_event(self, event):  # type: ignore[no-untyped-def]
@@ -46,6 +47,16 @@ class F3SparkBrain(base.ClockedSparkBrain):
         if event.kind is EventKind.BROADCAST:
             return "echo"
         if event.kind is EventKind.INHIBITION:
+            source = self.sparks.get(event.source)
+            target = self.sparks.get(event.target)
+            if (
+                event.strength < 0
+                and source is not None
+                and target is not None
+                and source.kind is SparkKind.HYPOTHESIS
+                and source.competition_group == target.competition_group
+            ):
+                return "competitor"
             return "inhibition"
         return "other"
 
@@ -104,6 +115,8 @@ class F3SparkBrain(base.ClockedSparkBrain):
                     echo[top_id] = echo.get(top_id, 0) + 1
             elif trigger == "inhibition":
                 advance = self.count_inhibition
+            elif trigger == "competitor":
+                advance = self.count_inhibition or self.count_competitor
             if advance:
                 self._stability[top_id] += 1
         else:
@@ -142,14 +155,22 @@ class F3SparkBrain(base.ClockedSparkBrain):
         self._maybe_ignite(now, enriched)
 
 
-def f3(*, echo: bool = False, inhibition: bool = False, hysteresis: bool = False) -> type:
-    name = "F3" + ("+E" if echo else "") + ("+I" if inhibition else "")
+def f3(
+    *,
+    echo: bool = False,
+    inhibition: bool = False,
+    hysteresis: bool = False,
+    competitor: bool = False,
+) -> type:
+    name = ("F3b" if competitor else "F3") + ("+E" if echo else "") + ("+I" if inhibition else "")
     name += "H" if hysteresis else ""
-    return type(
-        name,
-        (F3SparkBrain,),
-        {"count_echo": echo, "count_inhibition": inhibition, "hysteresis": hysteresis},
-    )
+    attributes = {
+        "count_echo": echo,
+        "count_inhibition": inhibition,
+        "count_competitor": competitor,
+        "hysteresis": hysteresis,
+    }
+    return type(name, (F3SparkBrain,), attributes)
 
 
 ARMS: dict[str, type] = {
@@ -160,6 +181,15 @@ ARMS: dict[str, type] = {
     "F3+I": f3(inhibition=True),
     "F3+E+I": f3(echo=True, inhibition=True),
     "F3H": f3(hysteresis=True),
+}
+
+# Post-hoc F3b (preregistered in section 3 of the memo); measured only on seeds 2000-2079.
+ARMS_F3B: dict[str, type] = {
+    "current": ARMS["current"],
+    "F1": ARMS["F1"],
+    "F3+I": ARMS["F3+I"],
+    "F3b": f3(competitor=True),
+    "F3b+E": f3(competitor=True, echo=True),
 }
 
 
@@ -204,14 +234,18 @@ def switch(cls: type, *, episodes: int, steps: int, seed_start: int) -> list[dic
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--round", choices=("f3", "f3b"), default="f3")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     protocol = base.load_frozen_protocol()
     reference = grid(ARMS["current"], protocol)
     summary: dict[str, Any] = {"status": "EXPLORATORY / NON_EVIDENTIARY", "defect": {}}
-    seed_sets = {"confirm_1000": (80, 30, 1000), "dev_100": (40, 30, 100)}
-    switch_rows = {key: {} for key in seed_sets}
-    for name, cls in ARMS.items():
+    if args.round == "f3":
+        arms, seed_sets = ARMS, {"confirm_1000": (80, 30, 1000), "dev_100": (40, 30, 100)}
+    else:
+        arms, seed_sets = ARMS_F3B, {"confirm_2000": (80, 30, 2000)}
+    switch_rows: dict[str, dict[str, list]] = {key: {} for key in seed_sets}
+    for name, cls in arms.items():
         rows = grid(cls, protocol)
         inh = grid(cls, protocol, inhibition=True)
         metrics = base.defect_metrics(rows, reference)

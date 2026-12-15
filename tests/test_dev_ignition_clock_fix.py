@@ -52,3 +52,25 @@ def test_primary_166_cell_under_each_clock() -> None:
 
     timed = _primary(dev.defect_grid("time", protocol))
     assert all(m["first_ignition_time"] is None for m in timed.values())
+
+
+def _load_f3():
+    _load()
+    path = ROOT / "scripts" / "dev_ignition_stability_f3.py"
+    spec = importlib.util.spec_from_file_location("dev_ignition_stability_f3", path)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_f3b_blocks_propagation_and_inhibition_padding_in_primary_cell() -> None:
+    f3 = _load_f3()
+    protocol = f3.base.load_frozen_protocol()
+    for name in ("F3b", "F3b+E"):
+        for inhibition in (False, True):
+            rows = _primary(f3.grid(f3.ARMS_F3B[name], protocol, inhibition=inhibition))
+            assert all(m["first_ignition_time"] is None for m in rows.values())
+    vulnerable = _primary(f3.grid(f3.ARMS["F3+I"], protocol, inhibition=True))
+    assert vulnerable[("hypothesis", 2)]["first_ignition_time"] == 0.01
