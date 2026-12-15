@@ -9,6 +9,12 @@ from .evidence import EvidenceLedger
 
 C14_BOUNDED_MODE = "c14_bounded_v1"
 LEGACY_MODE = "legacy_v03_seed"
+# Opt-in evidence-stability variants (PR #166 follow-up). Stability is the number of distinct
+# active, nonzero supporting evidence IDs for the candidate, so repeated or unrelated
+# evaluations cannot advance it and the gate keeps no evaluation-count state.
+C14_EVIDENCE_MODE = "c14_evidence_v1"
+LEGACY_EVIDENCE_MODE = "legacy_evidence_v1"
+EVIDENCE_STABILITY_MODES = frozenset({C14_EVIDENCE_MODE, LEGACY_EVIDENCE_MODE})
 
 _C14_WEIGHTS = {
     "activation": 0.25,
@@ -109,11 +115,19 @@ class CoalitionGate:
         now: float,
         mode: str = LEGACY_MODE,
     ) -> IgnitionDecision:
-        if mode == C14_BOUNDED_MODE:
-            return self._evaluate_c14(activations, ledger, now=now)
-        if mode != LEGACY_MODE:
+        if mode in {C14_BOUNDED_MODE, C14_EVIDENCE_MODE}:
+            return self._evaluate_c14(
+                activations, ledger, now=now, evidence_stability=mode == C14_EVIDENCE_MODE
+            )
+        if mode not in {LEGACY_MODE, LEGACY_EVIDENCE_MODE}:
             raise ValueError(f"unsupported Coalition gate mode: {mode}")
-        return self._evaluate_legacy(activations, ledger, now=now)
+        return self._evaluate_legacy(
+            activations, ledger, now=now, evidence_stability=mode == LEGACY_EVIDENCE_MODE
+        )
+
+    @staticmethod
+    def _evidence_stability(ledger: EvidenceLedger, support_ids: tuple[str, ...]) -> int:
+        return sum(1 for item in set(support_ids) if ledger.resolve(item).strength > 0)
 
     def _evaluate_legacy(
         self,
@@ -121,6 +135,7 @@ class CoalitionGate:
         ledger: EvidenceLedger,
         *,
         now: float,
+        evidence_stability: bool = False,
     ) -> IgnitionDecision:
         coalitions: list[CoalitionState] = []
         for (object_key, belief_key), activation in sorted(activations.items()):
@@ -161,7 +176,15 @@ class CoalitionGate:
             coalitions[0].support_ids,
             coalitions[0].contradiction_ids,
         )
-        if top_signature == self._last_top_signature:
+        stability_of: dict[tuple[str | None, str], int] | None = None
+        if evidence_stability:
+            stability_of = {
+                (item.object_key, item.belief_key): self._evidence_stability(
+                    ledger, item.support_ids
+                )
+                for item in coalitions
+            }
+        elif top_signature == self._last_top_signature:
             self._stability[top_key] = self._stability.get(top_key, 0) + 1
         else:
             self._last_top = top_key
@@ -183,7 +206,11 @@ class CoalitionGate:
                 source_count=item.source_count,
                 independent_group_count=item.independent_group_count,
                 evidence_count=item.evidence_count,
-                stability=self._stability.get((item.object_key, item.belief_key), 0),
+                stability=(
+                    stability_of[(item.object_key, item.belief_key)]
+                    if stability_of is not None
+                    else self._stability.get((item.object_key, item.belief_key), 0)
+                ),
                 support_ids=item.support_ids,
                 contradiction_ids=item.contradiction_ids,
             )
@@ -231,6 +258,7 @@ class CoalitionGate:
         ledger: EvidenceLedger,
         *,
         now: float,
+        evidence_stability: bool = False,
     ) -> IgnitionDecision:
         if isinstance(now, bool) or not isinstance(now, (int, float)) or not math.isfinite(now):
             raise ValueError("C14 evaluation time must be finite")
@@ -307,7 +335,11 @@ class CoalitionGate:
             key = draft["key"]
             object_key, belief_key = key
             summary = draft["summary"]
-            stability = next_stability[key]
+            stability = (
+                self._evidence_stability(ledger, summary.support_ids)
+                if evidence_stability
+                else next_stability[key]
+            )
             activation = min(max(float(draft["activation"]), 0.0), 1.0)
             support = 1.0 - math.exp(-max(summary.effective_support, 0.0))
             source_diversity = min(summary.source_count / 2.0, 1.0)
@@ -363,12 +395,10 @@ class CoalitionGate:
             )
 
         coalitions.sort(key=lambda item: (-item.score, item.object_key or "", item.belief_key))
-        if not coalitions:
+        if not evidence_stability:
             self._c14_signatures = next_signatures
             self._c14_stability = next_stability
+        if not coalitions:
             return IgnitionDecision(False, None, None, 0.0, 0.0, "no_candidates", ())
-
-        self._c14_signatures = next_signatures
-        self._c14_stability = next_stability
         result = tuple(coalitions)
         return decide_c14(result)
