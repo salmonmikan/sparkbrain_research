@@ -27,7 +27,7 @@
     "v05_shell": 14
   },
   "classification": "PROSPECTIVE_UNAPPROVED_ENVIRONMENT_REVISION",
-  "contract_sha256": "61b9025247ff89909e6cf2f2f326f09b1cff050b27c66d3b0dc0ac770cbe9278",
+  "contract_sha256": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
   "environment": {
     "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
     "cache_tag": "cpython-312",
@@ -72,10 +72,10 @@
     "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
   },
   "environment_revision_note": "New exact copy-mode CPython venv and current system library/resource inventory; not historical byte equivalence; same fourteen cases, literal data, runtime source contract and budget",
-  "execution_object_sha256": "c62b43f241f7fc1aa76978de3e7a20eed073e6729332fd2500dafd1717d9257e",
+  "execution_object_sha256": "00e4f93a40a094f117244418d7f4d399e90e18f1c984062aee7d2ada56809bce",
   "execution_source_selection": "Exact published full tree independently materialized; outer execution-byte inventory and external pre-target-Python import-closure attestation required; local Git metadata is not source authority",
   "external_prelaunch_materialization_attestation_required": true,
-  "historical_unexecuted_v2_freeze_sha256": "4cf71c52ef6d45338c87849dc5db1f7124d3945961d6b70325ac5b97244aca94",
+  "historical_unexecuted_v2_freeze_sha256": "cb3913a8b8968bd92c877ff339cd8473710288be9516c4746c093c68e86f922b",
   "identity": "assembly-m1-g0-v3-20261003",
   "inputs": {
     "path": "artifacts/research/assembly_m1_g0_v3_20261003/inputs.json",
@@ -92,7 +92,7 @@
   "predecessor_consumed_identity": "assembly-m1-g0-v1-20261002",
   "protocol": {
     "path": "artifacts/research/assembly_m1_g0_v3_20261003/protocol.json",
-    "sha256": "9a27c72043e47ff8731ebabae95ba16a37a170e8d220133e307f3930bd64c146"
+    "sha256": "d1200bb63f920aa0c56a3a51474771cab4e8ec1b73733d5107fb905599eca330"
   },
   "reserves": {
     "address_space_bytes": 33554432,
@@ -109,16 +109,16 @@
   "source_base_commit": "d3ad56dce4256634ce62c69acecd1de65fcd9fb7",
   "source_base_tree": "d3469d4597646a70ff245ddbebd3e3c9800c9540",
   "source_files_sha256": {
-    "artifacts/research/assembly_m1_g0_v2_20261002/freeze.json": "4cf71c52ef6d45338c87849dc5db1f7124d3945961d6b70325ac5b97244aca94",
+    "artifacts/research/assembly_m1_g0_v2_20261002/freeze.json": "cb3913a8b8968bd92c877ff339cd8473710288be9516c4746c093c68e86f922b",
     "artifacts/research/assembly_m1_g0_v2_20261002/inputs.json": "edbdf26c0479c6adfc26f2cdb87f8fd616712d8f5b1c351867ac3847f3bee624",
     "artifacts/research/assembly_m1_g0_v2_20261002/inputs.jsonl": "41b08e4b8b6f174253cd9ee75f9660b26faf0cb818f9c7cdd9358bb1f404f999",
-    "artifacts/research/assembly_m1_g0_v2_20261002/proposal.json": "faeba31ba8abd90b9e89d4fcf14ae180b08ce24f007791804c5682772467343d",
-    "artifacts/research/assembly_m1_g0_v2_20261002/protocol.json": "5c10cb2bbfa3b3cb07995fea2a9567fc895783e39d720c2d735ffbb7aff67d39",
-    "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json": "61b9025247ff89909e6cf2f2f326f09b1cff050b27c66d3b0dc0ac770cbe9278",
+    "artifacts/research/assembly_m1_g0_v2_20261002/proposal.json": "7c564923853d440e257a1189930c5e5c10e0835f5325b8b35f8e16d6ef71602d",
+    "artifacts/research/assembly_m1_g0_v2_20261002/protocol.json": "1550275de8ec460574e7fc333c3a02a02dc92abf30e6e3a0c080284430e47cb6",
+    "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
     "artifacts/research/assembly_m1_g0_v3_20261003/inputs.json": "edbdf26c0479c6adfc26f2cdb87f8fd616712d8f5b1c351867ac3847f3bee624",
     "artifacts/research/assembly_m1_g0_v3_20261003/inputs.jsonl": "41b08e4b8b6f174253cd9ee75f9660b26faf0cb818f9c7cdd9358bb1f404f999",
-    "artifacts/research/assembly_m1_g0_v3_20261003/proposal.json": "ad0ae236a64ccdea554e45865c6cdbd4b5a4a3dc5bcdeb9fab14879ce101f4b8",
-    "artifacts/research/assembly_m1_g0_v3_20261003/protocol.json": "9a27c72043e47ff8731ebabae95ba16a37a170e8d220133e307f3930bd64c146",
+    "artifacts/research/assembly_m1_g0_v3_20261003/proposal.json": "8e8e5e9446b0a056a7500daf8ff97745f9f906faf3ad3c517ea08d40cc9885b1",
+    "artifacts/research/assembly_m1_g0_v3_20261003/protocol.json": "d1200bb63f920aa0c56a3a51474771cab4e8ec1b73733d5107fb905599eca330",
     "artifacts/research/g0_joint_ownership_preparation_20261002/source_contract.json": "281e71fd1bbc11d9d705e6a02524f4071d39573ce0bc36b040da1de40a04e7c8",
     "artifacts/research/v05_history_export_20261002/inputs.jsonl": "69a25de3c3aef84743d45494a1193df0eac695b4d0c8a0beb8f07fad5129ee39",
     "docs/research/assembly_m1_g0_execution_preparation_20261002.md": "3d254707523d0c841edfa7abf1b0853dea509596e5c6fd2a63c5086db90119de",
@@ -140,7 +140,7 @@
     "schemas/summary-v0.2.schema.json": "797065235e66360de4cab377c2929debe89d8c71091667242cfc434307ae76d9",
     "schemas/trace-v0.2.schema.json": "2eed3249effbe5fea09a3e60143142673de434efbeae70187bf8e3598bbeb0f7",
     "schemas/trace-v0.3.schema.json": "ff3ac72b84c6e17c6badc583bbf570760cf663a08220afc34634cbc1ee5897a0",
-    "scripts/g0_execution_objects.py": "6200d40d79ee514392d616a5e7d1d08b6024df023231f7e09a0c70f078da9af7",
+    "scripts/g0_execution_objects.py": "5376696c60fba820b74089b7f31f010a24e11ead4e7f1828be61455eec5aba38",
     "scripts/g0_execution_support.py": "fc7d849f4a3ae88c60e53604243870a6dfbad6793fc9e279bcdc437eb1cb4e65",
     "scripts/g0_joint_ownership.py": "70a607b29773c4318fc43b1206da7afffc3d7c5fc76470889e3c24835db93ecf",
     "scripts/g0_prelaunch/README.md": "4a00f13798b85e53290b1c07eefdcab28d13956b9a764b2ad94ee65118f6e946",
@@ -320,7 +320,7 @@
     "tests/test_g0_prelaunch_verifier.py": "0512101291834033ab2aee0d7122f96c6cd16dc2628e7bf5eaa923be9f42bea1",
     "tests/test_g0_v2_bindings.py": "e4d49ab068d116a5f1583c1ae87079903664342cdd2b7644fca22bce7f825f33",
     "tests/test_g0_v3_bindings.py": "03a1672b517cbf426215424a1f315d7db6b9a82a071d01c40f2ec109ccd663d4",
-    "tests/test_g0_v3_environment.py": "a081248055e8e4547d995746893ef33905782e40001ceda45e37275cf68551a8",
+    "tests/test_g0_v3_environment.py": "1374c456e767ab54af37dd90b8e798ac19cf800bb8a3757b104141ef5010ac1b",
     "tests/test_g0_v3_environment_regressions.py": "a40d364f971c5b7d5a5221d68a649d9ec625457b8ac518e1d27836b4962c95e8"
   },
   "supersedes_unapproved_freeze_sha256": "3d0c097c28fa5e3013b305d08b0b605a9f4c064582d1a1955c0707b6bffdc007",

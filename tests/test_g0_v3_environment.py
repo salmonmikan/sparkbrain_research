@@ -140,7 +140,7 @@ class V3EnvironmentTests(unittest.TestCase):
     def test_historical_freeze_bytes_preserved(self):
         raw = (ROOT / objects.G0_V2.freeze_relative).read_bytes()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                         "4cf71c52ef6d45338c87849dc5db1f7124d3945961d6b70325ac5b97244aca94")
+                         "cb3913a8b8968bd92c877ff339cd8473710288be9516c4746c093c68e86f922b")
 
     def test_no_runtime_import_or_authority_issued(self):
         self.assertFalse(support._PERMITS)

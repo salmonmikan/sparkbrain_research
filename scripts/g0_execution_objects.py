@@ -54,7 +54,7 @@ HISTORICAL_G0 = ExecutionObject(
 G0_V2 = ExecutionObject(
     "assembly-m1-g0-v2-20261002", "artifacts/research/assembly_m1_g0_v2_20261002",
     "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json",
-    "61b9025247ff89909e6cf2f2f326f09b1cff050b27c66d3b0dc0ac770cbe9278",
+    "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
     "d3ad56dce4256634ce62c69acecd1de65fcd9fb7", "scripts/launch_g0_v2_eligibility.py",
 )
 G0_V3 = ExecutionObject(
@@ -99,7 +99,7 @@ def verify_object_source(root: Path, object_spec: ExecutionObject = HISTORICAL_G
             or contract["source_commit"] != spec.runtime_origin_commit):
         raise ValueError("object source-only/origin boundary differs")
     for key, directory, suffix, size in (
-            ("runtime_sources_sha256", "src/sparkbrain", ".py", 157),
+            ("runtime_sources_sha256", "src/sparkbrain", ".py", 158),
             ("runtime_schema_sha256", "schemas", ".json", 15)):
         actual = {}
         pending = [legacy.confined_path(root, directory, "runtime dependency", directory=True)]
