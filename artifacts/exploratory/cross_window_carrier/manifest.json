@@ -1,0 +1,84 @@
+{
+ "elapsed_s": 320.8,
+ "gaps_ms": [
+  30.0,
+  100.0,
+  300.0
+ ],
+ "protocol": {
+  "blocks": 4,
+  "cue_ms": 96.0,
+  "gaps_ms": [
+   30.0,
+   100.0,
+   300.0
+  ],
+  "iti_ms": 600.0,
+  "physics": {
+   "edge": {
+    "exc_gain": 3.0,
+    "inhibition": 4.0
+   },
+   "weak": {
+    "exc_gain": 1.0,
+    "inhibition": 2.0
+   }
+  },
+  "primary": {
+   "M1": [
+    "delayed_cue",
+    100.0,
+    "F_edge_now",
+    "F_weak_now"
+   ],
+   "M2_T1": [
+    "delayed_cue",
+    100.0,
+    "F_edge_now",
+    "R_hist_lin"
+   ],
+   "M2_T2": [
+    "context_probe",
+    100.0,
+    "F_edge_now",
+    "R_hist_conj"
+   ]
+  },
+  "primary_gap_ms": 100.0,
+  "probe_resp_ms": 60.0,
+  "seeds": [
+   7101,
+   7102,
+   7103,
+   7104,
+   7105,
+   7106,
+   7107,
+   7108
+  ],
+  "teaching_trials": 48,
+  "topology_seed": 41,
+  "trials": 6,
+  "value_criterion": "difference >= 0.05 and same sign in >= 6 of 8 seeds",
+  "warm_ms": 3000.0
+ },
+ "python": "3.13.3",
+ "raw_rows_sha256": "90448d492b83274898450f3ee1a85b82445d1b745a8a93184a5fe058f7e2bc01",
+ "rows": 18432,
+ "seeds": [
+  7101,
+  7102,
+  7103,
+  7104,
+  7105,
+  7106,
+  7107,
+  7108
+ ],
+ "sources": {
+  "scripts/exploratory_assembly_decision.py": "bbf760f2667c7e3de7b036d5c7b92ca953d49ffc5ecdbf8b53c4ffed64802139",
+  "scripts/exploratory_assembly_memory.py": "0cf626b7824079bfcccee7e79c8c8418344a1eb6b0341f261efa5c5f4deee659",
+  "scripts/exploratory_cross_window_carrier.py": "c25cc068a966b9c4052c390ef4dde321b4df22b25f35e367f6ce18313da2fa32",
+  "scripts/exploratory_reverberation.py": "7d80d713a58147371d272c26b5aeb44d29b488490f00185415fb6524ddea425e"
+ }
+}

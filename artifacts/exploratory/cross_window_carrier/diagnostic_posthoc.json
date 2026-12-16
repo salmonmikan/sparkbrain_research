@@ -1,0 +1,398 @@
+{
+ "means": {
+  "edge|cue": {
+   "heldout_accuracy": 0.8541666666666666,
+   "spikes_per_trial": 116.00520833333333,
+   "teaching_accuracy": 0.9817708333333333
+  },
+  "edge|gap_first30": {
+   "heldout_accuracy": 0.6875,
+   "spikes_per_trial": 49.401041666666664,
+   "teaching_accuracy": 0.9479166666666667
+  },
+  "edge|gap_rest": {
+   "heldout_accuracy": 0.5833333333333334,
+   "spikes_per_trial": 49.114583333333336,
+   "teaching_accuracy": 0.8671875
+  },
+  "edge|probe": {
+   "heldout_accuracy": 0.5052083333333334,
+   "spikes_per_trial": 168.78125,
+   "teaching_accuracy": 0.8671875
+  },
+  "weak|cue": {
+   "heldout_accuracy": 0.6979166666666666,
+   "spikes_per_trial": 90.98958333333333,
+   "teaching_accuracy": 0.9947916666666666
+  },
+  "weak|gap_first30": {
+   "heldout_accuracy": 0.7916666666666666,
+   "spikes_per_trial": 13.072916666666666,
+   "teaching_accuracy": 0.96875
+  },
+  "weak|gap_rest": {
+   "heldout_accuracy": 0.4895833333333333,
+   "spikes_per_trial": 32.510416666666664,
+   "teaching_accuracy": 0.9791666666666666
+  },
+  "weak|probe": {
+   "heldout_accuracy": 0.44791666666666663,
+   "spikes_per_trial": 104.85416666666666,
+   "teaching_accuracy": 0.9895833333333334
+  }
+ },
+ "per_seed": {
+  "edge|7101|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 111.54166666666667,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 52.291666666666664,
+    "teaching_accuracy": 1.0
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 70.25,
+    "teaching_accuracy": 0.8541666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.4166666666666667,
+    "spikes_per_trial": 160.66666666666666,
+    "teaching_accuracy": 0.8541666666666666
+   }
+  },
+  "edge|7102|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.875,
+    "spikes_per_trial": 115.16666666666667,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.75,
+    "spikes_per_trial": 49.166666666666664,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5,
+    "spikes_per_trial": 54.666666666666664,
+    "teaching_accuracy": 0.875
+   },
+   "probe": {
+    "heldout_accuracy": 0.3333333333333333,
+    "spikes_per_trial": 185.125,
+    "teaching_accuracy": 0.8958333333333334
+   }
+  },
+  "edge|7103|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.875,
+    "spikes_per_trial": 117.5,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 47.666666666666664,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 46.958333333333336,
+    "teaching_accuracy": 0.8541666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 183.625,
+    "teaching_accuracy": 0.8333333333333334
+   }
+  },
+  "edge|7104|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7083333333333334,
+    "spikes_per_trial": 114.79166666666667,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 35.083333333333336,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5416666666666666,
+    "spikes_per_trial": 28.458333333333332,
+    "teaching_accuracy": 0.875
+   },
+   "probe": {
+    "heldout_accuracy": 0.625,
+    "spikes_per_trial": 167.04166666666666,
+    "teaching_accuracy": 0.8541666666666666
+   }
+  },
+  "edge|7105|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.9166666666666666,
+    "spikes_per_trial": 116.58333333333333,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.625,
+    "spikes_per_trial": 46.791666666666664,
+    "teaching_accuracy": 0.9375
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 54.291666666666664,
+    "teaching_accuracy": 0.9166666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.5,
+    "spikes_per_trial": 169.91666666666666,
+    "teaching_accuracy": 0.875
+   }
+  },
+  "edge|7106|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.875,
+    "spikes_per_trial": 117.25,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.8333333333333334,
+    "spikes_per_trial": 48.75,
+    "teaching_accuracy": 0.9166666666666666
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5416666666666666,
+    "spikes_per_trial": 39.458333333333336,
+    "teaching_accuracy": 0.8333333333333334
+   },
+   "probe": {
+    "heldout_accuracy": 0.4166666666666667,
+    "spikes_per_trial": 179.16666666666666,
+    "teaching_accuracy": 0.8541666666666666
+   }
+  },
+  "edge|7107|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.9166666666666666,
+    "spikes_per_trial": 107.5,
+    "teaching_accuracy": 0.9166666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 55.083333333333336,
+    "teaching_accuracy": 0.8958333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 46.208333333333336,
+    "teaching_accuracy": 0.8541666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.75,
+    "spikes_per_trial": 166.5,
+    "teaching_accuracy": 0.875
+   }
+  },
+  "edge|7108|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.875,
+    "spikes_per_trial": 127.70833333333333,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.75,
+    "spikes_per_trial": 60.375,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5416666666666666,
+    "spikes_per_trial": 52.625,
+    "teaching_accuracy": 0.875
+   },
+   "probe": {
+    "heldout_accuracy": 0.4166666666666667,
+    "spikes_per_trial": 138.20833333333334,
+    "teaching_accuracy": 0.8958333333333334
+   }
+  },
+  "weak|7101|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.625,
+    "spikes_per_trial": 89.54166666666667,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 13.875,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.375,
+    "spikes_per_trial": 28.5,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "probe": {
+    "heldout_accuracy": 0.4166666666666667,
+    "spikes_per_trial": 106.83333333333333,
+    "teaching_accuracy": 1.0
+   }
+  },
+  "weak|7102|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.75,
+    "spikes_per_trial": 89.375,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7083333333333334,
+    "spikes_per_trial": 15.291666666666666,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.4583333333333333,
+    "spikes_per_trial": 33.125,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.5416666666666666,
+    "spikes_per_trial": 105.125,
+    "teaching_accuracy": 1.0
+   }
+  },
+  "weak|7103|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 90.70833333333333,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 14.458333333333334,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5416666666666666,
+    "spikes_per_trial": 33.458333333333336,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.5,
+    "spikes_per_trial": 99.79166666666667,
+    "teaching_accuracy": 0.9791666666666666
+   }
+  },
+  "weak|7104|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.625,
+    "spikes_per_trial": 93.70833333333333,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 9.666666666666666,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.6666666666666666,
+    "spikes_per_trial": 38.041666666666664,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "probe": {
+    "heldout_accuracy": 0.375,
+    "spikes_per_trial": 103.58333333333333,
+    "teaching_accuracy": 1.0
+   }
+  },
+  "weak|7105|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 93.29166666666667,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.75,
+    "spikes_per_trial": 10.791666666666666,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.375,
+    "spikes_per_trial": 34.166666666666664,
+    "teaching_accuracy": 1.0
+   },
+   "probe": {
+    "heldout_accuracy": 0.4583333333333333,
+    "spikes_per_trial": 100.83333333333333,
+    "teaching_accuracy": 1.0
+   }
+  },
+  "weak|7106|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7083333333333334,
+    "spikes_per_trial": 90.625,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 12.75,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 33.333333333333336,
+    "teaching_accuracy": 1.0
+   },
+   "probe": {
+    "heldout_accuracy": 0.3333333333333333,
+    "spikes_per_trial": 102.58333333333333,
+    "teaching_accuracy": 0.9583333333333334
+   }
+  },
+  "weak|7107|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.5833333333333334,
+    "spikes_per_trial": 88.29166666666667,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.7916666666666666,
+    "spikes_per_trial": 12.375,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.4166666666666667,
+    "spikes_per_trial": 32.625,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.4583333333333333,
+    "spikes_per_trial": 105.83333333333333,
+    "teaching_accuracy": 0.9791666666666666
+   }
+  },
+  "weak|7108|100.0": {
+   "cue": {
+    "heldout_accuracy": 0.7083333333333334,
+    "spikes_per_trial": 92.375,
+    "teaching_accuracy": 1.0
+   },
+   "gap_first30": {
+    "heldout_accuracy": 0.9166666666666666,
+    "spikes_per_trial": 15.375,
+    "teaching_accuracy": 0.9583333333333334
+   },
+   "gap_rest": {
+    "heldout_accuracy": 0.5,
+    "spikes_per_trial": 26.833333333333332,
+    "teaching_accuracy": 0.9791666666666666
+   },
+   "probe": {
+    "heldout_accuracy": 0.5,
+    "spikes_per_trial": 114.25,
+    "teaching_accuracy": 1.0
+   }
+  }
+ }
+}
