@@ -89,6 +89,21 @@ FROZEN_SOURCE_NODEIDS = {
 }
 
 
+def _read_nodeid_list(path: Path) -> set[tuple[str, str]]:
+    pairs = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            filename, test_name = line.split("::")
+            pairs.add((filename, test_name))
+    return pairs
+
+
+# Tests pinned to the repository layout before old docs moved to archive/docs/. They read
+# those docs at their old paths through hash-pinned scripts, so they are treated like the
+# frozen-source contracts above. The list lives in tests/old_layout_nodeids.txt.
+OLD_LAYOUT_NODEIDS = _read_nodeid_list(Path(__file__).with_name("old_layout_nodeids.txt"))
+
 # Tests that give a real subprocess and a real fsync only a 0.1 s wall allowance (the
 # supervisor's terminal cost write). Under `pytest -n auto` other workers load the same
 # CPU and disk, so the allowance can run out and the test fails with "signal 14" for a
@@ -103,7 +118,7 @@ SERIAL_NODEIDS = {
 
 def classify_filename(filename: str, test_name: str) -> tuple[str, ...]:
     """Return the marker names for one collected test without moving its module."""
-    if (filename, test_name) in FROZEN_SOURCE_NODEIDS:
+    if (filename, test_name) in FROZEN_SOURCE_NODEIDS | OLD_LAYOUT_NODEIDS:
         return ("frozen_source",)
     if (filename, test_name) in REPRODUCTION_NODEIDS:
         return ("reproduction", "slow")

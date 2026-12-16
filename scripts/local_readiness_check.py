@@ -15,11 +15,11 @@ EXPECTED_SCHEMA_VERSION = "0.2"
 
 REQUIRED_LOCAL_FILES = (
     "README.md",
-    "docs/START_HERE.md",
+    "archive/docs/START_HERE.md",
     "docs/FOUNDATIONS_FOR_BEGINNERS.md",
     "docs/GLOSSARY.md",
-    "docs/LOCAL_EXECUTION_POLICY.md",
-    "docs/THEORY_SPEC_v0.2.1.md",
+    "archive/docs/LOCAL_EXECUTION_POLICY.md",
+    "archive/docs/THEORY_SPEC_v0.2.1.md",
     "src/sparkbrain/engine.py",
     "scripts/run_demo.py",
     "scripts/run_benchmark.py",
