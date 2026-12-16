@@ -26,9 +26,7 @@ def test_expensive_reproduction_orchestration_is_not_a_developer_regression() ->
 def test_external_and_local_service_boundaries_are_distinguished() -> None:
     assert classify_filename("test_c19_readiness_bundle.py", "test_bundle") == ("external", "slow")
     assert classify_filename("test_brain_lab_api.py", "test_api") == ("integration",)
-    assert classify_filename("test_v031_brain_lab_api.py", "test_v03_api") == (
-        "integration",
-    )
+    assert classify_filename("test_v031_brain_lab_api.py", "test_v03_api") == ("integration",)
     collected = subprocess.run(
         [
             sys.executable,
@@ -46,3 +44,12 @@ def test_external_and_local_service_boundaries_are_distinguished() -> None:
     )
     assert collected.returncode == 0
     assert "5 tests collected" in collected.stdout
+
+
+def test_frozen_source_contracts_are_kept_out_of_the_default_suite() -> None:
+    assert classify_filename(
+        "test_g0_v3_environment.py", "test_source_contract_is_unchanged_and_verifies"
+    ) == ("frozen_source",)
+    assert classify_filename("test_g0_v3_environment.py", "test_other_check") == ()
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert "or frozen_source)'" in pyproject

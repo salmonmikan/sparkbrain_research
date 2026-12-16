@@ -14,6 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
   "pytest>=8",
+  "pytest-xdist>=3.5",
   "ruff==0.16.10",
   "jsonschema>=4.20",
   "fastapi>=0.115,<1",
@@ -44,13 +45,14 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-addopts = "-q -p no:cacheprovider --assert=plain -m 'not (scientific or reproduction or external)'"
+addopts = "-q -p no:cacheprovider --assert=plain -m 'not (scientific or reproduction or external or frozen_source)'"
 markers = [
   "slow: noticeably slower test that is not part of the fast developer loop",
   "scientific: controlled-science implementation or result-contract test",
   "reproduction: clean-room, release, or generated-artifact reproduction test",
   "external: external-validation boundary or adapter test",
   "integration: multi-component local API or service regression test",
+  "frozen_source: compares current src bytes with an old frozen inventory; run on demand",
 ]
 
 [tool.ruff]

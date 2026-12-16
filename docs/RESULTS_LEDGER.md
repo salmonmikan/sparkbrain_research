@@ -1393,3 +1393,32 @@ a separately inventoried environment. No native producer/M1 execution or success
 eligibility is recorded here. Retention v5's failed support conjunction and all
 historical learning-utility limitations remain unchanged. See the
 [prospective revision](research/assembly_m1_g0_v3_proposal_20261003.md).
+
+
+## 2026-12-17 — Touch to ignition through the fixed Spark engine (exploratory, dev)
+
+- Touch strokes on the frozen v0.5 substrate, read out as Assembly evidence, fed the
+  fixed v0.2.1 Spark engine (#207 adapter, unchanged). 8 seeds. PR #212.
+- When Assembly evidence was emitted, its direction was right 98% of the time, but end
+  accuracy was capped by engine inertia, as in #207: Assembly 0.53 vs raw raster 0.54.
+- Negative: with ±0.3 position jitter the Assembly arm fell to 0.39 (raster rounds
+  positions, so not a fair comparison). Wind produced random-direction Assembly evidence
+  in about 7 of 12 episodes and caused ignitions. Against a same-input control with wind
+  evidence dropped, keeping it did not lower Assembly accuracy (0.61 vs 0.54).
+- [Write-up](research/sense_to_ignition_dev_20261217.md). No claim that Assembly evidence
+  beats raw evidence; no position on whether meaning is learned or given.
+
+## 2026-12-17 — Firing after the input stops (thinking spec v0, exp. 2 and 3, exploratory)
+
+- Fatigue, global inhibition, small noise and per-unit threshold self-regulation added
+  from scripts/ around the frozen v0.4 field, run as one continuous timeline. 4 seeds,
+  one topology. PR #213.
+- An edge band (gain 3.0–3.5 × inhibition 4) kept firing 85–210 ms (median) after a
+  touch stroke and then stopped, with no runaway. Negative: nothing kept going for 2 s.
+  Removing noise made firing last longer, opposite to the spec's expectation.
+- Firing outside the stimulus' direct footprint peaked in the same band. The next
+  response depended on what came before, but which stimulus came before could not be
+  recovered across noise draws (pair accuracy 0.42–0.54, chance 0.5): negative for
+  readable content.
+- [Write-up](research/reverberation_dev_20261217.md). All thresholds and mechanism
+  values are provisional.

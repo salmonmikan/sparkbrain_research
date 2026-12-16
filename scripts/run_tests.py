@@ -8,9 +8,10 @@ import sys
 from collections.abc import Sequence
 
 TIER_SELECTORS = {
-    "fast": "not (slow or integration or scientific or reproduction or external)",
-    "engineering": "not (scientific or reproduction or external)",
+    "fast": "not (slow or integration or scientific or reproduction or external or frozen_source)",
+    "engineering": "not (scientific or reproduction or external or frozen_source)",
     "scientific": "scientific and not reproduction",
+    "frozen": "frozen_source",
     "release": "",
 }
 

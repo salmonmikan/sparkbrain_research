@@ -1,0 +1,44 @@
+{
+  "after_ms": 2000.0,
+  "elapsed_s": 1111.5,
+  "gains": [
+    1.0,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    5.0,
+    6.0
+  ],
+  "inhibitions": [
+    0.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "physics_defaults": {
+    "exc_gain": 1.0,
+    "fatigue_increment": 0.16,
+    "fatigue_tau_ms": 90.0,
+    "homeo_eta": 0.0005,
+    "homeo_max": 2.5,
+    "homeo_min": 0.3,
+    "homeo_period_ms": 50.0,
+    "homeo_target_hz": 5.0,
+    "inhibition": 0.0,
+    "noise_current": 0.45,
+    "noise_rate_hz": 2.0
+  },
+  "quick": false,
+  "raw_rows_sha256": "ad8762884f133af237db30029000c1a78454720c1fbbd152b6f4d433cc05fd70",
+  "script": "scripts/exploratory_reverberation.py",
+  "script_sha256": "bd91ed48be9425edc992a4cae554ee3f749a90a46a3f85e091019fa6a55b253b",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "warm_ms": 3000.0
+}

@@ -1,11 +1,20 @@
 name: ci
 
+# Runs once per change: on pull requests, on main after a merge, and on demand.
+# A branch pushed without a PR gets no run of its own; open a (draft) PR to get CI.
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+# A newer push to the same PR replaces the run still in progress (main runs are kept).
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
@@ -38,7 +47,9 @@ jobs:
         run: python scripts/local_readiness_check.py
       - name: Test
         id: tests
-        run: python -m pytest -q
+        # Parallel across the runner's cores. Frozen-source contracts are excluded by the
+        # default markers in pyproject.toml; run them with the frozen-source workflow.
+        run: python -m pytest -q -n auto
       - name: Validate bundle
         id: validate_bundle
         run: python scripts/validate_bundle.py
@@ -71,7 +82,8 @@ jobs:
   evidence:
     name: evidence (${{ matrix.python-version }})
     needs: test
-    if: always()
+    # Still records a failed test run, but not one cancelled because a newer push replaced it.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

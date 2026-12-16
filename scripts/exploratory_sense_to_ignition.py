@@ -236,6 +236,16 @@ def producer(seed: int) -> dict[str, Any]:
     streams: dict[str, Any] = {}
     for s_index, name in enumerate(PROTOCOL["streams"]):
         plan = stream_plan(name)
+        if name == "wind_dropped":
+            # Same episodes as wind_interleaved; only the adapter's drop mask
+            # differs, so the comparison isolates dropping the wind evidence.
+            source = streams["wind_interleaved"]
+            streams[name] = {
+                "plan": plan,
+                "features": source["features"],
+                "activations": source["activations"],
+            }
+            continue
         jitter = PROTOCOL["streams"][name]["jitter"]
         feats_by_arm: dict[str, list[list[float]]] = {arm: [] for arm in BASE_ARMS}
         activations = []
