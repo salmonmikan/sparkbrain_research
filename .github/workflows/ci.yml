@@ -82,7 +82,8 @@ jobs:
   evidence:
     name: evidence (${{ matrix.python-version }})
     needs: test
-    if: always()
+    # Still records a failed test run, but not one cancelled because a newer push replaced it.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
