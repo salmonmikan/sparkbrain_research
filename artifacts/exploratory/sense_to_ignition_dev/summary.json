@@ -61,7 +61,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "58cc64b146160c4876fb4543ffcdd7cf4c84181b2fdc57d57f51951059b60ddb",
+   "producer_state_hash": "d6ca9e24ddacea5d803e43876e02302ee1b7b884696307d77fe9c38787abc782",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -147,7 +147,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "18176810902ab2219bba0a1537d0099e266afcadafe44fa5124a2bae39f5fab3",
+   "producer_state_hash": "ae9c9b592499d1afc3ba61fa22100c48c1e0f6fbd874ae11ed4d2be5a082f295",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -237,7 +237,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "b2f2b64464918a9c63979cd30237a01a96d7fd4a75bf64064cd304f059bb9143",
+   "producer_state_hash": "1ba763021261f3645dadb690e6dd231f04e3d9ac6c3a58b83fbb4c8f77b33f92",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -343,7 +343,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "2335fdd797014c01b1d508e2df249de7bc9dee4c19dcc9fb99cdf0b233b3bb3e",
+   "producer_state_hash": "28a303c2814bc3e3bcf5398f4cf1961321431e9544eaa49757d8e679a1a4c9a6",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -451,7 +451,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "59014351752347c2e89765358d41f232b0ad1000a75fd601a15eb29b9a7b0513",
+   "producer_state_hash": "660c47230a93e776ea581acc70bf5f1a94a5fc213c99cdd624b759c6b0d96940",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -537,7 +537,7 @@
      "episode_count": 7
     }
    ],
-   "producer_state_hash": "fb714c292cdeaa7f0afaf2627117362c9409d13724f4f78acb6c4b4ed061a551",
+   "producer_state_hash": "cfc8ebebccc9e42ada8eee3de2a6f9a1c734bee0c03538f2b52000ef4a2ff69d",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -623,7 +623,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "412fa8ae14154299ddec4302da0e3c74b93c3766cea23df2049ddcf654ee095d",
+   "producer_state_hash": "860b041af89b4a701b6c2deb41658715ad9d0168379e7ede788cf7adb1959cc7",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -709,7 +709,7 @@
      "episode_count": 8
     }
    ],
-   "producer_state_hash": "8f88fffaa6437461ab55ff4a67e286e1cb78e56da938930755683142ae6223cf",
+   "producer_state_hash": "78876ac762653cda48eae80a4847478e6f9b4591d05c75c472afe63db68273cc",
    "readout": {
     "R_order": {
      "teaching_confidence": 0.8000000000000002,
@@ -851,92 +851,92 @@
     "wrong": 0.2917
    },
    "R_raster": {
-    "accuracy": 0.6771,
+    "accuracy": 0.6823,
     "accuracy_by_seed": [
      0.6875,
-     0.6667,
+     0.6875,
+     0.6875,
      0.6875,
      0.6667,
      0.6875,
-     0.6667,
      0.6875,
      0.6667
     ],
-    "correction_latency": 4.5,
-    "ignitions": 45.5,
-    "ignitions_correct": 32.5,
+    "correction_latency": 4.4167,
+    "ignitions": 45.75,
+    "ignitions_correct": 32.75,
     "initial_latency": 2.0,
     "stroke_emit_rate": 1.0,
     "stroke_sign_correct": 1.0,
     "wind_emits": 0.0,
     "wind_max_confidence": null,
     "withheld": 0.0417,
-    "wrong": 0.2812
+    "wrong": 0.276
    },
    "S_native": {
-    "accuracy": 0.6198,
+    "accuracy": 0.612,
     "accuracy_by_seed": [
+     0.6458,
      0.6875,
-     0.6875,
+     0.4375,
      0.4583,
-     0.4583,
-     0.6667,
+     0.6458,
      0.7292,
-     0.6042,
-     0.6667
+     0.5833,
+     0.7083
     ],
-    "correction_latency": 4.75,
-    "ignitions": 29.25,
-    "ignitions_correct": 24.25,
-    "initial_latency": 4.0,
-    "stroke_emit_rate": 0.7031,
-    "stroke_sign_correct": 1.0,
+    "correction_latency": 4.9167,
+    "ignitions": 29.125,
+    "ignitions_correct": 24.0,
+    "initial_latency": 3.875,
+    "stroke_emit_rate": 0.6927,
+    "stroke_sign_correct": 0.9962,
     "wind_emits": 0.0,
     "wind_max_confidence": null,
     "withheld": 0.0938,
-    "wrong": 0.2865
+    "wrong": 0.2943
    },
    "S_profile": {
-    "accuracy": 0.6693,
+    "accuracy": 0.6719,
     "accuracy_by_seed": [
-     0.6875,
-     0.75,
      0.6667,
-     0.7083,
-     0.625,
-     0.6875,
+     0.75,
+     0.6458,
+     0.75,
      0.6042,
-     0.625
+     0.6667,
+     0.6042,
+     0.6875
     ],
-    "correction_latency": 4.7083,
-    "ignitions": 41.0,
-    "ignitions_correct": 29.625,
-    "initial_latency": 1.75,
-    "stroke_emit_rate": 0.9323,
-    "stroke_sign_correct": 0.9754,
+    "correction_latency": 4.6667,
+    "ignitions": 41.75,
+    "ignitions_correct": 30.375,
+    "initial_latency": 1.625,
+    "stroke_emit_rate": 0.9453,
+    "stroke_sign_correct": 0.972,
     "wind_emits": 0.0,
     "wind_max_confidence": null,
-    "withheld": 0.0365,
+    "withheld": 0.0339,
     "wrong": 0.2943
    },
    "S_profile_swap": {
     "accuracy": 0.2969,
     "accuracy_by_seed": [
      0.2917,
-     0.25,
-     0.3125,
+     0.2292,
      0.2917,
+     0.2708,
      0.3542,
-     0.25,
-     0.3333,
+     0.2708,
+     0.375,
      0.2917
     ],
     "correction_latency": 0.0,
-    "ignitions": 41.25,
-    "ignitions_correct": 11.625,
+    "ignitions": 41.375,
+    "ignitions_correct": 11.25,
     "initial_latency": 12.0,
-    "stroke_emit_rate": 0.9323,
-    "stroke_sign_correct": 0.0246,
+    "stroke_emit_rate": 0.9453,
+    "stroke_sign_correct": 0.028,
     "wind_emits": 0.0,
     "wind_max_confidence": null,
     "withheld": 0.0391,
@@ -1294,73 +1294,73 @@
     "wrong": 0.25
    },
    "S_native": {
-    "accuracy": 0.4479,
+    "accuracy": 0.4583,
     "accuracy_by_seed": [
-     0.6667,
-     0.5833,
      0.25,
      0.5,
-     0.25,
-     0.4167,
-     0.4167,
-     0.5
+     0.0833,
+     0.5833,
+     0.5,
+     0.5833,
+     0.5,
+     0.6667
     ],
-    "correction_latency": 4.0,
-    "ignitions": 4.75,
-    "ignitions_correct": 4.75,
-    "initial_latency": 2.625,
-    "stroke_emit_rate": 0.75,
+    "correction_latency": 3.625,
+    "ignitions": 5.125,
+    "ignitions_correct": 5.125,
+    "initial_latency": 2.875,
+    "stroke_emit_rate": 0.7917,
     "stroke_sign_correct": 1.0,
     "wind_emits": 0.0,
     "wind_max_confidence": 0.0,
-    "withheld": 0.25,
-    "wrong": 0.3021
+    "withheld": 0.2917,
+    "wrong": 0.25
    },
    "S_profile": {
-    "accuracy": 0.5833,
+    "accuracy": 0.5417,
     "accuracy_by_seed": [
+     0.4167,
      0.5833,
-     0.5833,
-     0.6667,
-     0.5833,
+     0.4167,
      0.5833,
      0.5,
-     0.5833,
-     0.5833
+     0.6667,
+     0.5,
+     0.6667
     ],
-    "correction_latency": 3.25,
-    "ignitions": 6.875,
-    "ignitions_correct": 6.875,
-    "initial_latency": 1.75,
-    "stroke_emit_rate": 0.9792,
-    "stroke_sign_correct": 1.0,
+    "correction_latency": 3.625,
+    "ignitions": 6.625,
+    "ignitions_correct": 6.5,
+    "initial_latency": 1.875,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.9782,
     "wind_emits": 0.0,
     "wind_max_confidence": 0.0,
-    "withheld": 0.1458,
-    "wrong": 0.2708
+    "withheld": 0.1562,
+    "wrong": 0.3021
    },
    "S_profile_swap": {
-    "accuracy": 0.2604,
+    "accuracy": 0.2708,
     "accuracy_by_seed": [
      0.25,
+     0.25,
+     0.4167,
      0.3333,
      0.25,
-     0.25,
-     0.25,
-     0.25,
+     0.1667,
      0.25,
      0.25
     ],
     "correction_latency": 0.0,
-    "ignitions": 7.875,
-    "ignitions_correct": 1.0,
+    "ignitions": 8.0,
+    "ignitions_correct": 1.25,
     "initial_latency": 6.0,
-    "stroke_emit_rate": 0.9792,
-    "stroke_sign_correct": 0.0,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.0218,
     "wind_emits": 0.0,
     "wind_max_confidence": 0.0,
-    "withheld": 0.1562,
-    "wrong": 0.5833
+    "withheld": 0.1667,
+    "wrong": 0.5625
    },
    "none": {
     "accuracy": 0.0,

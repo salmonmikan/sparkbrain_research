@@ -68,7 +68,7 @@
     },
     "gain=2.5|inh=0.0": {
       "ctrl_rate_hz_mean": 0.1134672619047619,
-      "lifetime_ms_median": 110.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "died": 1,
         "reverberated": 1,
@@ -105,7 +105,7 @@
     },
     "gain=3.0|inh=0.0": {
       "ctrl_rate_hz_mean": 0.0,
-      "lifetime_ms_median": 80.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "died": 2,
         "runaway": 2
@@ -173,7 +173,7 @@
     },
     "gain=4.0|inh=0.0": {
       "ctrl_rate_hz_mean": 96.23604910714285,
-      "lifetime_ms_median": 130.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -181,7 +181,7 @@
     },
     "gain=4.0|inh=2.0": {
       "ctrl_rate_hz_mean": 6.760602678571428,
-      "lifetime_ms_median": 80.0,
+      "lifetime_ms_median": 55.0,
       "outcomes": {
         "died": 1,
         "reverberated": 2,
@@ -209,7 +209,7 @@
     },
     "gain=5.0|inh=0.0": {
       "ctrl_rate_hz_mean": 134.91908482142858,
-      "lifetime_ms_median": 105.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -217,7 +217,7 @@
     },
     "gain=5.0|inh=2.0": {
       "ctrl_rate_hz_mean": 83.48772321428572,
-      "lifetime_ms_median": 45.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -243,7 +243,7 @@
     },
     "gain=6.0|inh=0.0": {
       "ctrl_rate_hz_mean": 158.9248511904762,
-      "lifetime_ms_median": 125.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -251,7 +251,7 @@
     },
     "gain=6.0|inh=2.0": {
       "ctrl_rate_hz_mean": 116.82849702380952,
-      "lifetime_ms_median": 145.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -259,7 +259,7 @@
     },
     "gain=6.0|inh=4.0": {
       "ctrl_rate_hz_mean": 62.88876488095239,
-      "lifetime_ms_median": 135.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "runaway_spontaneous": 4
       },
@@ -267,7 +267,7 @@
     },
     "gain=6.0|inh=8.0": {
       "ctrl_rate_hz_mean": 38.36123511904762,
-      "lifetime_ms_median": 75.0,
+      "lifetime_ms_median": 35.0,
       "outcomes": {
         "reverberated": 1,
         "runaway": 1,
@@ -279,7 +279,7 @@
   "exp2_ablation": {
     "gain=2.5|inh=0.0|no_inhibition": {
       "ctrl_rate_hz_mean": 0.1134672619047619,
-      "lifetime_ms_median": 110.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "died": 1,
         "reverberated": 1,
@@ -311,7 +311,7 @@
     },
     "gain=3.0|inh=0.0|no_inhibition": {
       "ctrl_rate_hz_mean": 0.0,
-      "lifetime_ms_median": 80.0,
+      "lifetime_ms_median": 0.0,
       "outcomes": {
         "died": 2,
         "runaway": 2
@@ -364,7 +364,7 @@
     },
     "gain=3.5|inh=4.0|no_noise": {
       "ctrl_rate_hz_mean": 0.0,
-      "lifetime_ms_median": 1320.0,
+      "lifetime_ms_median": 250.0,
       "outcomes": {
         "runaway": 4
       }

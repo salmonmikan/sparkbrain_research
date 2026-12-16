@@ -1,6 +1,6 @@
 {
   "after_ms": 2000.0,
-  "elapsed_s": 1113.0,
+  "elapsed_s": 1111.5,
   "gains": [
     1.0,
     2.0,
@@ -31,9 +31,9 @@
     "noise_rate_hz": 2.0
   },
   "quick": false,
-  "raw_rows_sha256": "c0718d5a2b116649600b42d86b7aec977c0ad869ccb4f8103699717e72bc3d8d",
+  "raw_rows_sha256": "ad8762884f133af237db30029000c1a78454720c1fbbd152b6f4d433cc05fd70",
   "script": "scripts/exploratory_reverberation.py",
-  "script_sha256": "28018728160de2634139e794b7997c2c4bfccadb070b328c4b2483b04bc9174c",
+  "script_sha256": "bd91ed48be9425edc992a4cae554ee3f749a90a46a3f85e091019fa6a55b253b",
   "seeds": [
     0,
     1,
