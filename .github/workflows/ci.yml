@@ -49,7 +49,11 @@ jobs:
         id: tests
         # Parallel across the runner's cores. Frozen-source contracts are excluded by the
         # default markers in pyproject.toml; run them with the frozen-source workflow.
-        run: python -m pytest -q -n auto
+        # Tests marked serial have sub-second wall allowances, so they skip the xdist
+        # workers and run afterwards on their own.
+        run: |
+          python -m pytest -q -n auto
+          python -m pytest -q -m serial -p no:xdist
       - name: Validate bundle
         id: validate_bundle
         run: python scripts/validate_bundle.py

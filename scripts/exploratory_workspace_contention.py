@@ -17,7 +17,7 @@ from sparkbrain.model import BrainConfig, Spark, SparkKind
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "configs/experiments/exploratory/workspace_contention/protocol.json"
-PROTOCOL_SHA256 = "8f4be213aee46e83e9f992156d712301b9910de383290407186974cb3bce19b0"
+PROTOCOL_SHA256 = "754579489f7150e7380b12f328d8f27f31f7544e9ca350bca09b6c1a3dd0eeb3"
 
 
 def canonical(value: Any) -> bytes:

@@ -17,7 +17,7 @@ scientific-result reproduction or release-artifact regeneration.
 | Frozen source | `python scripts/run_tests.py frozen` | Old G0/M1 source contracts and pinned exploratory runtimes that compare current `src/sparkbrain` bytes with a frozen inventory. Expected to fail once `src` moves on; run against the commit you want to verify, e.g. `python scripts/run_frozen_source.py <checkout>` or the manual `frozen-source` workflow. |
 
 `python -m pytest -q` is the engineering default: it excludes `scientific`, `reproduction`,
-`external`, and `frozen_source`. CI runs it in parallel with `-n auto` (pytest-xdist). Pytest chooses its normal collision-safe, per-session temporary directory. The suite
+`external`, and `frozen_source`. CI runs it in parallel with `-n auto` (pytest-xdist), then runs the few tests marked `serial` on their own with `-m serial -p no:xdist`, because their sub-second wall allowances run out when other workers load the runner. Pytest chooses its normal collision-safe, per-session temporary directory. The suite
 does not force a shared or repository-local `--basetemp`, because stale Windows ownership and
 concurrent worktrees can otherwise turn cleanup into a permission failure before a test runs.
 
