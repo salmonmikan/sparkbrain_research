@@ -1,6 +1,6 @@
 """Observe how skin-like touch / wind pulses fire the v0.5 substrate.
 
-Feeds the synthetic stimuli of ``sparkbrain.v05.somatosensory_worlds`` through
+Feeds the synthetic stimuli of ``scripts/somatosensory_worlds.py`` through
 the unchanged ``IntegratedV05Brain`` (receptor bank -> v0.4 excitable field ->
 anonymous temporal Assemblies) and records, per episode, what fired and which
 Assembly (if any) answered.  Two routing arms: ``location`` (pulses land on the
@@ -27,14 +27,15 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from sparkbrain.v05 import assemblies as _assemblies
-from sparkbrain.v05.brain import IntegratedV05Brain, V05BrainConfig
-from sparkbrain.v05.somatosensory_worlds import (
+from somatosensory_worlds import (
     SKIN_LENGTH,
     STIMULI,
     SomatoWorldConfig,
     somato_schedule,
 )
+
+from sparkbrain.v05 import assemblies as _assemblies
+from sparkbrain.v05.brain import IntegratedV05Brain, V05BrainConfig
 
 ARMS = ("location", "hash")
 

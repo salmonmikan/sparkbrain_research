@@ -2,7 +2,7 @@
 
 区分: **［開発・探索］ / EXPLORATORY / NON_EVIDENTIARY**。科学的クレジットは 0。
 合成データのみで、実センサーの記録ではない。生物の触覚と同じだという主張もしない。
-`src/` の既存ファイル、`engine.py`、legacy Spark エンジンには手を入れていない。
+`src/` には何も足していない（`src/sparkbrain` の実行時ソース一覧は G0 / M1 の契約でハッシュ固定されているため）。`engine.py`、legacy Spark エンジンにも手を入れていない。
 
 ## 問い
 
@@ -12,7 +12,7 @@
 
 ## 作ったもの
 
-- `src/sparkbrain/v05/somatosensory_worlds.py`: 合成の感覚刺激。v0.5 の受容器 16 個は
+- `scripts/somatosensory_worlds.py`: 合成の感覚刺激。v0.5 の受容器 16 個は
   `x = 0..15` の一直線に並んでおり、`SignalPulse.location` を付けると近い受容器 2 個へ届く。
   この並びを「皮膚の帯」と見なした。ランタイムには刺激名を渡さない（時刻・強さ・位置だけ）。
   - `tap_left` / `tap_right`: 位置 4 / 11 を 1 回だけ強く触る
