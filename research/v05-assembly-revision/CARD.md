@@ -6,7 +6,7 @@ agents = ["claude", "claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["salmonmikan/sparkbrain-v05-aba"]
-prs = [203, 205, 224]
+prs = [203, 205, 226]
 updated = 2026-12-17
 +++
 
