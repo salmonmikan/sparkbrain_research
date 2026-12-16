@@ -1,0 +1,70 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# どれも 4 seed（0–3）、トポロジー seed 41、16×8 の格子。設定は results/main/result.json の config。
+# 許容幅は「主張の言葉が変わらない範囲」で決めました。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-17
+statement = "興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない）"
+metric = "lifetime_ms_g30_inh4"
+value = 210.0
+tolerance = 100.0
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-17
+statement = "興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms"
+metric = "lifetime_ms_g35_inh4"
+value = 85.0
+tolerance = 60.0
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-17
+statement = "ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回"
+metric = "edge_runaway_runs"
+value = 0.0
+tolerance = 0.0
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-17
+statement = "ゲイン 3.0・抑制 4 でノイズを抜くと、発火が続く時間の中央値は約 790 ms に伸びる（ノイズありの 210 ms より長い）"
+metric = "lifetime_ms_g30_inh4_no_noise"
+value = 790.0
+tolerance = 300.0
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-17
+statement = "ゲイン 3.5・抑制 4 では、刺激が直接届く範囲の外で、300 ms のうちに約 84 個（全 112 個中）が余分に発火する"
+metric = "extra_outside_units_g35_inh4"
+value = 84.25
+tolerance = 20.0
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-17
+statement = "前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない）"
+metric = "history_decode_pair_accuracy_mean"
+value = 0.4635
+tolerance = 0.08
+command = "python research/reverberation/code/run.py --out {out}"
+result = "research/reverberation/results/main/result.json"
