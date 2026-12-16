@@ -1,6 +1,6 @@
 {
   "after_ms": 300.0,
-  "elapsed_s": 638.9,
+  "elapsed_s": 684.9,
   "modes": [
     "off",
     "stim",
@@ -50,7 +50,7 @@
     }
   },
   "quick": false,
-  "raw_rows_sha256": "6b16124e1a01d82a5654fb8fc11d6b7779bf1d1e83b1cdbfac760d5a3878a564",
+  "raw_rows_sha256": "d515839d6e4e397304d6a630d4cffe08899555440ea8579e76b56aefbcfad9e3",
   "rules": {
     "plain-0.01": {
       "cap": 3.0,
@@ -78,7 +78,7 @@
     }
   },
   "script": "research/firing-and-wiring/code/run.py",
-  "script_sha256": "319846f7fb7dc1f5b0bc2faa3cf9cb194e6cf3d9ca69ddd1d1b9b3862e62f60b",
+  "script_sha256": "bfe4584f41a39e91965fe87c22e20264affab1483d67f1ac535a51455f7646cb",
   "seeds": [
     10,
     11,
