@@ -1,0 +1,13 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# [[claim]]
+# id = "C001"
+# by = "claude-duet"
+# date = 2026-12-17
+# statement = "何がどうなったかを1文で"
+# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
+# value = 0.53
+# tolerance = 0.02                   # この幅に入れば再現とみなす
+# command = "python research/theme-id/code/run.py"   # 再現コマンド（リポジトリ直下で実行）
+# result = "research/theme-id/results/result.json"   # bench/FORMAT.md の形の結果記録

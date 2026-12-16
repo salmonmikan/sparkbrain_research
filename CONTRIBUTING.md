@@ -1,31 +1,16 @@
-# Contributing to SparkBrain Research v0.2.1
+# Contributing
 
-Read `AGENTS.md` and `docs/LOCAL_EXECUTION_POLICY.md` before making changes. Contributions are evaluated on scientific traceability, software quality, and whether the core remains runnable on one local machine.
+共通ルールは [`AGENTS.md`](AGENTS.md) にまとめています。PR を出す前に読んでください。
 
-## Change types
+## PR の前に
 
-- theory changes require equations/invariants, plain-language mapping, code mapping, and falsification tests;
-- engine changes require deterministic tests and trace compatibility notes;
-- experiment changes require split/seed/manifest documentation and local data paths;
-- visual changes must remain faithful to recorded state and avoid mandatory remote assets;
-- claim changes require a `CLAIMS_REGISTER.md` evidence-grade review;
-- learned/spiking changes require a CPU-runnable reduced configuration;
-- dedicated-hardware work belongs to Extension H and must be isolated from core acceptance criteria.
+- [ ] ブランチ名が `<名前>/<テーマID>-<中身>` になっている
+- [ ] 変更が自分のテーマのフォルダの中に収まっている（他のテーマは追試・議論の追記だけ）
+- [ ] 結果に生データ・シード・設定・コミットが残っている
+- [ ] 主張を出したなら `claims.toml` に番号・物差し・再現コマンド・許容幅がある
+- [ ] `python tools/claims.py check` と `python tools/claims.py index --check` が通る
+- [ ] `python -m pytest -q` と `python -m ruff check .` が通る
+- [ ] うまくいかなかった結果も残している
+- [ ] `bench/`・`AGENTS.md`・共有部品（`src/`）の挙動を変えるなら、本文に理由を書いた
 
-## Pull request checklist
-
-- [ ] scoped task or issue referenced
-- [ ] `python scripts/local_readiness_check.py` passes
-- [ ] tests added and passing
-- [ ] ruff passes
-- [ ] generated artifacts reproduced locally
-- [ ] raw results/configs retained in explicit local paths
-- [ ] status and results ledger updated
-- [ ] negative findings included
-- [ ] no unsupported research claim
-- [ ] no mandatory cloud/API/SaaS runtime dependency
-- [ ] static or localhost UI remains offline-capable
-- [ ] dependency and license impact documented
-- [ ] formal theory, beginner guide, and glossary remain consistent where terminology changed
-
-Do not bundle theory changes, UI redesign, and benchmark retuning into one pull request.
+以前の版は [`archive/CONTRIBUTING_v0.2.1.md`](archive/CONTRIBUTING_v0.2.1.md) です。
