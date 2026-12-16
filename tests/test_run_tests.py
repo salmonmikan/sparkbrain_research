@@ -10,9 +10,13 @@ from scripts.run_tests import TIER_SELECTORS, build_command, parse_args
 @pytest.mark.parametrize(
     ("tier", "expected_selector"),
     [
-        ("fast", "not (slow or integration or scientific or reproduction or external)"),
-        ("engineering", "not (scientific or reproduction or external)"),
+        (
+            "fast",
+            "not (slow or integration or scientific or reproduction or external or frozen_source)",
+        ),
+        ("engineering", "not (scientific or reproduction or external or frozen_source)"),
         ("scientific", "scientific and not reproduction"),
+        ("frozen", "frozen_source"),
     ],
 )
 def test_non_release_tiers_have_the_documented_marker_selector(
