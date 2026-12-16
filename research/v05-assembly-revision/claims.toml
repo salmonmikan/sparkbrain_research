@@ -1,0 +1,119 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# どれも合成の A/B/C 流れ（10系列、メタseed 20261216、系列0は #171 の幾何）。
+# 流れ: A32 → (AA: A64 ／ B32 → A32 → ABAB: B32 ／ ABAC: C32)。各行は 予測 → 記録 → 正解受領。
+# 設定: 分岐は2回連続の外れ、最近重視は読出しの減衰 0.8、上限は各ユニットの正の入力重みの和を初期値以下に保つ。
+# 実行は決定的。許容幅は「主張の言葉が変わらない範囲」で決めました。
+# C001〜C006 は #203 のブランチの評価（main fd4f87a での再実行）を今の main で回し直して確かめたもの。
+# C007〜C010 は事前メモ notes/plan_cap_factorial_20261217.md の新しい2腕。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-17
+statement = "分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16）"
+metric = "late_a_mean_split_recency_cap"
+value = 15.3
+tolerance = 0.5
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-17
+statement = "復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない）"
+metric = "late_a_same_series_as_cap_split_recency_cap"
+value = 10.0
+tolerance = 0.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-17
+statement = "上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない"
+metric = "late_a_mean_split_recency"
+value = 13.4
+tolerance = 0.5
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-17
+statement = "上限に分岐＋最近重視を足すと、新しい学習（B32・C32・戻りB の正答）が上限だけの腕より平均で約4.2行ふえる（上限 23.3/22.3/24.6 → 27.3/27.3/28.1）"
+metric = "new_learning_gain_over_cap_split_recency_cap"
+value = 4.1667
+tolerance = 1.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-17
+statement = "分岐＋最近重視＋上限では、復帰したAの最初の行（正解を受け取る前）で正答する系列が10系列中7あり、基準の5より多い（H は0）"
+metric = "first_row_series_split_recency_cap"
+value = 7.0
+tolerance = 1.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-17
+statement = "今の main で回し直した既存7腕×10系列の指標は、#203 に残る系列ごとの要約と2100個すべて一致する（食い違い0）"
+metric = "reference_203_mismatches"
+value = 0.0
+tolerance = 0.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-17
+statement = "上限に最近重視だけを足すと、分岐＋最近重視＋上限が取り戻す新しい学習の約96%を取り戻す"
+metric = "new_learning_share_recency_cap"
+value = 0.96
+tolerance = 0.15
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-17
+statement = "上限に分岐だけを足すと、分岐＋最近重視＋上限が取り戻す新しい学習の約98%を取り戻す（どちらか一方で足りる）"
+metric = "new_learning_share_split_cap"
+value = 0.984
+tolerance = 0.15
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-17
+statement = "最近重視＋上限では、復帰したAの最初の行で正答する系列は5で、上限だけの6より1つ少ない（最近重視は最初の行の保持を少し削る）"
+metric = "first_row_series_recency_cap"
+value = 5.0
+tolerance = 0.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-17
+statement = "分岐＋上限では、復帰したAの最初の行で正答する系列は7で、分岐＋最近重視＋上限と同じ（上限だけより1つ多い）"
+metric = "first_row_series_split_cap"
+value = 7.0
+tolerance = 0.0
+command = "python research/v05-assembly-revision/code/run.py --out {out}"
+result = "research/v05-assembly-revision/results/main/result.json"

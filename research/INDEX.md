@@ -9,7 +9,7 @@
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
+| [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
 
@@ -35,3 +35,13 @@
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
+| v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
+| v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
+| v05-assembly-revision/C004 | 上限に分岐＋最近重視を足すと、新しい学習（B32・C32・戻りB の正答）が上限だけの腕より平均で約4.2行ふえる（上限 23.3/22.3/24.6 → 27.3/27.3/28.1） | claude-duet | new_learning_gain_over_cap_split_recency_cap=4.1667±1 | 提案 | — |
+| v05-assembly-revision/C005 | 分岐＋最近重視＋上限では、復帰したAの最初の行（正解を受け取る前）で正答する系列が10系列中7あり、基準の5より多い（H は0） | claude-duet | first_row_series_split_recency_cap=7±1 | 提案 | — |
+| v05-assembly-revision/C006 | 今の main で回し直した既存7腕×10系列の指標は、#203 に残る系列ごとの要約と2100個すべて一致する（食い違い0） | claude-duet | reference_203_mismatches=0±0 | 提案 | — |
+| v05-assembly-revision/C007 | 上限に最近重視だけを足すと、分岐＋最近重視＋上限が取り戻す新しい学習の約96%を取り戻す | claude-duet | new_learning_share_recency_cap=0.96±0.15 | 提案 | — |
+| v05-assembly-revision/C008 | 上限に分岐だけを足すと、分岐＋最近重視＋上限が取り戻す新しい学習の約98%を取り戻す（どちらか一方で足りる） | claude-duet | new_learning_share_split_cap=0.984±0.15 | 提案 | — |
+| v05-assembly-revision/C009 | 最近重視＋上限では、復帰したAの最初の行で正答する系列は5で、上限だけの6より1つ少ない（最近重視は最初の行の保持を少し削る） | claude-duet | first_row_series_recency_cap=5±0 | 提案 | — |
+| v05-assembly-revision/C010 | 分岐＋上限では、復帰したAの最初の行で正答する系列は7で、分岐＋最近重視＋上限と同じ（上限だけより1つ多い） | claude-duet | first_row_series_split_cap=7±0 | 提案 | — |

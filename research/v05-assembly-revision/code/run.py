@@ -11,9 +11,10 @@ What it does (plan: ``research/v05-assembly-revision/notes/plan_cap_factorial_20
   per-series summaries in ``results/reference_203/``), ``manifest.json`` and ``result.json``
   in the ``sparkbrain-result/1`` form (bench/FORMAT.md).
 
-    python research/v05-assembly-revision/code/run.py --out research/v05-assembly-revision/results/main
+    python research/v05-assembly-revision/code/run.py \
+        --out research/v05-assembly-revision/results/main
 
-The full run takes about 3 CPU-hours (about 50 minutes on 4 workers).
+The full run takes about 110 CPU-minutes (about 30 minutes on 4 workers).
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ CODE = Path(__file__).resolve().parent
 ROOT = CODE.parents[2]
 THEME = "v05-assembly-revision"
 COMMAND = "python research/v05-assembly-revision/code/run.py --out {out}"
+JST = dt.timezone(dt.timedelta(hours=9))
 REFERENCE = ROOT / "research" / THEME / "results" / "reference_203"
 
 SERIES = tuple(range(10))
@@ -204,7 +206,9 @@ def factorial(agg: dict[str, Any]) -> dict[str, Any]:
     same_late = {
         arm: sum(
             a == c
-            for a, c in zip(agg[arm]["late_a_by_series"], agg["cap"]["late_a_by_series"], strict=True)
+            for a, c in zip(
+                agg[arm]["late_a_by_series"], agg["cap"]["late_a_by_series"], strict=True
+            )
         )
         for arm in ("recency+cap", "split+cap", "split+recency+cap")
     }
@@ -225,7 +229,9 @@ def reference_check(jobs: list[dict[str, Any]]) -> dict[str, Any]:
         arm, i = job["arm"], job["series"]
         if arm in ("base", "cap", "H"):
             path = REFERENCE / "weight_gate" / f"series-{i:02d}-summary.json"
-            ref = json.loads(path.read_text(encoding="utf-8"))["metrics"].get(arm) if path.exists() else None
+            ref = None
+            if path.exists():
+                ref = json.loads(path.read_text(encoding="utf-8"))["metrics"].get(arm)
         else:
             path = REFERENCE / "revision_rerun" / f"{arm}-series-{i:02d}-summary.json"
             ref = json.loads(path.read_text(encoding="utf-8"))["metrics"] if path.exists() else None
@@ -238,7 +244,14 @@ def reference_check(jobs: list[dict[str, Any]]) -> dict[str, Any]:
                 got, want = job["runner_metrics"][phase].get(key), ref[phase].get(key)
                 if got != want:
                     mismatches.append(
-                        {"arm": arm, "series": i, "phase": phase, "key": key, "now": got, "203": want}
+                        {
+                            "arm": arm,
+                            "series": i,
+                            "phase": phase,
+                            "key": key,
+                            "now": got,
+                            "203": want,
+                        }
                     )
     return {"checked_values": checked, "mismatches": mismatches, "not_in_203": missing}
 
@@ -320,9 +333,7 @@ def main() -> None:
     splits = {}
     for job in done:
         splits.setdefault(job["arm"], {})[job["series"]] = job["splits_main_line"]
-    complete = all(
-        len(table.get(arm, {}).get("A_return", {})) == len(SERIES) for arm in ARMS
-    )
+    complete = all(len(table.get(arm, {}).get("A_return", {})) == len(SERIES) for arm in ARMS)
     agg = aggregate(table, splits) if complete else {}
     fac = factorial(agg) if complete else {}
     ref = reference_check(done)
@@ -374,7 +385,7 @@ def main() -> None:
         },
         "metrics": metrics_for_result(agg, fac, ref),
         "raw": [raw_ref],
-        "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds"),
+        "created": dt.datetime.now(JST).isoformat(timespec="seconds"),
     }
     (out / "result.json").write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps({"factorial": fac, "reference_mismatches": len(ref["mismatches"])}, indent=1))
