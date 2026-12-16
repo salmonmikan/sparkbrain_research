@@ -71,10 +71,13 @@
 from sparkbrain.engine import SparkBrain
 brain = SparkBrain(config, stability_clock="evidence_competition")   # 旧エンジン
 
-from sparkbrain.v03_seed.coalition import C14_EVIDENCE_MODE, LEGACY_EVIDENCE_MODE
-loop.process(sample, gate_mode=LEGACY_EVIDENCE_MODE)                 # v0.3 process 経路
-loop.settle(now=t, object_key=k, gate_mode=C14_EVIDENCE_MODE)         # C14 settle 経路
-gate.evaluate(activations, ledger, now=t, mode=C14_EVIDENCE_MODE)     # ゲートを直接
+# v0.3: 証拠モードのゲートを差し込む（2026-12-17 にサブクラスへ移した）
+from sparkbrain.v03_seed.coalition import CoalitionGateConfig
+from sparkbrain.v03_seed.evidence_gate import C14_EVIDENCE_MODE, EvidenceStabilityCoalitionGate
+gate = EvidenceStabilityCoalitionGate(CoalitionGateConfig(ignition_threshold=1.2))
+loop = V03ReferenceLoop(interpreter, coalition_gate=gate)            # process / settle の既定モードが証拠モードになる
+controller = RevisionController(gate=EvidenceStabilityCoalitionGate())  # C15 経路
+gate.evaluate(activations, ledger, now=t, mode=C14_EVIDENCE_MODE)     # ゲートを直接、モード名で
 ```
 
 Assembly の証拠を判断エンジンに渡すときに証拠モードを使うと、次のことが保証される。

@@ -9,7 +9,7 @@
     - 同じ `competition_group` の仮説 Spark から、負の強さの抑制が届いたとき
 - `src/sparkbrain/validation.py`: 状態に任意項目 `stability_clock` と `stability_credited` を許す。これらは、既定以外のクロックのときだけ書き出す。
 - `schemas/state-v0.2.schema.json`: 上の2つの任意項目を追加した。
-- `src/sparkbrain/v03_seed/coalition.py`、`loop.py`: 任意のゲートモード `legacy_evidence_v1` と `c14_evidence_v1` を追加し、`process` と `settle` から選べるようにした。既定のモードは変えていない。
+- `src/sparkbrain/v03_seed/evidence_gate.py`（新規）: 証拠モード `legacy_evidence_v1` と `c14_evidence_v1` を持つ `CoalitionGate` のサブクラス `EvidenceStabilityCoalitionGate`。2026-12-17 に、`coalition.py` と `loop.py` への変更をこのサブクラスに移し、両ファイルを main と同じに戻した（G0 実行オブジェクトが束縛するクラスを変えないため。`stability_clock_refreeze_plan_20261217.md`）。
 
 既定の動作は変わっていない。変更前の engine と比べて、#166 の格子 1,080 セルと SwitchWorld（seed 3000〜3079）の出力がバイト単位で一致した。既定の checkpoint には新しい項目が入らない（`tests/test_stability_clock.py`）。C14 と C15 の既存テスト 84 件も通った。
 
