@@ -83,8 +83,22 @@ def boosted_runner(condition: str, seed: int, chosen: dict) -> reverb.Runner:
     runner = reverb.Runner(reverb.Physics(**PROTOCOL["base_physics"]), noise_seed=seed)
     if condition == "baseline":
         return runner
-    if condition == "selective":
-        keys = list(chosen["forward"]) + list(chosen["backward"])
+    if condition in ("selective", "selective_loop"):
+        keys = [tuple(k) for k in list(chosen["forward"]) + list(chosen["backward"])]
+        if condition == "selective_loop":
+            reverse = [(b, a) for a, b in keys]
+            keys += [
+                k
+                for k in reverse
+                if k in runner.field.connections
+                and runner.field.connections[k].weight > 0
+                and k not in keys
+            ]
+    elif condition == "random_loop":
+        n = loop_edge_count(runner, chosen)
+        positive = sorted(k for k, e in runner.field.connections.items() if e.weight > 0)
+        rng = np.random.default_rng(seed + 900)
+        keys = [positive[i] for i in rng.choice(len(positive), size=n, replace=False)]
     else:
         positive = sorted(k for k, e in runner.field.connections.items() if e.weight > 0)
         rng = np.random.default_rng(seed + 900)
@@ -93,6 +107,18 @@ def boosted_runner(condition: str, seed: int, chosen: dict) -> reverb.Runner:
     for key in keys:
         runner.field.connections[tuple(key)].weight *= PROTOCOL["boost"]
     return runner
+
+
+def loop_edge_count(runner: reverb.Runner, chosen: dict) -> int:
+    keys = [tuple(k) for k in list(chosen["forward"]) + list(chosen["backward"])]
+    extra = {
+        (b, a)
+        for a, b in keys
+        if (b, a) in runner.field.connections
+        and runner.field.connections[(b, a)].weight > 0
+        and (b, a) not in keys
+    }
+    return len(keys) + len(extra)
 
 
 def simulate(condition: str, seed: int, chosen: dict) -> dict:
@@ -187,9 +213,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="*", default=PROTOCOL["seeds"])
     parser.add_argument(
+        "--loop",
+        action="store_true",
+        help="follow-up: also boost the reverse edges (closed loops) vs equal-count random",
+    )
+    parser.add_argument(
         "--output", type=Path, default=ROOT / "artifacts/exploratory/direction_selective_carrier"
     )
     args = parser.parse_args()
+    if args.loop:
+        PROTOCOL["conditions"] = ["selective_loop", "random_loop"]
+        PROTOCOL["primary"] = ["gap_30_100", "selective_loop", "random_loop"]
+        args.output = args.output.parent / (args.output.name + "_loop")
     chosen = imprint_edges()
     jobs = [(c, s, chosen) for c in PROTOCOL["conditions"] for s in args.seeds]
     results = {}
@@ -226,7 +261,9 @@ def main() -> None:
         "protocol": PROTOCOL,
         "imprinted_edges": {k: [list(e) for e in v] for k, v in chosen.items()},
         "primary": compare(results, args.seeds, seg, a, b),
-        "secondary_vs_baseline": compare(results, args.seeds, seg, a, "baseline"),
+        "secondary_vs_baseline": compare(results, args.seeds, seg, a, "baseline")
+        if "baseline" in PROTOCOL["conditions"]
+        else None,
         "means": means,
         "raw_hist_lin_engine_accuracy": raw_engine,
         "per_seed": results,
