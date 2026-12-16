@@ -40,3 +40,13 @@ def test_parser_accepts_a_tier_and_forwards_pytest_arguments() -> None:
     parsed = parse_args(["fast", "--maxfail=1"])
     assert parsed.tier == "fast"
     assert parsed.pytest_args == ["--maxfail=1"]
+
+
+def test_frozen_source_runner_selects_listed_tests_by_name() -> None:
+    from scripts.run_frozen_source import HARNESS_ROOT, build_command, frozen_source_nodeids
+
+    nodeids = frozen_source_nodeids(HARNESS_ROOT / "tests" / "conftest.py")
+    command = build_command(HARNESS_ROOT, nodeids)
+    assert "tests/test_g0_v3_environment.py" in command
+    assert "test_source_contract_is_unchanged_and_verifies" in command[-1]
+    assert "addopts=-q -p no:cacheprovider --assert=plain" in command

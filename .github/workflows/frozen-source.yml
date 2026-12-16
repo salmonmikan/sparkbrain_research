@@ -3,6 +3,8 @@ name: frozen-source contracts
 # On-demand check of the old G0/M1 source contracts and pinned exploratory runtimes.
 # These compare src/sparkbrain bytes with frozen inventories, so they are expected to fail
 # once src has moved on; run them against the commit you want to verify (issue #209).
+# The test list comes from this workflow's own checkout, so a target older than the
+# frozen_source marker is still checked by test name.
 on:
   workflow_dispatch:
     inputs:
@@ -19,15 +21,23 @@ jobs:
   frozen-source:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out harness
+        uses: actions/checkout@v4
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out target
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+          path: target
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-      - name: Install
+      - name: Install target
+        working-directory: target
         run: python -m pip install -e ".[dev,learned,spiking]"
       - name: Frozen-source contracts
-        run: python -m pytest -q -n auto -m frozen_source
+        run: python harness/scripts/run_frozen_source.py target
