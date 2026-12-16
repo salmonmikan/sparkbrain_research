@@ -6,8 +6,8 @@ the complete runtime inventories and to the M1-path allocation-type inventory
 (allocation_type_sources, import_enum_initializations, excluded_constructor_types,
 computed exactly as scripts/verify_m1_path_source.py does), then propagates
 every changed digest (file SHA-256 and G0 execution-object digests) through the
-tracked files that bind them, until a fixed point. Historical prose (*.md) and the
-published-baseline snapshot are not rewritten. Writes a mapping report as JSON.
+current frozen contracts that bind them (BINDING_DIRS/BINDING_FILES only), until a
+fixed point. Historical records are never rewritten. Writes a mapping report as JSON.
 
 Usage: python -B scripts/refreeze_runtime_inventory_20261216.py <base-commit> <report.json> [reason]
 Run it from a checkout with LF line endings (git -c core.autocrlf=false), because
@@ -33,8 +33,19 @@ INVENTORIES = (
 )
 SIZE_SITES = (("scripts/g0_execution_objects.py",
                re.compile(r'("runtime_sources_sha256", "src/sparkbrain", "\.py", )(\d+)\)')),)
-EXCLUDED_SUFFIXES = (".md",)
-EXCLUDED = {"scripts/g0_prelaunch/published_baseline_inventory.json"}
+# Only the current frozen contracts and their verifiers are rewritten. Historical
+# records (older freezes, manifests, *.md, the published-baseline snapshot) are never
+# touched even if they quote a superseded digest; such files are listed in the report.
+BINDING_DIRS = (
+    "artifacts/research/assembly_m1_g0_v2_20261002/",
+    "artifacts/research/assembly_m1_g0_v3_20261003/",
+    "artifacts/research/assembly_m1_path_v1_20261002/",
+)
+BINDING_FILES = {
+    "scripts/g0_execution_objects.py",
+    "scripts/verify_m1_path_source.py",
+    "tests/test_g0_v3_environment.py",
+}
 
 
 def sha(data: bytes) -> str:
@@ -94,11 +105,10 @@ def object_digests() -> dict[str, str]:
 def main() -> None:
     base, report_path = sys.argv[1], Path(sys.argv[2])
     reason = sys.argv[3] if len(sys.argv) > 3 else "src addition"
+    all_tracked = git("ls-files").decode().splitlines()
     tracked = [
-        p for p in git("ls-files").decode().splitlines()
-        if not p.endswith(EXCLUDED_SUFFIXES)
-        and p not in EXCLUDED
-        and p.startswith(("artifacts/", "scripts/", "tests/"))
+        p for p in all_tracked
+        if (p in BINDING_FILES or p.startswith(BINDING_DIRS)) and not p.endswith(".md")
     ]
     old_objects = object_digests()
     inventory = runtime_inventory()
@@ -164,6 +174,16 @@ def main() -> None:
                 changed.add(rel)
         if not grew:
             break
+    untouched = []
+    for rel in all_tracked:
+        if rel in tracked:
+            continue
+        try:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
+            continue
+        if any(digest in text for digest in stale):
+            untouched.append(rel)
     mapping = {
         key: {"old": values[0], "new": values[-1]}
         for key, values in sorted(history.items())
@@ -175,6 +195,7 @@ def main() -> None:
         "runtime_source_count": len(inventory),
         "digest_mapping_old_to_new": mapping,
         "changed_files": sorted(changed),
+        "not_rewritten_files_quoting_old_digests": untouched,
     }
     report_text = json.dumps(report, indent=2, sort_keys=True) + "\n"
     report_path.write_text(report_text, encoding="utf-8", newline="\n")

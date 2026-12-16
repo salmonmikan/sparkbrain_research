@@ -77,6 +77,10 @@
       "old": "a081248055e8e4547d995746893ef33905782e40001ceda45e37275cf68551a8"
     }
   },
+  "not_rewritten_files_quoting_old_digests": [
+    "docs/research/assembly_m1_g0_v3_proposal_20261003.md",
+    "scripts/g0_prelaunch/published_baseline_inventory.json"
+  ],
   "reason": "#205 adds src/sparkbrain/v05/revision.py (opt-in Assembly revision); runtime inventories 157->158 and its 5 classes added to the M1 allocation-type inventory",
   "runtime_source_count": 158
 }

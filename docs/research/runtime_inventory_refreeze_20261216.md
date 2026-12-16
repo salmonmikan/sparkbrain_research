@@ -3,7 +3,7 @@
 - **理由。** #205 が `src/sparkbrain/v05/revision.py`（既定無効のAssembly改訂機能）を追加した。G0 v2/v3 と M1 経路の凍結契約は `src/sparkbrain` 配下の全 `.py` を固定しているため、一覧に1件を加えて（157→158）再凍結した。M1 経路の契約は、ソースにある全クラスの一覧（`allocation_type_sources`、`import_enum_initializations`、`excluded_constructor_types`）も固定しているため、`revision.py` の5クラスもそこへ加えた（280→285）。他の実行時ソースの内容は変わっていない。
 - **承認。** オーナー（Orca経由、2026-12-16）。2026-12-16 の初版はオーナーが手元で実行した。初版は allocation型の一覧を更新しておらず M1 のテストが1件落ちたため、2026-12-17 にツールを直して再実行した。
 - **旧固定の再現。** 再凍結前のファイルは main のコミット `3a6ef2f1a02deb01a32f1b217ff8c3212032c529`（#213 マージ後）にある。`git show 3a6ef2f1:<path>` で取り出せる。凍結対象のファイルは #202 マージ後の `0e640d82` から #213 まで変わっていない。
-- **方法。** 3つの一覧JSON（M1の source_contract と three_observation_call_plan、G0 v2/v3 共有の source_contract）に新しいファイルを加え、M1 の source_contract では allocation型の一覧も `scripts/verify_m1_path_source.py` と同じ規則で作り直した。そのうえで、変わったファイルのSHA-256と、G0 v2/v3 実行オブジェクトのダイジェストを、それを固定する追跡ファイル（artifacts・scripts・tests）へ、変化がなくなるまで置き換えた。過去の経緯を書いた `*.md` と、公開時点の一覧 `scripts/g0_prelaunch/published_baseline_inventory.json` は書き換えていない。
+- **方法。** 3つの一覧JSON（M1の source_contract と three_observation_call_plan、G0 v2/v3 共有の source_contract）に新しいファイルを加え、M1 の source_contract では allocation型の一覧も `scripts/verify_m1_path_source.py` と同じ規則で作り直した。そのうえで、変わったファイルのSHA-256と、G0 v2/v3 実行オブジェクトのダイジェストを、現行の凍結契約（`artifacts/research/assembly_m1_g0_v2_20261002/`、`assembly_m1_g0_v3_20261003/`、`assembly_m1_path_v1_20261002/` と、`scripts/g0_execution_objects.py`、`scripts/verify_m1_path_source.py`、`tests/test_g0_v3_environment.py`）の中だけで、変化がなくなるまで置き換えた。置換先はツールの `BINDING_DIRS`／`BINDING_FILES` に明示してあり、過去の記録（以前の freeze・manifest、`*.md`、公開時点の一覧 `scripts/g0_prelaunch/published_baseline_inventory.json`）は旧ダイジェストを含んでいても書き換えない。そうしたファイルは report の `not_rewritten_files_quoting_old_digests` に出る（今回は上記の公開時点一覧と `docs/research/assembly_m1_g0_v3_proposal_20261003.md` の2件）。m1-outcome-identity、g0_v1、#212 の manifest などは旧ダイジェストを含まず、変わっていない。
 - **再現性の確認。** #205 の再凍結前の状態（main ＋ #205 の src・テストのコミット）に、ツールを main を基点として1回実行した結果は、コミットした再凍結とバイト単位で一致した。
 
 ## 他のPRが src を追加したときの再凍結手順
@@ -16,7 +16,7 @@
 3. その作業ツリーで、main を基点に実行する（依存パッケージは不要、標準ライブラリだけで動く）。
    `PYTHONPATH="$PWD/src;$PWD" python -B scripts/refreeze_runtime_inventory_20261216.py <mainのSHA> <report.json> "<理由>"`
    （Linux/macOS では `PYTHONPATH="$PWD/src:$PWD"`）
-4. 出力の `added` に、追加した src ファイルとそのクラスだけが出ていることを確かめる。
+4. 出力の `added` に、追加した src ファイルとそのクラスだけが出ていることを確かめる。report の `changed_files` が現行の凍結契約だけであること、`not_rewritten_files_quoting_old_digests` に新しく現行契約が混じっていないこと（混じっていたら `BINDING_DIRS`／`BINDING_FILES` の追加を相談）を確かめる。
 5. 確認: `python -B -c "from scripts.verify_m1_path_source import verify; print(verify()['status'])"` が `SOURCE_ONLY_CANDIDATE_VERIFIED_NATIVE_BLOCKED` を返し、`pytest -q` が通ること。
 6. 変わったファイルと report をコミットする。対応表を残すなら、この文書と同じ形で `docs/research/` に置く。
 
