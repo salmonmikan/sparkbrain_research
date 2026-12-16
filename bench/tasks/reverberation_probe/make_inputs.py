@@ -6,7 +6,7 @@ Writes ``inputs/<variant>/`` for the three proposed variants (README の案1〜3
 
 * ``afterglow``  案1 余韻だけ: one stroke, then 1000 ms with no input.
 * ``cut_in``     案2 割り込み: one stroke, 300 ms with no input, then a probe stroke.
-* ``stream``     案3 流れ: 24 strokes in a row, 300 ms apart, in a fixed random order.
+* ``stream``     案3 流れ: 24 strokes in a row, 300 ms apart, in a random order per seed.
 
 Every episode starts from a fresh engine and has 3000 ms of no input first, so the
 engine can settle.  Each stimulus episode has a control episode with the same
@@ -47,22 +47,14 @@ def stroke(direction: str, start_ms: float) -> list[dict]:
     ]
 
 
-def stream_order() -> list[str]:
-    """A fixed order in which every (stroke k, stroke k-1) and (stroke k, stroke k-2)
-    pair of directions appears at least 3 times."""
-    rng = random.Random(STREAM_ORDER_SEED)
-    while True:
-        order = [rng.choice(("forward", "backward")) for _ in range(STREAM_LENGTH)]
-        ok = True
-        for lag in (1, 2):
-            counts: dict[tuple[str, str], int] = {}
-            for k in range(lag, STREAM_LENGTH):
-                key = (order[k], order[k - lag])
-                counts[key] = counts.get(key, 0) + 1
-            if len(counts) < 4 or min(counts.values()) < 3:
-                ok = False
-        if ok:
-            return order
+def stream_order(seed: int) -> list[str]:
+    """A different shuffled order for every seed, with as many forward as backward
+    strokes.  Orders differ across seeds so that a response that only follows the clock
+    (stroke slot k) cannot pass for remembering earlier strokes when one seed is left out
+    (Codex review on #225)."""
+    order = ["forward", "backward"] * (STREAM_LENGTH // 2)
+    random.Random(STREAM_ORDER_SEED * 1000 + seed).shuffle(order)
+    return order
 
 
 def build(variant: str) -> tuple[list[dict], list[dict]]:
@@ -121,12 +113,12 @@ def build(variant: str) -> tuple[list[dict], list[dict]]:
                     probe="backward",
                 )
     elif variant == "stream":
-        order = stream_order()
         period = STROKE_MS + GAP_MS
         starts = [WARM_MS + k * period for k in range(STREAM_LENGTH)]
         duration = starts[-1] + period
         strokes = [[s, s + STROKE_MS] for s in starts]
         for seed in SEEDS:
+            order = stream_order(seed)
             ev = [e for k, s in enumerate(starts) for e in stroke(order[k], s)]
             add(
                 "sequence",

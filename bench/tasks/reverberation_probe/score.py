@@ -174,9 +174,12 @@ def score(inputs: Path, spikes_path: Path) -> dict[str, float]:
                 news.append(b)
                 after_s.append((e["seed"], None, order[k], excess(s, c, n, t1 + GRACE_MS, nxt)))
                 resp = excess(s, c, n, t0, t1 + RESP_MS)
+                # compare only responses whose more recent strokes went the same way, so
+                # the decoder cannot use strokes k .. k-lag+1 in place of stroke k-lag
                 for lag in (1, 2):
                     if k >= lag:
-                        lag_s[lag].append((e["seed"], order[k], order[k - lag], resp))
+                        group = tuple(order[k - lag + 1 : k + 1])
+                        lag_s[lag].append((e["seed"], group, order[k - lag], resp))
         metrics.update(
             lifetime_ms=median(lifetimes),
             spread_after_fraction=sum(extras) / len(extras),
