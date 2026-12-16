@@ -5,7 +5,7 @@
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
+| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 12件（確認0・反証0） | 2026-12-17 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
@@ -15,6 +15,18 @@
 
 | ID | 主張 | 出した人 | 値 | 状態 | 追試 |
 |---|---|---|---|---|---|
+| ignition-stability/C001 | 現行のエンジン（安定度を評価の回数で数える）では、#166 の凍結した格子で、パディングが初回点火を引き起こすセルが 24 個ある（#166 の過敏さ） | claude-duet | current_grid166_p1=24±0 | 提案 | — |
+| ignition-stability/C002 | 安定度を同じ競合群からの抑制と新しい外部証拠だけで数える F3b では、同じ格子でパディングが引き起こす初回点火が 0 になる | claude-duet | f3b_grid166_p1=0±0 | 提案 | — |
+| ignition-stability/C003 | F3b でも、#212 の保存データ（240 セル）を証拠のない再評価のプローブ 4 種で再生すると、判断が変わるセルが残る（最大 7 セル。現行は pure1 で 52 セル） | claude-duet | f3b_probe212_cells_changed_max=7±3 | 提案 | — |
+| ignition-stability/C004 | F3f（首位交代・発火・同じ仮説の再点火も新しい証拠で制御）では、#212 の再生でプローブ 4 種を足しても、判断が変わるエピソードは 0 | claude-duet | f3f_probe212_episodes_changed_all_probes=0±0 | 提案 | — |
+| ignition-stability/C005 | F3f では、#212 の再生でプローブ 4 種を足しても、点火の数は 1 つも増減しない（4 種の増減の絶対値の合計が 0） | claude-duet | f3f_probe212_abs_ignition_delta_all_probes=0±0 | 提案 | — |
+| ignition-stability/C006 | F3f では、#210 の履歴依存課題の保存データ（legacy エンジン、288 セル）をプローブ 4 種で再生しても、判断が変わるエピソードは 0（F3b は最大 40 セルで変わる） | claude-duet | f3f_probe210_episodes_changed_all_probes=0±0 | 提案 | — |
+| ignition-stability/C007 | F3f でも、#166 の格子でパディングが引き起こす初回点火は 0（F3b の効果は保たれる） | claude-duet | f3f_grid166_p1=0±0 | 提案 | — |
+| ignition-stability/C008 | SwitchWorld（seed 4000〜4079、30 ステップ）で、F3f の正答率は現行より約 0.012 低い（事前に決めた許容 −0.02 の内側） | claude-duet | f3f_switchworld4000_accuracy_diff=-0.012083±0.006 | 提案 | — |
+| ignition-stability/C009 | 新しい seed（SwitchWorld 6000〜6399、400 エピソード）でも、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.016〜−0.008。#219 の −0.012 とほぼ同じで、許容 −0.02 の内側） | claude-duet | f3f_switchworld6000_accuracy_diff=-0.011583±0.006 | 提案 | — |
+| ignition-stability/C010 | src の評価器の 6 世界（seed 6000〜6099）で、F3f と現行の正答率の差は、いちばん悪い delayed_evidence_world でも約 −0.017（許容 −0.02 の内側） | claude-duet | f3f_worlds_accuracy_diff_min=-0.016667±0.006 | 提案 | — |
+| ignition-stability/C011 | SwitchWorld（seed 6000〜6399）で、F3f の作業空間からの放送の数は現行の約 0.84 倍（同じ仮説の再点火がなくなった分、下流に届く放送が約 16% 減る） | claude-duet | f3f_broadcasts_ratio_vs_current=0.841167±0.03 | 提案 | — |
+| ignition-stability/C012 | src の評価器の multi_object_world（seed 6000〜6099）では、現行・F3b・F3f のどれも物体 a の予測を 1 度も出さない。そのため、作業空間を読むこの課題では F3f の影響を測れない | claude-duet | multi_object_world_decided_steps_all_candidates=0±0 | 提案 | — |
 | reverberation/C001 | 興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない） | claude-duet | lifetime_ms_g30_inh4=210±100 | 提案 | — |
 | reverberation/C002 | 興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms | claude-duet | lifetime_ms_g35_inh4=85±60 | 提案 | — |
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |
