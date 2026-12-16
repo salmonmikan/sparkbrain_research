@@ -1,0 +1,96 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# C001〜C008 は #219（F3d〜F3f、開発・探索）の実行を、生データ（セル・エピソードごと）から数え直したもの。
+# 値は results/f3d_dev/ の raw_rows.jsonl.gz と raw_210.jsonl.gz から code/run.py が計算した（summary.json は使っていない）。
+# 2026-12-17 に Linux / CPython 3.13 で流し直し、summary.json と probe_210.json がバイト一致した（sha256 は notes の通り）。
+# エンジンは乱数を使わない決まった計算なので、数え上げの主張（C001〜C007）は許容幅 0 か小さな幅にしている。
+# どれも開発・探索の段階の数字で、事前に固定した確認実験ではない。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-17
+statement = "現行のエンジン（安定度を評価の回数で数える）では、#166 の凍結した格子で、パディングが初回点火を引き起こすセルが 24 個ある（#166 の過敏さ）"
+metric = "current_grid166_p1"
+value = 24.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-17
+statement = "安定度を同じ競合群からの抑制と新しい外部証拠だけで数える F3b では、同じ格子でパディングが引き起こす初回点火が 0 になる"
+metric = "f3b_grid166_p1"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-17
+statement = "F3b でも、#212 の保存データ（240 セル）を証拠のない再評価のプローブ 4 種で再生すると、判断が変わるセルが残る（最大 7 セル。現行は pure1 で 52 セル）"
+metric = "f3b_probe212_cells_changed_max"
+value = 7.0
+tolerance = 3.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-17
+statement = "F3f（首位交代・発火・同じ仮説の再点火も新しい証拠で制御）では、#212 の再生でプローブ 4 種を足しても、判断が変わるエピソードは 0"
+metric = "f3f_probe212_episodes_changed_all_probes"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-17
+statement = "F3f では、#212 の再生でプローブ 4 種を足しても、点火の数は 1 つも増減しない（4 種の増減の絶対値の合計が 0）"
+metric = "f3f_probe212_abs_ignition_delta_all_probes"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-17
+statement = "F3f では、#210 の履歴依存課題の保存データ（legacy エンジン、288 セル）をプローブ 4 種で再生しても、判断が変わるエピソードは 0（F3b は最大 40 セルで変わる）"
+metric = "f3f_probe210_episodes_changed_all_probes"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-17
+statement = "F3f でも、#166 の格子でパディングが引き起こす初回点火は 0（F3b の効果は保たれる）"
+metric = "f3f_grid166_p1"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-17
+statement = "SwitchWorld（seed 4000〜4079、30 ステップ）で、F3f の正答率は現行より約 0.012 低い（事前に決めた許容 −0.02 の内側）"
+metric = "f3f_switchworld4000_accuracy_diff"
+value = -0.012083
+tolerance = 0.006
+command = "python research/ignition-stability/code/run.py --out {out}"
+result = "research/ignition-stability/results/f3d_dev/result.json"
