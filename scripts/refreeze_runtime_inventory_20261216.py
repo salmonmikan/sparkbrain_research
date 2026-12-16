@@ -1,19 +1,26 @@
 """Re-freeze the G0 v2/v3 and M1-path runtime source inventories after a src addition.
 
-One-off maintenance tool (2026-12-16, for #205: src/sparkbrain/v05/revision.py).
-It adds the new runtime source to the complete runtime inventories, then propagates
+Maintenance tool, first used 2026-12-16 for #205 (src/sparkbrain/v05/revision.py).
+It adds new runtime sources (additions only; existing src files must be unchanged) to
+the complete runtime inventories and to the M1-path allocation-type inventory
+(allocation_type_sources, import_enum_initializations, excluded_constructor_types,
+computed exactly as scripts/verify_m1_path_source.py does), then propagates
 every changed digest (file SHA-256 and G0 execution-object digests) through the
 tracked files that bind them, until a fixed point. Historical prose (*.md) and the
 published-baseline snapshot are not rewritten. Writes a mapping report as JSON.
 
-Usage: python -B scripts/refreeze_runtime_inventory_20261216.py <base-commit> <report.json>
+Usage: python -B scripts/refreeze_runtime_inventory_20261216.py <base-commit> <report.json> [reason]
+Run it from a checkout with LF line endings (git -c core.autocrlf=false), because
+the frozen digests are of LF bytes. See docs/research/runtime_inventory_refreeze_20261216.md.
 """
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,7 +31,8 @@ INVENTORIES = (
     "artifacts/research/assembly_m1_path_v1_20261002/source_contract.json",
     "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json",
 )
-SIZE_SITES = (("scripts/g0_execution_objects.py", '"src/sparkbrain", ".py", 157)'),)
+SIZE_SITES = (("scripts/g0_execution_objects.py",
+               re.compile(r'("runtime_sources_sha256", "src/sparkbrain", "\.py", )(\d+)\)')),)
 EXCLUDED_SUFFIXES = (".md",)
 EXCLUDED = {"scripts/g0_prelaunch/published_baseline_inventory.json"}
 
@@ -44,6 +52,33 @@ def runtime_inventory() -> dict[str, str]:
     }
 
 
+def allocation_inventory(runtime: dict[str, str]) -> tuple[dict, dict, list]:
+    """Mirror of the allocation-type loop in scripts/verify_m1_path_source.py."""
+    sys.path.insert(0, str(ROOT))
+    from scripts.verify_g0_joint_source_contract import class_spec
+
+    allocations, enums, excluded = {}, {}, []
+    for name, digest in runtime.items():
+        module = name.removeprefix("src/").removesuffix(".py").replace("/", ".")
+        module = module.removesuffix(".__init__")
+        for node in ast.parse((ROOT / name).read_bytes()).body:
+            if not isinstance(node, ast.ClassDef):
+                continue
+            type_name = module + ":" + node.name
+            allocations[type_name] = {"path": name, "sha256": digest, "witness": class_spec(node)}
+            is_enum = (len(node.bases) == 1 and isinstance(node.bases[0], ast.Name)
+                       and node.bases[0].id == "StrEnum")
+            if is_enum:
+                enums[type_name] = sum(len(m.targets) for m in node.body
+                                       if isinstance(m, ast.Assign))
+            if node.bases and not is_enum and not any(
+                isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)) and m.name == "__init__"
+                for m in node.body
+            ):
+                excluded.append(type_name)
+    return allocations, enums, sorted(excluded)
+
+
 def object_digests() -> dict[str, str]:
     code = (
         "import json, scripts.g0_execution_objects as g;"
@@ -58,6 +93,7 @@ def object_digests() -> dict[str, str]:
 
 def main() -> None:
     base, report_path = sys.argv[1], Path(sys.argv[2])
+    reason = sys.argv[3] if len(sys.argv) > 3 else "src addition"
     tracked = [
         p for p in git("ls-files").decode().splitlines()
         if not p.endswith(EXCLUDED_SUFFIXES)
@@ -73,15 +109,24 @@ def main() -> None:
         added = sorted(set(inventory) - set(data["runtime_sources_sha256"]))
         assert all(inventory[k] == v for k, v in data["runtime_sources_sha256"].items()), rel
         data["runtime_sources_sha256"] = inventory
+        if "allocation_type_sources" in data:
+            allocations, enums, excluded = allocation_inventory(inventory)
+            for key, new in (("allocation_type_sources", allocations),
+                             ("import_enum_initializations", enums)):
+                assert all(new.get(k) == v for k, v in data[key].items()), (rel, key)
+                print("allocation", rel, key, "added", sorted(set(new) - set(data[key])))
+                data[key] = new
+            assert set(data["excluded_constructor_types"]) <= set(excluded), rel
+            data["excluded_constructor_types"] = excluded
         text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
         path.write_bytes(text.encode())
         changed.add(rel)
         print("inventory", rel, "added", added)
-    for rel, needle in SIZE_SITES:
+    for rel, pattern in SIZE_SITES:
         path = ROOT / rel
         text = path.read_text(encoding="utf-8")
-        assert text.count(needle) == 1, rel
-        replaced = text.replace(needle, needle.replace("157", str(len(inventory))))
+        replaced, count = pattern.subn(lambda m: f"{m.group(1)}{len(inventory)})", text)
+        assert count == 1, rel
         path.write_text(replaced, encoding="utf-8", newline="\n")
         changed.add(rel)
     latest: dict[str, str] = {}
@@ -126,7 +171,7 @@ def main() -> None:
     }
     report = {
         "base_commit": base,
-        "reason": "#205 adds src/sparkbrain/v05/revision.py (opt-in Assembly revision)",
+        "reason": reason,
         "runtime_source_count": len(inventory),
         "digest_mapping_old_to_new": mapping,
         "changed_files": sorted(changed),

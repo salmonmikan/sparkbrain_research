@@ -16,7 +16,7 @@ from scripts.verify_g0_joint_source_contract import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = "artifacts/research/assembly_m1_path_v1_20261002/source_contract.json"
-CONTRACT_SHA256 = "423c73ad0a1edb102082cc155e540f07461f59bbbebe118fe18355109217263c"
+CONTRACT_SHA256 = "f73619d4578025dde985c22965993a0334ba80a3ba4f4dd7fc1ef59b7a134782"
 
 
 def digest(path: Path) -> str:

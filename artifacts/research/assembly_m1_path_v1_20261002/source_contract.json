@@ -5017,6 +5017,84 @@
         "start_line": 40
       }
     },
+    "sparkbrain.v05.revision:AssemblyRevisionConfig": {
+      "path": "src/sparkbrain/v05/revision.py",
+      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "witness": {
+        "dict_fields": [],
+        "end_line": 58,
+        "slot_fields": [
+          "cap_total_input_weight",
+          "enable_contradiction_split",
+          "readout_recency_decay",
+          "split_after_misses",
+          "split_moves_contradictions"
+        ],
+        "source_hooks": [],
+        "start_line": 39
+      }
+    },
+    "sparkbrain.v05.revision:ContradictionSplitter": {
+      "path": "src/sparkbrain/v05/revision.py",
+      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "witness": {
+        "dict_fields": [],
+        "end_line": 178,
+        "slot_fields": [
+          "config",
+          "miss_events",
+          "miss_streak",
+          "splits"
+        ],
+        "source_hooks": [],
+        "start_line": 95
+      }
+    },
+    "sparkbrain.v05.revision:InputCapPlasticityController": {
+      "path": "src/sparkbrain/v05/revision.py",
+      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "witness": {
+        "dict_fields": [
+          "initial_input",
+          "scaled_targets"
+        ],
+        "end_line": 210,
+        "slot_fields": [],
+        "source_hooks": [],
+        "start_line": 181
+      }
+    },
+    "sparkbrain.v05.revision:RecencyAssemblyPredictor": {
+      "path": "src/sparkbrain/v05/revision.py",
+      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "witness": {
+        "dict_fields": [],
+        "end_line": 91,
+        "slot_fields": [
+          "recency_decay"
+        ],
+        "source_hooks": [],
+        "start_line": 62
+      }
+    },
+    "sparkbrain.v05.revision:RevisingV05Brain": {
+      "path": "src/sparkbrain/v05/revision.py",
+      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "witness": {
+        "dict_fields": [
+          "_pending_episode_id",
+          "_pending_pattern",
+          "plasticity",
+          "predictor",
+          "revision_config",
+          "splitter"
+        ],
+        "end_line": 304,
+        "slot_fields": [],
+        "source_hooks": [],
+        "start_line": 213
+      }
+    },
     "sparkbrain.v05.worlds:MotifDefinition": {
       "path": "src/sparkbrain/v05/worlds.py",
       "sha256": "cde958aee23279c29d67473e8e1b5b798bcbb4d4b1574c89654b38774be6df43",
@@ -5298,7 +5376,9 @@
     "sparkbrain.v03_external_validation.readiness:C19ReadinessValidationError",
     "sparkbrain.v03_seed.entity_binding:LearnedSlotBinder",
     "sparkbrain.v03_seed.input_diagnosis:InputFrontend",
-    "sparkbrain.v03_seed.loop:PerceptualInterpreter"
+    "sparkbrain.v03_seed.loop:PerceptualInterpreter",
+    "sparkbrain.v05.revision:InputCapPlasticityController",
+    "sparkbrain.v05.revision:RecencyAssemblyPredictor"
   ],
   "files": {
     "src/sparkbrain/system_build/causal_scope_revision.py": {

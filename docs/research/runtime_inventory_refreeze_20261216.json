@@ -1,5 +1,5 @@
 {
-  "base_commit": "0e640d82ac323191f9c544dce8affcf751d00ea7",
+  "base_commit": "3a6ef2f1a02deb01a32f1b217ff8c3212032c529",
   "changed_files": [
     "artifacts/research/assembly_m1_g0_v2_20261002/freeze.json",
     "artifacts/research/assembly_m1_g0_v2_20261002/preparation_validation.json",
@@ -49,7 +49,7 @@
       "old": "9a27c72043e47ff8731ebabae95ba16a37a170e8d220133e307f3930bd64c146"
     },
     "artifacts/research/assembly_m1_path_v1_20261002/source_contract.json": {
-      "new": "423c73ad0a1edb102082cc155e540f07461f59bbbebe118fe18355109217263c",
+      "new": "f73619d4578025dde985c22965993a0334ba80a3ba4f4dd7fc1ef59b7a134782",
       "old": "9271da62e7de489b3343ba869aa2c96a2a1007ab9d37d481b0c445b30193a8ae"
     },
     "artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json": {
@@ -69,7 +69,7 @@
       "old": "6200d40d79ee514392d616a5e7d1d08b6024df023231f7e09a0c70f078da9af7"
     },
     "scripts/verify_m1_path_source.py": {
-      "new": "c12bb36b34eb0802815cea598aedd9f06e2b6720de1aa78913e2b9be6a82f9d5",
+      "new": "96873f20817900786762fb5174cb918bed9e13c3f1a0e7fa75a39e3ceb9f0d25",
       "old": "3880d7dc900a3358e40ea260a846cd925feda2846c833fe5df3608bb199ca3d4"
     },
     "tests/test_g0_v3_environment.py": {
@@ -77,6 +77,6 @@
       "old": "a081248055e8e4547d995746893ef33905782e40001ceda45e37275cf68551a8"
     }
   },
-  "reason": "#205 adds src/sparkbrain/v05/revision.py (opt-in Assembly revision)",
+  "reason": "#205 adds src/sparkbrain/v05/revision.py (opt-in Assembly revision); runtime inventories 157->158 and its 5 classes added to the M1 allocation-type inventory",
   "runtime_source_count": 158
 }
