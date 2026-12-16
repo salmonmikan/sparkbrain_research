@@ -118,6 +118,18 @@
     },
     "random_state": {
       "type": "array"
+    },
+    "stability_clock": {
+      "enum": [
+        "evaluation",
+        "evidence_competition"
+      ]
+    },
+    "stability_credited": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false,

@@ -40,7 +40,7 @@ PROTOCOL_PATH = "configs/experiments/exploratory/event_clock/protocol.json"
 class ClockedSparkBrain(SparkBrain):
     """SparkBrain whose stability counter advances on a selectable clock."""
 
-    stability_clock = "evaluation"
+    dev_clock = "evaluation"
 
     def _process_event(self, event):  # type: ignore[no-untyped-def]
         self._clock_evidence_recorded = False
@@ -52,14 +52,14 @@ class ClockedSparkBrain(SparkBrain):
         super()._record_evidence(spark, event)
 
     def _may_advance(self, now: float) -> bool:
-        if self.stability_clock == "evaluation":
+        if self.dev_clock == "evaluation":
             return True
-        if self.stability_clock == "evidence":
+        if self.dev_clock == "evidence":
             return bool(getattr(self, "_clock_evidence_recorded", False))
-        if self.stability_clock == "time":
+        if self.dev_clock == "time":
             last = getattr(self, "_clock_last_advance_time", -math.inf)
             return now > last
-        raise ValueError(f"unknown stability clock: {self.stability_clock}")
+        raise ValueError(f"unknown stability clock: {self.dev_clock}")
 
     def _evaluate_coalitions(self, now: float) -> None:
         # Copy of SparkBrain._evaluate_coalitions; only the same-top increment is gated.
@@ -144,7 +144,7 @@ class ClockedSparkBrain(SparkBrain):
 def clocked(clock: str) -> type[ClockedSparkBrain]:
     if clock not in CLOCKS:
         raise ValueError(clock)
-    return type(f"ClockedSparkBrain_{clock}", (ClockedSparkBrain,), {"stability_clock": clock})
+    return type(f"ClockedSparkBrain_{clock}", (ClockedSparkBrain,), {"dev_clock": clock})
 
 
 class _patched_brain_class:
