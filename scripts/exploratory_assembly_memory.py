@@ -597,10 +597,12 @@ def acquire(brain: IntegratedV05Brain, *, seed: int, gap_ms: float) -> float:
     return cursor + 100.0
 
 
-def frozen_step(brain: IntegratedV05Brain, episode: MotifEpisode) -> Any:
+def frozen_step(
+    brain: IntegratedV05Brain, episode: MotifEpisode, *, learn_assembly: bool = False
+) -> Any:
     return brain.process_episode(
         episode.pulses,
-        learn_assembly=False,
+        learn_assembly=learn_assembly,
         learn_field=False,
         explore_action=False,
         episode_id=episode.episode_id,
@@ -671,7 +673,11 @@ def revision_pass(seed: int, stream: str) -> dict[str, Any]:
         probabilities: list[float | None] = []
         predictions = []
         for episode, start, spec in rows:
-            result = frozen_step(brain, episode)
+            # Pre-registered run: False (split children never mature; see results note).
+            # Post-hoc option: True lets split children mature; field learning stays frozen.
+            result = frozen_step(
+                brain, episode, learn_assembly=bool(PROTOCOL.get("revision_learn_assembly"))
+            )
             labels = LABELS[cfg["task"]]
             value = result.prediction.value
             confidence = result.prediction.confidence
@@ -999,7 +1005,14 @@ def main() -> None:
     )
     parser.add_argument("--seeds", type=int, nargs="*", default=None)
     parser.add_argument("--streams", nargs="*", default=None)
+    parser.add_argument(
+        "--revision-learn-assembly",
+        action="store_true",
+        help="post-hoc: let S_revision's split Assemblies mature (field stays frozen)",
+    )
     args = parser.parse_args()
+    if args.revision_learn_assembly:
+        PROTOCOL["revision_learn_assembly"] = True
     summary = produce(
         args.output,
         seeds=args.seeds or PROTOCOL["seeds"],
