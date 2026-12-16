@@ -113,24 +113,33 @@ def _cos_dist(a: list[float], b: list[float]) -> float:
     return 1.0 - sum(x * y for x, y in zip(a, b, strict=True)) / (na * nb)
 
 
+def _even(pool: list, m: int) -> list:
+    """m items spread evenly over pool (deterministic)."""
+    return [pool[(i * len(pool)) // m] for i in range(m)]
+
+
 def decode_accuracy(samples: list[tuple[int, object, str, list[int]]]) -> float:
     """Leave-one-seed-out nearest centroid (cosine).  samples: (seed, group, label, vector).
-    Centroids come only from other seeds and the same group.  Two labels; a tie counts
-    as half right, so chance is 0.5."""
+    Centroids come only from other seeds and the same group, and every label's centroid
+    is made from the same number of samples (a centroid of more samples sits closer to
+    any noisy vector, which would turn the decoder into a majority vote).  Two labels; a
+    tie counts as half right, so chance is 0.5."""
     labels = sorted({s[2] for s in samples})
     scores: list[float] = []
     for seed, group, label, vec in samples:
-        dist = {}
-        for lab in labels:
-            pool = [v for s, g, lb, v in samples if s != seed and g == group and lb == lab]
-            if not pool:
-                break
-            centroid = [sum(col) / len(pool) for col in zip(*pool, strict=True)]
-            dist[lab] = _cos_dist(vec, centroid)
-        if len(dist) < len(labels):
+        pools = {
+            lab: [v for s, g, lb, v in samples if s != seed and g == group and lb == lab]
+            for lab in labels
+        }
+        m = min(len(p) for p in pools.values())
+        if m == 0:
             continue
-        other = [d for lab, d in dist.items() if lab != label]
-        best_other = min(other)
+        dist = {}
+        for lab, pool in pools.items():
+            chosen = _even(pool, m)
+            centroid = [sum(col) / m for col in zip(*chosen, strict=True)]
+            dist[lab] = _cos_dist(vec, centroid)
+        best_other = min(d for lab, d in dist.items() if lab != label)
         if dist[label] == best_other:
             scores.append(0.5)
         else:

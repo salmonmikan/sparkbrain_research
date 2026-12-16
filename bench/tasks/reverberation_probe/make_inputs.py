@@ -21,7 +21,7 @@ import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SEEDS = list(range(8))
+SEEDS = list(range(16))
 N_RECEPTORS = 16
 STEP_MS = 6.0  # one receptor every 6 ms
 STROKE_MS = N_RECEPTORS * STEP_MS  # 96 ms
