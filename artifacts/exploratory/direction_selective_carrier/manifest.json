@@ -1,0 +1,64 @@
+{
+ "platform": "Windows-11-10.0.26300-SP0",
+ "protocol": {
+  "base_physics": {
+   "exc_gain": 3.0,
+   "inhibition": 4.0
+  },
+  "boost": 1.6,
+  "conditions": [
+   "baseline",
+   "selective",
+   "random"
+  ],
+  "gap_ms": 100.0,
+  "imprint": {
+   "edges_per_direction": 60,
+   "strokes_per_direction": 10,
+   "window_ms": 3.0
+  },
+  "primary": [
+   "gap_30_100",
+   "selective",
+   "random"
+  ],
+  "seeds": [
+   7201,
+   7202,
+   7203,
+   7204,
+   7205,
+   7206,
+   7207,
+   7208
+  ],
+  "segments": [
+   "cue",
+   "gap_0_30",
+   "gap_30_100",
+   "probe"
+  ],
+  "value_criterion": "difference >= 0.05 and same sign in >= 6 of 8 seeds"
+ },
+ "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+ "raw_rows_sha256": "5e0165a3eb665dcd6f8997fb3512cc14623da4c2fb01f2a1f33d6332ed712d0f",
+ "rows": 1728,
+ "seeds_run": [
+  7201,
+  7202,
+  7203,
+  7204,
+  7205,
+  7206,
+  7207,
+  7208
+ ],
+ "source_sha256": {
+  "scripts/dev_direction_selective_carrier.py": "8eb32c0b2a35acf5a5897e19ffcd3d3455d27f1b3d797ffdd199c469d776c14a",
+  "scripts/exploratory_assembly_decision.py": "bbf760f2667c7e3de7b036d5c7b92ca953d49ffc5ecdbf8b53c4ffed64802139",
+  "scripts/exploratory_assembly_memory.py": "74073ab55d06397a83eb0138ed9920601416b51e633a3a8d4d38a4817781cf2b",
+  "scripts/exploratory_cross_window_carrier.py": "08d88354b3c76065180ce62ee5374d8d9dcca7157c5cf6f62e9d6a8b771b5681",
+  "scripts/exploratory_reverberation.py": "bd91ed48be9425edc992a4cae554ee3f749a90a46a3f85e091019fa6a55b253b"
+ },
+ "summary_sha256": "2ae35e41bbcb4a4f3e3d25ce44c14a72042b016aacfeca5355c725046d64060c"
+}

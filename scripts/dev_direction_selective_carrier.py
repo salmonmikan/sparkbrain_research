@@ -15,7 +15,10 @@ EXPLORATORY / NON_EVIDENTIARY.  Scientific credit 0.
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
+import platform
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -188,6 +191,23 @@ def job(args: tuple) -> tuple[tuple, dict]:
     _, probs_swap = heldout(sim, "probe", swap=True)
     res["engine_probe_now"] = engine_accuracy(probs)
     res["engine_probe_now_swap"] = engine_accuracy(probs_swap)
+    raw = []
+    for phase in ("teaching", "evaluation"):
+        trials = cwc.plan("delayed_cue", teaching=phase == "teaching")
+        for i, (trial, obs) in enumerate(zip(trials, sim[phase], strict=True)):
+            row = {
+                "condition": condition,
+                "seed": seed,
+                "phase": phase,
+                "index": i,
+                **{k: trial[k] for k in ("cue", "probe", "truth", "block", "trial")},
+                "counts": obs,
+            }
+            if phase == "evaluation":
+                row["p_forward_probe"] = probs[i]
+                row["p_forward_probe_swap"] = probs_swap[i]
+            raw.append(row)
+    res["_raw"] = raw
     return (condition, seed), res
 
 
@@ -229,7 +249,9 @@ def main() -> None:
     jobs = [(c, s, chosen) for c in PROTOCOL["conditions"] for s in args.seeds]
     results = {}
     with ProcessPoolExecutor(max_workers=14) as pool:
+        raw_rows = []
         for (c, s), r in pool.map(job, jobs):
+            raw_rows.extend(r.pop("_raw"))
             results[f"{c}|{s}"] = r
     # same-capacity raw history buffer (cue + probe order code), through the same engine
     evals = cwc.plan("delayed_cue", teaching=False)
@@ -269,7 +291,34 @@ def main() -> None:
         "per_seed": results,
     }
     args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "summary.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    raw_bytes = b"".join(
+        (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode() for row in raw_rows
+    )
+    with open(args.output / "raw_rows.jsonl.gz", "wb") as fh:
+        with gzip.GzipFile(fileobj=fh, mode="wb", mtime=0) as gz:
+            gz.write(raw_bytes)
+    summary_text = json.dumps(out, indent=1, sort_keys=True)
+    (args.output / "summary.json").write_text(summary_text)
+    manifest = {
+        "protocol": PROTOCOL,
+        "seeds_run": args.seeds,
+        "rows": len(raw_rows),
+        "raw_rows_sha256": hashlib.sha256(raw_bytes).hexdigest(),
+        "summary_sha256": hashlib.sha256(summary_text.encode()).hexdigest(),
+        "source_sha256": {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in (
+                "scripts/dev_direction_selective_carrier.py",
+                "scripts/exploratory_cross_window_carrier.py",
+                "scripts/exploratory_reverberation.py",
+                "scripts/exploratory_assembly_memory.py",
+                "scripts/exploratory_assembly_decision.py",
+            )
+        },
+        "python": sys.version,
+        "platform": platform.platform(),
+    }
+    (args.output / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True))
     print(
         json.dumps(
             {
