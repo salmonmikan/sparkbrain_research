@@ -95,4 +95,4 @@ CI は Python 3.11 / 3.13 で ruff・readiness・pytest を回します。
 
 - 2026年9〜10月の chatgpt 定期実行の運用規約（`docs/scheduler/`、`.agents/skills/`、Human Directive の流れ、`ops/*` ブランチ）は止まっています。新しいルールはこの AGENTS.md です。再開するかはゆうきさんが決めます。
 - 当時の指示書（`docs/codex/`）、計画（`docs/plans/`）、報告（`docs/research/`）、`docs/` 直下の文書は、旧テストの固定が外れたら `archive/docs/` へ移します。
-- 片づけたブランチは `archive/branch/<元の名前>` のタグで残しています。`git checkout -b <名前> archive/branch/<元の名前>` で戻せます。
+- もう動いていないブランチの一覧は `archive/BRANCHES.md` にあります。`archive/branch/<元の名前>` のタグを作ってから消します。タグができたあとは `git checkout -b <名前> archive/branch/<元の名前>` で戻せます。
