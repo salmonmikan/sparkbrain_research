@@ -259,6 +259,9 @@ def summarize(rows: list[dict[str, Any]], infos: dict[str, dict]) -> dict[str, A
             means[key][metric] = memory._mean([float(v) for v in values])
     primary = {}
     for name, (task, gap, a, b) in PROTOCOL["primary"].items():
+        if f"{task}|{gap}|{a}" not in per or f"{task}|{gap}|{b}" not in per:
+            primary[name] = {"arms": [a, b], "skipped": "primary cells not in this run"}
+            continue
         diffs = [
             per[f"{task}|{gap}|{a}"][s]["accuracy"] - per[f"{task}|{gap}|{b}"][s]["accuracy"]
             for s in per[f"{task}|{gap}|{a}"]

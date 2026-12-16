@@ -55,3 +55,27 @@ def test_simulation_runs_on_one_continuous_timeline(monkeypatch):
     assert len(out["evaluation"]["counts"]) == 2
     assert all(len(c) == 128 for c in out["evaluation"]["counts"])
     assert sum(sum(c) for c in out["evaluation"]["counts"]) > 0
+
+
+def test_summary_skips_primary_comparisons_not_in_the_run():
+    rows = []
+    infos = {}
+    for arm in runner.ARMS:
+        rows.append(
+            {
+                "task": "delayed_cue",
+                "gap_ms": 30.0,
+                "arm": arm,
+                "seed": 1,
+                "episode": 0,
+                "decision_point": True,
+                "decision": "withheld",
+                "emitted": False,
+                "belief": None,
+                "truth": "forward",
+                "ignitions": [],
+            }
+        )
+    infos["1|delayed_cue|30.0"] = {arm: {"readout_accuracy": None} for arm in runner.ARMS}
+    summary = runner.summarize(rows, infos)
+    assert all("skipped" in v for v in summary["primary"].values())
