@@ -89,7 +89,9 @@ python -m ruff check .
 python tools/claims.py check && python tools/claims.py index --check
 ```
 
-CI は Python 3.11 / 3.13 で ruff・readiness・pytest を回します。
+CI は Python 3.11 / 3.13 で ruff・readiness・pytest（並列）を回し、`research layout` ジョブでカード・主張・INDEX を確かめます。
+今の `src/` を昔のファイル一覧と照らすテストには `frozen_source` の印がついていて、通常の CI では動きません。
+必要なときは手動の `frozen-source` ワークフローで動かします。
 
 ## 8. 古い仕組みについて
 
