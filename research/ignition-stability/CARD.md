@@ -5,8 +5,8 @@ question = "点火の安定度を、同じ競合群からの抑制だけで数�
 agents = ["claude", "claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["salmonmikan/sparkbrain-stability-src", "salmonmikan/sparkbrain-f3d"]
-prs = [201, 204, 208, 219]
+branches = ["salmonmikan/sparkbrain-stability-src", "salmonmikan/sparkbrain-f3d", "claude-duet/ignition-stability-claims"]
+prs = [201, 204, 208, 219, 224]
 updated = 2026-12-17
 +++
 
