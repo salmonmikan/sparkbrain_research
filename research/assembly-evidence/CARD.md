@@ -23,6 +23,6 @@ updated = 2026-12-17
 
 ## ファイル
 
-- 報告: `docs/EXPLORATORY_ASSEMBLY_DECISION.md`
+- 報告: `archive/docs/EXPLORATORY_ASSEMBLY_DECISION.md`
 - コード: `scripts/exploratory_assembly_decision.py`（sense-to-ignition もこのアダプタを使う）
 - 結果: `artifacts/exploratory/assembly_decision/`

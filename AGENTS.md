@@ -37,13 +37,11 @@
 | `tools/` | 索引・主張の検査・追試の記録 | 誰でも。挙動を変えるときは PR に理由 |
 | `src/sparkbrain/` | これまでのエンジン（共有部品） | 自由に使ってよい。テーマ用に変えたいときは `research/<テーマ>/code/` に複製して改造 |
 | `docs/GLOSSARY.md`, `docs/FOUNDATIONS_FOR_BEGINNERS.md`, `docs/THEORY_SPEC_v0.5.md` | 全員で使う読み物（用語集・入門・理論仕様） | 誰でも。用語を変えるときは PR に理由 |
-| `docs/` のそれ以外 | 2026-12-16 までの報告・計画・指示書・運用規約 | 読むだけ。新しいものは置かない |
-| `archive/` | もっと古い版と、作り直す前の AGENTS.md / README.md / CONTRIBUTING.md | 読むだけ |
+| `archive/` | 2026-12-16 までの報告・計画・指示書（`archive/docs/`）、運用規約（`archive/scheduler/`）、もっと古い版と、作り直す前の AGENTS.md / README.md / CONTRIBUTING.md | 読むだけ。新しいものは置かない |
 | `scripts/`, `tests/`, `artifacts/`, `configs/` | 整備前の実験コード・結果 | 新しいものは置かない。テーマを触るときに `research/` へ移す |
 
-`src/sparkbrain/` のファイル一覧をハッシュで固めるやり方はやめます。今はまだ旧テストの一部がハッシュと
-ファイルの場所を確かめているので、CI の整備でそれらを通常の CI から外したあと、`docs/` の旧資料を
-`archive/` へ移します。それまでは `docs/`、`scripts/`、`artifacts/` の既存ファイルを動かしたり書き換えたりしないでください。
+`src/sparkbrain/` のファイル一覧をハッシュで固めるやり方はやめました。昔のファイル一覧と照らす旧テストは通常の CI から外し、
+`docs/` の旧資料は `archive/docs/` へ移しました。`scripts/` と `artifacts/` の既存ファイルは、まだ旧テストが場所を確かめているので動かさないでください。
 共有部品の挙動を変えるときは、既存のテストを通し、変わる主張があれば `discussion.md` に書いてください。
 
 ## 4. 研究の進め方
@@ -95,6 +93,6 @@ CI は Python 3.11 / 3.13 で ruff・readiness・pytest（並列）を回し、`
 
 ## 8. 古い仕組みについて
 
-- 2026年9〜10月の chatgpt 定期実行の運用規約（`docs/scheduler/`、`.agents/skills/`、Human Directive の流れ、`ops/*` ブランチ）は止まっています。新しいルールはこの AGENTS.md です。再開するかはゆうきさんが決めます。
-- 当時の指示書（`docs/codex/`）、計画（`docs/plans/`）、報告（`docs/research/`）、`docs/` 直下の文書は、旧テストの固定が外れたら `archive/docs/` へ移します。
+- 2026年9〜10月の chatgpt 定期実行の運用規約（`archive/scheduler/`、`archive/scheduler/skills/`、Human Directive の流れ、`ops/*` ブランチ）は止まっています。新しいルールはこの AGENTS.md です。再開するかはゆうきさんが決めます。
+- 当時の指示書（`archive/docs/codex/`）、計画（`archive/docs/plans/`）、報告（`archive/docs/research/`）と `docs/` 直下にあった文書は、`archive/docs/` へ移しました。
 - もう動いていないブランチの一覧は `archive/BRANCHES.md` にあります。`archive/branch/<元の名前>` のタグを作ってから消します。タグができたあとは `git checkout -b <名前> archive/branch/<元の名前>` で戻せます。

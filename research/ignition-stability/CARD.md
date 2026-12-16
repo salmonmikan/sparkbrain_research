@@ -25,6 +25,6 @@ updated = 2026-12-17
 
 整備前のものは元の場所にあります。次に触るときに移してください。
 
-- 報告: `docs/research/ignition_event_clock_fix_*`, `docs/research/ignition_stability_redefinition_*`
+- 報告: `archive/docs/research/ignition_event_clock_fix_*`, `archive/docs/research/ignition_stability_redefinition_*`
 - コード: `scripts/dev_ignition_clock_fix.py`, `scripts/dev_ignition_clock_probes.py`, `scripts/dev_ignition_stability_f3.py`
 - 結果: `artifacts/exploratory/event_clock_fix_dev/`, `artifacts/exploratory/stability_f3_dev/`, `artifacts/exploratory/stability_f3b_dev/`
