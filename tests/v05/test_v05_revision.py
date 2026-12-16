@@ -110,6 +110,30 @@ def test_contradiction_split_creates_competing_assembly() -> None:
     assert restored.state_dict() == splitter.state_dict()
 
 
+def test_no_split_when_child_would_tie_with_an_existing_assembly() -> None:
+    memory = TemporalAssemblyMemory(AssemblyConfig(max_candidates=4))
+    pattern = _pattern("p", (1, 2, 3))
+    for episode in ("a", "b", "c"):
+        memory.observe(pattern, time_ms=1.0, episode_id=episode)
+    predictor = AssemblyPredictor(counts={"assembly-0001": {"old": 100}})
+    activation = _activation("assembly-0001")
+    for move in (False, True):
+        splitter = ContradictionSplitter(
+            AssemblyRevisionConfig(
+                enable_contradiction_split=True,
+                split_after_misses=1,
+                split_moves_contradictions=move,
+            )
+        )
+        for index in range(6):
+            assert splitter.after_outcome(
+                memory, predictor, activation, pattern, "new", f"e{index}"
+            ) is None
+        assert splitter.miss_streak == {} and splitter.splits == []
+    assert list(memory.candidates) == ["assembly-0001"]
+    assert predictor.counts == {"assembly-0001": {"old": 100}}
+
+
 def test_correct_prediction_resets_streak_and_disabled_split_is_inert() -> None:
     memory = TemporalAssemblyMemory()
     pattern = _pattern("p", (1, 2))

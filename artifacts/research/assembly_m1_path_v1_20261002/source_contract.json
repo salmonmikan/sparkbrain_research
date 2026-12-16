@@ -5019,7 +5019,7 @@
     },
     "sparkbrain.v05.revision:AssemblyRevisionConfig": {
       "path": "src/sparkbrain/v05/revision.py",
-      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "sha256": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
       "witness": {
         "dict_fields": [],
         "end_line": 58,
@@ -5036,10 +5036,10 @@
     },
     "sparkbrain.v05.revision:ContradictionSplitter": {
       "path": "src/sparkbrain/v05/revision.py",
-      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "sha256": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
       "witness": {
         "dict_fields": [],
-        "end_line": 178,
+        "end_line": 190,
         "slot_fields": [
           "config",
           "miss_events",
@@ -5052,21 +5052,21 @@
     },
     "sparkbrain.v05.revision:InputCapPlasticityController": {
       "path": "src/sparkbrain/v05/revision.py",
-      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "sha256": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
       "witness": {
         "dict_fields": [
           "initial_input",
           "scaled_targets"
         ],
-        "end_line": 210,
+        "end_line": 222,
         "slot_fields": [],
         "source_hooks": [],
-        "start_line": 181
+        "start_line": 193
       }
     },
     "sparkbrain.v05.revision:RecencyAssemblyPredictor": {
       "path": "src/sparkbrain/v05/revision.py",
-      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "sha256": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
       "witness": {
         "dict_fields": [],
         "end_line": 91,
@@ -5079,7 +5079,7 @@
     },
     "sparkbrain.v05.revision:RevisingV05Brain": {
       "path": "src/sparkbrain/v05/revision.py",
-      "sha256": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+      "sha256": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
       "witness": {
         "dict_fields": [
           "_pending_episode_id",
@@ -5089,10 +5089,10 @@
           "revision_config",
           "splitter"
         ],
-        "end_line": 304,
+        "end_line": 316,
         "slot_fields": [],
         "source_hooks": [],
-        "start_line": 213
+        "start_line": 225
       }
     },
     "sparkbrain.v05.worlds:MotifDefinition": {
@@ -5353,7 +5353,7 @@
   },
   "eligibility_call_plan": {
     "path": "artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json",
-    "sha256": "bf4f43fc6637cc8e4389152a8795d6f08f9773de90270590f9285857c1612e69"
+    "sha256": "bc4f146a3601a7c53438d7d35a242ead665754bca4ee4bf62d3924a8915e2eab"
   },
   "excluded_constructor_types": [
     "sparkbrain.baselines.classic:HardWinnerTakeAll",
@@ -7088,7 +7088,7 @@
   "preparation_sources_sha256": {
     "artifacts/research/assembly_m1_path_v1_20261002/evaluator.json": "7d7849ab8fb98d35ede7eb7980ad7c2d8cae78a7b83dbb7d78fb30f46e6be6ec",
     "artifacts/research/assembly_m1_path_v1_20261002/inputs.jsonl": "e5fbaabf3787ca6f006d3d2f60f620945ba0c9525d87a0322ff05d8876f94c85",
-    "artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json": "bf4f43fc6637cc8e4389152a8795d6f08f9773de90270590f9285857c1612e69",
+    "artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json": "bc4f146a3601a7c53438d7d35a242ead665754bca4ee4bf62d3924a8915e2eab",
     "artifacts/research/v05_history_export_20261002/protocol.json": "48b2925fac2fb56200e59a9fb88df60c18868d5553e4390fe6c47864b6ac9c82",
     "docs/research/assembly_m1_path_pilot_protocol_20261002.md": "e81d1bce01d863ecf6a67c5f02dc4a6530dfb8d6afece2fc36866d3d820ad4b4",
     "docs/research/assembly_m1_three_observation_eligibility_proposal_20261002.md": "a4cb26b00b803176bd3c338f10da861466454ae95c69b5ad0065da330d279ebb",
@@ -7278,7 +7278,7 @@
     "src/sparkbrain/v05/plasticity.py": "3729e6f9556382988441116240ca0fa36897048b56e7e789a7ff453b444c3429",
     "src/sparkbrain/v05/prediction.py": "dcd8f45ba4cd1a0478685bf7f8f9764aeed135820f29d5b3381111631345e169",
     "src/sparkbrain/v05/receptors.py": "4071d0d5d2f0ab487e3324528053997ecbdeb65953bfa211312d0da918c75942",
-    "src/sparkbrain/v05/revision.py": "43f40f3e4594348703be63695e580dff8d4d1d8b30711cce1ba44458b895ad0d",
+    "src/sparkbrain/v05/revision.py": "28a306aafd88934c5a168782a11200a6853cb79d8b707e1255ef671be42cf049",
     "src/sparkbrain/v05/topology.py": "8e4347700e36a042bf4dda02cab769d513c02764e86348e5996994a7fa904182",
     "src/sparkbrain/v05/visualizer.py": "feee2f29d906146fb1a2145dfe607ba2c84388c03d8b92cb72279bb1f5562b9e",
     "src/sparkbrain/v05/worlds.py": "cde958aee23279c29d67473e8e1b5b798bcbb4d4b1574c89654b38774be6df43",

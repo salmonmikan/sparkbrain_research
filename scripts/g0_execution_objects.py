@@ -54,7 +54,7 @@ HISTORICAL_G0 = ExecutionObject(
 G0_V2 = ExecutionObject(
     "assembly-m1-g0-v2-20261002", "artifacts/research/assembly_m1_g0_v2_20261002",
     "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json",
-    "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
+    "9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e",
     "d3ad56dce4256634ce62c69acecd1de65fcd9fb7", "scripts/launch_g0_v2_eligibility.py",
 )
 G0_V3 = ExecutionObject(

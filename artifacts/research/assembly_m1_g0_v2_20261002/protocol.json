@@ -222,7 +222,7 @@
     "exact trusted object binding introduced without changing pinned historical verifier/shared adapter"
   ],
   "execution_authorized": false,
-  "execution_object_sha256": "28b89747a2ecb7c42afe55a20ecb6e11594bcac88f3af36fd53a992e318255e0",
+  "execution_object_sha256": "d486ccbf852f69abfbcd67773f41911e8120a618757a98f37097ec8c04621efb",
   "execution_requires_separate_parent_clearance": true,
   "external_mutation_targets": [
     "actual caller pulse metadata dictionaries",
@@ -299,7 +299,7 @@
     "schema_mismatch"
   ],
   "negative_preflight_model_calls": 0,
-  "ownership_contract_sha256": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
+  "ownership_contract_sha256": "9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e",
   "prelaunch_materialization_requirement": {
     "approval_field": "prelaunch_materialization",
     "binding_fields": [
@@ -491,7 +491,7 @@
   "source_materialization": {
     "approval_path": "artifacts/research/assembly_m1_g0_v2_20261002/independent-execution-approval.json",
     "binding_helper": "scripts/g0_execution_objects.py",
-    "execution_object_sha256": "28b89747a2ecb7c42afe55a20ecb6e11594bcac88f3af36fd53a992e318255e0",
+    "execution_object_sha256": "d486ccbf852f69abfbcd67773f41911e8120a618757a98f37097ec8c04621efb",
     "external_per_object_enablement_required": true,
     "external_raw_and_canonical_approval_pins_required": true,
     "kind": "independently_verified_published_tree",

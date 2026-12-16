@@ -27,7 +27,7 @@
     "v05_shell": 14
   },
   "classification": "PROSPECTIVE_UNAPPROVED_SOURCE_ONLY",
-  "contract_sha256": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
+  "contract_sha256": "9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e",
   "environment": {
     "base_prefix": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python",
     "cache_tag": "cpython-312",
@@ -101,7 +101,7 @@
     "venv_configuration_sha256": "40ba65a3880771fcb6e9e1ee8f281d37ecd8b1d01825e1ecf29893b7f5051b75",
     "version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
   },
-  "execution_object_sha256": "28b89747a2ecb7c42afe55a20ecb6e11594bcac88f3af36fd53a992e318255e0",
+  "execution_object_sha256": "d486ccbf852f69abfbcd67773f41911e8120a618757a98f37097ec8c04621efb",
   "execution_source_selection": "Exact published full tree independently materialized; outer execution-byte inventory and external pre-target-Python import-closure attestation required; local Git metadata is not source authority",
   "external_prelaunch_materialization_attestation_required": true,
   "identity": "assembly-m1-g0-v2-20261002",
@@ -120,7 +120,7 @@
   "predecessor_consumed_identity": "assembly-m1-g0-v1-20261002",
   "protocol": {
     "path": "artifacts/research/assembly_m1_g0_v2_20261002/protocol.json",
-    "sha256": "1550275de8ec460574e7fc333c3a02a02dc92abf30e6e3a0c080284430e47cb6"
+    "sha256": "b3cbac5795b8e9533782f61a7b72703ba49fcbb35316fc9f4845e52f7560bd6e"
   },
   "reserves": {
     "address_space_bytes": 33554432,
@@ -139,9 +139,9 @@
   "source_files_sha256": {
     "artifacts/research/assembly_m1_g0_v2_20261002/inputs.json": "edbdf26c0479c6adfc26f2cdb87f8fd616712d8f5b1c351867ac3847f3bee624",
     "artifacts/research/assembly_m1_g0_v2_20261002/inputs.jsonl": "41b08e4b8b6f174253cd9ee75f9660b26faf0cb818f9c7cdd9358bb1f404f999",
-    "artifacts/research/assembly_m1_g0_v2_20261002/proposal.json": "7c564923853d440e257a1189930c5e5c10e0835f5325b8b35f8e16d6ef71602d",
-    "artifacts/research/assembly_m1_g0_v2_20261002/protocol.json": "1550275de8ec460574e7fc333c3a02a02dc92abf30e6e3a0c080284430e47cb6",
-    "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
+    "artifacts/research/assembly_m1_g0_v2_20261002/proposal.json": "aebcc97d40821fa4a00220f84052ac260a4329c440b3d5919dfea29e923baa00",
+    "artifacts/research/assembly_m1_g0_v2_20261002/protocol.json": "b3cbac5795b8e9533782f61a7b72703ba49fcbb35316fc9f4845e52f7560bd6e",
+    "artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json": "9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e",
     "artifacts/research/g0_joint_ownership_preparation_20261002/source_contract.json": "281e71fd1bbc11d9d705e6a02524f4071d39573ce0bc36b040da1de40a04e7c8",
     "artifacts/research/v05_history_export_20261002/inputs.jsonl": "69a25de3c3aef84743d45494a1193df0eac695b4d0c8a0beb8f07fad5129ee39",
     "docs/research/assembly_m1_g0_execution_preparation_20261002.md": "3d254707523d0c841edfa7abf1b0853dea509596e5c6fd2a63c5086db90119de",

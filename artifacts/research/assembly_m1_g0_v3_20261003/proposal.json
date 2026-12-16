@@ -2,7 +2,7 @@
   "approval_record_created": false,
   "case_count": 14,
   "execution_authorized": false,
-  "execution_object_sha256": "00e4f93a40a094f117244418d7f4d399e90e18f1c984062aee7d2ada56809bce",
+  "execution_object_sha256": "8525c32b4debef03bd9be40e796a1a44e12058694c51b99ad15040636d894e60",
   "identity": "assembly-m1-g0-v3-20261003",
   "inputs_exposure": "Byte-identical already exposed engineering literals; no fresh statistical replicate or evidence renewal",
   "inputs_sha256": {
@@ -24,7 +24,7 @@
     "Independent exact full-tree/no-extra-importable prelaunch verification before target Python starts, bound by externally pinned attestation",
     "Separate independently pinned parent execution decision; no record issued during preparation"
   ],
-  "ownership_contract_sha256": "d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84",
+  "ownership_contract_sha256": "9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e",
   "planned_calls": {
     "clone_joint": 14,
     "m1_observe": 5,

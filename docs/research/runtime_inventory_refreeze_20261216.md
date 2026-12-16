@@ -4,7 +4,7 @@
 - **承認。** オーナー（Orca経由、2026-12-16）。2026-12-16 の初版はオーナーが手元で実行した。初版は allocation型の一覧を更新しておらず M1 のテストが1件落ちたため、2026-12-17 にツールを直して再実行した。
 - **旧固定の再現。** 再凍結前のファイルは main のコミット `3a6ef2f1a02deb01a32f1b217ff8c3212032c529`（#213 マージ後）にある。`git show 3a6ef2f1:<path>` で取り出せる。凍結対象のファイルは #202 マージ後の `0e640d82` から #213 まで変わっていない。
 - **方法。** 3つの一覧JSON（M1の source_contract と three_observation_call_plan、G0 v2/v3 共有の source_contract）に新しいファイルを加え、M1 の source_contract では allocation型の一覧も `scripts/verify_m1_path_source.py` と同じ規則で作り直した。そのうえで、変わったファイルのSHA-256と、G0 v2/v3 実行オブジェクトのダイジェストを、現行の凍結契約（`artifacts/research/assembly_m1_g0_v2_20261002/`、`assembly_m1_g0_v3_20261003/`、`assembly_m1_path_v1_20261002/` と、`scripts/g0_execution_objects.py`、`scripts/verify_m1_path_source.py`、`tests/test_g0_v3_environment.py`）の中だけで、変化がなくなるまで置き換えた。置換先はツールの `BINDING_DIRS`／`BINDING_FILES` に明示してあり、過去の記録（以前の freeze・manifest、`*.md`、公開時点の一覧 `scripts/g0_prelaunch/published_baseline_inventory.json`）は旧ダイジェストを含んでいても書き換えない。そうしたファイルは report の `not_rewritten_files_quoting_old_digests` に出る（今回は上記の公開時点一覧と `docs/research/assembly_m1_g0_v3_proposal_20261003.md` の2件）。m1-outcome-identity、g0_v1、#212 の manifest などは旧ダイジェストを含まず、変わっていない。
-- **再現性の確認。** #205 の再凍結前の状態（main ＋ #205 の src・テストのコミット）に、ツールを main を基点として1回実行した結果は、コミットした再凍結とバイト単位で一致した。
+- **再現性の確認。** 凍結関係のファイルを main の状態に戻し、ツールを main を基点として1回実行した結果をそのままコミットした（下の手順と同じ）。2026-12-17 にレビュー指摘（親と同じプロトタイプの子が選ばれない）を直して `revision.py` が変わったため、この方法で再凍結し直した。
 
 ## 他のPRが src を追加したときの再凍結手順
 
@@ -26,20 +26,20 @@
 
 | 対象 | 旧 | 新 |
 |---|---|---|
-| artifacts/research/assembly_m1_g0_v2_20261002/freeze.json | `4cf71c52ef6d45338c87849dc5db1f7124d3945961d6b70325ac5b97244aca94` | `cb3913a8b8968bd92c877ff339cd8473710288be9516c4746c093c68e86f922b` |
-| artifacts/research/assembly_m1_g0_v2_20261002/preparation_validation.json | `dc5496417b6cba36490dc9dd8f1f3ff49642264307c448579da0bbde9991338c` | `ff92f0574a2ffc3d621aba15f48513b4ec328bf7ab83ff3fec994e966c30516f` |
-| artifacts/research/assembly_m1_g0_v2_20261002/proposal.json | `faeba31ba8abd90b9e89d4fcf14ae180b08ce24f007791804c5682772467343d` | `7c564923853d440e257a1189930c5e5c10e0835f5325b8b35f8e16d6ef71602d` |
-| artifacts/research/assembly_m1_g0_v2_20261002/protocol.json | `5c10cb2bbfa3b3cb07995fea2a9567fc895783e39d720c2d735ffbb7aff67d39` | `1550275de8ec460574e7fc333c3a02a02dc92abf30e6e3a0c080284430e47cb6` |
-| artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json | `61b9025247ff89909e6cf2f2f326f09b1cff050b27c66d3b0dc0ac770cbe9278` | `d1c57ab490e953fb9f3f766f3a8a401ca77202feaf56012ee7020c6ee4c00a84` |
-| artifacts/research/assembly_m1_g0_v3_20261003/freeze.json | `cb24fab98baa1a0d061ec92eaad24b759e7765e09adefbe918bb9281e8ca994e` | `9d363224184548684c38b6fa3407464c084b09b0f6655e92b9546867603c1b3e` |
-| artifacts/research/assembly_m1_g0_v3_20261003/proposal.json | `ad0ae236a64ccdea554e45865c6cdbd4b5a4a3dc5bcdeb9fab14879ce101f4b8` | `8e8e5e9446b0a056a7500daf8ff97745f9f906faf3ad3c517ea08d40cc9885b1` |
-| artifacts/research/assembly_m1_g0_v3_20261003/protocol.json | `9a27c72043e47ff8731ebabae95ba16a37a170e8d220133e307f3930bd64c146` | `d1200bb63f920aa0c56a3a51474771cab4e8ec1b73733d5107fb905599eca330` |
-| artifacts/research/assembly_m1_path_v1_20261002/source_contract.json | `9271da62e7de489b3343ba869aa2c96a2a1007ab9d37d481b0c445b30193a8ae` | `f73619d4578025dde985c22965993a0334ba80a3ba4f4dd7fc1ef59b7a134782` |
-| artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json | `db96445c0d6dd502f19f905569f2cabf27a22d6bd6b76ea0b782f463a9bdf180` | `bf4f43fc6637cc8e4389152a8795d6f08f9773de90270590f9285857c1612e69` |
-| execution object G0_V2 | `f7a84845f580f71f0ffa53d5349d44b6b1c98cdfc94ec801a18df2b08e8b4cf2` | `28b89747a2ecb7c42afe55a20ecb6e11594bcac88f3af36fd53a992e318255e0` |
-| execution object G0_V3 | `c62b43f241f7fc1aa76978de3e7a20eed073e6729332fd2500dafd1717d9257e` | `00e4f93a40a094f117244418d7f4d399e90e18f1c984062aee7d2ada56809bce` |
-| scripts/g0_execution_objects.py | `6200d40d79ee514392d616a5e7d1d08b6024df023231f7e09a0c70f078da9af7` | `5376696c60fba820b74089b7f31f010a24e11ead4e7f1828be61455eec5aba38` |
-| scripts/verify_m1_path_source.py | `3880d7dc900a3358e40ea260a846cd925feda2846c833fe5df3608bb199ca3d4` | `96873f20817900786762fb5174cb918bed9e13c3f1a0e7fa75a39e3ceb9f0d25` |
-| tests/test_g0_v3_environment.py | `a081248055e8e4547d995746893ef33905782e40001ceda45e37275cf68551a8` | `1374c456e767ab54af37dd90b8e798ac19cf800bb8a3757b104141ef5010ac1b` |
+| artifacts/research/assembly_m1_g0_v2_20261002/freeze.json | `4cf71c52ef6d45338c87849dc5db1f7124d3945961d6b70325ac5b97244aca94` | `57385fe5392377854a510ec4322ad5d1d9ed6fad1a6c4aa24011e31bf44e62a0` |
+| artifacts/research/assembly_m1_g0_v2_20261002/preparation_validation.json | `dc5496417b6cba36490dc9dd8f1f3ff49642264307c448579da0bbde9991338c` | `f44ddc5332a02c1c56f64fee35f885c0a39e9c5de3c2cb6380dc3aa4a8042b04` |
+| artifacts/research/assembly_m1_g0_v2_20261002/proposal.json | `faeba31ba8abd90b9e89d4fcf14ae180b08ce24f007791804c5682772467343d` | `aebcc97d40821fa4a00220f84052ac260a4329c440b3d5919dfea29e923baa00` |
+| artifacts/research/assembly_m1_g0_v2_20261002/protocol.json | `5c10cb2bbfa3b3cb07995fea2a9567fc895783e39d720c2d735ffbb7aff67d39` | `b3cbac5795b8e9533782f61a7b72703ba49fcbb35316fc9f4845e52f7560bd6e` |
+| artifacts/research/assembly_m1_g0_v2_20261002/source_contract.json | `61b9025247ff89909e6cf2f2f326f09b1cff050b27c66d3b0dc0ac770cbe9278` | `9186e33880bc4cb10aabbd5a6c9c23a4de7b2f4571cbd992f9be39b66b2d353e` |
+| artifacts/research/assembly_m1_g0_v3_20261003/freeze.json | `cb24fab98baa1a0d061ec92eaad24b759e7765e09adefbe918bb9281e8ca994e` | `8c3f22da2cd1a3225b6d1b2a447aff6a6088671641aa7325e136bb5ebc93a9f8` |
+| artifacts/research/assembly_m1_g0_v3_20261003/proposal.json | `ad0ae236a64ccdea554e45865c6cdbd4b5a4a3dc5bcdeb9fab14879ce101f4b8` | `c369d5d5be693341fc56cef927a2ae7ef8584a5c31d351afcf3d33e2d9915a19` |
+| artifacts/research/assembly_m1_g0_v3_20261003/protocol.json | `9a27c72043e47ff8731ebabae95ba16a37a170e8d220133e307f3930bd64c146` | `f00dd02ab0faa96bf235471678043fd2ef1ca7d8939ff7085db126d2e2a73716` |
+| artifacts/research/assembly_m1_path_v1_20261002/source_contract.json | `9271da62e7de489b3343ba869aa2c96a2a1007ab9d37d481b0c445b30193a8ae` | `0d9c92fc70845a28b772a4d80924bf182decb7b78400a261198203bcb7269e3f` |
+| artifacts/research/assembly_m1_path_v1_20261002/three_observation_call_plan.json | `db96445c0d6dd502f19f905569f2cabf27a22d6bd6b76ea0b782f463a9bdf180` | `bc4f146a3601a7c53438d7d35a242ead665754bca4ee4bf62d3924a8915e2eab` |
+| execution object G0_V2 | `f7a84845f580f71f0ffa53d5349d44b6b1c98cdfc94ec801a18df2b08e8b4cf2` | `d486ccbf852f69abfbcd67773f41911e8120a618757a98f37097ec8c04621efb` |
+| execution object G0_V3 | `c62b43f241f7fc1aa76978de3e7a20eed073e6729332fd2500dafd1717d9257e` | `8525c32b4debef03bd9be40e796a1a44e12058694c51b99ad15040636d894e60` |
+| scripts/g0_execution_objects.py | `6200d40d79ee514392d616a5e7d1d08b6024df023231f7e09a0c70f078da9af7` | `20e230adbee363588c78bbe3f38d42a90f089aa7c4ee3037ddd9157d300cbf51` |
+| scripts/verify_m1_path_source.py | `3880d7dc900a3358e40ea260a846cd925feda2846c833fe5df3608bb199ca3d4` | `d4a444567b60e8504e2612891487fcbe191e83d4154782fba46874d5b16654ff` |
+| tests/test_g0_v3_environment.py | `a081248055e8e4547d995746893ef33905782e40001ceda45e37275cf68551a8` | `ebba9f7fc6ee889704a2bcc52b5d54eb0f30c9dd62970a817fda2699c8993091` |
 
 機械可読の記録は [runtime_inventory_refreeze_20261216.json](runtime_inventory_refreeze_20261216.json)。

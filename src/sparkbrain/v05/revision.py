@@ -28,7 +28,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .assemblies import TemporalAssemblyMemory
+from .assemblies import TemporalAssemblyMemory, pattern_similarity
 from .brain import IntegratedV05Brain
 from .contracts import ActivityPattern, AssemblyActivation
 from .plasticity import V05PlasticityController
@@ -127,6 +127,18 @@ class ContradictionSplitter:
         self.miss_streak[aid] = self.miss_streak.get(aid, 0) + 1
         self.miss_events.setdefault(aid, []).append(next_event)
         if self.miss_streak[aid] < self.config.split_after_misses or pattern is None:
+            return None
+        # A child whose prototype is `pattern` wins best_match() only if it is strictly
+        # more similar than every existing Assembly (ties go to the older ID). If some
+        # Assembly already matches `pattern` as well, the child would be unreachable,
+        # so do not split; the readout keeps learning on the existing Assembly.
+        self_score = pattern_similarity(pattern, pattern)
+        if any(
+            pattern_similarity(c.prototype, pattern) >= self_score
+            for c in memory.candidates.values()
+        ):
+            self.miss_streak.pop(aid, None)
+            self.miss_events.pop(aid, None)
             return None
         if len(memory.candidates) >= memory.config.max_candidates:
             memory.prune(activation.time_ms)
