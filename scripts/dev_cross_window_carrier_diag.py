@@ -22,7 +22,7 @@ reverb, memory, prev = cwc.reverb, cwc.memory, cwc.prev
 SEGMENTS = ("cue", "gap_first30", "gap_rest", "probe")
 
 
-def simulate(physics_name: str, seed: int, gap_ms: float) -> dict:
+def simulate(physics_name: str, seed: int, gap_ms: float, probe_current: float = 1.2) -> dict:
     physics = reverb.Physics(**cwc.PHYSICS[physics_name])
     runner = reverb.Runner(physics, noise_seed=seed, topology_seed=cwc.PROTOCOL["topology_seed"])
     runner.run(cwc.PROTOCOL["warm_ms"])
@@ -34,7 +34,7 @@ def simulate(physics_name: str, seed: int, gap_ms: float) -> dict:
             cue = runner.run(cwc.PROTOCOL["cue_ms"])
             g1 = runner.run(30.0)
             g2 = runner.run(gap_ms - 30.0)
-            runner.stimulate(reverb.stroke(trial["probe"]))
+            runner.stimulate(reverb.stroke(trial["probe"], current=probe_current))
             probe = runner.run(cwc.PROTOCOL["cue_ms"] + cwc.PROTOCOL["probe_resp_ms"])
             runner.run(cwc.PROTOCOL["iti_ms"])
             rows.append(
@@ -70,10 +70,43 @@ def score(sim: dict, segment: str) -> dict:
     }
 
 
-def job(args: tuple[str, int, float]) -> tuple[tuple[str, int, float], dict]:
-    physics, seed, gap = args
-    sim = simulate(physics, seed, gap)
+def job(args: tuple) -> tuple[tuple, dict]:
+    physics, seed, gap = args[:3]
+    probe_current = args[3] if len(args) > 3 else 1.2
+    sim = simulate(physics, seed, gap, probe_current)
     return args, {seg: score(sim, seg) for seg in SEGMENTS}
+
+
+def probe_scan() -> None:
+    """Dev scan: probe strength x gap, probe-window held-out accuracy only."""
+    currents = (0.3, 0.6, 1.2)
+    gaps = (30.0, 100.0)
+    jobs = [
+        (p, s, g, c)
+        for p in ("edge", "weak")
+        for s in cwc.PROTOCOL["seeds"]
+        for g in gaps
+        for c in currents
+    ]
+    results = {}
+    with ProcessPoolExecutor(max_workers=14) as pool:
+        for (p, s, g, c), r in pool.map(job, jobs):
+            results[f"{p}|{s}|{g}|{c}"] = r
+    means = {}
+    for p in ("edge", "weak"):
+        for g in gaps:
+            for c in currents:
+                cells = [results[f"{p}|{s}|{g}|{c}"]["probe"] for s in cwc.PROTOCOL["seeds"]]
+                acc = [x["heldout_accuracy"] for x in cells if x["heldout_accuracy"] is not None]
+                spikes = [x["spikes_per_trial"] for x in cells]
+                means[f"{p}|gap{g}|probe{c}"] = {
+                    "probe_heldout_accuracy": sum(acc) / max(1, len(acc)),
+                    "seeds_with_spikes": len(acc),
+                    "probe_spikes_per_trial": sum(spikes) / len(spikes),
+                }
+    out = ROOT / "artifacts/exploratory/cross_window_carrier/probe_scan_dev.json"
+    out.write_text(json.dumps({"means": means, "per_seed": results}, indent=1, sort_keys=True))
+    print(json.dumps(means, indent=1))
 
 
 def main() -> None:
@@ -97,4 +130,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--probe-scan" in sys.argv:
+        probe_scan()
+    else:
+        main()
