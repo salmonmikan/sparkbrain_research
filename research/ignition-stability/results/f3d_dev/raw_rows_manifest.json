@@ -1,0 +1,32 @@
+{
+ "candidates": [
+  "current",
+  "F3b",
+  "F3d",
+  "F3e",
+  "F3f"
+ ],
+ "git_commit_at_run": "00b4b08ab77852fa8482bd9434c49c97d5cf1a14",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "probes": [
+  "pure1",
+  "pure3",
+  "reeval1",
+  "reeval3"
+ ],
+ "python": "3.13.3",
+ "raw_rows": "raw_rows.jsonl.gz",
+ "raw_sha256_uncompressed": "716c0e6aa4cfe8c3e84c178df9fce9d4ac5e590fdd373db3930ada6dc0247ad2",
+ "replay_inputs": [
+  "artifacts/exploratory/sense_to_ignition_dev/raw_rows.jsonl.gz",
+  "artifacts/exploratory/assembly_memory/raw_rows.jsonl.gz"
+ ],
+ "rows": 10600,
+ "switchworld": {
+  "seeds": [
+   4000,
+   4079
+  ],
+  "steps": 30
+ }
+}
