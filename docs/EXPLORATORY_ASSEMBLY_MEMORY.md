@@ -216,3 +216,27 @@ raw_rows SHA-256 `674bf644d69bf267…`。実行前修正の追記はコミット
 ```bash
 PYTHONPATH=src python -B scripts/exploratory_assembly_memory.py --output /tmp/assembly-memory
 ```
+
+---
+
+# 追補: レビュー指摘（Codex P1）への対応と事後確認（2026-12-17 01:45 JST）
+
+状態: **事後（post-hoc）**。上の事前固定の結果は変えずに残す。
+
+**指摘**: `revision_pass` が `frozen_step`（`learn_assembly=False`）を使うため、矛盾 split で生まれた子 Assembly は
+エピソード数 1 のまま成熟しきい値（3）に届かず、予測に出られない。Q3 の `S_revision` は「使える改訂記憶」ではなく
+「未成熟候補が照合を横取りする干渉」を測っていた。指摘は正しい（seed 5501 の記録でも、子は一度も予測していない）。
+
+**事後確認**: `--revision-learn-assembly` を足し、`S_revision` の pass だけ Assembly 学習を有効にした（field 学習は凍結のまま、
+他のアームと事前固定のプロトコルは不変）。rule_reversal の 8 シード、成果物 `artifacts/exploratory/assembly_memory_posthoc_revision_learn/`。
+
+| legacy エンジン | acc | 反転後 acc | evid | wrong |
+|---|---:|---:|---:|---:|
+| `S_revision`（事前固定、子は未成熟） | .52 | .50 | .67 | .46 |
+| `S_revision`（事後、子が成熟できる） | .52 | .50 | .98 | .46 |
+| `R_strong_online` | .40 | .36 | .71 | .56 |
+| `S_native_now`（固定読出し） | .48 | .47 | 1.00 | .48 |
+
+- 子が成熟すると証拠発火率は 0.67 → 0.98 に上がり、split は 7 → 10 回に増えた。判断の正答率は変わらなかった（384 行中 120 行で p と belief が変わったが、正誤の数は同じ）。
+- したがって結論 3 は次のように読み替える: **`S_revision` が `R_strong_online` を上回ったのは、改訂記憶の効果ではない。**
+  子が成熟して予測に出られるようにしても、固定読出しとほぼ同じ成績に留まる。改訂記憶が判断を良くする証拠は、この課題では得られなかった。
