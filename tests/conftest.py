@@ -114,10 +114,17 @@ OLD_LAYOUT_NODEIDS = _read_nodeid_list(Path(__file__).with_name("old_layout_node
 #   in the process. Under xdist a permit issued by a test_g0_execution_support test that
 #   ran earlier on the same worker can still be alive, so the assertion depends on which
 #   tests the worker was given. Its file is hash-pinned, so it cannot be changed.
+# - test_real_source_only_check_has_import_and_runtime_side_effect_tripwires lists every
+#   path in the real repository before and after a subprocess and requires the two lists to
+#   match. Other xdist workers create and remove files in the repository at the same time.
 SERIAL_NODEIDS = {
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_capture_overflow_is_failure"),
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_wall_timeout_is_failure"),
     ("test_g0_v3_environment.py", "test_no_runtime_import_or_authority_issued"),
+    (
+        "test_g0_joint_launcher.py",
+        "test_real_source_only_check_has_import_and_runtime_side_effect_tripwires",
+    ),
 }
 
 
