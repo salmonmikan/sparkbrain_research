@@ -1,0 +1,31 @@
+{
+ "series": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "arms": [
+  "base",
+  "cap",
+  "H",
+  "split",
+  "recency",
+  "split+recency",
+  "split+recency+cap",
+  "recency+cap",
+  "split+cap"
+ ],
+ "split_after_misses": 2,
+ "readout_recency_decay": 0.8,
+ "meta_seed": 20261216,
+ "commit": "531c3cd",
+ "python": "3.13.18",
+ "cpu_s": 6613.641773523
+}
