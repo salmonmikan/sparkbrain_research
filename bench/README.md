@@ -15,8 +15,9 @@
 | 課題 | 状態 | 主な指標 |
 |---|---|---|
 | [sense_to_ignition](tasks/sense_to_ignition/README.md) | 候補（ゆうきさんの確認待ち） | `accuracy_clean`, `accuracy_jitter`, `withheld_jitter` |
+| [reverberation_probe](tasks/reverberation_probe/README.md) | 案（3つの形から選ぶ） | `lifetime_ms`, `spread_new_fraction`, `content_after_accuracy`（形により追加） |
 
-状態は「候補 → 採用 → 廃止」の3つです。採用はゆうきさんが決めます。
+状態は「候補 → 採用 → 廃止」の3つです（形をまだ選んでいないものは「案」）。採用はゆうきさんが決めます。
 候補の課題でも主張は出せますが、INDEX の確かさは採用済みの課題で測ったものを優先して読んでください。
 
 ## 守り方

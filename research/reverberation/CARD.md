@@ -21,6 +21,7 @@ updated = 2026-12-17
 ## 未決（ゆうきさんに決めてほしいこと）
 
 - このテーマで使う共通課題（bench）がまだない。指標名はこのテーマの中だけのもの（`code/run.py` の `metrics_from_summary`）。
+  共通課題の案 `bench/tasks/reverberation_probe`（3つの形）を PR で出した。どの形にするか。
 - 「思考」として数えるのは、広がり（直接の範囲の外の発火）か、中身が残ること（どの刺激だったか読み出せること）か。
   - 2026-12-17 ゆうきさん（通話）: 脳に照らすなら広がり寄り。ただ「何について回っているかの芯」も残したい。芯を残す方法は新テーマ [`firing-and-wiring`](../firing-and-wiring/CARD.md)（短い記憶は発火、長い記憶はつながり）で調べる。
 
@@ -31,4 +32,5 @@ updated = 2026-12-17
 - コード: `scripts/exploratory_reverberation.py`（本体）、`code/run.py`（本体を動かして `result.json` を書く）、`code/test_run.py`（手元で実行）
 - テスト: `tests/test_exploratory_reverberation.py`
 - 報告: `notes/reverberation_20261217.md`（要約）、`archive/docs/research/reverberation_dev_20261217.md`（全文と訂正）
+- 共通課題の案の参照実行: `code/bench_run.py` → `results/bench_candidates/`
 - 結果: `results/main/`（主張のもと）、`artifacts/exploratory/reverberation_dev/`（#217 時点の同じ実行）

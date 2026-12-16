@@ -1,0 +1,57 @@
+{
+  "schema": "sparkbrain-result/1",
+  "theme": "reverberation",
+  "task": "reverberation_probe",
+  "agent": "claude-duet",
+  "command": "python research/reverberation/code/bench_run.py --out {out}",
+  "commit": "36c623e",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "config": {
+    "variant": "cut_in",
+    "physics": {
+      "exc_gain": 3.0,
+      "fatigue_increment": 0.16,
+      "fatigue_tau_ms": 90.0,
+      "inhibition": 4.0,
+      "noise_rate_hz": 2.0,
+      "noise_current": 0.45,
+      "homeo_eta": 0.0005,
+      "homeo_target_hz": 5.0,
+      "homeo_period_ms": 50.0,
+      "homeo_min": 0.3,
+      "homeo_max": 2.5
+    },
+    "noise_seed": "1000 + seed (same as exp2 in #213)",
+    "current_per_magnitude": 1.2
+  },
+  "metrics": {
+    "runaway_fraction": 0.0,
+    "lifetime_ms": 130.0,
+    "spread_after_fraction": 0.41259765625,
+    "spread_new_fraction": 0.214111328125,
+    "content_after_accuracy": 0.578125,
+    "probe_novel_fraction": 0.189208984375,
+    "content_probe_accuracy": 0.515625
+  },
+  "raw": [
+    "research/reverberation/results/bench_candidates/cut_in/gain3.0_inh4.0/spikes.jsonl.gz"
+  ],
+  "created": "2026-12-16T19:13:59+00:00"
+}
