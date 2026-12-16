@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
@@ -88,6 +89,18 @@ FROZEN_SOURCE_NODEIDS = {
 }
 
 
+# Tests that give a real subprocess and a real fsync only a 0.1 s wall allowance (the
+# supervisor's terminal cost write). Under `pytest -n auto` other workers load the same
+# CPU and disk, so the allowance can run out and the test fails with "signal 14" for a
+# reason that has nothing to do with the code. They are left out of xdist workers and CI
+# runs them afterwards on their own:
+#   python -m pytest -m serial -p no:xdist
+SERIAL_NODEIDS = {
+    ("test_plasticity_retention_runner.py", "test_dummy_subprocess_capture_overflow_is_failure"),
+    ("test_plasticity_retention_runner.py", "test_dummy_subprocess_wall_timeout_is_failure"),
+}
+
+
 def classify_filename(filename: str, test_name: str) -> tuple[str, ...]:
     """Return the marker names for one collected test without moving its module."""
     if (filename, test_name) in FROZEN_SOURCE_NODEIDS:
@@ -105,13 +118,24 @@ def classify_filename(filename: str, test_name: str) -> tuple[str, ...]:
     return ()
 
 
-def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
     """Assign tiers from module responsibility without moving test files."""
+    in_xdist_worker = bool(os.environ.get("PYTEST_XDIST_WORKER"))
+    kept, deselected = [], []
     for item in items:
         filename = Path(str(item.fspath)).name
         test_name = getattr(item, "originalname", None) or item.name
         for marker in classify_filename(filename, test_name):
             item.add_marker(getattr(pytest.mark, marker))
+        if (filename, test_name) in SERIAL_NODEIDS:
+            item.add_marker(pytest.mark.serial)
+            if in_xdist_worker:
+                deselected.append(item)
+                continue
+        kept.append(item)
+    if deselected:
+        config.hook.pytest_deselected(items=deselected)
+        items[:] = kept
 
 
 @pytest.fixture

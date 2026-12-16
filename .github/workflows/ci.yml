@@ -49,7 +49,11 @@ jobs:
         id: tests
         # Parallel across the runner's cores. Frozen-source contracts are excluded by the
         # default markers in pyproject.toml; run them with the frozen-source workflow.
-        run: python -m pytest -q -n auto
+        # Tests marked serial have sub-second wall allowances, so they skip the xdist
+        # workers and run afterwards on their own.
+        run: |
+          python -m pytest -q -n auto
+          python -m pytest -q -m serial -p no:xdist
       - name: Validate bundle
         id: validate_bundle
         run: python scripts/validate_bundle.py
@@ -126,3 +130,27 @@ jobs:
           always() && steps.evidence.outcome == 'success' &&
           steps.evidence.outputs.configured_checks_passed != 'true'
         run: exit 1
+
+  research-layout:
+    name: research layout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check cards, claims and replications
+        run: python -I -B tools/claims.py check
+      - name: Check research/INDEX.md is up to date
+        run: python -I -B tools/claims.py index --check
+      - name: Check branch name starts with an agent name
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            codex/*|claude/*|claude-duet/*|orca/*|chatgpt/*|chatgpt-dots/*|muse/*|yuki/*) echo "ok: $HEAD_REF" ;;
+            *) echo "::warning::ブランチ名は <エージェント名>/<テーマID>-<中身> にしてください（AGENTS.md 5章）: $HEAD_REF" ;;
+          esac
