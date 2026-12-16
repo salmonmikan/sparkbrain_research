@@ -94,3 +94,50 @@ value = -0.012083
 tolerance = 0.006
 command = "python research/ignition-stability/code/run.py --out {out}"
 result = "research/ignition-stability/results/f3d_dev/result.json"
+
+# C009〜C012 は「F3f を src に入れるかの判断材料」（事前メモ notes/f3f_src_readiness_prereg_20261217.md）の実行から。
+# 結果のまとめ: notes/f3f_src_readiness_results_20261217.md。開発・探索の段階の数字。
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-17
+statement = "新しい seed（SwitchWorld 6000〜6399、400 エピソード）でも、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.016〜−0.008。#219 の −0.012 とほぼ同じで、許容 −0.02 の内側）"
+metric = "f3f_switchworld6000_accuracy_diff"
+value = -0.011583
+tolerance = 0.006
+command = "python research/ignition-stability/code/f3f_src_readiness.py --out {out}"
+result = "research/ignition-stability/results/f3f_src_readiness/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-17
+statement = "src の評価器の 6 世界（seed 6000〜6099）で、F3f と現行の正答率の差は、いちばん悪い delayed_evidence_world でも約 −0.017（許容 −0.02 の内側）"
+metric = "f3f_worlds_accuracy_diff_min"
+value = -0.016667
+tolerance = 0.006
+command = "python research/ignition-stability/code/f3f_src_readiness.py --out {out}"
+result = "research/ignition-stability/results/f3f_src_readiness/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-17
+statement = "SwitchWorld（seed 6000〜6399）で、F3f の作業空間からの放送の数は現行の約 0.84 倍（同じ仮説の再点火がなくなった分、下流に届く放送が約 16% 減る）"
+metric = "f3f_broadcasts_ratio_vs_current"
+value = 0.841167
+tolerance = 0.03
+command = "python research/ignition-stability/code/f3f_src_readiness.py --out {out}"
+result = "research/ignition-stability/results/f3f_src_readiness/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-17
+statement = "src の評価器の multi_object_world（seed 6000〜6099）では、現行・F3b・F3f のどれも物体 a の予測を 1 度も出さない。そのため、作業空間を読むこの課題では F3f の影響を測れない"
+metric = "multi_object_world_decided_steps_all_candidates"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/f3f_src_readiness.py --out {out}"
+result = "research/ignition-stability/results/f3f_src_readiness/result.json"

@@ -1,0 +1,789 @@
+{
+ "R1": {
+  "F3b-current": {
+   "accuracy_all_steps": {
+    "changed": 183,
+    "ci95": [
+     -0.011667,
+     -0.005
+    ],
+    "mean_diff": -0.00825,
+    "n": 400
+   },
+   "mean_switch_latency": {
+    "changed": 298,
+    "ci95": [
+     0.020765,
+     0.128289
+    ],
+    "mean_diff": 0.074121,
+    "n": 390
+   },
+   "recovery_rate": {
+    "changed": 32,
+    "ci95": [
+     -0.021958,
+     -0.000524
+    ],
+    "mean_diff": -0.011128,
+    "n": 400
+   }
+  },
+  "F3f-F3b": {
+   "accuracy_all_steps": {
+    "changed": 154,
+    "ci95": [
+     -0.006667,
+     -0.0
+    ],
+    "mean_diff": -0.003333,
+    "n": 400
+   },
+   "mean_switch_latency": {
+    "changed": 255,
+    "ci95": [
+     -0.034999,
+     0.02619
+    ],
+    "mean_diff": -0.003274,
+    "n": 392
+   },
+   "recovery_rate": {
+    "changed": 20,
+    "ci95": [
+     -0.005542,
+     0.006729
+    ],
+    "mean_diff": 0.000313,
+    "n": 400
+   }
+  },
+  "F3f-current": {
+   "accuracy_all_steps": {
+    "changed": 195,
+    "ci95": [
+     -0.01575,
+     -0.008
+    ],
+    "mean_diff": -0.011583,
+    "n": 400
+   },
+   "mean_switch_latency": {
+    "changed": 286,
+    "ci95": [
+     0.014599,
+     0.131404
+    ],
+    "mean_diff": 0.07083,
+    "n": 390
+   },
+   "recovery_rate": {
+    "changed": 31,
+    "ci95": [
+     -0.021815,
+     -0.000464
+    ],
+    "mean_diff": -0.010815,
+    "n": 400
+   }
+  }
+ },
+ "R2": {
+  "F3b-current": {
+   "contradiction_world": {
+    "accuracy_all_steps": {
+     "changed": 30,
+     "ci95": [
+      -0.004333,
+      0.006333
+     ],
+     "mean_diff": 0.001,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "delayed_evidence_world": {
+    "accuracy_all_steps": {
+     "changed": 34,
+     "ci95": [
+      -0.015667,
+      -0.004333
+     ],
+     "mean_diff": -0.01,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 5,
+     "ci95": [
+      -0.045,
+      0.006667
+     ],
+     "mean_diff": -0.016667,
+     "n": 100
+    }
+   },
+   "goal_conflict_world": {
+    "accuracy_all_steps": {
+     "changed": 13,
+     "ci95": [
+      -0.005,
+      -0.000333
+     ],
+     "mean_diff": -0.002667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 13,
+     "ci95": [
+      -0.005,
+      -0.000333
+     ],
+     "mean_diff": -0.002667,
+     "n": 100
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "multi_object_world": {
+    "accuracy_all_steps": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "reliability_world": {
+    "accuracy_all_steps": {
+     "changed": 31,
+     "ci95": [
+      -0.007333,
+      0.005
+     ],
+     "mean_diff": -0.001,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "switchworld": {
+    "accuracy_all_steps": {
+     "changed": 42,
+     "ci95": [
+      -0.016,
+      -0.001333
+     ],
+     "mean_diff": -0.008333,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 4,
+     "ci95": [
+      -0.021667,
+      -0.001667
+     ],
+     "mean_diff": -0.010333,
+     "n": 100
+    }
+   }
+  },
+  "F3f-F3b": {
+   "contradiction_world": {
+    "accuracy_all_steps": {
+     "changed": 33,
+     "ci95": [
+      -0.011,
+      0.002667
+     ],
+     "mean_diff": -0.003667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "delayed_evidence_world": {
+    "accuracy_all_steps": {
+     "changed": 31,
+     "ci95": [
+      -0.011667,
+      -0.002
+     ],
+     "mean_diff": -0.006667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 4,
+     "ci95": [
+      -0.045,
+      0.03
+     ],
+     "mean_diff": -0.005,
+     "n": 100
+    }
+   },
+   "goal_conflict_world": {
+    "accuracy_all_steps": {
+     "changed": 17,
+     "ci95": [
+      -0.010333,
+      -0.000333
+     ],
+     "mean_diff": -0.005333,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 17,
+     "ci95": [
+      -0.010333,
+      -0.000333
+     ],
+     "mean_diff": -0.005333,
+     "n": 100
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "multi_object_world": {
+    "accuracy_all_steps": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "reliability_world": {
+    "accuracy_all_steps": {
+     "changed": 35,
+     "ci95": [
+      -0.004,
+      0.008
+     ],
+     "mean_diff": 0.002,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "switchworld": {
+    "accuracy_all_steps": {
+     "changed": 38,
+     "ci95": [
+      -0.01,
+      0.003
+     ],
+     "mean_diff": -0.003667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 2,
+     "ci95": [
+      0.0,
+      0.009333
+     ],
+     "mean_diff": 0.003667,
+     "n": 100
+    }
+   }
+  },
+  "F3f-current": {
+   "contradiction_world": {
+    "accuracy_all_steps": {
+     "changed": 38,
+     "ci95": [
+      -0.010667,
+      0.005333
+     ],
+     "mean_diff": -0.002667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "delayed_evidence_world": {
+    "accuracy_all_steps": {
+     "changed": 47,
+     "ci95": [
+      -0.022667,
+      -0.010333
+     ],
+     "mean_diff": -0.016667,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 7,
+     "ci95": [
+      -0.06,
+      0.01
+     ],
+     "mean_diff": -0.021667,
+     "n": 100
+    }
+   },
+   "goal_conflict_world": {
+    "accuracy_all_steps": {
+     "changed": 21,
+     "ci95": [
+      -0.013,
+      -0.003333
+     ],
+     "mean_diff": -0.008,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 21,
+     "ci95": [
+      -0.013,
+      -0.003333
+     ],
+     "mean_diff": -0.008,
+     "n": 100
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "multi_object_world": {
+    "accuracy_all_steps": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "reliability_world": {
+    "accuracy_all_steps": {
+     "changed": 35,
+     "ci95": [
+      -0.004667,
+      0.007333
+     ],
+     "mean_diff": 0.001,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_diff": 0.0,
+     "n": 100
+    }
+   },
+   "switchworld": {
+    "accuracy_all_steps": {
+     "changed": 49,
+     "ci95": [
+      -0.019,
+      -0.005
+     ],
+     "mean_diff": -0.012,
+     "n": 100
+    },
+    "action_accuracy": {
+     "changed": 0,
+     "ci95": null,
+     "mean_diff": null,
+     "n": 0
+    },
+    "object_cross_talk": {
+     "changed": 0,
+     "ci95": [
+      0,
+      0
+     ],
+     "mean_diff": 0,
+     "n": 100
+    },
+    "recovery_rate": {
+     "changed": 2,
+     "ci95": [
+      -0.016667,
+      0.0
+     ],
+     "mean_diff": -0.006667,
+     "n": 100
+    }
+   }
+  },
+  "means": {
+   "F3b": {
+    "contradiction_world": 0.762333,
+    "delayed_evidence_world": 0.695,
+    "goal_conflict_world": 0.865667,
+    "multi_object_world": 0.0,
+    "reliability_world": 0.782333,
+    "switchworld": 0.600667
+   },
+   "F3f": {
+    "contradiction_world": 0.758667,
+    "delayed_evidence_world": 0.688333,
+    "goal_conflict_world": 0.860333,
+    "multi_object_world": 0.0,
+    "reliability_world": 0.784333,
+    "switchworld": 0.597
+   },
+   "current": {
+    "contradiction_world": 0.761333,
+    "delayed_evidence_world": 0.705,
+    "goal_conflict_world": 0.868333,
+    "multi_object_world": 0.0,
+    "reliability_world": 0.783333,
+    "switchworld": 0.609
+   }
+  }
+ },
+ "R3": {
+  "F3b": {
+   "accuracy_all_steps": 0.58875,
+   "broadcasts_per_episode": 56.255,
+   "ignitions_per_episode": 28.1275
+  },
+  "F3f": {
+   "accuracy_all_steps": 0.585417,
+   "broadcasts_per_episode": 48.855,
+   "ignitions_per_episode": 24.4275
+  },
+  "current": {
+   "accuracy_all_steps": 0.597,
+   "broadcasts_per_episode": 58.08,
+   "ignitions_per_episode": 29.04
+  }
+ },
+ "decision": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "all": true
+ },
+ "multi_object_world_decided_steps_all_candidates": 0,
+ "status": "EXPLORATORY / NON_EVIDENTIARY"
+}
