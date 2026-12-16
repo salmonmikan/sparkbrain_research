@@ -1,0 +1,60 @@
+# #208 の再凍結計画（下書き、2026-12-17）
+
+状態: **下書き**。#205 が main に入り、その版の再凍結ツール
+（`scripts/refreeze_runtime_inventory_20261216.py`）に「既存ファイル変更」モードを足したあとで実行する。
+方式はすみの判断（案A、2026-12-17）による: 置換先は現行の凍結契約と、そこから連鎖して固定値が変わる
+ファイルに限る。過去の記録は当時の事実なので書き換えない。
+
+## #208 が変える凍結対象
+
+| ファイル | 現行契約での固定のされ方 |
+|---|---|
+| `src/sparkbrain/engine.py` | 全ソース一覧（`runtime_sources_sha256`）、M1 の allocation 型一覧 |
+| `src/sparkbrain/validation.py` | 同上 |
+| `src/sparkbrain/v03_seed/loop.py` | 同上 |
+| `src/sparkbrain/v03_seed/coalition.py` | 同上に加え、G0 v2/v3 と M1 経路の契約の `files`（実行オブジェクトのクラス束縛。ファイル SHA-256 とクラスの行範囲） |
+| `schemas/state-v0.2.schema.json` | スキーマ一覧（`runtime_schema_sha256`） |
+
+## 試し流しの結果（scratch、コミットなし）
+
+LF の作業ツリーで、#205 の先頭（`fc0123cb`）の上に #208 を載せ、#205 のツールの assert だけを緩めた版
+（変更を許すファイルを明示）を実行した。
+
+- 一覧 3 件の `runtime_sources_sha256` と M1 の allocation 型一覧が更新され、連鎖で 15 件の固定値が
+  変わった（#205 と同じ 13 ファイル + G0_V2 / G0_V3 の実行オブジェクト）。過去の記録は 1 件も変わらなかった
+  （ツールは src のダイジェストを全体置換しない。置換するのは書き換えた契約ファイルのダイジェストだけ）。
+- それでも残った失敗（Windows で権限が要るシンボリックリンクのテストを除く）:
+  1. `runtime_schema_sha256` の不一致（G0 v2/v3 契約、M1 経路契約）。ツールがスキーマ一覧を扱っていない。
+  2. `loaded class source origin/hash differs`。契約の `files["src/sparkbrain/v03_seed/coalition.py"]` の
+     SHA-256 とクラスの行範囲が古いまま。
+  3. `tests/test_assembly_m1_g0_eligibility.py:168` が、過去のソースと現行の最初の差分を
+     `src/sparkbrain/v032/checkpoint.py` と期待している。#208 後は `src/sparkbrain/engine.py` が先に来る。
+     テストの意図（現行を過去のソースとして受け入れない）は変わらないので、期待値だけを直す。
+
+## ツールに足す「既存ファイル変更」モード（案）
+
+1. 変更を許す src とスキーマのファイルを引数で明示し、それ以外の既存ファイルが変わっていたら止まる。
+2. `runtime_schema_sha256` も `runtime_sources_sha256` と同じ規則で作り直す。
+3. 契約の `files` に載っているファイルが変わった場合は、その `sha256` とクラスの witness
+   （`class_spec`）を作り直す。クラスの集合が変わった場合は止まる。
+4. allocation 型一覧は、変更を許したファイルのクラスだけ作り直しを許す。
+5. 連鎖の置換は今のツールと同じ（書き換えた契約ファイルと実行オブジェクトのダイジェストだけ）。
+6. 対応表（旧 → 新）と旧固定のコミット SHA を、この文書の確定版と JSON に残す。
+
+## 書き換えないもの（過去の記録）
+
+src の旧ダイジェストが載っているが、当時の事実の記録なので触らない:
+`artifacts/exploratory/m1-outcome-identity-20261001T1458Z/review/**`、
+`artifacts/research/assembly_m1_g0_20261002/`、`assembly_m1_g0_v1_*`、
+`g0_joint_ownership_preparation_20261002/`、`plasticity_retention_*`、`v05_acquired_ownership_*`、
+`v05_history_export_*`、`v05_paired_coverage_*`、`artifacts/exploratory/event_clock/**`、
+`workspace_contention/**`、`sense_to_ignition_dev/manifest.json`（#212）、
+`artifacts/validation_manifest.json`、`artifacts/v03/c17_functional_organs/preregistration.json`、
+`scripts/g0_prelaunch/published_baseline_inventory.json`。
+
+## 判断が要る点
+
+- `v03_seed/coalition.py` は G0 実行オブジェクトのクラス集合に入っている。#208 の変更は既定の動作を
+  変えないが、案Aのままだと G0 オブジェクトが束縛するクラスのソースが変わる。代わりに、v0.3 の証拠モードを
+  `CoalitionGate` のサブクラスとして新しいモジュールに移せば、`coalition.py` はバイト単位で元のままにでき、
+  `files` の作り直し（上の 3）が要らなくなる。
