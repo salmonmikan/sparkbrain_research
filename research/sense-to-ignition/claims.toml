@@ -8,7 +8,7 @@ statement = "なでる向きの課題（clean_switch, 8 seed）で、Assembly �
 metric = "accuracy_clean"
 value = 0.5312
 tolerance = 0.02
-command = "python scripts/exploratory_sense_to_ignition.py --output /tmp/s2i"
+command = "python scripts/exploratory_sense_to_ignition.py --output {out}"
 
 [[claim]]
 id = "C002"
@@ -18,4 +18,4 @@ statement = "位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_
 metric = "accuracy_jitter"
 value = 0.3854
 tolerance = 0.03
-command = "python scripts/exploratory_sense_to_ignition.py --output /tmp/s2i"
+command = "python scripts/exploratory_sense_to_ignition.py --output {out}"

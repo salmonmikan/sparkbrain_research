@@ -121,3 +121,69 @@ def test_result_record_rules():
     jsonschema = pytest.importorskip("jsonschema")
     schema = json.loads((ROOT / "bench/schema/result.schema.json").read_text(encoding="utf-8"))
     jsonschema.validate(good, schema)
+
+
+def _record(agent, value):
+    return {
+        "schema": "sparkbrain-result/1",
+        "theme": "demo",
+        "agent": agent,
+        "command": "python run.py",
+        "commit": "abc",
+        "seeds": [0],
+        "metrics": {"acc": value},
+        "raw": ["raw.jsonl.gz"],
+    }
+
+
+def _sandbox(tmp_path, monkeypatch, command):
+    theme = tmp_path / "research" / "demo"
+    (theme / "results" / "C001").mkdir(parents=True)
+    original = _record("claude", 0.5)
+    (theme / "results" / "C001" / "result.json").write_text(json.dumps(original))
+    (theme / "CARD.md").write_text(
+        '+++\nid = "demo"\ntitle = "demo"\nquestion = "q"\nagents = ["claude"]\n'
+        'stage = "実験中"\nupdated = 2026-12-17\n+++\n'
+    )
+    (theme / "claims.toml").write_text(
+        '[[claim]]\nid = "C001"\nby = "claude"\ndate = 2026-12-17\n'
+        'statement = "s"\nmetric = "acc"\nvalue = 0.5\ntolerance = 0.05\n'
+        f"command = {json.dumps(command)}\n"
+        'result = "research/demo/results/C001/result.json"\n'
+    )
+    monkeypatch.setattr(claims, "ROOT", tmp_path)
+    monkeypatch.setattr(claims, "RESEARCH", tmp_path / "research")
+    monkeypatch.setattr(claims, "_git_head", lambda: "test")
+    return theme, original
+
+
+@pytest.mark.parametrize("bad", ["nan", "inf", "-inf"])
+def test_replicate_rejects_non_finite_value(tmp_path, monkeypatch, bad):
+    theme, _ = _sandbox(tmp_path, monkeypatch, "true {out}")
+    with pytest.raises(SystemExit):
+        claims.main(["replicate", "demo/C001", "--agent", "muse", "--value", bad])
+    assert not (theme / "replications.toml").exists()
+
+
+def test_replicate_run_keeps_original_result(tmp_path, monkeypatch):
+    template = tmp_path / "replica.json"
+    template.write_text(json.dumps(_record("muse", 0.52)))
+    copier = (
+        "import os, shutil, sys; os.makedirs(sys.argv[2], exist_ok=True); "
+        "shutil.copy(sys.argv[1], os.path.join(sys.argv[2], 'result.json'))"
+    )
+    command = f'"{sys.executable}" -c "{copier}" "{template}" {{out}}'
+    theme, original = _sandbox(tmp_path, monkeypatch, command)
+    assert claims.main(["replicate", "demo/C001", "--agent", "muse", "--run"]) == 0
+    kept = json.loads((theme / "results" / "C001" / "result.json").read_text())
+    assert kept == original
+    reps = list((theme / "results" / "replications").glob("C001-muse-*/result.json"))
+    assert len(reps) == 1
+    assert "value = 0.52" in (theme / "replications.toml").read_text()
+
+
+def test_claim_with_result_needs_out_placeholder(tmp_path, monkeypatch):
+    _sandbox(tmp_path, monkeypatch, "python run.py --output research/demo/results/C001")
+    problems = claims.Problems()
+    claims.load_all(problems)
+    assert any("{out}" in str(item) for item in problems)

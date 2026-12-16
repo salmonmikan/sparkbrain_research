@@ -42,6 +42,7 @@ STAGES = ("構想", "実験中", "まとめ中", "休止", "終了")
 THEME_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 CLAIM_ID = re.compile(r"^C\d{3,}$")
 RESULT_SCHEMA = "sparkbrain-result/1"
+OUT_PLACEHOLDER = "{out}"
 
 STATUS_PROPOSED = "提案"
 STATUS_CONFIRMED = "確認済み"
@@ -241,10 +242,18 @@ def _parse_claim(raw: dict, theme_id: str, where: Path, problems: Problems) -> C
         problems.add(where, f"{claim_id}: date を書いてください")
         ok = False
     result = raw.get("result", "")
+    command = raw.get("command", "")
     if result:
         result_path = ROOT / result
         if result_path.exists():
             _check_result(result_path, raw.get("metric", ""), problems)
+        if command and OUT_PLACEHOLDER not in command:
+            problems.add(
+                where,
+                f"{claim_id}: result を書くときは command の出力先を "
+                f"{OUT_PLACEHOLDER} にしてください（追試で元の結果を上書きしないため）",
+            )
+            ok = False
     if not ok:
         return None
     return Claim(
@@ -256,7 +265,7 @@ def _parse_claim(raw: dict, theme_id: str, where: Path, problems: Problems) -> C
         metric=raw["metric"],
         value=value,
         tolerance=tolerance,
-        command=raw.get("command", ""),
+        command=command,
         result=result,
     )
 
@@ -465,20 +474,39 @@ def cmd_replicate(args: argparse.Namespace) -> int:
     claim = _find_claim(themes, args.claim)
     if args.value is not None:
         value = float(args.value)
+        if not math.isfinite(value):
+            raise SystemExit("--value には有限の数値を渡してください")
     else:
         if not claim.command or not claim.result:
             raise SystemExit(
                 "この主張には command と result がないので --value で値を渡してください"
             )
-        print(f"実行: {claim.command}")
-        done = subprocess.run(claim.command, cwd=ROOT, shell=True, check=False)
+        if OUT_PLACEHOLDER not in claim.command:
+            raise SystemExit(
+                f"command に {OUT_PLACEHOLDER} がないので、元の結果を上書きせずに実行できません。"
+                "--value で値を渡してください"
+            )
+        stamp = dt.datetime.now().strftime("%Y%m%dT%H%M%S")
+        out_dir = (
+            RESEARCH / claim.theme / "results" / "replications" / f"{claim.id}-{args.agent}-{stamp}"
+        )
+        out_dir.mkdir(parents=True, exist_ok=False)
+        command = claim.command.replace(OUT_PLACEHOLDER, str(out_dir.relative_to(ROOT)))
+        print(f"実行: {command}")
+        done = subprocess.run(command, cwd=ROOT, shell=True, check=False)
         if done.returncode != 0:
             raise SystemExit(f"コマンドが終了コード {done.returncode} で失敗しました")
-        data = json.loads((ROOT / claim.result).read_text(encoding="utf-8"))
+        result_path = out_dir / Path(claim.result).name
+        if not result_path.exists():
+            raise SystemExit(f"結果ファイルがありません: {result_path.relative_to(ROOT)}")
+        data = json.loads(result_path.read_text(encoding="utf-8"))
         bad = result_problems(data)
         if bad:
             raise SystemExit("結果ファイルの形が違います: " + " / ".join(bad))
-        value = float(data["metrics"][claim.metric])
+        value = _number(data["metrics"].get(claim.metric))
+        if value is None:
+            raise SystemExit(f"結果ファイルの {claim.metric} が有限の数値ではありません")
+        print(f"追試の結果: {result_path.relative_to(ROOT)}")
     passed = abs(value - claim.value) <= claim.tolerance
     rep_path = RESEARCH / claim.theme / "replications.toml"
     block = (

@@ -9,5 +9,6 @@
 # metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
 # value = 0.53
 # tolerance = 0.02                   # この幅に入れば再現とみなす
-# command = "python research/theme-id/code/run.py"   # 再現コマンド（リポジトリ直下で実行）
-# result = "research/theme-id/results/result.json"   # bench/FORMAT.md の形の結果記録
+# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
+# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
+# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない

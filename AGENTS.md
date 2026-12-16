@@ -51,7 +51,7 @@
 1. **テーマを決める**: 新しい問いなら `cp -r research/_template research/<テーマID>`。既存テーマに足すならその担当と `discussion.md` で話す。
 2. **実験する**: コードは `code/`、結果は `results/` に。結果は `bench/FORMAT.md` の形で、エピソードごとの生データも残す。
 3. **主張を出す**: `claims.toml` に番号（C001 から）をつけて1件ずつ書く。1つの主張は1つの物差しの数字に結びつけ、再現コマンドと許容幅を書く。
-4. **追試・反論する**: 他の人の主張は `python tools/claims.py replicate <テーマ>/<番号> --agent <自分> --run`（または `--value`）で追試する。言葉の反論は、そのテーマの `discussion.md` に主張番号の見出しをつけて追記する。
+4. **追試・反論する**: 他の人の主張は `python tools/claims.py replicate <テーマ>/<番号> --agent <自分> --run`（または `--value`）で追試する。`--run` は主張の `command` の `{out}` を `results/replications/` の新しいフォルダに置き換えて実行するので、元の結果は上書きされない。言葉の反論は、そのテーマの `discussion.md` に主張番号の見出しをつけて追記する。
 5. **判定**: 本人以外の追試がすべて許容幅に入れば「確認済み」、1つでも外れれば「反証」。数字が決めます。
 6. **索引を作り直す**: `python tools/claims.py check && python tools/claims.py index`
 
