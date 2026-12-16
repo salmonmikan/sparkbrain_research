@@ -6,14 +6,7 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from .belief import PersistentBeliefField
-from .coalition import (
-    C14_BOUNDED_MODE,
-    C14_EVIDENCE_MODE,
-    LEGACY_EVIDENCE_MODE,
-    LEGACY_MODE,
-    CoalitionGate,
-    CoalitionGateConfig,
-)
+from .coalition import C14_BOUNDED_MODE, LEGACY_MODE, CoalitionGate, CoalitionGateConfig
 from .contracts import EvidenceContribution, IgnitionDecision, PerceptualSpark, SensorySample
 from .evidence import EvidenceLedger
 from .sensory_field import AdaptiveSensoryField
@@ -72,7 +65,6 @@ class V03ReferenceLoop:
         sample: SensorySample,
         *,
         goal_bias: dict[str, float] | None = None,
-        gate_mode: str = LEGACY_MODE,
     ) -> V03StepResult:
         sparks = self.sensory_field.observe(sample, goal_bias=goal_bias)
         touched_objects: set[str | None] = set()
@@ -85,7 +77,7 @@ class V03ReferenceLoop:
                 self.belief_field.seed(contribution.object_key, contribution.belief_key)
 
         decisions = tuple(
-            self._evaluate_object(object_key, now=sample.time, gate_mode=gate_mode)
+            self._evaluate_object(object_key, now=sample.time)
             for object_key in sorted(touched_objects, key=lambda item: item or "")
         )
         return V03StepResult(sparks, decisions, self._belief_snapshot())
@@ -103,8 +95,6 @@ class V03ReferenceLoop:
         allowed_modes = {
             LEGACY_MODE,
             C14_BOUNDED_MODE,
-            LEGACY_EVIDENCE_MODE,
-            C14_EVIDENCE_MODE,
             "G0_probability_margin",
             "G1_no_coalition_ablation",
         }

@@ -5,15 +5,22 @@
 方式はすみの判断（案A、2026-12-17）による: 置換先は現行の凍結契約と、そこから連鎖して固定値が変わる
 ファイルに限る。過去の記録は当時の事実なので書き換えない。
 
-## #208 が変える凍結対象
+## #208 が変える凍結対象（A-1 適用後）
 
-| ファイル | 現行契約での固定のされ方 |
-|---|---|
-| `src/sparkbrain/engine.py` | 全ソース一覧（`runtime_sources_sha256`）、M1 の allocation 型一覧 |
-| `src/sparkbrain/validation.py` | 同上 |
-| `src/sparkbrain/v03_seed/loop.py` | 同上 |
-| `src/sparkbrain/v03_seed/coalition.py` | 同上に加え、G0 v2/v3 と M1 経路の契約の `files`（実行オブジェクトのクラス束縛。ファイル SHA-256 とクラスの行範囲） |
-| `schemas/state-v0.2.schema.json` | スキーマ一覧（`runtime_schema_sha256`） |
+すみの判断（A-1、2026-12-17）で、v0.3 の証拠モードを `CoalitionGate` のサブクラス
+`EvidenceStabilityCoalitionGate`（新モジュール `src/sparkbrain/v03_seed/evidence_gate.py`）に移した。
+`v03_seed/coalition.py` と `v03_seed/loop.py` は main とバイト単位で同じに戻した。G0 実行オブジェクトが
+束縛するクラスは変わらない。移したあとも `scripts/dev_v03_evidence_gate.py` の出力 5 ファイルは、
+移す前にコミットした結果とバイト単位で一致した。
+
+| ファイル | 変化 | 現行契約での固定のされ方 |
+|---|---|---|
+| `src/sparkbrain/engine.py` | 変更 | 全ソース一覧（`runtime_sources_sha256`）、M1 の allocation 型一覧 |
+| `src/sparkbrain/validation.py` | 変更 | 同上 |
+| `src/sparkbrain/v03_seed/evidence_gate.py` | 追加 | 同上（#205 のツールがそのまま扱う） |
+| `schemas/state-v0.2.schema.json` | 変更 | スキーマ一覧（`runtime_schema_sha256`） |
+
+以下の「試し流し」は A-1 の前（coalition.py を変えていた版）の記録である。
 
 ## 試し流しの結果（scratch、コミットなし）
 
@@ -35,8 +42,7 @@ LF の作業ツリーで、#205 の先頭（`fc0123cb`）の上に #208 を載�
 
 1. 変更を許す src とスキーマのファイルを引数で明示し、それ以外の既存ファイルが変わっていたら止まる。
 2. `runtime_schema_sha256` も `runtime_sources_sha256` と同じ規則で作り直す。
-3. 契約の `files` に載っているファイルが変わった場合は、その `sha256` とクラスの witness
-   （`class_spec`）を作り直す。クラスの集合が変わった場合は止まる。
+3. 契約の `files` に載っているファイルが変わっていたら止まる（A-1 により #208 では起きない）。
 4. allocation 型一覧は、変更を許したファイルのクラスだけ作り直しを許す。
 5. 連鎖の置換は今のツールと同じ（書き換えた契約ファイルと実行オブジェクトのダイジェストだけ）。
 6. 対応表（旧 → 新）と旧固定のコミット SHA を、この文書の確定版と JSON に残す。
@@ -52,9 +58,8 @@ src の旧ダイジェストが載っているが、当時の事実の記録な�
 `artifacts/validation_manifest.json`、`artifacts/v03/c17_functional_organs/preregistration.json`、
 `scripts/g0_prelaunch/published_baseline_inventory.json`。
 
-## 判断が要る点
+## 決まったこと
 
-- `v03_seed/coalition.py` は G0 実行オブジェクトのクラス集合に入っている。#208 の変更は既定の動作を
-  変えないが、案Aのままだと G0 オブジェクトが束縛するクラスのソースが変わる。代わりに、v0.3 の証拠モードを
-  `CoalitionGate` のサブクラスとして新しいモジュールに移せば、`coalition.py` はバイト単位で元のままにでき、
-  `files` の作り直し（上の 3）が要らなくなる。
+- `v03_seed/coalition.py` は G0 実行オブジェクトのクラス集合に入っているため、変えない（A-1）。
+- `engine.py` と `validation.py` は G0 の `files` に入っておらず、一覧と allocation 型だけで固定されて
+  いるので、変更を残して再凍結する。

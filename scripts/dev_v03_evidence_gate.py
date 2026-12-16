@@ -14,13 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from sparkbrain.v03_seed import EvidenceContribution, SensorySample, V03ReferenceLoop
-from sparkbrain.v03_seed import revision as revision_module
 from sparkbrain.v03_seed.coalition import (
     C14_BOUNDED_MODE,
-    C14_EVIDENCE_MODE,
-    LEGACY_EVIDENCE_MODE,
-    LEGACY_MODE,
+    CoalitionGate,
+    CoalitionGateConfig,
 )
+from sparkbrain.v03_seed.evidence_gate import EvidenceStabilityCoalitionGate
 from sparkbrain.v03_seed.revision import (
     BELIEF_ORDER,
     RevisionController,
@@ -68,15 +67,23 @@ def _sample(index: int, source: str, feature: str) -> SensorySample:
                          values={feature: 1.0}, correlation_group=f"g-{source}")
 
 
-def control_unrelated(mode: str) -> list[dict[str, Any]]:
+def _gate(evidence: bool, config: CoalitionGateConfig | None = None) -> CoalitionGate:
+    return EvidenceStabilityCoalitionGate(config) if evidence else CoalitionGate(config)
+
+
+def control_unrelated(evidence: bool) -> list[dict[str, Any]]:
     rows = []
     for count in (0, 1, 2, 4):
-        loop = V03ReferenceLoop(_Interpreter(0.0))
+        # Same gate configuration as the V03ReferenceLoop default.
+        loop = V03ReferenceLoop(
+            _Interpreter(0.0),
+            coalition_gate=_gate(evidence, CoalitionGateConfig(ignition_threshold=1.2)),
+        )
         samples = [_sample(0, "srcA", "a"), _sample(1, "srcB", "b")]
         samples += [_sample(10 + k, f"srcU{k}", f"u{k}") for k in range(count)]
         first = None
         for step, sample in enumerate(samples):
-            result = loop.process(sample, gate_mode=mode)
+            result = loop.process(sample)
             if first is None and any(d.ignited and d.belief_key == "alpha"
                                      for d in result.decisions):
                 first = step
@@ -89,7 +96,7 @@ def _decision(decision: Any) -> dict[str, Any]:
     return {"ignited": decision.ignited, "winner": decision.belief_key, "reason": decision.reason}
 
 
-def c14_rows(mode: str) -> list[dict[str, Any]]:
+def c14_rows(evidence: bool) -> list[dict[str, Any]]:
     runner = _c14_runner()
     protocol = json.loads(C14_PROTOCOL.read_text(encoding="utf-8"))
     freeze = protocol["final_pre_execution_freeze"]
@@ -99,10 +106,12 @@ def c14_rows(mode: str) -> list[dict[str, Any]]:
         for case_id, spec in freeze["case_specs"].items():
             loop, _ = runner._build_loop(protocol=protocol, seed=seed, case_id=case_id,
                                          stage=spec["primary_stage"])
+            if evidence:
+                loop.coalition_gate = _gate(True)
             decisions = [
                 _decision(loop.settle(now=float(spec["now"]), object_key=spec["entity_key"],
                                       activation_overrides=dict(spec["activation_overrides"]),
-                                      gate_mode=mode))
+                                      gate_mode=C14_BOUNDED_MODE))
                 for _ in range(2)
             ]
             primary = decisions[int(spec["primary_evaluation"]) - 1]
@@ -122,40 +131,35 @@ def _neutral_heads() -> RevisionHeadOutput:
     return RevisionHeadOutput({belief: 1.0 / 3.0 for belief in BELIEF_ORDER}, 1.0, 1.0, 1.0, 0.0)
 
 
-def c15_rows(mode: str) -> list[dict[str, Any]]:
-    saved = revision_module.C14_BOUNDED_MODE
-    revision_module.C14_BOUNDED_MODE = mode
+def c15_rows(evidence: bool) -> list[dict[str, Any]]:
     rows = []
-    try:
-        for split in ("train", "dev", "test"):
-            for episode in build_full_fixture(split):
-                controller = RevisionController()
-                time = 5.0
-                for stage in episode.context_stages:
-                    controller.process_stage(RevisionObservation(
-                        entity_key=episode.entity_key, time=time, evidence=tuple(stage),
-                        entity_condition=C15_E1_ORACLE_ENTITY, heads=_neutral_heads(),
-                    ), stage_role="context")
-                    time += 10.0
-                for variant in episode.variants:
-                    branch = copy.deepcopy(controller)
-                    decision = branch.process_stage(RevisionObservation(
-                        entity_key=episode.entity_key, time=time,
-                        evidence=tuple(variant.assessment_deliveries),
-                        entity_condition=C15_E1_ORACLE_ENTITY, heads=_neutral_heads(),
-                    ))
-                    rows.append({
-                        "split": split, "episode_id": episode.episode_id,
-                        "variant_id": variant.variant_id, "world": episode.world,
-                        "sufficient": episode.sufficient_information,
-                        "target_truth": episode.target_truth,
-                        "transition_target": episode.transition_target,
-                        "ignited": decision.ignited, "belief": decision.belief_key,
-                        "reason": decision.reason,
-                        "predicted_transition": str(decision.predicted_transition),
-                    })
-    finally:
-        revision_module.C14_BOUNDED_MODE = saved
+    for split in ("train", "dev", "test"):
+        for episode in build_full_fixture(split):
+            controller = RevisionController(gate=_gate(evidence))
+            time = 5.0
+            for stage in episode.context_stages:
+                controller.process_stage(RevisionObservation(
+                    entity_key=episode.entity_key, time=time, evidence=tuple(stage),
+                    entity_condition=C15_E1_ORACLE_ENTITY, heads=_neutral_heads(),
+                ), stage_role="context")
+                time += 10.0
+            for variant in episode.variants:
+                branch = copy.deepcopy(controller)
+                decision = branch.process_stage(RevisionObservation(
+                    entity_key=episode.entity_key, time=time,
+                    evidence=tuple(variant.assessment_deliveries),
+                    entity_condition=C15_E1_ORACLE_ENTITY, heads=_neutral_heads(),
+                ))
+                rows.append({
+                    "split": split, "episode_id": episode.episode_id,
+                    "variant_id": variant.variant_id, "world": episode.world,
+                    "sufficient": episode.sufficient_information,
+                    "target_truth": episode.target_truth,
+                    "transition_target": episode.transition_target,
+                    "ignited": decision.ignited, "belief": decision.belief_key,
+                    "reason": decision.reason,
+                    "predicted_transition": str(decision.predicted_transition),
+                })
     return rows
 
 
@@ -185,14 +189,11 @@ def main() -> None:
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     summary: dict[str, Any] = {"status": "development"}
-    for name, process_mode, settle_mode in (
-        ("current", LEGACY_MODE, C14_BOUNDED_MODE),
-        ("evidence", LEGACY_EVIDENCE_MODE, C14_EVIDENCE_MODE),
-    ):
-        c14 = c14_rows(settle_mode)
-        c15 = c15_rows(settle_mode)
+    for name, evidence in (("current", False), ("evidence", True)):
+        c14 = c14_rows(evidence)
+        c15 = c15_rows(evidence)
         summary[name] = {
-            "control_U_process": control_unrelated(process_mode),
+            "control_U_process": control_unrelated(evidence),
             "c14": {
                 "rows": len(c14),
                 "matches_expected_outcome": sum(r["matches_expected_outcome"] for r in c14),
