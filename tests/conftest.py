@@ -104,15 +104,20 @@ def _read_nodeid_list(path: Path) -> set[tuple[str, str]]:
 # frozen-source contracts above. The list lives in tests/old_layout_nodeids.txt.
 OLD_LAYOUT_NODEIDS = _read_nodeid_list(Path(__file__).with_name("old_layout_nodeids.txt"))
 
-# Tests that give a real subprocess and a real fsync only a 0.1 s wall allowance (the
-# supervisor's terminal cost write). Under `pytest -n auto` other workers load the same
-# CPU and disk, so the allowance can run out and the test fails with "signal 14" for a
-# reason that has nothing to do with the code. They are left out of xdist workers and CI
+# Tests that need a process of their own, so they are left out of xdist workers and CI
 # runs them afterwards on their own:
 #   python -m pytest -m serial -p no:xdist
+# - Two supervisor tests give a real subprocess and a real fsync only a 0.1 s wall
+#   allowance (the terminal cost write). Under `pytest -n auto` other workers load the same
+#   CPU and disk, so the allowance can run out and the test fails with "signal 14".
+# - test_no_runtime_import_or_authority_issued asserts that no G0 execution permit exists
+#   in the process. Under xdist a permit issued by a test_g0_execution_support test that
+#   ran earlier on the same worker can still be alive, so the assertion depends on which
+#   tests the worker was given. Its file is hash-pinned, so it cannot be changed.
 SERIAL_NODEIDS = {
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_capture_overflow_is_failure"),
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_wall_timeout_is_failure"),
+    ("test_g0_v3_environment.py", "test_no_runtime_import_or_authority_issued"),
 }
 
 
