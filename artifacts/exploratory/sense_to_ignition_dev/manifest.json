@@ -2,17 +2,17 @@
  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
  "protocol_sha256": "b77aa15e043a8624585d348e59cad5d1d850e9770340f512099d4d821731018d",
  "python": "3.13.18",
- "raw_rows_sha256": "a27903bf4f4d9ddd3db5495487ac0143bc35ea098d44fb17f1f0e0feda9ec571",
+ "raw_rows_sha256": "dc10bdd7b18a4adec61bdb8e7359f3601c80a97e8aa063c8fe98a1bba9c5de08",
  "rows": 6912,
  "sources": {
   "scripts/exploratory_assembly_decision.py": "bbf760f2667c7e3de7b036d5c7b92ca953d49ffc5ecdbf8b53c4ffed64802139",
-  "scripts/exploratory_sense_to_ignition.py": "626dad626f52cde9d3ef95054618c612f4a3dfe4d2d7c90df5ac75c204f4ae5a",
+  "scripts/exploratory_sense_to_ignition.py": "b570a4e65e11a09c353b263d645d04772d147079f7b8595e6f2c1fd7de846738",
   "scripts/exploratory_somatosensory.py": "e4190d11ecc4662dc50441fdcb981cd49cbc4a5db93386310038f84c7b30d895",
   "scripts/somatosensory_worlds.py": "dc7b9c744c6566474d9cf211c0d55a7179aad4e49f6785fdbabffa54c5d53daf",
   "src/sparkbrain/engine.py": "1c4d3a63567cd9b3eeb8e8f037bf88468a75a0f760c9d933fa896d5d3395db07",
   "src/sparkbrain/v05/assemblies.py": "f2dc1b7bbe71fb70ea27bb661111dca2d68ebfeb3e6044e4ec221120d7d12394",
   "src/sparkbrain/v05/brain.py": "d11680e60ebd7d3301a81a1e0e6ffddf39f2d1707843892c241b0865734439c9"
  },
- "summary_sha256": "f729a091cc41ef66b8bcef306f9f09af21157ad63a1ccc4512f3f857b3bffb3c",
- "wall_seconds": 356.9
+ "summary_sha256": "e0ea761982a5d7df51580c650e852f13b762a8d1b49e064ffe510ffcfd3430ee",
+ "wall_seconds": 267.3
 }

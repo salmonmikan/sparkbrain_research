@@ -232,13 +232,14 @@ def classify(stim: np.ndarray, ctrl: np.ndarray, offset_bin: int) -> dict[str, A
         outcome = "died"
     else:
         outcome = "reverberated"
-    lifetime_bins = (
-        n_after
-        if died_at is None and runaway_at is None
-        else (died_at if died_at is not None else runaway_at)
-    )
+    # Lifetime ends at the earliest terminal event (death or runaway onset);
+    # both events are also reported separately.
+    events = [e for e in (died_at, runaway_at) if e is not None]
+    lifetime_bins = min(events) if events else n_after
     return {
         "outcome": outcome,
+        "died_at_step": died_at,
+        "runaway_at_step": runaway_at,
         "lifetime_steps": int(lifetime_bins),
         "lifetime_ms": int(lifetime_bins * BIN_MS),
         "max_steps": int(n_after),
@@ -259,6 +260,13 @@ def exp2_cell(physics: Physics, seed: int, *, warm_ms: float, after_ms: float) -
     offset_bin = int(math.ceil(STROKE_MS / BIN_MS))
     row = classify(out["stim"], out["ctrl"], offset_bin)
     row.update({"seed": seed, **asdict(physics)})
+    # raw observations behind the classification: population counts per bin
+    # for both arms, and per-unit totals after the stroke
+    row["offset_bin"] = offset_bin
+    row["pop_stim"] = out["stim"].sum(axis=1).astype(int).tolist()
+    row["pop_ctrl"] = out["ctrl"].sum(axis=1).astype(int).tolist()
+    row["unit_stim_after"] = out["stim"][offset_bin:].sum(axis=0).astype(int).tolist()
+    row["unit_ctrl_after"] = out["ctrl"][offset_bin:].sum(axis=0).astype(int).tolist()
     return row
 
 
@@ -337,6 +345,11 @@ def exp3_cell(
         "history_effect": history_effect,
         "noise_floor": noise_floor,
         "probe_spikes": float(probe_after_none.sum()),
+        "footprint": footprint.astype(int).tolist(),
+        "first_forward_units": first_fwd.sum(axis=0).astype(int).tolist(),
+        "first_nothing_units": first_none.sum(axis=0).astype(int).tolist(),
+        "first_forward_pop": first_fwd.sum(axis=1).astype(int).tolist(),
+        "first_nothing_pop": first_none.sum(axis=1).astype(int).tolist(),
         "probe_after_forward": probe_after_fwd.astype(int).tolist(),
         "probe_after_backward": probe_after_bwd.astype(int).tolist(),
         "probe_after_nothing": probe_after_none.astype(int).tolist(),

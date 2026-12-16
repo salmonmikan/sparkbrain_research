@@ -3,7 +3,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import numpy as np
+import pytest
+
+np = pytest.importorskip("numpy")  # optional "learned" extra, not in .[dev]
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -53,7 +55,16 @@ def test_classify_outcomes() -> None:
     # runaway: most units firing every step
     stim = quiet.copy()
     stim[10:, :] = 1
-    assert er.classify(stim, quiet, 10)["outcome"] == "runaway"
+    out = er.classify(stim, quiet, 10)
+    assert out["outcome"] == "runaway"
+    assert out["lifetime_steps"] == 0
+    # runaway then silence: lifetime still ends at the runaway onset
+    stim = quiet.copy()
+    stim[10:20, :] = 1
+    out = er.classify(stim, quiet, 10)
+    assert out["outcome"] == "runaway"
+    assert out["lifetime_steps"] == 0
+    assert out["died_at_step"] == 10
     # spontaneous runaway in the control wins over everything
     assert er.classify(stim, stim, 10)["outcome"] == "runaway_spontaneous"
     # kept going to the end without running away
