@@ -167,6 +167,91 @@ def run_212() -> dict[str, Any]:
     return out
 
 
+RAW_210 = ROOT / "artifacts/exploratory/assembly_memory/raw_rows.jsonl.gz"
+
+
+def replay_210(cell: list[dict[str, Any]], labels: tuple[str, str], clock: str, kind: str):
+    ead = probe.ead
+    saved = ead.HYPOTHESES
+    ead.HYPOTHESES = labels
+    try:
+        brain = probe.build_engine(clock)
+    finally:
+        ead.HYPOTHESES = saved
+    dt = ead.PROTOCOL["engine"]["episode_dt"]
+    out = []
+    for i, row in enumerate(cell):
+        t = i * dt
+        events = None
+        if row["decision_point"] and row["p_a"] is not None:
+            events = ead.evidence_events(row["p_a"])
+        for (_, strength), label in zip(events or [], labels, strict=False):
+            probe._evidence(brain, t, i, label, strength, f"obs:{i}:{label}")
+        if kind != "base":
+            for k in range(int(kind[-1])):
+                brain.schedule(
+                    time=t,
+                    kind=EventKind.STIMULUS,
+                    source="pure" if kind.startswith("pure") else "probe",
+                    target=f"hypothesis:{labels[k % 2]}",
+                    strength=0.0,
+                    priority=1,
+                    metadata={"origin_kind": "internal"},
+                )
+        before = len(brain.ignitions)
+        brain.run()
+        out.append({"belief": brain.belief_label, "ignitions": len(brain.ignitions) - before})
+    return out
+
+
+def run_210() -> dict[str, Any]:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import exploratory_assembly_memory as mem
+
+    cells: dict[tuple, list[dict[str, Any]]] = defaultdict(list)
+    with gzip.open(RAW_210, "rt", encoding="utf-8") as fh:
+        for line in fh:
+            r = json.loads(line)
+            if r["engine"] == "legacy":
+                cells[(r["task"], r["stream"], r["arm"], r["seed"])].append(r)
+    for v in cells.values():
+        v.sort(key=lambda r: r["episode"])
+    saved = probe.ProbeSparkBrain
+    out: dict[str, Any] = {"cells": len(cells)}
+    mismatch = 0
+    try:
+        for name, mixin in {"current": None, **MIXINS}.items():
+            if name == "current":
+                probe.ProbeSparkBrain, clock = saved, "evaluation"
+            else:
+                probe.ProbeSparkBrain = _engine(mixin, saved, f"{name}Probe210")
+                clock = STABILITY_CLOCK_EVIDENCE_COMPETITION
+            base = {
+                k: replay_210(c, tuple(mem.LABELS[k[0]]), clock, "base") for k, c in cells.items()
+            }
+            if name == "current":
+                mismatch = sum(
+                    a["belief"] != b["belief"]
+                    for k, c in cells.items()
+                    for a, b in zip(base[k], c, strict=True)
+                )
+            res = {}
+            for p in PROBES:
+                changed = eps = ign = 0
+                for k, c in cells.items():
+                    rep = replay_210(c, tuple(mem.LABELS[k[0]]), clock, p)
+                    n = sum(a["belief"] != b["belief"] for a, b in zip(rep, base[k], strict=True))
+                    changed += bool(n)
+                    eps += n
+                    ign += sum(r["ignitions"] for r in rep) - sum(r["ignitions"] for r in base[k])
+                res[p] = {"cells_changed": changed, "episodes_changed": eps, "ignitions_delta": ign}
+            out[name] = res
+    finally:
+        probe.ProbeSparkBrain = saved
+    out["sanity_default_belief_mismatches_vs_saved"] = mismatch
+    return out
+
+
 def run_legacy() -> dict[str, Any]:
     protocol = f3.base.load_frozen_protocol()
     reference = f3.grid(_Current, protocol)
@@ -193,7 +278,16 @@ def run_legacy() -> dict[str, Any]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--path-210", action="store_true")
     args = ap.parse_args()
+    if args.path_210:
+        result = run_210()
+        args.output.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(result, indent=1, sort_keys=True)
+        path = args.output / "probe_210.json"
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        print(text)
+        return
     summary = {
         "status": "EXPLORATORY / NON_EVIDENTIARY",
         "probe_212": run_212(),
