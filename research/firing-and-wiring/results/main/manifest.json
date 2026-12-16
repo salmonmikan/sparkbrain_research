@@ -1,0 +1,102 @@
+{
+  "after_ms": 300.0,
+  "elapsed_s": 638.9,
+  "modes": [
+    "off",
+    "stim",
+    "loop",
+    "both"
+  ],
+  "noise_seed": "3000 + seed",
+  "physics": {
+    "g3.0_inh4": {
+      "exc_gain": 3.0,
+      "fatigue_increment": 0.16,
+      "fatigue_tau_ms": 90.0,
+      "homeo_eta": 0.0005,
+      "homeo_max": 2.5,
+      "homeo_min": 0.3,
+      "homeo_period_ms": 50.0,
+      "homeo_target_hz": 5.0,
+      "inhibition": 4.0,
+      "noise_current": 0.45,
+      "noise_rate_hz": 2.0
+    },
+    "g3.0_inh4_no_noise": {
+      "exc_gain": 3.0,
+      "fatigue_increment": 0.16,
+      "fatigue_tau_ms": 90.0,
+      "homeo_eta": 0.0005,
+      "homeo_max": 2.5,
+      "homeo_min": 0.3,
+      "homeo_period_ms": 50.0,
+      "homeo_target_hz": 5.0,
+      "inhibition": 4.0,
+      "noise_current": 0.45,
+      "noise_rate_hz": 0.0
+    },
+    "g3.5_inh4": {
+      "exc_gain": 3.5,
+      "fatigue_increment": 0.16,
+      "fatigue_tau_ms": 90.0,
+      "homeo_eta": 0.0005,
+      "homeo_max": 2.5,
+      "homeo_min": 0.3,
+      "homeo_period_ms": 50.0,
+      "homeo_target_hz": 5.0,
+      "inhibition": 4.0,
+      "noise_current": 0.45,
+      "noise_rate_hz": 2.0
+    }
+  },
+  "quick": false,
+  "raw_rows_sha256": "6b16124e1a01d82a5654fb8fc11d6b7779bf1d1e83b1cdbfac760d5a3878a564",
+  "rules": {
+    "plain-0.01": {
+      "cap": 3.0,
+      "eta": 0.01,
+      "scaled": false,
+      "window_ms": 20.0
+    },
+    "plain-0.03": {
+      "cap": 3.0,
+      "eta": 0.03,
+      "scaled": false,
+      "window_ms": 20.0
+    },
+    "scaled-0.1": {
+      "cap": 3.0,
+      "eta": 0.1,
+      "scaled": true,
+      "window_ms": 20.0
+    },
+    "scaled-0.3": {
+      "cap": 3.0,
+      "eta": 0.3,
+      "scaled": true,
+      "window_ms": 20.0
+    }
+  },
+  "script": "research/firing-and-wiring/code/run.py",
+  "script_sha256": "319846f7fb7dc1f5b0bc2faa3cf9cb194e6cf3d9ca69ddd1d1b9b3862e62f60b",
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "topology_seed": 41,
+  "warm_ms": 3000.0
+}
