@@ -1,0 +1,59 @@
+{
+  "schema": "sparkbrain-result/1",
+  "theme": "reverberation",
+  "agent": "claude-duet",
+  "command": "python research/reverberation/code/run.py --out {out}",
+  "commit": "12110c82",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "config": {
+    "gains": [
+      1.0,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "inhibitions": [
+      0.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "warm_ms": 3000.0,
+    "after_ms": 2000.0,
+    "physics_defaults": {
+      "exc_gain": 1.0,
+      "fatigue_increment": 0.16,
+      "fatigue_tau_ms": 90.0,
+      "homeo_eta": 0.0005,
+      "homeo_max": 2.5,
+      "homeo_min": 0.3,
+      "homeo_period_ms": 50.0,
+      "homeo_target_hz": 5.0,
+      "inhibition": 0.0,
+      "noise_current": 0.45,
+      "noise_rate_hz": 2.0
+    }
+  },
+  "metrics": {
+    "lifetime_ms_g30_inh4": 210.0,
+    "lifetime_ms_g35_inh4": 85.0,
+    "edge_reverberated_fraction": 1.0,
+    "edge_runaway_runs": 0.0,
+    "lifetime_ms_g30_inh4_no_noise": 790.0,
+    "extra_outside_units_g35_inh4": 84.25,
+    "history_decode_pair_accuracy_mean": 0.4635416666666667
+  },
+  "raw": [
+    "research/reverberation/results/main/raw_rows.jsonl.gz"
+  ],
+  "created": "2026-12-16T18:42:53+00:00"
+}
