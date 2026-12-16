@@ -1,0 +1,1530 @@
+{
+ "per_seed": [
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0006",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 4
+    },
+    {
+     "assembly_id": "assembly-0003",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 7
+    },
+    {
+     "assembly_id": "assembly-0004",
+     "content": [
+      [
+       60,
+       49,
+       56,
+       19,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "58cc64b146160c4876fb4543ffcdd7cf4c84181b2fdc57d57f51951059b60ddb",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 1.5969480905010829
+    },
+    "S_native": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.6573402410786696
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.90767374537433
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.90767374537433
+    }
+   },
+   "seed": 0
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0005",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0004",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 7
+    },
+    {
+     "assembly_id": "assembly-0002",
+     "content": [
+      [
+       49,
+       60,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "18176810902ab2219bba0a1537d0099e266afcadafe44fa5124a2bae39f5fab3",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 1.5971173180360685
+    },
+    "S_native": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.3950091036264404
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.6631478281134008
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.6631478281134011
+    }
+   },
+   "seed": 1
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0008",
+     "content": [
+      [
+       19,
+       56,
+       38,
+       45,
+       30
+      ],
+      [
+       0,
+       6,
+       6,
+       12,
+       37
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0004",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38,
+       16
+      ],
+      [
+       0,
+       6,
+       12,
+       25,
+       47
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0001",
+     "content": [
+      [
+       49,
+       60,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "b2f2b64464918a9c63979cd30237a01a96d7fd4a75bf64064cd304f059bb9143",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.5970339734159158
+    },
+    "S_native": {
+     "teaching_confidence": 0.8000000000000003,
+     "temperature": 0.7418488916178274
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.8974365352339048
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.8974365352339043
+    }
+   },
+   "seed": 2
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0005",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 3
+    },
+    {
+     "assembly_id": "assembly-0011",
+     "content": [
+      [
+       19,
+       56,
+       38,
+       45
+      ],
+      [
+       0,
+       7,
+       8,
+       14
+      ]
+     ],
+     "episode_count": 4
+    },
+    {
+     "assembly_id": "assembly-0001",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38,
+       30
+      ],
+      [
+       0,
+       6,
+       12,
+       25,
+       48
+      ]
+     ],
+     "episode_count": 7
+    },
+    {
+     "assembly_id": "assembly-0004",
+     "content": [
+      [
+       49,
+       60,
+       19,
+       56,
+       31,
+       20
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "2335fdd797014c01b1d508e2df249de7bc9dee4c19dcc9fb99cdf0b233b3bb3e",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 1.5970064686841277
+    },
+    "S_native": {
+     "teaching_confidence": 0.8000000000000003,
+     "temperature": 0.6159679661528762
+    },
+    "S_profile": {
+     "teaching_confidence": 0.7999999999999999,
+     "temperature": 1.005765384908721
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.0057653849087205
+    }
+   },
+   "seed": 3
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0013",
+     "content": [
+      [
+       19,
+       30,
+       56,
+       38,
+       45,
+       37
+      ],
+      [
+       0,
+       4,
+       6,
+       6,
+       12,
+       19
+      ]
+     ],
+     "episode_count": 3
+    },
+    {
+     "assembly_id": "assembly-0009",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 3
+    },
+    {
+     "assembly_id": "assembly-0003",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 8
+    },
+    {
+     "assembly_id": "assembly-0005",
+     "content": [
+      [
+       60,
+       49,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       7,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "59014351752347c2e89765358d41f232b0ad1000a75fd601a15eb29b9a7b0513",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.596948770546539
+    },
+    "S_native": {
+     "teaching_confidence": 0.7999999999999998,
+     "temperature": 0.8694951632956297
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.191933969662654
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.191933969662654
+    }
+   },
+   "seed": 4
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0011",
+     "content": [
+      [
+       19,
+       56,
+       38,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 4
+    },
+    {
+     "assembly_id": "assembly-0005",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0001",
+     "content": [
+      [
+       49,
+       60,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 7
+    }
+   ],
+   "producer_state_hash": "fb714c292cdeaa7f0afaf2627117362c9409d13724f4f78acb6c4b4ed061a551",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.5972148223365554
+    },
+    "S_native": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.856940237207269
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.9716444553968516
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.9716444553968515
+    }
+   },
+   "seed": 5
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0005",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0003",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 7
+    },
+    {
+     "assembly_id": "assembly-0002",
+     "content": [
+      [
+       60,
+       49,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "412fa8ae14154299ddec4302da0e3c74b93c3766cea23df2049ddcf654ee095d",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 1.5969808807329995
+    },
+    "S_native": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.6573402410786695
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8000000000000003,
+     "temperature": 1.0244047351634382
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 1.0244047351634384
+    }
+   },
+   "seed": 6
+  },
+  {
+   "dictionary": [
+    {
+     "assembly_id": "assembly-0009",
+     "content": [
+      [
+       19,
+       38,
+       56,
+       45
+      ],
+      [
+       0,
+       6,
+       6,
+       12
+      ]
+     ],
+     "episode_count": 5
+    },
+    {
+     "assembly_id": "assembly-0002",
+     "content": [
+      [
+       45,
+       56,
+       19,
+       38
+      ],
+      [
+       0,
+       6,
+       12,
+       25
+      ]
+     ],
+     "episode_count": 6
+    },
+    {
+     "assembly_id": "assembly-0001",
+     "content": [
+      [
+       49,
+       60,
+       19,
+       56,
+       20,
+       31
+      ],
+      [
+       0,
+       0,
+       6,
+       6,
+       13,
+       13
+      ]
+     ],
+     "episode_count": 8
+    }
+   ],
+   "producer_state_hash": "8f88fffaa6437461ab55ff4a67e286e1cb78e56da938930755683142ae6223cf",
+   "readout": {
+    "R_order": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.968423820218783
+    },
+    "R_raster": {
+     "teaching_confidence": 0.8,
+     "temperature": 1.5970659712653392
+    },
+    "S_native": {
+     "teaching_confidence": 0.8000000000000002,
+     "temperature": 0.05051611946609777
+    },
+    "S_profile": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.7357101443404419
+    },
+    "S_profile_swap": {
+     "teaching_confidence": 0.8,
+     "temperature": 0.7357101443404419
+    }
+   },
+   "seed": 7
+  }
+ ],
+ "protocol": {
+  "acquire_rounds": 8,
+  "engine": {
+   "competition_weight": -0.16,
+   "confidence_tau": 0.2,
+   "episode_dt": 1.0,
+   "evidence_budget": 0.6,
+   "hypothesis_decay_tau": 4.0,
+   "hypothesis_threshold": 0.78,
+   "post_fire_residual": 0.84
+  },
+  "episode_gap_ms": 220.0,
+  "jitter": {
+   "jitter_ms": 0.5,
+   "noise_events": 7,
+   "position_jitter": 0.3
+  },
+  "raster": {
+   "bin_ms": 1.0,
+   "bins": 28,
+   "positions": 16
+  },
+  "readout": {
+   "iterations": 300,
+   "l2": 0.1,
+   "lr": 0.1,
+   "std_floor": 0.05,
+   "target_confidence": 0.8,
+   "temperature_bounds": [
+    0.001,
+    1000.0
+   ]
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "streams": {
+   "clean_long": {
+    "block": 12,
+    "blocks": "FBFB",
+    "interleave": null,
+    "jitter": false
+   },
+   "clean_switch": {
+    "block": 6,
+    "blocks": "FBFB",
+    "interleave": null,
+    "jitter": false
+   },
+   "jitter_switch": {
+    "block": 6,
+    "blocks": "FBFB",
+    "interleave": null,
+    "jitter": true
+   },
+   "wind_dropped": {
+    "block": 6,
+    "blocks": "FB",
+    "interleave": "wind",
+    "jitter": false
+   },
+   "wind_interleaved": {
+    "block": 6,
+    "blocks": "FB",
+    "interleave": "wind",
+    "jitter": false
+   }
+  },
+  "teaching_pairs": 8,
+  "topology_seed": 41,
+  "touch_min_magnitude": 0.5
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "status": "EXPLORATORY / NON_EVIDENTIARY",
+ "streams": {
+  "clean_long": {
+   "R_order": {
+    "accuracy": 0.6667,
+    "accuracy_by_seed": [
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667
+    ],
+    "correction_latency": 4.6667,
+    "ignitions": 45.0,
+    "ignitions_correct": 32.0,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0417,
+    "wrong": 0.2917
+   },
+   "R_raster": {
+    "accuracy": 0.6771,
+    "accuracy_by_seed": [
+     0.6875,
+     0.6667,
+     0.6875,
+     0.6667,
+     0.6875,
+     0.6667,
+     0.6875,
+     0.6667
+    ],
+    "correction_latency": 4.5,
+    "ignitions": 45.5,
+    "ignitions_correct": 32.5,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0417,
+    "wrong": 0.2812
+   },
+   "S_native": {
+    "accuracy": 0.6198,
+    "accuracy_by_seed": [
+     0.6875,
+     0.6875,
+     0.4583,
+     0.4583,
+     0.6667,
+     0.7292,
+     0.6042,
+     0.6667
+    ],
+    "correction_latency": 4.75,
+    "ignitions": 29.25,
+    "ignitions_correct": 24.25,
+    "initial_latency": 4.0,
+    "stroke_emit_rate": 0.7031,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0938,
+    "wrong": 0.2865
+   },
+   "S_profile": {
+    "accuracy": 0.6693,
+    "accuracy_by_seed": [
+     0.6875,
+     0.75,
+     0.6667,
+     0.7083,
+     0.625,
+     0.6875,
+     0.6042,
+     0.625
+    ],
+    "correction_latency": 4.7083,
+    "ignitions": 41.0,
+    "ignitions_correct": 29.625,
+    "initial_latency": 1.75,
+    "stroke_emit_rate": 0.9323,
+    "stroke_sign_correct": 0.9754,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0365,
+    "wrong": 0.2943
+   },
+   "S_profile_swap": {
+    "accuracy": 0.2969,
+    "accuracy_by_seed": [
+     0.2917,
+     0.25,
+     0.3125,
+     0.2917,
+     0.3542,
+     0.25,
+     0.3333,
+     0.2917
+    ],
+    "correction_latency": 0.0,
+    "ignitions": 41.25,
+    "ignitions_correct": 11.625,
+    "initial_latency": 12.0,
+    "stroke_emit_rate": 0.9323,
+    "stroke_sign_correct": 0.0246,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0391,
+    "wrong": 0.6641
+   },
+   "none": {
+    "accuracy": 0.0,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "correction_latency": 12.0,
+    "ignitions": 0.0,
+    "ignitions_correct": 0.0,
+    "initial_latency": 12.0,
+    "stroke_emit_rate": 0.0,
+    "stroke_sign_correct": null,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 1.0,
+    "wrong": 0.0
+   }
+  },
+  "clean_switch": {
+   "R_order": {
+    "accuracy": 0.5417,
+    "accuracy_by_seed": [
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 18.0,
+    "ignitions_correct": 13.0,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0833,
+    "wrong": 0.375
+   },
+   "R_raster": {
+    "accuracy": 0.5417,
+    "accuracy_by_seed": [
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 18.0,
+    "ignitions_correct": 13.0,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0833,
+    "wrong": 0.375
+   },
+   "S_native": {
+    "accuracy": 0.4896,
+    "accuracy_by_seed": [
+     0.5833,
+     0.4583,
+     0.375,
+     0.4583,
+     0.4167,
+     0.375,
+     0.625,
+     0.625
+    ],
+    "correction_latency": 3.0417,
+    "ignitions": 10.875,
+    "ignitions_correct": 9.5,
+    "initial_latency": 3.125,
+    "stroke_emit_rate": 0.7083,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.1458,
+    "wrong": 0.3646
+   },
+   "S_profile": {
+    "accuracy": 0.5312,
+    "accuracy_by_seed": [
+     0.5833,
+     0.4583,
+     0.5417,
+     0.5833,
+     0.5,
+     0.4583,
+     0.5833,
+     0.5417
+    ],
+    "correction_latency": 3.0833,
+    "ignitions": 16.375,
+    "ignitions_correct": 12.625,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.9782,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0833,
+    "wrong": 0.3854
+   },
+   "S_profile_swap": {
+    "accuracy": 0.3698,
+    "accuracy_by_seed": [
+     0.375,
+     0.4167,
+     0.3333,
+     0.375,
+     0.375,
+     0.375,
+     0.375,
+     0.3333
+    ],
+    "correction_latency": 0.0,
+    "ignitions": 16.0,
+    "ignitions_correct": 3.25,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.0218,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0938,
+    "wrong": 0.5365
+   },
+   "none": {
+    "accuracy": 0.0,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "correction_latency": 6.0,
+    "ignitions": 0.0,
+    "ignitions_correct": 0.0,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.0,
+    "stroke_sign_correct": null,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 1.0,
+    "wrong": 0.0
+   }
+  },
+  "jitter_switch": {
+   "R_order": {
+    "accuracy": 0.5417,
+    "accuracy_by_seed": [
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5417
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 18.0,
+    "ignitions_correct": 13.0,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0833,
+    "wrong": 0.375
+   },
+   "R_raster": {
+    "accuracy": 0.526,
+    "accuracy_by_seed": [
+     0.4583,
+     0.5,
+     0.5417,
+     0.5417,
+     0.5417,
+     0.5833,
+     0.5417,
+     0.5
+    ],
+    "correction_latency": 3.1667,
+    "ignitions": 17.0,
+    "ignitions_correct": 12.625,
+    "initial_latency": 1.875,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.0781,
+    "wrong": 0.3958
+   },
+   "S_native": {
+    "accuracy": 0.0469,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.375
+    ],
+    "correction_latency": 5.75,
+    "ignitions": 0.25,
+    "ignitions_correct": 0.25,
+    "initial_latency": 5.625,
+    "stroke_emit_rate": 0.0469,
+    "stroke_sign_correct": 0.8,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.8906,
+    "wrong": 0.0625
+   },
+   "S_profile": {
+    "accuracy": 0.3854,
+    "accuracy_by_seed": [
+     0.4583,
+     0.4583,
+     0.25,
+     0.3333,
+     0.25,
+     0.4583,
+     0.375,
+     0.5
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 10.0,
+    "ignitions_correct": 7.375,
+    "initial_latency": 5.75,
+    "stroke_emit_rate": 0.7396,
+    "stroke_sign_correct": 0.7477,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.3802,
+    "wrong": 0.2344
+   },
+   "S_profile_swap": {
+    "accuracy": 0.2344,
+    "accuracy_by_seed": [
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.0417,
+     0.25,
+     0.25,
+     0.3333
+    ],
+    "correction_latency": 3.75,
+    "ignitions": 9.375,
+    "ignitions_correct": 2.125,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.7396,
+    "stroke_sign_correct": 0.2523,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 0.3802,
+    "wrong": 0.3854
+   },
+   "none": {
+    "accuracy": 0.0,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "correction_latency": 6.0,
+    "ignitions": 0.0,
+    "ignitions_correct": 0.0,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.0,
+    "stroke_sign_correct": null,
+    "wind_emits": 0.0,
+    "wind_max_confidence": null,
+    "withheld": 1.0,
+    "wrong": 0.0
+   }
+  },
+  "wind_dropped": {
+   "R_order": {
+    "accuracy": 0.6667,
+    "accuracy_by_seed": [
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 8.0,
+    "ignitions_correct": 8.0,
+    "initial_latency": 1.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.0833,
+    "wrong": 0.25
+   },
+   "R_raster": {
+    "accuracy": 0.6667,
+    "accuracy_by_seed": [
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 8.0,
+    "ignitions_correct": 8.0,
+    "initial_latency": 1.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.0833,
+    "wrong": 0.25
+   },
+   "S_native": {
+    "accuracy": 0.4479,
+    "accuracy_by_seed": [
+     0.6667,
+     0.5833,
+     0.25,
+     0.5,
+     0.25,
+     0.4167,
+     0.4167,
+     0.5
+    ],
+    "correction_latency": 4.0,
+    "ignitions": 4.75,
+    "ignitions_correct": 4.75,
+    "initial_latency": 2.625,
+    "stroke_emit_rate": 0.75,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.25,
+    "wrong": 0.3021
+   },
+   "S_profile": {
+    "accuracy": 0.5833,
+    "accuracy_by_seed": [
+     0.5833,
+     0.5833,
+     0.6667,
+     0.5833,
+     0.5833,
+     0.5,
+     0.5833,
+     0.5833
+    ],
+    "correction_latency": 3.25,
+    "ignitions": 6.875,
+    "ignitions_correct": 6.875,
+    "initial_latency": 1.75,
+    "stroke_emit_rate": 0.9792,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.1458,
+    "wrong": 0.2708
+   },
+   "S_profile_swap": {
+    "accuracy": 0.2604,
+    "accuracy_by_seed": [
+     0.25,
+     0.3333,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "correction_latency": 0.0,
+    "ignitions": 7.875,
+    "ignitions_correct": 1.0,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.9792,
+    "stroke_sign_correct": 0.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.1562,
+    "wrong": 0.5833
+   },
+   "none": {
+    "accuracy": 0.0,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "correction_latency": 6.0,
+    "ignitions": 0.0,
+    "ignitions_correct": 0.0,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.0,
+    "stroke_sign_correct": null,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 1.0,
+    "wrong": 0.0
+   }
+  },
+  "wind_interleaved": {
+   "R_order": {
+    "accuracy": 0.6198,
+    "accuracy_by_seed": [
+     0.5417,
+     0.5417,
+     0.8333,
+     0.5833,
+     0.6667,
+     0.625,
+     0.75,
+     0.4167
+    ],
+    "correction_latency": 3.375,
+    "ignitions": 17.5,
+    "ignitions_correct": 12.375,
+    "initial_latency": 1.5,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 11.875,
+    "wind_max_confidence": 0.8,
+    "withheld": 0.1094,
+    "wrong": 0.2708
+   },
+   "R_raster": {
+    "accuracy": 0.6667,
+    "accuracy_by_seed": [
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667,
+     0.6667
+    ],
+    "correction_latency": 3.0,
+    "ignitions": 8.0,
+    "ignitions_correct": 8.0,
+    "initial_latency": 1.0,
+    "stroke_emit_rate": 1.0,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.1471,
+    "withheld": 0.0833,
+    "wrong": 0.25
+   },
+   "S_native": {
+    "accuracy": 0.4583,
+    "accuracy_by_seed": [
+     0.25,
+     0.5,
+     0.0833,
+     0.5833,
+     0.5,
+     0.5833,
+     0.5,
+     0.6667
+    ],
+    "correction_latency": 3.625,
+    "ignitions": 5.125,
+    "ignitions_correct": 5.125,
+    "initial_latency": 2.875,
+    "stroke_emit_rate": 0.7917,
+    "stroke_sign_correct": 1.0,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 0.2917,
+    "wrong": 0.25
+   },
+   "S_profile": {
+    "accuracy": 0.6146,
+    "accuracy_by_seed": [
+     0.6667,
+     0.7083,
+     0.4167,
+     0.6667,
+     0.4167,
+     0.6667,
+     0.5833,
+     0.7917
+    ],
+    "correction_latency": 2.75,
+    "ignitions": 12.875,
+    "ignitions_correct": 10.5,
+    "initial_latency": 2.0,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.9782,
+    "wind_emits": 7.125,
+    "wind_max_confidence": 0.4835,
+    "withheld": 0.1667,
+    "wrong": 0.2188
+   },
+   "S_profile_swap": {
+    "accuracy": 0.2188,
+    "accuracy_by_seed": [
+     0.0833,
+     0.125,
+     0.5,
+     0.0833,
+     0.5,
+     0.25,
+     0.1667,
+     0.0417
+    ],
+    "correction_latency": 0.0,
+    "ignitions": 13.875,
+    "ignitions_correct": 2.625,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.9688,
+    "stroke_sign_correct": 0.0218,
+    "wind_emits": 7.125,
+    "wind_max_confidence": 0.4835,
+    "withheld": 0.1719,
+    "wrong": 0.6094
+   },
+   "none": {
+    "accuracy": 0.0,
+    "accuracy_by_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "correction_latency": 6.0,
+    "ignitions": 0.0,
+    "ignitions_correct": 0.0,
+    "initial_latency": 6.0,
+    "stroke_emit_rate": 0.0,
+    "stroke_sign_correct": null,
+    "wind_emits": 0.0,
+    "wind_max_confidence": 0.0,
+    "withheld": 1.0,
+    "wrong": 0.0
+   }
+  }
+ }
+}
