@@ -1,7 +1,7 @@
 # F3d〜F3f の結果（開発・探索）
 
-区分: **［開発・探索］ / NON_EVIDENTIARY**。事前メモ: `ignition_f3d_prereg_20261217.md`（結果を見る前にコミット `0ee09184`）。
-`src/` は変えていない。候補は `scripts/dev_ignition_f3d.py` の開発用サブクラス。
+区分: **［開発・探索］ / NON_EVIDENTIARY**。事前メモ: `notes/ignition_f3d_prereg_20261217.md`（結果を見る前にコミット `0ee09184`）。
+`src/` は変えていない。候補は `research/ignition-stability/code/dev_ignition_f3d.py` の開発用サブクラス。
 
 ## 結論
 
@@ -83,7 +83,7 @@ F3b に残る首位交代の経路が、#212 より強く出た（288 セル中 
 ## 再現
 
 ```bash
-PYTHONPATH=src python -B scripts/dev_ignition_f3d.py --output artifacts/exploratory/f3d_dev
+PYTHONPATH=src python -B research/ignition-stability/code/dev_ignition_f3d.py --output research/ignition-stability/results/f3d_dev
 ```
 
 Windows / CPython 3.13 で約 30 秒。`summary.json` の sha256: `118342271ebcbf1dd0044be770994b5fa2f27c22bb7c442f22527832c5610c8b`。生の結果（セル・エピソードごと）は `raw_rows.jsonl.gz` / `raw_210.jsonl.gz`、実行時のコミットと環境は `*_manifest.json`。
