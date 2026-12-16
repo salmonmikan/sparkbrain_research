@@ -185,6 +185,22 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+def decided_steps(rows: list[dict[str, Any]], world: str) -> int:
+    """Steps where the primary object got a prediction, summed over all candidates.
+
+    Added after the first full run (see notes/f3f_src_readiness_results_20261217.md): it showed
+    multi_object_world at accuracy 0 for every candidate.
+    """
+    total = 0
+    for r in rows:
+        if r.get("world") != world:
+            continue
+        for p in r["predictions"]:
+            primary = "a" if "a" in p else sorted(p)[0]
+            total += p[primary] is not None
+    return total
+
+
 def metrics(s: dict[str, Any]) -> dict[str, float]:
     r1 = s["R1"]["F3f-current"]
     r2 = s["R2"]["F3f-current"]
@@ -202,6 +218,9 @@ def metrics(s: dict[str, Any]) -> dict[str, float]:
         "f3f_broadcasts_ratio_vs_current": s["R3"]["F3f"]["broadcasts_per_episode"]
         / s["R3"]["current"]["broadcasts_per_episode"],
         "decision_all_pass": float(s["decision"]["all"]),
+        "multi_object_world_decided_steps_all_candidates": s[
+            "multi_object_world_decided_steps_all_candidates"
+        ],
     }
     for w in WORLD_FACTORIES:
         m[f"f3f_{w}_accuracy_diff"] = r2[w]["accuracy_all_steps"]["mean_diff"]
@@ -224,6 +243,7 @@ def main() -> None:
     with gzip.GzipFile(out / "raw_rows.jsonl.gz", "wb", mtime=0) as fh:
         fh.write(data)
     s = summarize(rows)
+    s["multi_object_world_decided_steps_all_candidates"] = decided_steps(rows, "multi_object_world")
     s["status"] = "EXPLORATORY / NON_EVIDENTIARY"
     (out / "summary.json").write_text(
         json.dumps(s, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
