@@ -53,6 +53,7 @@ markers = [
   "external: external-validation boundary or adapter test",
   "integration: multi-component local API or service regression test",
   "frozen_source: compares current src bytes with an old frozen inventory; run on demand",
+  "serial: wall-time-sensitive; skipped inside xdist workers and run alone (-m serial)",
 ]
 
 [tool.ruff]
