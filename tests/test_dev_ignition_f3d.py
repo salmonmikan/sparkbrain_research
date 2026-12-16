@@ -46,3 +46,26 @@ def test_candidates_default_to_the_evidence_clock_and_leave_sparkbrain_default()
     cls = f3d._engine(f3d.F3fMixin, SparkBrain, "F3fTest")
     assert cls().stability_clock == "evidence_competition"
     assert SparkBrain().stability_clock == "evaluation"
+
+
+def _repeat_run(mixin: type | None) -> tuple[int, int]:
+    saved = probe.ProbeSparkBrain
+    probe.ProbeSparkBrain = f3d._engine(mixin, saved, "RepeatProbe")
+    try:
+        brain = probe.build_engine("evidence_competition")
+    finally:
+        probe.ProbeSparkBrain = saved
+    for i in range(4):
+        probe._evidence(brain, float(i), i, "motif_x", 0.55, f"obs:{i}:motif_x")
+        brain.run()
+    before = len(brain.ignitions)
+    # Repeat an already-recorded evidence ID with zero strength after the cooldown.
+    probe._evidence(brain, 4.0, 3, "motif_x", 0.0, "obs:3:motif_x")
+    brain.run()
+    return before, len(brain.ignitions) - before
+
+
+def test_f3f_repeated_evidence_id_does_not_reignite() -> None:
+    before, extra = _repeat_run(f3d.F3fMixin)
+    assert before > 0
+    assert extra == 0

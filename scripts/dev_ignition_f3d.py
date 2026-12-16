@@ -31,6 +31,7 @@ import dev_ignition_stability_f3 as f3  # noqa: E402
 import dev_sense_to_ignition_clock_probe as probe  # noqa: E402
 
 PROBES = ("pure1", "pure3", "reeval1", "reeval3")
+RAW: list[dict[str, Any]] = []  # per-cell / per-episode results, written next to the summary
 
 
 class _MatchesAnyTop:
@@ -82,10 +83,22 @@ class F3eMixin(F3dMixin):
 
 
 class F3fMixin(F3eMixin):
+    """Re-ignition needs an evidence ID never recorded before (repeats do not count)."""
+
+    def _process_event(self, event):  # type: ignore[no-untyped-def]
+        self._f3f_fresh = False
+        super()._process_event(event)
+
+    def _record_evidence(self, spark, event):  # type: ignore[no-untyped-def]
+        if event.evidence_id and event.metadata.get("origin_kind") == "external":
+            seen = self.__dict__.setdefault("_f3f_seen", set())
+            self._f3f_fresh = event.evidence_id not in seen
+            seen.add(event.evidence_id)
+        super()._record_evidence(spark, event)
+
     def _maybe_ignite(self, now, coalitions):  # type: ignore[no-untyped-def]
         if coalitions and coalitions[0].hypothesis_id == self._last_ignition_hypothesis:
-            event = self._stability_trigger
-            if not (self._stability_evidence_recorded and event is not None and event.evidence_id):
+            if not getattr(self, "_f3f_fresh", False):
                 return
         super()._maybe_ignite(now, coalitions)
 
@@ -143,6 +156,20 @@ def run_212() -> dict[str, Any]:
                     rep = probe.replay(cell, clock, p)
                     ref = base_rows[key]
                     n = sum(a["belief"] != b["belief"] for a, b in zip(rep, ref, strict=True))
+                    RAW.append(
+                        {
+                            "path": "212",
+                            "candidate": name,
+                            "arm": key[0],
+                            "stream": key[1],
+                            "seed": key[2],
+                            "probe": p,
+                            "beliefs": [r["belief"] for r in rep],
+                            "base_beliefs": [r["belief"] for r in ref],
+                            "ignitions": [r["ignitions"] for r in rep],
+                            "base_ignitions": [r["ignitions"] for r in ref],
+                        }
+                    )
                     changed_eps += n
                     changed_cells += bool(n)
                     by_stream[key[1]] += bool(n)
@@ -241,6 +268,21 @@ def run_210() -> dict[str, Any]:
                 for k, c in cells.items():
                     rep = replay_210(c, tuple(mem.LABELS[k[0]]), clock, p)
                     n = sum(a["belief"] != b["belief"] for a, b in zip(rep, base[k], strict=True))
+                    RAW.append(
+                        {
+                            "path": "210",
+                            "candidate": name,
+                            "task": k[0],
+                            "stream": k[1],
+                            "arm": k[2],
+                            "seed": k[3],
+                            "probe": p,
+                            "beliefs": [r["belief"] for r in rep],
+                            "base_beliefs": [r["belief"] for r in base[k]],
+                            "ignitions": [r["ignitions"] for r in rep],
+                            "base_ignitions": [r["ignitions"] for r in base[k]],
+                        }
+                    )
                     changed += bool(n)
                     eps += n
                     ign += sum(r["ignitions"] for r in rep) - sum(r["ignitions"] for r in base[k])
@@ -256,12 +298,22 @@ def run_legacy() -> dict[str, Any]:
     protocol = f3.base.load_frozen_protocol()
     reference = f3.grid(_Current, protocol)
     ref_switch = f3.switch(_Current, episodes=80, steps=30, seed_start=4000)
+    for row in ref_switch:
+        RAW.append(
+            {"path": "switchworld", "candidate": "current", "seed": 4000 + row["episode"], **row}
+        )
+    for row in reference:
+        RAW.append({"path": "grid166", "candidate": "current", **row})
     out: dict[str, Any] = {}
     for name, mixin in MIXINS.items():
         cls = _engine(mixin, SparkBrain, name)
         rows = f3.grid(cls, protocol)
         defect = f3.base.defect_metrics(rows, reference)
         sw = f3.switch(cls, episodes=80, steps=30, seed_start=4000)
+        RAW.extend(
+            {"path": "switchworld", "candidate": name, "seed": 4000 + r["episode"], **r} for r in sw
+        )
+        RAW.extend({"path": "grid166", "candidate": name, **r} for r in rows)
         paired = f3.base.paired_summary(sw, ref_switch)
         out[name] = {
             "P1_padding_induced_first_ignitions": defect["P1_padding_induced_first_ignitions"],
@@ -275,6 +327,39 @@ def run_legacy() -> dict[str, Any]:
     return out
 
 
+def _write_raw(output: Path, name: str) -> None:
+    import hashlib
+    import platform
+    import subprocess
+
+    data = b"".join(
+        (json.dumps(r, sort_keys=True, separators=(",", ":")) + "\n").encode() for r in RAW
+    )
+    with gzip.GzipFile(output / f"{name}.jsonl.gz", "wb", mtime=0) as fh:
+        fh.write(data)
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True
+    ).stdout.strip()
+    manifest = {
+        "raw_rows": f"{name}.jsonl.gz",
+        "rows": len(RAW),
+        "raw_sha256_uncompressed": hashlib.sha256(data).hexdigest(),
+        "git_commit_at_run": commit,
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "candidates": ["current", *MIXINS],
+        "probes": list(PROBES),
+        "switchworld": {"seeds": [4000, 4079], "steps": 30},
+        "replay_inputs": [
+            probe.RAW.relative_to(ROOT).as_posix(),
+            RAW_210.relative_to(ROOT).as_posix(),
+        ],
+    }
+    (output / f"{name}_manifest.json").write_text(
+        json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--output", type=Path, required=True)
@@ -286,6 +371,7 @@ def main() -> None:
         text = json.dumps(result, indent=1, sort_keys=True)
         path = args.output / "probe_210.json"
         path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        _write_raw(args.output, "raw_210")
         print(text)
         return
     summary = {
@@ -296,6 +382,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     text = json.dumps(summary, indent=1, sort_keys=True)
     (args.output / "summary.json").write_text(text + "\n", encoding="utf-8", newline="\n")
+    _write_raw(args.output, "raw_rows")
     print(text)
 
 
