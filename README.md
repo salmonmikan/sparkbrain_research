@@ -27,8 +27,8 @@ research/        研究テーマごとのフォルダ。INDEX.md は自動生成
 bench/           共通の物差し（入力と結果の形、共通課題）
 tools/           主張の検査・索引づくり・追試の記録（tools/claims.py）
 src/sparkbrain/  これまでのエンジン（共有部品）
-docs/            用語集・入門・理論仕様と、2026-12-16 までの報告（読むだけ）
-archive/         もっと古い版（読むだけ）
+docs/            用語集・入門・理論仕様
+archive/         2026-12-16 までの報告・計画と、もっと古い版（読むだけ）
 scripts/ tests/ artifacts/ configs/   整備前の実験コードと結果
 ```
 
@@ -47,5 +47,5 @@ python tools/claims.py check
 
 ## これまでの経緯
 
-v0.2.1〜v0.5 の開発、リリース手順、2026年9〜10月の正式検証の記録は `docs/` と `archive/` にあります。
+v0.2.1〜v0.5 の開発、リリース手順、2026年9〜10月の正式検証の記録は `archive/` にあります。
 以前の README は [`archive/README_v0.3.2.md`](archive/README_v0.3.2.md) です。

@@ -89,21 +89,48 @@ FROZEN_SOURCE_NODEIDS = {
 }
 
 
-# Tests that give a real subprocess and a real fsync only a 0.1 s wall allowance (the
-# supervisor's terminal cost write). Under `pytest -n auto` other workers load the same
-# CPU and disk, so the allowance can run out and the test fails with "signal 14" for a
-# reason that has nothing to do with the code. They are left out of xdist workers and CI
+def _read_nodeid_list(path: Path) -> set[tuple[str, str]]:
+    pairs = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            filename, test_name = line.split("::")
+            pairs.add((filename, test_name))
+    return pairs
+
+
+# Tests pinned to the repository layout before old docs moved to archive/docs/. They read
+# those docs at their old paths through hash-pinned scripts, so they are treated like the
+# frozen-source contracts above. The list lives in tests/old_layout_nodeids.txt.
+OLD_LAYOUT_NODEIDS = _read_nodeid_list(Path(__file__).with_name("old_layout_nodeids.txt"))
+
+# Tests that need a process of their own, so they are left out of xdist workers and CI
 # runs them afterwards on their own:
 #   python -m pytest -m serial -p no:xdist
+# - Two supervisor tests give a real subprocess and a real fsync only a 0.1 s wall
+#   allowance (the terminal cost write). Under `pytest -n auto` other workers load the same
+#   CPU and disk, so the allowance can run out and the test fails with "signal 14".
+# - test_no_runtime_import_or_authority_issued asserts that no G0 execution permit exists
+#   in the process. Under xdist a permit issued by a test_g0_execution_support test that
+#   ran earlier on the same worker can still be alive, so the assertion depends on which
+#   tests the worker was given. Its file is hash-pinned, so it cannot be changed.
+# - test_real_source_only_check_has_import_and_runtime_side_effect_tripwires lists every
+#   path in the real repository before and after a subprocess and requires the two lists to
+#   match. Other xdist workers create and remove files in the repository at the same time.
 SERIAL_NODEIDS = {
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_capture_overflow_is_failure"),
     ("test_plasticity_retention_runner.py", "test_dummy_subprocess_wall_timeout_is_failure"),
+    ("test_g0_v3_environment.py", "test_no_runtime_import_or_authority_issued"),
+    (
+        "test_g0_joint_launcher.py",
+        "test_real_source_only_check_has_import_and_runtime_side_effect_tripwires",
+    ),
 }
 
 
 def classify_filename(filename: str, test_name: str) -> tuple[str, ...]:
     """Return the marker names for one collected test without moving its module."""
-    if (filename, test_name) in FROZEN_SOURCE_NODEIDS:
+    if (filename, test_name) in FROZEN_SOURCE_NODEIDS | OLD_LAYOUT_NODEIDS:
         return ("frozen_source",)
     if (filename, test_name) in REPRODUCTION_NODEIDS:
         return ("reproduction", "slow")

@@ -26,7 +26,7 @@ updated = 2026-12-17
 
 整備前（2026-12-16）に作ったものは、まだ元の場所にあります。次にこのテーマを触るときに `notes/` `code/` `results/` へ移してください。
 
-- 報告: `docs/research/somatosensory_input_dev_20261216.md`, `docs/research/sense_to_ignition_dev_20261217.md`
+- 報告: `archive/docs/research/somatosensory_input_dev_20261216.md`, `archive/docs/research/sense_to_ignition_dev_20261217.md`
 - コード: `scripts/exploratory_somatosensory.py`, `scripts/somatosensory_worlds.py`, `scripts/exploratory_sense_to_ignition.py`
 - テスト: `tests/test_exploratory_somatosensory.py`, `tests/test_exploratory_sense_to_ignition.py`
 - 結果: `artifacts/exploratory/somatosensory_dev/`, `artifacts/exploratory/sense_to_ignition_dev/`

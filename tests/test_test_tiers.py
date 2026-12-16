@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from conftest import SERIAL_NODEIDS, classify_filename
+from conftest import OLD_LAYOUT_NODEIDS, SERIAL_NODEIDS, classify_filename
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,3 +61,11 @@ def test_serial_tests_exist_and_ci_runs_them_alone() -> None:
         assert f"def {test_name}(" in source
     workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert "python -m pytest -q -m serial -p no:xdist" in workflow
+
+
+def test_old_layout_tests_exist_and_are_frozen_source() -> None:
+    assert OLD_LAYOUT_NODEIDS
+    for filename, test_name in OLD_LAYOUT_NODEIDS:
+        source = (ROOT / "tests" / filename).read_text(encoding="utf-8")
+        assert f"def {test_name}(" in source
+        assert classify_filename(filename, test_name) == ("frozen_source",)

@@ -26,6 +26,19 @@ def frozen_source_nodeids(conftest: Path) -> set[tuple[str, str]]:
     raise SystemExit(f"FROZEN_SOURCE_NODEIDS not found in {conftest}")
 
 
+def old_layout_nodeids(listing: Path) -> set[tuple[str, str]]:
+    """Tests pinned to the layout before docs moved to archive/docs/ (absent before that list)."""
+    if not listing.is_file():
+        return set()
+    pairs = set()
+    for line in listing.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            filename, test_name = line.split("::")
+            pairs.add((filename, test_name))
+    return pairs
+
+
 def build_command(target: Path, nodeids: set[tuple[str, str]]) -> list[str]:
     files = sorted({name for name, _ in nodeids if (target / "tests" / name).is_file()})
     if not files:
@@ -54,7 +67,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     target = args.target.resolve()
-    command = build_command(target, frozen_source_nodeids(HARNESS_ROOT / "tests" / "conftest.py"))
+    tests = HARNESS_ROOT / "tests"
+    nodeids = frozen_source_nodeids(tests / "conftest.py") | old_layout_nodeids(
+        tests / "old_layout_nodeids.txt"
+    )
+    command = build_command(target, nodeids)
     print(" ".join(command), flush=True)
     return subprocess.run(command, cwd=target, check=False).returncode
 
