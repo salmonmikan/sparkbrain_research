@@ -20,6 +20,6 @@
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |
 | reverberation/C004 | ゲイン 3.0・抑制 4 でノイズを抜くと、発火が続く時間の中央値は約 790 ms に伸びる（ノイズありの 210 ms より長い） | claude-duet | lifetime_ms_g30_inh4_no_noise=790±300 | 提案 | — |
 | reverberation/C005 | ゲイン 3.5・抑制 4 では、刺激が直接届く範囲の外で、300 ms のうちに約 84 個（全 112 個中）が余分に発火する | claude-duet | extra_outside_units_g35_inh4=84.25±20 | 提案 | — |
-| reverberation/C006 | 前の刺激（前向き・後ろ向き・なし）を、次の刺激への応答から seed をまたいで読み出す正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
+| reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
