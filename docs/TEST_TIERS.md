@@ -14,9 +14,10 @@ scientific-result reproduction or release-artifact regeneration.
 | Engineering | `python scripts/run_tests.py engineering` | Normal local software regression, including local API/service integration and small runner correctness fixtures. |
 | Scientific | `python scripts/run_tests.py scientific` | Controlled-science implementation/result-contract checks for C15--C17; this does not regenerate official artifacts. |
 | Release | `python scripts/run_tests.py release` | Complete marker-inclusive validation, including release/reproduction and external-boundary guards. |
+| Frozen source | `python scripts/run_tests.py frozen` | Old G0/M1 source contracts and pinned exploratory runtimes that compare current `src/sparkbrain` bytes with a frozen inventory. Expected to fail once `src` moves on; run against the commit you want to verify, e.g. `python scripts/run_frozen_source.py <checkout>` or the manual `frozen-source` workflow. |
 
-`python -m pytest -q` is the engineering default: it excludes `scientific`, `reproduction`, and
-`external`. Pytest chooses its normal collision-safe, per-session temporary directory. The suite
+`python -m pytest -q` is the engineering default: it excludes `scientific`, `reproduction`,
+`external`, and `frozen_source`. CI runs it in parallel with `-n auto` (pytest-xdist). Pytest chooses its normal collision-safe, per-session temporary directory. The suite
 does not force a shared or repository-local `--basetemp`, because stale Windows ownership and
 concurrent worktrees can otherwise turn cleanup into a permission failure before a test runs.
 
@@ -29,6 +30,7 @@ concurrent worktrees can otherwise turn cleanup into a permission failure before
 | Scientific + slow | `test_c15_revision.py`, `test_c16_concepts.py`, `test_c17_organs.py` | Controlled-science implementation and result-contract coverage is preserved but separated from ordinary regression. |
 | Reproduction + slow | Clean-room/release/artifact/review bundle modules | These exercise generated artifacts, git/archive contracts, and release reproduction rather than normal behavior. |
 | External + slow | C19 and external-validation modules | External-validation adapters and blocked-readiness boundaries remain explicit and excluded from routine regression. |
+| Frozen source | `FROZEN_SOURCE_NODEIDS` in `tests/conftest.py` (16 tests, 2026-12-17) | They check that today's `src` is byte-identical to what an old experiment froze, so any `src` change fails them without a defect. Kept out of routine regression per issue #209; release still runs them. |
 
 I3 integration tests use the optional learned Torch runtime when it is installed and are reported
 as skips in a clean `.[dev]` environment without Torch. Dependency-light v0.3.1 tests continue to
