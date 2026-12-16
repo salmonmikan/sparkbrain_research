@@ -45,3 +45,20 @@ def test_scaled_keeps_incoming_total() -> None:
     for unit, edges in learner.incoming_exc.items():
         total = sum(e.weight for e in edges)
         assert abs(total - learner.incoming_total0[unit]) < 1e-9
+
+
+def test_later_source_spike_in_same_ms_does_not_hide_earlier_one() -> None:
+    """#227 review: source at 90 and 100.8 ms, target at 100.2 ms -> the 90 ms spike counts."""
+    runner = run.er.Runner(run.PHYSICS[run.MAIN_PHYS], noise_seed=1)
+    learner = run.Learner(runner, run.Plasticity(eta=0.1))
+    s, t = sorted(learner.exc)[0]
+    learner.last[s] = 90.0
+
+    def fake_run(_ms: float) -> None:
+        runner.spike_log.extend([(100.8, s), (100.2, t)])  # out of order on purpose
+
+    runner.run = fake_run  # type: ignore[method-assign]
+    learner.step(learn=True)
+    edge = runner.field.connections[(s, t)]
+    assert edge.weight > learner.w0[(s, t)]
+    assert learner.last[s] == 100.8

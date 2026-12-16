@@ -114,6 +114,10 @@ class Learner:
             for u in field.units
         }
         self.incoming_total0 = {u: sum(e.weight for e in es) for u, es in self.incoming_exc.items()}
+        # our own record of each unit's latest spike, updated in time order. The field's
+        # last_spike_ms is not enough: one run() call covers the whole 1 ms step, so a
+        # source spike later in the same step would hide an earlier eligible one (#227 review).
+        self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in field.units.items()}
 
     def step(self, learn: bool) -> np.ndarray:
         """Advance 1 ms; returns spike counts per unit for that ms."""
@@ -122,14 +126,14 @@ class Learner:
         r.run(er.DT_MS)
         new = r.spike_log[before:]
         counts = np.zeros(er.N_UNITS)
-        field = r.field
-        for t_ms, unit in new:
+        for t_ms, unit in sorted(new):
             counts[unit] += 1
             if not learn:
+                self.last[unit] = t_ms
                 continue
             changed = False
             for edge in self.incoming_exc[unit]:
-                last = field.units[edge.source_id].last_spike_ms
+                last = self.last[edge.source_id]
                 if last is None or not (t_ms - self.rule.window_ms <= last < t_ms):
                     continue
                 w0 = self.w0[(edge.source_id, edge.target_id)]
@@ -142,6 +146,7 @@ class Learner:
                 factor = self.incoming_total0[unit] / total
                 for e in self.incoming_exc[unit]:
                     e.weight *= factor
+            self.last[unit] = t_ms
         return counts
 
     def run(self, ms: float, learn: bool) -> np.ndarray:

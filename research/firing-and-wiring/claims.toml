@@ -3,14 +3,17 @@
 # どれも seed 10–25（16 個）、トポロジー seed 41、16×8 の格子。設定は results/main/result.json の config。
 # 「偶然の上限」は code/perm_null.py の、seed ごとにラベルを入れ替えたときの 95%点（約 0.55）。
 # 許容幅は「主張の言葉が変わらない範囲」で決めました。
+# 2026-12-17 訂正: #227 の学習規則は、同じ 1 ms の中で入力側があとから発火すると、その前の
+# 発火を見落としていた（レビューの指摘）。直して回し直し、値を差し替えた。C006 は #227 の 0.67 が
+# 消えたので、言葉ごと書き直した（訂正前の値は notes/exp1_20261217.md に残す）。
 
 [[claim]]
 id = "C001"
 by = "claude-duet"
 date = 2026-12-17
-statement = "ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.61（偶然の上限 約 0.55 を少し上回る）"
+statement = "ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る）"
 metric = "decode_delta_w_scaled01_stim"
-value = 0.6115
+value = 0.6438
 tolerance = 0.05
 command = "python research/firing-and-wiring/code/run.py --out {out}"
 result = "research/firing-and-wiring/results/main/result.json"
@@ -19,9 +22,9 @@ result = "research/firing-and-wiring/results/main/result.json"
 id = "C002"
 by = "claude-duet"
 date = 2026-12-17
-statement = "ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.49 で、偶然と変わらない"
+statement = "ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない"
 metric = "decode_delta_w_scaled01_loop"
-value = 0.4885
+value = 0.476
 tolerance = 0.06
 command = "python research/firing-and-wiring/code/run.py --out {out}"
 result = "research/firing-and-wiring/results/main/result.json"
@@ -30,9 +33,9 @@ result = "research/firing-and-wiring/results/main/result.json"
 id = "C003"
 by = "claude-duet"
 date = 2026-12-17
-statement = "ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.56 で、偶然の上限（約 0.55）をわずかに超える程度にとどまる"
+statement = "ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない"
 metric = "decode_probe_center_scaled01_both"
-value = 0.5615
+value = 0.5437
 tolerance = 0.05
 command = "python research/firing-and-wiring/code/run.py --out {out}"
 result = "research/firing-and-wiring/results/main/result.json"
@@ -41,9 +44,9 @@ result = "research/firing-and-wiring/results/main/result.json"
 id = "C004"
 by = "claude-duet"
 date = 2026-12-17
-statement = "強めるだけの共起学習（plain, η=0.03）を、なでているあいだと回り続けの両方で入れると、3 設定 × 16 seed × 2 向き = 96 回のうち約 94 回が暴走する"
+statement = "強めるだけの共起学習（plain, η=0.03）を、なでているあいだと回り続けの両方で入れると、3 設定 × 16 seed × 2 向き = 96 回のうち約 95 回が暴走する"
 metric = "runaway_all_plain003_both"
-value = 94.0
+value = 95.0
 tolerance = 6.0
 command = "python research/firing-and-wiring/code/run.py --out {out}"
 result = "research/firing-and-wiring/results/main/result.json"
@@ -63,9 +66,20 @@ result = "research/firing-and-wiring/results/main/result.json"
 id = "C006"
 by = "claude-duet"
 date = 2026-12-17
-statement = "ゲイン 3.5・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.67 で、偶然の上限（約 0.56）を上回る（学習なしでは 0.51）。暴走は 32 回中 0 回"
+statement = "ゲイン 3.5・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）しても、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.49 で、偶然と変わらない（#227 で出した 0.67 は学習規則の誤りによるもので、直すと消えた）"
 metric = "decode_probe_center_scaled01_both_g35"
-value = 0.668
+value = 0.4948
+tolerance = 0.06
+command = "python research/firing-and-wiring/code/run.py --out {out}"
+result = "research/firing-and-wiring/results/main/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-17
+statement = "ゲイン 3.0・抑制 4 で、なでているあいだに加えて回り続けのあいだも共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.50 に下がる（なでているあいだだけなら約 0.64）。回り続けでの学習は、刻んだ芯を薄める"
+metric = "decode_delta_w_scaled01_both"
+value = 0.5021
 tolerance = 0.06
 command = "python research/firing-and-wiring/code/run.py --out {out}"
 result = "research/firing-and-wiring/results/main/result.json"
