@@ -1,13 +1,12 @@
-"""Run the reverberation engine (#213/#217) on the proposed bench task reverberation_probe.
+"""Run the reverberation engine (#213/#217) on the bench task reverberation_probe.
 
-    python research/reverberation/code/bench_run.py \
-        --out research/reverberation/results/bench_candidates
+    python research/reverberation/code/bench_run.py --out research/reverberation/results/bench
 
-For each variant (afterglow / cut_in / stream) and each edge-band setting (gain 3.0 and
-3.5, inhibition 4, C001-C003), feeds ``bench/tasks/reverberation_probe/inputs/<variant>``
-into the engine in ``scripts/exploratory_reverberation.py``, writes the spikes, scores
-them with the shared ``bench/tasks/reverberation_probe/score.py`` and writes a
-``result.json`` (bench/FORMAT.md).  A touch event of magnitude m becomes a current of
+For each edge-band setting (gain 3.0 and 3.5, inhibition 4, C001-C003), feeds
+``bench/tasks/reverberation_probe/inputs`` into the engine in
+``scripts/exploratory_reverberation.py``, writes the spikes, scores them with the shared
+``bench/tasks/reverberation_probe/score.py`` and writes a ``result.json``
+(bench/FORMAT.md).  A touch event of magnitude m becomes a current of
 1.2 * m on the receptor at ``location`` (the stroke of the original experiment).
 Needs NumPy.  Takes a few minutes.
 """
@@ -35,7 +34,6 @@ import score as task_score  # noqa: E402
 
 COMMAND = "python research/reverberation/code/bench_run.py --out {out}"
 CELLS = ((3.0, 4.0), (3.5, 4.0))
-VARIANTS = ("afterglow", "cut_in", "stream")
 CURRENT_PER_MAGNITUDE = 1.2
 BURST_GAP_MS = 50.0
 
@@ -90,52 +88,49 @@ def _rel(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--variants", nargs="*", default=list(VARIANTS))
     args = parser.parse_args(argv)
     started = time.time()
     table = {}
-    for variant in args.variants:
-        inputs = TASK / "inputs" / variant
-        episodes = task_score.load_jsonl(inputs / "episodes.jsonl")
-        events = task_score.load_jsonl(inputs / "events.jsonl")
-        for gain, inh in CELLS:
-            physics = er.Physics(exc_gain=gain, inhibition=inh)
-            out = args.out / variant / f"gain{gain}_inh{inh}"
-            out.mkdir(parents=True, exist_ok=True)
-            spikes_path = out / "spikes.jsonl.gz"
-            with gzip.open(spikes_path, "wt", encoding="utf-8") as fh:
-                for ep in episodes:
-                    ev = (
-                        events[ep["start_line"] : ep["end_line"] + 1]
-                        if ep["start_line"] is not None
-                        else []
-                    )
-                    fh.write(json.dumps(run_episode(physics, ep, ev)) + "\n")
-            metrics = task_score.score(inputs, spikes_path)
-            record = {
-                "schema": "sparkbrain-result/1",
-                "theme": "reverberation",
-                "task": "reverberation_probe",
-                "agent": "claude-duet",
-                "command": COMMAND,
-                "commit": _commit(),
-                "seeds": sorted({ep["seed"] for ep in episodes}),
-                "config": {
-                    "variant": variant,
-                    "physics": asdict(physics),
-                    "noise_seed": "1000 + seed (same as exp2 in #213)",
-                    "current_per_magnitude": CURRENT_PER_MAGNITUDE,
-                },
-                "metrics": metrics,
-                "raw": [_rel(spikes_path)],
-                "created": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
-            }
-            (out / "result.json").write_text(
-                json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-            )
-            table[f"{variant}|gain={gain}|inh={inh}"] = metrics
-            print(f"{variant} gain={gain} inh={inh} ({time.time() - started:.0f}s)", flush=True)
-            print(json.dumps(metrics, indent=1), flush=True)
+    inputs = TASK / "inputs"
+    episodes = task_score.load_jsonl(inputs / "episodes.jsonl")
+    events = task_score.load_jsonl(inputs / "events.jsonl")
+    for gain, inh in CELLS:
+        physics = er.Physics(exc_gain=gain, inhibition=inh)
+        out = args.out / f"gain{gain}_inh{inh}"
+        out.mkdir(parents=True, exist_ok=True)
+        spikes_path = out / "spikes.jsonl.gz"
+        with gzip.open(spikes_path, "wt", encoding="utf-8") as fh:
+            for ep in episodes:
+                ev = (
+                    events[ep["start_line"] : ep["end_line"] + 1]
+                    if ep["start_line"] is not None
+                    else []
+                )
+                fh.write(json.dumps(run_episode(physics, ep, ev)) + "\n")
+        metrics = task_score.score(inputs, spikes_path)
+        record = {
+            "schema": "sparkbrain-result/1",
+            "theme": "reverberation",
+            "task": "reverberation_probe",
+            "agent": "claude-duet",
+            "command": COMMAND,
+            "commit": _commit(),
+            "seeds": sorted({ep["seed"] for ep in episodes}),
+            "config": {
+                "physics": asdict(physics),
+                "noise_seed": "1000 + seed (same as exp2 in #213)",
+                "current_per_magnitude": CURRENT_PER_MAGNITUDE,
+            },
+            "metrics": metrics,
+            "raw": [_rel(spikes_path)],
+            "created": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        }
+        (out / "result.json").write_text(
+            json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        table[f"gain={gain}|inh={inh}"] = metrics
+        print(f"gain={gain} inh={inh} ({time.time() - started:.0f}s)", flush=True)
+        print(json.dumps(metrics, indent=1), flush=True)
     (args.out / "summary.json").write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
     return 0
 

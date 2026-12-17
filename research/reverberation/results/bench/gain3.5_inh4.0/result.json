@@ -4,7 +4,7 @@
   "task": "reverberation_probe",
   "agent": "claude-duet",
   "command": "python research/reverberation/code/bench_run.py --out {out}",
-  "commit": "36c623e",
+  "commit": "75f53df",
   "seeds": [
     0,
     1,
@@ -24,9 +24,8 @@
     15
   ],
   "config": {
-    "variant": "cut_in",
     "physics": {
-      "exc_gain": 3.0,
+      "exc_gain": 3.5,
       "fatigue_increment": 0.16,
       "fatigue_tau_ms": 90.0,
       "inhibition": 4.0,
@@ -43,15 +42,15 @@
   },
   "metrics": {
     "runaway_fraction": 0.0,
-    "lifetime_ms": 130.0,
-    "spread_after_fraction": 0.41259765625,
-    "spread_new_fraction": 0.214111328125,
-    "content_after_accuracy": 0.578125,
-    "probe_novel_fraction": 0.189208984375,
-    "content_probe_accuracy": 0.515625
+    "lifetime_ms": 170.0,
+    "spread_after_fraction": 0.4326171875,
+    "spread_new_fraction": 0.1728515625,
+    "content_after_accuracy": 0.59375,
+    "probe_novel_fraction": 0.141845703125,
+    "content_probe_accuracy": 0.625
   },
   "raw": [
-    "research/reverberation/results/bench_candidates/cut_in/gain3.0_inh4.0/spikes.jsonl.gz"
+    "research/reverberation/results/bench/gain3.5_inh4.0/spikes.jsonl.gz"
   ],
-  "created": "2026-12-16T19:13:59+00:00"
+  "created": "2026-12-17T00:36:08+00:00"
 }

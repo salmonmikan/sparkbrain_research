@@ -1,7 +1,7 @@
 """Score the reverberation_probe task from an engine's spikes (shared yardstick).
 
     python bench/tasks/reverberation_probe/score.py \
-        --inputs bench/tasks/reverberation_probe/inputs/cut_in --spikes spikes.jsonl.gz
+        --inputs bench/tasks/reverberation_probe/inputs --spikes spikes.jsonl.gz
 
 The engine only has to write the spikes; every metric is computed here, so all
 themes measure the same way.  Spikes file: gzip (or plain) JSON lines, one per
@@ -25,7 +25,6 @@ from statistics import median
 
 BIN_MS = 10.0
 GRACE_MS = 20.0  # right after an input ends, still counted as the input's own firing
-RESP_MS = 60.0  # after a stroke ends, still counted as its response (stream)
 QUIET_BINS = 5
 RUNAWAY_RATE = 0.5  # spikes per unit per 10 ms bin
 EXTRA_SPIKES = 2  # a unit "fires extra" with at least this many spikes over its control
@@ -160,36 +159,6 @@ def score(inputs: Path, spikes_path: Path) -> dict[str, float]:
     metrics: dict[str, float] = {"runaway_fraction": runaway / len(episodes)}
     stim_eps = [e for e in episodes if e["kind"] == "stimulus"]
 
-    if "sequence" in episodes[0]:  # stream
-        lifetimes, extras, news = [], [], []
-        after_s, lag_s = [], {1: [], 2: []}
-        for e in stim_eps:
-            s, c = spikes[e["episode"]], spikes[control[e["seed"]]]
-            order, strokes = e["sequence"], e["strokes"]
-            for k, (t0, t1) in enumerate(strokes):
-                nxt = strokes[k + 1][0] if k + 1 < len(strokes) else e["duration_ms"]
-                lifetimes.append(lifetime_ms(s, c, n, t1, nxt))
-                a, b = spread(s, c, n, (t0, t1), (t1, nxt))
-                extras.append(a)
-                news.append(b)
-                after_s.append((e["seed"], None, order[k], excess(s, c, n, t1 + GRACE_MS, nxt)))
-                resp = excess(s, c, n, t0, t1 + RESP_MS)
-                # compare only responses whose more recent strokes went the same way, so
-                # the decoder cannot use strokes k .. k-lag+1 in place of stroke k-lag
-                for lag in (1, 2):
-                    if k >= lag:
-                        group = tuple(order[k - lag + 1 : k + 1])
-                        lag_s[lag].append((e["seed"], group, order[k - lag], resp))
-        metrics.update(
-            lifetime_ms=median(lifetimes),
-            spread_after_fraction=sum(extras) / len(extras),
-            spread_new_fraction=sum(news) / len(news),
-            content_after_accuracy=decode_accuracy(after_s),
-            content_lag1_accuracy=decode_accuracy(lag_s[1]),
-            content_lag2_accuracy=decode_accuracy(lag_s[2]),
-        )
-        return metrics
-
     w = episodes[0]["windows"]
     inp, after = tuple(w["input"]), tuple(w["after"])
     lifetimes, extras, news, after_s, probe_s, novel = [], [], [], [], [], []
@@ -200,21 +169,17 @@ def score(inputs: Path, spikes_path: Path) -> dict[str, float]:
         extras.append(a)
         news.append(b)
         after_s.append((e["seed"], None, e["label"], excess(s, c, n, inp[1] + GRACE_MS, after[1])))
-        if "probe" in w:
-            p = excess(s, c, n, *w["probe"])
-            probe_s.append((e["seed"], None, e["label"], p))
-            novel.append(sum(v >= EXTRA_SPIKES for v in p) / n)
+        p = excess(s, c, n, *w["probe"])
+        probe_s.append((e["seed"], None, e["label"], p))
+        novel.append(sum(v >= EXTRA_SPIKES for v in p) / n)
     metrics.update(
         lifetime_ms=median(lifetimes),
         spread_after_fraction=sum(extras) / len(extras),
         spread_new_fraction=sum(news) / len(news),
         content_after_accuracy=decode_accuracy(after_s),
+        probe_novel_fraction=sum(novel) / len(novel),
+        content_probe_accuracy=decode_accuracy(probe_s),
     )
-    if probe_s:
-        metrics.update(
-            probe_novel_fraction=sum(novel) / len(novel),
-            content_probe_accuracy=decode_accuracy(probe_s),
-        )
     return metrics
 
 

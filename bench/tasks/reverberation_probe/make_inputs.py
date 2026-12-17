@@ -2,22 +2,21 @@
 
     python bench/tasks/reverberation_probe/make_inputs.py
 
-Writes ``inputs/<variant>/`` for the three proposed variants (README の案1〜3):
-
-* ``afterglow``  案1 余韻だけ: one stroke, then 1000 ms with no input.
-* ``cut_in``     案2 割り込み: one stroke, 300 ms with no input, then a probe stroke.
-* ``stream``     案3 流れ: 24 strokes in a row, 300 ms apart, in a random order per seed.
+Writes ``inputs/``: for each seed, one stroke (forward or backward), 300 ms with no
+input, then a probe stroke that always goes backward (割り込み).  The control episode of
+each seed has the probe stroke only.
 
 Every episode starts from a fresh engine and has 3000 ms of no input first, so the
-engine can settle.  Each stimulus episode has a control episode with the same
-``seed`` and no first stroke; an engine with noise must give both the same noise.
-Only the Python standard library is used.
+engine can settle.  An engine with noise must give the stimulus and control episodes of
+one ``seed`` the same noise.  Only the Python standard library is used.
+
+(The proposal in #225 also had a single-stroke form and a 24-stroke stream; ゆうきさん
+chose this one on 2026-12-17.)
 """
 
 from __future__ import annotations
 
 import json
-import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,11 +25,8 @@ N_RECEPTORS = 16
 STEP_MS = 6.0  # one receptor every 6 ms
 STROKE_MS = N_RECEPTORS * STEP_MS  # 96 ms
 WARM_MS = 3000.0
-AFTERGLOW_MS = 1000.0
 GAP_MS = 300.0
 PROBE_TAIL_MS = 60.0
-STREAM_LENGTH = 24
-STREAM_ORDER_SEED = 7
 
 
 def stroke(direction: str, start_ms: float) -> list[dict]:
@@ -47,17 +43,7 @@ def stroke(direction: str, start_ms: float) -> list[dict]:
     ]
 
 
-def stream_order(seed: int) -> list[str]:
-    """A different shuffled order for every seed, with as many forward as backward
-    strokes.  Orders differ across seeds so that a response that only follows the clock
-    (stroke slot k) cannot pass for remembering earlier strokes when one seed is left out
-    (Codex review on #225)."""
-    order = ["forward", "backward"] * (STREAM_LENGTH // 2)
-    random.Random(STREAM_ORDER_SEED * 1000 + seed).shuffle(order)
-    return order
-
-
-def build(variant: str) -> tuple[list[dict], list[dict]]:
+def build() -> tuple[list[dict], list[dict]]:
     events: list[dict] = []
     episodes: list[dict] = []
 
@@ -78,76 +64,37 @@ def build(variant: str) -> tuple[list[dict], list[dict]]:
         )
 
     first_end = WARM_MS + STROKE_MS
-    if variant == "afterglow":
-        duration = first_end + AFTERGLOW_MS
-        windows = {"input": [WARM_MS, first_end], "after": [first_end, duration]}
-        for seed in SEEDS:
-            for label in ("forward", "backward"):
-                add(
-                    label,
-                    "stimulus",
-                    seed,
-                    stroke(label, WARM_MS),
-                    duration_ms=duration,
-                    windows=windows,
-                )
-            add("none", "control", seed, [], duration_ms=duration, windows=windows)
-    elif variant == "cut_in":
-        probe_start = first_end + GAP_MS
-        duration = probe_start + STROKE_MS + PROBE_TAIL_MS
-        windows = {
-            "input": [WARM_MS, first_end],
-            "after": [first_end, probe_start],
-            "probe": [probe_start, duration],
-        }
-        for seed in SEEDS:
-            for label in ("forward", "backward", "none"):
-                first = stroke(label, WARM_MS) if label != "none" else []
-                add(
-                    label,
-                    "stimulus" if label != "none" else "control",
-                    seed,
-                    first + stroke("backward", probe_start),
-                    duration_ms=duration,
-                    windows=windows,
-                    probe="backward",
-                )
-    elif variant == "stream":
-        period = STROKE_MS + GAP_MS
-        starts = [WARM_MS + k * period for k in range(STREAM_LENGTH)]
-        duration = starts[-1] + period
-        strokes = [[s, s + STROKE_MS] for s in starts]
-        for seed in SEEDS:
-            order = stream_order(seed)
-            ev = [e for k, s in enumerate(starts) for e in stroke(order[k], s)]
+    probe_start = first_end + GAP_MS
+    duration = probe_start + STROKE_MS + PROBE_TAIL_MS
+    windows = {
+        "input": [WARM_MS, first_end],
+        "after": [first_end, probe_start],
+        "probe": [probe_start, duration],
+    }
+    for seed in SEEDS:
+        for label in ("forward", "backward", "none"):
+            first = stroke(label, WARM_MS) if label != "none" else []
             add(
-                "sequence",
-                "stimulus",
+                label,
+                "stimulus" if label != "none" else "control",
                 seed,
-                ev,
+                first + stroke("backward", probe_start),
                 duration_ms=duration,
-                sequence=order,
-                strokes=strokes,
+                windows=windows,
+                probe="backward",
             )
-            add("none", "control", seed, [], duration_ms=duration, sequence=[], strokes=strokes)
-    else:
-        raise ValueError(variant)
     return events, episodes
 
 
-VARIANTS = ("afterglow", "cut_in", "stream")
-
-
 def main() -> int:
-    for variant in VARIANTS:
-        out = HERE / "inputs" / variant
-        out.mkdir(parents=True, exist_ok=True)
-        events, episodes = build(variant)
-        for name, rows in (("events.jsonl", events), ("episodes.jsonl", episodes)):
-            with (out / name).open("w", encoding="utf-8") as fh:
-                for row in rows:
-                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-        print(f"{variant}: {len(episodes)} episodes, {len(events)} events")
+    out = HERE / "inputs"
+    out.mkdir(parents=True, exist_ok=True)
+    events, episodes = build()
+    for name, rows in (("events.jsonl", events), ("episodes.jsonl", episodes)):
+        with (out / name).open("w", encoding="utf-8") as fh:
+            for row in rows:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"{len(episodes)} episodes, {len(events)} events")
     return 0
 
 
