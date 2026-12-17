@@ -45,6 +45,6 @@ updated = 2026-12-17
 - 報告: `archive/docs/research/ignition_event_clock_fix_*`, `archive/docs/research/ignition_stability_redefinition_*`
 - コード: `scripts/dev_ignition_clock_fix.py`, `scripts/dev_ignition_clock_probes.py`, `scripts/dev_ignition_stability_f3.py`
 - 主張の再現: `code/run.py`（C001〜C008、`results/f3d_dev/result.json`）、`code/f3f_src_readiness.py`（C009〜C012、`results/f3f_src_readiness/`）、`code/f3f_src_equivalence.py`（C013、`results/f3f_src_equivalence/`）
-- src 版: `src/sparkbrain/engine.py` の `stability_clock="evidence_gated"`、テストは `tests/test_evidence_gated.py`
+- src 版: `src/sparkbrain/engine.py` の `stability_clock="evidence_gated"`、テストは `tests/test_stability_clock.py`（後半の `evidence_gated` の節）
 - F3d〜F3f（#219）: `code/dev_ignition_f3d.py`、`code/test_dev_ignition_f3d.py`（CI の `tests/` 外なので手元で実行）、`results/f3d_dev/`、`notes/ignition_f3d_*.md`
 - 結果: `artifacts/exploratory/event_clock_fix_dev/`, `artifacts/exploratory/stability_f3_dev/`, `artifacts/exploratory/stability_f3b_dev/`
