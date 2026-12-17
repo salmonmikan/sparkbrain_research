@@ -37,7 +37,7 @@ REQUIRED_STATE_FIELDS = frozenset(
     }
 )
 # Written only by engines constructed with a non-default stability_clock.
-OPTIONAL_STATE_FIELDS = frozenset({"stability_clock", "stability_credited"})
+OPTIONAL_STATE_FIELDS = frozenset({"stability_clock", "stability_credited", "seen_evidence_ids"})
 ALLOWED_STATE_FIELDS = REQUIRED_STATE_FIELDS | OPTIONAL_STATE_FIELDS
 CONFIG_FIELDS = frozenset(field.name for field in fields(BrainConfig))
 REQUIRED_EVENT_FIELDS = frozenset(

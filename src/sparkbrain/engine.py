@@ -31,7 +31,14 @@ from .validation import (
 
 STABILITY_CLOCK_EVALUATION = "evaluation"
 STABILITY_CLOCK_EVIDENCE_COMPETITION = "evidence_competition"
-STABILITY_CLOCKS = frozenset({STABILITY_CLOCK_EVALUATION, STABILITY_CLOCK_EVIDENCE_COMPETITION})
+STABILITY_CLOCK_EVIDENCE_GATED = "evidence_gated"
+STABILITY_CLOCKS = frozenset(
+    {
+        STABILITY_CLOCK_EVALUATION,
+        STABILITY_CLOCK_EVIDENCE_COMPETITION,
+        STABILITY_CLOCK_EVIDENCE_GATED,
+    }
+)
 
 
 def _jsonable_tuple(value):
@@ -69,6 +76,10 @@ class SparkBrain:
         # unchanged top, so unrelated internal events can advance it (PR #166).
         # "evidence_competition" adds one step only for a new external evidence ID or for
         # negative lateral inhibition between hypotheses of one competition group.
+        # "evidence_gated" (F3f, research/ignition-stability) is "evidence_competition" plus
+        # three gates: the top may change only on an evaluation where that clock may step,
+        # a Spark fires only on positive input, and the hypothesis that ignited last may
+        # re-ignite only on an evaluation that recorded a never-seen external evidence ID.
         self.stability_clock = stability_clock
         self.config = config or BrainConfig()
         validate_config(self.config)
@@ -90,6 +101,10 @@ class SparkBrain:
         self._stability_evidence_recorded = False
         self._last_ignition_time: float = -math.inf
         self._last_ignition_hypothesis: str | None = None
+        # "evidence_gated" only: external evidence IDs recorded so far, and the last event
+        # that recorded one never seen before (fresh only while it is the stability trigger).
+        self._seen_evidence_ids: set[str] = set()
+        self._fresh_evidence_event: Event | None = None
 
         self.workspace: list[WorkspaceItem] = []
         self.ignitions: list[Ignition] = []
@@ -132,6 +147,8 @@ class SparkBrain:
         self._stability_evidence_recorded = False
         self._last_ignition_time = -math.inf
         self._last_ignition_hypothesis = None
+        self._seen_evidence_ids = set()
+        self._fresh_evidence_event = None
         self.workspace = []
         self.ignitions = []
         self.last_coalitions = []
@@ -349,6 +366,10 @@ class SparkBrain:
         if not event.evidence_id or event.metadata.get("origin_kind") != "external":
             return
         self._stability_evidence_recorded = True
+        if self.stability_clock == STABILITY_CLOCK_EVIDENCE_GATED:
+            if event.evidence_id not in self._seen_evidence_ids:
+                self._fresh_evidence_event = event
+            self._seen_evidence_ids.add(event.evidence_id)
         record = EvidenceRecord(
             evidence_id=event.evidence_id,
             source=str(event.metadata.get("sensor", event.evidence_label or event.source)),
@@ -364,6 +385,8 @@ class SparkBrain:
             spark.supports.pop(event.evidence_id, None)
 
     def _fire(self, spark: Spark, event: Event) -> bool:
+        if self.stability_clock == STABILITY_CLOCK_EVIDENCE_GATED and event.strength <= 0:
+            return False
         pre_activation = spark.activation
         spark.last_fire = event.time
         spark.fired_count += 1
@@ -461,7 +484,13 @@ class SparkBrain:
 
         coalitions.sort(key=lambda coalition: coalition.score, reverse=True)
         top_id = coalitions[0].hypothesis_id
-        if top_id == self._last_top_hypothesis:
+        if (
+            self.stability_clock == STABILITY_CLOCK_EVIDENCE_GATED
+            and not self._stability_step_possible()
+        ):
+            # No new evidence and no competition: keep the current top and its stability.
+            pass
+        elif top_id == self._last_top_hypothesis:
             if self._stability_step_allowed():
                 self._stability[top_id] += 1
         else:
@@ -499,14 +528,19 @@ class SparkBrain:
     def _stability_step_allowed(self) -> bool:
         if self.stability_clock == STABILITY_CLOCK_EVALUATION:
             return True
+        allowed = self._stability_step_possible()
+        event = self._stability_trigger
+        if allowed and self._stability_evidence_recorded and event and event.evidence_id:
+            self._stability_credited.add(event.evidence_id)
+        return allowed
+
+    def _stability_step_possible(self) -> bool:
+        """Whether the evidence clock may step on this evaluation (no side effects)."""
         event = self._stability_trigger
         if event is None:
             return False
         if self._stability_evidence_recorded and event.evidence_id:
-            if event.evidence_id in self._stability_credited:
-                return False
-            self._stability_credited.add(event.evidence_id)
-            return True
+            return event.evidence_id not in self._stability_credited
         if event.kind is EventKind.INHIBITION and event.strength < 0:
             source = self.sparks.get(event.source)
             target = self.sparks.get(event.target) if event.target is not None else None
@@ -531,6 +565,15 @@ class SparkBrain:
 
     def _maybe_ignite(self, now: float, coalitions: list[Coalition]) -> None:
         top = coalitions[0]
+        if (
+            self.stability_clock == STABILITY_CLOCK_EVIDENCE_GATED
+            and top.hypothesis_id == self._last_ignition_hypothesis
+            and (
+                self._fresh_evidence_event is None
+                or self._fresh_evidence_event is not self._stability_trigger
+            )
+        ):
+            return
         second_score = coalitions[1].score if len(coalitions) > 1 else 0.0
         margin = top.score - second_score
         cooldown_elapsed = now - self._last_ignition_time >= self.config.ignition_cooldown
@@ -800,6 +843,11 @@ class SparkBrain:
                 else {
                     "stability_clock": self.stability_clock,
                     "stability_credited": sorted(self._stability_credited),
+                    **(
+                        {"seen_evidence_ids": sorted(self._seen_evidence_ids)}
+                        if self.stability_clock == STABILITY_CLOCK_EVIDENCE_GATED
+                        else {}
+                    ),
                 }
             ),
         }
@@ -858,6 +906,7 @@ class SparkBrain:
         )
         brain._last_top_hypothesis = state["last_top_hypothesis"]
         brain._stability_credited = {str(item) for item in state.get("stability_credited", ())}
+        brain._seen_evidence_ids = {str(item) for item in state.get("seen_evidence_ids", ())}
         last_ignition_time = state["last_ignition_time"]
         brain._last_ignition_time = (
             -math.inf if last_ignition_time is None else float(last_ignition_time)
