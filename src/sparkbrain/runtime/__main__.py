@@ -1,0 +1,144 @@
+"""Run the field continuously and type inputs into it.
+
+    python -m sparkbrain.runtime                # real time, edge band (gain 3.0, inh 4)
+    python -m sparkbrain.runtime --speed 0      # as fast as the CPU allows
+    python -m sparkbrain.runtime --learn input  # co-firing learning while input is given
+    python -m sparkbrain.runtime --load snap.json
+
+Commands (type while it runs):
+    f / b            stroke forward / backward
+    poke 6 7 8 9     poke receptors (0-15) at once
+    s                status: field time, firing rate, inputs
+    w                firing per unit over the last 200 ms, as a 16 x 8 map
+    pause / go       pause / resume
+    learn on|off|input   switch the learning gate (with --learn)
+    save PATH        write a snapshot (JSON); --load continues from it
+    log PATH         write the input log (JSON) for replay
+    q                stop
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import threading
+from pathlib import Path
+
+from .live import FieldPhysics, LiveField, poke, stroke
+from .loop import LiveLoop
+from .plasticity import CoFiringPlasticity
+
+SHADES = " .:-=+*#%@"
+
+
+def _map(live: LiveField, window_ms: float) -> str:
+    counts = live.recent_unit_counts(window_ms)
+    p = live.physics
+    top = max(counts.max(), 1.0)
+    lines = []
+    for y in range(p.height):
+        row = ""
+        for x in range(p.width):
+            unit = _unit_at(live, x, y)
+            row += SHADES[min(len(SHADES) - 1, int(counts[unit] / top * (len(SHADES) - 1)))]
+        lines.append(row)
+    return "\n".join(lines)
+
+
+def _unit_at(live: LiveField, x: int, y: int) -> int:
+    cache = getattr(live, "_xy_cache", None)
+    if cache is None:
+        cache = {(round(u.x), round(u.y)): uid for uid, u in live.field.units.items()}
+        live._xy_cache = cache  # type: ignore[attr-defined]
+    return cache[(x, y)]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(
+        prog="python -m sparkbrain.runtime",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument("--gain", type=float, default=3.0)
+    ap.add_argument("--inhibition", type=float, default=4.0)
+    ap.add_argument("--noise-hz", type=float, default=2.0)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--speed", type=float, default=1.0, help="field ms per wall ms; 0 = max")
+    ap.add_argument("--learn", choices=("none", "on", "off", "input"), default="none")
+    ap.add_argument("--load", type=Path)
+    ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
+    args = ap.parse_args(argv)
+
+    mechs = [] if args.learn == "none" else [CoFiringPlasticity(gate=args.learn)]
+    if args.load:
+        live = LiveField.from_state_dict(
+            json.loads(args.load.read_text(encoding="utf-8")), mechanisms=mechs
+        )
+    else:
+        physics = FieldPhysics(
+            exc_gain=args.gain, inhibition=args.inhibition, noise_rate_hz=args.noise_hz
+        )
+        live = LiveField(physics, noise_seed=args.seed, mechanisms=mechs)
+    loop = LiveLoop(live, speed=args.speed or None)
+    loop.start()
+    done = threading.Event()
+
+    def report() -> None:
+        while not done.wait(args.report_every):
+            st = loop.status()
+            flag = f" [{st.reason}]" if st.reason else ""
+            print(
+                f"t={st.t_ms / 1000:8.2f}s  rate={st.rate_hz:6.1f}Hz  lag={st.lag_ms:5.0f}ms"
+                f"  inputs={st.inputs_applied}{flag}",
+                flush=True,
+            )
+
+    if args.report_every > 0:
+        threading.Thread(target=report, daemon=True).start()
+    print("running. f/b = stroke, poke N.., s, w, pause, go, save PATH, log PATH, q")
+    width = live.physics.width
+    try:
+        for line in sys.stdin:
+            cmd, *rest = line.split() or [""]
+            if cmd in ("q", "quit", "exit"):
+                break
+            elif cmd in ("f", "b"):
+                loop.inject(
+                    stroke("forward" if cmd == "f" else "backward", width=width),
+                    "forward" if cmd == "f" else "backward",
+                )
+            elif cmd == "poke" and rest:
+                loop.inject(poke(int(r) for r in rest), "poke " + " ".join(rest))
+            elif cmd == "s":
+                print(loop.status())
+            elif cmd == "w":
+                print(loop.read(lambda lv: _map(lv, 200.0)))
+            elif cmd == "pause":
+                loop.pause()
+            elif cmd == "go":
+                loop.resume()
+            elif cmd == "learn" and rest and mechs:
+                loop.read(lambda lv, g=rest[0]: setattr(mechs[0], "gate", g))
+            elif cmd == "save" and rest:
+                Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
+                print("saved", rest[0])
+            elif cmd == "log" and rest:
+                rows = loop.read(lambda lv: lv.state_dict()["input_log"])
+                Path(rest[0]).write_text(json.dumps(rows, indent=1), encoding="utf-8")
+                print("wrote", rest[0])
+            elif cmd:
+                print("?", cmd)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        done.set()
+        loop.stop()
+    if loop.error is not None:
+        print("stopped by error:", repr(loop.error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

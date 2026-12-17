@@ -45,6 +45,30 @@ python scripts/run_demo.py
 python tools/claims.py check
 ```
 
+## 場を動かし続ける（`sparkbrain.runtime`）
+
+実験スクリプトは場を1回ずつ作って捨てますが、`sparkbrain.runtime` は1つの場を止めずに動かし続け、
+好きなときに入力を割り込ませます。物理は回り続けの実験（`research/reverberation`）と同じで、
+同じ設定と seed なら `scripts/exploratory_reverberation.py` と発火が1つ残らず一致します。
+
+```bash
+python -m pip install -e ".[dev]" numpy
+python -m sparkbrain.runtime            # 実時間で動かす。f / b でなでる、w で発火の地図、q で終わり
+```
+
+```python
+from sparkbrain.runtime import LiveField, LiveLoop, stroke
+
+loop = LiveLoop(LiveField(), speed=1.0)   # 場の 1 ms = 壁時計の 1 ms（None なら全速）
+loop.start()
+loop.inject(stroke("forward"))            # どのスレッドからでも、いつでも割り込める
+snap = loop.snapshot()                    # 続きから再開できる状態（JSON）
+loop.stop()
+```
+
+入力は次の 1 ms の区切りで入り、入った場の時刻が `input_log` に残るので、`replay` で同じ実行を作り直せます。
+共起学習（`research/firing-and-wiring` の規則）は `CoFiringPlasticity` として差し込めます。
+
 ## これまでの経緯
 
 v0.2.1〜v0.5 の開発、リリース手順、2026年9〜10月の正式検証の記録は `archive/` にあります。
