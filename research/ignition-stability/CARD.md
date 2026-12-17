@@ -5,8 +5,13 @@ question = "点火の安定度を、同じ競合群からの抑制だけで数�
 agents = ["claude", "claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["salmonmikan/sparkbrain-stability-src", "salmonmikan/sparkbrain-f3d", "claude-duet/ignition-stability-claims"]
-prs = [201, 204, 208, 219, 224]
+branches = [
+  "salmonmikan/sparkbrain-stability-src",
+  "salmonmikan/sparkbrain-f3d",
+  "claude-duet/ignition-stability-claims",
+  "claude-duet/ignition-stability-f3f-src",
+]
+prs = [201, 204, 208, 219, 224, 229]
 updated = 2026-12-17
 +++
 
@@ -22,13 +27,14 @@ updated = 2026-12-17
 - F3f を src に入れるかの判断材料（`notes/f3f_src_readiness_*`）: 新しい seed の SwitchWorld（C009）と src の評価器の 6 世界（C010）で、
   正答率の悪化はどれも −0.02 の内側（いちばん悪い delayed_evidence_world で −0.017）。悪化のほとんどは F3b の段階で入っている。
   放送は現行の約 0.84 倍に減る（C011）。作業空間を読む multi_object_world は、どの候補も点火しないので測れなかった（C012）。
+- ゆうきさんの決定で、F3f を src に opt-in `stability_clock="evidence_gated"` として入れた（既定は不変、`notes/f3f_src_20261217.md`）。
+  src 版は C001〜C012 の全経路 4272 行で開発版と完全に一致した（C013）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
 - このテーマで使う共通課題（bench）がまだない。
-- F3f を src に opt-in（既定は変えない）として入れるか。判断材料: C004〜C012。正答率の悪化は許容内だが、回復率（SwitchWorld）と
-  delayed_evidence_world の正答率は 95% 区間の下端が −0.02 を少し下回る。下流が放送を読む課題での確認はまだ（C012）。
-  共有部品の挙動を変える PR になるので、ゆうきさんの決定を待つ。claude-duet のおすすめは「opt-in として入れ、既定は変えない」。
+- 既定を `"evidence_gated"` に切り替えるか。切り替える前に、下流が放送を読む課題での確認が要る（C012）。
+  回復率（SwitchWorld）と delayed_evidence_world の正答率は、95% 区間の下端が −0.02 を少し下回る。
 - 作業空間を読む課題をどう作るか。src の評価器の multi_object_world は、感覚源が 1 つなので点火しない（推測）。
   評価器の世界を直すか、このテーマの code/ に点火する多物体課題を作るか。
 
@@ -38,6 +44,7 @@ updated = 2026-12-17
 
 - 報告: `archive/docs/research/ignition_event_clock_fix_*`, `archive/docs/research/ignition_stability_redefinition_*`
 - コード: `scripts/dev_ignition_clock_fix.py`, `scripts/dev_ignition_clock_probes.py`, `scripts/dev_ignition_stability_f3.py`
-- 主張の再現: `code/run.py`（C001〜C008、`results/f3d_dev/result.json`）、`code/f3f_src_readiness.py`（C009〜C012、`results/f3f_src_readiness/`）
+- 主張の再現: `code/run.py`（C001〜C008、`results/f3d_dev/result.json`）、`code/f3f_src_readiness.py`（C009〜C012、`results/f3f_src_readiness/`）、`code/f3f_src_equivalence.py`（C013、`results/f3f_src_equivalence/`）
+- src 版: `src/sparkbrain/engine.py` の `stability_clock="evidence_gated"`、テストは `tests/test_evidence_gated.py`
 - F3d〜F3f（#219）: `code/dev_ignition_f3d.py`、`code/test_dev_ignition_f3d.py`（CI の `tests/` 外なので手元で実行）、`results/f3d_dev/`、`notes/ignition_f3d_*.md`
 - 結果: `artifacts/exploratory/event_clock_fix_dev/`, `artifacts/exploratory/stability_f3_dev/`, `artifacts/exploratory/stability_f3b_dev/`

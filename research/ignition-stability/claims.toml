@@ -141,3 +141,14 @@ value = 0.0
 tolerance = 0.0
 command = "python research/ignition-stability/code/f3f_src_readiness.py --out {out}"
 result = "research/ignition-stability/results/f3f_src_readiness/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-17
+statement = "src に入れた stability_clock=\"evidence_gated\" は、C001〜C012 の全経路（#212・#210 のプローブ、#166 の格子、SwitchWorld seed 4000〜4079 と 6000〜6399、評価器の 6 世界）の 4272 行で、開発版 F3f と信念・点火・指標が完全に一致する"
+metric = "f3f_src_vs_dev_mismatched_rows"
+value = 0.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/f3f_src_equivalence.py --out {out}"
+result = "research/ignition-stability/results/f3f_src_equivalence/result.json"
