@@ -6,7 +6,7 @@ weight s -> t grows by ``eta`` times its starting weight, up to ``cap`` times th
 weight. With ``scaled`` the unit's total incoming excitatory weight is kept at its start
 value (no runaway in firing-and-wiring C005). Spikes are handled in time order within the
 1 ms step, as in the #228 fix. With the same settings it changes the weights exactly as
-``research/firing-and-wiring/code/run.py``'s ``Learner`` does (tests/test_live_runtime.py).
+``research/firing-and-wiring/code/run.py``'s ``Learner`` does (src/sparkbrain/runtime/tests/).
 
 ``gate`` says when the rule is on, so it can be changed while the field keeps running:
 
@@ -25,7 +25,7 @@ from typing import Any
 
 import numpy as np
 
-from .live import LiveField, Spikes
+from .live import AppliedInput, LiveField, Spikes
 
 GATES = ("on", "off", "input")
 
@@ -48,7 +48,6 @@ class CoFiringPlasticity:
         self.gate = gate
         self.input_tail_ms = float(input_tail_ms)
         self._open_until = -1.0
-        self._inputs_seen = 0
 
     @property
     def gate(self) -> str:
@@ -73,7 +72,6 @@ class CoFiringPlasticity:
         self._index(live)
         self.incoming_total0 = {u: sum(e.weight for e in es) for u, es in self.incoming_exc.items()}
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
-        self._inputs_seen = len(live.input_log)
 
     def _index(self, live: LiveField) -> None:
         fld = live.field
@@ -89,15 +87,15 @@ class CoFiringPlasticity:
             return False
         return live.t <= self._open_until
 
+    def on_input(self, live: LiveField, applied: AppliedInput) -> None:
+        # the next step covers (t, t + 1 ms]; the gate stays open until the input's last
+        # scheduled arrival has had its step
+        self._open_until = max(
+            self._open_until,
+            applied.t_ms + applied.stimulus.span_ms + 1.0 + self.input_tail_ms,
+        )
+
     def after_step(self, live: LiveField, spikes: Spikes) -> None:
-        # the step that just ran covers (t - 1 ms, t]; an input applied at its start opens
-        # the gate for that step
-        for applied in live.input_log[self._inputs_seen :]:
-            self._open_until = max(
-                self._open_until,
-                applied.t_ms + applied.stimulus.span_ms + 1.0 + self.input_tail_ms,
-            )
-        self._inputs_seen = len(live.input_log)
         learn = self.learning_now(live)
         rule = self.rule
         for t_ms, unit in sorted(spikes):
@@ -133,7 +131,6 @@ class CoFiringPlasticity:
             "gate": self._gate,
             "input_tail_ms": self.input_tail_ms,
             "open_until": self._open_until,
-            "inputs_seen": self._inputs_seen,
             "w0": [[s, t, w] for (s, t), w in sorted(self.w0.items())],
             "exc": sorted([s, t] for s, t in self.exc),
             "incoming_total0": sorted([u, w] for u, w in self.incoming_total0.items()),
@@ -145,7 +142,6 @@ class CoFiringPlasticity:
         self.gate = value["gate"]
         self.input_tail_ms = float(value["input_tail_ms"])
         self._open_until = float(value["open_until"])
-        self._inputs_seen = int(value["inputs_seen"])
         self.w0 = {(int(s), int(t)): float(w) for s, t, w in value["w0"]}
         self.exc = {(int(s), int(t)) for s, t in value["exc"]}
         self.incoming_total0 = {int(u): float(w) for u, w in value["incoming_total0"]}

@@ -1,4 +1,8 @@
-"""sparkbrain.runtime: the field keeps running and input can cut in at any time."""
+"""sparkbrain.runtime: the field keeps running and input can cut in at any time.
+
+Kept next to the code rather than in the legacy ``tests/`` folder (AGENTS.md: no new files
+there); pyproject's ``testpaths`` includes this folder so CI runs it.
+"""
 
 from __future__ import annotations
 
@@ -23,7 +27,7 @@ from sparkbrain.runtime import (  # noqa: E402
     stroke,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[4]
 for p in (ROOT / "scripts", ROOT / "research" / "firing-and-wiring" / "code"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
@@ -160,6 +164,17 @@ def test_input_gate_learns_only_while_input_is_given() -> None:
     assert np.array_equal(during, mech.delta_w(live))
 
 
+def test_input_gate_works_without_the_input_log() -> None:
+    live = LiveField(noise_seed=2, record_inputs=False)
+    mech = CoFiringPlasticity(gate="input")
+    live.add_mechanism(mech)
+    live.run(300)
+    live.inject(stroke("forward"))
+    live.run(100)
+    assert live.input_log == []
+    assert np.abs(mech.delta_w(live)).sum() > 0
+
+
 def test_plasticity_state_survives_snapshot() -> None:
     a = LiveField(noise_seed=4, mechanisms=[CoFiringPlasticity(gate="on")])
     a.inject(stroke("forward"))
@@ -225,6 +240,19 @@ def test_loop_paces_to_the_wall_clock() -> None:
     t = loop.status().t_ms
     loop.stop()
     assert t <= 0.4 * 1000 * 0.5 + 40  # never ahead of the clock (one chunk of slack)
+
+
+def test_inputs_do_not_speed_the_loop_up() -> None:
+    loop = LiveLoop(LiveField(noise_seed=1), speed=0.5)
+    loop.start()
+    t0 = time.monotonic()
+    while time.monotonic() - t0 < 0.4:
+        loop.inject(poke([3]))
+        time.sleep(0.001)
+    wall = time.monotonic() - t0
+    t = loop.status().t_ms
+    loop.stop()
+    assert t <= wall * 1000 * 0.5 + 40
 
 
 def test_loop_pauses_on_runaway() -> None:

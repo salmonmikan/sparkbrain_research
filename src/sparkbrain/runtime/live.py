@@ -10,7 +10,7 @@ The physics is the same as the reverberation experiments (#213, #217): the froze
 ``TemporalExcitableField`` plus four mechanisms added from the outside: fatigue (the
 field's own adaptation), global inhibition, small noise and slow self-regulation of each
 unit's threshold. With the same physics and seed, ``LiveField`` produces exactly the same
-spikes as ``exploratory_reverberation.Runner`` (tests/test_live_runtime.py), so results
+spikes as ``exploratory_reverberation.Runner`` (src/sparkbrain/runtime/tests/), so results
 measured either way can be compared.
 
 ``LiveField`` itself is single-threaded and deterministic: a run is fully defined by the
@@ -153,13 +153,16 @@ class AppliedInput:
 class Mechanism(Protocol):
     """Something that acts on the field after each 1 ms step (e.g. plasticity).
 
-    ``after_step`` gets the spikes of that step in time order. A mechanism that keeps
-    state must provide ``state_dict``/``load_state_dict`` so snapshots include it.
+    ``after_step`` gets the spikes of that step in time order. ``on_input`` is told of
+    every input when it goes in, whether or not ``input_log`` is kept. A mechanism that
+    keeps state must provide ``state_dict``/``load_state_dict`` so snapshots include it.
     """
 
     name: str
 
     def attach(self, live: LiveField) -> None: ...
+
+    def on_input(self, live: LiveField, applied: AppliedInput) -> None: ...
 
     def after_step(self, live: LiveField, spikes: Spikes) -> None: ...
 
@@ -272,6 +275,8 @@ class LiveField:
         applied = AppliedInput(self.t, stim)
         if self.record_inputs:
             self.input_log.append(applied)
+        for mech in self.mechanisms:
+            mech.on_input(self, applied)
         return applied
 
     # -- time --------------------------------------------------------------

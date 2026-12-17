@@ -170,19 +170,23 @@ class LiveLoop:
                     wall0 = time.monotonic()
                     field0 = self.live.t
                     continue
-                with self._lock:
-                    for _ in range(CHUNK_MS):
-                        self._drain_inbox()
-                        self.live.step()
-                        if self._check_runaway():
-                            break
                 if self.speed is not None:
+                    # wait until the wall clock has caught up with field time. An input
+                    # wakes the wait early; the deadline is checked again, so inputs
+                    # cannot speed the field up (#230 review).
                     target_wall = (self.live.t - field0) / self.speed / 1000.0
                     ahead = target_wall - (time.monotonic() - wall0)
                     self._lag_ms = max(0.0, -ahead * 1000.0 * self.speed)
                     if ahead > 0:
                         self._wake.wait(ahead)
                         self._wake.clear()
+                        continue
+                with self._lock:
+                    for _ in range(CHUNK_MS):
+                        self._drain_inbox()
+                        self.live.step()
+                        if self._check_runaway():
+                            break
         except BaseException as exc:  # keep the reason; the thread must not die silently
             self.error = exc
             self._reason = f"error: {exc!r}"
