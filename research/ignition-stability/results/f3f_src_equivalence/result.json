@@ -3,7 +3,7 @@
  "theme": "ignition-stability",
  "agent": "claude-duet",
  "command": "python research/ignition-stability/code/f3f_src_equivalence.py --out {out}",
- "commit": "9720e28d",
+ "commit": "0a689692",
  "seeds": [
   0,
   1,
@@ -526,5 +526,5 @@
  "raw": [
   "research/ignition-stability/results/f3f_src_equivalence/raw_rows.jsonl.gz"
  ],
- "created": "2026-12-17T00:43:23+00:00"
+ "created": "2026-12-17T00:46:58+00:00"
 }
