@@ -58,6 +58,8 @@ ARMS_G35 = ("off", "use", "use_idle03")
 HISTORIES = {"n1": ("forward", "backward", 1), "n20": ("forward", "backward", 20),
              "freq": ("left", "right", 20)}  # fmt: skip
 FADED = 0.1  # a connection below a tenth of its starting weight counts as gone
+STEP = 200  # the wiring is written down in steps of 1/200 of the starting weight
+WIRING = ("w_before", "w_0", *(f"w_{ms}" for ms in CHECK_MS))
 RUNAWAY_HZ = 50.0  # reverberation's line (0.5 spikes per unit per 10 ms), over the last second
 
 
@@ -199,9 +201,26 @@ def metrics_from(cells: dict[str, Any]) -> dict[str, float]:
     return {k: round(float(v), 4) for k, v in sorted(m.items()) if math.isfinite(v)}
 
 
+def read_out(run: dict[str, Any]) -> dict[str, Any]:
+    """The wiring as it is written down: steps of 1/STEP, rounded down.
+
+    Every number in result.json is computed from these steps, never from the full-precision
+    weights, so ``--check`` gets the very same numbers back from the raw files. Rounding
+    down keeps "below FADED" exact.
+    """
+    out = dict(run)
+    for k in WIRING:
+        out[k] = np.minimum(np.floor(run[k] * STEP + 1e-9), 65_535).astype(np.uint16) / STEP
+    out["use_train"] = np.asarray(run["use_train"]).astype(np.int64)
+    return out
+
+
 def write_raw(out: Path, runs: dict[Any, dict[str, Any]]) -> list[Path]:
-    """One line per life, plus the wiring (as a multiple of the start, 1/40 steps) in an npz."""
-    keep = ("use_train", "w_before", f"w_{CHECK_MS[-1]}")
+    """One line per life, plus the wiring at the start and at every check in an npz.
+
+    To keep the file small each check holds the change in steps since the one before
+    (uint16, wrapping), as two planes of bytes: high, then low. ``load_raw`` undoes it.
+    """
     order = sorted(runs)
     with gzip.GzipFile(out / "raw_rows.jsonl.gz", "wb", mtime=0) as f:
         for key in order:
@@ -214,13 +233,51 @@ def write_raw(out: Path, runs: dict[Any, dict[str, Any]]) -> list[Path]:
                 else:
                     row[k] = v
             f.write((json.dumps(row) + "\n").encode())
-    arrays = {k: np.array([runs[key][k] for key in order]) for k in keep}
-    packed = {
-        k: np.minimum(v if k == "use_train" else np.rint(v * 40), 255).astype(np.uint8)
-        for k, v in arrays.items()
-    }
+    packed: dict[str, np.ndarray] = {}
+    last = np.uint16(0)
+    for k in WIRING:
+        steps = np.rint(np.array([runs[key][k] for key in order]) * STEP).astype(np.uint16)
+        change = steps - last
+        packed[k] = np.stack([change >> 8, change & 255]).astype(np.uint8)
+        last = steps
+    packed["use_train"] = np.array([runs[key]["use_train"] for key in order]).astype(np.uint32)
+    for gain in sorted({key[0] for key in order}):
+        for place in PLACES:
+            packed[f"edges_{place}_g{gain}"] = place_edges(place, gain)
     np.savez_compressed(out / "raw_wiring.npz", **packed)
     return [out / "raw_rows.jsonl.gz", out / "raw_wiring.npz"]
+
+
+def load_raw(out: Path) -> dict[Any, dict[str, Any]]:
+    """The runs back from the two raw files, enough for ``summarize``."""
+    z = np.load(out / "raw_wiring.npz")
+    wiring = {"use_train": z["use_train"].astype(np.int64)}
+    steps = np.uint16(0)
+    for k in WIRING:
+        high, low = z[k].astype(np.uint16)
+        steps = steps + (high << 8 | low)
+        wiring[k] = steps / STEP
+    runs = {}
+    with gzip.open(out / "raw_rows.jsonl.gz", "rt") as f:
+        for i, line in enumerate(f):
+            row = json.loads(line)
+            r = {k: np.array(v) if k.startswith(("center", "bwd", "resp")) else v
+                 for k, v in row.items()}  # fmt: skip
+            r |= {k: v[i] for k, v in wiring.items()}
+            r |= {f"edges_{p}": z[f"edges_{p}_g{row['gain']}"] for p in PLACES}
+            runs[row["gain"], row["arm"], row["kind"], row["seed"], row["history"]] = r
+    return runs
+
+
+def check(out: Path) -> int:
+    """Recalculate every metric from the raw files alone and compare with result.json."""
+    want = json.loads((out / "result.json").read_text(encoding="utf-8"))
+    got = metrics_from(summarize(load_raw(out), want["seeds"]))
+    off = {k: (v, got.get(k)) for k, v in want["metrics"].items() if got.get(k) != v}
+    for k, pair in off.items():
+        print(k, *pair)
+    print(f"{len(want['metrics']) - len(off)} of {len(want['metrics'])} metrics recalculated")
+    return int(bool(off) or got.keys() != want["metrics"].keys())
 
 
 def _rel(p: Path) -> str:
@@ -231,11 +288,14 @@ def _rel(p: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--check", action="store_true", help="recalculate --out from its raw files")
     parser.add_argument("--first-seed", type=int, default=100)
     parser.add_argument("--seeds", type=int, default=48)
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--quick", action="store_true", help="3 seeds, gain 3.0 only")
     args = parser.parse_args(argv)
+    if args.check:
+        return check(args.out)
     args.out.mkdir(parents=True, exist_ok=True)
     seeds = list(range(args.first_seed, args.first_seed + (3 if args.quick else args.seeds)))
     plan = [(3.0, a) for a in ARMS] + ([] if args.quick else [(3.5, a) for a in ARMS_G35])
@@ -244,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     place_edges("left", 3.0)  # compiles fast.c once, before the workers start
     started = time.time()
     with Pool(args.jobs) as pool:
-        runs = dict(pool.imap_unordered(job, keys, chunksize=4))
+        runs = {k: read_out(r) for k, r in pool.imap_unordered(job, keys, chunksize=4)}
     cells = summarize(runs, seeds)
     raw = write_raw(args.out, runs)
     (args.out / "summary.json").write_text(json.dumps(cells, indent=1) + "\n", encoding="utf-8")
@@ -260,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
         "noise_seed": "5000 + seed",
         "wiring_order": "connections sorted by (source, target); raw_wiring.npz rows sorted by "
         "(gain, arm, kind, seed, history), like raw_rows.jsonl.gz",
+        "wiring_step": f"1/{STEP} of the starting weight, rounded down",
     }
     record = {
         "schema": "sparkbrain-result/1",
