@@ -233,6 +233,28 @@ def test_loop_keeps_running_and_takes_input_from_other_threads() -> None:
     assert again.field.state_dict() == snap["field"]
 
 
+def test_pause_and_status_get_in_at_full_speed() -> None:
+    """The loop used to take the lock back at once: pause() could wait for seconds, and one
+    more chunk could run after it had returned."""
+    loop = LiveLoop(LiveField(noise_seed=11), speed=None)
+    loop.start()
+    waits = []
+    try:
+        for _ in range(20):
+            start = time.monotonic()
+            loop.pause()
+            t = loop.status().t_ms
+            waits.append(time.monotonic() - start)
+            time.sleep(0.01)
+            assert loop.status().t_ms == t
+            loop.resume()
+            time.sleep(0.005)
+    finally:
+        loop.stop()
+    assert loop.error is None
+    assert sorted(waits)[10] < 0.5  # a few ms; the median, for busy machines
+
+
 def test_loop_paces_to_the_wall_clock() -> None:
     loop = LiveLoop(LiveField(noise_seed=1), speed=0.5)
     loop.start()

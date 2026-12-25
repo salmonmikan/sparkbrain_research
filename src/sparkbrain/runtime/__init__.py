@@ -6,6 +6,8 @@
   as fast as possible; ``inject`` from any thread, pause/resume, snapshots.
 * ``CoFiringPlasticity``  the firing-and-wiring learning rule as a plug-in, with a gate
   that can be switched while running.
+* ``UsePlasticity``  much-used connections stay, unused ones are forgotten; learning is
+  weaker (``idle``) while no input arrives. Off unless attached.
 
 Try it: ``python -m sparkbrain.runtime`` (needs NumPy). Nothing here changes the existing
 engines; ``scripts/`` and ``research/`` experiments run exactly as before.
@@ -25,6 +27,7 @@ from .live import (
 )
 from .loop import LiveLoop, LoopStatus
 from .plasticity import CoFiringPlasticity, CoFiringRule
+from .use import UsePlasticity, UseRule
 
 __all__ = [
     "DT_MS",
@@ -37,6 +40,8 @@ __all__ = [
     "LoopStatus",
     "Mechanism",
     "Stimulus",
+    "UsePlasticity",
+    "UseRule",
     "build_field",
     "poke",
     "replay",

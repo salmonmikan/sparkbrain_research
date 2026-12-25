@@ -3,6 +3,7 @@
     python -m sparkbrain.runtime                # real time, edge band (gain 3.0, inh 4)
     python -m sparkbrain.runtime --speed 0      # as fast as the CPU allows
     python -m sparkbrain.runtime --learn input  # co-firing learning while input is given
+    python -m sparkbrain.runtime --learn use    # much-used connections stay, unused fade
     python -m sparkbrain.runtime --load snap.json
 
 Commands (type while it runs):
@@ -11,7 +12,9 @@ Commands (type while it runs):
     s                status: field time, firing rate, inputs
     w                firing per unit over the last 200 ms, as a 16 x 8 map
     pause / go       pause / resume
-    learn on|off|input   switch the learning gate (with --learn)
+    learn on|off|input   switch the learning gate (with --learn; "input" not with use)
+    idle 0.03        with --learn use: how much of the learning is left while no input
+                     arrives (1 = the same as during input, 0.03 = weak but not stopped)
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay
     q                stop
@@ -25,9 +28,10 @@ import sys
 import threading
 from pathlib import Path
 
-from .live import FieldPhysics, LiveField, poke, stroke
+from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
+from .use import UsePlasticity, UseRule
 
 SHADES = " .:-=+*#%@"
 
@@ -54,6 +58,16 @@ def _unit_at(live: LiveField, x: int, y: int) -> int:
     return cache[(x, y)]
 
 
+def _switch(loop: LiveLoop, mech: Mechanism, name: str, value: str) -> None:
+    """Change a setting between two steps; a bad value is reported and changes nothing."""
+    try:
+        loop.read(lambda _: setattr(mech, name, value))
+    except ValueError as err:
+        print("?", err)
+    else:
+        print(name, "=", getattr(mech, name))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="python -m sparkbrain.runtime",
@@ -65,12 +79,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--noise-hz", type=float, default=2.0)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=1.0, help="field ms per wall ms; 0 = max")
-    ap.add_argument("--learn", choices=("none", "on", "off", "input"), default="none")
+    ap.add_argument("--learn", choices=("none", "on", "off", "input", "use"), default="none")
+    ap.add_argument("--idle", type=float, help="with --learn use; 0 to 1, default 0.03")
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     args = ap.parse_args(argv)
 
-    mechs = [] if args.learn == "none" else [CoFiringPlasticity(gate=args.learn)]
+    if args.idle is not None and (args.learn != "use" or not 0.0 <= args.idle <= 1.0):
+        ap.error("--idle needs --learn use and a value from 0 to 1")
+    use = UsePlasticity(UseRule()) if args.learn == "use" else None
+    mechs: list[Mechanism] = []
+    if use is not None:
+        mechs = [use]
+    elif args.learn != "none":
+        mechs = [CoFiringPlasticity(gate=args.learn)]
     if args.load:
         live = LiveField.from_state_dict(
             json.loads(args.load.read_text(encoding="utf-8")), mechanisms=mechs
@@ -80,6 +102,8 @@ def main(argv: list[str] | None = None) -> int:
             exc_gain=args.gain, inhibition=args.inhibition, noise_rate_hz=args.noise_hz
         )
         live = LiveField(physics, noise_seed=args.seed, mechanisms=mechs)
+    if use is not None and args.idle is not None:
+        use.idle = args.idle  # after --load, so it wins over the snapshot's value
     loop = LiveLoop(live, speed=args.speed or None)
     loop.start()
     done = threading.Event()
@@ -119,7 +143,9 @@ def main(argv: list[str] | None = None) -> int:
             elif cmd == "go":
                 loop.resume()
             elif cmd == "learn" and rest and mechs:
-                loop.read(lambda lv, g=rest[0]: setattr(mechs[0], "gate", g))
+                _switch(loop, mechs[0], "gate", rest[0])
+            elif cmd == "idle" and rest and use is not None:
+                _switch(loop, use, "idle", rest[0])
             elif cmd == "save" and rest:
                 Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
                 print("saved", rest[0])
