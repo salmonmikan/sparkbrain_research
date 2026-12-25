@@ -5,12 +5,12 @@
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-17 |
+| [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 13件（確認0・反証0） | 2026-12-17 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 主張なし | なし | 2026-12-25 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 12件（確認0・反証0） | 2026-12-25 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -45,6 +45,18 @@
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| use-dependent-forgetting/C001 | 使うほど残る規則（use）をいつもオンにして 20 回なで、入力なしで 30 秒動かし続けると、なでているあいだによく使った上位 20% のつながりの重みは出発点の約 1.24 倍で残る | claude-duet | most_used_weight_use_n20=1.2411±0.1 | 提案 | — |
+| use-dependent-forgetting/C002 | 同じ条件で、あまり使わなかった下位 20% のつながりの約 90% は、重みが出発点の 0.1 未満まで消える | claude-duet | least_used_gone_use_n20=0.896±0.08 | 提案 | — |
+| use-dependent-forgetting/C003 | 使った回数を見ずに同じ速さで忘れる規則（flat）だと、同じ条件で興奮性のつながり全体の約 97% が消える | claude-duet | gone_flat_n20=0.9699±0.04 | 提案 | — |
+| use-dependent-forgetting/C004 | use をいつも同じ強さで入れると、1 回なでた向きを 30 秒後のつながりの変化から当てる正答率は約 0.51 で、偶然（0.5）と変わらない | claude-duet | decode_wiring_use_n1_30000=0.5115±0.05 | 提案 | — |
+| use-dependent-forgetting/C005 | use をいつも同じ強さで入れると、20 回なでた向きでも 30 秒後のつながりから当てる正答率は約 0.57 まで落ちる | claude-duet | decode_wiring_use_n20_30000=0.5694±0.07 | 提案 | — |
+| use-dependent-forgetting/C006 | 入力がないあいだの学習を 0.03 倍に弱める（止めない）と、20 回なでた向きを 30 秒後のつながりから約 0.89 で当てられる | claude-duet | decode_wiring_use_idle03_n20_30000=0.8881±0.06 | 提案 | — |
+| use-dependent-forgetting/C007 | 同じ弱め方で、1 回なでた向きを 30 秒後の場の応答（逆向きになでたとき）から当てる正答率は約 0.90。seed の組で大きく動き、別の 48 seed では 0.74 | claude-duet | decode_bwd_use_idle03_n1_30000=0.9012±0.18 | 提案 | — |
+| use-dependent-forgetting/C008 | C007 と同じ場でも、受容器の中央を突いた応答からは約 0.53 で、ほぼ偶然 | claude-duet | decode_center_use_idle03_n1_30000=0.526±0.06 | 提案 | — |
+| use-dependent-forgetting/C009 | 同じ弱め方で 18 回と 2 回の刺激を混ぜると、30 秒後の重みは、よく来た場所のつながりのほうがまれな場所のものより約 0.49（出発点を 1 として）大きい | claude-duet | weight_gap_use_idle03_freq_30000=0.4916±0.1 | 提案 | — |
+| use-dependent-forgetting/C010 | use をいつも同じ強さで入れると、C009 の差は約 0.00 で、よく来た刺激とまれな刺激の区別が残らない | claude-duet | weight_gap_use_freq_30000=0.0012±0.02 | 提案 | — |
+| use-dependent-forgetting/C011 | use をいつもオンにして 30 秒以上動かし続けても、ゲイン 3.0 と 3.5 の 576 回のうち暴走（最後の 1 秒の平均が 50 Hz 以上）は 0 回 | claude-duet | runaway_all_use=0±0 | 提案 | — |
+| use-dependent-forgetting/C012 | ゲイン 3.5 でも、入力がないあいだの学習を 0.03 倍に弱めると、1 回なでた向きは 30 秒後のつながりから約 0.68 で当てられる（ゲイン 3.0 より弱い） | claude-duet | decode_wiring_use_idle03_n1_30000_g35=0.6758±0.12 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
