@@ -1,0 +1,99 @@
+"""Hand-run checks: python -m pytest research/use-dependent-forgetting/code/test_rule.py"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / "src")]
+
+from fast import FastLive  # noqa: E402
+from rule import UsePlasticity, UseRule  # noqa: E402
+
+from sparkbrain.runtime import (  # noqa: E402
+    CoFiringPlasticity,
+    FieldPhysics,
+    LiveField,
+    poke,
+    stroke,
+)
+
+MECHS = {
+    "off": lambda: None,
+    "cofire": lambda: CoFiringPlasticity(gate="on"),
+    "cofire-input": lambda: CoFiringPlasticity(gate="input"),
+    "use": lambda: UsePlasticity(UseRule(tau_ms=3000.0, use_tau_ms=8000.0)),
+    "use-idle": lambda: UsePlasticity(UseRule(idle=0.1)),
+    "flat": lambda: UsePlasticity(UseRule(hold=0.0)),
+}
+
+
+def _weights(live: LiveField) -> np.ndarray:
+    exc = {k for k, e in LiveField(live.physics).field.connections.items() if e.weight > 0}
+    return np.array([live.field.connections[k].weight for k in sorted(exc)])
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+@pytest.mark.parametrize("gain", [3.0, 3.5])
+@pytest.mark.parametrize("name", MECHS)
+def test_fast_field_is_spike_for_spike_the_runtime(name: str, gain: float) -> None:
+    physics = FieldPhysics(exc_gain=gain)
+    mech = MECHS[name]()
+    live = LiveField(physics, noise_seed=77, mechanisms=[] if mech is None else [mech])
+    fast = FastLive(physics, 77, MECHS[name](), 4000)
+    for schedule, ms in ((None, 1000), (stroke("forward"), 500), (stroke("backward"), 700),
+                         (poke((6, 7, 8, 9)), 1500)):  # fmt: skip
+        if schedule is not None:
+            live.inject(schedule)
+            fast.inject(schedule)
+        slow = [len(live.step()) for _ in range(ms)]
+        assert fast.run(ms).tolist() == slow
+    assert sum(slow) > 0
+    assert np.array_equal(fast.rel() * 0 + _weights(live), fast._get()[0])
+
+
+def _pair(rule: UseRule) -> tuple[LiveField, UsePlasticity]:
+    live = LiveField(FieldPhysics(noise_rate_hz=0.0))
+    mech = UsePlasticity(rule)
+    live.add_mechanism(mech)
+    return live, mech
+
+
+def test_much_used_connection_fades_slower() -> None:
+    live, mech = _pair(UseRule(tau_ms=1000.0, hold=1.0))
+    mech.use[0] = 9.0
+    live.run(1000)  # nothing fires: only fading
+    assert mech.edges[0].weight / mech.w0[0] == pytest.approx(np.exp(-0.1))
+    assert mech.edges[1].weight / mech.w0[1] == pytest.approx(np.exp(-1.0))
+
+
+def test_budget_is_a_ceiling_and_used_inputs_give_up_less() -> None:
+    live, mech = _pair(UseRule())
+    unit = next(u for u, rows in mech.incoming.items() if len(rows) >= 4)
+    a, b, c, *_ = mech.incoming[unit]
+    for i in (a, b):
+        mech.edges[i].weight = mech.w0[a]
+    mech.use[a] = 9.0
+    before = mech.edges[a].weight
+    mech.edges[c].weight += 0.5
+    mech._keep_budget(mech.incoming[unit], mech.budget[unit])
+    total = sum(mech.edges[i].weight for i in mech.incoming[unit])
+    assert total <= mech.budget[unit] + 1e-9
+    assert before - mech.edges[a].weight < before - mech.edges[b].weight
+
+
+def test_snapshot_round_trip() -> None:
+    a = LiveField(noise_seed=4, mechanisms=[UsePlasticity(UseRule(use_tau_ms=5000.0))])
+    a.inject(stroke("forward"))
+    a.run(730)
+    snap = json.loads(json.dumps(a.state_dict()))
+    b = LiveField.from_state_dict(snap, mechanisms=[UsePlasticity()])
+    a.run(300)
+    b.run(300)
+    assert a.field.state_hash() == b.field.state_hash()
+    assert a.mechanisms[0].use == b.mechanisms[0].use

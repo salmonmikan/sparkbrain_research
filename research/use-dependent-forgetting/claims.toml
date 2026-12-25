@@ -1,0 +1,138 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# どれも seed 100–147（48 個）、トポロジー seed 41、16×8 の格子。断りがなければゲイン 3.0。
+# 計画は本番の前に固定した（notes/exp1_plan_20261225.md）。腕の名前もそこにある。
+# 許容幅は、別の 48 seed（200–247、results/exp1_seeds200/）での値も入るように決めた。
+# 正答率の「偶然」は 0.5。ラベルを入れ替えたときの 95% 点は 0.50〜0.55（summary.json の null95）。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-25
+statement = "使うほど残る規則（use）をいつもオンにして 20 回なで、入力なしで 30 秒動かし続けると、なでているあいだによく使った上位 20% のつながりの重みは出発点の約 1.24 倍で残る"
+metric = "most_used_weight_use_n20"
+value = 1.2386
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-25
+statement = "同じ条件で、あまり使わなかった下位 20% のつながりの約 90% は、重みが出発点の 0.1 未満まで消える"
+metric = "least_used_gone_use_n20"
+value = 0.896
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-25
+statement = "使った回数を見ずに同じ速さで忘れる規則（flat）だと、同じ条件で興奮性のつながり全体の約 97% が消える"
+metric = "gone_flat_n20"
+value = 0.9699
+tolerance = 0.04
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-25
+statement = "use をいつも同じ強さで入れると、1 回なでた向きを 30 秒後のつながりの変化から当てる正答率は約 0.51 で、偶然（0.5）と変わらない"
+metric = "decode_wiring_use_n1_30000"
+value = 0.5109
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-25
+statement = "use をいつも同じ強さで入れると、20 回なでた向きでも 30 秒後のつながりから当てる正答率は約 0.57 まで落ちる"
+metric = "decode_wiring_use_n20_30000"
+value = 0.5689
+tolerance = 0.07
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-25
+statement = "入力がないあいだの学習を 0.03 倍に弱める（止めない）と、20 回なでた向きを 30 秒後のつながりから約 0.89 で当てられる"
+metric = "decode_wiring_use_idle03_n20_30000"
+value = 0.8881
+tolerance = 0.06
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-25
+statement = "同じ弱め方で、1 回なでた向きを 30 秒後の場の応答（逆向きになでたとき）から当てる正答率は約 0.90。seed の組で大きく動き、別の 48 seed では 0.74"
+metric = "decode_bwd_use_idle03_n1_30000"
+value = 0.9012
+tolerance = 0.18
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-25
+statement = "C007 と同じ場でも、受容器の中央を突いた応答からは約 0.53 で、ほぼ偶然"
+metric = "decode_center_use_idle03_n1_30000"
+value = 0.526
+tolerance = 0.06
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-25
+statement = "同じ弱め方で 18 回と 2 回の刺激を混ぜると、30 秒後の重みは、よく来た場所のつながりのほうがまれな場所のものより約 0.49（出発点を 1 として）大きい"
+metric = "weight_gap_use_idle03_freq_30000"
+value = 0.4917
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-25
+statement = "use をいつも同じ強さで入れると、C009 の差は約 0.00 で、よく来た刺激とまれな刺激の区別が残らない"
+metric = "weight_gap_use_freq_30000"
+value = 0.0012
+tolerance = 0.02
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-25
+statement = "use をいつもオンにして 30 秒以上動かし続けても、ゲイン 3.0 と 3.5 の 576 回のうち暴走（最後の 1 秒の平均が 50 Hz 以上）は 0 回"
+metric = "runaway_all_use"
+value = 0.0
+tolerance = 0.0
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-25
+statement = "ゲイン 3.5 でも、入力がないあいだの学習を 0.03 倍に弱めると、1 回なでた向きは 30 秒後のつながりから約 0.68 で当てられる（ゲイン 3.0 より弱い）"
+metric = "decode_wiring_use_idle03_n1_30000_g35"
+value = 0.676
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/run.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp1/result.json"
