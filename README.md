@@ -69,6 +69,13 @@ loop.stop()
 入力は次の 1 ms の区切りで入り、入った場の時刻が `input_log` に残るので、`replay` で同じ実行を作り直せます。
 共起学習（`research/firing-and-wiring` の規則）は `CoFiringPlasticity` として差し込めます。
 
+よく使うつながりほど残り、使わないものは忘れる規則（`research/use-dependent-forgetting`）は `UsePlasticity` です。
+入力がないあいだは学びを 0.03 倍に弱め（止めません）、動かしながら切り替えられます。差し込まなければ何も変わりません。
+
+```bash
+python -m sparkbrain.runtime --learn use   # 動作中に idle 1 で弱めない、idle 0.03 で弱める
+```
+
 ## これまでの経緯
 
 v0.2.1〜v0.5 の開発、リリース手順、2026年9〜10月の正式検証の記録は `archive/` にあります。

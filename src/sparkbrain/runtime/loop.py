@@ -30,7 +30,9 @@ from __future__ import annotations
 import queue
 import threading
 import time
-from collections.abc import Callable
+from collections import deque
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
@@ -72,6 +74,7 @@ class LiveLoop:
         self.on_applied = on_applied
         self._inbox: queue.Queue[Stimulus] = queue.Queue()
         self._lock = threading.RLock()  # held while the field is stepped or read
+        self._waiters: deque[None] = deque()  # one entry per thread asking for the lock
         self._wake = threading.Event()
         self._stop = threading.Event()
         self._paused = False
@@ -82,6 +85,20 @@ class LiveLoop:
         self._over_ms = 0.0  # ms watched since start or resume
         self.error: BaseException | None = None
 
+    @contextmanager
+    def _access(self) -> Iterator[None]:
+        """The lock, for every thread but the loop's own. It tells the loop that somebody is
+        waiting: at full speed the loop would otherwise take the lock again right away."""
+        self._waiters.append(None)
+        try:
+            self._lock.acquire()
+        finally:
+            self._waiters.pop()
+        try:
+            yield
+        finally:
+            self._lock.release()
+
     # -- control -----------------------------------------------------------
 
     def start(self) -> None:
@@ -91,12 +108,12 @@ class LiveLoop:
         self._thread.start()
 
     def pause(self) -> None:
-        with self._lock:
+        with self._access():
             self._paused = True
             self._reason = "paused"
 
     def resume(self) -> None:
-        with self._lock:
+        with self._access():
             self._paused = False
             self._reason = ""
             self._over_ms = 0.0
@@ -134,7 +151,7 @@ class LiveLoop:
     # -- reading -----------------------------------------------------------
 
     def status(self) -> LoopStatus:
-        with self._lock:
+        with self._access():
             return LoopStatus(
                 running=self._thread is not None and self._thread.is_alive(),
                 paused=self._paused,
@@ -148,7 +165,7 @@ class LiveLoop:
 
     def read(self, fn: Callable[[LiveField], Any]) -> Any:
         """Run ``fn(live)`` between steps, so it sees a consistent field."""
-        with self._lock:
+        with self._access():
             return fn(self.live)
 
     def snapshot(self) -> dict[str, Any]:
@@ -181,7 +198,11 @@ class LiveLoop:
                         self._wake.wait(ahead)
                         self._wake.clear()
                         continue
+                if self._waiters:
+                    time.sleep(0.001)  # the lock is free: let the waiting thread have it
                 with self._lock:
+                    if self._paused:  # paused since the check above
+                        continue
                     for _ in range(CHUNK_MS):
                         self._drain_inbox()
                         self.live.step()
