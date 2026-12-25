@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = []
-prs = [231]
+prs = [231, 232]
 updated = 2026-12-25
 +++
 
@@ -32,11 +32,12 @@ updated = 2026-12-25
 ## 決まったこと
 
 - 2026-12-25 ゆうきさん「入れる」: 入力がないあいだの学びを弱める設定を、切り替え式で runtime に入れる。`sparkbrain.runtime.UsePlasticity`（弱さは `idle`、既定 0.03。止めない）、`python -m sparkbrain.runtime --learn use`。差し込まなければ動きは前と同じ。弱めると、場が自分で回っているあいだに学ぶ量は減る。
+- 入れる前に 3 分まで動かした観察（主張ではない。8 seed、`results/long_run/`）: 弱めると、場がひとりでに出す発火は 1 秒あたり約 5 回から約 2.4 回に減って落ち着き、つながりの約 8 割が消える（5 秒ごとになでても約 2.8 回、約 7 割）。弱めなければ約 5 回のままで、消えるのは約 2 割。止まりはしないが、回り続ける力は弱くなる。
 
 決めなくても進められる次の一歩: 別の配線（トポロジー）で同じになるか、30 秒より先でどうなるか、入力がないあいだの強さを 0.03 と 1 のあいだで細かく見る。
 
 ## ファイル
 
 - 計画・報告: `notes/exp1_plan_20261225.md`（本番の前に固定）、`notes/exp1_20261225.md`
-- コード: `code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
+- コード: `code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/long_run.py`（3 分の観察）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
 - 結果: `results/exp1/`（主張のもと、seed 100〜147）、`results/exp1_seeds200/`（同じものを seed 200〜247 で）。`raw_rows.jsonl.gz` は 1 行 1 回、`raw_wiring.npz` は各時点の重み（出発点の 1/200 刻み）。`code/run.py --check --out <フォルダ>` で全部の数字を計算し直せる

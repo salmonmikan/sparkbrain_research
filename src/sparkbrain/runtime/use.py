@@ -21,8 +21,9 @@ fades. Every excitatory connection carries two numbers that change while the fie
 Forgetting goes on at its own speed. 1 = learn the same all the time; 0.03 = weaker, but
 never stopped. The default is 0.03: at 1 the field's own firing overwrites the trace of a
 stroke within 30 s, at 0.03 the trace stays in the wiring (C004-C006 of the theme). The
-price is that the field learns less from what it does by itself. ``mech.idle = 1.0``
-switches it while the field runs.
+price is that the field learns less from what it does by itself: left alone for minutes,
+most connections fade and its own firing settles at about half (results/long_run of the
+theme). ``mech.idle = 1.0`` switches it while the field runs.
 
 ``gate`` "off" freezes growth and forgetting (spike times are still tracked).
 
