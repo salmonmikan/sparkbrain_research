@@ -16,7 +16,7 @@
    "wiring_300": {
     "accuracy": 0.7629,
     "ci95": [
-     0.7224,
+     0.722,
      0.8089
     ],
     "null95": 0.5205
@@ -30,12 +30,12 @@
     "null95": 0.5229
    },
    "wiring_1000": {
-    "accuracy": 0.7425,
+    "accuracy": 0.7422,
     "ci95": [
      0.6959,
      0.7906
     ],
-    "null95": 0.512
+    "null95": 0.5122
    },
    "resp_3000": {
     "accuracy": 0.6258,
@@ -46,12 +46,12 @@
     "null95": 0.5143
    },
    "wiring_3000": {
-    "accuracy": 0.7207,
+    "accuracy": 0.7205,
     "ci95": [
-     0.677,
+     0.6768,
      0.7674
     ],
-    "null95": 0.516
+    "null95": 0.5162
    },
    "resp_10000": {
     "accuracy": 0.529,
@@ -62,12 +62,12 @@
     "null95": 0.5111
    },
    "wiring_10000": {
-    "accuracy": 0.6274,
+    "accuracy": 0.6272,
     "ci95": [
-     0.58,
-     0.6882
+     0.5795,
+     0.6881
     ],
-    "null95": 0.5141
+    "null95": 0.5143
    },
    "resp_30000": {
     "accuracy": 0.5207,
@@ -78,16 +78,16 @@
     "null95": 0.5145
    },
    "wiring_30000": {
-    "accuracy": 0.5906,
+    "accuracy": 0.5904,
     "ci95": [
-     0.5462,
-     0.6416
+     0.5458,
+     0.6414
     ],
-    "null95": 0.5154
+    "null95": 0.5156
    }
   },
-  "most_used_weight": 1.150116096083954,
-  "least_used_weight": 0.29524229954098424,
+  "most_used_weight": 1.1476159693187042,
+  "least_used_weight": 0.2943468080333746,
   "most_used_gone": 0.006199817333265444,
   "least_used_gone": 0.7282755589266072,
   "gone": 0.16446363080684598,
@@ -102,19 +102,19 @@
   "runaway": 0,
   "peak_rate": 0.4921875,
   "places_0": {
-   "often_weight": 1.0461,
-   "rare_weight": 1.0447,
+   "often_weight": 1.0436,
+   "rare_weight": 1.0423,
    "often_gone": 0.0614,
    "rare_gone": 0.0587,
-   "weight_gap": 0.0013,
+   "weight_gap": 0.0014,
    "weight_gap_ci95": [
     -0.0005,
     0.0033
    ]
   },
   "places_300": {
-   "often_weight": 1.0458,
-   "rare_weight": 1.0445,
+   "often_weight": 1.0434,
+   "rare_weight": 1.0421,
    "often_gone": 0.0622,
    "rare_gone": 0.0597,
    "often_spikes": 97.4271,
@@ -131,15 +131,15 @@
    ]
   },
   "places_1000": {
-   "often_weight": 1.0452,
-   "rare_weight": 1.0441,
+   "often_weight": 1.0428,
+   "rare_weight": 1.0416,
    "often_gone": 0.0637,
    "rare_gone": 0.0616,
    "often_spikes": 159.7292,
    "rare_spikes": 318.6979,
    "weight_gap": 0.0011,
    "weight_gap_ci95": [
-    -0.0008,
+    -0.0007,
     0.0031
    ],
    "spikes_gap": -158.9688,
@@ -149,15 +149,15 @@
    ]
   },
   "places_3000": {
-   "often_weight": 1.0434,
-   "rare_weight": 1.042,
+   "often_weight": 1.041,
+   "rare_weight": 1.0395,
    "often_gone": 0.067,
    "rare_gone": 0.0676,
    "often_spikes": 222.8125,
    "rare_spikes": 300.9896,
    "weight_gap": 0.0015,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     0.0037
    ],
    "spikes_gap": -78.1771,
@@ -167,8 +167,8 @@
    ]
   },
   "places_10000": {
-   "often_weight": 1.0404,
-   "rare_weight": 1.0385,
+   "often_weight": 1.038,
+   "rare_weight": 1.0361,
    "often_gone": 0.0774,
    "rare_gone": 0.0801,
    "often_spikes": 198.875,
@@ -185,15 +185,15 @@
    ]
   },
   "places_30000": {
-   "often_weight": 1.0354,
-   "rare_weight": 1.0325,
+   "often_weight": 1.0331,
+   "rare_weight": 1.0302,
    "often_gone": 0.096,
    "rare_gone": 0.1017,
    "often_spikes": 183.4688,
    "rare_spikes": 193.3542,
    "weight_gap": 0.0029,
    "weight_gap_ci95": [
-    0.0004,
+    0.0003,
     0.0058
    ],
    "spikes_gap": -9.8854,
@@ -226,10 +226,10 @@
     "null95": 0.5156
    },
    "wiring_300": {
-    "accuracy": 0.6578,
+    "accuracy": 0.6582,
     "ci95": [
-     0.5746,
-     0.7368
+     0.5754,
+     0.7369
     ],
     "null95": 0.5218
    },
@@ -250,10 +250,10 @@
     "null95": 0.5152
    },
    "wiring_1000": {
-    "accuracy": 0.607,
+    "accuracy": 0.6075,
     "ci95": [
-     0.551,
-     0.663
+     0.5515,
+     0.6623
     ],
     "null95": 0.5129
    },
@@ -274,10 +274,10 @@
     "null95": 0.514
    },
    "wiring_3000": {
-    "accuracy": 0.5141,
+    "accuracy": 0.5143,
     "ci95": [
-     0.4933,
-     0.5403
+     0.4936,
+     0.5405
     ],
     "null95": 0.5099
    },
@@ -300,8 +300,8 @@
    "wiring_10000": {
     "accuracy": 0.5033,
     "ci95": [
-     0.4837,
-     0.5243
+     0.4832,
+     0.5246
     ],
     "null95": 0.5082
    },
@@ -322,16 +322,16 @@
     "null95": 0.5131
    },
    "wiring_30000": {
-    "accuracy": 0.5009,
+    "accuracy": 0.5007,
     "ci95": [
      0.4799,
-     0.5252
+     0.5247
     ],
-    "null95": 0.5111
+    "null95": 0.5113
    }
   },
-  "most_used_weight": 1.1096715798797696,
-  "least_used_weight": 0.90291766960934,
+  "most_used_weight": 1.1072039788651427,
+  "least_used_weight": 0.9008442057120897,
   "most_used_gone": 0.03023734671592739,
   "least_used_gone": 0.21306757882423857,
   "gone": 0.15851670741646293,
@@ -369,12 +369,12 @@
     "null95": 0.5143
    },
    "wiring_300": {
-    "accuracy": 0.8165,
+    "accuracy": 0.8169,
     "ci95": [
-     0.7685,
-     0.8666
+     0.7692,
+     0.867
     ],
-    "null95": 0.5262
+    "null95": 0.5266
    },
    "center_1000": {
     "accuracy": 0.5436,
@@ -393,12 +393,12 @@
     "null95": 0.5118
    },
    "wiring_1000": {
-    "accuracy": 0.8114,
+    "accuracy": 0.8112,
     "ci95": [
-     0.7599,
-     0.857
+     0.7595,
+     0.8569
     ],
-    "null95": 0.5184
+    "null95": 0.5182
    },
    "center_3000": {
     "accuracy": 0.5212,
@@ -417,12 +417,12 @@
     "null95": 0.5173
    },
    "wiring_3000": {
-    "accuracy": 0.8001,
+    "accuracy": 0.8003,
     "ci95": [
-     0.748,
+     0.7484,
      0.854
     ],
-    "null95": 0.5151
+    "null95": 0.5153
    },
    "center_10000": {
     "accuracy": 0.5347,
@@ -465,16 +465,16 @@
     "null95": 0.5136
    },
    "wiring_30000": {
-    "accuracy": 0.6396,
+    "accuracy": 0.6398,
     "ci95": [
-     0.5838,
-     0.7084
+     0.5839,
+     0.7089
     ],
-    "null95": 0.5115
+    "null95": 0.5117
    }
   },
-  "most_used_weight": 1.145438741515595,
-  "least_used_weight": 0.2736426311676577,
+  "most_used_weight": 1.1429470275693172,
+  "least_used_weight": 0.27278023060448237,
   "most_used_gone": 0.005226795115405479,
   "least_used_gone": 0.7408317954450302,
   "gone": 0.16550784433577834,
@@ -504,12 +504,12 @@
     "null95": 0.5164
    },
    "wiring_300": {
-    "accuracy": 0.5787,
+    "accuracy": 0.5789,
     "ci95": [
-     0.5361,
-     0.6233
+     0.5365,
+     0.624
     ],
-    "null95": 0.5133
+    "null95": 0.5135
    },
    "resp_1000": {
     "accuracy": 0.5792,
@@ -520,12 +520,12 @@
     "null95": 0.5226
    },
    "wiring_1000": {
-    "accuracy": 0.5787,
+    "accuracy": 0.5789,
     "ci95": [
-     0.5362,
-     0.6234
+     0.5372,
+     0.6242
     ],
-    "null95": 0.5146
+    "null95": 0.5147
    },
    "resp_3000": {
     "accuracy": 0.5501,
@@ -536,10 +536,10 @@
     "null95": 0.5124
    },
    "wiring_3000": {
-    "accuracy": 0.5787,
+    "accuracy": 0.5789,
     "ci95": [
-     0.5397,
-     0.6202
+     0.5401,
+     0.6206
     ],
     "null95": 0.516
    },
@@ -552,12 +552,12 @@
     "null95": 0.5139
    },
    "wiring_10000": {
-    "accuracy": 0.5787,
+    "accuracy": 0.5789,
     "ci95": [
-     0.5395,
-     0.6248
+     0.5383,
+     0.6266
     ],
-    "null95": 0.5171
+    "null95": 0.5177
    },
    "resp_30000": {
     "accuracy": 0.4983,
@@ -568,16 +568,16 @@
     "null95": 0.5103
    },
    "wiring_30000": {
-    "accuracy": 0.5787,
+    "accuracy": 0.5789,
     "ci95": [
-     0.5362,
-     0.6251
+     0.5369,
+     0.6255
     ],
-    "null95": 0.5137
+    "null95": 0.514
    }
   },
-  "most_used_weight": 1.000562701615947,
-  "least_used_weight": 0.9978185545307996,
+  "most_used_weight": 1.000358376295669,
+  "least_used_weight": 0.997623221878111,
   "most_used_gone": 0.0,
   "least_used_gone": 0.0,
   "gone": 0.0,
@@ -592,26 +592,26 @@
   "runaway": 0,
   "peak_rate": 0.36875,
   "places_0": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     -0.0003
    ]
   },
   "places_300": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
    "often_spikes": 110.0729,
    "rare_spikes": 183.0208,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     -0.0003
    ],
    "spikes_gap": -72.9479,
@@ -621,15 +621,15 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
    "often_spikes": 119.9583,
    "rare_spikes": 193.2188,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     -0.0003
    ],
    "spikes_gap": -73.2604,
@@ -639,15 +639,15 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
    "often_spikes": 142.3229,
    "rare_spikes": 180.0521,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     -0.0003
    ],
    "spikes_gap": -37.7292,
@@ -657,16 +657,16 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
    "often_spikes": 172.1562,
    "rare_spikes": 144.125,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
-    -0.0003
+    -0.0006,
+    -0.0002
    ],
    "spikes_gap": 28.0312,
    "spikes_gap_ci95": [
@@ -675,15 +675,15 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.9999,
-   "rare_weight": 1.0004,
+   "often_weight": 0.9997,
+   "rare_weight": 1.0001,
    "often_gone": 0.0,
    "rare_gone": 0.0,
    "often_spikes": 167.3438,
    "rare_spikes": 166.7917,
-   "weight_gap": -0.0005,
+   "weight_gap": -0.0004,
    "weight_gap_ci95": [
-    -0.0007,
+    -0.0006,
     -0.0003
    ],
    "spikes_gap": 0.5521,
@@ -716,12 +716,12 @@
     "null95": 0.5094
    },
    "wiring_300": {
-    "accuracy": 0.6924,
+    "accuracy": 0.6926,
     "ci95": [
-     0.6039,
-     0.7881
+     0.6028,
+     0.7882
     ],
-    "null95": 0.5227
+    "null95": 0.5229
    },
    "center_1000": {
     "accuracy": 0.5051,
@@ -740,12 +740,12 @@
     "null95": 0.5112
    },
    "wiring_1000": {
-    "accuracy": 0.6924,
+    "accuracy": 0.6926,
     "ci95": [
-     0.606,
-     0.7901
+     0.6057,
+     0.7902
     ],
-    "null95": 0.5208
+    "null95": 0.5211
    },
    "center_3000": {
     "accuracy": 0.4956,
@@ -764,12 +764,12 @@
     "null95": 0.5131
    },
    "wiring_3000": {
-    "accuracy": 0.6924,
+    "accuracy": 0.6926,
     "ci95": [
-     0.6076,
-     0.7885
+     0.6071,
+     0.789
     ],
-    "null95": 0.5165
+    "null95": 0.5167
    },
    "center_10000": {
     "accuracy": 0.5127,
@@ -788,12 +788,12 @@
     "null95": 0.5131
    },
    "wiring_10000": {
-    "accuracy": 0.6924,
+    "accuracy": 0.6926,
     "ci95": [
      0.6077,
-     0.7869
+     0.7879
     ],
-    "null95": 0.524
+    "null95": 0.5242
    },
    "center_30000": {
     "accuracy": 0.5017,
@@ -812,16 +812,16 @@
     "null95": 0.5187
    },
    "wiring_30000": {
-    "accuracy": 0.6924,
+    "accuracy": 0.6926,
     "ci95": [
-     0.6074,
-     0.7866
+     0.6066,
+     0.7894
     ],
-    "null95": 0.5253
+    "null95": 0.5259
    }
   },
-  "most_used_weight": 1.0487692063467102,
-  "least_used_weight": 0.9772978047111556,
+  "most_used_weight": 1.0463489251409956,
+  "least_used_weight": 0.9769876859043628,
   "most_used_gone": 0.0,
   "least_used_gone": 0.0,
   "gone": 0.0,
@@ -963,8 +963,8 @@
     "null95": 0.5328
    }
   },
-  "most_used_weight": 1.1515821589811404,
-  "least_used_weight": 0.623568398882862,
+  "most_used_weight": 1.1491267387872575,
+  "least_used_weight": 0.621372242548253,
   "most_used_gone": 0.0,
   "least_used_gone": 0.14669557815368123,
   "gone": 0.030154849225753875,
@@ -996,10 +996,10 @@
    "wiring_300": {
     "accuracy": 0.6715,
     "ci95": [
-     0.6344,
-     0.7124
+     0.6349,
+     0.7126
     ],
-    "null95": 0.5137
+    "null95": 0.5138
    },
    "resp_1000": {
     "accuracy": 0.61,
@@ -1010,12 +1010,12 @@
     "null95": 0.5121
    },
    "wiring_1000": {
-    "accuracy": 0.6523,
+    "accuracy": 0.6525,
     "ci95": [
-     0.6194,
-     0.6868
+     0.6196,
+     0.6873
     ],
-    "null95": 0.5122
+    "null95": 0.512
    },
    "resp_3000": {
     "accuracy": 0.5945,
@@ -1026,12 +1026,12 @@
     "null95": 0.511
    },
    "wiring_3000": {
-    "accuracy": 0.6013,
+    "accuracy": 0.6015,
     "ci95": [
-     0.5808,
-     0.6252
+     0.5809,
+     0.6256
     ],
-    "null95": 0.5118
+    "null95": 0.5115
    },
    "resp_10000": {
     "accuracy": 0.6373,
@@ -1042,12 +1042,12 @@
     "null95": 0.5092
    },
    "wiring_10000": {
-    "accuracy": 0.5228,
+    "accuracy": 0.523,
     "ci95": [
-     0.5143,
+     0.5138,
      0.5333
     ],
-    "null95": 0.5051
+    "null95": 0.5049
    },
    "resp_30000": {
     "accuracy": 0.5064,
@@ -1058,16 +1058,16 @@
     "null95": 0.5036
    },
    "wiring_30000": {
-    "accuracy": 0.5226,
+    "accuracy": 0.5233,
     "ci95": [
-     0.5136,
-     0.5337
+     0.5145,
+     0.5346
     ],
-    "null95": 0.5044
+    "null95": 0.5042
    }
   },
-  "most_used_weight": 0.011953641956052967,
-  "least_used_weight": 0.021100713319674794,
+  "most_used_weight": 0.010786411674527605,
+  "least_used_weight": 0.019531266628798585,
   "most_used_gone": 0.9825625032529343,
   "least_used_gone": 0.9634956598417216,
   "gone": 0.96817695599022,
@@ -1082,8 +1082,8 @@
   "runaway": 0,
   "peak_rate": 0.3703125,
   "places_0": {
-   "often_weight": 0.2668,
-   "rare_weight": 0.1552,
+   "often_weight": 0.2644,
+   "rare_weight": 0.1527,
    "often_gone": 0.1378,
    "rare_gone": 0.2334,
    "weight_gap": 0.1116,
@@ -1093,16 +1093,16 @@
    ]
   },
   "places_300": {
-   "often_weight": 0.2515,
-   "rare_weight": 0.1464,
+   "often_weight": 0.249,
+   "rare_weight": 0.1439,
    "often_gone": 0.1588,
    "rare_gone": 0.3009,
    "often_spikes": 10.6146,
    "rare_spikes": 10.2292,
    "weight_gap": 0.1051,
    "weight_gap_ci95": [
-    0.0915,
-    0.1186
+    0.0916,
+    0.1187
    ],
    "spikes_gap": 0.3854,
    "spikes_gap_ci95": [
@@ -1111,8 +1111,8 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.2188,
-   "rare_weight": 0.1277,
+   "often_weight": 0.2164,
+   "rare_weight": 0.1253,
    "often_gone": 0.2054,
    "rare_gone": 0.4586,
    "often_spikes": 11.4271,
@@ -1129,8 +1129,8 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.1474,
-   "rare_weight": 0.0876,
+   "often_weight": 0.1449,
+   "rare_weight": 0.0851,
    "often_gone": 0.2973,
    "rare_gone": 0.7465,
    "often_spikes": 12.4375,
@@ -1147,15 +1147,15 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.0394,
-   "rare_weight": 0.0318,
+   "often_weight": 0.037,
+   "rare_weight": 0.0294,
    "often_gone": 0.9673,
    "rare_gone": 0.9526,
    "often_spikes": 16.9583,
    "rare_spikes": 16.5417,
-   "weight_gap": 0.0076,
+   "weight_gap": 0.0077,
    "weight_gap_ci95": [
-    0.0057,
+    0.0058,
     0.0095
    ],
    "spikes_gap": 0.4167,
@@ -1165,16 +1165,16 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.0146,
-   "rare_weight": 0.0224,
+   "often_weight": 0.0133,
+   "rare_weight": 0.0208,
    "often_gone": 0.9779,
    "rare_gone": 0.9607,
    "often_spikes": 20.0833,
    "rare_spikes": 20.1562,
-   "weight_gap": -0.0079,
+   "weight_gap": -0.0075,
    "weight_gap_ci95": [
-    -0.0087,
-    -0.0071
+    -0.0082,
+    -0.0067
    ],
    "spikes_gap": -0.0729,
    "spikes_gap_ci95": [
@@ -1206,10 +1206,10 @@
     "null95": 0.5129
    },
    "wiring_300": {
-    "accuracy": 0.7469,
+    "accuracy": 0.7465,
     "ci95": [
-     0.6484,
-     0.8434
+     0.648,
+     0.843
     ],
     "null95": 0.5217
    },
@@ -1230,10 +1230,10 @@
     "null95": 0.5194
    },
    "wiring_1000": {
-    "accuracy": 0.6523,
+    "accuracy": 0.6527,
     "ci95": [
-     0.5748,
-     0.7382
+     0.5757,
+     0.7384
     ],
     "null95": 0.5171
    },
@@ -1254,10 +1254,10 @@
     "null95": 0.5129
    },
    "wiring_3000": {
-    "accuracy": 0.5578,
+    "accuracy": 0.5574,
     "ci95": [
-     0.5158,
-     0.605
+     0.5157,
+     0.6041
     ],
     "null95": 0.5127
    },
@@ -1280,10 +1280,10 @@
    "wiring_10000": {
     "accuracy": 0.5133,
     "ci95": [
-     0.4973,
+     0.4971,
      0.5323
     ],
-    "null95": 0.5071
+    "null95": 0.5075
    },
    "center_30000": {
     "accuracy": 0.5006,
@@ -1302,16 +1302,16 @@
     "null95": 0.5037
    },
    "wiring_30000": {
-    "accuracy": 0.5029,
+    "accuracy": 0.5033,
     "ci95": [
-     0.4952,
-     0.5117
+     0.4955,
+     0.5123
     ],
-    "null95": 0.5051
+    "null95": 0.5056
    }
   },
-  "most_used_weight": 0.018053361683081855,
-  "least_used_weight": 0.021360951489510772,
+  "most_used_weight": 0.015373109890644582,
+  "least_used_weight": 0.01921251280737152,
   "most_used_gone": 0.9708456772889523,
   "least_used_gone": 0.9647520465529319,
   "gone": 0.9663304808475957,
@@ -1349,12 +1349,12 @@
     "null95": 0.5164
    },
    "wiring_300": {
-    "accuracy": 0.6115,
+    "accuracy": 0.6113,
     "ci95": [
-     0.577,
-     0.6538
+     0.5766,
+     0.6531
     ],
-    "null95": 0.5135
+    "null95": 0.5133
    },
    "center_1000": {
     "accuracy": 0.6256,
@@ -1373,12 +1373,12 @@
     "null95": 0.5202
    },
    "wiring_1000": {
-    "accuracy": 0.6161,
+    "accuracy": 0.6159,
     "ci95": [
-     0.5838,
+     0.5836,
      0.6596
     ],
-    "null95": 0.5155
+    "null95": 0.5157
    },
    "center_3000": {
     "accuracy": 0.5934,
@@ -1397,12 +1397,12 @@
     "null95": 0.5248
    },
    "wiring_3000": {
-    "accuracy": 0.613,
+    "accuracy": 0.6133,
     "ci95": [
      0.5797,
-     0.6515
+     0.6518
     ],
-    "null95": 0.5133
+    "null95": 0.5131
    },
    "center_10000": {
     "accuracy": 0.5846,
@@ -1421,12 +1421,12 @@
     "null95": 0.5092
    },
    "wiring_10000": {
-    "accuracy": 0.6013,
+    "accuracy": 0.6015,
     "ci95": [
-     0.5661,
-     0.6461
+     0.5658,
+     0.6462
     ],
-    "null95": 0.51
+    "null95": 0.5102
    },
    "center_30000": {
     "accuracy": 0.5059,
@@ -1445,16 +1445,16 @@
     "null95": 0.5094
    },
    "wiring_30000": {
-    "accuracy": 0.5514,
+    "accuracy": 0.5503,
     "ci95": [
-     0.5244,
-     0.5926
+     0.5228,
+     0.5912
     ],
-    "null95": 0.5093
+    "null95": 0.5086
    }
   },
-  "most_used_weight": 0.007064774984607104,
-  "least_used_weight": 0.02141202336617391,
+  "most_used_weight": 0.005497200504237531,
+  "least_used_weight": 0.019940675173131875,
   "most_used_gone": 0.9910352086384435,
   "least_used_gone": 0.9605036999797534,
   "gone": 0.9699470252648736,
@@ -1548,16 +1548,16 @@
     "null95": 0.5088
    },
    "wiring_30000": {
-    "accuracy": 0.9761,
+    "accuracy": 0.9758,
     "ci95": [
-     0.9585,
-     0.9898
+     0.9582,
+     0.9896
     ],
-    "null95": 0.5264
+    "null95": 0.5258
    }
   },
-  "most_used_weight": 0.2523227464982725,
-  "least_used_weight": 0.10393753772219155,
+  "most_used_weight": 0.24984279553989974,
+  "least_used_weight": 0.10148738756503488,
   "most_used_gone": 0.012000730054539553,
   "least_used_gone": 0.35842522102326324,
   "gone": 0.09141962102689487,
@@ -1572,19 +1572,19 @@
   "runaway": 0,
   "peak_rate": 0.3796875,
   "places_0": {
-   "often_weight": 0.9641,
-   "rare_weight": 0.8528,
+   "often_weight": 0.9616,
+   "rare_weight": 0.8503,
    "often_gone": 0.0117,
    "rare_gone": 0.0088,
    "weight_gap": 0.1114,
    "weight_gap_ci95": [
-    0.0943,
+    0.0944,
     0.1279
    ]
   },
   "places_300": {
-   "often_weight": 0.9502,
-   "rare_weight": 0.842,
+   "often_weight": 0.9477,
+   "rare_weight": 0.8395,
    "often_gone": 0.0119,
    "rare_gone": 0.0089,
    "often_spikes": 107.875,
@@ -1592,7 +1592,7 @@
    "weight_gap": 0.1082,
    "weight_gap_ci95": [
     0.0926,
-    0.1258
+    0.1259
    ],
    "spikes_gap": -75.3958,
    "spikes_gap_ci95": [
@@ -1601,8 +1601,8 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.9183,
-   "rare_weight": 0.8183,
+   "often_weight": 0.9158,
+   "rare_weight": 0.8158,
    "often_gone": 0.0126,
    "rare_gone": 0.0092,
    "often_spikes": 120.3333,
@@ -1619,8 +1619,8 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.832,
-   "rare_weight": 0.7482,
+   "often_weight": 0.8295,
+   "rare_weight": 0.7457,
    "often_gone": 0.0149,
    "rare_gone": 0.0102,
    "often_spikes": 84.9167,
@@ -1637,8 +1637,8 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.5884,
-   "rare_weight": 0.538,
+   "often_weight": 0.5859,
+   "rare_weight": 0.5355,
    "often_gone": 0.0216,
    "rare_gone": 0.0119,
    "often_spikes": 23.3854,
@@ -1655,8 +1655,8 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.2219,
-   "rare_weight": 0.2089,
+   "often_weight": 0.2194,
+   "rare_weight": 0.2064,
    "often_gone": 0.0719,
    "rare_gone": 0.0364,
    "often_spikes": 20.1875,
@@ -1696,10 +1696,10 @@
     "null95": 0.5147
    },
    "wiring_300": {
-    "accuracy": 0.7635,
+    "accuracy": 0.764,
     "ci95": [
-     0.6704,
-     0.8604
+     0.6711,
+     0.8622
     ],
     "null95": 0.5206
    },
@@ -1720,12 +1720,12 @@
     "null95": 0.5127
    },
    "wiring_1000": {
-    "accuracy": 0.7666,
+    "accuracy": 0.7655,
     "ci95": [
-     0.6752,
-     0.8661
+     0.6744,
+     0.8663
     ],
-    "null95": 0.5211
+    "null95": 0.5213
    },
    "center_3000": {
     "accuracy": 0.502,
@@ -1744,12 +1744,12 @@
     "null95": 0.5143
    },
    "wiring_3000": {
-    "accuracy": 0.7467,
+    "accuracy": 0.7462,
     "ci95": [
-     0.648,
-     0.8557
+     0.6472,
+     0.8548
     ],
-    "null95": 0.5309
+    "null95": 0.5313
    },
    "center_10000": {
     "accuracy": 0.5084,
@@ -1770,8 +1770,8 @@
    "wiring_10000": {
     "accuracy": 0.7569,
     "ci95": [
-     0.6589,
-     0.8611
+     0.6585,
+     0.8595
     ],
     "null95": 0.5264
    },
@@ -1792,16 +1792,16 @@
     "null95": 0.5088
    },
    "wiring_30000": {
-    "accuracy": 0.7316,
+    "accuracy": 0.7327,
     "ci95": [
-     0.6428,
-     0.8201
+     0.6446,
+     0.8215
     ],
-    "null95": 0.5211
+    "null95": 0.52
    }
   },
-  "most_used_weight": 0.27488880976241875,
-  "least_used_weight": 0.2348046185904414,
+  "most_used_weight": 0.27238079066117465,
+  "least_used_weight": 0.23230097873118974,
   "most_used_gone": 0.00017385739290497366,
   "least_used_gone": 0.018157809090401603,
   "gone": 0.012543296658516709,
@@ -1839,12 +1839,12 @@
     "null95": 0.5189
    },
    "wiring_300": {
-    "accuracy": 0.9922,
+    "accuracy": 0.992,
     "ci95": [
-     0.9833,
+     0.9831,
      0.9984
     ],
-    "null95": 0.5317
+    "null95": 0.5315
    },
    "center_1000": {
     "accuracy": 0.5383,
@@ -1863,12 +1863,12 @@
     "null95": 0.5123
    },
    "wiring_1000": {
-    "accuracy": 0.9909,
+    "accuracy": 0.9907,
     "ci95": [
-     0.9822,
+     0.9818,
      0.998
     ],
-    "null95": 0.5317
+    "null95": 0.5319
    },
    "center_3000": {
     "accuracy": 0.6108,
@@ -1935,16 +1935,16 @@
     "null95": 0.5158
    },
    "wiring_30000": {
-    "accuracy": 0.9765,
+    "accuracy": 0.9761,
     "ci95": [
-     0.9561,
-     0.9932
+     0.9558,
+     0.993
     ],
-    "null95": 0.5315
+    "null95": 0.5319
    }
   },
-  "most_used_weight": 0.2561410323477035,
-  "least_used_weight": 0.08635082185124986,
+  "most_used_weight": 0.25362560895565683,
+  "least_used_weight": 0.0840284204439757,
   "most_used_gone": 0.0,
   "least_used_gone": 0.5898251616479583,
   "gone": 0.13619345965770172,
@@ -1974,12 +1974,12 @@
     "null95": 0.5081
    },
    "wiring_300": {
-    "accuracy": 0.7256,
+    "accuracy": 0.725,
     "ci95": [
-     0.6572,
+     0.6565,
      0.7913
     ],
-    "null95": 0.5187
+    "null95": 0.5189
    },
    "resp_1000": {
     "accuracy": 0.5723,
@@ -1990,10 +1990,10 @@
     "null95": 0.512
    },
    "wiring_1000": {
-    "accuracy": 0.7243,
+    "accuracy": 0.7247,
     "ci95": [
-     0.6607,
-     0.7926
+     0.6609,
+     0.7933
     ],
     "null95": 0.5143
    },
@@ -2006,10 +2006,10 @@
     "null95": 0.5098
    },
    "wiring_3000": {
-    "accuracy": 0.7212,
+    "accuracy": 0.7203,
     "ci95": [
-     0.6587,
-     0.795
+     0.6571,
+     0.7946
     ],
     "null95": 0.5197
    },
@@ -2022,12 +2022,12 @@
     "null95": 0.5091
    },
    "wiring_10000": {
-    "accuracy": 0.6828,
+    "accuracy": 0.6826,
     "ci95": [
      0.6245,
-     0.739
+     0.7372
     ],
-    "null95": 0.5153
+    "null95": 0.5151
    },
    "resp_30000": {
     "accuracy": 0.5011,
@@ -2038,16 +2038,16 @@
     "null95": 0.5011
    },
    "wiring_30000": {
-    "accuracy": 0.5109,
+    "accuracy": 0.5002,
     "ci95": [
-     0.5052,
-     0.5185
+     0.5,
+     0.5009
     ],
-    "null95": 0.5024
+    "null95": 0.5002
    }
   },
-  "most_used_weight": 0.000990109252134773,
-  "least_used_weight": 0.0007917821071672078,
+  "most_used_weight": 3.241648137493403e-05,
+  "least_used_weight": 1.860551792401595e-05,
   "most_used_gone": 1.0,
   "least_used_gone": 1.0,
   "gone": 1.0,
@@ -2062,8 +2062,8 @@
   "runaway": 0,
   "peak_rate": 0.2375,
   "places_0": {
-   "often_weight": 0.1522,
-   "rare_weight": 0.0926,
+   "often_weight": 0.1497,
+   "rare_weight": 0.0901,
    "often_gone": 0.7616,
    "rare_gone": 0.939,
    "weight_gap": 0.0596,
@@ -2073,8 +2073,8 @@
    ]
   },
   "places_300": {
-   "often_weight": 0.1433,
-   "rare_weight": 0.0872,
+   "often_weight": 0.1408,
+   "rare_weight": 0.0847,
    "often_gone": 0.774,
    "rare_gone": 0.9511,
    "often_spikes": 16.3646,
@@ -2082,7 +2082,7 @@
    "weight_gap": 0.0561,
    "weight_gap_ci95": [
     0.0446,
-    0.0677
+    0.0678
    ],
    "spikes_gap": 1.0625,
    "spikes_gap_ci95": [
@@ -2091,8 +2091,8 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.1246,
-   "rare_weight": 0.0758,
+   "often_weight": 0.1221,
+   "rare_weight": 0.0733,
    "often_gone": 0.7823,
    "rare_gone": 0.9587,
    "often_spikes": 16.4167,
@@ -2109,8 +2109,8 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.0837,
-   "rare_weight": 0.051,
+   "often_weight": 0.0813,
+   "rare_weight": 0.0486,
    "often_gone": 0.8043,
    "rare_gone": 0.9836,
    "often_spikes": 17.5417,
@@ -2127,15 +2127,15 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.0209,
-   "rare_weight": 0.013,
+   "often_weight": 0.0186,
+   "rare_weight": 0.0107,
    "often_gone": 0.9822,
    "rare_gone": 0.9996,
    "often_spikes": 20.2604,
    "rare_spikes": 20.0833,
    "weight_gap": 0.0079,
    "weight_gap_ci95": [
-    0.0064,
+    0.0063,
     0.0095
    ],
    "spikes_gap": 0.1771,
@@ -2145,16 +2145,16 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.0009,
-   "rare_weight": 0.0008,
+   "often_weight": 0.0,
+   "rare_weight": 0.0,
    "often_gone": 1.0,
    "rare_gone": 1.0,
    "often_spikes": 20.1146,
    "rare_spikes": 20.1354,
-   "weight_gap": 0.0001,
+   "weight_gap": 0.0,
    "weight_gap_ci95": [
-    0.0001,
-    0.0001
+    0.0,
+    0.0
    ],
    "spikes_gap": -0.0208,
    "spikes_gap_ci95": [
@@ -2188,10 +2188,10 @@
    "wiring_300": {
     "accuracy": 0.7917,
     "ci95": [
-     0.7086,
-     0.8743
+     0.7087,
+     0.8741
     ],
-    "null95": 0.5235
+    "null95": 0.524
    },
    "center_1000": {
     "accuracy": 0.693,
@@ -2236,7 +2236,7 @@
    "wiring_3000": {
     "accuracy": 0.7637,
     "ci95": [
-     0.6781,
+     0.6788,
      0.8514
     ],
     "null95": 0.5258
@@ -2258,10 +2258,10 @@
     "null95": 0.5072
    },
    "wiring_10000": {
-    "accuracy": 0.746,
+    "accuracy": 0.7456,
     "ci95": [
-     0.6651,
-     0.8318
+     0.6639,
+     0.8305
     ],
     "null95": 0.5231
    },
@@ -2282,16 +2282,16 @@
     "null95": 0.5012
    },
    "wiring_30000": {
-    "accuracy": 0.5122,
+    "accuracy": 0.502,
     "ci95": [
-     0.5041,
-     0.523
+     0.4993,
+     0.5052
     ],
-    "null95": 0.5033
+    "null95": 0.5016
    }
   },
-  "most_used_weight": 0.002784549174033262,
-  "least_used_weight": 0.0020377781670347962,
+  "most_used_weight": 0.00026515693576995594,
+  "least_used_weight": 8.155932710749522e-05,
   "most_used_gone": 1.0,
   "least_used_gone": 1.0,
   "gone": 1.0,
@@ -2377,12 +2377,12 @@
     "null95": 0.5245
    },
    "wiring_3000": {
-    "accuracy": 0.9036,
+    "accuracy": 0.9029,
     "ci95": [
-     0.8579,
-     0.9445
+     0.8568,
+     0.9439
     ],
-    "null95": 0.5284
+    "null95": 0.5286
    },
    "center_10000": {
     "accuracy": 0.656,
@@ -2401,12 +2401,12 @@
     "null95": 0.5161
    },
    "wiring_10000": {
-    "accuracy": 0.8845,
+    "accuracy": 0.8839,
     "ci95": [
-     0.8435,
-     0.9249
+     0.8439,
+     0.9234
     ],
-    "null95": 0.5357
+    "null95": 0.5355
    },
    "center_30000": {
     "accuracy": 0.5324,
@@ -2425,16 +2425,16 @@
     "null95": 0.5064
    },
    "wiring_30000": {
-    "accuracy": 0.5459,
+    "accuracy": 0.5177,
     "ci95": [
-     0.5335,
-     0.5605
+     0.5103,
+     0.5265
     ],
-    "null95": 0.506
+    "null95": 0.5031
    }
   },
-  "most_used_weight": 0.001550602507550087,
-  "least_used_weight": 0.0007940478723761566,
+  "most_used_weight": 0.00010712818802210842,
+  "least_used_weight": 2.1375402606741295e-05,
   "most_used_gone": 1.0,
   "least_used_gone": 1.0,
   "gone": 1.0,
@@ -2954,12 +2954,12 @@
     "null95": 0.5255
    },
    "wiring_300": {
-    "accuracy": 0.7422,
+    "accuracy": 0.742,
     "ci95": [
-     0.7105,
-     0.7778
+     0.7099,
+     0.7776
     ],
-    "null95": 0.5175
+    "null95": 0.5169
    },
    "resp_1000": {
     "accuracy": 0.7841,
@@ -2970,12 +2970,12 @@
     "null95": 0.5213
    },
    "wiring_1000": {
-    "accuracy": 0.7309,
+    "accuracy": 0.7316,
     "ci95": [
-     0.6968,
-     0.7627
+     0.6979,
+     0.7634
     ],
-    "null95": 0.5124
+    "null95": 0.5127
    },
    "resp_3000": {
     "accuracy": 0.6568,
@@ -2988,8 +2988,8 @@
    "wiring_3000": {
     "accuracy": 0.6937,
     "ci95": [
-     0.6605,
-     0.7302
+     0.6613,
+     0.7304
     ],
     "null95": 0.516
    },
@@ -3002,12 +3002,12 @@
     "null95": 0.5127
    },
    "wiring_10000": {
-    "accuracy": 0.5895,
+    "accuracy": 0.5893,
     "ci95": [
-     0.5602,
-     0.6204
+     0.5594,
+     0.6201
     ],
-    "null95": 0.5137
+    "null95": 0.5135
    },
    "resp_30000": {
     "accuracy": 0.4936,
@@ -3020,14 +3020,14 @@
    "wiring_30000": {
     "accuracy": 0.5574,
     "ci95": [
-     0.5318,
+     0.531,
      0.5909
     ],
     "null95": 0.5127
    }
   },
-  "most_used_weight": 1.233755540448624,
-  "least_used_weight": 0.0698124620959805,
+  "most_used_weight": 1.2312596945539767,
+  "least_used_weight": 0.06945375819269918,
   "most_used_gone": 0.002871339197969199,
   "least_used_gone": 0.900830811666434,
   "gone": 0.2046531173594132,
@@ -3042,8 +3042,8 @@
   "runaway": 0,
   "peak_rate": 0.5328125,
   "places_0": {
-   "often_weight": 1.0484,
-   "rare_weight": 1.0473,
+   "often_weight": 1.0461,
+   "rare_weight": 1.045,
    "often_gone": 0.0883,
    "rare_gone": 0.0838,
    "weight_gap": 0.0011,
@@ -3053,16 +3053,16 @@
    ]
   },
   "places_300": {
-   "often_weight": 1.0481,
-   "rare_weight": 1.0471,
+   "often_weight": 1.0458,
+   "rare_weight": 1.0447,
    "often_gone": 0.0886,
    "rare_gone": 0.084,
    "often_spikes": 92.7708,
    "rare_spikes": 331.4062,
-   "weight_gap": 0.001,
+   "weight_gap": 0.0011,
    "weight_gap_ci95": [
-    -0.0011,
-    0.0033
+    -0.001,
+    0.0034
    ],
    "spikes_gap": -238.6354,
    "spikes_gap_ci95": [
@@ -3071,8 +3071,8 @@
    ]
   },
   "places_1000": {
-   "often_weight": 1.0471,
-   "rare_weight": 1.0465,
+   "often_weight": 1.0448,
+   "rare_weight": 1.0442,
    "often_gone": 0.0894,
    "rare_gone": 0.0846,
    "often_spikes": 146.5104,
@@ -3089,15 +3089,15 @@
    ]
   },
   "places_3000": {
-   "often_weight": 1.0443,
-   "rare_weight": 1.0453,
+   "often_weight": 1.042,
+   "rare_weight": 1.043,
    "often_gone": 0.0905,
    "rare_gone": 0.0875,
    "often_spikes": 228.4271,
    "rare_spikes": 342.2917,
    "weight_gap": -0.001,
    "weight_gap_ci95": [
-    -0.0032,
+    -0.0031,
     0.0013
    ],
    "spikes_gap": -113.8646,
@@ -3107,13 +3107,13 @@
    ]
   },
   "places_10000": {
-   "often_weight": 1.043,
-   "rare_weight": 1.0434,
+   "often_weight": 1.0407,
+   "rare_weight": 1.0411,
    "often_gone": 0.0946,
    "rare_gone": 0.0973,
    "often_spikes": 275.3229,
    "rare_spikes": 293.4479,
-   "weight_gap": -0.0004,
+   "weight_gap": -0.0005,
    "weight_gap_ci95": [
     -0.0027,
     0.0021
@@ -3125,8 +3125,8 @@
    ]
   },
   "places_30000": {
-   "often_weight": 1.04,
-   "rare_weight": 1.0388,
+   "often_weight": 1.0378,
+   "rare_weight": 1.0365,
    "often_gone": 0.1105,
    "rare_gone": 0.1096,
    "often_spikes": 225.2396,
@@ -3166,12 +3166,12 @@
     "null95": 0.5101
    },
    "wiring_300": {
-    "accuracy": 0.7004,
+    "accuracy": 0.6988,
     "ci95": [
-     0.6306,
-     0.7753
+     0.6295,
+     0.7734
     ],
-    "null95": 0.5191
+    "null95": 0.5197
    },
    "center_1000": {
     "accuracy": 0.5688,
@@ -3190,12 +3190,12 @@
     "null95": 0.5124
    },
    "wiring_1000": {
-    "accuracy": 0.6516,
+    "accuracy": 0.6514,
     "ci95": [
-     0.5903,
-     0.7224
+     0.5909,
+     0.722
     ],
-    "null95": 0.5166
+    "null95": 0.5168
    },
    "center_3000": {
     "accuracy": 0.5411,
@@ -3214,12 +3214,12 @@
     "null95": 0.5085
    },
    "wiring_3000": {
-    "accuracy": 0.5357,
+    "accuracy": 0.5346,
     "ci95": [
-     0.5066,
-     0.5688
+     0.5052,
+     0.5675
     ],
-    "null95": 0.5109
+    "null95": 0.5115
    },
    "center_10000": {
     "accuracy": 0.5027,
@@ -3238,12 +3238,12 @@
     "null95": 0.5132
    },
    "wiring_10000": {
-    "accuracy": 0.4947,
+    "accuracy": 0.4951,
     "ci95": [
-     0.4802,
-     0.5113
+     0.4806,
+     0.5117
     ],
-    "null95": 0.508
+    "null95": 0.5084
    },
    "center_30000": {
     "accuracy": 0.4989,
@@ -3262,16 +3262,16 @@
     "null95": 0.5152
    },
    "wiring_30000": {
-    "accuracy": 0.5115,
+    "accuracy": 0.5109,
     "ci95": [
-     0.4946,
-     0.5293
+     0.4939,
+     0.5286
     ],
-    "null95": 0.5062
+    "null95": 0.5069
    }
   },
-  "most_used_weight": 1.151297562462029,
-  "least_used_weight": 0.8461011675228104,
+  "most_used_weight": 1.1488670174533313,
+  "least_used_weight": 0.8442011774349912,
   "most_used_gone": 0.029367244119777855,
   "least_used_gone": 0.2695535172411346,
   "gone": 0.19908822330888346,
@@ -3309,12 +3309,12 @@
     "null95": 0.5152
    },
    "wiring_300": {
-    "accuracy": 0.8389,
+    "accuracy": 0.8391,
     "ci95": [
-     0.7939,
-     0.8794
+     0.794,
+     0.8797
     ],
-    "null95": 0.5215
+    "null95": 0.5213
    },
    "center_1000": {
     "accuracy": 0.678,
@@ -3333,10 +3333,10 @@
     "null95": 0.5128
    },
    "wiring_1000": {
-    "accuracy": 0.8382,
+    "accuracy": 0.8378,
     "ci95": [
-     0.7971,
-     0.8837
+     0.7965,
+     0.8833
     ],
     "null95": 0.5205
    },
@@ -3357,9 +3357,9 @@
     "null95": 0.5123
    },
    "wiring_3000": {
-    "accuracy": 0.8324,
+    "accuracy": 0.832,
     "ci95": [
-     0.792,
+     0.7917,
      0.8688
     ],
     "null95": 0.5226
@@ -3381,12 +3381,12 @@
     "null95": 0.5122
    },
    "wiring_10000": {
-    "accuracy": 0.7959,
+    "accuracy": 0.7957,
     "ci95": [
      0.7579,
      0.8355
     ],
-    "null95": 0.5264
+    "null95": 0.5262
    },
    "center_30000": {
     "accuracy": 0.5074,
@@ -3405,16 +3405,16 @@
     "null95": 0.5151
    },
    "wiring_30000": {
-    "accuracy": 0.5694,
+    "accuracy": 0.5689,
     "ci95": [
-     0.5421,
-     0.602
+     0.5417,
+     0.6013
     ],
-    "null95": 0.5109
+    "null95": 0.5104
    }
   },
-  "most_used_weight": 1.2410829990165724,
-  "least_used_weight": 0.07316697163624775,
+  "most_used_weight": 1.238576725480029,
+  "least_used_weight": 0.07278932730175545,
   "most_used_gone": 0.002365325694577721,
   "least_used_gone": 0.8960281170286523,
   "gone": 0.2041182762836186,
@@ -3460,12 +3460,12 @@
     "null95": 0.5141
    },
    "wiring_1000": {
-    "accuracy": 0.9253,
+    "accuracy": 0.9251,
     "ci95": [
      0.8648,
-     0.9712
+     0.9708
     ],
-    "null95": 0.5203
+    "null95": 0.5201
    },
    "resp_3000": {
     "accuracy": 0.6621,
@@ -3516,8 +3516,8 @@
     "null95": 0.5297
    }
   },
-  "most_used_weight": 1.2057837572298775,
-  "least_used_weight": 0.0076352299786753884,
+  "most_used_weight": 1.203268798085223,
+  "least_used_weight": 0.0061960069255031685,
   "most_used_gone": 0.010796215163685043,
   "least_used_gone": 0.9868534262856209,
   "gone": 0.6386002444987775,
@@ -3532,27 +3532,27 @@
   "runaway": 0,
   "peak_rate": 0.43125,
   "places_0": {
-   "often_weight": 0.8245,
-   "rare_weight": 0.459,
+   "often_weight": 0.8222,
+   "rare_weight": 0.4565,
    "often_gone": 0.1077,
    "rare_gone": 0.0673,
-   "weight_gap": 0.3655,
+   "weight_gap": 0.3656,
    "weight_gap_ci95": [
-    0.317,
-    0.4127
+    0.3171,
+    0.4128
    ]
   },
   "places_300": {
-   "often_weight": 0.8215,
-   "rare_weight": 0.4526,
+   "often_weight": 0.8191,
+   "rare_weight": 0.4501,
    "often_gone": 0.1155,
    "rare_gone": 0.0771,
    "often_spikes": 80.875,
    "rare_spikes": 110.8438,
-   "weight_gap": 0.3689,
+   "weight_gap": 0.369,
    "weight_gap_ci95": [
-    0.3157,
-    0.4152
+    0.3158,
+    0.4153
    ],
    "spikes_gap": -29.9688,
    "spikes_gap_ci95": [
@@ -3561,16 +3561,16 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.8146,
-   "rare_weight": 0.439,
+   "often_weight": 0.8122,
+   "rare_weight": 0.4365,
    "often_gone": 0.1436,
    "rare_gone": 0.1142,
    "often_spikes": 138.2188,
    "rare_spikes": 117.4688,
-   "weight_gap": 0.3756,
+   "weight_gap": 0.3757,
    "weight_gap_ci95": [
     0.324,
-    0.425
+    0.4251
    ],
    "spikes_gap": 20.75,
    "spikes_gap_ci95": [
@@ -3579,16 +3579,16 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.797,
-   "rare_weight": 0.4039,
+   "often_weight": 0.7946,
+   "rare_weight": 0.4014,
    "often_gone": 0.2055,
    "rare_gone": 0.2154,
    "often_spikes": 234.0312,
    "rare_spikes": 132.1354,
-   "weight_gap": 0.3931,
+   "weight_gap": 0.3932,
    "weight_gap_ci95": [
-    0.3422,
-    0.4424
+    0.3423,
+    0.4425
    ],
    "spikes_gap": 101.8958,
    "spikes_gap_ci95": [
@@ -3597,16 +3597,16 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.7683,
-   "rare_weight": 0.3335,
+   "often_weight": 0.7659,
+   "rare_weight": 0.331,
    "often_gone": 0.2952,
    "rare_gone": 0.4542,
    "often_spikes": 271.125,
    "rare_spikes": 122.5521,
-   "weight_gap": 0.4348,
+   "weight_gap": 0.4349,
    "weight_gap_ci95": [
     0.3762,
-    0.4894
+    0.4895
    ],
    "spikes_gap": 148.5729,
    "spikes_gap_ci95": [
@@ -3615,13 +3615,13 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.7607,
-   "rare_weight": 0.2691,
+   "often_weight": 0.7585,
+   "rare_weight": 0.2668,
    "often_gone": 0.3312,
    "rare_gone": 0.7167,
    "often_spikes": 269.6042,
    "rare_spikes": 123.9583,
-   "weight_gap": 0.4916,
+   "weight_gap": 0.4917,
    "weight_gap_ci95": [
     0.4277,
     0.5522
@@ -3680,12 +3680,12 @@
     "null95": 0.5193
    },
    "wiring_1000": {
-    "accuracy": 0.8954,
+    "accuracy": 0.8956,
     "ci95": [
-     0.793,
+     0.7943,
      0.9884
     ],
-    "null95": 0.5285
+    "null95": 0.5283
    },
    "center_3000": {
     "accuracy": 0.6014,
@@ -3760,8 +3760,8 @@
     "null95": 0.5285
    }
   },
-  "most_used_weight": 0.9915385778250236,
-  "least_used_weight": 0.04484264750495476,
+  "most_used_weight": 0.9890249642134196,
+  "least_used_weight": 0.04249311102515015,
   "most_used_gone": 0.03885342201029742,
   "least_used_gone": 0.8907291699310624,
   "gone": 0.6633812143439283,
@@ -3823,12 +3823,12 @@
     "null95": 0.5174
    },
    "wiring_1000": {
-    "accuracy": 0.9049,
+    "accuracy": 0.9047,
     "ci95": [
-     0.8732,
+     0.8724,
      0.9351
     ],
-    "null95": 0.5273
+    "null95": 0.5275
    },
    "center_3000": {
     "accuracy": 0.8413,
@@ -3847,12 +3847,12 @@
     "null95": 0.5185
    },
    "wiring_3000": {
-    "accuracy": 0.902,
+    "accuracy": 0.9023,
     "ci95": [
      0.8688,
-     0.9339
+     0.9341
     ],
-    "null95": 0.5284
+    "null95": 0.5282
    },
    "center_10000": {
     "accuracy": 0.6873,
@@ -3903,8 +3903,8 @@
     "null95": 0.5269
    }
   },
-  "most_used_weight": 1.2762644713169597,
-  "least_used_weight": 0.0030506159360263532,
+  "most_used_weight": 1.2737609964970307,
+  "least_used_weight": 0.001874832807180049,
   "most_used_gone": 6.275100401606426e-05,
   "least_used_gone": 0.9981413483214426,
   "gone": 0.4972239201303994,
@@ -3950,12 +3950,12 @@
     "null95": 0.5202
    },
    "wiring_1000": {
-    "accuracy": 0.951,
+    "accuracy": 0.9512,
     "ci95": [
-     0.9198,
+     0.9199,
      0.9771
     ],
-    "null95": 0.5197
+    "null95": 0.5195
    },
    "resp_3000": {
     "accuracy": 0.694,
@@ -3966,12 +3966,12 @@
     "null95": 0.515
    },
    "wiring_3000": {
-    "accuracy": 0.9499,
+    "accuracy": 0.9497,
     "ci95": [
-     0.9172,
-     0.976
+     0.9171,
+     0.9759
     ],
-    "null95": 0.5319
+    "null95": 0.5321
    },
    "resp_10000": {
     "accuracy": 0.5805,
@@ -3998,16 +3998,16 @@
     "null95": 0.5114
    },
    "wiring_30000": {
-    "accuracy": 0.9127,
+    "accuracy": 0.9131,
     "ci95": [
      0.881,
-     0.943
+     0.9438
     ],
     "null95": 0.5206
    }
   },
-  "most_used_weight": 1.268861802806539,
-  "least_used_weight": 0.0038894375559741126,
+  "most_used_weight": 1.266352074912187,
+  "least_used_weight": 0.003133798494695028,
   "most_used_gone": 0.0,
   "least_used_gone": 0.9958953896862343,
   "gone": 0.2911954971475142,
@@ -4022,8 +4022,8 @@
   "runaway": 0,
   "peak_rate": 0.4625,
   "places_0": {
-   "often_weight": 1.0002,
-   "rare_weight": 0.9769,
+   "often_weight": 0.9978,
+   "rare_weight": 0.9745,
    "often_gone": 0.0723,
    "rare_gone": 0.0656,
    "weight_gap": 0.0233,
@@ -4033,8 +4033,8 @@
    ]
   },
   "places_300": {
-   "often_weight": 0.9987,
-   "rare_weight": 0.9775,
+   "often_weight": 0.9963,
+   "rare_weight": 0.9752,
    "often_gone": 0.0745,
    "rare_gone": 0.0687,
    "often_spikes": 125.0729,
@@ -4051,16 +4051,16 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.995,
-   "rare_weight": 0.9747,
+   "often_weight": 0.9927,
+   "rare_weight": 0.9723,
    "often_gone": 0.0769,
    "rare_gone": 0.0706,
    "often_spikes": 179.6875,
    "rare_spikes": 284.1042,
    "weight_gap": 0.0204,
    "weight_gap_ci95": [
-    0.0108,
-    0.0295
+    0.0109,
+    0.0296
    ],
    "spikes_gap": -104.4167,
    "spikes_gap_ci95": [
@@ -4069,8 +4069,8 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.9841,
-   "rare_weight": 0.9745,
+   "often_weight": 0.9817,
+   "rare_weight": 0.9721,
    "often_gone": 0.0856,
    "rare_gone": 0.0812,
    "often_spikes": 243.8333,
@@ -4087,8 +4087,8 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.9906,
-   "rare_weight": 0.9845,
+   "often_weight": 0.9882,
+   "rare_weight": 0.9822,
    "often_gone": 0.1051,
    "rare_gone": 0.1135,
    "often_spikes": 273.6875,
@@ -4105,16 +4105,16 @@
    ]
   },
   "places_30000": {
-   "often_weight": 1.0086,
-   "rare_weight": 0.9962,
+   "often_weight": 1.0062,
+   "rare_weight": 0.9939,
    "often_gone": 0.122,
    "rare_gone": 0.1347,
    "often_spikes": 274.8854,
    "rare_spikes": 257.8125,
-   "weight_gap": 0.0124,
+   "weight_gap": 0.0123,
    "weight_gap_ci95": [
-    0.0078,
-    0.0176
+    0.0077,
+    0.0175
    ],
    "spikes_gap": 17.0729,
    "spikes_gap_ci95": [
@@ -4146,12 +4146,12 @@
     "null95": 0.5122
    },
    "wiring_300": {
-    "accuracy": 0.684,
+    "accuracy": 0.6826,
     "ci95": [
-     0.5733,
-     0.7983
+     0.5727,
+     0.7975
     ],
-    "null95": 0.5279
+    "null95": 0.5276
    },
    "center_1000": {
     "accuracy": 0.5271,
@@ -4170,12 +4170,12 @@
     "null95": 0.5129
    },
    "wiring_1000": {
-    "accuracy": 0.6811,
+    "accuracy": 0.6804,
     "ci95": [
-     0.582,
-     0.7879
+     0.5813,
+     0.7873
     ],
-    "null95": 0.5198
+    "null95": 0.5196
    },
    "center_3000": {
     "accuracy": 0.51,
@@ -4194,10 +4194,10 @@
     "null95": 0.5171
    },
    "wiring_3000": {
-    "accuracy": 0.6828,
+    "accuracy": 0.6824,
     "ci95": [
-     0.5861,
-     0.7973
+     0.5865,
+     0.7969
     ],
     "null95": 0.5237
    },
@@ -4220,8 +4220,8 @@
    "wiring_10000": {
     "accuracy": 0.666,
     "ci95": [
-     0.571,
-     0.7691
+     0.5708,
+     0.7695
     ],
     "null95": 0.5162
    },
@@ -4244,14 +4244,14 @@
    "wiring_30000": {
     "accuracy": 0.6509,
     "ci95": [
-     0.5621,
+     0.5633,
      0.7532
     ],
     "null95": 0.5215
    }
   },
-  "most_used_weight": 1.1449864101401037,
-  "least_used_weight": 0.6340244544547425,
+  "most_used_weight": 1.142510709888712,
+  "least_used_weight": 0.6318976635137302,
   "most_used_gone": 0.006167907571897846,
   "least_used_gone": 0.40489182760919507,
   "gone": 0.2856560717196414,
@@ -4289,12 +4289,12 @@
     "null95": 0.5156
    },
    "wiring_300": {
-    "accuracy": 0.9191,
+    "accuracy": 0.9193,
     "ci95": [
      0.894,
      0.9467
     ],
-    "null95": 0.5292
+    "null95": 0.529
    },
    "center_1000": {
     "accuracy": 0.583,
@@ -4385,16 +4385,16 @@
     "null95": 0.5134
    },
    "wiring_30000": {
-    "accuracy": 0.8983,
+    "accuracy": 0.898,
     "ci95": [
      0.8681,
-     0.9308
+     0.9307
     ],
-    "null95": 0.5268
+    "null95": 0.5271
    }
   },
-  "most_used_weight": 1.3060403631600304,
-  "least_used_weight": 0.007970722875003703,
+  "most_used_weight": 1.3035384828455372,
+  "least_used_weight": 0.0072896369865033716,
   "most_used_gone": 0.0,
   "least_used_gone": 0.989549929665733,
   "gone": 0.27497198451507743,
@@ -4916,10 +4916,10 @@
    "wiring_300": {
     "accuracy": 0.5747,
     "ci95": [
-     0.5401,
+     0.5399,
      0.6112
     ],
-    "null95": 0.51
+    "null95": 0.5104
    },
    "resp_1000": {
     "accuracy": 0.7338,
@@ -4932,10 +4932,10 @@
    "wiring_1000": {
     "accuracy": 0.5725,
     "ci95": [
-     0.5407,
+     0.5409,
      0.6095
     ],
-    "null95": 0.5135
+    "null95": 0.5131
    },
    "resp_3000": {
     "accuracy": 0.5785,
@@ -4946,10 +4946,10 @@
     "null95": 0.5146
    },
    "wiring_3000": {
-    "accuracy": 0.5703,
+    "accuracy": 0.5707,
     "ci95": [
-     0.539,
-     0.6042
+     0.5397,
+     0.6043
     ],
     "null95": 0.51
    },
@@ -4964,7 +4964,7 @@
    "wiring_10000": {
     "accuracy": 0.5423,
     "ci95": [
-     0.5184,
+     0.5193,
      0.5706
     ],
     "null95": 0.5104
@@ -4980,14 +4980,14 @@
    "wiring_30000": {
     "accuracy": 0.5332,
     "ci95": [
-     0.5082,
-     0.566
+     0.5084,
+     0.5667
     ],
     "null95": 0.5115
    }
   },
-  "most_used_weight": 1.204597772239193,
-  "least_used_weight": 0.1745096473007428,
+  "most_used_weight": 1.2021073153773993,
+  "least_used_weight": 0.17391879953062309,
   "most_used_gone": 0.0001222159143040646,
   "least_used_gone": 0.7954855375176738,
   "gone": 0.18206244906275468,
@@ -5002,26 +5002,26 @@
   "runaway": 0,
   "peak_rate": 0.6171875,
   "places_0": {
-   "often_weight": 1.0238,
-   "rare_weight": 1.0215,
+   "often_weight": 1.0215,
+   "rare_weight": 1.0191,
    "often_gone": 0.0961,
    "rare_gone": 0.0881,
-   "weight_gap": 0.0023,
+   "weight_gap": 0.0024,
    "weight_gap_ci95": [
-    0.001,
+    0.0011,
     0.0038
    ]
   },
   "places_300": {
-   "often_weight": 1.0236,
-   "rare_weight": 1.0213,
+   "often_weight": 1.0213,
+   "rare_weight": 1.0189,
    "often_gone": 0.0973,
    "rare_gone": 0.0891,
    "often_spikes": 67.5521,
    "rare_spikes": 325.7917,
    "weight_gap": 0.0023,
    "weight_gap_ci95": [
-    0.001,
+    0.0011,
     0.0037
    ],
    "spikes_gap": -258.2396,
@@ -5031,8 +5031,8 @@
    ]
   },
   "places_1000": {
-   "often_weight": 1.0226,
-   "rare_weight": 1.0211,
+   "often_weight": 1.0203,
+   "rare_weight": 1.0188,
    "often_gone": 0.0975,
    "rare_gone": 0.0904,
    "often_spikes": 103.7292,
@@ -5049,15 +5049,15 @@
    ]
   },
   "places_3000": {
-   "often_weight": 1.0206,
-   "rare_weight": 1.0201,
+   "often_weight": 1.0183,
+   "rare_weight": 1.0178,
    "often_gone": 0.0992,
    "rare_gone": 0.0922,
    "often_spikes": 260.3333,
    "rare_spikes": 358.4479,
    "weight_gap": 0.0005,
    "weight_gap_ci95": [
-    -0.0006,
+    -0.0007,
     0.0016
    ],
    "spikes_gap": -98.1146,
@@ -5067,8 +5067,8 @@
    ]
   },
   "places_10000": {
-   "often_weight": 1.0194,
-   "rare_weight": 1.0207,
+   "often_weight": 1.0171,
+   "rare_weight": 1.0184,
    "often_gone": 0.1039,
    "rare_gone": 0.103,
    "often_spikes": 326.1667,
@@ -5085,8 +5085,8 @@
    ]
   },
   "places_30000": {
-   "often_weight": 1.021,
-   "rare_weight": 1.0198,
+   "often_weight": 1.0188,
+   "rare_weight": 1.0176,
    "often_gone": 0.1104,
    "rare_gone": 0.1112,
    "often_spikes": 254.6042,
@@ -5128,10 +5128,10 @@
    "wiring_300": {
     "accuracy": 0.6416,
     "ci95": [
-     0.5811,
-     0.7033
+     0.585,
+     0.7018
     ],
-    "null95": 0.5168
+    "null95": 0.5167
    },
    "center_1000": {
     "accuracy": 0.5718,
@@ -5152,10 +5152,10 @@
    "wiring_1000": {
     "accuracy": 0.6117,
     "ci95": [
-     0.5541,
+     0.5547,
      0.6719
     ],
-    "null95": 0.5146
+    "null95": 0.5129
    },
    "center_3000": {
     "accuracy": 0.5506,
@@ -5174,12 +5174,12 @@
     "null95": 0.5112
    },
    "wiring_3000": {
-    "accuracy": 0.5381,
+    "accuracy": 0.5383,
     "ci95": [
-     0.5061,
-     0.5766
+     0.5065,
+     0.5767
     ],
-    "null95": 0.5151
+    "null95": 0.5148
    },
    "center_10000": {
     "accuracy": 0.4976,
@@ -5198,12 +5198,12 @@
     "null95": 0.5125
    },
    "wiring_10000": {
-    "accuracy": 0.5117,
+    "accuracy": 0.5126,
     "ci95": [
-     0.4903,
-     0.5364
+     0.4912,
+     0.5373
     ],
-    "null95": 0.5127
+    "null95": 0.5131
    },
    "center_30000": {
     "accuracy": 0.503,
@@ -5222,16 +5222,16 @@
     "null95": 0.5119
    },
    "wiring_30000": {
-    "accuracy": 0.5082,
+    "accuracy": 0.5066,
     "ci95": [
-     0.4921,
-     0.5296
+     0.4908,
+     0.5281
     ],
-    "null95": 0.5091
+    "null95": 0.5093
    }
   },
-  "most_used_weight": 1.1392959656553974,
-  "least_used_weight": 0.8621324227358768,
+  "most_used_weight": 1.1368646473572894,
+  "least_used_weight": 0.860200873427235,
   "most_used_gone": 0.030851652526406908,
   "least_used_gone": 0.250297217424333,
   "gone": 0.18119651589242056,
@@ -5269,12 +5269,12 @@
     "null95": 0.5141
    },
    "wiring_300": {
-    "accuracy": 0.5603,
+    "accuracy": 0.5598,
     "ci95": [
      0.5319,
-     0.5899
+     0.5892
     ],
-    "null95": 0.5111
+    "null95": 0.5115
    },
    "center_1000": {
     "accuracy": 0.5065,
@@ -5293,10 +5293,10 @@
     "null95": 0.5108
    },
    "wiring_1000": {
-    "accuracy": 0.5649,
+    "accuracy": 0.5654,
     "ci95": [
-     0.538,
-     0.5986
+     0.5385,
+     0.5985
     ],
     "null95": 0.5135
    },
@@ -5317,12 +5317,12 @@
     "null95": 0.5106
    },
    "wiring_3000": {
-    "accuracy": 0.5665,
+    "accuracy": 0.5663,
     "ci95": [
-     0.5388,
-     0.5953
+     0.5389,
+     0.595
     ],
-    "null95": 0.5106
+    "null95": 0.5105
    },
    "center_10000": {
     "accuracy": 0.5081,
@@ -5341,12 +5341,12 @@
     "null95": 0.5161
    },
    "wiring_10000": {
-    "accuracy": 0.5736,
+    "accuracy": 0.5751,
     "ci95": [
-     0.5435,
-     0.6093
+     0.5464,
+     0.611
     ],
-    "null95": 0.5111
+    "null95": 0.5118
    },
    "center_30000": {
     "accuracy": 0.4976,
@@ -5365,16 +5365,16 @@
     "null95": 0.5165
    },
    "wiring_30000": {
-    "accuracy": 0.5129,
+    "accuracy": 0.512,
     "ci95": [
-     0.4948,
-     0.5333
+     0.4939,
+     0.5317
     ],
     "null95": 0.5111
    }
   },
-  "most_used_weight": 1.1966868406012605,
-  "least_used_weight": 0.1428402649859372,
+  "most_used_weight": 1.1941962120890144,
+  "least_used_weight": 0.142313111330409,
   "most_used_gone": 6.0916179337231965e-05,
   "least_used_gone": 0.8208155421468,
   "gone": 0.18243174409127957,
@@ -5452,12 +5452,12 @@
     "null95": 0.5133
    },
    "wiring_10000": {
-    "accuracy": 0.8231,
+    "accuracy": 0.8229,
     "ci95": [
-     0.7693,
+     0.7684,
      0.8721
     ],
-    "null95": 0.5258
+    "null95": 0.5256
    },
    "resp_30000": {
     "accuracy": 0.5218,
@@ -5476,8 +5476,8 @@
     "null95": 0.5225
    }
   },
-  "most_used_weight": 1.1626806765471163,
-  "least_used_weight": 0.010019831680208513,
+  "most_used_weight": 1.1601927639947887,
+  "least_used_weight": 0.00858944883893261,
   "most_used_gone": 0.0,
   "least_used_gone": 0.9770100141746875,
   "gone": 0.45904645476772615,
@@ -5492,27 +5492,27 @@
   "runaway": 0,
   "peak_rate": 0.5,
   "places_0": {
-   "often_weight": 0.8296,
-   "rare_weight": 0.6814,
+   "often_weight": 0.8272,
+   "rare_weight": 0.679,
    "often_gone": 0.0931,
    "rare_gone": 0.0677,
-   "weight_gap": 0.1481,
+   "weight_gap": 0.1482,
    "weight_gap_ci95": [
     0.1166,
-    0.1818
+    0.1819
    ]
   },
   "places_300": {
-   "often_weight": 0.8263,
-   "rare_weight": 0.6768,
+   "often_weight": 0.8239,
+   "rare_weight": 0.6743,
    "often_gone": 0.0981,
    "rare_gone": 0.0735,
    "often_spikes": 65.875,
    "rare_spikes": 198.7188,
-   "weight_gap": 0.1495,
+   "weight_gap": 0.1496,
    "weight_gap_ci95": [
     0.1182,
-    0.1845
+    0.1846
    ],
    "spikes_gap": -132.8438,
    "spikes_gap_ci95": [
@@ -5521,13 +5521,13 @@
    ]
   },
   "places_1000": {
-   "often_weight": 0.8182,
-   "rare_weight": 0.6657,
+   "often_weight": 0.8158,
+   "rare_weight": 0.6633,
    "often_gone": 0.1085,
    "rare_gone": 0.0872,
    "often_spikes": 120.5,
    "rare_spikes": 211.9271,
-   "weight_gap": 0.1524,
+   "weight_gap": 0.1525,
    "weight_gap_ci95": [
     0.1179,
     0.1853
@@ -5539,16 +5539,16 @@
    ]
   },
   "places_3000": {
-   "often_weight": 0.797,
-   "rare_weight": 0.6359,
+   "often_weight": 0.7946,
+   "rare_weight": 0.6334,
    "often_gone": 0.1354,
    "rare_gone": 0.1236,
    "often_spikes": 242.25,
    "rare_spikes": 212.8333,
    "weight_gap": 0.1611,
    "weight_gap_ci95": [
-    0.1265,
-    0.1974
+    0.1266,
+    0.1975
    ],
    "spikes_gap": 29.4167,
    "spikes_gap_ci95": [
@@ -5557,8 +5557,8 @@
    ]
   },
   "places_10000": {
-   "often_weight": 0.767,
-   "rare_weight": 0.5737,
+   "often_weight": 0.7647,
+   "rare_weight": 0.5713,
    "often_gone": 0.2128,
    "rare_gone": 0.2498,
    "often_spikes": 266.2917,
@@ -5566,7 +5566,7 @@
    "weight_gap": 0.1934,
    "weight_gap_ci95": [
     0.15,
-    0.2368
+    0.2369
    ],
    "spikes_gap": 57.2083,
    "spikes_gap_ci95": [
@@ -5575,15 +5575,15 @@
    ]
   },
   "places_30000": {
-   "often_weight": 0.743,
-   "rare_weight": 0.5193,
+   "often_weight": 0.7407,
+   "rare_weight": 0.517,
    "often_gone": 0.2975,
    "rare_gone": 0.4059,
    "often_spikes": 211.4167,
    "rare_spikes": 190.375,
-   "weight_gap": 0.2236,
+   "weight_gap": 0.2237,
    "weight_gap_ci95": [
-    0.1712,
+    0.1713,
     0.2761
    ],
    "spikes_gap": 21.0417,
@@ -5616,12 +5616,12 @@
     "null95": 0.5134
    },
    "wiring_300": {
-    "accuracy": 0.7039,
+    "accuracy": 0.7023,
     "ci95": [
-     0.6221,
-     0.7943
+     0.6205,
+     0.7936
     ],
-    "null95": 0.5196
+    "null95": 0.5199
    },
    "center_1000": {
     "accuracy": 0.5719,
@@ -5640,12 +5640,12 @@
     "null95": 0.5092
    },
    "wiring_1000": {
-    "accuracy": 0.6992,
+    "accuracy": 0.6986,
     "ci95": [
-     0.6227,
-     0.794
+     0.6223,
+     0.7931
     ],
-    "null95": 0.5149
+    "null95": 0.5151
    },
    "center_3000": {
     "accuracy": 0.5385,
@@ -5664,12 +5664,12 @@
     "null95": 0.5144
    },
    "wiring_3000": {
-    "accuracy": 0.6966,
+    "accuracy": 0.695,
     "ci95": [
-     0.6168,
-     0.7819
+     0.6141,
+     0.7814
     ],
-    "null95": 0.5215
+    "null95": 0.5209
    },
    "center_10000": {
     "accuracy": 0.545,
@@ -5688,10 +5688,10 @@
     "null95": 0.5183
    },
    "wiring_10000": {
-    "accuracy": 0.6811,
+    "accuracy": 0.6815,
     "ci95": [
-     0.5989,
-     0.775
+     0.5997,
+     0.7754
     ],
     "null95": 0.5287
    },
@@ -5712,16 +5712,16 @@
     "null95": 0.5164
    },
    "wiring_30000": {
-    "accuracy": 0.6758,
+    "accuracy": 0.676,
     "ci95": [
-     0.6032,
+     0.6036,
      0.7659
     ],
-    "null95": 0.5211
+    "null95": 0.5209
    }
   },
-  "most_used_weight": 1.0922791426001188,
-  "least_used_weight": 0.08966858723315459,
+  "most_used_weight": 1.0898093554312211,
+  "least_used_weight": 0.08733336597861861,
   "most_used_gone": 0.0010253908038035519,
   "least_used_gone": 0.6996888314113631,
   "gone": 0.4940658109209454,
@@ -5759,12 +5759,12 @@
     "null95": 0.5188
    },
    "wiring_300": {
-    "accuracy": 0.8231,
+    "accuracy": 0.8234,
     "ci95": [
-     0.7776,
-     0.8723
+     0.7778,
+     0.8724
     ],
-    "null95": 0.5244
+    "null95": 0.5247
    },
    "center_1000": {
     "accuracy": 0.5326,
@@ -5783,12 +5783,12 @@
     "null95": 0.5137
    },
    "wiring_1000": {
-    "accuracy": 0.8229,
+    "accuracy": 0.8231,
     "ci95": [
      0.7783,
-     0.8724
+     0.8729
     ],
-    "null95": 0.5207
+    "null95": 0.5204
    },
    "center_3000": {
     "accuracy": 0.5115,
@@ -5855,16 +5855,16 @@
     "null95": 0.5146
    },
    "wiring_30000": {
-    "accuracy": 0.8154,
+    "accuracy": 0.8156,
     "ci95": [
      0.7717,
-     0.8621
+     0.8624
     ],
-    "null95": 0.522
+    "null95": 0.5222
    }
   },
-  "most_used_weight": 1.2285279212788935,
-  "least_used_weight": 0.0049919118543540935,
+  "most_used_weight": 1.2259983708193587,
+  "least_used_weight": 0.0038981995981499083,
   "most_used_gone": 0.0,
   "least_used_gone": 0.9955846521620724,
   "gone": 0.3601899959250203,

@@ -36,4 +36,4 @@ updated = 2026-12-25
 
 - 計画・報告: `notes/exp1_plan_20261225.md`（本番の前に固定）、`notes/exp1_20261225.md`
 - コード: `code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
-- 結果: `results/exp1/`（主張のもと、seed 100〜147）、`results/exp1_seeds200/`（同じものを seed 200〜247 で）。`raw_rows.jsonl.gz` は 1 行 1 回、`raw_wiring.npz` は重み（出発点の倍率を 40 倍して丸めた整数）
+- 結果: `results/exp1/`（主張のもと、seed 100〜147）、`results/exp1_seeds200/`（同じものを seed 200〜247 で）。`raw_rows.jsonl.gz` は 1 行 1 回、`raw_wiring.npz` は各時点の重み（出発点の 1/200 刻み）。`code/run.py --check --out <フォルダ>` で全部の数字を計算し直せる
