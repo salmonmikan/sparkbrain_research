@@ -109,3 +109,14 @@ def test_command_line_switch(
     assert kept["rule"]["idle"] == 1.0 and kept["gate"] == "off"
     with pytest.raises(SystemExit):
         main(["--idle", "0.1"])
+
+
+def test_a_kept_snapshot_does_not_change_while_the_field_runs_on() -> None:
+    live = LiveField(noise_seed=5, mechanisms=[UsePlasticity()])
+    live.inject(stroke("forward"))
+    live.run(300)
+    kept = live.state_dict()
+    before = json.dumps(kept)
+    live.inject(stroke("forward"))
+    live.run(300)
+    assert json.dumps(kept) == before
