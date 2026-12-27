@@ -13,7 +13,16 @@ import pytest
 
 np = pytest.importorskip("numpy")  # optional "learned" extra, not in .[dev]
 
-from sparkbrain.runtime import LiveField, UsePlasticity, UseRule, poke, stroke  # noqa: E402
+from sparkbrain.runtime import (  # noqa: E402
+    AppliedInput,
+    LiveField,
+    Stimulus,
+    UsePlasticity,
+    UseRule,
+    poke,
+    replay,
+    stroke,
+)
 from sparkbrain.runtime.__main__ import main  # noqa: E402
 
 RULE = Path(__file__).resolve().parents[4] / "research/use-dependent-forgetting/code/rule.py"
@@ -120,3 +129,148 @@ def test_a_kept_snapshot_does_not_change_while_the_field_runs_on() -> None:
     live.inject(stroke("forward"))
     live.run(300)
     assert json.dumps(kept) == before
+
+
+def test_forget_1_is_the_default_and_a_quarter_is_a_4_times_longer_time_constant() -> None:
+    def run(rule: UseRule | None) -> str:
+        live = LiveField(noise_seed=6, mechanisms=[UsePlasticity(rule)])
+        _life(live)
+        return live.field.state_hash()
+
+    default = run(None)
+    assert run(UseRule(forget=1.0)) == default
+    slower = run(UseRule(forget=0.25))
+    assert slower == run(UseRule(tau_ms=20_000.0)) != default
+
+
+def test_forget_can_be_switched_while_running() -> None:
+    mech = UsePlasticity(UseRule(eta=0.0))  # no growth: only forgetting moves the weights
+    live = LiveField(noise_seed=2, mechanisms=[mech])
+
+    def log_loss(ms: float) -> float:  # of the never-used connections, so use plays no part
+        before = mech.weights()
+        live.run(ms)
+        never = np.array(mech.use) == 0
+        return float(-np.log(mech.weights()[never] / before[never]).mean())
+
+    assert log_loss(500) == pytest.approx(500 / 5000)
+    mech.forget = 0.25
+    assert log_loss(500) == pytest.approx(500 / 20_000)
+    mech.forget = 0
+    assert log_loss(500) == 0
+    mech.forget = 1
+    assert log_loss(500) == pytest.approx(500 / 5000)
+    for bad in (-0.1, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            mech.forget = bad
+    assert mech.forget == 1.0
+
+
+def _switched_life(live: LiveField, mech: UsePlasticity) -> None:
+    live.inject(stroke("forward"))
+    live.run(130)
+    mech.forget = 0.25
+    live.run(90)
+    mech.idle = 0.5
+    live.inject(poke([2, 3]))
+    mech.gate = "off"
+    live.run(70)
+    mech.gate = "on"
+    mech.forget = 0
+    live.run(110)
+
+
+def test_snapshot_keeps_forget_and_replay_makes_the_same_switches() -> None:
+    a_mech = UsePlasticity(UseRule(forget=2.0))
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    _switched_life(a, a_mech)
+    snap = json.loads(json.dumps(a.state_dict()))
+
+    b_mech = UsePlasticity()
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])  # save and go on
+    assert b_mech.rule == a_mech.rule and b_mech.settings_log == a_mech.settings_log
+    for live, mech in ((a, a_mech), (b, b_mech)):
+        live.run(60)
+        mech.forget = 0.5
+        live.run(100)
+    assert a.field.state_hash() == b.field.state_hash() and a_mech.use == b_mech.use
+
+    c_mech = UsePlasticity.from_settings(json.loads(json.dumps(b_mech.settings_log)))
+    c = replay(b.physics, b.input_log, b.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash() and c_mech.use == a_mech.use
+    assert c_mech.settings_log == a_mech.settings_log
+    assert [row["t_ms"] for row in c_mech.settings_log] == [0, 130, 220, 220, 290, 290, 460]
+
+
+def test_a_replay_can_itself_be_saved_and_continued() -> None:
+    a_mech = UsePlasticity()
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    _switched_life(a, a_mech)
+    half_mech = UsePlasticity.from_settings(a_mech.settings_log)
+    half = replay(a.physics, a.input_log[:1], 200.0, noise_seed=4, mechanisms=[half_mech])
+    snap = json.loads(json.dumps(half.state_dict()))
+    b = LiveField.from_state_dict(snap, mechanisms=[UsePlasticity()])
+    b.run(20)
+    b.inject(a.input_log[1].stimulus)
+    b.run(a.t - b.t)
+    assert b.field.state_hash() == a.field.state_hash()
+
+
+def test_snapshots_from_before_the_forget_setting_still_load() -> None:
+    a = LiveField(noise_seed=4, mechanisms=[UsePlasticity()])
+    a.inject(stroke("forward"))
+    a.run(230)
+    snap = json.loads(json.dumps(a.state_dict()))
+    old = snap["mechanisms"]["use_dependent"]
+    del old["rule"]["forget"], old["settings_log"], old["planned"]
+    mech = UsePlasticity()
+    b = LiveField.from_state_dict(snap, mechanisms=[mech])
+    assert mech.forget == 1.0
+    a.run(200)
+    b.run(200)
+    assert a.field.state_hash() == b.field.state_hash()
+    with pytest.raises(ValueError):  # what was switched before the snapshot is not known
+        UsePlasticity.from_settings(mech.settings_log)
+
+
+def test_command_line_forget_save_load_and_log(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    first, second, log = (tmp_path / n for n in ("a.json", "b.json", "log.json"))
+
+    def run(typed: str, *args: str) -> str:
+        monkeypatch.setattr(sys, "stdin", io.StringIO(typed))
+        full = ["--speed", "0", "--learn", "use", "--report-every", "0", *args]
+        assert main(full) == 0
+        return capsys.readouterr().out
+
+    def rule(path: Path) -> dict:
+        return json.loads(path.read_text(encoding="utf-8"))["mechanisms"]["use_dependent"]["rule"]
+
+    out = run(f"f\nforget 0.25\nforget -1\nsave {first}\nq\n", "--forget", "0.5")
+    assert "forget = 0.25" in out and "? forget must be" in out
+    assert rule(first)["forget"] == 0.25
+    run(f"save {second}\nq\n", "--load", str(first))
+    assert rule(second)["forget"] == 0.25  # kept without saying it again
+    run(f"b\npause\nsave {second}\nlog {log}\nq\n", "--load", str(first), "--forget", "2")
+    assert rule(second)["forget"] == 2.0 and rule(second)["idle"] == 0.03
+
+    snap = json.loads(second.read_text(encoding="utf-8"))
+    settings = json.loads(Path(f"{log}.settings.json").read_text(encoding="utf-8"))
+    assert settings[0]["forget"] == 0.5
+    assert [row["forget"] for row in settings[1:]] == [0.25, 2.0]
+    inputs = [
+        AppliedInput(row["t_ms"], Stimulus.of(row["schedule"], row["label"]))
+        for row in json.loads(log.read_text(encoding="utf-8"))
+    ]
+    again = replay(
+        LiveField().physics,
+        inputs,
+        snap["t_ms"],
+        mechanisms=[UsePlasticity.from_settings(settings)],
+    )
+    live = LiveField.from_state_dict(snap, mechanisms=[UsePlasticity()])
+    assert again.field.state_hash() == live.field.state_hash()
+    for bad in (["--forget", "0.5"], ["--learn", "use", "--forget", "-1"]):
+        with pytest.raises(SystemExit):
+            main(bad)

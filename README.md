@@ -73,8 +73,12 @@ loop.stop()
 入力がないあいだは学びを 0.03 倍に弱め（止めません）、動かしながら切り替えられます。差し込まなければ何も変わりません。
 
 ```bash
-python -m sparkbrain.runtime --learn use   # 動作中に idle 1 で弱めない、idle 0.03 で弱める
+python -m sparkbrain.runtime --learn use                # 動作中に idle 1 で弱めない、idle 0.03 で弱める
+python -m sparkbrain.runtime --learn use --forget 0.25  # 忘れる速さ。1 が既定、0.25 で 4 倍ゆっくり、0 で忘れない
 ```
+
+忘れる速さも、動作中に `forget 0.25` のように打って変えられます。切り替えた時刻は `save` の中と、`log PATH` の隣の
+`PATH.settings.json` に残るので、`replay` に `UsePlasticity.from_settings(...)` を渡せば、途中の切り替えも含めて作り直せます。
 
 ## これまでの経緯
 

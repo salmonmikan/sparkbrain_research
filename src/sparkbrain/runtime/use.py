@@ -14,7 +14,7 @@ fades. Every excitatory connection carries two numbers that change while the fie
    What is over the budget is taken from the unit's inputs; an input gives up a share
    proportional to weight / (1 + hold * use), so much-used inputs give up less.
 3. Forgetting: every weight fades toward zero all the time, with time constant
-   ``tau_ms * (1 + hold * use)``. ``use`` itself fades with ``use_tau_ms``.
+   ``tau_ms / forget * (1 + hold * use)``. ``use`` itself fades with ``use_tau_ms``.
 
 ``idle`` is how much of the learning is left while no input is arriving (later than
 ``input_tail_ms`` after the last arrival): growth and use count ``idle`` times as much.
@@ -25,6 +25,18 @@ price is that the field learns less from what it does by itself: left alone for 
 most connections fade and its own firing settles at about half (results/long_run of the
 theme). ``mech.idle = 1.0`` switches it while the field runs.
 
+``forget`` is the speed of forgetting: 1 = as in the experiments' default (``tau_ms``),
+0.25 = 4 times slower, 0 = never. Slower forgetting keeps the field firing and the trace of
+an often repeated stroke in the wiring (0.25 with idle 0.03: C019, C020 of the theme), but
+connections of a rarely touched place then stay as strong as those of an often touched one
+(C024). ``mech.forget = 0.25`` switches it while the field runs. Fading is applied every
+50 ms, so a new speed counts from the next of these steps. Slowing it down does not bring
+back what is already forgotten: a field that has thinned out stays quiet (observed for 90 s).
+
+Every change of a setting is kept with its field time in ``settings_log``. Together with
+the field's ``input_log`` it rebuilds a run in which settings were switched:
+``replay(..., mechanisms=[UsePlasticity.from_settings(log)])``.
+
 ``gate`` "off" freezes growth and forgetting (spike times are still tracked).
 
 With the same settings the weights change exactly as with the theme's ``code/rule.py``
@@ -34,6 +46,7 @@ With the same settings the weights change exactly as with the theme's ``code/rul
 from __future__ import annotations
 
 import math
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, replace
 from typing import Any
 
@@ -54,18 +67,72 @@ class UseRule:
     use_tau_ms: float = math.inf
     idle: float = 0.03
     input_tail_ms: float = 50.0
+    forget: float = 1.0
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.idle <= 1.0:
             raise ValueError("idle must be between 0 and 1")
+        if not 0.0 <= self.forget < math.inf:
+            raise ValueError("forget must be 0 or more (1 = default speed, 0.25 = 4x slower)")
+
+
+def _to_json(settings: dict[str, Any]) -> dict[str, Any]:
+    return {k: (None if v == math.inf else v) for k, v in settings.items()}
+
+
+def _from_json(settings: dict[str, Any]) -> dict[str, Any]:
+    return {k: (math.inf if v is None else v) for k, v in settings.items()}
 
 
 class UsePlasticity:
     name = "use_dependent"
 
     def __init__(self, rule: UseRule | None = None, *, gate: str = "on") -> None:
-        self.rule = rule or UseRule()
+        self._live: LiveField | None = None
+        self.settings_log: list[dict[str, Any]] = []  # the first row holds every setting
+        self._planned: list[dict[str, Any]] = []  # changes a replay still has to make
+        self._rule = rule or UseRule()
         self.gate = gate
+
+    @classmethod
+    def from_settings(cls, log: Iterable[dict[str, Any]]) -> UsePlasticity:
+        """A mechanism that starts with the first row of a ``settings_log`` and makes the
+        later changes at the same field times. For ``replay``."""
+        rows = [dict(row) for row in log]
+        if not rows or rows[0]["t_ms"] != 0.0:
+            raise ValueError("the settings log must start at field time 0")
+        first = _from_json({k: v for k, v in rows[0].items() if k != "t_ms"})
+        gate = first.pop("gate")
+        mech = cls(UseRule(**first), gate=gate)
+        mech._planned = rows[1:]
+        return mech
+
+    @property
+    def rule(self) -> UseRule:
+        return self._rule
+
+    @rule.setter
+    def rule(self, value: UseRule) -> None:
+        old = asdict(self._rule)
+        self._rule = value
+        self._note({k: v for k, v in asdict(value).items() if v != old[k]})
+
+    def _note(self, changed: dict[str, Any]) -> None:
+        if self._live is not None and changed:
+            self.settings_log.append({"t_ms": self._live.t, **_to_json(changed)})
+
+    def _start_log(self, live: LiveField) -> None:
+        self._live = live
+        start = {"gate": self.gate, **asdict(self._rule)}
+        self.settings_log = [{"t_ms": live.t, **_to_json(start)}]
+
+    def _make_planned_changes(self, live: LiveField) -> None:
+        while self._planned and self._planned[0]["t_ms"] <= live.t:
+            row = _from_json({k: v for k, v in self._planned.pop(0).items() if k != "t_ms"})
+            if "gate" in row:
+                self.gate = row.pop("gate")
+            if row:
+                self.rule = replace(self.rule, **row)
 
     @property
     def gate(self) -> str:
@@ -75,7 +142,10 @@ class UsePlasticity:
     def gate(self, value: str) -> None:
         if value not in ("on", "off"):
             raise ValueError("gate must be 'on' or 'off'")
+        changed = value != getattr(self, "_gate", value)
         self._gate = value
+        if changed:
+            self._note({"gate": value})
 
     @property
     def idle(self) -> float:
@@ -85,6 +155,15 @@ class UsePlasticity:
     @idle.setter
     def idle(self, value: float) -> None:
         self.rule = replace(self.rule, idle=float(value))
+
+    @property
+    def forget(self) -> float:
+        """Speed of forgetting (1 = default, 0 = never); can be set while running."""
+        return self.rule.forget
+
+    @forget.setter
+    def forget(self, value: float) -> None:
+        self.rule = replace(self.rule, forget=float(value))
 
     # -- Mechanism ---------------------------------------------------------
 
@@ -103,6 +182,8 @@ class UsePlasticity:
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
         self.since_ms = 0.0
         self.busy_until = -1.0
+        self._start_log(live)
+        self._make_planned_changes(live)
 
     def _index(self, live: LiveField) -> None:
         self.incoming: dict[int, list[int]] = {u: [] for u in live.field.units}
@@ -126,12 +207,13 @@ class UsePlasticity:
             if on:
                 self._co_fire(t_ms, unit, much)
             self.last[unit] = t_ms
-        if not on:
-            return
-        self.since_ms += 1.0
-        if self.since_ms >= UPDATE_MS:
-            self._fade(self.since_ms)
-            self.since_ms = 0.0
+        if on:
+            self.since_ms += 1.0
+            if self.since_ms >= UPDATE_MS:
+                self._fade(self.since_ms)
+                self.since_ms = 0.0
+        if self._planned:
+            self._make_planned_changes(live)
 
     def _co_fire(self, t_ms: float, unit: int, much: float) -> None:
         r = self.rule
@@ -173,9 +255,10 @@ class UsePlasticity:
 
     def _fade(self, dt: float) -> None:
         r = self.rule
-        if math.isfinite(r.tau_ms):
+        tau = r.tau_ms / r.forget if r.forget > 0 else math.inf
+        if math.isfinite(tau):
             for i, e in enumerate(self.edges):
-                e.weight *= math.exp(-dt / (r.tau_ms * (1.0 + r.hold * self.use[i])))
+                e.weight *= math.exp(-dt / (tau * (1.0 + r.hold * self.use[i])))
         if math.isfinite(r.use_tau_ms):
             keep = math.exp(-dt / r.use_tau_ms)
             self.use = [u * keep for u in self.use]
@@ -188,9 +271,8 @@ class UsePlasticity:
     # -- snapshots ---------------------------------------------------------
 
     def state_dict(self) -> dict[str, Any]:
-        rule = {k: (None if v == math.inf else v) for k, v in asdict(self.rule).items()}
         return {
-            "rule": rule,
+            "rule": _to_json(asdict(self.rule)),
             "gate": self.gate,
             "keys": [list(k) for k in self.keys],
             "w0": list(self.w0),
@@ -198,10 +280,13 @@ class UsePlasticity:
             "since_ms": self.since_ms,
             "busy_until": self.busy_until,
             "last": sorted([u, t] for u, t in self.last.items()),
+            "settings_log": [dict(row) for row in self.settings_log],
+            "planned": [dict(row) for row in self._planned],
         }
 
     def load_state_dict(self, live: LiveField, value: dict[str, Any]) -> None:
-        self.rule = UseRule(**{k: (math.inf if v is None else v) for k, v in value["rule"].items()})
+        self._live = None  # restoring is not a change of settings
+        self._rule = UseRule(**_from_json(value["rule"]))
         # not attach(): a fully faded connection has weight 0 and would be missed
         self.keys = [(int(s), int(t)) for s, t in value["keys"]]
         self.edges = [live.field.connections[k] for k in self.keys]
@@ -212,3 +297,7 @@ class UsePlasticity:
         self.since_ms = float(value["since_ms"])
         self.busy_until = float(value["busy_until"])
         self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
+        self._start_log(live)  # snapshots from before the log: known only from here on
+        if "settings_log" in value:
+            self.settings_log = [dict(row) for row in value["settings_log"]]
+        self._planned = [dict(row) for row in value.get("planned", [])]
