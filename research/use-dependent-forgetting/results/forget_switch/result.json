@@ -1,4 +1,67 @@
 {
+ "command": "python research/use-dependent-forgetting/code/forget_switch.py",
+ "commit": "28b29bf",
+ "seeds": [
+  6100,
+  6101,
+  6102,
+  6103,
+  6104,
+  6105,
+  6106,
+  6107,
+  6108,
+  6109,
+  6110,
+  6111,
+  6112,
+  6113,
+  6114,
+  6115
+ ],
+ "physics": {
+  "width": 16,
+  "height": 8,
+  "exc_gain": 3.0,
+  "fatigue_increment": 0.16,
+  "fatigue_tau_ms": 90.0,
+  "inhibition": 4.0,
+  "noise_rate_hz": 2.0,
+  "noise_current": 0.45,
+  "homeo_eta": 0.0005,
+  "homeo_target_hz": 5.0,
+  "homeo_period_ms": 50.0,
+  "homeo_min": 0.3,
+  "homeo_max": 2.5
+ },
+ "rule": {
+  "eta": 0.1,
+  "window_ms": 20.0,
+  "cap": 3.0,
+  "tau_ms": 5000.0,
+  "hold": 1.0,
+  "use_tau_ms": "inf",
+  "idle": 0.03,
+  "input_tail_ms": 50.0
+ },
+ "forget_before_after": {
+  "1": [
+   1.0,
+   1.0
+  ],
+  "1 -> 0.25": [
+   1.0,
+   0.25
+  ],
+  "0.25": [
+   0.25,
+   0.25
+  ],
+  "0.25 -> 1": [
+   0.25,
+   1.0
+  ]
+ },
  "until_s": [
   30,
   60,
