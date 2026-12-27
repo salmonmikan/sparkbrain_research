@@ -136,6 +136,10 @@ class FastLive:
         units = [self.receptors[r[1]] for r in rows]
         self.lib.sim_inject(self.ptr, len(rows), _d(off), _i(units), _d([r[2] for r in rows]))
 
+    def set_tau(self, tau_ms: float) -> None:
+        """Change the forgetting time constant while running (runtime: ``forget``)."""
+        self.lib.sim_tau(self.ptr, ct.c_double(tau_ms))
+
     def run(self, ms: int) -> np.ndarray:
         """Spikes per ms over the run; per-unit counts are left in ``self.counts``."""
         if self.t + ms > self.total_ms:

@@ -15,8 +15,11 @@ Commands (type while it runs):
     learn on|off|input   switch the learning gate (with --learn; "input" not with use)
     idle 0.03        with --learn use: how much of the learning is left while no input
                      arrives (1 = the same as during input, 0.03 = weak but not stopped)
+    forget 0.25      with --learn use: speed of forgetting (1 = default, 0.25 = 4 times
+                     slower, 0 = never)
     save PATH        write a snapshot (JSON); --load continues from it
-    log PATH         write the input log (JSON) for replay
+    log PATH         write the input log (JSON) for replay; with --learn use also
+                     PATH.settings.json, the settings and when they were switched
     q                stop
 """
 
@@ -24,8 +27,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import threading
+from dataclasses import replace
 from pathlib import Path
 
 from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
@@ -81,13 +86,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--speed", type=float, default=1.0, help="field ms per wall ms; 0 = max")
     ap.add_argument("--learn", choices=("none", "on", "off", "input", "use"), default="none")
     ap.add_argument("--idle", type=float, help="with --learn use; 0 to 1, default 0.03")
+    ap.add_argument(
+        "--forget",
+        type=float,
+        help="with --learn use; speed of forgetting, default 1, 0.25 = 4 times slower",
+    )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     args = ap.parse_args(argv)
 
     if args.idle is not None and (args.learn != "use" or not 0.0 <= args.idle <= 1.0):
         ap.error("--idle needs --learn use and a value from 0 to 1")
-    use = UsePlasticity(UseRule()) if args.learn == "use" else None
+    if args.forget is not None and (args.learn != "use" or not 0.0 <= args.forget < math.inf):
+        ap.error("--forget needs --learn use and a value of 0 or more")
+    use = None
+    given: dict[str, float] = {}
+    if args.learn == "use":
+        given = {k: v for k in ("idle", "forget") if (v := getattr(args, k)) is not None}
+        use = UsePlasticity(UseRule(**given))
     mechs: list[Mechanism] = []
     if use is not None:
         mechs = [use]
@@ -102,8 +118,8 @@ def main(argv: list[str] | None = None) -> int:
             exc_gain=args.gain, inhibition=args.inhibition, noise_rate_hz=args.noise_hz
         )
         live = LiveField(physics, noise_seed=args.seed, mechanisms=mechs)
-    if use is not None and args.idle is not None:
-        use.idle = args.idle  # after --load, so it wins over the snapshot's value
+    if use is not None:  # again after --load, so they win over the snapshot's values
+        use.rule = replace(use.rule, **given)
     loop = LiveLoop(live, speed=args.speed or None)
     loop.start()
     done = threading.Event()
@@ -146,13 +162,20 @@ def main(argv: list[str] | None = None) -> int:
                 _switch(loop, mechs[0], "gate", rest[0])
             elif cmd == "idle" and rest and use is not None:
                 _switch(loop, use, "idle", rest[0])
+            elif cmd == "forget" and rest and use is not None:
+                _switch(loop, use, "forget", rest[0])
             elif cmd == "save" and rest:
                 Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
                 print("saved", rest[0])
             elif cmd == "log" and rest:
-                rows = loop.read(lambda lv: lv.state_dict()["input_log"])
-                Path(rest[0]).write_text(json.dumps(rows, indent=1), encoding="utf-8")
+                now = loop.snapshot()
+                Path(rest[0]).write_text(json.dumps(now["input_log"], indent=1), encoding="utf-8")
                 print("wrote", rest[0])
+                if use is not None:
+                    settings = now["mechanisms"][use.name]["settings_log"]
+                    beside = Path(rest[0] + ".settings.json")
+                    beside.write_text(json.dumps(settings, indent=1), encoding="utf-8")
+                    print("wrote", beside)
             elif cmd:
                 print("?", cmd)
     except KeyboardInterrupt:

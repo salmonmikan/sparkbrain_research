@@ -119,6 +119,7 @@ void sim_free(Sim *s) {
     free(s->q); free(s->sp); free(s);
 }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
+void sim_tau(Sim *s, double tau) { s->tau = tau; }
 void sim_inject(Sim *s, int k, const double *off, const int *unit, const double *cur) {
     double span = 0;
     for (int i = 0; i < k; i++) { push(s, s->t + off[i], unit[i], cur[i]); if (off[i] > span) span = off[i]; }

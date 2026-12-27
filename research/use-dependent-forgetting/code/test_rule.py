@@ -57,6 +57,23 @@ def test_fast_field_is_spike_for_spike_the_runtime(name: str, gain: float) -> No
     assert np.array_equal(fast.rel() * 0 + _weights(live), fast._get()[0])
 
 
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+def test_fast_field_follows_a_forgetting_speed_switched_in_the_runtime() -> None:
+    from sparkbrain.runtime import UsePlasticity as RuntimeUse
+    from sparkbrain.runtime import UseRule as RuntimeRule
+
+    mech = RuntimeUse(RuntimeRule())
+    live = LiveField(noise_seed=77, mechanisms=[mech])
+    fast = FastLive(FieldPhysics(), 77, UsePlasticity(UseRule(idle=0.03)), 3000)
+    live.inject(stroke("forward"))
+    fast.inject(stroke("forward"))
+    for forget in (0.25, 1.0, 4.0):
+        mech.forget = forget
+        fast.set_tau(5000.0 / forget)
+        assert fast.run(1000).tolist() == [len(live.step()) for _ in range(1000)]
+    assert np.array_equal(_weights(live), fast._get()[0])
+
+
 def _pair(rule: UseRule) -> tuple[LiveField, UsePlasticity]:
     live = LiveField(FieldPhysics(noise_rate_hz=0.0))
     mech = UsePlasticity(rule)
