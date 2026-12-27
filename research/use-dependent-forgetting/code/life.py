@@ -66,11 +66,11 @@ def place_edges(place: str, gain: float) -> np.ndarray:
 
 def life(
     seed: int, history: str, make_mech: Any, *, n: int = 1, gain: float = 3.0,
-    checks: tuple[int, ...] = CHECK_MS,
+    checks: tuple[int, ...] = CHECK_MS, topology: int = 41,
 ) -> dict[str, Any]:  # fmt: skip
     todo = events(seed, history, n)
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
-    live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total)
+    live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total, topology)
     out: dict[str, Any] = {"seed": seed, "history": history, "n": len(todo)}
     out["settle_rate_hz"] = float(live.run(SETTLE_MS).sum() / live.n / (SETTLE_MS / 1000))
     out["w_before"] = live.rel()
