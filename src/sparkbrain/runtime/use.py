@@ -33,8 +33,9 @@ connections of a rarely touched place then stay as strong as those of an often t
 50 ms, so a new speed counts from the next of these steps. Slowing it down does not bring
 back what is already forgotten: a field that has thinned out stays quiet (observed for 90 s).
 
-Every change of a setting is kept with its field time in ``settings_log``. Together with
-the field's ``input_log`` it rebuilds a run in which settings were switched:
+Every change of a setting is kept in ``settings_log`` with its field time and the number of
+inputs that had come by then (which of the two came first at the same time can matter).
+Together with the field's ``input_log`` it rebuilds a run in which settings were switched:
 ``replay(..., mechanisms=[UsePlasticity.from_settings(log)])``.
 
 ``gate`` "off" freezes growth and forgetting (spike times are still tracked).
@@ -84,6 +85,11 @@ def _from_json(settings: dict[str, Any]) -> dict[str, Any]:
     return {k: (math.inf if v is None else v) for k, v in settings.items()}
 
 
+def _settings(row: dict[str, Any]) -> dict[str, Any]:
+    """A row of the settings log without the moment it belongs to."""
+    return _from_json({k: v for k, v in row.items() if k not in ("t_ms", "inputs")})
+
+
 class UsePlasticity:
     name = "use_dependent"
 
@@ -91,6 +97,7 @@ class UsePlasticity:
         self._live: LiveField | None = None
         self.settings_log: list[dict[str, Any]] = []  # the first row holds every setting
         self._planned: list[dict[str, Any]] = []  # changes a replay still has to make
+        self.inputs = 0  # inputs seen so far
         self._rule = rule or UseRule()
         self.gate = gate
 
@@ -101,7 +108,7 @@ class UsePlasticity:
         rows = [dict(row) for row in log]
         if not rows or rows[0]["t_ms"] != 0.0:
             raise ValueError("the settings log must start at field time 0")
-        first = _from_json({k: v for k, v in rows[0].items() if k != "t_ms"})
+        first = _settings(rows[0])
         gate = first.pop("gate")
         mech = cls(UseRule(**first), gate=gate)
         mech._planned = rows[1:]
@@ -119,16 +126,20 @@ class UsePlasticity:
 
     def _note(self, changed: dict[str, Any]) -> None:
         if self._live is not None and changed:
-            self.settings_log.append({"t_ms": self._live.t, **_to_json(changed)})
+            when = {"t_ms": self._live.t, "inputs": self.inputs}
+            self.settings_log.append(when | _to_json(changed))
 
     def _start_log(self, live: LiveField) -> None:
         self._live = live
         start = {"gate": self.gate, **asdict(self._rule)}
-        self.settings_log = [{"t_ms": live.t, **_to_json(start)}]
+        self.settings_log = [{"t_ms": live.t, "inputs": self.inputs} | _to_json(start)]
 
     def _make_planned_changes(self, live: LiveField) -> None:
-        while self._planned and self._planned[0]["t_ms"] <= live.t:
-            row = _from_json({k: v for k, v in self._planned.pop(0).items() if k != "t_ms"})
+        while self._planned:
+            t, inputs = self._planned[0]["t_ms"], self._planned[0]["inputs"]
+            if t > live.t or (t == live.t and inputs > self.inputs):
+                return  # not yet, or an input of the same moment came first
+            row = _settings(self._planned.pop(0))
             if "gate" in row:
                 self.gate = row.pop("gate")
             if row:
@@ -182,6 +193,7 @@ class UsePlasticity:
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
         self.since_ms = 0.0
         self.busy_until = -1.0
+        self.inputs = 0
         self._start_log(live)
         self._make_planned_changes(live)
 
@@ -199,6 +211,8 @@ class UsePlasticity:
     def on_input(self, live: LiveField, applied: AppliedInput) -> None:
         until = applied.t_ms + applied.stimulus.span_ms + 1.0 + self.rule.input_tail_ms
         self.busy_until = max(self.busy_until, until)
+        self.inputs += 1
+        self._make_planned_changes(live)
 
     def after_step(self, live: LiveField, spikes: Spikes) -> None:
         on = self.gate == "on"
@@ -278,6 +292,7 @@ class UsePlasticity:
             "w0": list(self.w0),
             "use": list(self.use),
             "since_ms": self.since_ms,
+            "inputs": self.inputs,
             "busy_until": self.busy_until,
             "last": sorted([u, t] for u, t in self.last.items()),
             "settings_log": [dict(row) for row in self.settings_log],
@@ -295,6 +310,7 @@ class UsePlasticity:
         self.use = [float(u) for u in value["use"]]
         self._index(live)
         self.since_ms = float(value["since_ms"])
+        self.inputs = int(value.get("inputs", 0))
         self.busy_until = float(value["busy_until"])
         self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
         self._start_log(live)  # snapshots from before the log: known only from here on

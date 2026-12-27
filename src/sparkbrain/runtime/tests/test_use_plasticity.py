@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 from types import ModuleType
 
@@ -202,6 +203,34 @@ def test_snapshot_keeps_forget_and_replay_makes_the_same_switches() -> None:
     assert [row["t_ms"] for row in c_mech.settings_log] == [0, 130, 220, 220, 290, 290, 460]
 
 
+def test_replay_keeps_the_order_of_a_switch_and_an_input_at_the_same_time() -> None:
+    def life(switch_first: bool) -> tuple[LiveField, UsePlasticity]:
+        mech = UsePlasticity()
+        live = LiveField(noise_seed=4, mechanisms=[mech])
+        live.run(100)
+        if not switch_first:
+            live.inject(stroke("forward"))
+        mech.rule = replace(mech.rule, input_tail_ms=1000.0)  # used when an input arrives
+        if switch_first:
+            live.inject(stroke("forward"))
+        live.run(400)
+        return live, mech
+
+    hashes = set()
+    for switch_first in (True, False):
+        live, mech = life(switch_first)
+        again = replay(
+            live.physics,
+            live.input_log,
+            live.t,
+            noise_seed=4,
+            mechanisms=[UsePlasticity.from_settings(mech.settings_log)],
+        )
+        assert again.field.state_hash() == live.field.state_hash()
+        hashes.add(live.field.state_hash())
+    assert len(hashes) == 2
+
+
 def test_a_replay_can_itself_be_saved_and_continued() -> None:
     a_mech = UsePlasticity()
     a = LiveField(noise_seed=4, mechanisms=[a_mech])
@@ -222,7 +251,7 @@ def test_snapshots_from_before_the_forget_setting_still_load() -> None:
     a.run(230)
     snap = json.loads(json.dumps(a.state_dict()))
     old = snap["mechanisms"]["use_dependent"]
-    del old["rule"]["forget"], old["settings_log"], old["planned"]
+    del old["rule"]["forget"], old["settings_log"], old["planned"], old["inputs"]
     mech = UsePlasticity()
     b = LiveField.from_state_dict(snap, mechanisms=[mech])
     assert mech.forget == 1.0

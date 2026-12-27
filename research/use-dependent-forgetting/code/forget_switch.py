@@ -11,6 +11,9 @@ the start) and the mean weight to results/forget_switch/result.json. Under a min
 from __future__ import annotations
 
 import json
+import math
+import subprocess
+from dataclasses import asdict
 from multiprocessing import Pool
 
 from life import ROOT  # sets the import path
@@ -48,7 +51,19 @@ def main() -> None:
         rows = pool.map(run, [(a, s) for a in ARMS for s in SEEDS])
     out = ROOT / "research/use-dependent-forgetting/results/forget_switch"
     out.mkdir(parents=True, exist_ok=True)
-    record = {"until_s": [30, 60, 90, 120, 150, 180], "switched_at_s": 90, "rows": rows}
+    git = ["git", "rev-parse", "--short", "HEAD"]
+    head = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    record = {
+        "command": "python research/use-dependent-forgetting/code/forget_switch.py",
+        "commit": head or "unknown",
+        "seeds": list(SEEDS),
+        "physics": asdict(FieldPhysics()),
+        "rule": {k: str(v) if v == math.inf else v for k, v in asdict(UseRule(idle=0.03)).items()},
+        "forget_before_after": ARMS,  # tau_ms = 5000 / forget
+        "until_s": [30, 60, 90, 120, 150, 180],
+        "switched_at_s": 90,
+        "rows": rows,
+    }
     (out / "result.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
     for arm in ARMS:
         got = [r for r in rows if r["arm"] == arm]
