@@ -12,6 +12,7 @@ import math
 import os
 import subprocess
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -48,9 +49,38 @@ def _i(a: Any) -> Any:
     return np.ascontiguousarray(a, dtype=np.int32).ctypes.data_as(ct.c_void_p)
 
 
+@lru_cache(maxsize=4)
+def _drawn(noise_seed: int, n: int, prob: float, total_ms: int) -> tuple[list[int], Any, Any]:
+    """The same kicks LiveField.step would draw."""
+    rng = np.random.default_rng(noise_seed)
+    ptr, units, times = [0], [], []
+    for ms in range(total_ms):
+        kicks = np.nonzero(rng.random(n) < prob)[0]
+        for u, frac in zip(kicks, rng.random(len(kicks)), strict=True):
+            units.append(int(u))
+            times.append(ms + float(frac))
+        ptr.append(len(units))
+    return ptr, np.array(units, dtype=np.int32), np.array(times)
+
+
+def draw_kicks(noise_seed: int, n: int, prob: float, total_ms: int) -> tuple[Any, Any, Any]:
+    """Drawing takes longer than running the field, and lives of one seed share the draw:
+    draw up to the next 20 s, remember it, and hand out the first ``total_ms``."""
+    ptr, units, times = _drawn(noise_seed, n, prob, -(-total_ms // 20_000) * 20_000)
+    last = ptr[total_ms]
+    return ptr[: total_ms + 1], units[:last], times[:last]
+
+
 class FastLive:
-    def __init__(self, physics: FieldPhysics, noise_seed: int, mech: Any, total_ms: int) -> None:
-        live = LiveField(physics, noise_seed=noise_seed)
+    def __init__(
+        self,
+        physics: FieldPhysics,
+        noise_seed: int,
+        mech: Any,
+        total_ms: int,
+        topology_seed: int = 41,
+    ) -> None:
+        live = LiveField(physics, noise_seed=noise_seed, topology_seed=topology_seed)
         fld = live.field
         p = physics
         n = p.n_units
@@ -64,16 +94,7 @@ class FastLive:
             rows = [index[e.source_id, e.target_id] for e in fld.incoming[u]]
             in_idx += [i for i in rows if exc[i]]
             in_ptr.append(len(in_idx))
-        # the same kicks LiveField.step would draw
-        rng = live.noise_rng
-        prob = p.noise_rate_hz / 1000.0
-        ptr, units, times = [0], [], []
-        for ms in range(total_ms):
-            kicks = np.nonzero(rng.random(n) < prob)[0]
-            for u, frac in zip(kicks, rng.random(len(kicks)), strict=True):
-                units.append(int(u))
-                times.append(ms + float(frac))
-            ptr.append(len(units))
+        ptr, units, times = draw_kicks(noise_seed, n, p.noise_rate_hz / 1000.0, total_ms)
         kind, gate, rule = 0, 0, [0.0] * 8
         if isinstance(mech, CoFiringPlasticity):
             r = mech.rule
