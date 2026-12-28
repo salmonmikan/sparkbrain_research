@@ -1,0 +1,82 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "surprise-birth",
+ "agent": "claude-duet",
+ "command": "python research/surprise-birth/code/exp2.py --out research/surprise-birth/results/exp2_long_60min --part long --seeds 2300 2308 --rule slow --topology 41 --minutes 60 --arms own never",
+ "commit": "99731586",
+ "seeds": [
+  2300,
+  2301,
+  2302,
+  2303,
+  2304,
+  2305,
+  2306,
+  2307
+ ],
+ "config": {
+  "arms": [
+   "own",
+   "never"
+  ],
+  "rule": "slow",
+  "topology": 41,
+  "minutes": 60,
+  "birth": {
+   "when": "surprise",
+   "line": 0.5,
+   "at": [],
+   "wire": "before",
+   "few": 3,
+   "threshold": 0.8,
+   "reach": 1.4,
+   "fade": 4.0,
+   "push": 3.0,
+   "homeo": false,
+   "apart": true,
+   "keep": "hit",
+   "wait": 100,
+   "known": 0.4,
+   "twin": false,
+   "same": "all",
+   "once": false,
+   "owe": false,
+   "die": 0.1
+  },
+  "runaway_hz": 50.0
+ },
+ "metrics": {
+  "old__own": 0.875,
+  "last__own": 0.7083,
+  "alive_10to15__own": 15.6,
+  "alive_last5__own": 20.1167,
+  "alive_most__own": 23.0,
+  "births__own": 115.375,
+  "hz__own": 4.8023,
+  "max_hz__own": 21.175,
+  "to_own__own": 0.9396,
+  "to_other__own": 0.1248,
+  "per_coming__own": 1.2865,
+  "retuned-as_is__own": 0.0,
+  "old_alive__own": 3.25,
+  "alive_ever_most__own": 25.0,
+  "hz_ever_most__own": 24.66,
+  "old__never": 0.5,
+  "last__never": 0.4375,
+  "alive_10to15__never": 0.0,
+  "alive_last5__never": 0.0,
+  "alive_most__never": 0.0,
+  "births__never": 0.0,
+  "hz__never": 4.7928,
+  "max_hz__never": 21.175,
+  "alive_ever_most__never": 0.0,
+  "hz_ever_most__never": 24.66,
+  "old__own-never": 0.375,
+  "last__own-never": 0.2708,
+  "hz__own-never": 0.0095
+ },
+ "raw": [
+  "research/surprise-birth/results/exp2_long_60min/raw.jsonl.gz"
+ ],
+ "created": "2026-12-29T00:26:00+09:00"
+}
