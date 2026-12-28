@@ -41,6 +41,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "sparkbrain.lab" = ["static/*.html", "static/*.css", "static/*.js"]
+"sparkbrain.runtime" = ["static/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
