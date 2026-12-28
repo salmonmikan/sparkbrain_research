@@ -144,6 +144,7 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         {"do": "set", "name": "idle", "value": 1},
         {"do": "poke", "receptors": [3, 4, 5]},
         {"do": "set", "name": "forget", "value": 0.25},
+        {"do": "set", "name": "count", "value": "input"},
         {"do": "stroke", "direction": "backward"},
         {"do": "set", "name": "gate", "value": "off"},
     ]
@@ -152,11 +153,16 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         status, text = _ask(view, order)
         assert status == 200, text
         _wait(lambda t=before: live.t > t + 150)
-    assert json.loads(text)["settings"] == {"gate": "off", "idle": 1.0, "forget": 0.25}
+    assert json.loads(text)["settings"] == {
+        "gate": "off",
+        "idle": 1.0,
+        "forget": 0.25,
+        "count": "input",
+    }
     assert _ask(view, {"do": "pause"})[0] == 200
     now = view.loop.snapshot()
     log = now["mechanisms"]["use_dependent"]["settings_log"]
-    assert len(live.input_log) == 3 and len(log) == 5
+    assert len(live.input_log) == 3 and len(log) == 6
     again = replay(
         live.physics,
         live.input_log,
@@ -224,6 +230,7 @@ def test_pause_go_and_speed(view: ViewServer) -> None:
         {"do": "set", "name": "rule", "value": 1},
         {"do": "set", "name": "idle", "value": 2},
         {"do": "set", "name": "forget", "value": -1},
+        {"do": "set", "name": "count", "value": "some"},
         {"do": "speed", "value": 0},
         {"do": "speed", "value": None},
         {"do": "poke", "receptors": [1] * 5000},

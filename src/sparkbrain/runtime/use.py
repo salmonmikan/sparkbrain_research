@@ -33,6 +33,16 @@ connections of a rarely touched place then stay as strong as those of an often t
 50 ms, so a new speed counts from the next of these steps. Slowing it down does not bring
 back what is already forgotten: a field that has thinned out stays quiet (observed for 90 s).
 
+``count`` says which firing together goes into ``use``, the record that makes a connection
+hard to forget. "all" (default): all of it, as described above. "input": only what happens
+while input is arriving; what the field does by itself still makes weights grow (``idle``
+times as much) but earns no staying power. This keeps connections of an often touched place
+stronger than those of a rarely touched one, also minutes later (C030, C035 of the theme),
+but not on its own: with the other settings at their defaults the field's own firing drops
+to about 40 % of a field that does not learn (C029). The experiments paired it with
+``idle=0.01, forget=0.25`` (about 80 %). ``mech.count = "input"`` switches it while the
+field runs; use earned before the switch is kept.
+
 Every change of a setting is kept in ``settings_log`` with its field time and the number of
 inputs that had come by then (which of the two came first at the same time can matter).
 Together with the field's ``input_log`` it rebuilds a run in which settings were switched:
@@ -69,12 +79,15 @@ class UseRule:
     idle: float = 0.03
     input_tail_ms: float = 50.0
     forget: float = 1.0
+    count: str = "all"
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.idle <= 1.0:
             raise ValueError("idle must be between 0 and 1")
         if not 0.0 <= self.forget < math.inf:
             raise ValueError("forget must be 0 or more (1 = default speed, 0.25 = 4x slower)")
+        if self.count not in ("all", "input"):
+            raise ValueError("count must be 'all' or 'input'")
 
 
 def _to_json(settings: dict[str, Any]) -> dict[str, Any]:
@@ -176,6 +189,16 @@ class UsePlasticity:
     def forget(self, value: float) -> None:
         self.rule = replace(self.rule, forget=float(value))
 
+    @property
+    def count(self) -> str:
+        """Which use makes a connection last: "all", or only that during "input"; can be
+        set while running."""
+        return self.rule.count
+
+    @count.setter
+    def count(self, value: str) -> None:
+        self.rule = replace(self.rule, count=value)
+
     # -- Mechanism ---------------------------------------------------------
 
     def attach(self, live: LiveField) -> None:
@@ -216,10 +239,12 @@ class UsePlasticity:
 
     def after_step(self, live: LiveField, spikes: Spikes) -> None:
         on = self.gate == "on"
-        much = 1.0 if live.t <= self.busy_until else self.rule.idle
+        busy = live.t <= self.busy_until
+        much = 1.0 if busy else self.rule.idle
+        used = much if busy or self.rule.count == "all" else 0.0
         for t_ms, unit in sorted(spikes):
             if on:
-                self._co_fire(t_ms, unit, much)
+                self._co_fire(t_ms, unit, much, used)
             self.last[unit] = t_ms
         if on:
             self.since_ms += 1.0
@@ -229,7 +254,7 @@ class UsePlasticity:
         if self._planned:
             self._make_planned_changes(live)
 
-    def _co_fire(self, t_ms: float, unit: int, much: float) -> None:
+    def _co_fire(self, t_ms: float, unit: int, much: float, used: float) -> None:
         r = self.rule
         rows = self.incoming[unit]
         changed = False
@@ -240,7 +265,7 @@ class UsePlasticity:
                 continue
             w0 = self.w0[i]
             e.weight = min(e.weight + much * r.eta * w0, max(r.cap * w0, e.weight))
-            self.use[i] += much
+            self.use[i] += used
             changed = True
         if changed:
             self._keep_budget(rows, self.budget[unit])

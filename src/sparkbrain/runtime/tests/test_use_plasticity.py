@@ -58,6 +58,59 @@ def test_same_as_the_experiments_rule(idle: float) -> None:
     assert sum(b.mechanisms[0].use) > 0
 
 
+@pytest.mark.parametrize(("idle", "forget"), [(0.03, 1.0), (0.01, 0.25)])
+def test_counting_only_use_during_input_is_the_experiments_rule(idle: float, forget: float) -> None:
+    ref = _research_rule()
+    old = ref.UseRule(idle=idle, tau_ms=5000.0 / forget, idle_use=0.0)
+    a = LiveField(noise_seed=6, mechanisms=[ref.UsePlasticity(old)])
+    new = UseRule(idle=idle, forget=forget, count="input")
+    b = LiveField(noise_seed=6, mechanisms=[UsePlasticity(new)])
+    _life(a)
+    _life(b)
+    assert a.field.state_hash() == b.field.state_hash()
+    assert a.mechanisms[0].use == b.mechanisms[0].use
+    assert sum(b.mechanisms[0].use) > 0
+
+
+def test_count_all_is_the_default() -> None:
+    def run(rule: UseRule | None) -> str:
+        live = LiveField(noise_seed=6, mechanisms=[UsePlasticity(rule)])
+        _life(live)
+        return live.field.state_hash()
+
+    assert UseRule().count == "all"
+    assert run(None) == run(UseRule(count="all")) != run(UseRule(count="input"))
+
+
+def test_count_can_be_switched_while_running() -> None:
+    mech = UsePlasticity(UseRule(count="input"))
+    live = LiveField(noise_seed=2, mechanisms=[mech])
+    live.run(400)
+    assert sum(mech.use) == 0  # no input yet: weights move, but nothing earns staying power
+    assert mech.weights().tolist() != mech.w0
+    live.inject(stroke("forward"))
+    live.run(200)
+    during = sum(mech.use)
+    assert during == int(during) > 0  # whole co-firings only, no idle share
+    live.run(400)
+    settled = sum(mech.use)
+    live.run(200)
+    assert sum(mech.use) == settled >= during
+    mech.count = "all"
+    live.run(600)  # long enough for the field's own firing, which comes and goes
+    more = sum(mech.use)
+    assert more > settled
+    mech.count = "input"
+    before = live.total_spikes
+    live.run(600)
+    assert live.total_spikes > before
+    assert sum(mech.use) == more  # what was earned before the switch is kept
+    for bad in ("none", "", None, 1):
+        with pytest.raises(ValueError):
+            mech.count = bad  # type: ignore[assignment]
+    assert mech.count == "input"
+
+
 def test_learning_is_weaker_not_stopped_while_no_input_arrives() -> None:
     def gained(idle: float) -> float:
         mech = UsePlasticity(UseRule(idle=idle, hold=0.0, tau_ms=float("inf"), eta=0.0))
@@ -203,6 +256,30 @@ def test_snapshot_keeps_forget_and_replay_makes_the_same_switches() -> None:
     assert [row["t_ms"] for row in c_mech.settings_log] == [0, 130, 220, 220, 290, 290, 460]
 
 
+def test_snapshot_and_replay_keep_what_counts_as_use() -> None:
+    a_mech = UsePlasticity(UseRule(count="input"))
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    a.inject(stroke("forward"))
+    a.run(250)
+    a_mech.count = "all"
+    a.run(150)
+    a_mech.count = "input"
+    a.run(50)
+    snap = json.loads(json.dumps(a.state_dict()))
+    b_mech = UsePlasticity()
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])
+    assert b_mech.count == "input" and b_mech.settings_log == a_mech.settings_log
+    for live in (a, b):
+        live.inject(poke([2, 3]))
+        live.run(250)
+    assert a.field.state_hash() == b.field.state_hash() and a_mech.use == b_mech.use
+
+    c_mech = UsePlasticity.from_settings(json.loads(json.dumps(a_mech.settings_log)))
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash() and c_mech.use == a_mech.use
+    assert [row["count"] for row in c_mech.settings_log] == ["input", "all", "input"]
+
+
 def test_replay_keeps_the_order_of_a_switch_and_an_input_at_the_same_time() -> None:
     def life(switch_first: bool) -> tuple[LiveField, UsePlasticity]:
         mech = UsePlasticity()
@@ -260,6 +337,54 @@ def test_snapshots_from_before_the_forget_setting_still_load() -> None:
     assert a.field.state_hash() == b.field.state_hash()
     with pytest.raises(ValueError):  # what was switched before the snapshot is not known
         UsePlasticity.from_settings(mech.settings_log)
+
+
+def test_snapshots_and_logs_from_before_the_count_setting_still_work() -> None:
+    a_mech = UsePlasticity()
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    a.inject(stroke("forward"))
+    a.run(230)
+    snap = json.loads(json.dumps(a.state_dict()))
+    old = snap["mechanisms"]["use_dependent"]
+    del old["rule"]["count"], old["settings_log"][0]["count"]
+    b_mech = UsePlasticity(UseRule(count="input"))  # the snapshot decides
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])
+    assert b_mech.count == "all"
+    a.run(200)
+    b.run(200)
+    assert a.field.state_hash() == b.field.state_hash()
+    c_mech = UsePlasticity.from_settings(old["settings_log"])
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash()
+
+
+def test_command_line_count(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    first, second = tmp_path / "a.json", tmp_path / "b.json"
+
+    def run(typed: str, *args: str) -> str:
+        monkeypatch.setattr(sys, "stdin", io.StringIO(typed))
+        full = ["--speed", "0", "--learn", "use", "--report-every", "0", *args]
+        assert main(full) == 0
+        return capsys.readouterr().out
+
+    def kept(path: Path) -> dict:
+        return json.loads(path.read_text(encoding="utf-8"))["mechanisms"]["use_dependent"]
+
+    start = ("--count", "input", "--idle", "0.01", "--forget", "0.25")
+    out = run(f"f\ncount all\ncount some\ncount input\nsave {first}\nq\n", *start)
+    assert "count = all" in out and "? count must be" in out and "count = input" in out
+    rule = kept(first)["rule"]
+    assert (rule["count"], rule["idle"], rule["forget"]) == ("input", 0.01, 0.25)
+    assert [r["count"] for r in kept(first)["settings_log"]] == ["input", "all", "input"]
+    run(f"save {second}\nq\n", "--load", str(first))
+    assert kept(second)["rule"] == rule  # kept without saying it again
+    run(f"save {second}\nq\n", "--load", str(first), "--count", "all")
+    assert kept(second)["rule"] == rule | {"count": "all"}
+    for bad in (["--count", "input"], ["--learn", "use", "--count", "some"]):
+        with pytest.raises(SystemExit):
+            main(bad)
 
 
 def test_command_line_forget_save_load_and_log(

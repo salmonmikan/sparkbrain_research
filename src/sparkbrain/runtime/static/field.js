@@ -357,11 +357,12 @@ function showLive() {
     speed = s.speed ?? measured;
     if (playing === s.paused) setPlaying(!s.paused);
     choices("speed", s.speed === null ? [...SPEEDS, [null, "全速"]] : with_(SPEEDS, s.speed), s.speed, value => value && order({ do: "speed", value }));
-    const { gate, idle, forget } = s.settings;
+    const { gate, idle, forget, count } = s.settings;
     choices("gate", (tape?.geometry.gates || []).map(v => [v, GATE[v] || v]), gate, set("gate"));
-    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined;
+    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined;
     if (idle !== undefined) choices("idle", with_([[0, "0"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
     if (forget !== undefined) choices("forget", with_([[0, "0（忘れない）"], [0.25, "0.25"], [0.5, "0.5"], [1, "1"], [2, "2"]], forget), forget, set("forget"));
+    if (count !== undefined) choices("count", [["all", "いつも"], ["input", "入力中だけ"]], count, set("count"));
     if (s.reason.startsWith("error")) say(`止まりました: ${s.reason}`);
     else if (s.reason === "runaway") say("発火が増えすぎたので止めました");
     else if (s.lag_ms > 500 * Math.max(1, speed)) say("計算が追いつかず、実時間より遅れています");
