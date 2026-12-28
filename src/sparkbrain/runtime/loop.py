@@ -13,8 +13,8 @@ Field time is the time that counts: every result is in field ms, and an input is
 at the start of the next 1 ms step after it arrives (the applied field time is written to
 ``live.input_log``, so the run can be replayed exactly with ``replay``). ``speed`` only
 paces the loop against the wall clock: ``1.0`` is real time, ``None`` runs as fast as the
-CPU allows. If the CPU cannot keep up, the loop runs as fast as it can and ``lag_ms``
-grows; it does not skip field time.
+CPU allows, and it can be set while the loop runs. If the CPU cannot keep up, the loop runs
+as fast as it can and ``lag_ms`` grows; it does not skip field time.
 
 A guard pauses the loop when the field runs away (mean population rate over the last
 ``runaway_ms`` above ``runaway_rate_hz``), so an unattended run does not burn the CPU on a
@@ -176,8 +176,13 @@ class LiveLoop:
     def _run(self) -> None:
         wall0 = time.monotonic()
         field0 = self.live.t
+        pace = self.speed
         try:
             while not self._stop.is_set():
+                if self.speed != pace:  # a new speed counts from here, not from the start
+                    pace = self.speed
+                    wall0 = time.monotonic()
+                    field0 = self.live.t
                 with self._lock:
                     paused = self._paused
                 if paused:
@@ -187,13 +192,13 @@ class LiveLoop:
                     wall0 = time.monotonic()
                     field0 = self.live.t
                     continue
-                if self.speed is not None:
+                if pace is not None:
                     # wait until the wall clock has caught up with field time. An input
                     # wakes the wait early; the deadline is checked again, so inputs
                     # cannot speed the field up (#230 review).
-                    target_wall = (self.live.t - field0) / self.speed / 1000.0
+                    target_wall = (self.live.t - field0) / pace / 1000.0
                     ahead = target_wall - (time.monotonic() - wall0)
-                    self._lag_ms = max(0.0, -ahead * 1000.0 * self.speed)
+                    self._lag_ms = max(0.0, -ahead * 1000.0 * pace)
                     if ahead > 0:
                         self._wake.wait(ahead)
                         self._wake.clear()

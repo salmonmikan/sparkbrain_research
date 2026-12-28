@@ -1,0 +1,45 @@
+/* An excitable dish: brick-red at rest, pale blue where it fires (as in the BZ reaction). */
+:root{color-scheme:dark;--dish:#6f2015;--deep:#571609;--line:#a34d3b;--ink:#ffeee4;--soft:#eec3b0;--wave:#bfe4ff;--grown:#ffe3b0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--dish);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;overflow-x:clip}
+main{height:100vh;height:100dvh;min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding:8px 16px 0}
+h1{font-size:18px;line-height:1.4;margin:0;font-weight:600}
+#state{margin:0;margin-left:auto;font-size:14px;color:var(--soft)}
+#state:empty{display:none}
+label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px;max-width:100%}
+select,button{font:inherit;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:6px;min-height:44px}
+select{padding:0 10px;max-width:100%}
+button{padding:0 14px;cursor:pointer}
+button:active{background:var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,#seek:focus-visible{outline:3px solid var(--wave);outline-offset:2px}
+#stage{position:relative;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+#skin{position:absolute;touch-action:none;cursor:crosshair}
+#time{padding:0 16px}
+#now{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+#clock{min-width:5.5em}
+#rate{color:var(--wave)}
+#left{color:var(--grown)}
+#graph{position:relative;height:52px}
+#past{position:absolute;inset:0;width:100%;height:100%}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#graph:focus-within{outline:3px solid var(--wave);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 16px max(12px,env(safe-area-inset-bottom))}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+legend{float:left;padding:0 4px 0 0;font-size:14px;color:var(--soft)}
+#speed button{padding:0 11px}
+aside{background:var(--deep);padding:28px 16px 48px}
+aside section{max-width:640px;margin:0 auto 32px}
+aside h2{font-size:18px;margin:0 0 8px;font-weight:600}
+aside p{margin:0 0 12px}
+aside fieldset{margin:0 0 18px}
+aside legend{width:100%}
+aside button{background:var(--dish)}
+@media(min-width:900px){
+  nav,#time,header{padding-left:32px;padding-right:32px}
+  #speed{margin-left:auto}
+}
