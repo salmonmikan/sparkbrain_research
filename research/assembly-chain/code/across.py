@@ -57,7 +57,8 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "assembly-chain",
         "agent": "claude-duet",
-        "command": "python research/assembly-chain/code/across.py --out research/assembly-chain/results/exp1/across",
+        "command": "python research/assembly-chain/code/across.py "
+        "--out research/assembly-chain/results/exp1/across",
         "commit": commit or "unknown",
         "seeds": list(range(300, 348)) + list(range(400, 448)),
         "config": {"wirings": [41, *range(42, 49)], "table_columns": "41 (both blocks), 42..48"},
