@@ -135,7 +135,7 @@ def across(root: Path) -> tuple[dict[str, Any], list[Path]]:
         all_run = [r for r in rows if r["inhibition"] == x]
         used = [r for r in all_run if r["usable"]]
         got: dict[str, Any] = {"run": len(all_run), "usable": len(used)}
-        if x in (NOW, *WEAKER):
+        if x in (NOW, *WEAKER) and len(used) >= WIRINGS:  # the plan: fewer, no verdict
             got |= at_strength(used, now)
         else:
             got["burst_rest"] = round(float(np.mean([r["burst_rest"] for r in all_run])), 4)

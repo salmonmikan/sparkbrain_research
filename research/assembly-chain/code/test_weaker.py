@@ -1,5 +1,6 @@
 """The statistics of weaker.py, where the answer is known."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -72,3 +73,14 @@ def test_calm_leaves_out_the_trials_with_a_burst():
         raw, {"place_assembly": {"L": 0, "M": 1, "R": 2}}, burst.reshape(*shape[:2], -1)
     )
     assert got["calm"][0] == 0 and got["burst_taught"] == 0.25
+
+
+def test_no_verdict_with_too_few_wirings(tmp_path: Path) -> None:
+    row = {"inhibition": 2.0, "burst_rest": 0.5, "held_200ms_hz": 20.0, "runaway_lives": 0}
+    for i in range(weaker.WIRINGS):
+        d = tmp_path / "inh2" / f"topology{i}"
+        d.mkdir(parents=True)
+        (d / "summary.json").write_text(json.dumps(row | {"topology": i, "usable": i > 0}))
+    got = weaker.across(tmp_path)[0]["inh2"]
+    assert (got["run"], got["usable"]) == (weaker.WIRINGS, weaker.WIRINGS - 1)
+    assert "verdict" not in got
