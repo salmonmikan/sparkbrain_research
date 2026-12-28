@@ -1,0 +1,103 @@
+{
+ "guess": 0.9349,
+ "rightward": 0.1272,
+ "leftward": -0.1662,
+ "others_before": 0.4635,
+ "others_none_before": 2.5686,
+ "others_taught": 0.413,
+ "others_none_taught": 2.3898,
+ "mid_taught_side": 0.0622,
+ "mid_other_side": 0.0268,
+ "guess_lowest": 0.7188,
+ "fewer_others_taught": 1,
+ "per_wiring": {
+  "51": {
+   "guess": 0.9062,
+   "rightward": 0.0176,
+   "leftward": 0.0014,
+   "others_before": 0.0241,
+   "others_none_before": 4.6885,
+   "others_taught": -0.1056,
+   "others_none_taught": 3.7203,
+   "mid_taught_side": -0.0198,
+   "mid_other_side": -0.0604
+  },
+  "52": {
+   "guess": 0.9896,
+   "rightward": 0.0658,
+   "leftward": -0.0902,
+   "others_before": 0.8633,
+   "others_none_before": 1.7917,
+   "others_taught": 0.4411,
+   "others_none_taught": 1.7318,
+   "mid_taught_side": -0.0,
+   "mid_other_side": 0.0005
+  },
+  "53": {
+   "guess": 1.0,
+   "rightward": 0.1443,
+   "leftward": -0.12,
+   "others_before": 0.9303,
+   "others_none_before": 1.6,
+   "others_taught": 0.7324,
+   "others_none_taught": 1.3479,
+   "mid_taught_side": 0.0141,
+   "mid_other_side": -0.0135
+  },
+  "54": {
+   "guess": 0.7188,
+   "rightward": 0.0,
+   "leftward": -0.1182,
+   "others_before": -0.0472,
+   "others_none_before": 2.2615,
+   "others_taught": 0.0791,
+   "others_none_taught": 2.5734,
+   "mid_taught_side": 0.0844,
+   "mid_other_side": 0.0557
+  },
+  "55": {
+   "guess": 0.9167,
+   "rightward": 0.0484,
+   "leftward": -0.2089,
+   "others_before": 0.3654,
+   "others_none_before": 2.5078,
+   "others_taught": 0.0339,
+   "others_none_taught": 2.4026,
+   "mid_taught_side": 0.1182,
+   "mid_other_side": 0.0359
+  },
+  "56": {
+   "guess": 0.9896,
+   "rightward": 0.3788,
+   "leftward": -0.3746,
+   "others_before": 1.0817,
+   "others_none_before": 2.2167,
+   "others_taught": 0.6307,
+   "others_none_taught": 2.301,
+   "mid_taught_side": 0.1443,
+   "mid_other_side": 0.0719
+  },
+  "57": {
+   "guess": 0.9896,
+   "rightward": 0.1691,
+   "leftward": -0.2019,
+   "others_before": 0.5252,
+   "others_none_before": 2.6813,
+   "others_taught": 0.9155,
+   "others_none_taught": 2.4609,
+   "mid_taught_side": -0.0078,
+   "mid_other_side": -0.0
+  },
+  "58": {
+   "guess": 0.9688,
+   "rightward": 0.1936,
+   "leftward": -0.2177,
+   "others_before": -0.0345,
+   "others_none_before": 2.801,
+   "others_taught": 0.5769,
+   "others_none_taught": 2.5807,
+   "mid_taught_side": 0.1646,
+   "mid_other_side": 0.1245
+  }
+ }
+}
