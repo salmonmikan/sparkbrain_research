@@ -1,0 +1,278 @@
+{
+ "assemblies": 11,
+ "place_assembly": {
+  "L": 7,
+  "M": 2,
+  "R": 8
+ },
+ "place_clear": {
+  "L": 0.7708,
+  "M": 0.6375,
+  "R": 0.7875
+ },
+ "usable": true,
+ "rate_hz": {
+  "before": 5.804,
+  "LMR": 6.083,
+  "RML": 6.361,
+  "shuffled": 6.031,
+  "skipLR": 5.639,
+  "skipRL": 5.561
+ },
+ "relay": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_reverse": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_minus_reverse": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_shuffled": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_minus_shuffled": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_skip": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_minus_skip": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_before": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "relay_minus_before": [
+  -0.001,
+  -0.0031,
+  0.0
+ ],
+ "relay_LR": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_RL": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach": [
+  0.0177,
+  -0.0354,
+  0.0719
+ ],
+ "reach_reverse": [
+  -0.049,
+  -0.0677,
+  -0.0312
+ ],
+ "reach_minus_reverse": [
+  0.0667,
+  0.0115,
+  0.1219
+ ],
+ "reach_shuffled": [
+  -0.0458,
+  -0.0656,
+  -0.026
+ ],
+ "reach_minus_shuffled": [
+  0.0635,
+  0.0167,
+  0.1104
+ ],
+ "reach_skip": [
+  -0.0333,
+  -0.0531,
+  -0.0146
+ ],
+ "reach_minus_skip": [
+  0.051,
+  0.001,
+  0.1031
+ ],
+ "reach_before": [
+  -0.0354,
+  -0.0646,
+  -0.0093
+ ],
+ "reach_minus_before": [
+  0.0531,
+  -0.0052,
+  0.1104
+ ],
+ "reach_LR": [
+  0.0979,
+  -0.0042,
+  0.2021
+ ],
+ "reach_RL": [
+  -0.0625,
+  -0.0917,
+  -0.0354
+ ],
+ "step1": [
+  0.0406,
+  0.0125,
+  0.0719
+ ],
+ "step1_reverse": [
+  -0.0281,
+  -0.0448,
+  -0.0104
+ ],
+ "step1_minus_reverse": [
+  0.0688,
+  0.0302,
+  0.1073
+ ],
+ "step1_shuffled": [
+  -0.0135,
+  -0.0375,
+  0.0062
+ ],
+ "step1_minus_shuffled": [
+  0.0542,
+  0.0188,
+  0.0927
+ ],
+ "step1_skip": [
+  -0.05,
+  -0.0667,
+  -0.0344
+ ],
+ "step1_minus_skip": [
+  0.0906,
+  0.0552,
+  0.125
+ ],
+ "step1_before": [
+  -0.0021,
+  -0.0281,
+  0.0229
+ ],
+ "step1_minus_before": [
+  0.0427,
+  0.001,
+  0.0854
+ ],
+ "step1_LR": [
+  -0.0333,
+  -0.0479,
+  -0.0187
+ ],
+ "step1_RL": [
+  0.1146,
+  0.0563,
+  0.1792
+ ],
+ "step2": [
+  -0.1125,
+  -0.1375,
+  -0.0885
+ ],
+ "step2_reverse": [
+  -0.1,
+  -0.1229,
+  -0.0781
+ ],
+ "step2_minus_reverse": [
+  -0.0125,
+  -0.0396,
+  0.0125
+ ],
+ "step2_shuffled": [
+  -0.1198,
+  -0.1417,
+  -0.0979
+ ],
+ "step2_minus_shuffled": [
+  0.0073,
+  -0.0177,
+  0.0302
+ ],
+ "step2_skip": [
+  -0.0615,
+  -0.076,
+  -0.0458
+ ],
+ "step2_minus_skip": [
+  -0.051,
+  -0.0833,
+  -0.0219
+ ],
+ "step2_before": [
+  -0.1365,
+  -0.1615,
+  -0.1104
+ ],
+ "step2_minus_before": [
+  0.024,
+  -0.0094,
+  0.0583
+ ],
+ "step2_LR": [
+  -0.15,
+  -0.1854,
+  -0.1187
+ ],
+ "step2_RL": [
+  -0.075,
+  -0.1,
+  -0.05
+ ],
+ "relay_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_null": 0.0016,
+ "relay_null_max": 0.0031,
+ "verdict": {
+  "relay": false,
+  "middle": false,
+  "step1": true,
+  "step2": false
+ },
+ "inhibition": 3.0,
+ "split_half": 1.0,
+ "burst_rest": 0.0764,
+ "burst_quiet": 0.0007,
+ "runaway_lives": 0,
+ "held_200ms_hz": 28.12,
+ "burst_taught": 0.0042,
+ "calm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "calm_minus_reverse": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "calm_minus_shuffled": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "topology": 81
+}

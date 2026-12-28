@@ -1,9 +1,10 @@
 """After the fact: at which step does the relay of experiment 3 break off?
 
-    python research/assembly-chain/code/relay_where.py --out DIR
+    python research/assembly-chain/code/relay_where.py --out DIR [--root WIRINGS]
 
-Reads the stored raw data of results/exp3 and counts, over the usable wirings, how often each
-step follows once the one before it happened. Not part of the plan; nothing is judged here.
+Reads the stored raw data of results/exp3 (or of WIRINGS, such as results/exp4/inh2) and
+counts, over the usable wirings, how often each step follows once the one before it happened.
+Not part of the plan; nothing is judged here.
 """
 
 from __future__ import annotations
@@ -40,11 +41,12 @@ def shares(x: np.ndarray) -> list[float]:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--root", type=Path, default=EXP3, help="directory of topology*/")
     a = p.parse_args()
     got: dict[str, list[np.ndarray]] = {k: [] for k in ("taught", "reverse", "before")}
     window: list[list[float]] = []
     used = []
-    for d in sorted(EXP3.glob("topology*")):
+    for d in sorted(a.root.glob("topology*")):
         s = json.loads((d / "summary.json").read_text())
         if not s["usable"]:
             continue
@@ -73,13 +75,14 @@ def main() -> None:
     out["quiet_end"] = round(float(quiet_mean[1:].mean()), 4)
     a.out.mkdir(parents=True, exist_ok=True)
     where = relay.order.exp1.shown(a.out)
-    seeds = json.loads((EXP3 / used[0] / "result.json").read_text())["seeds"]
-    raw = [f"research/assembly-chain/results/exp3/{d}/raw.npz" for d in used]
+    seeds = json.loads((a.root / used[0] / "result.json").read_text())["seeds"]
+    raw = [f"{relay.order.exp1.shown(a.root)}/{d}/raw.npz" for d in used]
     order.record(
         a.out,
         out,
         {
-            "command": f"python research/assembly-chain/code/relay_where.py --out {where}",
+            "command": f"python research/assembly-chain/code/relay_where.py --out {where}"
+            + ("" if a.root == EXP3 else f" --root {relay.order.exp1.shown(a.root)}"),
             "seeds": seeds,
             "config": {"wirings": used, "step_ms": relay.STEP_MS},
             "raw": raw,

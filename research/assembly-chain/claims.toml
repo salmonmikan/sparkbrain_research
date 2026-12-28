@@ -345,3 +345,91 @@ value = 0.15
 tolerance = 0.08
 command = "python research/assembly-chain/code/relay.py --out {out} --topology 61"
 result = "research/assembly-chain/results/exp3/topology61/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力を 2 まで弱めても、学んだ順に中を通って反対の端まで連なる線を満たす配線は 16 のうち 4 つで、合格の線（12）に届かない"
+metric = "inh2_relay_wirings"
+value = 4
+tolerance = 0
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 では、学んだ順の中継は逆の順で学んだ場より 13 ポイント多い（98.33% 区間 1.2〜24.8）。配線の平均の話で、連なるのは一部の配線"
+metric = "inh2_relay_minus_reverse"
+value = 0.13
+tolerance = 0.08
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 で、爆発のあった試行を除くと、逆の順との差は 9.5 ポイントに縮み、0 とわずかに区別がつかない（98.33% 区間 −0.1〜19.0）。計画の lean の線には届かない"
+metric = "inh2_calm_minus_reverse"
+value = 0.0946
+tolerance = 0.07
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ配線で、おさえる力を 4 から 2 に弱めると、逆の順との差は 8.5 ポイント広がって見えるが、0 とわずかに区別がつかない（98.33% 区間 −0.03〜17.0）。途切れた原因がおさえる力だとは言い切れない"
+metric = "inh2_gain_relay_minus_reverse"
+value = 0.0848
+tolerance = 0.07
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-29
+statement = "今のおさえる力 4 のままでも、線を満たす配線が 16 のうち 2 つある（実験3の別の 16 配線では 0）"
+metric = "inh4_relay_wirings"
+value = 2
+tolerance = 0
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 で、左から右と右から左の両方が 5% 以上連なる配線は 16 のうち 3 つ。どちらか片方だけでも連なるのは 9 つ"
+metric = "inh2_both_ways_wirings"
+value = 3
+tolerance = 0
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力を 0 にすると、突いた場所ごとの Assembly を見分けられる配線は 16 のうち 1 つしか残らない（学ぶ前の場）"
+metric = "inh0_usable"
+value = 1
+tolerance = 0
+command = "python research/assembly-chain/code/weaker.py --out {out} --across research/assembly-chain/results/exp4"
+result = "research/assembly-chain/results/exp4/across/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-29
+statement = "配線 101 では、おさえる力 2 で、学んだ順の中継が逆の順で学んだ場より 48 ポイント多い。配線 1 つだけの値"
+metric = "relay_minus_reverse"
+value = 0.4854
+tolerance = 0.1
+command = "python research/assembly-chain/code/weaker.py --out {out} --inhibition 2 --topology 101"
+result = "research/assembly-chain/results/exp4/inh2/topology101/result.json"
