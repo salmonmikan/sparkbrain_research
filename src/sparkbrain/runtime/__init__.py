@@ -8,7 +8,8 @@
   that can be switched while running.
 * ``UsePlasticity``  much-used connections stay, unused ones are forgotten; learning is
   weaker (``idle``) while no input arrives, and the speed of forgetting can be set
-  (``forget``), as can which use counts (``count``), all also while running. Off unless
+  (``forget``), as can which use counts (``count``) and whether units that fall quiet get
+  their remaining inputs strengthened (``refill``), all also while running. Off unless
   attached.
 
 Try it: ``python -m sparkbrain.runtime`` (needs NumPy). Nothing here changes the existing

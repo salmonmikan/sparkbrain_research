@@ -145,6 +145,7 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         {"do": "poke", "receptors": [3, 4, 5]},
         {"do": "set", "name": "forget", "value": 0.25},
         {"do": "set", "name": "count", "value": "input"},
+        {"do": "set", "name": "refill", "value": 4},
         {"do": "stroke", "direction": "backward"},
         {"do": "set", "name": "gate", "value": "off"},
     ]
@@ -158,11 +159,12 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         "idle": 1.0,
         "forget": 0.25,
         "count": "input",
+        "refill": 4.0,
     }
     assert _ask(view, {"do": "pause"})[0] == 200
     now = view.loop.snapshot()
     log = now["mechanisms"]["use_dependent"]["settings_log"]
-    assert len(live.input_log) == 3 and len(log) == 6
+    assert len(live.input_log) == 3 and len(log) == 7
     again = replay(
         live.physics,
         live.input_log,
@@ -231,6 +233,7 @@ def test_pause_go_and_speed(view: ViewServer) -> None:
         {"do": "set", "name": "idle", "value": 2},
         {"do": "set", "name": "forget", "value": -1},
         {"do": "set", "name": "count", "value": "some"},
+        {"do": "set", "name": "refill", "value": -1},
         {"do": "speed", "value": 0},
         {"do": "speed", "value": None},
         {"do": "poke", "receptors": [1] * 5000},
@@ -330,6 +333,15 @@ def test_a_recording_holds_what_is_needed_to_make_it_again() -> None:
     )
     assert again.physics == physics and again.total_spikes == run["total_spikes"] > 0
     assert rec.record([], 0.01)["learning"] is None
+
+
+def test_a_recording_can_use_every_setting() -> None:
+    rule = rec._rule("count=input,idle=0.01,forget=0.5,refill=4")
+    assert rule == UseRule(count="input", idle=0.01, forget=0.5, refill=4.0)
+    assert "4回より減ったら強め直す" in rec.title(rule)
+    assert "強め直す" not in rec.title(UseRule())
+    with pytest.raises(ValueError):
+        rec._rule("refill_ms=5")
 
 
 def test_recording_command(tmp_path: Path) -> None:

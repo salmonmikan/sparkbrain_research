@@ -43,6 +43,17 @@ to about 40 % of a field that does not learn (C029). The experiments paired it w
 ``idle=0.01, forget=0.25`` (about 80 %). ``mech.count = "input"`` switches it while the
 field runs; use earned before the switch is kept.
 
+``refill`` keeps the field firing while unused connections fade: a unit that fires less often
+than this many times a second (its own rate over the last ~10 s) gets all the inputs it has
+left multiplied by the same factor, step by step, until their total is back at its starting
+total. The ratios between its inputs do not change, so an often touched place stays ahead.
+0 (default) = off, 4 = as in the experiments, where ``count="input", idle=0.01, forget=0.5,
+refill=4`` kept both the gap between an often and a rarely touched place and about 90 % of
+the firing of a field that does not learn, in 16 of 16 wirings (C049-C052). 4 was fitted to
+this field's own rate (about 5 spikes a second per unit); a field of another size or gain may
+need another number. A connection that has faded to exactly nothing does not come back.
+``mech.refill = 4`` switches it while the field runs.
+
 Every change of a setting is kept in ``settings_log`` with its field time and the number of
 inputs that had come by then (which of the two came first at the same time can matter).
 Together with the field's ``input_log`` it rebuilds a run in which settings were switched:
@@ -66,6 +77,7 @@ import numpy as np
 from .live import AppliedInput, LiveField, Spikes
 
 UPDATE_MS = 50.0  # fading is applied in steps of this length
+RATE_TAU_MS = 10_000.0  # a unit's own rate is counted over about this long
 
 
 @dataclass(frozen=True)
@@ -80,6 +92,8 @@ class UseRule:
     input_tail_ms: float = 50.0
     forget: float = 1.0
     count: str = "all"
+    refill: float = 0.0  # spikes per second below which a unit is refilled; 0 = off
+    refill_ms: float = 1000.0  # time constant of refilling at rate 0; slower nearer ``refill``
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.idle <= 1.0:
@@ -88,6 +102,10 @@ class UseRule:
             raise ValueError("forget must be 0 or more (1 = default speed, 0.25 = 4x slower)")
         if self.count not in ("all", "input"):
             raise ValueError("count must be 'all' or 'input'")
+        if not 0.0 <= self.refill < math.inf:
+            raise ValueError("refill must be 0 (off) or more, in spikes per second (4 = tested)")
+        if not self.refill_ms > 0.0:
+            raise ValueError("refill_ms must be more than 0")
 
 
 def _to_json(settings: dict[str, Any]) -> dict[str, Any]:
@@ -199,6 +217,16 @@ class UsePlasticity:
     def count(self, value: str) -> None:
         self.rule = replace(self.rule, count=value)
 
+    @property
+    def refill(self) -> float:
+        """Units firing less often than this per second get their inputs back up toward their
+        starting total (0 = off); can be set while running."""
+        return self.rule.refill
+
+    @refill.setter
+    def refill(self, value: float) -> None:
+        self.rule = replace(self.rule, refill=float(value))
+
     # -- Mechanism ---------------------------------------------------------
 
     def attach(self, live: LiveField) -> None:
@@ -214,6 +242,8 @@ class UsePlasticity:
         self.use = [0.0] * len(exc)
         self._index(live)
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
+        self.rate = dict.fromkeys(fld.units, 0.0)  # spikes per second, leaky
+        self.rate_ms = 0.0
         self.since_ms = 0.0
         self.busy_until = -1.0
         self.inputs = 0
@@ -245,12 +275,19 @@ class UsePlasticity:
         for t_ms, unit in sorted(spikes):
             if on:
                 self._co_fire(t_ms, unit, much, used)
+            self.rate[unit] += 1000.0 / RATE_TAU_MS
             self.last[unit] = t_ms
         if on:
             self.since_ms += 1.0
             if self.since_ms >= UPDATE_MS:
                 self._fade(self.since_ms)
                 self.since_ms = 0.0
+        self.rate_ms += 1.0  # kept in every setting, so that ``refill`` can start at any time
+        if self.rate_ms >= UPDATE_MS:
+            keep = math.exp(-self.rate_ms / RATE_TAU_MS)
+            for u in self.rate:
+                self.rate[u] *= keep
+            self.rate_ms = 0.0
         if self._planned:
             self._make_planned_changes(live)
 
@@ -301,6 +338,22 @@ class UsePlasticity:
         if math.isfinite(r.use_tau_ms):
             keep = math.exp(-dt / r.use_tau_ms)
             self.use = [u * keep for u in self.use]
+        if r.refill > 0:
+            self._refill(1.0 - math.exp(-dt / r.refill_ms))
+
+    def _refill(self, part: float) -> None:
+        r = self.rule
+        for u, rows in self.incoming.items():
+            quiet = 1.0 - self.rate[u] / r.refill
+            total = 0.0
+            for i in rows:
+                total += self.edges[i].weight
+            if quiet <= 0.0 or total <= 0.0 or total >= self.budget[u]:
+                continue
+            by = 1.0 + (self.budget[u] - total) * part * quiet / total
+            for i in rows:
+                e = self.edges[i]
+                e.weight = min(e.weight * by, max(r.cap * self.w0[i], e.weight))
 
     # -- reading -----------------------------------------------------------
 
@@ -320,6 +373,8 @@ class UsePlasticity:
             "inputs": self.inputs,
             "busy_until": self.busy_until,
             "last": sorted([u, t] for u, t in self.last.items()),
+            "rate": sorted([u, x] for u, x in self.rate.items()),
+            "rate_ms": self.rate_ms,
             "settings_log": [dict(row) for row in self.settings_log],
             "planned": [dict(row) for row in self._planned],
         }
@@ -338,6 +393,11 @@ class UsePlasticity:
         self.inputs = int(value.get("inputs", 0))
         self.busy_until = float(value["busy_until"])
         self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
+        # snapshots from before the rate was kept: every unit starts at the field's average
+        average = live.total_spikes / len(live.field.units) / max(live.t / 1000.0, 1.0)
+        rates = value.get("rate", [[u, average] for u in live.field.units])
+        self.rate = {int(u): float(x) for u, x in rates}
+        self.rate_ms = float(value.get("rate_ms", 0.0))
         self._start_log(live)  # snapshots from before the log: known only from here on
         if "settings_log" in value:
             self.settings_log = [dict(row) for row in value["settings_log"]]
