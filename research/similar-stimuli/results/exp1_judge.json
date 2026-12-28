@@ -1,6 +1,6 @@
 {
  "both_blocks": {
-  "R1_recalled": true,
+  "R1_recalled": false,
   "R2_foils": false,
   "R2_twins": false,
   "R3_few": false,
@@ -20,7 +20,7 @@
    "R3_no_runaway": true
   },
   "b": {
-   "R1_recalled": true,
+   "R1_recalled": false,
    "R2_foils": false,
    "R2_twins": false,
    "R3_few": false,
