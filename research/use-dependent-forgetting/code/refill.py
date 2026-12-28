@@ -1,6 +1,6 @@
 """use-dependent-forgetting, experiment 5: a rule that keeps both the difference and the firing.
 
-    python research/use-dependent-forgetting/code/refill.py --out research/use-dependent-forgetting/results/exp5
+    python research/use-dependent-forgetting/code/refill.py --out research/use-dependent-forgetting/results/exp5 --topologies 71 72 73 74 75 76 77 78 --first-seed 1200
 
 Experiment 4 found that the input-use rule keeps the often/rare difference on other wirings but
 loses about a third of the field's own firing. Here the same measurements, on wirings not used
