@@ -72,6 +72,89 @@ def test_counting_only_use_during_input_is_the_experiments_rule(idle: float, for
     assert sum(b.mechanisms[0].use) > 0
 
 
+@pytest.mark.parametrize(("refill", "refill_ms"), [(4.0, 1000.0), (12.0, 100.0)])
+def test_refill_is_the_experiments_rule(refill: float, refill_ms: float) -> None:
+    ref = _research_rule()
+    old = ref.UseRule(
+        idle=0.01, tau_ms=10_000.0, idle_use=0.0, refill_hz=refill, refill_ms=refill_ms
+    )
+    a = LiveField(noise_seed=6, mechanisms=[ref.UsePlasticity(old)])
+    new = UseRule(idle=0.01, forget=0.5, count="input", refill=refill, refill_ms=refill_ms)
+    b = LiveField(noise_seed=6, mechanisms=[UsePlasticity(new)])
+    c = LiveField(noise_seed=6, mechanisms=[UsePlasticity(replace(new, refill=0.0))])
+    for live in (a, b, c):
+        _life(live)
+    assert a.field.state_hash() == b.field.state_hash() != c.field.state_hash()
+    assert a.mechanisms[0].use == b.mechanisms[0].use
+    assert a.mechanisms[0].rate == b.mechanisms[0].rate
+
+
+def test_no_refill_is_the_default() -> None:
+    def run(rule: UseRule | None) -> str:
+        live = LiveField(noise_seed=6, mechanisms=[UsePlasticity(rule)])
+        _life(live)
+        return live.field.state_hash()
+
+    assert UseRule().refill == 0.0
+    assert run(None) == run(UseRule(refill=0.0)) != run(UseRule(refill=4.0))
+
+
+def test_refill_can_be_switched_while_running() -> None:
+    mech = UsePlasticity(UseRule(eta=0.0, hold=0.0, tau_ms=500.0))  # only fading, all alike
+    live = LiveField(noise_seed=2, mechanisms=[mech])
+    start = np.array(mech.w0)
+    live.run(500)
+    faded = mech.weights()
+    assert faded / start == pytest.approx(np.full(len(start), np.exp(-1.0)))
+    mech.forget = 0  # from here on nothing fades, so what comes back is the refill
+    mech.edges[mech.incoming[mech.keys[0][1]][0]].weight *= 2.0  # one input ahead of the others
+    before = mech.weights()
+    live.run(200)
+    assert mech.weights().tolist() == before.tolist()
+    mech.refill = 1000.0  # every unit counts as quiet
+    live.run(3000)
+    after = mech.weights()
+    for unit, rows in mech.incoming.items():
+        if rows:
+            ratio = after[rows] / before[rows]
+            assert ratio == pytest.approx(np.full(len(rows), ratio[0]))  # inputs keep their ratios
+            assert 0.9 * mech.budget[unit] < after[rows].sum() <= mech.budget[unit] + 1e-9
+    mech.refill = 0
+    live.run(200)
+    assert mech.weights().tolist() == after.tolist()
+    for bad in (-1, float("inf"), float("nan")):
+        with pytest.raises(ValueError):
+            mech.refill = bad
+    assert mech.refill == 0.0
+    with pytest.raises(ValueError):
+        UseRule(refill_ms=0.0)
+
+
+def test_a_unit_that_fires_enough_is_not_refilled() -> None:
+    mech = UsePlasticity(UseRule(eta=0.0, forget=0.0, refill=4.0))
+    live = LiveField(noise_seed=2, mechanisms=[mech])
+    units = [u for u, rows in mech.incoming.items() if rows]
+    for e in mech.edges:
+        e.weight *= 0.5
+    mech.rate = {u: (100.0 if u in units[::2] else 0.0) for u in mech.rate}
+    before = mech.weights()
+    live.run(100)
+    grown = mech.weights() > before
+    for k, unit in enumerate(units):
+        assert grown[mech.incoming[unit]].tolist() == [k % 2 == 1] * len(mech.incoming[unit])
+
+
+def test_a_units_rate_is_followed_also_while_learning_is_off() -> None:
+    a = UsePlasticity(gate="off")
+    live = LiveField(noise_seed=2, mechanisms=[a])
+    live.inject(stroke("forward"))
+    live.run(1000)
+    counts = live.recent_unit_counts(1000)
+    assert counts.max() > 1
+    for u, rate in a.rate.items():  # about counts / 10 s, a little less for the older ones
+        assert 0.9 * counts[u] / 10 <= rate <= counts[u] / 10 + 1e-12
+
+
 def test_count_all_is_the_default() -> None:
     def run(rule: UseRule | None) -> str:
         live = LiveField(noise_seed=6, mechanisms=[UsePlasticity(rule)])
@@ -356,6 +439,85 @@ def test_snapshots_and_logs_from_before_the_count_setting_still_work() -> None:
     c_mech = UsePlasticity.from_settings(old["settings_log"])
     c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
     assert c.field.state_hash() == a.field.state_hash()
+
+
+def test_snapshot_and_replay_keep_the_refill() -> None:
+    a_mech = UsePlasticity(UseRule(tau_ms=500.0))
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    a.inject(stroke("forward"))
+    a.run(230)
+    a_mech.refill = 8
+    a.run(180)
+    snap = json.loads(json.dumps(a.state_dict()))
+    b_mech = UsePlasticity()
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])
+    assert b_mech.refill == 8.0 and b_mech.rate == a_mech.rate
+    for live, mech in ((a, a_mech), (b, b_mech)):
+        live.inject(poke([2, 3]))
+        live.run(170)
+        mech.refill = 0
+        live.run(60)
+    assert a.field.state_hash() == b.field.state_hash() and a_mech.use == b_mech.use
+
+    c_mech = UsePlasticity.from_settings(json.loads(json.dumps(b_mech.settings_log)))
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash() and c_mech.rate == a_mech.rate
+    assert [row["refill"] for row in c_mech.settings_log] == [0.0, 8.0, 0.0]
+
+
+def test_snapshots_and_logs_from_before_the_refill_setting_still_work() -> None:
+    a_mech = UsePlasticity()
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    a.inject(stroke("forward"))
+    a.run(2000)
+    snap = json.loads(json.dumps(a.state_dict()))
+    old = snap["mechanisms"]["use_dependent"]
+    del old["rate"], old["rate_ms"]
+    for row in (old["rule"], old["settings_log"][0]):
+        del row["refill"], row["refill_ms"]
+    b_mech = UsePlasticity(UseRule(refill=4.0))  # the snapshot decides
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])
+    assert b_mech.refill == 0.0
+    # how often each unit fired is not known: all start at the field's average so far
+    average = a.total_spikes / a.physics.n_units / 2.0
+    assert average > 0
+    assert b_mech.rate == pytest.approx(dict.fromkeys(a_mech.rate, average))
+    a.run(200)
+    b.run(200)
+    assert a.field.state_hash() == b.field.state_hash()
+    c_mech = UsePlasticity.from_settings(old["settings_log"])
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash()
+
+
+def test_command_line_refill(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    first, second = tmp_path / "a.json", tmp_path / "b.json"
+
+    def run(typed: str, *args: str) -> str:
+        monkeypatch.setattr(sys, "stdin", io.StringIO(typed))
+        full = ["--speed", "0", "--learn", "use", "--report-every", "0", *args]
+        assert main(full) == 0
+        return capsys.readouterr().out
+
+    def kept(path: Path) -> dict:
+        return json.loads(path.read_text(encoding="utf-8"))["mechanisms"]["use_dependent"]
+
+    start = ("--count", "input", "--idle", "0.01", "--forget", "0.5", "--refill", "4")
+    out = run(f"f\nrefill 0\nrefill -1\nrefill x\nrefill 4\nsave {first}\nq\n", *start)
+    assert "refill = 0.0" in out and "? refill must be" in out and "refill = 4.0" in out
+    assert "? could not convert" in out
+    rule = kept(first)["rule"]
+    assert [rule[k] for k in ("count", "idle", "forget", "refill")] == ["input", 0.01, 0.5, 4.0]
+    assert [r["refill"] for r in kept(first)["settings_log"]] == [4.0, 0.0, 4.0]
+    run(f"save {second}\nq\n", "--load", str(first))
+    assert kept(second)["rule"] == rule  # kept without saying it again
+    run(f"save {second}\nq\n", "--load", str(first), "--refill", "0")
+    assert kept(second)["rule"] == rule | {"refill": 0.0}
+    for bad in (["--refill", "4"], ["--learn", "use", "--refill", "-1"]):
+        with pytest.raises(SystemExit):
+            main(bad)
 
 
 def test_command_line_count(

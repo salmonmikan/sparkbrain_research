@@ -142,6 +142,12 @@ class FastLive:
         """Change the forgetting time constant while running (runtime: ``forget``)."""
         self.lib.sim_tau(self.ptr, ct.c_double(tau_ms))
 
+    def switch(self, rule: Any) -> None:
+        """Change what the runtime can change while running: forget, idle, count, refill."""
+        used = rule.idle if rule.idle_use is None else rule.idle_use
+        values = (rule.tau_ms, rule.idle, used, rule.refill_ms, rule.refill_hz)
+        self.lib.sim_switch(self.ptr, *(ct.c_double(v) for v in values))
+
     def set_idle_growth(self, factor: np.ndarray) -> None:
         """Scale each learnable connection's growth while no input arrives (a test only)."""
         every = np.ones(self.m)
