@@ -541,3 +541,91 @@ value = 0.4733
 tolerance = 0.06
 command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
 result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-28
+statement = "よく来た刺激とまれな刺激の差 0.2 以上と、発火 80% 以上（学習なしとの比）の両方が残る配線は、発火の少ない細胞へ戻す規則（refill）で、8 のうち少なくとも 6（10 分後）"
+metric = "wirings_both_refill"
+value = 8
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ 8 種類の配線で、戻さない規則（new_i01_t20）が両方を残した配線は 1 つもない"
+metric = "wirings_both_new_i01_t20"
+value = 0
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-28
+statement = "refill の発火は、8 種類の配線の平均で学習なしの約 90% 残る（5〜10 分）"
+metric = "rate_part_refill_freq_600000"
+value = 0.8972
+tolerance = 0.04
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-28
+statement = "refill の 10 分後の差は、8 種類の配線の平均で約 0.44"
+metric = "weight_gap_refill_600000"
+value = 0.4362
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-28
+statement = "自発の発火も使用に数えると、refill の差は約 0.19 小さくなる（刺激中の使用だけ数えることが要る）"
+metric = "diff_weight_refill_minus_refill_count_all_600000"
+value = 0.1931
+tolerance = 0.09
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-28
+statement = "どちらの刺激にも使われなかったつながりだけ忘れないようにすると、戻さない規則の発火が約 20 ポイント上がる（発火が落ちる主な原因は、使われなかったつながりが消えること。減った分の約 3 分の 2）"
+metric = "diff_rate_unused_kept_minus_new_i01_t20_600000"
+value = 0.1994
+tolerance = 0.09
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-28
+statement = "refill で 20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.93 で当たる"
+metric = "trace_refill_n20"
+value = 0.9299
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-28
+statement = "refill で 1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 80% 残る"
+metric = "rate_part_refill_n1_180000"
+value = 0.8025
+tolerance = 0.04
+command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
+result = "research/use-dependent-forgetting/results/exp5/result.json"

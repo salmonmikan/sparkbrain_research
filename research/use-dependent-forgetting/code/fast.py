@@ -95,18 +95,20 @@ class FastLive:
             in_idx += [i for i in rows if exc[i]]
             in_ptr.append(len(in_idx))
         ptr, units, times = draw_kicks(noise_seed, n, p.noise_rate_hz / 1000.0, total_ms)
-        kind, gate, rule = 0, 0, [0.0] * 9
+        kind, gate, rule = 0, 0, [0.0] * 9 + [math.inf, 0.0]
         if isinstance(mech, CoFiringPlasticity):
             r = mech.rule
             if not r.scaled or r.window_ms != 20.0:
                 raise ValueError("fast.c has only the scaled co-firing rule, 20 ms window")
             kind, gate = 1, {"off": 0, "on": 1, "input": 2}[mech.gate]
             rule = [r.eta, r.window_ms, r.cap, math.inf, 0.0, math.inf, 1.0, 0.0, 1.0]
+            rule += [math.inf, 0.0]
         elif isinstance(mech, UsePlasticity):
             r = mech.rule
             kind, gate = 2, {"off": 0, "on": 1}[mech.gate]
             rule = [r.eta, r.window_ms, r.cap, r.tau_ms, r.hold, r.use_tau_ms]
             rule += [r.idle, r.input_tail_ms, r.idle if r.idle_use is None else r.idle_use]
+            rule += [r.refill_ms, r.refill_hz]
         phys = [p.inhibition, p.homeo_eta, p.homeo_target_hz, p.homeo_period_ms, p.homeo_min,
                 p.homeo_max, p.fatigue_increment, p.fatigue_tau_ms, p.noise_current]  # fmt: skip
         self.n, self.m, self.total_ms, self.t = n, len(conns), total_ms, 0
@@ -145,6 +147,12 @@ class FastLive:
         every = np.ones(self.m)
         every[self.pick] = factor
         self.lib.sim_grow(self.ptr, _d(every))
+
+    def set_fading(self, factor: np.ndarray) -> None:
+        """Scale each learnable connection's forgetting speed (a test only)."""
+        every = np.ones(self.m)
+        every[self.pick] = factor
+        self.lib.sim_fadex(self.ptr, _d(every))
 
     def ledger(self) -> np.ndarray:
         """So far, per connection and in starting weights: grown, faded, handed back."""

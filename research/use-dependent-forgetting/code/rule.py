@@ -17,6 +17,11 @@ excitatory connection carries two numbers that change while the field runs:
 3. Forgetting: every weight fades toward zero all the time, with time constant
    ``tau_ms * (1 + hold * use)``. ``use`` itself fades with ``use_tau_ms``.
 
+4. Refill (off by default; ``refill_ms``, ``refill_hz``): a unit that fires less than
+   ``refill_hz`` gets all its inputs multiplied by the same factor, step by step, until its
+   total is back at its budget. What faded on unused inputs so returns to the inputs that
+   are left, and the ratios between them do not change.
+
 ``idle`` (default 1 = no difference) is for experiment arms only: growth and use count
 ``idle`` times as much while no input is arriving, i.e. later than ``input_tail_ms`` after
 the last arrival. Learning still never stops; it is weaker while the field runs by itself.
@@ -38,6 +43,7 @@ from typing import Any
 import numpy as np
 
 UPDATE_MS = 50.0  # fading is applied in steps of this length
+RATE_TAU_MS = 10_000.0  # a unit's own rate is counted over about this long
 
 
 @dataclass(frozen=True)
@@ -53,6 +59,11 @@ class UseRule:
     # how much one co-firing counts as use while no input arrives (None: as much as ``idle``).
     # 0 = only what is used while an input arrives makes a connection hard to forget.
     idle_use: float | None = None
+    # A unit firing less than ``refill_hz`` (its own rate over the last ~10 s) gets all its
+    # inputs multiplied up toward its budget, with this time constant at rate 0 and slower the
+    # nearer it is to ``refill_hz``. Ratios between its inputs stay. inf = off.
+    refill_ms: float = math.inf
+    refill_hz: float = 4.0
 
 
 class UsePlasticity:
@@ -75,6 +86,7 @@ class UsePlasticity:
         self.use = [0.0] * len(exc)
         self._index(live)
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
+        self.rate = dict.fromkeys(fld.units, 0.0)  # spikes per second, leaky
         self.since_ms = 0.0
         self.busy_until = -1.0
 
@@ -102,6 +114,7 @@ class UsePlasticity:
         for t_ms, unit in sorted(spikes):
             if on:
                 self._co_fire(t_ms, unit, much, used)
+                self.rate[unit] += 1000.0 / RATE_TAU_MS
             self.last[unit] = t_ms
         if not on:
             return
@@ -156,6 +169,25 @@ class UsePlasticity:
         if math.isfinite(r.use_tau_ms):
             keep = math.exp(-dt / r.use_tau_ms)
             self.use = [u * keep for u in self.use]
+        if math.isfinite(r.refill_ms):
+            self._refill(1.0 - math.exp(-dt / r.refill_ms))
+        keep = math.exp(-dt / RATE_TAU_MS)
+        for u in self.rate:
+            self.rate[u] *= keep
+
+    def _refill(self, part: float) -> None:
+        r = self.rule
+        for u, rows in self.incoming.items():
+            quiet = 1.0 - self.rate[u] / r.refill_hz
+            total = 0.0
+            for i in rows:
+                total += self.edges[i].weight
+            if quiet <= 0.0 or total <= 0.0 or total >= self.budget[u]:
+                continue
+            by = 1.0 + (self.budget[u] - total) * part * quiet / total
+            for i in rows:
+                e = self.edges[i]
+                e.weight = min(e.weight * by, max(r.cap * self.w0[i], e.weight))
 
     # -- reading -----------------------------------------------------------
 
@@ -176,6 +208,7 @@ class UsePlasticity:
             "since_ms": self.since_ms,
             "busy_until": self.busy_until,
             "last": sorted([u, t] for u, t in self.last.items()),
+            "rate": sorted([u, x] for u, x in self.rate.items()),
         }
 
     def load_state_dict(self, live: Any, value: dict[str, Any]) -> None:
@@ -190,3 +223,4 @@ class UsePlasticity:
         self.since_ms = float(value["since_ms"])
         self.busy_until = float(value["busy_until"])
         self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
+        self.rate = {int(u): float(x) for u, x in value["rate"]}

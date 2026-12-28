@@ -6,6 +6,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define RATE_TAU_MS 10000.0
+
 typedef struct { double t; long c; int target; double cur; } Ev;
 typedef struct { double t; int u; } Spike;
 
@@ -30,6 +32,9 @@ typedef struct {
     double idle_use;          /* what one co-firing counts as use while no input arrives */
     double *grow;             /* growth of each connection while no input arrives, x this */
     double *grown, *faded, *given; /* ledger: weight gained, faded, handed back to the budget */
+    double refill, refill_hz; /* a quiet unit's input total returns to its budget, see rule.py */
+    double *rate;             /* leaky firing rate of each unit, 1/s */
+    double *fadex;            /* fading of each connection, x this (tests only) */
     double *cofire;           /* outside observer's co-firing count (never fades) */
     /* noise: kicks sorted by ms */
     int *nk_ptr, *nk_unit; double *nk_t; int nk_ms; double nk_cur;
@@ -91,6 +96,8 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->kind = kind; s->gate = gate; s->open_until = -1.0;
     s->eta = rule[0]; s->window = rule[1]; s->cap = rule[2]; s->tau = rule[3]; s->hold = rule[4];
     s->use_tau = rule[5]; s->idle = rule[6]; s->tail = rule[7]; s->idle_use = rule[8]; s->busy_until = -1.0;
+    s->refill = rule[9]; s->refill_hz = rule[10];
+    s->rate = calloc(n, 8); s->fadex = malloc(8 * m); for (int e = 0; e < m; e++) s->fadex[e] = 1.0;
     s->grow = malloc(8 * m); for (int e = 0; e < m; e++) s->grow[e] = 1.0;
     s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
     s->use = calloc(m, 8); s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
@@ -109,7 +116,7 @@ Sim *sim_clone(const Sim *o) {
     D(pot, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n); D(hcount, 8*n);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
-    D(grow, 8*m); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
+    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
     s->q = malloc(sizeof(Ev) * o->qcap); memcpy(s->q, o->q, sizeof(Ev) * o->qn);
@@ -120,12 +127,13 @@ void sim_free(Sim *s) {
     free(s->pot); free(s->base); free(s->adapt); free(s->refr); free(s->upd); free(s->hcount);
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
     free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->use);
-    free(s->grow); free(s->grown); free(s->faded); free(s->given);
+    free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
     free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
 }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
 void sim_grow(Sim *s, const double *grow) { memcpy(s->grow, grow, 8 * s->m); }
+void sim_fadex(Sim *s, const double *x) { memcpy(s->fadex, x, 8 * s->m); }
 void sim_ledger(const Sim *s, double *grown, double *faded, double *given) {
     memcpy(grown, s->grown, 8 * s->m); memcpy(faded, s->faded, 8 * s->m); memcpy(given, s->given, 8 * s->m);
 }
@@ -223,6 +231,25 @@ static void learn_use(Sim *s, double t, int u, int busy) {
     }
 }
 
+/* a unit that fires less than refill_hz: its inputs grow in proportion, toward its budget */
+static void refill(Sim *s) {
+    double part = 1.0 - exp(-s->since_fade / s->refill);
+    for (int u = 0; u < s->n; u++) {
+        double quiet = 1.0 - s->rate[u] / s->refill_hz, total = 0.0;
+        if (quiet <= 0.0) continue;
+        for (int j = s->in_ptr[u]; j < s->in_ptr[u + 1]; j++) total += s->w[s->in_idx[j]];
+        if (total <= 0.0 || total >= s->budget[u]) continue;
+        double by = 1.0 + (s->budget[u] - total) * part * quiet / total;
+        for (int j = s->in_ptr[u]; j < s->in_ptr[u + 1]; j++) {
+            int e = s->in_idx[j];
+            double was = s->w[e], x = was * by, c = s->cap * s->w0[e];
+            if (was > c) c = was;
+            s->w[e] = x < c ? x : c;
+            s->grown[e] += s->w[e] - was;
+        }
+    }
+}
+
 /* counts: n spikes per unit over the run. trace (may be NULL): spikes per ms. */
 void sim_run(Sim *s, int ms, double *counts, int *trace) {
     static __thread Ev *g = 0; static __thread int gcap = 0;
@@ -266,6 +293,7 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
             }
             if (learn && s->kind == 1) learn_cofire(s, t, u);
             if (learn && s->kind == 2) learn_use(s, t, u, s->t <= s->busy_until);
+            if (learn && s->kind == 2) s->rate[u] += 1000.0 / RATE_TAU_MS;
             s->last[u] = t;
         }
         if (s->kind == 2 && s->gate == 1) {
@@ -273,10 +301,12 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
             if (s->since_fade >= 50.0) {
                 for (int j = 0; j < s->in_ptr[s->n]; j++) {
                     int e = s->in_idx[j]; double was = s->w[e];
-                    if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade / (s->tau * (1.0 + s->hold * s->use[e])));
+                    if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade * s->fadex[e] / (s->tau * (1.0 + s->hold * s->use[e])));
                     s->faded[e] += was - s->w[e];
                     if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_tau);
                 }
+                if (isfinite(s->refill)) refill(s);
+                for (int u = 0; u < s->n; u++) s->rate[u] *= exp(-s->since_fade / RATE_TAU_MS);
                 s->since_fade = 0;
             }
         }

@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2] / "src")]
 
 from fast import FastLive  # noqa: E402
+from life import blocked, place_edges  # noqa: E402
 from rule import UsePlasticity, UseRule  # noqa: E402
 
 from sparkbrain.runtime import (  # noqa: E402
@@ -30,6 +31,7 @@ MECHS = {
     "use": lambda: UsePlasticity(UseRule(tau_ms=3000.0, use_tau_ms=8000.0)),
     "use-idle": lambda: UsePlasticity(UseRule(idle=0.1)),
     "input-use": lambda: UsePlasticity(UseRule(idle=0.1, idle_use=0.0)),
+    "refill": lambda: UsePlasticity(UseRule(tau_ms=1000.0, refill_ms=300.0, refill_hz=6.0)),
     "flat": lambda: UsePlasticity(UseRule(hold=0.0)),
 }
 
@@ -108,8 +110,9 @@ def test_budget_is_a_ceiling_and_used_inputs_give_up_less() -> None:
     assert before - mech.edges[a].weight < before - mech.edges[b].weight
 
 
-def test_snapshot_round_trip() -> None:
-    a = LiveField(noise_seed=4, mechanisms=[UsePlasticity(UseRule(use_tau_ms=5000.0))])
+@pytest.mark.parametrize("extra", [{}, {"refill_ms": 300.0, "refill_hz": 6.0}])
+def test_snapshot_round_trip(extra: dict[str, float]) -> None:
+    a = LiveField(noise_seed=4, mechanisms=[UsePlasticity(UseRule(use_tau_ms=5000.0, **extra))])
     a.inject(stroke("forward"))
     a.run(730)
     snap = json.loads(json.dumps(a.state_dict()))
@@ -150,3 +153,37 @@ def test_growth_while_idle_can_be_blocked_for_chosen_connections() -> None:
     fast.run(2000)
     grown = fast.ledger()[0]
     assert grown[1::2].sum() == 0 and grown[::2].sum() > 0
+
+
+def test_refill_lifts_a_quiet_unit_to_its_budget_and_keeps_the_ratios() -> None:
+    live, mech = _pair(UseRule(tau_ms=np.inf, refill_ms=200.0, refill_hz=4.0))
+    quiet, busy = [u for u, rows in mech.incoming.items() if len(rows) >= 4][:2]
+    for u in (quiet, busy):
+        for k, i in enumerate(mech.incoming[u]):
+            mech.edges[i].weight = mech.w0[i] * (0.8 if k == 0 else 0.4)
+    mech.rate[busy] = 1e9
+    live.run(3000)  # nothing fires
+    rel = {u: [mech.edges[i].weight / mech.w0[i] for i in mech.incoming[u]] for u in (quiet, busy)}
+    assert sum(mech.edges[i].weight for i in mech.incoming[quiet]) == pytest.approx(
+        mech.budget[quiet], rel=1e-3
+    )
+    assert rel[quiet][0] / rel[quiet][1] == pytest.approx(2.0)
+    assert rel[busy] == pytest.approx([0.8] + [0.4] * (len(rel[busy]) - 1))
+
+
+def test_unused_connections_leave_out_those_both_places_use() -> None:
+    left, right = (place_edges(p, 3.0, 71) for p in ("left", "right"))
+    unused = blocked("left", "unused", 3.0, 71)
+    assert (left & right).any() and not (unused & (left | right)).any()
+    assert (unused | left | right).all()
+    assert (unused == blocked("right", "unused", 3.0, 71)).all()
+
+
+def test_fading_can_be_stopped_for_chosen_connections() -> None:
+    fast = FastLive(FieldPhysics(), 77, UsePlasticity(UseRule(idle=0.0)), 2000)
+    keep = np.ones(len(fast.w0))
+    keep[::2] = 0.0
+    fast.set_fading(keep)
+    fast.run(2000)
+    faded = fast.ledger()[1]
+    assert faded[::2].sum() == 0 and faded[1::2].min() > 0
