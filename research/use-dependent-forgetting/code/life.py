@@ -82,9 +82,11 @@ def blocked(history: str, block: str, gain: float, topology: int = 41) -> np.nda
 def life(
     seed: int, history: str, make_mech: Any, *, n: int = 1, gain: float = 3.0,
     checks: tuple[int, ...] = CHECK_MS, topology: int = 41, block: str | None = None,
+    unfading: str | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """``block`` (left/right histories only) stops the growth of the "rare" side's connections,
-    or of all "other" ones (neither side's), once the last input is over. The rest goes on."""
+    or of all "other" ones (neither side's), once the last input is over. The rest goes on.
+    ``unfading`` stops the forgetting of the same choice of connections instead."""
     todo = events(seed, history, n)
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
     live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total, topology)
@@ -105,6 +107,8 @@ def life(
     ledger = live.ledger()
     if block is not None:
         live.set_idle_growth(~blocked(history, block, gain, topology))
+    if unfading is not None:
+        live.set_fading(~blocked(history, unfading, gain, topology))
     done, rates = 0, []
     for ms in checks:
         trace = live.run(ms - done)
