@@ -1,5 +1,6 @@
 """The readout and the judgement, on made-up data where the answer is known."""
 
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -7,7 +8,13 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import assembly as asm
-import run
+
+# Other themes have a run.py too, so this one is not loaded under the bare name "run".
+_spec = importlib.util.spec_from_file_location(
+    "assembly_chain_run", Path(__file__).with_name("run.py")
+)
+run = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(run)
 
 
 def test_find_recovers_planted_groups():
