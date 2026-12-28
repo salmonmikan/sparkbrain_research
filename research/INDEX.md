@@ -155,7 +155,7 @@
 | use-dependent-forgetting/C051 | refill の発火は、8 種類の配線の平均で学習なしの約 90% 残る（5〜10 分） | claude-duet | rate_part_refill_freq_600000=0.8972±0.04 | 提案 | — |
 | use-dependent-forgetting/C052 | refill の 10 分後の差は、8 種類の配線の平均で約 0.44 | claude-duet | weight_gap_refill_600000=0.4362±0.12 | 提案 | — |
 | use-dependent-forgetting/C053 | 自発の発火も使用に数えると、refill の差は約 0.19 小さくなる（刺激中の使用だけ数えることが要る） | claude-duet | diff_weight_refill_minus_refill_count_all_600000=0.1931±0.09 | 提案 | — |
-| use-dependent-forgetting/C054 | どちらの刺激にも使われなかったつながりだけ忘れないようにすると、戻さない規則の発火が約 23 ポイント上がる（発火が落ちる主な原因は、使われなかったつながりが消えること） | claude-duet | diff_rate_unused_kept_minus_new_i01_t20_600000=0.2285±0.09 | 提案 | — |
+| use-dependent-forgetting/C054 | どちらの刺激にも使われなかったつながりだけ忘れないようにすると、戻さない規則の発火が約 20 ポイント上がる（発火が落ちる主な原因は、使われなかったつながりが消えること。減った分の約 3 分の 2） | claude-duet | diff_rate_unused_kept_minus_new_i01_t20_600000=0.1994±0.09 | 提案 | — |
 | use-dependent-forgetting/C055 | refill で 20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.93 で当たる | claude-duet | trace_refill_n20=0.9299±0.08 | 提案 | — |
 | use-dependent-forgetting/C056 | refill で 1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 80% 残る | claude-duet | rate_part_refill_n1_180000=0.8025±0.04 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |

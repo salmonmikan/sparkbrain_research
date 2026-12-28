@@ -1,70 +1,98 @@
 {
- "checks_ms": [
-  180000,
-  600000,
-  1200000,
-  1800000
- ],
- "topologies": [
-  71,
-  72,
-  73,
-  74,
-  75,
-  76,
-  77,
-  78
- ],
+ "command": "python research/use-dependent-forgetting/code/refill_long.py --out {out}",
+ "commit": "070b301",
  "seeds": [
   1400,
   1401
  ],
- "rate_part_new_i01_t20": [
-  0.747,
-  0.713,
-  0.692,
-  0.683
- ],
- "rate_part_new_i01_t20_worst": [
-  0.625,
-  0.594,
-  0.584,
-  0.579
- ],
- "weight_gap_new_i01_t20": [
-  0.377,
-  0.434,
-  0.452,
-  0.458
- ],
- "weight_gap_new_i01_t20_worst": [
-  0.173,
-  0.214,
-  0.232,
-  0.241
- ],
- "rate_part_refill": [
-  0.905,
-  0.911,
-  0.913,
-  0.913
- ],
- "rate_part_refill_worst": [
-  0.883,
-  0.893,
-  0.896,
-  0.899
- ],
- "weight_gap_refill": [
-  0.353,
-  0.388,
-  0.391,
-  0.391
- ],
- "weight_gap_refill_worst": [
-  0.127,
-  0.153,
-  0.163,
-  0.16
- ]
+ "config": {
+  "topologies": [
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78
+  ],
+  "histories": [
+   "left",
+   "right"
+  ],
+  "pokes": 20,
+  "gain": 3.0,
+  "checks_ms": [
+   180000,
+   600000,
+   1200000,
+   1800000
+  ],
+  "arms": {
+   "off": null,
+   "new_i01_t20": {
+    "idle": 0.01,
+    "idle_use": 0.0,
+    "tau_ms": 20000.0
+   },
+   "refill": {
+    "idle": 0.01,
+    "idle_use": 0.0,
+    "tau_ms": 10000.0,
+    "refill_ms": 1000.0,
+    "refill_hz": 4.0
+   }
+  },
+  "noise_seed": "5000 + seed"
+ },
+ "summary": {
+  "rate_part_new_i01_t20": [
+   0.747,
+   0.713,
+   0.692,
+   0.683
+  ],
+  "rate_part_new_i01_t20_worst": [
+   0.625,
+   0.594,
+   0.584,
+   0.579
+  ],
+  "weight_gap_new_i01_t20": [
+   0.377,
+   0.434,
+   0.452,
+   0.458
+  ],
+  "weight_gap_new_i01_t20_worst": [
+   0.173,
+   0.214,
+   0.232,
+   0.241
+  ],
+  "rate_part_refill": [
+   0.905,
+   0.911,
+   0.913,
+   0.913
+  ],
+  "rate_part_refill_worst": [
+   0.883,
+   0.893,
+   0.896,
+   0.899
+  ],
+  "weight_gap_refill": [
+   0.353,
+   0.388,
+   0.391,
+   0.391
+  ],
+  "weight_gap_refill_worst": [
+   0.127,
+   0.153,
+   0.163,
+   0.16
+  ]
+ }
 }
