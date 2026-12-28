@@ -3,7 +3,7 @@
  "theme": "assembly-chain",
  "agent": "claude-duet",
  "command": "python research/assembly-chain/code/across.py --runs research/assembly-chain/results/exp1 --out research/assembly-chain/results/exp1/across",
- "commit": "715ae8a",
+ "commit": "dbf7886",
  "seeds": [
   300,
   301,
@@ -164,9 +164,16 @@
   "wirings_depends_history": 7,
   "wirings_depends_clear_history": 4,
   "wirings_overlap_history": 4,
+  "wirings_criterion_stroke": 8,
+  "wirings_criterion_poke": 8,
+  "wirings_criterion_history": 7,
   "cells_all": 32,
   "cells": 56,
   "wirings_any_stimulus": 8,
+  "cells_criterion": 23,
+  "cells_chance": 63,
+  "runs_none_chance": 9,
+  "sham_depends": 0,
   "decode_links_stroke_mean": 0.5925,
   "decode_links_late_stroke_mean": 0.5403,
   "decode_units_stroke_mean": 0.6262,
@@ -548,6 +555,36 @@
    true,
    true,
    true
+  ],
+  "criterion_stroke": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "criterion_poke": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "criterion_history": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true
   ]
  },
  "raw": [
@@ -561,5 +598,5 @@
   "research/assembly-chain/results/exp1/topology47/raw.npz",
   "research/assembly-chain/results/exp1/topology48/raw.npz"
  ],
- "created": "2026-12-28T18:36:39+09:00"
+ "created": "2026-12-28T18:57:34+09:00"
 }

@@ -180,3 +180,14 @@ value = 0
 tolerance = 0
 command = "python research/assembly-chain/code/across.py --out {out}"
 result = "research/assembly-chain/results/exp1/across/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-28
+statement = "決まった基準（直接の分を超える・偶然より多く順序をもつ・刺激で変わる）を、3 組の刺激 × 8 つの配線 = 24 のうち 23 が満たす。結果を見たあとの集計"
+metric = "cells_criterion"
+value = 23
+tolerance = 0
+command = "python research/assembly-chain/code/across.py --out {out}"
+result = "research/assembly-chain/results/exp1/across/result.json"
