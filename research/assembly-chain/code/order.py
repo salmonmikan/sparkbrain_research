@@ -69,17 +69,20 @@ def cycle(arm: str, swap: bool) -> list[tuple[float, int, float]]:
 
 
 def train(
-    seed: int, topology: int, cycles: list[list[tuple[float, int, float]]]
+    seed: int,
+    topology: int,
+    cycles: list[list[tuple[float, int, float]]],
+    physics: FieldPhysics = exp1.PHYSICS,
 ) -> dict[tuple[int, int], float]:
     """Learned excitatory weights by (source, target), one second after the last cycle."""
     total = TRAIN_SETTLE_MS + len(cycles) * EVERY_MS + REST_MS
-    live = FastLive(FieldPhysics(), 1_000_000 + seed, UsePlasticity(RULE), total, topology)
+    live = FastLive(physics, 1_000_000 + seed, UsePlasticity(RULE), total, topology)
     live.run(TRAIN_SETTLE_MS)
     for pokes in cycles:
         live.inject(pokes)
         live.run(EVERY_MS)
     live.run(REST_MS)
-    ref = Field(FieldPhysics(), 0, 1, topology)
+    ref = Field(physics, 0, 1, topology)
     rows = zip(ref.src, ref.dst, ref.w, strict=True)
     keys = sorted((int(s), int(t)) for s, t, w in rows if w > 0)
     return dict(zip(keys, live._get()[0], strict=True))
@@ -90,6 +93,16 @@ def teach(seed: int, arm: str, topology: int) -> dict[tuple[int, int], float]:
     return train(seed, topology, [cycle(arm, bool(x)) for x in swap])
 
 
+def held(t: np.ndarray, units: int, bins_10ms: int = 5) -> float:
+    """The highest rate per unit (Hz) that lasted this long: every one of the 10 ms bins has it."""
+    if not len(t):
+        return 0.0
+    bins = np.bincount(((t - t.min()) // 10).astype(int), minlength=bins_10ms)
+    return (
+        float(np.lib.stride_tricks.sliding_window_view(bins, bins_10ms).min(1).max()) / units / 0.01
+    )
+
+
 def respond(
     seed: int,
     topology: int,
@@ -97,18 +110,22 @@ def respond(
     learned: dict[tuple[int, int], float] | None,
     run_ms: int = RUN_MS,
     cut_branches: int = CUT_BRANCHES,
-) -> tuple[np.ndarray, float]:
-    """Rows of (poke, cut, branch, ms, Assembly) and the resting rate, learning off."""
+    physics: FieldPhysics = exp1.PHYSICS,
+) -> tuple[np.ndarray, float, np.ndarray]:
+    """Rows of (poke, cut, branch, ms, Assembly), the resting rate, and per run (at rest first, then
+    by branch and poke) the rates (Hz) held for 50 and 200 ms. Learning is off."""
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     total = WARM_MS + BRANCHES * BETWEEN_MS + run_ms
-    f = Field(FieldPhysics(), 3_000_000 + seed, total, topology)
+    f = Field(physics, 3_000_000 + seed, total, topology)
     if learned is not None:
         ends = zip(f.src, f.dst, f.w, strict=True)
         f.w = np.array([learned.get((int(s), int(t)), x) for s, t, x in ends])
         lib().sim_weights(f.ptr, _d(f.w))
     from_receptor = np.isin(f.src, f.receptors)
     f.run(WARM_MS // 2)
-    rate = len(f.run(WARM_MS // 2)[0]) / f.n / (WARM_MS / 2000)
+    t, _ = f.run(WARM_MS // 2)
+    rate = len(t) / f.n / (WARM_MS / 2000)
+    high = [(held(t, f.n), held(t, f.n, 20))]
     rows = []
     for k in range(BRANCHES):
         for s, name in enumerate(POKES):
@@ -119,17 +136,18 @@ def respond(
                 if name != "none":
                     b.inject(poke(PLACES[name]))
                 t, u = b.run(run_ms)
+                high.append((held(t, f.n), held(t, f.n, 20)))
                 m, a = asm.onsets(asm.ms_raster(t - f.t, u, run_ms, f.n), groups)
                 cols = [np.full_like(m, x) for x in (s, cut, k)]
                 rows.append(np.stack([*cols, m, a], 1))
         f.run(BETWEEN_MS)
-    return np.concatenate(rows), rate
+    return np.concatenate(rows), rate, np.array(high)
 
 
 def life(args: tuple[int, str, int, np.ndarray]) -> tuple[np.ndarray, float]:
     seed, arm, topology, owner = args
     learned = None if ARMS[arm] is None else teach(seed, arm, topology)
-    return respond(seed, topology, owner, learned)
+    return respond(seed, topology, owner, learned)[:2]
 
 
 def collect(seeds: list[int], topology: int, jobs: int) -> dict[str, Any]:

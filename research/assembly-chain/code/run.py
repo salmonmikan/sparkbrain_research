@@ -39,6 +39,7 @@ STIMULI: dict[str, list[tuple[float, int, float]]] = {
     "right_mid": RIGHT + _THEN_MID,
 }
 NAMES = list(STIMULI)
+PHYSICS = FieldPhysics()
 STIMS = NAMES[1:]
 NOISE_A, NOISE_B, CUT = 0, 1, 2
 WARM_MS, GAP_MS, BRANCHES = 5000, 1000, 20
@@ -63,17 +64,17 @@ RUN_MS = max(start(s) for s in NAMES) + WINDOW_MS
 # ---------------------------------------------------------------- running the field
 
 
-def _spontaneous(args: tuple[int, int]) -> tuple[np.ndarray, np.ndarray]:
-    seed, topology = args
-    f = Field(FieldPhysics(), seed, WARM_MS + FIND_MS, topology)
+def _spontaneous(args: tuple[int, int, FieldPhysics]) -> tuple[np.ndarray, np.ndarray]:
+    seed, topology, physics = args
+    f = Field(physics, seed, WARM_MS + FIND_MS, topology)
     f.run(WARM_MS)
     t, u = f.run(FIND_MS)
     return t - WARM_MS, u
 
 
-def find_assemblies(pool: Any, topology: int) -> dict[str, Any]:
-    lives = pool.map(_spontaneous, [(s, topology) for s in FIND_SEEDS])
-    n = FieldPhysics().n_units
+def find_assemblies(pool: Any, topology: int, physics: FieldPhysics = PHYSICS) -> dict[str, Any]:
+    lives = pool.map(_spontaneous, [(s, topology, physics) for s in FIND_SEEDS])
+    n = physics.n_units
     bins = []
     for t, u in lives:
         b = np.zeros((FIND_MS // asm.BIN_MS, n), np.int16)
