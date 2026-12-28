@@ -1,0 +1,50 @@
+{
+ "wirings": 8,
+ "taught": [
+  -0.0568,
+  -0.1068,
+  -0.0069
+ ],
+ "before": [
+  -0.0244,
+  -0.0697,
+  0.0208
+ ],
+ "taught_minus_reverse": [
+  0.0247,
+  -0.0261,
+  0.0756
+ ],
+ "taught_minus_mixed": [
+  0.0292,
+  -0.0081,
+  0.0666
+ ],
+ "taught_minus_apart": [
+  -0.0023,
+  -0.0471,
+  0.0425
+ ],
+ "taught_minus_before": [
+  -0.0324,
+  -0.0768,
+  0.012
+ ],
+ "side": [
+  0.0354,
+  0.0092,
+  0.0616
+ ],
+ "linked_minus_reverse": [
+  0.0209,
+  -0.0034,
+  0.0453
+ ],
+ "order_wirings": 1,
+ "linked_wirings": 0,
+ "verdict": {
+  "order_learned": false,
+  "aimed": true,
+  "linked": false
+ }
+}
