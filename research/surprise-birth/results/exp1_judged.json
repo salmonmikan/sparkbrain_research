@@ -1,0 +1,74 @@
+{
+ "both_blocks": {
+  "J1": true,
+  "J2": true,
+  "J3": true,
+  "J4": true,
+  "J5": false,
+  "J6": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "J1": true,
+   "J2": true,
+   "J3": true,
+   "J4": true,
+   "J6": true
+  },
+  "b": {
+   "J1": true,
+   "J2": true,
+   "J3": true,
+   "J4": true,
+   "J6": true
+  }
+ },
+ "growth": {
+  "J5_settles": false,
+  "J5_below_50": true,
+  "J5_no_runaway": true,
+  "J5_same_rate": true
+ },
+ "after": {
+  "a": {
+   "K1": false,
+   "K1_not_needed": true,
+   "K2": false,
+   "K3": true
+  },
+  "b": {
+   "K1": false,
+   "K1_not_needed": true,
+   "K2": false,
+   "K3": true
+  }
+ },
+ "elsewhere": {
+  "wiring7": {
+   "J1": true,
+   "J2": true,
+   "J3": true
+  },
+  "wiring11": {
+   "J1": true,
+   "J2": true,
+   "J3": true
+  },
+  "wiring23": {
+   "J1": true,
+   "J2": true,
+   "J3": true
+  },
+  "forget1": {
+   "J1": true,
+   "J2": true,
+   "J3": true
+  },
+  "idle1": {
+   "J1": false,
+   "J2": true,
+   "J3": true
+  }
+ }
+}
