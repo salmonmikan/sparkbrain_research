@@ -64,7 +64,9 @@ def build(before: Path, after: Path) -> dict[str, Any]:
     if not np.allclose(gain.mean(1), [r["gain"] for r in rows], atol=1e-3):
         raise SystemExit("gain per life does not add up to the gain in predict.py")
     first = [r["carry"] for r in rows]
-    again = predict.scored([r | {"carry": float(c)} for r, c in zip(rows, carry.mean(1))])
+    again = predict.scored(
+        [r | {"carry": float(c)} for r, c in zip(rows, carry.mean(1), strict=True)]
+    )
     chains = gain.mean(1) >= predict.CHAINS
     return {
         "directions": len(rows),
