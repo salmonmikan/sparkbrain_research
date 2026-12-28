@@ -4,13 +4,16 @@
     python -m sparkbrain.runtime --speed 0      # as fast as the CPU allows
     python -m sparkbrain.runtime --learn input  # co-firing learning while input is given
     python -m sparkbrain.runtime --learn use    # much-used connections stay, unused fade
+    python -m sparkbrain.runtime --birth surprise  # what nothing announced makes a Spark
     python -m sparkbrain.runtime --load snap.json
     python -m sparkbrain.runtime --view         # also as a page: http://127.0.0.1:8765
 
 Commands (type while it runs):
     f / b            stroke forward / backward
     poke 6 7 8 9     poke receptors (0-15) at once
-    s                status: field time, firing rate, inputs
+    pair 1 2 3 - 9 10 11   poke some receptors, others 24 ms later, stronger than poke does
+                     (what --birth surprise learns); pair 1 2 3 pokes only the first ones
+    s                status: field time, firing rate, inputs, with births also the Sparks
     w                firing per unit over the last 200 ms, as a 16 x 8 map
     pause / go       pause / resume
     learn on|off|input   switch the learning gate (with --learn; "input" not with use)
@@ -23,9 +26,13 @@ Commands (type while it runs):
     refill 4         with --learn use: a unit firing less than 4 times a second gets the
                      inputs it has left strengthened together (0 = off, the default; goes
                      with --count input --idle 0.01 --forget 0.5)
+    birth surprise|off   with --birth: a touch that no Spark announced makes a new Spark
+                     that joins what was touched just before to it (goes with --learn use
+                     --forget 0.25); off = no new ones, those there live on
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay; with --learn use also
-                     PATH.settings.json, the settings and when they were switched
+                     PATH.settings.json, the settings and when they were switched, and with
+                     --birth PATH.birth.json, the same for births
     q                stop
 """
 
@@ -40,6 +47,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from .birth import SurpriseBirth, pair
 from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
@@ -110,6 +118,12 @@ def main(argv: list[str] | None = None) -> int:
         help="with --learn use; units firing less often than this per second get their "
         "remaining inputs strengthened, default 0 = off, tested with 4",
     )
+    ap.add_argument(
+        "--birth",
+        choices=("off", "surprise"),
+        help="surprise = a touch nothing announced makes a new unit (a Spark); off = none, "
+        "but it can be switched on while running",
+    )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     ap.add_argument("--view", action="store_true", help="show the field in a browser")
@@ -141,6 +155,12 @@ def main(argv: list[str] | None = None) -> int:
         use = UsePlasticity(gate="off")
         if snapshot is None or UsePlasticity.name in snapshot.get("mechanisms", {}):
             mechs = [use]
+    saved = {} if snapshot is None else snapshot.get("mechanisms", {})
+    birth = None
+    if args.birth or args.view or SurpriseBirth.name in saved:  # off, it changes nothing
+        birth = SurpriseBirth(birth=args.birth or "off")
+    if birth is not None and (snapshot is None or birth.name in saved):
+        mechs = [*mechs, birth]
     if snapshot is not None:
         live = LiveField.from_state_dict(snapshot, mechanisms=mechs)
     else:
@@ -150,9 +170,12 @@ def main(argv: list[str] | None = None) -> int:
         live = LiveField(physics, noise_seed=args.seed, mechanisms=mechs)
     if use is not None:  # again after --load, so they win over the snapshot's values
         use.rule = replace(use.rule, **given)
-    if use is not None and not mechs:  # a snapshot without learning, opened with --view
-        mechs = [use]
-        live.add_mechanism(use)
+    for mech in (use, birth):  # the snapshot was made without it
+        if mech is not None and mech not in mechs:
+            live.add_mechanism(mech)
+    if birth is not None and args.birth:
+        birth.birth = args.birth
+    learning = next((m for m in live.mechanisms if hasattr(m, "gate")), None)
     loop = LiveLoop(live, speed=args.speed or None)
     view = None
     if args.view:
@@ -177,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.report_every > 0:
         threading.Thread(target=report, daemon=True).start()
-    print("running. f/b = stroke, poke N.., s, w, pause, go, save PATH, log PATH, q")
+    print("running. f/b = stroke, poke N.., pair N.. - N, s, w, pause, go, save PATH, log PATH, q")
     width = live.physics.width
     try:
         for line in sys.stdin:
@@ -191,16 +214,25 @@ def main(argv: list[str] | None = None) -> int:
                 )
             elif cmd == "poke" and rest:
                 loop.inject(poke(int(r) for r in rest), "poke " + " ".join(rest))
+            elif cmd == "pair" and rest:
+                cut = rest.index("-") if "-" in rest else len(rest)
+                first, then = ([int(r) for r in part] for part in (rest[:cut], rest[cut + 1 :]))
+                loop.inject(pair(first, then), line.strip())
             elif cmd == "s":
                 print(loop.status())
+                if birth is not None:
+                    alive, born = loop.read(lambda _: (len(birth.sparks), birth.born))
+                    print(f"Sparks: {alive} alive, {born} born")
             elif cmd == "w":
                 print(loop.read(lambda lv: _map(lv, 200.0)))
             elif cmd == "pause":
                 loop.pause()
             elif cmd == "go":
                 loop.resume()
-            elif cmd == "learn" and rest and mechs:
-                _switch(loop, mechs[0], "gate", rest[0])
+            elif cmd == "learn" and rest and learning is not None:
+                _switch(loop, learning, "gate", rest[0])
+            elif cmd == "birth" and rest and birth is not None:
+                _switch(loop, birth, "birth", rest[0])
             elif cmd == "idle" and rest and use is not None:
                 _switch(loop, use, "idle", rest[0])
             elif cmd == "forget" and rest and use is not None:
@@ -216,11 +248,12 @@ def main(argv: list[str] | None = None) -> int:
                 now = loop.snapshot()
                 Path(rest[0]).write_text(json.dumps(now["input_log"], indent=1), encoding="utf-8")
                 print("wrote", rest[0])
-                if use is not None:
-                    settings = now["mechanisms"][use.name]["settings_log"]
-                    beside = Path(rest[0] + ".settings.json")
-                    beside.write_text(json.dumps(settings, indent=1), encoding="utf-8")
-                    print("wrote", beside)
+                for mech, ending in ((use, ".settings.json"), (birth, ".birth.json")):
+                    if mech is not None:
+                        settings = now["mechanisms"][mech.name]["settings_log"]
+                        beside = Path(rest[0] + ending)
+                        beside.write_text(json.dumps(settings, indent=1), encoding="utf-8")
+                        print("wrote", beside)
             elif cmd:
                 print("?", cmd)
     except KeyboardInterrupt:

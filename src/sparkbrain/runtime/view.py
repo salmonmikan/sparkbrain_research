@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from .assemblies import AssemblyReader
+from .birth import SurpriseBirth, pair
 from .live import LiveField, Spikes, build_field, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
@@ -44,7 +45,9 @@ from .plasticity import CoFiringPlasticity
 STATIC = Path(__file__).with_name("static")
 WEIGHT_MS = 200  # field ms between two looks at the weights
 WEIGHT_STEP = 1 / 80  # one unit of a weight byte, as a share of the starting weight
-SETTINGS = ("gate", "idle", "forget", "count", "refill")
+SETTINGS = ("gate", "idle", "forget", "count", "refill", "birth")
+WORDS = ("gate", "count", "birth")  # settings that are not numbers
+PAIR = ((1, 2, 3), (10, 11, 12))  # what the page's buttons teach
 KEEP_MS = 60_000  # how much of the past the live tape holds
 FRAME_S = 0.04  # wall seconds between two events of the stream
 MAX_BODY = 4096
@@ -52,10 +55,18 @@ MAX_BODY = 4096
 
 def setting_values(live: LiveField) -> dict[str, Any]:
     """The learning settings that can be seen and changed on the page."""
+    values: dict[str, Any] = {}
     for mech in live.mechanisms:
-        if hasattr(mech, "gate"):
-            return {k: getattr(mech, k) for k in SETTINGS if hasattr(mech, k)}
-    return {}
+        values = {k: getattr(mech, k) for k in SETTINGS if hasattr(mech, k)} | values
+    return values
+
+
+def spark_counts(live: LiveField) -> dict[str, int] | None:
+    """How many Sparks live, and how many were ever born. None without ``SurpriseBirth``."""
+    for mech in live.mechanisms:
+        if isinstance(mech, SurpriseBirth):
+            return {"alive": len(mech.sparks), "born": mech.born}
+    return None
 
 
 def _gates(live: LiveField) -> list[str]:
@@ -212,6 +223,7 @@ class ViewServer:
             "lag_ms": round(st.lag_ms),
             "speed": self.loop.speed,
             "settings": self.loop.read(setting_values),
+            "sparks": self.loop.read(spark_counts),
             "missing_ms": self.reader.missing_ms,
             "can_search": self.reader.can_search,
             "missed": self.reader.missed,
@@ -234,6 +246,11 @@ class ViewServer:
             ):
                 raise ValueError("receptors must be a list of receptor numbers")
             loop.inject(poke(receptors), "poke " + " ".join(map(str, receptors)))
+        elif what == "pair":
+            whole = order.get("whole")
+            if not isinstance(whole, bool):
+                raise ValueError("whole must be true (the pair) or false (its cue)")
+            loop.inject(pair(PAIR[0], PAIR[1] if whole else ()), "pair" if whole else "cue")
         elif what == "pause":
             loop.pause()
         elif what == "go":
@@ -250,7 +267,7 @@ class ViewServer:
     def _set(self, name: Any, value: Any) -> None:
         if name not in SETTINGS:
             raise ValueError("unknown setting")
-        value = str(value) if name in ("gate", "count") else _number(value, 0.0, 1000.0)
+        value = str(value) if name in WORDS else _number(value, 0.0, 1000.0)
 
         def change(live: LiveField) -> None:
             for mech in live.mechanisms:
@@ -367,4 +384,4 @@ class _Handler(BaseHTTPRequestHandler):
         self.wfile.flush()
 
 
-__all__ = ["Tape", "ViewServer", "page", "setting_values", "to_json"]
+__all__ = ["Tape", "ViewServer", "page", "setting_values", "spark_counts", "to_json"]
