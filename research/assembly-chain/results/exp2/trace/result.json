@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "assembly-chain",
  "agent": "claude-duet",
- "commit": "e35e391",
+ "commit": "bcea24f",
  "metrics": {
   "guess": 0.9349,
   "rightward": 0.1272,
@@ -16,7 +16,7 @@
   "guess_lowest": 0.7188,
   "fewer_others_taught": 1
  },
- "created": "2026-12-28T20:00:51+09:00",
+ "created": "2026-12-28T20:10:12+09:00",
  "command": "python research/assembly-chain/code/order_trace.py --out research/assembly-chain/results/exp2/trace",
  "seeds": [
   1000,
@@ -82,6 +82,7 @@
   "exploratory": true
  },
  "raw": [
+  "research/assembly-chain/results/exp2/trace/raw.npz",
   "research/assembly-chain/results/exp2/topology51/raw.npz",
   "research/assembly-chain/results/exp2/topology52/raw.npz",
   "research/assembly-chain/results/exp2/topology53/raw.npz",

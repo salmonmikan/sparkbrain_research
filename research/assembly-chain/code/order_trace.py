@@ -1,7 +1,7 @@
 """Experiment 2, afterwards: is the taught order in the connections, and what does a poke do
 to the other Assemblies? Exploratory: written after the result of order.py was known.
 
-    python research/assembly-chain/code/order_trace.py --out DIR
+    python research/assembly-chain/code/order_trace.py --out DIR [--check]
 
 1. order in the connections: teach LR and RL again (same seeds, so the same weights) and
    guess the arm of each life from its weights alone, by the nearer mean of the other lives.
@@ -43,20 +43,31 @@ def guess(a: np.ndarray, b: np.ndarray) -> float:
     return right / (2 * n)
 
 
-def in_connections(pool: Any, topology: int) -> dict[str, float]:
+def collect(pool: Any, topology: int) -> dict[str, np.ndarray]:
+    """The learned weights over the starting ones, (arm LR/RL, seed, connection), and the
+    connections as (from, to)."""
     ref = order.Field(order.FieldPhysics(), 0, 1, topology)
     rows = zip(ref.src, ref.dst, ref.w, strict=True)
     start = {(int(s), int(t)): w for s, t, w in rows if w > 0}
     keys = sorted(start)
     w0 = np.array([start[k] for k in keys])
-    lives = {
-        arm: np.array(pool.map(_weights, [(s, arm, topology) for s in SEEDS], chunksize=4)) / w0
+    got = [
+        np.array(pool.map(_weights, [(s, arm, topology) for s in SEEDS], chunksize=4)) / w0
         for arm in ("LR", "RL")
-    }
-    dx = np.array([t % 16 - s % 16 for s, t in keys])
-    gap = lives["LR"].mean(0) - lives["RL"].mean(0)
+    ]
     return {
-        "guess": guess(lives["LR"], lives["RL"]),
+        f"ratio{topology}": np.array(got, np.float16),
+        f"links{topology}": np.array(keys, np.uint8),
+    }
+
+
+def in_connections(raw: dict[str, np.ndarray], topology: int) -> dict[str, float]:
+    lr, rl = raw[f"ratio{topology}"].astype(float)
+    x = raw[f"links{topology}"].astype(int) % 16
+    dx = x[:, 1] - x[:, 0]
+    gap = lr.mean(0) - rl.mean(0)
+    return {
+        "guess": guess(lr, rl),
         "rightward": float(gap[dx > 0].mean()),
         "leftward": float(gap[dx < 0].mean()),
     }
@@ -87,14 +98,8 @@ def in_response(topology: int) -> dict[str, float]:
     return out
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--jobs", type=int, default=4)
-    a = p.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
-    with Pool(a.jobs) as pool:
-        rows = {t: in_connections(pool, t) | in_response(t) for t in WIRINGS}
+def analyse(raw: dict[str, np.ndarray]) -> dict[str, Any]:
+    rows = {t: in_connections(raw, t) | in_response(t) for t in WIRINGS}
     summary: dict[str, Any] = {
         k: round(float(np.mean([r[k] for r in rows.values()])), 4) for k in rows[WIRINGS[0]]
     }
@@ -103,12 +108,36 @@ def main() -> None:
     summary["per_wiring"] = {
         str(t): {k: round(v, 4) for k, v in r.items()} for t, r in rows.items()
     }
+    return summary
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--check", action="store_true", help="recompute the summary from raw.npz")
+    a = p.parse_args()
+    if a.check:
+        with np.load(a.out / "raw.npz") as z:
+            again = json.loads(json.dumps(analyse(dict(z))))
+        if again != json.loads((a.out / "summary.json").read_text()):
+            raise SystemExit("summary.json does not match raw.npz")
+        print("summary.json matches raw.npz")
+        return
+    a.out.mkdir(parents=True, exist_ok=True)
+    raw: dict[str, np.ndarray] = {}
+    with Pool(a.jobs) as pool:
+        for t in WIRINGS:
+            raw |= collect(pool, t)
+    np.savez_compressed(a.out / "raw.npz", **raw)
+    summary = analyse(raw)
     extra = {
         "command": f"python research/assembly-chain/code/order_trace.py --out "
         f"{order.exp1.shown(a.out)}",
         "seeds": list(SEEDS),
         "config": {"wirings": list(WIRINGS), "exploratory": True},
-        "raw": [f"research/assembly-chain/results/exp2/topology{t}/raw.npz" for t in WIRINGS],
+        "raw": [f"{order.exp1.shown(a.out)}/raw.npz"]
+        + [f"research/assembly-chain/results/exp2/topology{t}/raw.npz" for t in WIRINGS],
     }
     order.record(a.out, summary, extra)
     print(json.dumps(summary, indent=1))
