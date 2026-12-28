@@ -419,6 +419,11 @@ def numbers(rows: list[dict[str, Any]], cuts: list[Any]) -> tuple[Any, Any]:
     return values, m
 
 
+def shown(path: Path) -> str:
+    path = path.resolve()
+    return str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=Path, required=True)
@@ -445,7 +450,7 @@ def main() -> None:
         "commit": commit.stdout.strip(), "seeds": args.seeds, "wirings": args.wirings,
         "date": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d"),
         "seconds": round(time.time() - start), "metrics": m,
-        "per_wiring": {str(t): v for t, v in values.items()}, "raw": "raw.npz",
+        "per_wiring": {str(t): v for t, v in values.items()}, "raw": [shown(raw)],
     }  # fmt: skip
     (args.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: round(v, 3) for k, v in m.items()
