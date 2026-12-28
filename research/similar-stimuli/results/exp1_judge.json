@@ -1,0 +1,32 @@
+{
+ "both_blocks": {
+  "R1_recalled": true,
+  "R2_foils": false,
+  "R2_twins": false,
+  "R3_few": false,
+  "R3_settles": true,
+  "R3_below_50": true,
+  "R3_no_runaway": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "R1_recalled": true,
+   "R2_foils": false,
+   "R2_twins": false,
+   "R3_few": false,
+   "R3_settles": true,
+   "R3_below_50": true,
+   "R3_no_runaway": true
+  },
+  "b": {
+   "R1_recalled": true,
+   "R2_foils": false,
+   "R2_twins": false,
+   "R3_few": false,
+   "R3_settles": true,
+   "R3_below_50": true,
+   "R3_no_runaway": true
+  }
+ }
+}

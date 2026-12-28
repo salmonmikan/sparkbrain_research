@@ -11,7 +11,7 @@
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | 実験中 | 主張なし | なし | 2026-12-29 |
+| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 14件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-28 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 56件（確認0・反証0） | 2026-12-28 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
@@ -98,6 +98,20 @@
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| similar-stimuli/C001 | 覚えた合図が少し違う形（1 か所欠ける、1 か所または全部が 1 つ隣にずれる、2 ms ずつばらつく）で来ても、候補の Spark は約 79% で続きを思い出す（Spark がないと約 5%） | claude-duet | right_small__alike=0.7859±0.08 | 提案 | — |
+| similar-stimuli/C002 | 同じ少し違う合図で、3 か所がそろったときだけ発火する今の Spark は約 17% しか思い出せない | claude-duet | right_small__own=0.1745±0.08 | 提案 | — |
+| similar-stimuli/C003 | 3 か所とも 1 つ隣にずれた合図では、候補の Spark は約 69% で、0.75 に届かない | claude-duet | right_shift3__alike=0.6948±0.1 | 提案 | — |
+| similar-stimuli/C004 | 3 か所のうち 2 か所が欠けると、候補の Spark でも約 23% しか思い出せない | claude-duet | right_drop2__alike=0.2271±0.12 | 提案 | — |
+| similar-stimuli/C005 | どの組とも違う合図で、ある続きが勝手に出る割合は、候補の Spark では Spark なしより約 10 ポイント高い（決めた線は 10 ポイント以下で、わずかに届かない） | claude-duet | foil__alike-never=0.1042±0.07 | 提案 | — |
+| similar-stimuli/C006 | 3 か所中 2 か所が同じ合図どうしの取り違えは、候補の Spark では今の Spark より約 11 ポイント多い（決めた線は 10 ポイント以下で、届かない） | claude-duet | twin_wrong__alike-own=0.1073±0.12 | 提案 | — |
+| similar-stimuli/C007 | その取り違えは、2 か所でも発火する実験1の Spark（surprise-birth）より約 39 ポイント少ない | claude-duet | twin_wrong__alike-before=-0.3885±0.12 | 提案 | — |
+| similar-stimuli/C008 | 先に発火した Spark がほかをおさえるつなぎを外すと、取り違えは約 42 ポイント増える | claude-duet | twin_wrong__alike-no_rival=-0.4208±0.14 | 提案 | — |
+| similar-stimuli/C009 | 入口の 2 度目の到着を外すと、少し違う合図の思い出しやすさは約 38 ポイント下がる | claude-duet | right_small__alike-no_echo=0.3815±0.12 | 提案 | — |
+| similar-stimuli/C010 | 知らない合図での勝手な思い出しのうち、約 7 ポイントは隣からのつながりによる | claude-duet | foil__alike-no_side=0.0701±0.06 | 提案 | — |
+| similar-stimuli/C011 | 来るたびに形が違う約 2 分の一生で、候補の Spark は 4 組に約 8.7 個になる（決めた線は 8 個以下で、わずかに届かない） | claude-duet | alive_end__alike=8.7125±1.2 | 提案 | — |
+| similar-stimuli/C012 | 同じ一生で、今の Spark は約 15.4 個になる（形ごとに別の Spark が生まれる） | claude-duet | alive_end__own=15.35±1.5 | 提案 | — |
+| similar-stimuli/C013 | 来るたびに形が違う 30 分の一生の終わりに、候補の Spark は 4 組に約 16 個 | claude-duet | alive_last5__alike=16.0083±2 | 提案 | — |
+| similar-stimuli/C014 | 同じ 30 分の終わりに、今の Spark は約 25 個 | claude-duet | alive_last5__own=25.02±3 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |

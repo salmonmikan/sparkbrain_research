@@ -1,14 +1,159 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 追試は replications.toml に追記されます（このファイルは書き換えない）。
-#
-# [[claim]]
-# id = "C001"
-# by = "claude-duet"
-# date = 2026-12-17
-# statement = "何がどうなったかを1文で"
-# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
-# value = 0.53
-# tolerance = 0.02                   # この幅に入れば再現とみなす
-# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
-# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
-# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+# 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261229.md）。線ごとの合否は notes/exp1_20261229.md。
+# 許容幅には、別の 8 配線（results/exp1_*_b）での値も入る。
+# C008〜C010 は、線を引かずに書くと決めておいた比較。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-29
+statement = "覚えた合図が少し違う形（1 か所欠ける、1 か所または全部が 1 つ隣にずれる、2 ms ずつばらつく）で来ても、候補の Spark は約 79% で続きを思い出す（Spark がないと約 5%）"
+metric = "right_small__alike"
+value = 0.7859
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ少し違う合図で、3 か所がそろったときだけ発火する今の Spark は約 17% しか思い出せない"
+metric = "right_small__own"
+value = 0.1745
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-29
+statement = "3 か所とも 1 つ隣にずれた合図では、候補の Spark は約 69% で、0.75 に届かない"
+metric = "right_shift3__alike"
+value = 0.6948
+tolerance = 0.1
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-29
+statement = "3 か所のうち 2 か所が欠けると、候補の Spark でも約 23% しか思い出せない"
+metric = "right_drop2__alike"
+value = 0.2271
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-29
+statement = "どの組とも違う合図で、ある続きが勝手に出る割合は、候補の Spark では Spark なしより約 10 ポイント高い（決めた線は 10 ポイント以下で、わずかに届かない）"
+metric = "foil__alike-never"
+value = 0.1042
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-29
+statement = "3 か所中 2 か所が同じ合図どうしの取り違えは、候補の Spark では今の Spark より約 11 ポイント多い（決めた線は 10 ポイント以下で、届かない）"
+metric = "twin_wrong__alike-own"
+value = 0.1073
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その取り違えは、2 か所でも発火する実験1の Spark（surprise-birth）より約 39 ポイント少ない"
+metric = "twin_wrong__alike-before"
+value = -0.3885
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-29
+statement = "先に発火した Spark がほかをおさえるつなぎを外すと、取り違えは約 42 ポイント増える"
+metric = "twin_wrong__alike-no_rival"
+value = -0.4208
+tolerance = 0.14
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入口の 2 度目の到着を外すと、少し違う合図の思い出しやすさは約 38 ポイント下がる"
+metric = "right_small__alike-no_echo"
+value = 0.3815
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-29
+statement = "知らない合図での勝手な思い出しのうち、約 7 ポイントは隣からのつながりによる"
+metric = "foil__alike-no_side"
+value = 0.0701
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part same --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_same_a/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-29
+statement = "来るたびに形が違う約 2 分の一生で、候補の Spark は 4 組に約 8.7 個になる（決めた線は 8 個以下で、わずかに届かない）"
+metric = "alive_end__alike"
+value = 8.7125
+tolerance = 1.2
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part varied --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_varied_a/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、今の Spark は約 15.4 個になる（形ごとに別の Spark が生まれる）"
+metric = "alive_end__own"
+value = 15.35
+tolerance = 1.5
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part varied --seeds 3000 3048 --wirings 301"
+result = "research/similar-stimuli/results/exp1_varied_a/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-29
+statement = "来るたびに形が違う 30 分の一生の終わりに、候補の Spark は 4 組に約 16 個"
+metric = "alive_last5__alike"
+value = 16.0083
+tolerance = 2.0
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part long --seeds 3200 3216 --wirings 301"
+result = "research/similar-stimuli/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 30 分の終わりに、今の Spark は約 25 個"
+metric = "alive_last5__own"
+value = 25.02
+tolerance = 3.0
+command = "python research/similar-stimuli/code/exp1.py --out {out} --part long --seeds 3200 3216 --wirings 301"
+result = "research/similar-stimuli/results/exp1_long_a/result.json"
