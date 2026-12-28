@@ -5,9 +5,9 @@ question = "予測が外れたときに新しい Spark が生まれると、前�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2"]
-prs = [245, 251]
-updated = 2026-12-28
+branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime"]
+prs = [245, 251, 252]
+updated = 2026-12-29
 +++
 
 # 驚きで生まれる Spark
@@ -20,7 +20,7 @@ updated = 2026-12-28
 4. 効いたのは主に「合図だけで発火する」こと（C022）。それが実験1の失敗の原因だったかは、向きは合うが線に届かず、確かめきれていない（C020）。
 5. 当てやすさに効いているのは「この組をつなぐ Spark がまだいない」の部分。予告の外れを測っても当てやすさは良くならない（C010）。
 
-## おすすめ（まだ採用していない。既定は変えていない）
+## おすすめ（runtime に切り替え式で入れた。既定は変えていない）
 
 - 驚きの測り方: 直前に触れた場所といま触れた場所をつなぐ Spark が、まだいないこと。予告も測ると、30 分では少ない数で済む。
 - つなぐ先: 直前に触れられた場所 → 新しい Spark → いま触れられた場所。
@@ -29,13 +29,20 @@ updated = 2026-12-28
 ## 決まったこと
 
 - 2026-12-28 ゆうきさん「試す」: 合図だけで発火する Spark に直し、30 分をやり直す → 実験2。
+- 2026-12-29 ゆうきさん「入れる」: runtime に切り替え式で入れる → `SurpriseBirth`（`--birth surprise`、既定は off）。実験2の「own」と、発火、生まれた Spark、消えた Spark、重みが一致する（3 つの場、各 56 秒、`test_grow.py`）。
+
+## runtime で動かして見えたこと（主張ではない。`results/runtime_switch/`、16 seed）
+
+- 組を 5 回見せたあと合図だけを入れると、続きの 3 か所のうち発火したのは 91 %。生まれない場合は 5 %。
+- 同じ向きに 10 回なでると、Spark が 6〜10 個（平均 8.4）生まれる。なで方が同じでも、前の Spark が使い回されず増える。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- この仕組みを runtime に、既定は変えずに切り替えとして入れるか。
+- 次に、数が増え続けないようにする実験をするか。
 
 ## 次の候補
 
+- 同じなで方では新しい Spark が増えないようにする。
 - もう来ない組の Spark を消して、60 分でも数が落ち着くようにする。
 - 合図が欠けたり、時刻がばらついたりしても思い出せるか。
 
@@ -43,5 +50,5 @@ updated = 2026-12-28
 
 - 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)
 - 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)
-- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`judge.py` 判定、`test_grow.py` runtime と同じかの確認）
+- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`judge.py` 判定、`runtime_switch.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
 - 結果: `results/`

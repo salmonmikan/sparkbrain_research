@@ -52,6 +52,14 @@
     <fieldset id="forget"><legend>忘れる速さ</legend></fieldset>
     <fieldset id="count"><legend>消えにくさに数える使用</legend></fieldset>
     <fieldset id="refill"><legend>発火が減ったユニットを強め直す</legend></fieldset>
+    <fieldset id="birth"><legend>予想外の触れ方で新しい Spark を生む</legend></fieldset>
+    <div id="sparks" hidden>
+      <p id="alive"></p>
+      <button id="whole" type="button">組を見せる</button>
+      <button id="cue" type="button">合図だけ</button>
+      <p>Spark は、直前に触れた場所と、いま触れた場所をつなぐユニットです。「組を見せる」は3か所に触れてから、24ミリ秒後に別の3か所に触れます。何度か見せてから「合図だけ」を押すと、触れていない3か所も光ることがあります。Spark そのものは図に出ません。</p>
+      <p>実験では、忘れる速さ0.25、入力がないあいだの学び0.03と一緒に使いました。続きを当てられなくなった Spark は、しだいに弱まって消えます。</p>
+    </div>
     <p>変えた時刻は場の時刻で残るので、同じ動きをあとから作り直せます。</p>
   </section>
   <section id="reading" hidden>
