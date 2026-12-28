@@ -3,7 +3,7 @@
  "theme": "surprise-birth",
  "agent": "claude-duet",
  "command": "python research/surprise-birth/code/why.py --out research/surprise-birth/results/exp1_why",
- "commit": "see git log",
+ "commit": "fb2bb20a",
  "seeds": [
   1000,
   1001,
@@ -37,5 +37,5 @@
  "raw": [
   "research/surprise-birth/results/exp1_why/rows.json"
  ],
- "created": "2026-12-28T20:10:59+09:00"
+ "created": "2026-12-28T20:17:36+09:00"
 }
