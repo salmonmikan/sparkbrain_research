@@ -10,9 +10,11 @@
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
+| [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-28 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 56件（確認0・反証0） | 2026-12-28 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 15件（確認0・反証0） | 2026-12-29 |
+| [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -101,8 +103,36 @@
 | reverberation/C004 | ゲイン 3.0・抑制 4 でノイズを抜くと、発火が続く時間の中央値は約 790 ms に伸びる（ノイズありの 210 ms より長い） | claude-duet | lifetime_ms_g30_inh4_no_noise=790±300 | 提案 | — |
 | reverberation/C005 | ゲイン 3.5・抑制 4 では、刺激が直接届く範囲の外で、300 ms のうちに約 84 個（全 112 個中）が余分に発火する | claude-duet | extra_outside_units_g35_inh4=84.25±20 | 提案 | — |
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
+| rule-reversal/C001 | 規則が青から緑に変わって 10 分たっても、別の Spark が生まれる場では、古い続き（青）を約 94% 当てられる（もう 1 組の 24 配線では 82%） | claude-duet | old_2_160__own=0.9375±0.15 | 提案 | — |
+| rule-reversal/C002 | 同じ時点で、新しい続き（緑）も約 85% 当てられる | claude-duet | new_2_160__own=0.8542±0.12 | 提案 | — |
+| rule-reversal/C003 | 規則が青に戻って 10 分たった時点で、青を約 94% 当てられる | claude-duet | old_3_160__own=0.9375±0.12 | 提案 | — |
+| rule-reversal/C004 | 同じ時点で、10 分来ていない緑も約 84% 当てられる。古い記憶と新しい記憶の両方が残る | claude-duet | new_3_160__own=0.8403±0.12 | 提案 | — |
+| rule-reversal/C005 | 2 期の終わりの青は、1 つの Spark のつながりを移していく場合より約 32 ポイント高い（移す側が忘れるのは、ほとんど作りの上で決まっている） | claude-duet | old_2_160__own-overwrite=0.3194±0.15 | 提案 | — |
+| rule-reversal/C006 | 3 期の終わりの緑も、つながりを移していく場合より約 44 ポイント高い | claude-duet | new_3_160__own-overwrite=0.4444±0.15 | 提案 | — |
+| rule-reversal/C007 | 今ある Spark に新しいつながりを足すだけでも、3 期の終わりの緑を約 88% 当てられる。新しい Spark が生まれることは必須ではない | claude-duet | new_3_160__add=0.875±0.12 | 提案 | — |
+| rule-reversal/C008 | 青に戻って 10 分たっても、合図の約 31% では来なくなった緑のほうが強く出る（もう 1 組は 42%。偶然 50%） | claude-duet | newfirst_3_160__own=0.3125±0.15 | 提案 | — |
+| rule-reversal/C009 | 緑に変わって 10 分たっても、緑のほうが強く出るとは言えない（緑が強い割合 0.40、もう 1 組は 0.58。偶然 0.5） | claude-duet | newfirst_2_160__own=0.3958±0.2 | 提案 | — |
+| rule-reversal/C010 | 外れた Spark を弱めると、2 期の終わりに緑のほうが強く出る（緑が強い割合 0.67、もう 1 組は 0.85） | claude-duet | newfirst_2_160__doubt=0.6667±0.2 | 提案 | — |
+| rule-reversal/C011 | その代わり、青に戻ったあとの緑は約 56% まで薄れる（弱めない場合は 84%） | claude-duet | new_3_160__doubt=0.5625±0.15 | 提案 | — |
+| rule-reversal/C012 | 30 秒しか経験していない青は、そのあと何も来なくても 10 分で約 54%（偶然 50%）まで薄れる | claude-duet | old_2_160__gone=0.5417±0.15 | 提案 | — |
+| rule-reversal/C013 | 規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線） | claude-duet | alive_16_8__own=6±1 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
+| spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
+| spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |
+| spark-differentiation/C004 | 1 回の一生の中のユニットのばらつきのうち、左右どちらの経験だったかで決まるのは約 8% | claude-duet | two_labs_experience_both_side=0.0753±0.03 | 提案 | — |
+| spark-differentiation/C005 | 同じばらつきのうち、始めの配線（どちらの経験にも共通の分を含む）で決まるのは約 29% | claude-duet | two_labs_wiring_both_side=0.2938±0.03 | 提案 | — |
+| spark-differentiation/C006 | 同じばらつきのうち、その一生だけの巡り合わせ（場の雑音）で決まるのは約 35% | claude-duet | two_labs_this_life_both_side=0.3505±0.06 | 提案 | — |
+| spark-differentiation/C007 | 経験の取り分は、配線の取り分より小さい（差は負） | claude-duet | experience_minus_wiring_both=-0.2185±0.03 | 提案 | — |
+| spark-differentiation/C008 | 左右の経験でできた差は、入力なしの 2 分のあとも約 8 割残る（配線ごとの幅は大きい） | claude-duet | kept_both_side=0.833±0.26 | 提案 | — |
+| spark-differentiation/C009 | しきい値だけが動く場では、左右の経験でできた差は、入力なしの 2 分で消える（再現の相関が約 0） | claude-duet | again_rested_threshold_side=-0.0516±0.08 | 提案 | — |
+| spark-differentiation/C010 | 左右の経験でできた差の約 7 割は、つながりを移すと一緒に移る（残りはしきい値） | claude-duet | from_links_both_side=0.7215±0.14 | 提案 | — |
+| spark-differentiation/C011 | 経験で中継の仕事が増えたユニット 8 個を黙らせても、その経験に特有の損失は見えない（同じ 8 個を別の経験の場で黙らせたときとの差が 0 をまたぐ） | claude-duet | loss_took_own_minus_other=0.071±0.15 | 提案 | — |
+| spark-differentiation/C012 | 入力を覚えている長さも動くようにしても、経験の取り分は増えない（差が 0 をまたぐ） | claude-duet | tau_adds_experience=-0.0052±0.03 | 提案 | — |
+| spark-differentiation/C013 | 同じつながりで生まれた双子の Spark は、抑え合いがなければほとんど分かれない（同じ一生の生まれたての Spark どうしのばらつきの約 8%） | claude-duet | part_twin_twins=0.0784±0.06 | 提案 | — |
+| spark-differentiation/C014 | 双子が互いに抑え合うと分かれる（同じばらつきの約 67%） | claude-duet | part_twin_rivals=0.6732±0.07 | 提案 | — |
+| spark-differentiation/C015 | 生まれたての Spark は、よく刺激される側に多く答えるようになる（左右の答えの差が、左の多い一生で約 2.3 発ぶん左寄り） | claude-duet | newborn_to_frequent_twins=2.2629±0.75 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
@@ -182,6 +212,17 @@
 | use-dependent-forgetting/C054 | どちらの刺激にも使われなかったつながりだけ忘れないようにすると、戻さない規則の発火が約 20 ポイント上がる（発火が落ちる主な原因は、使われなかったつながりが消えること。減った分の約 3 分の 2） | claude-duet | diff_rate_unused_kept_minus_new_i01_t20_600000=0.1994±0.09 | 提案 | — |
 | use-dependent-forgetting/C055 | refill で 20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.93 で当たる | claude-duet | trace_refill_n20=0.9299±0.08 | 提案 | — |
 | use-dependent-forgetting/C056 | refill で 1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 80% 残る | claude-duet | rate_part_refill_n1_180000=0.8025±0.04 | 提案 | — |
+| use-dependent-forgetting/C057 | 今の大きさの場（16×8）の、まだ使っていない配線 8 種類のうち 7 つで、refill の差 0.2 以上と発火 80% 以上が並ぶ | claude-duet | 16x8_wirings_both=7±1 | 提案 | — |
+| use-dependent-forgetting/C058 | 小さい場（8×8）では、差を測れる配線 8 種類の全部で、refill の差 0.2 以上と発火 80% 以上が並ぶ | claude-duet | 8x8_wirings_both=8±2 | 提案 | — |
+| use-dependent-forgetting/C059 | 入力の合計をそろえた密な場（1 細胞に約 11 本）では、配線 8 種類のうち 7 つで差と発火の両方が残る | claude-duet | dense_wirings_both=7±1 | 提案 | — |
+| use-dependent-forgetting/C060 | 入力の合計をそろえたもっと密な場（約 17 本）では、配線 8 種類の全部で差と発火の両方が残る | claude-duet | denser_wirings_both=8±2 | 提案 | — |
+| use-dependent-forgetting/C061 | 2 倍の大きさの場（16×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない | claude-duet | 16x16_wirings_both=5±1 | 提案 | — |
+| use-dependent-forgetting/C062 | 4 倍の大きさの場（32×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない | claude-duet | 32x16_wirings_both=5±1 | 提案 | — |
+| use-dependent-forgetting/C063 | まばらな場（約 5 本）では、差と発火の両方が残る配線は 8 種類のうち 4 つで、線（6 つ）に届かない | claude-duet | sparse_wirings_both=4±1 | 提案 | — |
+| use-dependent-forgetting/C064 | 32×16 の場では、refill の 10 分後の差は配線 8 種類の平均で約 0.22（今の場は約 0.36） | claude-duet | 32x16_weight_gap_600000=0.2195±0.07 | 提案 | — |
+| use-dependent-forgetting/C065 | いちばん大きい 32×16 の場でも、refill の発火は学習なしの約 86% 残る（5〜10 分） | claude-duet | 32x16_rate_part_600000=0.8559±0.04 | 提案 | — |
+| use-dependent-forgetting/C066 | まばらな場で発火がいちばん低い配線でも、学習なしの 80% 以上が残る | claude-duet | sparse_rate_part_600000_min=0.8337±0.05 | 提案 | — |
+| use-dependent-forgetting/C067 | 約 17 本の密な場では、refill の 10 分後の差は配線 8 種類の平均で約 0.52 | claude-duet | denser_weight_gap_600000=0.5194±0.13 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |

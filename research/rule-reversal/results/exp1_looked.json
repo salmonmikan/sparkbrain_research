@@ -1,0 +1,236 @@
+{
+ "a": {
+  "own": {
+   "wirings": 24,
+   "both_after_turn": 15,
+   "both_after_return": 15,
+   "both_at_both": 11,
+   "right_one_first": 4,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 15,
+    "2": 1
+   },
+   "rounds_old_3": {
+    "0": 20,
+    "1": 4
+   }
+  },
+  "overwrite": {
+   "wirings": 24,
+   "both_after_turn": 4,
+   "both_after_return": 2,
+   "both_at_both": 1,
+   "right_one_first": 17,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 15,
+    "2": 1
+   },
+   "rounds_old_3": {
+    "0": 7,
+    "1": 6,
+    "2": 6,
+    "3": 3,
+    "32": 1,
+    "161": 1
+   }
+  },
+  "add": {
+   "wirings": 24,
+   "both_after_turn": 15,
+   "both_after_return": 15,
+   "both_at_both": 13,
+   "right_one_first": 6,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 15,
+    "2": 1
+   },
+   "rounds_old_3": {
+    "0": 20,
+    "1": 4
+   }
+  },
+  "never": {
+   "wirings": 24,
+   "both_after_turn": 3,
+   "both_after_return": 3,
+   "both_at_both": 1,
+   "right_one_first": 2,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 5,
+    "2": 3,
+    "8": 1,
+    "161": 7
+   },
+   "rounds_old_3": {
+    "0": 7,
+    "1": 2,
+    "2": 3,
+    "32": 1,
+    "161": 11
+   }
+  },
+  "gone": {
+   "wirings": 24,
+   "both_after_turn": 3,
+   "both_after_return": 6,
+   "both_at_both": 1,
+   "right_one_first": 0,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 15,
+    "2": 1
+   },
+   "rounds_old_3": {
+    "0": 20,
+    "1": 2,
+    "3": 1,
+    "160": 1
+   }
+  },
+  "doubt": {
+   "wirings": 24,
+   "both_after_turn": 9,
+   "both_after_return": 5,
+   "both_at_both": 1,
+   "right_one_first": 17,
+   "rounds_old_1": {
+    "0": 8,
+    "1": 15,
+    "2": 1
+   },
+   "rounds_old_3": {
+    "0": 11,
+    "1": 12,
+    "2": 1
+   }
+  }
+ },
+ "b": {
+  "own": {
+   "wirings": 24,
+   "both_after_turn": 11,
+   "both_after_return": 13,
+   "both_at_both": 10,
+   "right_one_first": 6,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 17,
+    "2": 1,
+    "8": 1
+   },
+   "rounds_old_3": {
+    "0": 15,
+    "1": 4,
+    "2": 2,
+    "160": 1,
+    "161": 2
+   }
+  },
+  "overwrite": {
+   "wirings": 24,
+   "both_after_turn": 3,
+   "both_after_return": 3,
+   "both_at_both": 0,
+   "right_one_first": 22,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 17,
+    "2": 1,
+    "8": 1
+   },
+   "rounds_old_3": {
+    "0": 3,
+    "1": 3,
+    "2": 6,
+    "3": 4,
+    "8": 5,
+    "160": 1,
+    "161": 2
+   }
+  },
+  "add": {
+   "wirings": 24,
+   "both_after_turn": 11,
+   "both_after_return": 12,
+   "both_at_both": 9,
+   "right_one_first": 3,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 17,
+    "2": 1,
+    "8": 1
+   },
+   "rounds_old_3": {
+    "0": 15,
+    "1": 5,
+    "32": 1,
+    "161": 3
+   }
+  },
+  "never": {
+   "wirings": 24,
+   "both_after_turn": 0,
+   "both_after_return": 0,
+   "both_at_both": 0,
+   "right_one_first": 3,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "8": 1,
+    "32": 2,
+    "160": 1,
+    "161": 11
+   },
+   "rounds_old_3": {
+    "0": 2,
+    "1": 1,
+    "2": 2,
+    "3": 1,
+    "8": 1,
+    "160": 3,
+    "161": 14
+   }
+  },
+  "gone": {
+   "wirings": 24,
+   "both_after_turn": 7,
+   "both_after_return": 5,
+   "both_at_both": 4,
+   "right_one_first": 1,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 17,
+    "2": 1,
+    "8": 1
+   },
+   "rounds_old_3": {
+    "0": 23,
+    "2": 1
+   }
+  },
+  "doubt": {
+   "wirings": 24,
+   "both_after_turn": 4,
+   "both_after_return": 6,
+   "both_at_both": 2,
+   "right_one_first": 22,
+   "rounds_old_1": {
+    "0": 5,
+    "1": 17,
+    "2": 1,
+    "8": 1
+   },
+   "rounds_old_3": {
+    "0": 5,
+    "1": 13,
+    "2": 6
+   }
+  }
+ }
+}
