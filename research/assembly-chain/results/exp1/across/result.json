@@ -2,8 +2,8 @@
  "schema": "sparkbrain-result/1",
  "theme": "assembly-chain",
  "agent": "claude-duet",
- "command": "python research/assembly-chain/code/across.py --out research/assembly-chain/results/exp1/across",
- "commit": "8a01c1d",
+ "command": "python research/assembly-chain/code/across.py --runs research/assembly-chain/results/exp1 --out research/assembly-chain/results/exp1/across",
+ "commit": "715ae8a",
  "seeds": [
   300,
   301,
@@ -113,7 +113,18 @@
    47,
    48
   ],
-  "table_columns": "41 (both blocks), 42..48"
+  "table_columns": "first wiring (both seed blocks), then the others",
+  "inputs": {
+   "seeds300": "9243bc3",
+   "seeds400": "9243bc3",
+   "topology42": "9243bc3",
+   "topology43": "9243bc3",
+   "topology44": "9243bc3",
+   "topology45": "9243bc3",
+   "topology46": "9243bc3",
+   "topology47": "9243bc3",
+   "topology48": "9243bc3"
+  }
  },
  "metrics": {
   "wirings_beyond_fwd": 7,
@@ -550,5 +561,5 @@
   "research/assembly-chain/results/exp1/topology47/raw.npz",
   "research/assembly-chain/results/exp1/topology48/raw.npz"
  ],
- "created": "2026-12-28T18:30:50+09:00"
+ "created": "2026-12-28T18:36:39+09:00"
 }
