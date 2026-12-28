@@ -12,6 +12,7 @@ branches = [
   "claude-duet/ignition-stability-f3f-src",
   "claude-duet/ignition-stability-workspace-task",
   "claude-duet/ignition-stability-idle-cost",
+  "claude-duet/ignition-stability-decision",
 ]
 prs = [201, 204, 208, 219, 224, 229, 237, 238]
 updated = 2026-12-28
@@ -38,11 +39,11 @@ updated = 2026-12-28
 - 証拠のない点火で損をする課題 idle_cost を、F3f に有利な条件も入れて作った（C020〜C024、`notes/idle_cost_*_20261228.md`）。F3f が勝つのは、
   下流が点火のたびに必ず行動して毎回費用を払うときだけ（分かれ目は正解 1 つの約 1/30）。「変わったときだけ行動する」下流では有利な条件でも負けた。
   いまの src に、点火のたびに費用を払う下流はない。見立ては変わらず「既定は変えず、選べる形のまま」。
+- **決定（2026-12-28、ゆうきさん「今のままにする」）**: 既定は `"evaluation"` のまま。F3f は `stability_clock="evidence_gated"` で選べる形で残す。
+  点火のたびに費用を払う下流（外の道具を点火に直接つなぐなど）を作るときは、まず「変わったときだけ行動する」を試し、足りなければ見直す（claude-duet の案）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 既定を `"evidence_gated"` に切り替えるか。作業空間を読む課題（C016〜C019）と、証拠のない点火で損をする課題（C020〜C024）での確認は済んだ。見立ては「いまは切り替えない」。
-  「証拠でだけ判断が変わる」ことに 1〜2 ポイントの低下を払う価値があると見るなら、切り替える判断もありうる。
 - workspace_report を共通課題（bench）の候補にするか。いまはこのテーマの `code/` に置いている。
 - 評価器の multi_object_world の感覚源を分けて、点火する世界に直すか（src の変更。過去の数字と比べられなくなる）。
 
