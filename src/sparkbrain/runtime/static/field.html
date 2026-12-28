@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>動いている場</title>
-<meta name="claude:search" content="A field of 128 units that fire, spread and fall quiet, seen from above. Blue waves cross a red dish, and lines between units grow thick or fade as connections are used or forgotten. Play, slow down and scrub through time, and switch between ways of learning. Also: spiking neural field viewer, excitable medium replay.">
+<meta name="claude:search" content="A field of 128 units that fire, spread and fall quiet, seen from above, and the groups of units (Assemblies) that come on one after another. Blue waves cross a red dish, and lines between units grow thick or fade as connections are used or forgotten. Play, slow down and scrub through time, and switch between ways of learning. Also: spiking neural field viewer, excitable medium replay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 /*field.css*/
@@ -13,15 +13,24 @@
 <main>
   <header>
     <h1 id="title">動いている場</h1>
-    <label id="run-label" hidden>学び方 <select id="run"></select></label>
+    <select id="run" aria-label="見る記録" hidden></select>
+    <button id="read" type="button" aria-pressed="false" hidden>Assembly</button>
     <p id="state" role="status"></p>
   </header>
   <div id="stage">
     <canvas id="field" role="img" aria-label="場を上から見た図。発火したところが青く光り、線の太さがつながりの強さを表します。"></canvas>
     <div id="skin" hidden></div>
   </div>
+  <section id="score" aria-label="Assembly の立ち上がりと連なり" hidden>
+    <p id="key"><span class="direct">直接</span><span class="chain">連なった</span><span class="other">そのほか</span><span class="without">何もしなかった場合</span></p>
+    <div id="lanes">
+      <canvas id="notes" role="img" aria-label="横が時間、縦が Assembly の図。立ち上がった時刻に印がつき、連なった組が線で結ばれます。"></canvas>
+      <p id="search" hidden></p>
+    </div>
+    <p id="case"></p>
+  </section>
   <section id="time" aria-label="時間">
-    <p id="now"><span id="clock"></span><span id="rate"></span><span id="left"></span></p>
+    <p id="now"><span id="clock"></span><span id="rate"></span><span id="left"></span><span id="links" hidden></span></p>
     <div id="graph">
       <canvas id="past" aria-hidden="true"></canvas>
       <input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生する時刻" hidden>
@@ -43,8 +52,23 @@
     <fieldset id="forget"><legend>忘れる速さ</legend></fieldset>
     <p>変えた時刻は場の時刻で残るので、同じ動きをあとから作り直せます。</p>
   </section>
+  <section id="reading" hidden>
+    <h2>Assembly の見かた</h2>
+    <p>Assembly は、一緒に発火しやすいユニットのまとまりです。A から順に、場の左から並べています。まとまりの半分が10ミリ秒のうちに発火したら「立ち上がった」とします。</p>
+    <p>A のあと50ミリ秒以内に B が立ち上がり、その組が、偶然より1.5倍以上よく続く組だったとき、線で結んで「連なった」とします。</p>
+    <ul>
+      <li><b class="direct">直接</b>は、刺激そのものが発火させた分です。場の中のつながりを切った写しに同じ刺激を入れても、立ち上がりました。</li>
+      <li><b class="chain">連なった</b>は、ほかの Assembly のあとに続いた分です。</li>
+      <li><b class="other">そのほか</b>は、続く元が見当たらない分です。刺激から少しずつ広がって立ち上がった分も入ります。</li>
+      <li><b class="without">輪</b>は、同じ瞬間に刺激を入れなかった写しでの立ち上がりです。印と輪が重なれば、刺激がなくても起きたことです。</li>
+    </ul>
+    <p>連なりが見えても、それだけで「考えている」とは言えません。刺激がなくても同じくらい連なりますし、隣へ広がるだけの波でも連なります。偶然の本数や、何もしなかった場合と見比べてください。</p>
+    <div id="table"></div>
+    <p id="found"></p>
+    <button id="again" type="button" hidden>最近の1分から探し直す</button>
+  </section>
   <section>
-    <h2>見かた</h2>
+    <h2>場の見かた</h2>
     <p>赤い地が静かな場で、発火したところが青く光ります。遅くすると、発火がつながりを伝って次のユニットへ届くまでが見えます。</p>
     <p>線はつながりです。はじめの強さより育つと太く明るくなり、忘れると細くなります。はじめの1割を切ったものは消えたとみなし、描きません。</p>
     <p>丸は相手を発火へ押すユニット、四角は抑えるユニットです。刺激は「皮膚」と書いた端の列からだけ入ります。</p>

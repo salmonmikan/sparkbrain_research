@@ -7,11 +7,12 @@ const GONE = 0.1;          // below a tenth of its starting weight a connection 
 const LIVE_WINDOW = 60000; // field ms shown in the graph of a live run
 const PX = 8;              // resolution of the wave layer, pixels per unit
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const color = { wave: css("--wave"), grown: css("--grown"), ink: css("--ink"), soft: css("--soft"), deep: css("--deep") };
+const color = { wave: css("--wave"), grown: css("--grown"), ink: css("--ink"), soft: css("--soft"), deep: css("--deep"), direct: css("--direct"), chain: css("--chain") };
 
 // ---- what happened: spikes, weights, inputs --------------------------------------------
 
-const newTape = geometry => ({ geometry, spikeT: [], spikeU: [], weights: [], inputs: [], start: 0, end: 0 });
+const newTape = geometry => ({ geometry, spikeT: [], spikeU: [], weights: [], inputs: [], start: 0, end: 0,
+  found: null, onsets: [], counts: [], cases: [] });
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 
 /** Index of the first entry later than t (list sorted by key). */
@@ -31,7 +32,20 @@ function addEvents(tape, events) {
     if (kind === "s") for (const unit of value) { tape.spikeT.push(t); tape.spikeU.push(unit); }
     else if (kind === "w") tape.weights.push(weightRow(tape, t, bytes(value)));
     else if (kind === "i") tape.inputs.push({ t, ...value });
+    else addReading(tape, kind, t, value);
   }
+}
+
+/** What the reader of the Assemblies saw (assemblies.py): found, came on, links so far, compared. */
+function addReading(tape, kind, t, value) {
+  if (kind === "g") {
+    tape.found = { t, ...value, names: value.groups.map((_, i) => String.fromCharCode(65 + i)) };
+    tape.onsets = []; tape.counts = [{ t, links: 0, chance: 0 }]; tape.cases = [];
+    if (place) place.dirty = true;
+  } else if (!tape.found || t < tape.found.t) return; // read with other Assemblies, before
+  else if (kind === "a") for (const [who, from] of value) tape.onsets.push({ t, who, from });
+  else if (kind === "n") tape.counts.push({ t, links: value[0], chance: value[1] });
+  else if (kind === "c") tape.cases.push(value);
 }
 
 function weightRow(tape, t, w) {
@@ -45,6 +59,8 @@ function forgetOld(tape, before) {
   if (n > 5000) { tape.spikeT.splice(0, n); tape.spikeU.splice(0, n); }
   while (tape.weights.length > 1 && tape.weights[1].t < before) tape.weights.shift();
   while (tape.inputs.length && tape.inputs[0].t < before) tape.inputs.shift();
+  while (tape.onsets.length && tape.onsets[0].t < before) tape.onsets.shift();
+  while (tape.counts.length > 1 && tape.counts[1].t < before) tape.counts.shift();
   tape.start = Math.max(tape.start, before);
 }
 
@@ -58,6 +74,7 @@ function openRun(run) {
   }
   for (let i = 0; i * n < w.length; i++) tape.weights.push(weightRow(tape, i * run.weight_ms, w.subarray(i * n, i * n + n)));
   tape.inputs = run.inputs;
+  for (const [kind, at, value] of run.assemblies || []) addReading(tape, kind, at, value);
   tape.end = run.duration;
   tape.title = run.title;
   tape.note = run.note;
@@ -68,13 +85,14 @@ function openRun(run) {
 
 const canvas = $("field"), g = canvas.getContext("2d");
 const wires = document.createElement("canvas"), wave = document.createElement("canvas");
+let reading = false; // are the Assemblies shown?
 let place = null; // where everything is on the screen, for the current size and run
 
 function arrange(tape) {
   const { width, height, units, edges, receptors } = tape.geometry;
   const box = $("stage").getBoundingClientRect(), ratio = Math.min(2, devicePixelRatio || 1);
   const W = Math.max(1, box.width), H = Math.max(1, box.height);
-  const upright = H > W; // on a phone held upright the long side of the field runs down
+  const upright = H > W && !reading; // on a phone held upright the long side of the field runs down
   const [nx, ny] = upright ? [height, width] : [width, height];
   // room outside the first and last units; the skin stays away from the screen edge
   const cell = Math.min((W - 72) / (nx - 1 + 0.9), (H - 52) / (ny - 1 + 0.9));
@@ -89,7 +107,7 @@ function arrange(tape) {
   edges.forEach(([s], i) => out[s].push(i));
   for (const c of [canvas, wires]) { c.width = Math.round(W * ratio); c.height = Math.round(H * ratio); }
   wave.width = (nx + 3) * PX; wave.height = (ny + 3) * PX;
-  place = { tape, W, H, ratio, upright, cell, at, curves, out, nx, ny, x0, y0, drawn: null,
+  place = { tape, W, H, ratio, upright, cell, at, curves, out, nx, ny, x0, y0, drawn: null, dirty: false, areas: tape.found && areasOf(tape.found.groups, units, at),
     maxDelay: Math.max(0, ...edges.map(e => e[2])),
     sum: new Float32Array(wave.width * wave.height), image: g.createImageData(wave.width, wave.height) };
   const skin = $("skin").style, first = at[receptors[0]], last = at[receptors[receptors.length - 1]];
@@ -159,7 +177,7 @@ function drawWave(level) {
 }
 
 function drawField(tape, t, speed) {
-  if (!place || place.tape !== tape) arrange(tape);
+  if (!place || place.tape !== tape || place.dirty) arrange(tape);
   const { ratio, W, H, cell, at, curves, out, maxDelay, upright } = place;
   const row = weightsAt(tape, t);
   if (row !== place.drawn) { drawWires(row); place.drawn = row; }
@@ -170,10 +188,13 @@ function drawField(tape, t, speed) {
 
   g.setTransform(ratio, 0, 0, ratio, 0, 0);
   g.clearRect(0, 0, W, H);
+  if (reading && tape.found) drawAreas();
   drawWave(level);
+  g.globalAlpha = reading ? 0.25 : 1;
   g.drawImage(wires, 0, 0, W, H);
+  g.globalAlpha = 1;
 
-  if (speed <= 0.2) { // slow enough to follow the firing on its way along the connections
+  if (speed <= 0.2 && !reading) { // slow enough to follow the firing on its way along the connections
     g.fillStyle = color.ink;
     const n = tape.geometry.weights;
     for (let i = to - 1; i >= 0 && tape.spikeT[i] > t - maxDelay; i--) for (const j of out[tape.spikeU[i]]) {
@@ -189,6 +210,7 @@ function drawField(tape, t, speed) {
     if (pushes) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     else { g.fillStyle = v > 0.15 ? "#fff" : "#3e0c04"; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
   });
+  if (reading && tape.found) drawChain(tape, t, speed);
   drawSkin(tape, t, Math.max(15, 120 * speed), upright);
 }
 
@@ -210,6 +232,170 @@ function drawSkin(tape, t, glow, upright) {
   if (upright) { g.textAlign = "left"; g.fillText("皮膚", Math.max(4, x - off - 7), y - cell * 0.42 - 6); }
   else { g.textAlign = "right"; g.fillText("皮膚", x - cell * 0.42 - 8, y - off + 2); }
 }
+
+// ---- the Assemblies ------------------------------------------------------------------------
+
+/** Every Assembly as one shape: thick lines between neighbours of the same group. */
+function areasOf(groups, units, at) {
+  return groups.map(group => {
+    const path = new Path2D();
+    group.forEach((a, i) => {
+      path.moveTo(...at[a]); path.lineTo(at[a][0] + 0.01, at[a][1]);
+      for (const b of group.slice(i + 1))
+        if (Math.max(Math.abs(units[a][0] - units[b][0]), Math.abs(units[a][1] - units[b][1])) === 1) { path.moveTo(...at[a]); path.lineTo(...at[b]); }
+    });
+    const mean = k => group.reduce((sum, u) => sum + at[u][k], 0) / group.length, mx = mean(0), my = mean(1);
+    const [x, y] = group.map(u => at[u]).sort((p, q) => Math.hypot(p[0] - mx, p[1] - my) - Math.hypot(q[0] - mx, q[1] - my))[0];
+    return { path, x, y };
+  });
+}
+
+function shape(path, style, width) {
+  g.lineCap = g.lineJoin = "round"; g.strokeStyle = style; g.lineWidth = width; g.stroke(path);
+}
+const drawAreas = () => place.areas.forEach(({ path }) => shape(path, "rgba(62,12,4,.55)", place.cell * 0.8));
+
+const SETTLE = 20; // as in assemblies.py: until 20 ms after its last touch an input fires the field itself
+const inputEnd = input => input.t + Math.ceil(Math.max(...input.schedule.map(s => s[0]))) + SETTLE;
+const caseOf = (tape, input) => tape.cases.find(c => c.t === input.t);
+
+/** Why an Assembly came on: "direct", "chain", "other", or "wait" while that is being worked out. */
+function why(tape, onset) {
+  const input = tape.inputs[after(tape.inputs, onset.t - 0.5, i => i.t) - 1];
+  if (input && onset.t <= inputEnd(input)) {
+    const one = caseOf(tape, input);
+    if (!one) return "wait";
+    if (one.direct.includes(onset.who)) return "direct";
+  }
+  return onset.from.length ? "chain" : "other";
+}
+const TONE = { direct: color.direct, chain: color.chain, other: color.soft, wait: color.soft };
+
+function drawChain(tape, t, speed) {
+  const { cell, areas } = place, stay = Math.max(60, 900 * speed), size = Math.max(13, Math.min(20, cell * 0.55));
+  const arrows = [];
+  for (let i = after(tape.onsets, t, o => o.t) - 1; i >= 0 && tape.onsets[i].t > t - stay; i--) {
+    const onset = tape.onsets[i], kind = why(tape, onset), fade = 1 - (t - onset.t) / stay;
+    g.globalAlpha = 0.75 * fade;
+    shape(areas[onset.who].path, TONE[kind], cell * 0.8);
+    if (kind === "chain") for (const [from] of onset.from) arrows.push([areas[from], areas[onset.who], fade]);
+  }
+  for (const [a, b, fade] of arrows) arrow(a, b, Math.min(1, 0.25 + fade), size * 0.75);
+  g.globalAlpha = 1;
+  g.font = `600 ${size}px ${getComputedStyle(document.body).fontFamily}`;
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  areas.forEach(({ x, y }, i) => {
+    g.strokeStyle = color.deep; g.lineWidth = 5; g.strokeText(tape.found.names[i], x, y);
+    g.fillStyle = color.ink; g.fillText(tape.found.names[i], x, y);
+  });
+  g.textBaseline = "alphabetic";
+}
+
+function arrow(a, b, alpha, gap) {
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+  if (d < 2.4 * gap) return;
+  const cx = (a.x + b.x) / 2 - dy * 0.18, cy = (a.y + b.y) / 2 + dx * 0.18;
+  const cut = (p, k) => { const l = Math.hypot(cx - p.x, cy - p.y); return [p.x + (cx - p.x) * k / l, p.y + (cy - p.y) * k / l]; };
+  const [sx, sy] = cut(a, gap), [ex, ey] = cut(b, gap), [hx, hy] = cut(b, gap + 9), turn = Math.atan2(ey - hy, ex - hx);
+  g.globalAlpha = alpha; g.lineCap = "round";
+  for (const [style, wide] of [[color.deep, 6], [color.chain, 2.5]]) {
+    g.strokeStyle = g.fillStyle = style; g.lineWidth = wide;
+    g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(cx, cy, hx, hy); g.stroke();
+    g.beginPath(); g.moveTo(ex, ey);
+    for (const side of [2.65, -2.65]) g.lineTo(ex + 12 * Math.cos(turn + side), ey + 12 * Math.sin(turn + side));
+    g.closePath(); g.fill(); if (wide > 3) { g.lineWidth = 3; g.stroke(); }
+  }
+}
+
+/** The score: time to the right, one lane for each Assembly, now at the right edge. */
+function drawScore(tape, t, speed) {
+  const sheet = $("notes"), c = sheet.getContext("2d"), ratio = Math.min(2, devicePixelRatio || 1);
+  const W = sheet.clientWidth, H = sheet.clientHeight, w = Math.round(W * ratio), h = Math.round(H * ratio);
+  if (sheet.width !== w || sheet.height !== h) { sheet.width = w; sheet.height = h; }
+  c.setTransform(ratio, 0, 0, ratio, 0, 0);
+  c.clearRect(0, 0, W, H);
+  if (!tape.found) return;
+  const { names } = tape.found, left = 22, foot = 18, lane = (H - foot) / names.length;
+  const span = Math.max(300, Math.min(3000, 6000 * speed)), from = t - span;
+  const x = time => left + (time - from) / span * (W - left - 6), y = who => lane * (who + 0.5);
+  const size = Math.max(3, Math.min(6, lane * 0.28));
+  c.font = `13px ${getComputedStyle(document.body).fontFamily}`;
+  c.textBaseline = "middle"; c.textAlign = "left";
+  names.forEach((name, i) => {
+    c.fillStyle = i % 2 ? "rgba(62,12,4,.28)" : color.deep; c.fillRect(left, lane * i, W - left, lane);
+    c.fillStyle = color.soft; c.fillText(name, 4, y(i) + 1);
+  });
+  const wide = `横幅は${span < 1000 ? `${Math.round(span)}ミリ秒` : `${span / 1000}秒`}`, free = left + c.measureText(wide).width + 10;
+  c.fillStyle = color.soft; c.fillText(wide, left, H - foot / 2 + 1);
+  c.save(); c.beginPath(); c.rect(left, 0, W - left, H); c.clip();
+  for (const input of tape.inputs) {
+    if (input.t > t || inputEnd(input) < from) continue;
+    const a = x(input.t), b = x(Math.min(t, inputEnd(input)));
+    c.fillStyle = "rgba(255,197,61,.2)"; c.fillRect(a, 0, b - a, H - foot);
+    c.fillStyle = color.direct;
+    if (a > free) c.fillText("刺激", Math.min(a, W - 32), H - foot / 2 + 1);
+  }
+  const shown = [];
+  for (let i = after(tape.onsets, t, o => o.t) - 1; i >= 0 && tape.onsets[i].t > from; i--) shown.push([tape.onsets[i], why(tape, tape.onsets[i])]);
+  c.strokeStyle = color.chain; c.lineWidth = 2; c.beginPath();
+  for (const [{ t: at, who, from: sources }, kind] of shown) if (kind === "chain") for (const [a, ago] of sources) {
+    c.moveTo(x(at - ago), y(a)); c.lineTo(x(at), y(who));
+  }
+  c.stroke();
+  for (const [{ t: at, who }, kind] of shown) {
+    c.fillStyle = TONE[kind];
+    if (kind === "direct") c.fillRect(x(at) - size, y(who) - size, 2 * size, 2 * size);
+    else { c.beginPath(); c.arc(x(at), y(who), kind === "chain" ? size : size * 0.65, 0, 7); c.fill(); }
+  }
+  c.strokeStyle = color.ink; c.lineWidth = 1.5;
+  for (const one of tape.cases) for (const [ago, who] of one.without) {
+    const at = one.t + ago;
+    if (at <= from || at > t) continue;
+    c.beginPath(); c.arc(x(at), y(who), size + 2.5, 0, 7); c.stroke();
+  }
+  c.restore();
+}
+
+const WHAT = { forward: "前へなでる", backward: "後ろへなでる", middle: "真ん中を突く" };
+const nameOf = label => WHAT[label] || "さわる";
+const mean = list => list.reduce((a, b) => a + b, 0) / list.length;
+
+function drawReading(tape, t) {
+  const { found } = tape;
+  if (!found) return;
+  // links of the last ten seconds, beside what chance would give
+  const upTo = after(tape.counts, t, c => c.t) - 1, last = tape.counts[upTo];
+  const first = tape.counts[Math.max(0, after(tape.counts, last.t - 10000, c => c.t) - 1)] || last;
+  $("links").textContent = last.t > first.t
+    ? `${Math.round((last.t - first.t) / 1000)}秒の連なり ${last.links - first.links}本（偶然なら${Math.round(last.chance - first.chance)}本）` : "";
+  const over = tape.cases.filter(c => c.t + c.window[1] <= t), clean = over.filter(c => c.alone);
+  const input = tape.inputs[after(tape.inputs, t, i => i.t) - 1], one = input && caseOf(tape, input);
+  let text = "刺激は入っていません。連なりは、刺激がなくても起きます。";
+  if (input) {
+    const name = nameOf(input.label);
+    if (!one || t < one.t + one.window[1]) text = `${name}：直後の0.2秒を数えています`;
+    else if (!one.alone) text = `${name}：次の刺激と重なったので比べません`;
+    else text = `${name}：直後の0.2秒に${one.links[0]}本、何もしなければ${one.links[1]}本`;
+    const same = clean.filter(c => nameOf(c.label) === name);
+    if (same.length > 1) text += `\nここまで${same.length}回の平均は${mean(same.map(c => c.links[0])).toFixed(1)}本、何もしなければ${mean(same.map(c => c.links[1])).toFixed(1)}本`;
+  }
+  if ($("case").textContent !== text) $("case").textContent = text;
+  const rows = [...new Set(clean.map(c => nameOf(c.label)))].map(name => {
+    const same = clean.filter(c => nameOf(c.label) === name);
+    return `<tr><th scope="row">${name}</th><td>${same.length}回</td><td>${mean(same.map(c => c.links[0])).toFixed(1)}本</td><td>${mean(same.map(c => c.links[1])).toFixed(1)}本</td></tr>`;
+  });
+  const table = rows.length ? `<table><caption>直後の0.2秒の連なり、ここまでの平均</caption><tr><th scope="col">刺激</th><th scope="col">回数</th><th scope="col">入れた</th><th scope="col">入れない</th></tr>${rows.join("")}</table>` : "";
+  if ($("table").dataset.now !== table) { $("table").innerHTML = table; $("table").dataset.now = table; }
+}
+
+function setReading(on) {
+  reading = on; place = null; dirty = true;
+  $("read").setAttribute("aria-pressed", String(on));
+  document.querySelector("main").classList.toggle("reading", on);
+  for (const id of ["score", "reading", "links"]) $(id).hidden = !on;
+  $("left").hidden = on;
+}
+$("read").onclick = () => setReading(!reading);
 
 // ---- the graph of the past ---------------------------------------------------------------
 
@@ -268,7 +454,8 @@ function tick(wall) {
       if (now >= tape.end) setPlaying(false);
     }
     if (playing || dirty) {
-      drawField(tape, now, speed); drawPast(tape, now); drawNumbers(tape, now);
+      drawField(tape, now, speed); if (reading) { drawScore(tape, now, speed); drawReading(tape, now); }
+      drawPast(tape, now); drawNumbers(tape, now);
       if (!live) $("seek").value = String(now / tape.end * 1000);
       dirty = false;
     }
@@ -313,8 +500,8 @@ function showRecording(runs) {
   const tapes = runs.map(openRun);
   document.title = "動いている場の記録";
   $("title").textContent = "動いている場の記録";
-  for (const id of ["run-label", "seek", "next", "about"]) $(id).hidden = false;
-  if (tapes.length < 2) $("run-label").hidden = true;
+  for (const id of ["run", "seek", "next", "about"]) $(id).hidden = false;
+  if (tapes.length < 2) $("run").hidden = true;
   tapes.forEach((one, i) => $("run").add(new Option(one.title, String(i))));
   const open = i => { tape = tapes[i]; now = Math.min(now, tape.end); $("note").textContent = tape.note; dirty = true; };
   $("run").onchange = () => open(Number($("run").value));
@@ -325,6 +512,8 @@ function showRecording(runs) {
     const next = tape.inputs.find(i => i.t > now + 60) || tape.inputs[0];
     if (next) { now = Math.max(0, next.t - 50); dirty = true; }
   };
+  $("read").hidden = !tapes.some(one => one.found);
+  if (!$("read").hidden) setReading(true);
   const start = tapes[runs.length - 1].inputs[0];
   now = start ? Math.max(0, start.t - 100) : 0;
   setSpeed(speed); setPlaying(playing);
@@ -362,6 +551,10 @@ function showLive() {
     $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined;
     if (idle !== undefined) choices("idle", with_([[0, "0"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
     if (forget !== undefined) choices("forget", with_([[0, "0（忘れない）"], [0.25, "0.25"], [0.5, "0.5"], [1, "1"], [2, "2"]], forget), forget, set("forget"));
+    const found = tape?.found;
+    $("search").hidden = Boolean(found); $("again").hidden = !s.can_search;
+    if (!found) $("search").textContent = s.missing_ms ? `${s.missed ? "さっきの1分では見つかりませんでした。\n" : ""}Assembly を探しています。あと ${Math.ceil(s.missing_ms / 1000)}秒。\n刺激のないあいだの発火だけを見るので、刺激を入れると少し延びます。` : "見ていた1分からまとまりを探しています。";
+    $("found").textContent = found ? `いまの${found.groups.length}個は、場の時刻 ${fmtTime(found.t)} に、直前の1分から見つけました。それより前の立ち上がりは出ません。1分だけで探すので、もっと長く見た場合とは少し違うまとまりになります。学びでつながりが変わったら、探し直してください。${s.missed ? "最近の1分からは見つからなかったので、前のまとまりのままです。" : ""}` : "";
     if (s.reason.startsWith("error")) say(`止まりました: ${s.reason}`);
     else if (s.reason === "runaway") say("発火が増えすぎたので止めました");
     else if (s.lag_ms > 500 * Math.max(1, speed)) say("計算が追いつかず、実時間より遅れています");
@@ -383,10 +576,11 @@ function showLive() {
   });
   stream.onerror = () => say("場とのつながりが切れました。つなぎ直しています。");
 
-  for (const id of ["forward", "backward", "settings", "skin"]) $(id).hidden = false;
+  for (const id of ["forward", "backward", "settings", "skin", "read"]) $(id).hidden = false;
   const stroke = direction => order({ do: "stroke", direction });
   $("forward").onclick = () => stroke("forward");
   $("backward").onclick = () => stroke("backward");
+  $("again").onclick = () => order({ do: "search" });
   $("play").onclick = () => order({ do: playing ? "pause" : "go" });
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
