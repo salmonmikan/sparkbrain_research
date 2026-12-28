@@ -11,7 +11,7 @@
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 38件（確認0・反証0） | 2026-12-28 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 48件（確認0・反証0） | 2026-12-28 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -119,6 +119,16 @@
 | use-dependent-forgetting/C036 | 新しい規則（C030 の設定）の差は、10 分後に約 0.33 で、3 分後（約 0.27）より広がる | claude-duet | weight_gap_new_i01_t20_600000=0.3251±0.08 | 提案 | — |
 | use-dependent-forgetting/C037 | 前の規則（C032 の設定）の差は、10 分後に約 0.17 で、3 分後（約 0.21）より縮む | claude-duet | weight_gap_old_i01_t15_600000=0.1695±0.06 | 提案 | — |
 | use-dependent-forgetting/C038 | 新しい規則（C030 の設定）の発火は、5〜10 分では学習なしの約 78% で、少しずつ下がる | claude-duet | rate_part_new_i01_t20_600000=0.7764±0.05 | 提案 | — |
+| use-dependent-forgetting/C039 | まだ使っていなかった 8 種類の配線（topology seed 51〜58）で、C030 と同じ設定の新しい規則は、10 分後の差が 0.2 以上の配線が 8 のうち 6 ある | claude-duet | wirings_gap_new_i01_t20=6±2 | 提案 | — |
+| use-dependent-forgetting/C040 | 同じ 8 種類の配線の平均で、10 分後の差は、新しい規則が C032 の設定の前の規則より約 0.13 大きい | claude-duet | diff_weight_new_i01_t20_minus_old_i01_t15_600000=0.1257±0.08 | 提案 | — |
+| use-dependent-forgetting/C041 | 同じ 8 種類の配線の平均で、弱さと忘れる速さをそろえて数え方だけを変えると、10 分後の差は新しい規則のほうが約 0.16 大きい | claude-duet | diff_weight_new_i01_t20_minus_old_i01_t20_600000=0.1597±0.1 | 提案 | — |
+| use-dependent-forgetting/C042 | その代わり、数え方だけを変えると、発火（学習なしとの比）は約 12 ポイント下がる | claude-duet | diff_rate_new_i01_t20_minus_old_i01_t20_600000=-0.1226±0.05 | 提案 | — |
+| use-dependent-forgetting/C043 | 新しい規則の差が 3 分後より 10 分後に大きい配線は、8 のうち 6 ある | claude-duet | wirings_widening_new_i01_t20=6±2 | 提案 | — |
+| use-dependent-forgetting/C044 | 新しい規則の 5〜10 分の発火は、8 種類の配線の平均では学習なしの約 66% で、配線 41 の約 78%（C038）より低い | claude-duet | rate_part_new_i01_t20_freq_600000=0.6619±0.08 | 提案 | — |
+| use-dependent-forgetting/C045 | 新しい規則の発火が学習なしの 80% 以上残る配線は、8 のうち 1 つしかない | claude-duet | wirings_rate_new_i01_t20=1±1 | 提案 | — |
+| use-dependent-forgetting/C046 | 20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.85 で当たる | claude-duet | trace_new_i01_t20_n20=0.8546±0.08 | 提案 | — |
+| use-dependent-forgetting/C047 | 20 回なでたあとの発火は、8 種類の配線の平均で学習なしの約 92% 残る | claude-duet | rate_part_new_i01_t20_n20_180000=0.9187±0.05 | 提案 | — |
+| use-dependent-forgetting/C048 | 1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 47% に落ちる | claude-duet | rate_part_new_i01_t20_n1_180000=0.4733±0.06 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
