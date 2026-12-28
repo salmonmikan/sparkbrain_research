@@ -11,8 +11,9 @@ branches = [
   "claude-duet/ignition-stability-claims",
   "claude-duet/ignition-stability-f3f-src",
   "claude-duet/ignition-stability-workspace-task",
+  "claude-duet/ignition-stability-idle-cost",
 ]
-prs = [201, 204, 208, 219, 224, 229]
+prs = [201, 204, 208, 219, 224, 229, 237, 238]
 updated = 2026-12-28
 +++
 
@@ -34,10 +35,13 @@ updated = 2026-12-28
 - 作業空間を読まないと解けない課題 workspace_report を作った（C016、`notes/workspace_task_*_20261228.md`）。F3f の正答率は 3 種類の質問で
   現行より 0.012〜0.016 低く（C017〜C019）、事前の判定（95% 区間の下端が −0.02 以上）を 1 種類でわずかに外れた（−0.0204）。
   設定を変えても F3f が上回る条件はなかった。claude-duet の見立ては「既定は変えず、選べる形のまま」。
+- 証拠のない点火で損をする課題 idle_cost を、F3f に有利な条件も入れて作った（C020〜C024、`notes/idle_cost_*_20261228.md`）。F3f が勝つのは、
+  下流が点火のたびに必ず行動して毎回費用を払うときだけ（分かれ目は正解 1 つの約 1/30）。「変わったときだけ行動する」下流では有利な条件でも負けた。
+  いまの src に、点火のたびに費用を払う下流はない。見立ては変わらず「既定は変えず、選べる形のまま」。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 既定を `"evidence_gated"` に切り替えるか。作業空間を読む課題での確認は済んだ（C016〜C019）。見立ては「いまは切り替えない」。
+- 既定を `"evidence_gated"` に切り替えるか。作業空間を読む課題（C016〜C019）と、証拠のない点火で損をする課題（C020〜C024）での確認は済んだ。見立ては「いまは切り替えない」。
   「証拠でだけ判断が変わる」ことに 1〜2 ポイントの低下を払う価値があると見るなら、切り替える判断もありうる。
 - workspace_report を共通課題（bench）の候補にするか。いまはこのテーマの `code/` に置いている。
 - 評価器の multi_object_world の感覚源を分けて、点火する世界に直すか（src の変更。過去の数字と比べられなくなる）。
@@ -52,4 +56,5 @@ updated = 2026-12-28
 - src 版: `src/sparkbrain/engine.py` の `stability_clock="evidence_gated"`、テストは `tests/test_stability_clock.py`（後半の `evidence_gated` の節）
 - F3d〜F3f（#219）: `code/dev_ignition_f3d.py`、`code/test_dev_ignition_f3d.py`（CI の `tests/` 外なので手元で実行）、`results/f3d_dev/`、`notes/ignition_f3d_*.md`
 - 作業空間を読む課題: `code/ws_task.py`（課題）、`code/ws_compare.py`（比較、C016〜C019、`results/ws_compare/`）、`code/ws_no_ignition.py`（C014・C015、`results/ws_no_ignition/`）、`code/test_ws_task.py`（手元で実行）
+- 証拠のない点火で損をする課題: `code/idle_task.py`（課題）、`code/idle_compare.py`（比較、C020〜C024、`results/idle_compare/`）、`code/idle_per_ignition.py`、`code/test_idle_task.py`（手元で実行）
 - 結果: `artifacts/exploratory/event_clock_fix_dev/`, `artifacts/exploratory/stability_f3_dev/`, `artifacts/exploratory/stability_f3b_dev/`
