@@ -85,14 +85,14 @@
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
-| surprise-birth/C004 | 同じ数の Spark が、触れられたときにくじで生まれる場合より、新しい組を約 26 ポイント多く当てられる（C010 と合わせて読むこと） | claude-duet | new_B__surprise-picked=0.2604±0.12 | 提案 | — |
+| surprise-birth/C004 | 同じ数の Spark が、触れられたときにくじで生まれる場合より、新しい組を約 27 ポイント多く当てられる（C010 と合わせて読むこと） | claude-duet | new_B__surprise-picked=0.2674±0.12 | 提案 | — |
 | surprise-birth/C005 | 同じ数の Spark が、触れたのと無関係な時刻に生まれる場合より、新しい組を約 34 ポイント多く当てられる | claude-duet | new_B__surprise-moment=0.3403±0.12 | 提案 | — |
 | surprise-birth/C006 | 直前に触れられた場所からつなぐほうが、そのとき発火していたユニットからつなぐより、新しい組を約 24 ポイント多く当てられる | claude-duet | new_B__surprise-wire_active=0.2396±0.12 | 提案 | — |
 | surprise-birth/C007 | 予告されていなかった割合は、1 回目の組と 3 回目以降の組を AUC 0.90 で見分ける（場が押していたかは 0.75、発火の形が初めてかは 0.71） | claude-duet | surprise__notice_surprise=0.8988±0.04 | 提案 | — |
 | surprise-birth/C008 | 30 分動かすと、生きている Spark は最後の 5 分で平均 16.7 個。10〜15 分の 12.6 個から 1.33 倍に増えていて、先に決めた「落ち着く」の線（1.25 倍）に届かない | claude-duet | alive_25to30__surprise=16.7364±2.5 | 提案 | — |
 | surprise-birth/C009 | 30 分後、古い組は発火から約 67% しか当てられず、Spark が生まれない場合の約 64% と区別できない | claude-duet | old__surprise=0.6667±0.2 | 提案 | — |
 | surprise-birth/C010 | 驚きを測らず、「この組をつなぐ Spark がまだいなければ作る」だけにしても、新しい組の当てやすさは変わらない（差はほぼ 0） | claude-duet | new_B__surprise-every_once=-0.0104±0.08 | 提案 | — |
-| surprise-birth/C011 | 同じ組にいくつでも作ってよいことにすると、驚いた時に生まれるほうが、同じ数のくじより新しい組を約 18 ポイント多く当てられる | claude-duet | new_B__twin-picked_many=0.1771±0.12 | 提案 | — |
+| surprise-birth/C011 | 同じ組にいくつでも作ってよいことにすると、驚いた時に生まれるほうが、同じ数のくじより新しい組を約 19 ポイント多く当てられる | claude-duet | new_B__twin-picked_many=0.1944±0.12 | 提案 | — |
 | surprise-birth/C012 | 30 分動かすと、古い組の Spark は、自分の組が来た回数の約 5.7 倍発火している（合図だけで発火しているのではない） | claude-duet | fires_per_coming=5.7184±1 | 提案 | — |
 | surprise-birth/C013 | 別の配線（7）でも、新しい組の当てやすさは、Spark が生まれない場合より約 45 ポイント高い | claude-duet | new_B__surprise-never=0.4514±0.15 | 提案 | — |
 | use-dependent-forgetting/C001 | 使うほど残る規則（use）をいつもオンにして 20 回なで、入力なしで 30 秒動かし続けると、なでているあいだによく使った上位 20% のつながりの重みは出発点の約 1.24 倍で残る | claude-duet | most_used_weight_use_n20=1.2386±0.1 | 提案 | — |
