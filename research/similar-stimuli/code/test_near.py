@@ -9,6 +9,7 @@ import numpy as np
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import near  # noqa: E402
 from near import (  # noqa: E402
     ALIKE,
     FAN,
@@ -87,3 +88,23 @@ def test_alterations_and_worlds_are_what_they_say() -> None:
                 assert sum(abs(p - q) for p, q in zip(sorted(x), c, strict=True)) == n
             assert on_or_next(alter("far1", c, rng).places, c) == 2
             assert sorted(alter("spread4", c, rng).at) == [0, 4, 8]
+
+
+def test_the_due_time_is_the_same_for_every_cue(monkeypatch) -> None:
+    life = Alike(6, ALIKE, FAN, RULE, 9000)
+    cue, rest = (2, 7, 12), (4, 9, 14)
+    for _ in range(4):
+        life.run(1200)
+        life.give(clean(cue), rest, "x")
+    life.run(500)
+    asked = [clean(cue), alter("spread8", cue, np.random.default_rng(0))]
+    seen: list[np.ndarray] = []
+    real = near.together
+    monkeypatch.setattr(near, "together", lambda t, u, r: seen.append(t) or real(t, u, r))
+    hits, late = near.came(life, asked, [rest], 5, 1)
+    start = 200  # a copy begins at 0 and runs this long before the cue
+    lengths = [max(t - start) for t in seen]
+    planned, longer = lengths[0::4] + lengths[1::4] + lengths[2::4], lengths[3::4]
+    assert max(planned) <= near.DUE[1] < max(longer) <= near.DUE[1] + 16
+    assert min(min(t) for t in seen) >= start + near.DUE[0]
+    assert (hits[0] == late[0]).all() and (hits <= late).all()

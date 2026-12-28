@@ -58,6 +58,7 @@ KINDS = ("clean", "drop1", "drop2", "shift1", "shift2", "shift3", "far1", "sprea
 SMALL = ("drop1", "shift1", "shift3", "spread2")  # the plan's four small changes
 VARIED = ("clean", "drop1", "shift1", "shift3", "spread2", "weak2")  # how it comes in a varied life
 UNSEEN = ("shift2", "far1", "spread4", "spread8")  # never came in a varied life
+LATE = ("spread1", "spread2", "spread4", "spread8")
 PARTS: dict[str, tuple[tuple[str, ...], int]] = {  # arms, comings of each pair
     "same": (tuple(ARMS), 8),
     "varied": (("alike", "own", "before", "never"), 24),
@@ -80,12 +81,13 @@ def live(seed: int, arm: str, topology: int, comings: int, varied: bool) -> dict
     for i, x in zip(order, given, strict=True):
         life.give(x, rests[i], str(i))
         life.run(GAP_MS)
-    hits = came(life, [x for _, _, x in asked], rests, TRIES, seed + 10**6)
+    hits, late = came(life, [x for _, _, x in asked], rests, TRIES, seed + 10**6)
     hz = np.array(life.rate[: len(life.rate) // 10 * 10]).reshape(-1, 10).sum(1) / UNITS
     return {
         "seed": seed, "arm": arm, "topology": topology, "varied": varied,
         "cues": cues, "rests": rests,
         "hits": [[k, i, h] for (k, i, _), h in zip(asked, hits.tolist(), strict=True)],
+        "late": [[k, i, h] for (k, i, x), h in zip(asked, late.tolist(), strict=True) if x.span],
         "alive": life.alive, "births": [[s.t, s.label, s.died] for s in life.sparks],
         "hz": [round(float(hz.mean()), 3), round(float(hz.max()), 3)],
     }  # fmt: skip
@@ -105,6 +107,10 @@ def measure(r: dict[str, Any], part: str) -> dict[str, float]:
         mine = [(h[i], sum(h) - h[i]) for i, h in by[kind] if i in (0, 1)]
         q[f"right_{kind}"] = float(np.mean([a for a, _ in mine])) / TRIES
         q[f"wrong_{kind}"] = float(np.mean([b for _, b in mine])) / 3 / TRIES
+    for kind in LATE:  # for reference: waiting longer for a cue that takes longer to come
+        mine = [(h[i], sum(h) - h[i]) for k, i, h in r["late"] if k == kind and i in (0, 1)]
+        q[f"right_{kind}_late"] = float(np.mean([a for a, _ in mine])) / TRIES
+        q[f"wrong_{kind}_late"] = float(np.mean([b for _, b in mine])) / 3 / TRIES
     for name, kinds in (("small", SMALL), ("unseen", UNSEEN)):
         for x in ("right", "wrong"):
             q[f"{x}_{name}"] = float(np.mean([q[f"{x}_{k}"] for k in kinds]))

@@ -181,8 +181,11 @@ def together(t: np.ndarray, u: np.ndarray, units: np.ndarray) -> bool:
 
 def came(life: Life, asked: list[Touch], rests: list[Places], tries: int, seed: int) -> Any:
     """Touch only a cue, on frozen copies with other noise. (asked, rest) -> in how many tries
-    that rest came: at least two of its three places fired together when it was due."""
-    hits = np.zeros((len(asked), len(rests)), int)
+    that rest came: at least two of its three places fired together when it was due.
+
+    The first answer is the plan's: DUE, whatever the cue. The second waits longer when the cue's
+    places come one after another, by the time between the first and the last (for reference)."""
+    hits = np.zeros((2, len(asked), len(rests)), int)
     row = np.array(life.g.receptors)
     units = [row[list(r)] for r in rests]
     for k in range(tries):
@@ -194,8 +197,12 @@ def came(life: Life, asked: list[Touch], rests: list[Places], tries: int, seed: 
             if x.places:
                 twin.inject([(a, r, x.current) for a, r in zip(x.at, x.places, strict=True)])
             twin.run(DUE[0])
-            t, u, _ = twin.run(DUE[1] - DUE[0] + x.span)
-            hits[i] += [together(t, u, r) for r in units]
+            t, u, _ = twin.run(DUE[1] - DUE[0])
+            hits[0, i] += [together(t, u, r) for r in units]
+            if x.span:
+                t2, u2, _ = twin.run(x.span)
+                t, u = np.concatenate([t, t2]), np.concatenate([u, u2])
+            hits[1, i] += [together(t, u, r) for r in units]
     return hits
 
 
