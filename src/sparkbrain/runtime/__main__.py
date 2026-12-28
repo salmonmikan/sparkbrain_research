@@ -5,6 +5,7 @@
     python -m sparkbrain.runtime --learn input  # co-firing learning while input is given
     python -m sparkbrain.runtime --learn use    # much-used connections stay, unused fade
     python -m sparkbrain.runtime --load snap.json
+    python -m sparkbrain.runtime --view         # also as a page: http://127.0.0.1:8765
 
 Commands (type while it runs):
     f / b            stroke forward / backward
@@ -37,6 +38,7 @@ from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
 from .use import UsePlasticity, UseRule
+from .view import ViewServer
 
 SHADES = " .:-=+*#%@"
 
@@ -93,6 +95,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
+    ap.add_argument("--view", action="store_true", help="show the field in a browser")
+    ap.add_argument("--view-host", default="127.0.0.1", help="0.0.0.0 = open to the network")
+    ap.add_argument("--view-port", type=int, default=8765)
     args = ap.parse_args(argv)
 
     if args.idle is not None and (args.learn != "use" or not 0.0 <= args.idle <= 1.0):
@@ -109,10 +114,13 @@ def main(argv: list[str] | None = None) -> int:
         mechs = [use]
     elif args.learn != "none":
         mechs = [CoFiringPlasticity(gate=args.learn)]
-    if args.load:
-        live = LiveField.from_state_dict(
-            json.loads(args.load.read_text(encoding="utf-8")), mechanisms=mechs
-        )
+    snapshot = json.loads(args.load.read_text(encoding="utf-8")) if args.load else None
+    if args.view and not mechs:  # switched off it changes nothing; the page can switch it on
+        use = UsePlasticity(gate="off")
+        if snapshot is None or UsePlasticity.name in snapshot.get("mechanisms", {}):
+            mechs = [use]
+    if snapshot is not None:
+        live = LiveField.from_state_dict(snapshot, mechanisms=mechs)
     else:
         physics = FieldPhysics(
             exc_gain=args.gain, inhibition=args.inhibition, noise_rate_hz=args.noise_hz
@@ -120,7 +128,18 @@ def main(argv: list[str] | None = None) -> int:
         live = LiveField(physics, noise_seed=args.seed, mechanisms=mechs)
     if use is not None:  # again after --load, so they win over the snapshot's values
         use.rule = replace(use.rule, **given)
+    if use is not None and not mechs:  # a snapshot without learning, opened with --view
+        mechs = [use]
+        live.add_mechanism(use)
     loop = LiveLoop(live, speed=args.speed or None)
+    view = None
+    if args.view:
+        try:
+            view = ViewServer(loop, host=args.view_host, port=args.view_port)
+        except OSError as err:
+            ap.error(f"the page cannot open at {args.view_host}:{args.view_port}: {err}")
+        view.start()
+        print("page:", view.url)
     loop.start()
     done = threading.Event()
 
@@ -182,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
         pass
     finally:
         done.set()
+        if view is not None:
+            view.stop()
         loop.stop()
     if loop.error is not None:
         print("stopped by error:", repr(loop.error), file=sys.stderr)
