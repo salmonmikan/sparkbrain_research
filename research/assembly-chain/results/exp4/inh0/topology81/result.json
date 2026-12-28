@@ -1,0 +1,58 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "7d2f8ce",
+ "metrics": {
+  "assemblies": 9,
+  "inhibition": 0.0,
+  "split_half": 0.9475,
+  "burst_rest": 1.0,
+  "burst_quiet": 0.1417,
+  "runaway_lives": 7,
+  "held_200ms_hz": 60.94,
+  "topology": 81
+ },
+ "created": "2026-12-28T23:34:11+09:00",
+ "command": "python research/assembly-chain/code/weaker.py --out research/assembly-chain/results/exp4/inh0/topology81 --inhibition 0 --topology 81 --seeds 1200 1224 --survey",
+ "seeds": [
+  1200,
+  1201,
+  1202,
+  1203,
+  1204,
+  1205,
+  1206,
+  1207,
+  1208,
+  1209,
+  1210,
+  1211,
+  1212,
+  1213,
+  1214,
+  1215,
+  1216,
+  1217,
+  1218,
+  1219,
+  1220,
+  1221,
+  1222,
+  1223
+ ],
+ "config": {
+  "inhibition": 0.0,
+  "topology": 81,
+  "cycles": 20,
+  "gap_ms": 40,
+  "branches": 20,
+  "step_ms": 80,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ },
+ "raw": [
+  "research/assembly-chain/results/exp4/inh0/topology81/raw.npz"
+ ]
+}
