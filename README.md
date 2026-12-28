@@ -75,9 +75,14 @@ loop.stop()
 ```bash
 python -m sparkbrain.runtime --learn use                # 動作中に idle 1 で弱めない、idle 0.03 で弱める
 python -m sparkbrain.runtime --learn use --forget 0.25  # 忘れる速さ。1 が既定、0.25 で 4 倍ゆっくり、0 で忘れない
+python -m sparkbrain.runtime --learn use --count input --idle 0.01 --forget 0.25
 ```
 
-忘れる速さも、動作中に `forget 0.25` のように打って変えられます。切り替えた時刻は `save` の中と、`log PATH` の隣の
+3 行目の `--count input` は、入力が来ているあいだの使用だけを、つながりの消えにくさに数えます（既定の `all` は、ひとりでに発火しているあいだの使用も数えます）。
+よく来た刺激のつながりが、まれな刺激のものより強いまま残ります。これだけ選ぶと、ひとりでに続く発火が学習なしの約 4 割に
+落ちるので、`--idle 0.01 --forget 0.25` と組にしてください（約 8 割。確かめた配線は 1 種類）。
+
+忘れる速さと数え方も、動作中に `forget 0.25`、`count input` のように打って変えられます。切り替えた時刻は `save` の中と、`log PATH` の隣の
 `PATH.settings.json` に残るので、`replay` に `UsePlasticity.from_settings(...)` を渡せば、途中の切り替えも含めて作り直せます。
 
 ### 画面で見る
@@ -88,7 +93,7 @@ python -m sparkbrain.runtime --view --view-host 0.0.0.0  # 同じ Wi-Fi のス�
 ```
 
 発火が場を渡る様子と、つながりが太る・薄れる様子が、動いているまま見えます。画面からなでる、皮膚の一部に触れる、
-止める、速さを変える、学び（オンとオフ、入力がないあいだの強さ、忘れる速さ）を変えることができます。画面は場を読むだけで、
+止める、速さを変える、学び（オンとオフ、入力がないあいだの強さ、忘れる速さ、消えにくさに数える使用）を変えることができます。画面は場を読むだけで、
 付けても付けなくても同じ条件なら発火は1つ残らず同じです。画面で押したことは打った命令と同じ道を通るので、
 `log` と `replay` で作り直せます。`--view-host 0.0.0.0` には合言葉がなく、同じネットワークの誰でも見て押せます。
 
@@ -97,6 +102,27 @@ python -m sparkbrain.runtime --view --view-host 0.0.0.0  # 同じ Wi-Fi のス�
 ```bash
 python -m sparkbrain.runtime.record out.html --seconds 90 --input 3 f --input 6 f 20 0.5 \
     --learn none --learn idle=1 --learn idle=0.03
+```
+
+#### Assembly の連なり
+
+画面の「Assembly」を押すと、どの Assembly が立ち上がり、どれからどれへ連なったかが、場の上の矢印と、横が時間の図に出ます。
+読み取り方は `research/assembly-chain` の実験 1 と同じです（`src/sparkbrain/runtime/assemblies.py`）。まとまりを見つけるには
+刺激のない発火が 1 分いるので、始めたばかりの場では約 65 秒後（場の時間）から見えます。それまでは残り時間が出ます。
+
+連なりが見えても、それだけで思考とは言えません。刺激がなくても同じくらい連なり、隣へ広がるだけの波でも連なります。
+そのため、次の 3 つと見比べられるようにしています。
+
+- 偶然の本数: 立ち上がった時刻はそのままで、どの Assembly かをくじ引きした場合の本数
+- 何もしなかった場合: 刺激を入れる直前の場を写し、同じ雑音のまま刺激だけ入れずに動かしたもの
+- 刺激が直接起こした分: 皮膚から出るもの以外のつながりを切った写しに、同じ刺激を入れても立ち上がったもの
+
+写しは別に動かすので、画面を開いても読み取っても、元の場の発火は変わりません。記録ページでは `--assemblies` を付けると
+同じものが見え、`--quiet` で刺激を入れない記録も並びます（`m` は皮膚の真ん中を突く刺激）。
+
+```bash
+python -m sparkbrain.runtime.record out.html --seconds 50 --input 6 f 20 1 --input 28 m 20 1 \
+    --quiet --assemblies
 ```
 
 ## これまでの経緯

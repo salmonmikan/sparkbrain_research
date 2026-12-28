@@ -1,15 +1,15 @@
 /* An excitable dish: brick-red at rest, pale blue where it fires (as in the BZ reaction). */
-:root{color-scheme:dark;--dish:#6f2015;--deep:#571609;--line:#a34d3b;--ink:#ffeee4;--soft:#eec3b0;--wave:#bfe4ff;--grown:#ffe3b0}
+:root{color-scheme:dark;--dish:#6f2015;--deep:#571609;--line:#a34d3b;--ink:#ffeee4;--soft:#eec3b0;--wave:#bfe4ff;--grown:#ffe3b0;--direct:#ffc53d;--chain:#74efb9}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--dish);color:var(--ink);font:16px/1.7 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;overflow-x:clip}
 main{height:100vh;height:100dvh;min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding:8px 16px 0}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 16px 0}
 h1{font-size:18px;line-height:1.4;margin:0;font-weight:600}
 #state{margin:0;margin-left:auto;font-size:14px;color:var(--soft)}
 #state:empty{display:none}
-label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:8px;max-width:100%}
+#read,#run{font-size:14px}
 select,button{font:inherit;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:6px;min-height:44px}
 select{padding:0 10px;max-width:100%}
 button{padding:0 14px;cursor:pointer}
@@ -20,6 +20,19 @@ button:focus-visible,select:focus-visible,#seek:focus-visible{outline:3px solid 
 #field{position:absolute;inset:0;width:100%;height:100%;display:block}
 #skin{position:absolute;touch-action:none;cursor:crosshair}
 #time{padding:0 16px}
+main.reading{grid-template-rows:auto minmax(0,1fr) minmax(0,1.5fr) auto auto;min-height:640px}
+#score{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 16px 4px}
+#key{display:flex;flex-wrap:wrap;gap:0 14px;margin:0;font-size:13px}
+#key span::before,aside li b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px}
+.direct::before{background:var(--direct)}
+.chain::before{background:var(--chain);border-radius:50%}
+.other::before{background:var(--soft);border-radius:50%;transform:scale(.7)}
+.without::before{border:1.5px solid var(--ink);border-radius:50%}
+#lanes{position:relative}
+#notes{position:absolute;inset:0;width:100%;height:100%}
+#search{position:absolute;inset:0;display:grid;place-content:center;text-align:center;white-space:pre-line;margin:0;padding:0 24px}
+#case{white-space:pre-line;margin:4px 0 0;font-size:14px;line-height:1.5;min-height:3em;font-variant-numeric:tabular-nums}
+#links{color:var(--chain)}
 #now{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
 #clock{min-width:5.5em}
 #rate{color:var(--wave)}
@@ -36,10 +49,20 @@ aside{background:var(--deep);padding:28px 16px 48px}
 aside section{max-width:640px;margin:0 auto 32px}
 aside h2{font-size:18px;margin:0 0 8px;font-weight:600}
 aside p{margin:0 0 12px}
+aside ul{margin:0 0 12px;padding:0;list-style:none}
+aside li{margin:0 0 6px}
+aside li b{font-weight:600;margin-right:2px}
+aside table{border-collapse:collapse;margin:0 0 12px;font-variant-numeric:tabular-nums}
+aside caption{text-align:left;font-size:14px;color:var(--soft)}
+aside th,aside td{text-align:right;padding:4px 0 4px 16px;border-bottom:1px solid var(--line);font-weight:400}
+aside th:first-child{text-align:left;padding-left:0}
 aside fieldset{margin:0 0 18px}
 aside legend{width:100%}
 aside button{background:var(--dish)}
 @media(min-width:900px){
   nav,#time,header{padding-left:32px;padding-right:32px}
   #speed{margin-left:auto}
+  main.reading{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  main.reading>:not(#stage,#score){grid-column:1/-1}
+  #score{padding-right:32px}
 }

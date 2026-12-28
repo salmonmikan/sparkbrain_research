@@ -234,6 +234,7 @@ class LiveField:
         self.input_log: list[AppliedInput] = []
         self.activity = _Activity(keep_activity_ms)
         self.observers: list[Observer] = []
+        self.before_input: list[Callable[[Stimulus], None]] = []  # called, field untouched yet
         self.mechanisms: list[Mechanism] = []
         for mech in mechanisms:
             self.add_mechanism(mech)
@@ -270,6 +271,8 @@ class LiveField:
         for _, r, _ in stim.schedule:
             if not 0 <= r < len(self.receptors):
                 raise ValueError(f"receptor index {r} out of range")
+        for fn in self.before_input:
+            fn(stim)
         for offset, receptor_index, current in stim.schedule:
             self._arrival(self.t + offset, self.receptors[receptor_index], current, "s")
         applied = AppliedInput(self.t, stim)
