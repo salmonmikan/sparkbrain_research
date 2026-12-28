@@ -44,7 +44,7 @@ from .plasticity import CoFiringPlasticity
 STATIC = Path(__file__).with_name("static")
 WEIGHT_MS = 200  # field ms between two looks at the weights
 WEIGHT_STEP = 1 / 80  # one unit of a weight byte, as a share of the starting weight
-SETTINGS = ("gate", "idle", "forget", "count")
+SETTINGS = ("gate", "idle", "forget", "count", "refill")
 KEEP_MS = 60_000  # how much of the past the live tape holds
 FRAME_S = 0.04  # wall seconds between two events of the stream
 MAX_BODY = 4096

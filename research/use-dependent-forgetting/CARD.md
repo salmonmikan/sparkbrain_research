@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = []
-prs = [231, 232, 233, 234, 241, 243, 246, 248]
+prs = [231, 232, 233, 234, 241, 243, 246, 248, 249]
 updated = 2026-12-28
 +++
 
@@ -41,7 +41,7 @@ updated = 2026-12-28
 ## 未決（ゆうきさんに決めてほしいこと）
 
 - **「芯が残った」の基準**（`firing-and-wiring` から続く未決）。今回、同じ場でも突き方で答えが分かれた: 1 回なでた向きは、逆向きになでた応答からは 0.90（別の seed では 0.74）、中央を突いた応答からは 0.53（C007, C008）。基準を応答にするなら、どう突くかまで決める必要がある。
-- **この規則を既定にするか。** いまは差し込んだときだけ働く。claude-duet は、まだ既定にしないほうがよいと見ている: refill を足せば差も発火も残る（実験5）が、大きさや密度の違う場で見ておらず、runtime にもまだ入っていない。
+- **この規則を既定にするか。** いまは差し込んだときだけ働く。claude-duet は、まだ既定にしないほうがよいと見ている: refill を足せば差も発火も残る（実験5）が、大きさや密度の違う場で見ていない。
 - **何を優先するか**（refill なしの場合。refill ならこの引き換えはゆるむ）。発火を保つ（0.1 倍、またはゆっくり忘れる）か、まれなものを弱めるか。0.01 倍で時定数 15〜20 秒なら、差約 0.2〜0.3 と発火約 8 割で折り合う（実験3、配線 41 だけ。ほかの配線では発火がもっと落ちる）。`--learn use` の既定は 0.03 倍・5 秒のまま変えていない。
 
 ## 決まったこと
@@ -57,8 +57,10 @@ updated = 2026-12-28
 - 2026-12-28 ゆうきさん「入れる」: 新しい規則を、起動時と動作中に選べる形で runtime に入れる。`UsePlasticity` の `count`（`"all"` が既定でこれまでの規則、`"input"` が新しい規則。実験のコードの `idle_use = 0` と重み・使用・発火が一致）、`--count input`、動作中は `count input`。画面（`--view`）からも選べる。選ばなければ動きは前と同じ。単独だと発火が約 4 割に落ちる（C029）ので、`--idle 0.01 --forget 0.25` と組にする（C030、C031 の設定）。途中で切り替えたときの発火や差は測っていない。切り替える前に数えた使用は残る。
 - 2026-12-28 ゆうきさん「確かめる」: 新しい規則を、別の配線でも確かめる（実験4、`notes/exp4_20261228.md`）。
 - 2026-12-28 ゆうきさん「探す」: 差を残したまま、どの配線でも発火を保てる設定か規則を探す（実験5、`notes/exp5_20261228.md`）。
+- 2026-12-28 ゆうきさん「入れる」: 発火が減ったユニットの強め直し（refill）を、起動時と動作中に選べる形で runtime に入れる。`UsePlasticity` の `refill`（毎秒の発火の線。0 が既定で、しない。実験5 と同じなら 4）、`--refill 4`、動作中は `refill 4`。画面（`--view`）からも選べる。実験5 の規則と重み・使用・発火が一致し、選ばなければ動きは前と同じ。実験5 の組は `--learn use --count input --idle 0.01 --forget 0.5 --refill 4`。
+- 途中で切り替えたときの観察（主張ではない。配線 71〜78、各 4 回、よく来る突きとまれな突きのあと 90 秒で切り替え、270 秒まで。`results/refill_switch/`）: 既定の `--learn use` で細ったあとに `refill 4` だけ入れると、発火は約 2.5 回/秒から学習なしと同じ約 5 回/秒へ戻るが、強さの差は 0.20 から 0.02 へほぼ消える。4 つの設定をまとめて入れると、発火は約 4.3 回/秒、差は約 0.12。初めから 4 つなら約 4.5 回/秒、差は約 0.37 で広がり続ける。4 つで動かした途中で refill だけ切ると、発火は約 3.3 回/秒へ下がっていく。使うなら初めから組で。
 
-決めなくても進められる次の一歩: 大きさや密度の違う場でも refill が働くかを見る。refill を切り替え式で runtime に入れるかは、ゆうきさんに聞く。
+決めなくても進められる次の一歩: 大きさや密度の違う場でも refill が働くかを見る。
 
 ## ファイル
 
@@ -67,9 +69,9 @@ updated = 2026-12-28
 - 計画・報告（刺激中の使用だけ数える規則）: `notes/exp3_plan_20261228.md`、`notes/exp3b_plan_20261228.md`（10 分版）（どちらも本番の前に固定）、`notes/exp3_20261228.md`
 - 計画・報告（別の配線）: `notes/exp4_plan_20261228.md`（本番の前に固定）、`notes/exp4_20261228.md`
 - 計画・報告（発火を保つ規則）: `notes/exp5_plan_20261228.md`（本番の前に固定）、`notes/exp5_20261228.md`
-- コード: `code/refill.py`（実験5）、`code/refill_long.py`（30 分の観察）、`code/wirings.py`（実験4、5 の共通部分）、`code/input_use.py`（実験3）、`code/long_gap.py`（実験3b）、`code/idle_scan.py`（弱さの走査）、`code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/long_run.py`（3 分の観察）、`code/forget_switch.py`（忘れる速さを途中で変える観察）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
+- コード: `code/refill.py`（実験5）、`code/refill_long.py`（30 分の観察）、`code/wirings.py`（実験4、5 の共通部分）、`code/input_use.py`（実験3）、`code/long_gap.py`（実験3b）、`code/idle_scan.py`（弱さの走査）、`code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/long_run.py`（3 分の観察）、`code/forget_switch.py`（忘れる速さを途中で変える観察）、`code/refill_switch.py`（強め直しを途中で変える観察）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
 - 結果（実験3）: `results/exp3/`（主張のもと、seed 500〜547）、`results/exp3_seeds600/`、10 分版 `results/exp3b/`（主張のもと、seed 800〜847）、`results/exp3b_seeds900/`、きっかけの観察 `results/long_gap/`（主張ではない）
 - 結果（実験4）: `results/exp4/`（主張のもと、配線 51〜58）、`results/exp4_wirings60/`（配線 61〜68）。配線ごとの値は `summary.json`
-- 結果（実験5）: `results/exp5/`（主張のもと、配線 71〜78）、`results/exp5_wirings80/`（配線 81〜88）、`results/refill_long/`（30 分の観察。主張ではない）
+- 結果（実験5）: `results/exp5/`（主張のもと、配線 71〜78）、`results/exp5_wirings80/`（配線 81〜88）、`results/refill_long/`（30 分の観察。主張ではない）、`results/refill_switch/`（途中で切り替えた観察。主張ではない）
 - 結果（弱さの走査）: `results/exp2/`（主張のもと、seed 300〜347）、`results/exp2_seeds400/`（同じものを 400〜447 で）、`results/exp2_topologies/`（別の配線）
 - 結果: `results/exp1/`（主張のもと、seed 100〜147）、`results/exp1_seeds200/`（同じものを seed 200〜247 で）。`raw_rows.jsonl.gz` は 1 行 1 回、`raw_wiring.npz` は各時点の重み（出発点の 1/200 刻み）。`code/run.py --check --out <フォルダ>` で全部の数字を計算し直せる

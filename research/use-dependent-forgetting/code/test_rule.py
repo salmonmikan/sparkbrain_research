@@ -80,6 +80,35 @@ def test_fast_field_follows_a_forgetting_speed_switched_in_the_runtime() -> None
     assert np.array_equal(_weights(live), fast._get()[0])
 
 
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+def test_fast_field_follows_every_setting_switched_in_the_runtime() -> None:
+    from sparkbrain.runtime import UsePlasticity as RuntimeUse
+    from sparkbrain.runtime import UseRule as RuntimeRule
+
+    mech = RuntimeUse(RuntimeRule())
+    live = LiveField(noise_seed=78, mechanisms=[mech])
+    fast = FastLive(FieldPhysics(), 78, UsePlasticity(UseRule(idle=0.03)), 6000)
+    full = {"forget": 0.5, "idle": 0.01, "count": "input", "refill": 4.0}
+    default = {"forget": 1.0, "idle": 0.03, "count": "all", "refill": 0.0}
+    for new in (full, default, {**default, "refill": 12.0}):
+        for name, value in new.items():
+            setattr(mech, name, value)
+        idle = new["idle"]
+        fast.switch(
+            UseRule(
+                tau_ms=5000.0 / new["forget"],
+                idle=idle,
+                idle_use=0.0 if new["count"] == "input" else idle,
+                refill_ms=1000.0 if new["refill"] else np.inf,
+                refill_hz=new["refill"],
+            )
+        )
+        live.inject(stroke("forward"))
+        fast.inject(stroke("forward"))
+        assert fast.run(2000).tolist() == [len(live.step()) for _ in range(2000)]
+    assert np.array_equal(_weights(live), fast._get()[0])
+
+
 def _pair(rule: UseRule) -> tuple[LiveField, UsePlasticity]:
     live = LiveField(FieldPhysics(noise_rate_hz=0.0))
     mech = UsePlasticity(rule)

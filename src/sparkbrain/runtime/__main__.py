@@ -20,6 +20,9 @@ Commands (type while it runs):
                      slower, 0 = never)
     count all|input  with --learn use: which use makes a connection last: all of it, or
                      only that while input arrives (goes with --idle 0.01 --forget 0.25)
+    refill 4         with --learn use: a unit firing less than 4 times a second gets the
+                     inputs it has left strengthened together (0 = off, the default; goes
+                     with --count input --idle 0.01 --forget 0.5)
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay; with --learn use also
                      PATH.settings.json, the settings and when they were switched
@@ -101,6 +104,12 @@ def main(argv: list[str] | None = None) -> int:
         choices=("all", "input"),
         help="with --learn use; which use makes a connection last, default all",
     )
+    ap.add_argument(
+        "--refill",
+        type=float,
+        help="with --learn use; units firing less often than this per second get their "
+        "remaining inputs strengthened, default 0 = off, tested with 4",
+    )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     ap.add_argument("--view", action="store_true", help="show the field in a browser")
@@ -114,10 +123,12 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--forget needs --learn use and a value of 0 or more")
     if args.count is not None and args.learn != "use":
         ap.error("--count needs --learn use")
+    if args.refill is not None and (args.learn != "use" or not 0.0 <= args.refill < math.inf):
+        ap.error("--refill needs --learn use and a value of 0 or more")
     use = None
     given: dict[str, Any] = {}
     if args.learn == "use":
-        names = ("idle", "forget", "count")
+        names = ("idle", "forget", "count", "refill")
         given = {k: v for k in names if (v := getattr(args, k)) is not None}
         use = UsePlasticity(UseRule(**given))
     mechs: list[Mechanism] = []
@@ -196,6 +207,8 @@ def main(argv: list[str] | None = None) -> int:
                 _switch(loop, use, "forget", rest[0])
             elif cmd == "count" and rest and use is not None:
                 _switch(loop, use, "count", rest[0])
+            elif cmd == "refill" and rest and use is not None:
+                _switch(loop, use, "refill", rest[0])
             elif cmd == "save" and rest:
                 Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
                 print("saved", rest[0])

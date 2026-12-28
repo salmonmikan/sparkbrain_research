@@ -138,6 +138,10 @@ void sim_ledger(const Sim *s, double *grown, double *faded, double *given) {
     memcpy(grown, s->grown, 8 * s->m); memcpy(faded, s->faded, 8 * s->m); memcpy(given, s->given, 8 * s->m);
 }
 void sim_tau(Sim *s, double tau) { s->tau = tau; }
+/* the settings the runtime can switch while running */
+void sim_switch(Sim *s, double tau, double idle, double idle_use, double refill, double refill_hz) {
+    s->tau = tau; s->idle = idle; s->idle_use = idle_use; s->refill = refill; s->refill_hz = refill_hz;
+}
 void sim_inject(Sim *s, int k, const double *off, const int *unit, const double *cur) {
     double span = 0;
     for (int i = 0; i < k; i++) { push(s, s->t + off[i], unit[i], cur[i]); if (off[i] > span) span = off[i]; }
