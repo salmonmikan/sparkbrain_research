@@ -44,6 +44,7 @@ class Birth:
     wait: int = 100  # ms between births
     known: float = 0.4  # a link announces while it is at least this share of ``push``
     twin: bool = False  # born even if a living unit already joins the same two touches
+    once: bool = False  # never twins, whatever ``when`` is; a pick that would be one waits
     die: float = 0.1  # the unit goes when its strongest link out is below this share
 
 
@@ -78,6 +79,7 @@ class Life:
         self.alive: list[int] = []  # born units alive, per second
         self.moments = sorted(birth.at) if birth.when == "moment" else []
         self._bin = 0
+        self.owed = 0  # picked and ``once``: births still to come
 
     # -- time ----------------------------------------------------------------
 
@@ -149,9 +151,13 @@ class Life:
             go = ev[b.when] > b.line
         else:
             go = b.when == "every" or (b.when == "picked" and number in b.at)
+        if b.when == "picked" and b.once:
+            self.owed += b.at.count(number)
+            go = self.owed > 0
         self.touches.append(ev)
         if go and now - self.last_birth >= b.wait:
             ev["born"] = self.bear(label, units)
+            self.owed -= ev["born"]
         return ev
 
     def announced(self, units: np.ndarray) -> np.ndarray:
@@ -203,7 +209,7 @@ class Life:
         # one unit in and two units in cannot be told from noise; nothing before, no birth
         if len(early) < 2 or not len(target):
             return False
-        if b.when in ("surprise", "push", "unfamiliar") and not b.twin:
+        if b.once or (b.when in ("surprise", "push", "unfamiliar") and not b.twin):
             # it was there and did not fire this time: use it, do not make another
             same = [
                 s

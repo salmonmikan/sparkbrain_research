@@ -2,6 +2,7 @@
 
     python research/surprise-birth/code/run.py --out OUT              # seeds 1000-1047
     python research/surprise-birth/code/run.py --out OUT --part long  # half an hour each
+    python research/surprise-birth/code/run.py --out OUT --part after --seeds 1300 1348  # exp 1b
     python research/surprise-birth/code/run.py --out OUT --check      # recompute from raw
 
 A life: 3 s alone; phase A, three old pairs, seen often / less often / rarely; phase B, the
@@ -51,6 +52,12 @@ ARMS: dict[str, Birth] = {
     "share": replace(B, apart=False, keep="fire"),
 }
 MATCHED = ("picked", "moment")  # as many births as "surprise" had, at blind times
+# added after the main run (notes/exp1_20261228.md): how much is the rule against twins?
+ARMS |= {"every_once": replace(B, when="every", once=True)}
+AFTER = {  # name -> the arm it has as many births as, and how it is born
+    "picked_once": ("surprise", replace(B, when="picked", once=True)),
+    "picked_many": ("twin", replace(B, when="picked")),
+}
 
 
 def stream(seed: int) -> tuple[list[Pair], list[int], list[int]]:
@@ -137,16 +144,22 @@ def job(args: tuple[int, tuple[str, ...], str, int]) -> list[dict[str, Any]]:
     """The arms of one seed: the same stimuli, noise and wiring."""
     seed, arms, rule, topology = args
     model, rows = None, []
+    past: dict[str, dict[str, Any]] = {}
     for arm in arms:
         if arm in MATCHED:
             assert model is not None, "surprise must come first"
             row = live(seed, matched(seed, model, arm), RULES[rule], topology)
+        elif arm in AFTER:
+            like, birth = AFTER[arm]
+            at = matched(seed, past[like], "picked").at
+            row = live(seed, replace(birth, at=at), RULES[rule], topology)
         elif arm == "off":
             row = live(seed, ARMS["never"], None, topology)
         else:
             row = live(seed, ARMS[arm], RULES[rule], topology, news=arm != "quiet")
         if arm == "surprise":
             model = row
+        past[arm] = row
         rows.append({"seed": seed, "arm": arm, **row})
     return rows
 
@@ -213,6 +226,8 @@ def analyse(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for arm, q in t.items():
         if arm != "surprise" and "surprise" in t:
             s[f"surprise-{arm}"] = {k: boot(t["surprise"][k] - v) for k, v in q.items()}
+    if "picked_many" in t:
+        s["twin-picked_many"] = {k: boot(t["twin"][k] - v) for k, v in t["picked_many"].items()}
     for arm in ("surprise", "never"):
         if arm in t:
             s[f"notice_{arm}"] = notice(rows, arm)
@@ -247,8 +262,10 @@ def flat(s: dict[str, Any]) -> dict[str, float]:
     return m
 
 
-MAIN = ("surprise", "off", "never", "quiet", "every", *MATCHED, *list(ARMS)[4:])
+MAIN = ("surprise", "off", "never", "quiet", "every", *MATCHED, *list(ARMS)[4:-1])
+POST = ("surprise", "never", "twin", "every_once", *AFTER)
 PARTS = {
+    "after": (job, analyse, POST),
     "main": (job, analyse, MAIN),
     "long": (long_job, analyse_long, ("surprise", "never", "twin", "fire")),
 }

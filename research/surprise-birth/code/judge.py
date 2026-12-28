@@ -1,4 +1,4 @@
-"""The pass lines of notes/exp1_plan_20261228.md, applied to the summaries.
+"""The pass lines of notes/exp1_plan_20261228.md and exp1b_plan, applied to the summaries.
 
 python research/surprise-birth/code/judge.py --out OUT [--results DIR]
 """
@@ -40,6 +40,16 @@ def growth(s: dict[str, Any]) -> dict[str, bool]:
     }
 
 
+def after(s: dict[str, Any]) -> dict[str, bool]:
+    once = s["surprise-every_once"]["new_B"]
+    return {
+        "K1": once[1] > 0,
+        "K1_not_needed": once[1] <= 0 and once[2] <= 0.10,
+        "K2": s["surprise-picked_once"]["new_B"][1] > 0,
+        "K3": s["twin-picked_many"]["new_B"][1] > 0,
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
@@ -58,6 +68,7 @@ def main() -> None:
         "yes": all(both[j] for j in ("J1", "J2", "J3", "J5")),
         "blocks": blocks,
         "growth": grown,
+        "after": {b: after(read(f"after_{b}")) for b in ("a", "b")},
         "elsewhere": {
             n: three(read(n)) for n in ("wiring7", "wiring11", "wiring23", "forget1", "idle1")
         },
