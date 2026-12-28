@@ -1,4 +1,4 @@
-"""The pass lines of notes/exp1_plan_20261228.md, applied to the summaries.
+"""The pass lines of notes/exp1_plan_20261229.md, applied to the summaries.
 
 python research/rule-reversal/code/judge.py [--results DIR] [--out OUT]
 """
