@@ -1,0 +1,32 @@
+{
+ "both_survive": true,
+ "both_blocks": {
+  "T1_old_survives": true,
+  "T2_new_gets_in": true,
+  "T3_both_after_return": true,
+  "T4_fewer_rounds": false,
+  "T5_birth_not_needed": false,
+  "T6_tells_which_now": false,
+  "T7_conflict_does_not_speed_forgetting": false
+ },
+ "blocks": {
+  "a": {
+   "T1_old_survives": true,
+   "T2_new_gets_in": true,
+   "T3_both_after_return": true,
+   "T4_fewer_rounds": true,
+   "T5_birth_not_needed": true,
+   "T6_tells_which_now": false,
+   "T7_conflict_does_not_speed_forgetting": false
+  },
+  "b": {
+   "T1_old_survives": true,
+   "T2_new_gets_in": true,
+   "T3_both_after_return": true,
+   "T4_fewer_rounds": false,
+   "T5_birth_not_needed": false,
+   "T6_tells_which_now": false,
+   "T7_conflict_does_not_speed_forgetting": false
+  }
+ }
+}
