@@ -12,6 +12,7 @@
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
+| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 14件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 15件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
@@ -118,6 +119,20 @@
 | rule-reversal/C013 | 規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線） | claude-duet | alive_16_8__own=6±1 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| similar-stimuli/C001 | 覚えた合図が少し違う形（1 か所欠ける、1 か所または全部が 1 つ隣にずれる、2 ms ずつばらつく）で来ても、候補の Spark は約 76% で続きを思い出す（Spark がないと約 5%。決めた線は 75% 以上で、別の 8 配線では 74.6% とわずかに届かない） | claude-duet | right_small__alike=0.7615±0.08 | 提案 | — |
+| similar-stimuli/C002 | 同じ少し違う合図で、3 か所がそろったときだけ発火する今の Spark は約 17% しか思い出せない | claude-duet | right_small__own=0.1716±0.08 | 提案 | — |
+| similar-stimuli/C003 | 3 か所とも 1 つ隣にずれた合図では、候補の Spark は約 69% で、0.75 に届かない | claude-duet | right_shift3__alike=0.6948±0.1 | 提案 | — |
+| similar-stimuli/C004 | 3 か所のうち 2 か所が欠けると、候補の Spark でも約 23% しか思い出せない | claude-duet | right_drop2__alike=0.2271±0.12 | 提案 | — |
+| similar-stimuli/C005 | どの組とも違う合図で、ある続きが勝手に出る割合は、候補の Spark では Spark なしより約 10 ポイント高い（決めた線は 10 ポイント以下で、わずかに届かない） | claude-duet | foil__alike-never=0.1042±0.07 | 提案 | — |
+| similar-stimuli/C006 | 3 か所中 2 か所が同じ合図どうしの取り違えは、候補の Spark では今の Spark より約 11 ポイント多い（決めた線は 10 ポイント以下で、届かない） | claude-duet | twin_wrong__alike-own=0.1073±0.12 | 提案 | — |
+| similar-stimuli/C007 | その取り違えは、2 か所でも発火する実験1の Spark（surprise-birth）より約 39 ポイント少ない | claude-duet | twin_wrong__alike-before=-0.3885±0.12 | 提案 | — |
+| similar-stimuli/C008 | 先に発火した Spark がほかをおさえるつなぎを外すと、取り違えは約 42 ポイント増える | claude-duet | twin_wrong__alike-no_rival=-0.4208±0.14 | 提案 | — |
+| similar-stimuli/C009 | 入口の 2 度目の到着を外すと、少し違う合図の思い出しやすさは約 36 ポイント下がる | claude-duet | right_small__alike-no_echo=0.3628±0.12 | 提案 | — |
+| similar-stimuli/C010 | 知らない合図での勝手な思い出しのうち、約 7 ポイントは隣からのつながりによる | claude-duet | foil__alike-no_side=0.0701±0.06 | 提案 | — |
+| similar-stimuli/C011 | 来るたびに形が違う約 2 分の一生で、候補の Spark は 4 組に約 8.7 個になる（決めた線は 8 個以下で、わずかに届かない） | claude-duet | alive_end__alike=8.7125±1.2 | 提案 | — |
+| similar-stimuli/C012 | 同じ一生で、今の Spark は約 15.4 個になる（形ごとに別の Spark が生まれる） | claude-duet | alive_end__own=15.35±1.5 | 提案 | — |
+| similar-stimuli/C013 | 来るたびに形が違う 30 分の一生の終わりに、候補の Spark は 4 組に約 16 個 | claude-duet | alive_last5__alike=16.0083±2 | 提案 | — |
+| similar-stimuli/C014 | 同じ 30 分の終わりに、今の Spark は約 25 個 | claude-duet | alive_last5__own=25.02±3 | 提案 | — |
 | spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
 | spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
 | spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |
