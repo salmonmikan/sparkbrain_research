@@ -147,7 +147,16 @@ def long(args: tuple[int, tuple[str, ...], str, int, int]) -> list[dict[str, Any
     return rows
 
 
+def others(row: dict[str, Any]) -> list[float]:
+    """Of ``to_other``, only the units born for an old pair, asked with another old pair's cue."""
+    here = [label for _, label, died, _ in row["births"] if died is None]  # as in to_other
+    asked = [label for i in range(3) for label in here if label != f"old{i}"]
+    assert len(asked) == len(row["to_other"])
+    return [x for x, label in zip(row["to_other"], asked, strict=True) if label.startswith("old")]
+
+
 def count_long(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    rows = [{**r, "to_other": others(r)} for r in rows]
     q: dict[str, dict[str, np.ndarray]] = {}
     for arm in dict.fromkeys(r["arm"] for r in rows):
         mine = sorted((r for r in rows if r["arm"] == arm), key=lambda r: r["seed"])
@@ -200,12 +209,19 @@ def main() -> None:
     p.add_argument("--minutes", type=int, default=30)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
+    p.add_argument("--recount", action="store_true", help="count the raw rows again and save")
     a = p.parse_args()
     raw_file = a.out / "raw.jsonl.gz"
-    if a.check:
+    if a.check or a.recount:
         with gzip.open(raw_file, "rt") as f:
             rows = [json.loads(x) for x in f]
         again = PARTS["long" if "alive" in rows[0] else "short"][1](rows)
+        if a.recount:
+            (a.out / "summary.json").write_text(json.dumps(again, indent=1) + "\n")
+            result = json.loads((a.out / "result.json").read_text())
+            result["metrics"] = flat(json.loads(json.dumps(again)))
+            (a.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
+            return
         if json.loads(json.dumps(again)) != json.loads((a.out / "summary.json").read_text()):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")

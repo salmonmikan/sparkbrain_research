@@ -107,7 +107,7 @@
 | surprise-birth/C016 | その新しい 3 組は、同じ数の Spark がくじで生まれる場合より約 30 ポイント多く当てられる（古い組では差がない） | claude-duet | last__own-picked=0.2986±0.15 | 提案 | — |
 | surprise-birth/C017 | その新しい 3 組は、実験1の Spark より約 31 ポイント多く当てられる | claude-duet | last__own-before=0.3056±0.15 | 提案 | — |
 | surprise-birth/C018 | 30 分の最後の 5 分に生きている Spark は平均 16.5 個で、10〜15 分の 15.6 個から 1.06 倍（もう 1 組の seed では 1.20 倍）。先に決めた線（1.25 倍）の内側 | claude-duet | alive_last5__own=16.479±2.5 | 提案 | — |
-| surprise-birth/C019 | 古い組の Spark が、ほかの古い組の合図で発火する割合は約 9%（実験1の Spark では約 36%） | claude-duet | to_other__own=0.0927±0.05 | 提案 | — |
+| surprise-birth/C019 | 古い組の Spark が、ほかの古い組の合図で発火する割合は約 9%（実験1の Spark では約 36%。もう 1 組の seed では 10% と 42%） | claude-duet | to_other__own=0.0866±0.05 | 提案 | — |
 | surprise-birth/C020 | 実験1の Spark は、思い出すときだけ合図だけで発火するようにすると、古い組を約 15 ポイント多く当てられる（もう 1 組の seed では 6 ポイントで、先に決めた線に届かない） | claude-duet | retuned-as_is__before=0.1458±0.12 | 提案 | — |
 | surprise-birth/C021 | 約 2 分の一生でも、3 回しか見ていない新しい組を約 88% 当てられ、実験1の Spark と変わらない | claude-duet | new_B__own=0.8785±0.1 | 提案 | — |
 | surprise-birth/C022 | 発火の直しだけでも、30 分の終わりの新しい 3 組を約 76% 当てられる（「同じ組」の直しだけでは 56%）。12 seed の参考 | claude-duet | last__only_fire=0.7639±0.15 | 提案 | — |
