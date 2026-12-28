@@ -6,7 +6,8 @@
 
 ``--input T f|b [TIMES EVERY]`` strokes at T s, TIMES times every EVERY s. Each ``--learn``
 gives one run with the same seed, noise and inputs; the page switches between them. The
-page is one file and needs nothing else (a phone can open it). When ``out`` has no
+page keeps every setting, the seeds and the commit of each run, so it can be made again. It
+is one file and needs nothing else (a phone can open it). When ``out`` has no
 ``.html`` ending it is a folder, with the runs beside the page in ``runs.json``.
 """
 
@@ -15,9 +16,13 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import subprocess
 import sys
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
+
+from .. import __version__
 
 from .live import FieldPhysics, LiveField, stroke
 from .use import UsePlasticity, UseRule
@@ -26,6 +31,24 @@ from .view import Tape, page
 NO_UNIT = 255  # in the spike pairs: only time passes
 WAYS = {"f": ("forward", "前へ"), "b": ("backward", "後ろへ")}
 Plan = list[tuple[float, str]]  # (field time in ms, direction)
+
+
+def revision() -> str:
+    """The commit this code is from ("+" = with changes since), or the package's version."""
+    here = Path(__file__).resolve()
+
+    def git(*args: str) -> str | None:
+        try:
+            done = subprocess.run(["git", *args], cwd=here.parent, capture_output=True, text=True)
+        except OSError:  # no git on this computer
+            return None
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    # an installed copy may lie inside somebody else's repository: ask for this very file
+    commit = git("rev-parse", "HEAD") if git("ls-files", "--error-unmatch", here.name) else None
+    if not commit:
+        return __version__
+    return commit + ("+" if git("status", "--porcelain", "--", str(here.parents[1])) else "")
 
 
 def record(
@@ -38,7 +61,8 @@ def record(
     weight_ms: int = 500,
 ) -> dict[str, Any]:
     """One run as JSON-safe values. ``rule=None`` runs without learning."""
-    mechs = [] if rule is None else [UsePlasticity(rule)]
+    learning = None if rule is None else UsePlasticity(rule)
+    mechs = [] if learning is None else [learning]
     live = LiveField(physics, noise_seed=seed, mechanisms=mechs)
     if live.physics.n_units > NO_UNIT:
         raise ValueError("a recording holds at most 255 units")
@@ -69,6 +93,10 @@ def record(
     return {
         "geometry": tape.geometry,
         "seed": seed,
+        "topology_seed": live.topology_seed,
+        "physics": asdict(live.physics),
+        "learning": None if learning is None else learning.settings_log,
+        "revision": revision(),
         "duration": live.t,
         "weight_ms": weight_ms,
         "spikes": base64.b64encode(spikes).decode(),

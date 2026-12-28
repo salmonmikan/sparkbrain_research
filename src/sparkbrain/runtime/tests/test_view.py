@@ -18,9 +18,12 @@ import pytest
 np = pytest.importorskip("numpy")  # optional "learned" extra, not in .[dev]
 
 from sparkbrain.runtime import (  # noqa: E402
+    AppliedInput,
     CoFiringPlasticity,
+    FieldPhysics,
     LiveField,
     LiveLoop,
+    Stimulus,
     UsePlasticity,
     UseRule,
     replay,
@@ -303,6 +306,23 @@ def test_a_recording_is_the_run() -> None:
     assert run["duration"] == live.t and [i["t"] for i in run["inputs"]] == [200]
     rows = 1 + int(run["duration"] // run["weight_ms"])
     assert len(base64.b64decode(run["weights"])) == rows * run["geometry"]["weights"]
+
+
+def test_a_recording_holds_what_is_needed_to_make_it_again() -> None:
+    physics, rule = FieldPhysics(exc_gain=2.5), UseRule(idle=0.5, eta=0.2)
+    made = rec.record([(100.0, "backward")], 0.4, rule=rule, physics=physics, seed=5)
+    run = json.loads(json.dumps(made, allow_nan=False))
+    assert run["revision"]
+    again = replay(
+        FieldPhysics(**run["physics"]),
+        [AppliedInput(i["t"], Stimulus.of(i["schedule"], i["label"])) for i in run["inputs"]],
+        run["duration"],
+        noise_seed=run["seed"],
+        topology_seed=run["topology_seed"],
+        mechanisms=[UsePlasticity.from_settings(run["learning"])],
+    )
+    assert again.physics == physics and again.total_spikes == run["total_spikes"] > 0
+    assert rec.record([], 0.01)["learning"] is None
 
 
 def test_recording_command(tmp_path: Path) -> None:
