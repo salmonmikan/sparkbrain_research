@@ -1,0 +1,51 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "4f8be48",
+ "metrics": {
+  "assemblies": 12
+ },
+ "created": "2026-12-28T20:42:17+09:00",
+ "command": "python research/assembly-chain/code/relay.py --out research/assembly-chain/results/exp3/topology65 --seeds 1100 1124 --topology 65",
+ "seeds": [
+  1100,
+  1101,
+  1102,
+  1103,
+  1104,
+  1105,
+  1106,
+  1107,
+  1108,
+  1109,
+  1110,
+  1111,
+  1112,
+  1113,
+  1114,
+  1115,
+  1116,
+  1117,
+  1118,
+  1119,
+  1120,
+  1121,
+  1122,
+  1123
+ ],
+ "config": {
+  "topology": 65,
+  "cycles": 20,
+  "gap_ms": 40,
+  "branches": 20,
+  "step_ms": 80,
+  "link_ms": 50,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ },
+ "raw": [
+  "research/assembly-chain/results/exp3/topology65/raw.npz"
+ ]
+}

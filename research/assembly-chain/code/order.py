@@ -68,14 +68,15 @@ def cycle(arm: str, swap: bool) -> list[tuple[float, int, float]]:
     return [(float(at), r, c) for at, p in ARMS[arm] for _, r, c in poke(PLACES[names.get(p, p)])]
 
 
-def teach(seed: int, arm: str, topology: int) -> dict[tuple[int, int], float]:
+def train(
+    seed: int, topology: int, cycles: list[list[tuple[float, int, float]]]
+) -> dict[tuple[int, int], float]:
     """Learned excitatory weights by (source, target), one second after the last cycle."""
-    total = TRAIN_SETTLE_MS + PAIRS * EVERY_MS + REST_MS
+    total = TRAIN_SETTLE_MS + len(cycles) * EVERY_MS + REST_MS
     live = FastLive(FieldPhysics(), 1_000_000 + seed, UsePlasticity(RULE), total, topology)
-    swap = np.random.default_rng(2_000_000 + seed).permutation(PAIRS) % 2 == 1
     live.run(TRAIN_SETTLE_MS)
-    for k in range(PAIRS):
-        live.inject(cycle(arm, bool(swap[k])))
+    for pokes in cycles:
+        live.inject(pokes)
         live.run(EVERY_MS)
     live.run(REST_MS)
     ref = Field(FieldPhysics(), 0, 1, topology)
@@ -84,16 +85,26 @@ def teach(seed: int, arm: str, topology: int) -> dict[tuple[int, int], float]:
     return dict(zip(keys, live._get()[0], strict=True))
 
 
-def life(args: tuple[int, str, int, np.ndarray]) -> tuple[np.ndarray, float]:
-    """Rows of (poke, cut, branch, ms, Assembly) and the resting rate of the taught field."""
-    seed, arm, topology, owner = args
+def teach(seed: int, arm: str, topology: int) -> dict[tuple[int, int], float]:
+    swap = np.random.default_rng(2_000_000 + seed).permutation(PAIRS) % 2 == 1
+    return train(seed, topology, [cycle(arm, bool(x)) for x in swap])
+
+
+def respond(
+    seed: int,
+    topology: int,
+    owner: np.ndarray,
+    learned: dict[tuple[int, int], float] | None,
+    run_ms: int = RUN_MS,
+    cut_branches: int = CUT_BRANCHES,
+) -> tuple[np.ndarray, float]:
+    """Rows of (poke, cut, branch, ms, Assembly) and the resting rate, learning off."""
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
-    total = WARM_MS + BRANCHES * BETWEEN_MS + RUN_MS
+    total = WARM_MS + BRANCHES * BETWEEN_MS + run_ms
     f = Field(FieldPhysics(), 3_000_000 + seed, total, topology)
-    if ARMS[arm] is not None:
-        w = teach(seed, arm, topology)
+    if learned is not None:
         ends = zip(f.src, f.dst, f.w, strict=True)
-        f.w = np.array([w.get((int(s), int(t)), x) for s, t, x in ends])
+        f.w = np.array([learned.get((int(s), int(t)), x) for s, t, x in ends])
         lib().sim_weights(f.ptr, _d(f.w))
     from_receptor = np.isin(f.src, f.receptors)
     f.run(WARM_MS // 2)
@@ -101,18 +112,24 @@ def life(args: tuple[int, str, int, np.ndarray]) -> tuple[np.ndarray, float]:
     rows = []
     for k in range(BRANCHES):
         for s, name in enumerate(POKES):
-            for cut in (0, 1) if k < CUT_BRANCHES else (0,):
+            for cut in (0, 1) if k < cut_branches else (0,):
                 b = f.branch()
                 if cut:
                     b.cut(from_receptor)
                 if name != "none":
                     b.inject(poke(PLACES[name]))
-                t, u = b.run(RUN_MS)
-                m, a = asm.onsets(asm.ms_raster(t - f.t, u, RUN_MS, f.n), groups)
+                t, u = b.run(run_ms)
+                m, a = asm.onsets(asm.ms_raster(t - f.t, u, run_ms, f.n), groups)
                 cols = [np.full_like(m, x) for x in (s, cut, k)]
                 rows.append(np.stack([*cols, m, a], 1))
         f.run(BETWEEN_MS)
     return np.concatenate(rows), rate
+
+
+def life(args: tuple[int, str, int, np.ndarray]) -> tuple[np.ndarray, float]:
+    seed, arm, topology, owner = args
+    learned = None if ARMS[arm] is None else teach(seed, arm, topology)
+    return respond(seed, topology, owner, learned)
 
 
 def collect(seeds: list[int], topology: int, jobs: int) -> dict[str, Any]:
