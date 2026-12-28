@@ -1,0 +1,41 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "surprise-birth",
+ "agent": "claude-duet",
+ "command": "python research/surprise-birth/code/why.py --out research/surprise-birth/results/exp1_why",
+ "commit": "see git log",
+ "seeds": [
+  1000,
+  1001,
+  1002,
+  1003,
+  1004,
+  1005,
+  1006,
+  1007,
+  1008,
+  1009,
+  1010,
+  1011
+ ],
+ "config": {
+  "minutes": 30,
+  "topology": 41,
+  "rule": "slow"
+ },
+ "metrics": {
+  "own__surprise": 1.6080246913580247,
+  "other__surprise": 1.5162037037037035,
+  "own__never": 0.7368827160493826,
+  "other__never": 0.7040895061728395,
+  "old_with_unit": 1.0,
+  "fires_per_coming": 5.718446506865519,
+  "late_surprise": 0.12222222222222223,
+  "new_alive": 14.0,
+  "new_alive_unseen_5min": 11.25
+ },
+ "raw": [
+  "research/surprise-birth/results/exp1_why/rows.json"
+ ],
+ "created": "2026-12-28T20:10:59+09:00"
+}

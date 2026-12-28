@@ -13,10 +13,11 @@ EPOCH_MS = 30_000  # a new pair every 30 s
 SHARE_NEW = 0.3
 
 
-def live_long(
+def through(
     seed: int, birth: Birth, rule: UseRule, topology: int = 41, minutes: int = 30
-) -> dict[str, Any]:
-    from run import give, seconds
+) -> tuple[Life, list[Pair], list[Pair]]:
+    """The life at its end, the three old pairs and the new ones in order."""
+    from run import give
 
     rng = np.random.default_rng([seed, 8])
     halves = rng.permutation(16).reshape(2, 8)
@@ -37,6 +38,15 @@ def live_long(
             give(life, new[k] if fresh else old[i], f"new{k}" if fresh else f"old{i}")
             life.run(int(rng.integers(900, 1500)))
         life.run(end - life.g.t)
+    return life, old, new
+
+
+def live_long(
+    seed: int, birth: Birth, rule: UseRule, topology: int = 41, minutes: int = 30
+) -> dict[str, Any]:
+    from run import seconds
+
+    life, old, new = through(seed, birth, rule, topology, minutes)
     asked = old + new
     hits = recall(life.g, [p[0] for p in asked], 12, seed + 10**6)
     n = len(asked)

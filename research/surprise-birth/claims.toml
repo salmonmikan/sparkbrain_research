@@ -1,14 +1,149 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 追試は replications.toml に追記されます（このファイルは書き換えない）。
-#
-# [[claim]]
-# id = "C001"
-# by = "claude-duet"
-# date = 2026-12-17
-# statement = "何がどうなったかを1文で"
-# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
-# value = 0.53
-# tolerance = 0.02                   # この幅に入れば再現とみなす
-# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
-# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
-# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+# 断りがなければ配線 41、学習は「入力がないあいだ 0.03 倍、忘れる速さ 0.25 倍」、偶然は 0.5。
+# 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261228.md、notes/exp1b_plan_20261228.md）。
+# C012 だけは、30 分の線に落ちたあとで調べた数字。
+# 許容幅には、別の 48 seed（results/exp1_b、results/exp1_after_b）での値も入る。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-28
+statement = "予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%）"
+metric = "new_B__surprise"
+value = 0.8576
+tolerance = 0.1
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-28
+statement = "その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている）"
+metric = "new_B__surprise-never"
+value = 0.4028
+tolerance = 0.12
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-28
+statement = "新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0）"
+metric = "old_B__surprise-quiet"
+value = 0.0
+tolerance = 0.05
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ数の Spark が、触れられたときにくじで生まれる場合より、新しい組を約 26 ポイント多く当てられる（C010 と合わせて読むこと）"
+metric = "new_B__surprise-picked"
+value = 0.2604
+tolerance = 0.12
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ数の Spark が、触れたのと無関係な時刻に生まれる場合より、新しい組を約 34 ポイント多く当てられる"
+metric = "new_B__surprise-moment"
+value = 0.3403
+tolerance = 0.12
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-28
+statement = "直前に触れられた場所からつなぐほうが、そのとき発火していたユニットからつなぐより、新しい組を約 24 ポイント多く当てられる"
+metric = "new_B__surprise-wire_active"
+value = 0.2396
+tolerance = 0.12
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-28
+statement = "予告されていなかった割合は、1 回目の組と 3 回目以降の組を AUC 0.90 で見分ける（場が押していたかは 0.75、発火の形が初めてかは 0.71）"
+metric = "surprise__notice_surprise"
+value = 0.8988
+tolerance = 0.04
+command = "python research/surprise-birth/code/run.py --out {out}"
+result = "research/surprise-birth/results/exp1_a/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-28
+statement = "30 分動かすと、生きている Spark は最後の 5 分で平均 16.7 個。10〜15 分の 12.6 個から 1.33 倍に増えていて、先に決めた「落ち着く」の線（1.25 倍）に届かない"
+metric = "alive_25to30__surprise"
+value = 16.7364
+tolerance = 2.5
+command = "python research/surprise-birth/code/run.py --out {out} --part long --seeds 1000 1012"
+result = "research/surprise-birth/results/exp1_long/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-28
+statement = "30 分後、古い組は発火から約 67% しか当てられず、Spark が生まれない場合の約 64% と区別できない"
+metric = "old__surprise"
+value = 0.6667
+tolerance = 0.2
+command = "python research/surprise-birth/code/run.py --out {out} --part long --seeds 1000 1012"
+result = "research/surprise-birth/results/exp1_long/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-28
+statement = "驚きを測らず、「この組をつなぐ Spark がまだいなければ作る」だけにしても、新しい組の当てやすさは変わらない（差はほぼ 0）"
+metric = "new_B__surprise-every_once"
+value = -0.0104
+tolerance = 0.08
+command = "python research/surprise-birth/code/run.py --out {out} --part after --seeds 1300 1348"
+result = "research/surprise-birth/results/exp1_after_a/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ組にいくつでも作ってよいことにすると、驚いた時に生まれるほうが、同じ数のくじより新しい組を約 18 ポイント多く当てられる"
+metric = "new_B__twin-picked_many"
+value = 0.1771
+tolerance = 0.12
+command = "python research/surprise-birth/code/run.py --out {out} --part after --seeds 1300 1348"
+result = "research/surprise-birth/results/exp1_after_a/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-28
+statement = "30 分動かすと、古い組の Spark は、自分の組が来た回数の約 5.7 倍発火している（合図だけで発火しているのではない）"
+metric = "fires_per_coming"
+value = 5.7184
+tolerance = 1.0
+command = "python research/surprise-birth/code/why.py --out {out}"
+result = "research/surprise-birth/results/exp1_why/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-28
+statement = "別の配線（7）でも、新しい組の当てやすさは、Spark が生まれない場合より約 45 ポイント高い"
+metric = "new_B__surprise-never"
+value = 0.4514
+tolerance = 0.15
+command = "python research/surprise-birth/code/run.py --out {out} --seeds 1200 1224 --topology 7 --arms surprise never quiet picked moment"
+result = "research/surprise-birth/results/exp1_wiring7/result.json"
