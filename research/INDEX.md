@@ -12,6 +12,7 @@
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 15件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
@@ -111,6 +112,21 @@
 | rule-reversal/C013 | 規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線） | claude-duet | alive_16_8__own=6±1 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
+| spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
+| spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |
+| spark-differentiation/C004 | 1 回の一生の中のユニットのばらつきのうち、左右どちらの経験だったかで決まるのは約 8% | claude-duet | two_labs_experience_both_side=0.0753±0.03 | 提案 | — |
+| spark-differentiation/C005 | 同じばらつきのうち、始めの配線（どちらの経験にも共通の分を含む）で決まるのは約 29% | claude-duet | two_labs_wiring_both_side=0.2938±0.03 | 提案 | — |
+| spark-differentiation/C006 | 同じばらつきのうち、その一生だけの巡り合わせ（場の雑音）で決まるのは約 35% | claude-duet | two_labs_this_life_both_side=0.3505±0.06 | 提案 | — |
+| spark-differentiation/C007 | 経験の取り分は、配線の取り分より小さい（差は負） | claude-duet | experience_minus_wiring_both=-0.2185±0.03 | 提案 | — |
+| spark-differentiation/C008 | 左右の経験でできた差は、入力なしの 2 分のあとも約 8 割残る（配線ごとの幅は大きい） | claude-duet | kept_both_side=0.833±0.26 | 提案 | — |
+| spark-differentiation/C009 | しきい値だけが動く場では、左右の経験でできた差は、入力なしの 2 分で消える（再現の相関が約 0） | claude-duet | again_rested_threshold_side=-0.0516±0.08 | 提案 | — |
+| spark-differentiation/C010 | 左右の経験でできた差の約 7 割は、つながりを移すと一緒に移る（残りはしきい値） | claude-duet | from_links_both_side=0.7215±0.14 | 提案 | — |
+| spark-differentiation/C011 | 経験で中継の仕事が増えたユニット 8 個を黙らせても、その経験に特有の損失は見えない（同じ 8 個を別の経験の場で黙らせたときとの差が 0 をまたぐ） | claude-duet | loss_took_own_minus_other=0.071±0.15 | 提案 | — |
+| spark-differentiation/C012 | 入力を覚えている長さも動くようにしても、経験の取り分は増えない（差が 0 をまたぐ） | claude-duet | tau_adds_experience=-0.0052±0.03 | 提案 | — |
+| spark-differentiation/C013 | 同じつながりで生まれた双子の Spark は、抑え合いがなければほとんど分かれない（同じ一生の生まれたての Spark どうしのばらつきの約 8%） | claude-duet | part_twin_twins=0.0784±0.06 | 提案 | — |
+| spark-differentiation/C014 | 双子が互いに抑え合うと分かれる（同じばらつきの約 67%） | claude-duet | part_twin_rivals=0.6732±0.07 | 提案 | — |
+| spark-differentiation/C015 | 生まれたての Spark は、よく刺激される側に多く答えるようになる（左右の答えの差が、左の多い一生で約 2.3 発ぶん左寄り） | claude-duet | newborn_to_frequent_twins=2.2629±0.75 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
