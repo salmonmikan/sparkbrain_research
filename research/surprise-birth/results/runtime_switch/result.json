@@ -1,8 +1,79 @@
 {
- "learning": {
-  "idle": 0.03,
-  "forget": 0.25
+ "command": "python research/surprise-birth/code/runtime_switch.py",
+ "commit": "09ce44db",
+ "seeds": [
+  900,
+  901,
+  902,
+  903,
+  904,
+  905,
+  906,
+  907,
+  908,
+  909,
+  910,
+  911,
+  912,
+  913,
+  914,
+  915
+ ],
+ "topology_seed": 41,
+ "physics": {
+  "width": 16,
+  "height": 8,
+  "exc_gain": 3.0,
+  "fatigue_increment": 0.16,
+  "fatigue_tau_ms": 90.0,
+  "inhibition": 4.0,
+  "noise_rate_hz": 2.0,
+  "noise_current": 0.45,
+  "homeo_eta": 0.0005,
+  "homeo_target_hz": 5.0,
+  "homeo_period_ms": 50.0,
+  "homeo_min": 0.3,
+  "homeo_max": 2.5
  },
+ "learning": {
+  "eta": 0.1,
+  "window_ms": 20.0,
+  "cap": 3.0,
+  "tau_ms": 5000.0,
+  "hold": 1.0,
+  "use_tau_ms": Infinity,
+  "idle": 0.03,
+  "input_tail_ms": 50.0,
+  "forget": 0.25,
+  "count": "all",
+  "refill": 0.0,
+  "refill_ms": 1000.0
+ },
+ "birth": {
+  "line": 0.5,
+  "threshold": 0.8,
+  "reach": 1.4,
+  "fade_ms": 4.0,
+  "push": 3.0,
+  "wait_ms": 100.0,
+  "known": 0.4,
+  "die": 0.1,
+  "tau_ms": 20000.0,
+  "hold": 1.0,
+  "room": 256
+ },
+ "pair": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   10,
+   11,
+   12
+  ]
+ ],
  "summary": {
   "pair/off": {
    "before": 0.062,
