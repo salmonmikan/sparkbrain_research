@@ -405,6 +405,12 @@ def flat(s: dict[str, Any]) -> dict[str, float]:
     return m
 
 
+def shown(path: Path) -> str:
+    """Relative to the repository when it is inside it."""
+    full = path.resolve()
+    return str(full.relative_to(ROOT)) if full.is_relative_to(ROOT) else str(full)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
@@ -430,13 +436,12 @@ def main() -> None:
     commit = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True
     ).stdout.strip()
-    where = a.out.resolve()
-    shown = str(where.relative_to(ROOT)) if where.is_relative_to(ROOT) else str(where)
+    where = shown(a.out)
     result = {
         "schema": "sparkbrain-result/1",
         "theme": "assembly-chain",
         "agent": "claude-duet",
-        "command": f"python research/assembly-chain/code/run.py --out {shown} "
+        "command": f"python research/assembly-chain/code/run.py --out {where} "
         f"--seeds {a.seeds[0]} {a.seeds[1]} --topology {a.topology}",
         "commit": commit or "unknown",
         "seeds": seeds,
@@ -448,7 +453,7 @@ def main() -> None:
             "link_ms": asm.LINK_MS,
         },  # fmt: skip
         "metrics": flat(summary),
-        "raw": [f"{shown}/raw.npz"],
+        "raw": [f"{where}/raw.npz"],
         "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat("T", "seconds"),
     }
     (a.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")

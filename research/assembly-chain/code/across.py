@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 from field import ROOT
-from run import PAIRS, STIMS
+from run import PAIRS, STIMS, shown
 
 MAIN, OTHERS = ("seeds300", "seeds400"), [f"topology{t}" for t in range(42, 49)]
 
@@ -25,6 +25,7 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     s = {d: json.loads((a.runs / d / "summary.json").read_text()) for d in (*MAIN, *OTHERS)}
+    inputs = {d: json.loads((a.runs / d / "result.json").read_text()) for d in s}
     v = {d: x["verdict"] for d, x in s.items()}
     table: dict[str, list[bool]] = {}
     for n in STIMS:
@@ -57,14 +58,18 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "assembly-chain",
         "agent": "claude-duet",
-        "command": "python research/assembly-chain/code/across.py "
-        "--out research/assembly-chain/results/exp1/across",
+        "command": f"python research/assembly-chain/code/across.py --runs {shown(a.runs)} "
+        f"--out {shown(a.out)}",
         "commit": commit or "unknown",
-        "seeds": list(range(300, 348)) + list(range(400, 448)),
-        "config": {"wirings": [41, *range(42, 49)], "table_columns": "41 (both blocks), 42..48"},
+        "seeds": sorted({x for d in s for x in inputs[d]["seeds"]}),
+        "config": {
+            "wirings": [inputs[d]["config"]["topology"] for d in (MAIN[0], *OTHERS)],
+            "table_columns": "first wiring (both seed blocks), then the others",
+            "inputs": {d: inputs[d]["commit"] for d in s},
+        },
         "metrics": metrics,
         "table": table,
-        "raw": [f"research/assembly-chain/results/exp1/{d}/raw.npz" for d in s],
+        "raw": [f"{shown(a.runs / d)}/raw.npz" for d in s],
         "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat("T", "seconds"),
     }
     (a.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
