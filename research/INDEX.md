@@ -4,13 +4,14 @@
 
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
-| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
+| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 31件（確認0・反証0） | 2026-12-28 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
+| [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-28 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 56件（確認0・反証0） | 2026-12-28 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
@@ -42,6 +43,13 @@
 | assembly-chain/C022 | 真ん中を突くと、学んだ側の端へ、学ばなかった側より 0.035 多く届く（95% 区間 0.009〜0.062） | claude-duet | side=0.0354±0.025 | 提案 | — |
 | assembly-chain/C023 | どちらの順番で学んだかは、つながりの重みだけから 93% 当てられる（偶然 0.5、8 配線の平均）。結果を見たあとの確認 | claude-duet | guess=0.9349±0.04 | 提案 | — |
 | assembly-chain/C024 | 配線 51 では、学んだ向きのほうが逆の順より 0.07 多く届く。配線 1 つだけの値 | claude-duet | taught_minus_reverse=0.0708±0.05 | 提案 | — |
+| assembly-chain/C025 | 左 → 中 → 右と 20 回学ばせ、端だけを突いて、中を通って反対の端まで連なる割合は、逆の順で学んだ場より 0.5 ポイント多いだけで、0 と区別がつかない（16 配線、95% 区間 −0.1〜1.0 ポイント） | claude-duet | relay_minus_reverse=0.0046±0.005 | 提案 | — |
+| assembly-chain/C026 | 学んだ順に、中を通って反対の端まで連なる線を満たした配線は、16 のうち 0（先に決めた線は 12） | claude-duet | relay_wirings=0±0 | 提案 | — |
+| assembly-chain/C027 | 中をつないで学ばせても、中をつながりの外に置いた場より中継が多いとは言えない（+0.6 ポイント、95% 区間 −0.1〜1.4） | claude-duet | relay_minus_skip=0.0064±0.007 | 提案 | — |
+| assembly-chain/C028 | 端を突いて中へ進む一歩は、逆の順で学んだ場より 4.9 ポイント多く見えるが、0 と区別がつかない（95% 区間 −0.3〜10.1） | claude-duet | step1_minus_reverse=0.0492±0.05 | 提案 | — |
+| assembly-chain/C029 | 学んだ向きで中が立ち上がったあと、80 ms 以内に反対の端が立ち上がるのは 10% で、何も突かない場の 9% とほぼ同じ。結果を見たあとの確認 | claude-duet | taught_end=0.1005±0.03 | 提案 | — |
+| assembly-chain/C030 | 学んだ向きで突いた場所が立ち上がったあと、80 ms 以内に中が立ち上がるのは 17%（逆の順で学んだ場は 8%）。結果を見たあとの確認 | claude-duet | taught_middle=0.1698±0.05 | 提案 | — |
+| assembly-chain/C031 | 配線 61 では、中を突いたあと次の端が立ち上がる割合が、逆の順で学んだ場より 15 ポイント多い。配線 1 つだけの値 | claude-duet | step2_minus_reverse=0.15±0.08 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
@@ -81,6 +89,19 @@
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
+| surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
+| surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
+| surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
+| surprise-birth/C004 | 同じ数の Spark が、触れられたときにくじで生まれる場合より、新しい組を約 27 ポイント多く当てられる（C010 と合わせて読むこと） | claude-duet | new_B__surprise-picked=0.2674±0.12 | 提案 | — |
+| surprise-birth/C005 | 同じ数の Spark が、触れたのと無関係な時刻に生まれる場合より、新しい組を約 34 ポイント多く当てられる | claude-duet | new_B__surprise-moment=0.3403±0.12 | 提案 | — |
+| surprise-birth/C006 | 直前に触れられた場所からつなぐほうが、そのとき発火していたユニットからつなぐより、新しい組を約 24 ポイント多く当てられる | claude-duet | new_B__surprise-wire_active=0.2396±0.12 | 提案 | — |
+| surprise-birth/C007 | 予告されていなかった割合は、1 回目の組と 3 回目以降の組を AUC 0.90 で見分ける（場が押していたかは 0.75、発火の形が初めてかは 0.71） | claude-duet | surprise__notice_surprise=0.8988±0.04 | 提案 | — |
+| surprise-birth/C008 | 30 分動かすと、生きている Spark は最後の 5 分で平均 16.7 個。10〜15 分の 12.6 個から 1.33 倍に増えていて、先に決めた「落ち着く」の線（1.25 倍）に届かない | claude-duet | alive_25to30__surprise=16.7364±2.5 | 提案 | — |
+| surprise-birth/C009 | 30 分後、古い組は発火から約 67% しか当てられず、Spark が生まれない場合の約 64% と区別できない | claude-duet | old__surprise=0.6667±0.2 | 提案 | — |
+| surprise-birth/C010 | 驚きを測らず、「この組をつなぐ Spark がまだいなければ作る」だけにしても、新しい組の当てやすさは変わらない（差はほぼ 0） | claude-duet | new_B__surprise-every_once=-0.0104±0.08 | 提案 | — |
+| surprise-birth/C011 | 同じ組にいくつでも作ってよいことにすると、驚いた時に生まれるほうが、同じ数のくじより新しい組を約 19 ポイント多く当てられる | claude-duet | new_B__twin-picked_many=0.1944±0.12 | 提案 | — |
+| surprise-birth/C012 | 30 分動かすと、古い組の Spark は、自分の組が来た回数の約 5.7 倍発火している（合図だけで発火しているのではない） | claude-duet | fires_per_coming=5.7184±1 | 提案 | — |
+| surprise-birth/C013 | 別の配線（7）でも、新しい組の当てやすさは、Spark が生まれない場合より約 45 ポイント高い | claude-duet | new_B__surprise-never=0.4514±0.15 | 提案 | — |
 | use-dependent-forgetting/C001 | 使うほど残る規則（use）をいつもオンにして 20 回なで、入力なしで 30 秒動かし続けると、なでているあいだによく使った上位 20% のつながりの重みは出発点の約 1.24 倍で残る | claude-duet | most_used_weight_use_n20=1.2386±0.1 | 提案 | — |
 | use-dependent-forgetting/C002 | 同じ条件で、あまり使わなかった下位 20% のつながりの約 90% は、重みが出発点の 0.1 未満まで消える | claude-duet | least_used_gone_use_n20=0.896±0.08 | 提案 | — |
 | use-dependent-forgetting/C003 | 使った回数を見ずに同じ速さで忘れる規則（flat）だと、同じ条件で興奮性のつながり全体の約 97% が消える | claude-duet | gone_flat_n20=0.9699±0.04 | 提案 | — |
