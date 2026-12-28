@@ -13,7 +13,7 @@ branches = [
   "claude-duet/ignition-stability-workspace-task",
   "claude-duet/ignition-stability-idle-cost",
 ]
-prs = [201, 204, 208, 219, 224, 229, 237]
+prs = [201, 204, 208, 219, 224, 229, 237, 238]
 updated = 2026-12-28
 +++
 

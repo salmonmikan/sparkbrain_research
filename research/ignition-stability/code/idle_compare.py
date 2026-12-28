@@ -5,7 +5,7 @@ The jobs are in ``idle_task.py``. ``src/`` is not modified.
 
     python research/ignition-stability/code/idle_compare.py --out <dir>
 
-About two minutes on four CPUs.
+About three and a half minutes on four CPUs.
 """
 
 from __future__ import annotations
