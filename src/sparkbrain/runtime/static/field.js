@@ -364,7 +364,8 @@ function drawReading(tape, t) {
   const { found } = tape;
   if (!found) return;
   // links of the last ten seconds, beside what chance would give
-  const upTo = after(tape.counts, t, c => c.t) - 1, last = tape.counts[upTo];
+  // (a live page is drawn a little behind the newest frame: t can lie before the first count)
+  const last = tape.counts[Math.max(0, after(tape.counts, t, c => c.t) - 1)];
   const first = tape.counts[Math.max(0, after(tape.counts, last.t - 10000, c => c.t) - 1)] || last;
   $("links").textContent = last.t > first.t
     ? `${Math.round((last.t - first.t) / 1000)}秒の連なり ${last.links - first.links}本（偶然なら${Math.round(last.chance - first.chance)}本）` : "";
