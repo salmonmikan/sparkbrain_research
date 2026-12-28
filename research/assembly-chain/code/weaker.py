@@ -145,6 +145,17 @@ def across(root: Path) -> tuple[dict[str, Any], list[Path]]:
     return out, dirs
 
 
+def flat(summary: dict[str, Any]) -> dict[str, float]:
+    """inh2_relay and so on, for result.json."""
+    return {
+        f"{strength}_{k}": v[0] if isinstance(v, list) else v
+        for strength, got in summary.items()
+        if isinstance(got, dict)
+        for k, v in got.items()
+        if not isinstance(v, dict)
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
@@ -171,6 +182,7 @@ def main() -> None:
     if a.across:
         summary, dirs = across(a.across)
         extra = {
+            "metrics": flat(summary),
             "command": f"{command} --across {shown(a.across)}",
             "seeds": seeds,
             "config": {"strengths": [NOW, *WEAKER], "level": LEVEL},
@@ -181,6 +193,7 @@ def main() -> None:
         arms = relay.ARMS[:1] if a.survey else relay.ARMS
         raw = relay.collect(seeds, a.topology, a.jobs, physics, arms)
         raw["inhibition"] = np.array(a.inhibition)
+        raw["events"] = np.asfortranarray(raw["events"])  # column by column: half the size
         np.savez_compressed(a.out / "raw.npz", **raw)
         summary = summarise(raw) | {"topology": a.topology}
         extra = {
