@@ -433,3 +433,69 @@ value = 0.4854
 tolerance = 0.1
 command = "python research/assembly-chain/code/weaker.py --out {out} --inhibition 2 --topology 101"
 result = "research/assembly-chain/results/exp4/inh2/topology101/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学ぶ前の場から作った点数では、どの配線が学んだ順に連なるかを当てられない。新しい 41 配線での順位相関は 0.05（偶然の 95% 点は 0.17）"
+metric = "rho_score"
+value = 0.0537
+tolerance = 0.05
+command = "python research/assembly-chain/code/predict.py --out {out} --before research/assembly-chain/results/exp5/before --after research/assembly-chain/results/exp5/taught"
+result = "research/assembly-chain/results/exp5/judged/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学ぶ前に端の突きが中まで届きやすい配線が、学んだあとに連なりやすいとは言えない（順位相関 0.11、偶然の 95% 点は 0.18）"
+metric = "rho_carry"
+value = 0.1074
+tolerance = 0.05
+command = "python research/assembly-chain/code/predict.py --out {out} --before research/assembly-chain/results/exp5/before --after research/assembly-chain/results/exp5/taught"
+result = "research/assembly-chain/results/exp5/judged/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-29
+statement = "反対の端から中への直接のつながりが強い配線が、連なりやすいとは言えない（順位相関 −0.04、偶然の 95% 点は 0.18）"
+metric = "rho_back"
+value = -0.0439
+tolerance = 0.05
+command = "python research/assembly-chain/code/predict.py --out {out} --before research/assembly-chain/results/exp5/before --after research/assembly-chain/results/exp5/taught"
+result = "research/assembly-chain/results/exp5/judged/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 で、学んだ順の中継が逆の順より 10 ポイント以上多い向きは、新しい 41 配線の 82 向きのうち 15"
+metric = "chaining"
+value = 15
+tolerance = 0
+command = "python research/assembly-chain/code/predict.py --out {out} --before research/assembly-chain/results/exp5/before --after research/assembly-chain/results/exp5/taught"
+result = "research/assembly-chain/results/exp5/judged/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-29
+statement = "連なりやすさは配線ごとに決まっている。seed を半分ずつに分けて測ると、順位相関は 0.67（事後の確認）"
+metric = "half_gain"
+value = 0.6678
+tolerance = 0.02
+command = "python research/assembly-chain/code/predict_why.py --out {out} --before research/assembly-chain/results/exp5/before --after research/assembly-chain/results/exp5/taught"
+result = "research/assembly-chain/results/exp5/why/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-29
+statement = "配線 141 では、おさえる力 2 で、学んだ順の中継が逆の順で学んだ場より 45 ポイント多い。配線 1 つだけの値"
+metric = "relay_minus_reverse"
+value = 0.4521
+tolerance = 0.1
+command = "python research/assembly-chain/code/weaker.py --out {out} --inhibition 2 --topology 141 --seeds 1312 1324"
+result = "research/assembly-chain/results/exp5/taught/topology141/result.json"

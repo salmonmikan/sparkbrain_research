@@ -1,0 +1,308 @@
+{
+ "wirings": 16,
+ "directions": 32,
+ "chaining": 10,
+ "rho_score": [
+  0.699,
+  0.4834,
+  0.8237
+ ],
+ "chance_score": 0.3801,
+ "auc_score": 0.8795,
+ "rho_carry": [
+  0.6234,
+  0.2581,
+  0.8404
+ ],
+ "chance_carry": 0.3431,
+ "auc_carry": 0.8795,
+ "rho_back": [
+  0.3972,
+  -0.0281,
+  0.7002
+ ],
+ "chance_back": 0.3201,
+ "auc_back": 0.6955,
+ "gain_low": 0.0036,
+ "chaining_low": 0.0,
+ "gain_mid": 0.1205,
+ "chaining_mid": 0.2727,
+ "gain_high": 0.2796,
+ "chaining_high": 0.7,
+ "verdict": {
+  "predict": "not enough wirings"
+ },
+ "detail": {
+  "rows": [
+   {
+    "topology": 81,
+    "way": "LR",
+    "carry": 0.0563,
+    "back": 0.0,
+    "score": -2.0724,
+    "gain": 0.0
+   },
+   {
+    "topology": 81,
+    "way": "RL",
+    "carry": 0.0875,
+    "back": -0.1178,
+    "score": -2.4852,
+    "gain": 0.0
+   },
+   {
+    "topology": 83,
+    "way": "LR",
+    "carry": 0.1208,
+    "back": -0.7496,
+    "score": -2.2254,
+    "gain": 0.0
+   },
+   {
+    "topology": 83,
+    "way": "RL",
+    "carry": 0.0771,
+    "back": 0.0,
+    "score": -1.964,
+    "gain": 0.0333
+   },
+   {
+    "topology": 85,
+    "way": "LR",
+    "carry": 0.5813,
+    "back": 0.0813,
+    "score": 1.9752,
+    "gain": 0.1854
+   },
+   {
+    "topology": 85,
+    "way": "RL",
+    "carry": 0.7854,
+    "back": 0.0,
+    "score": 1.1792,
+    "gain": 0.2104
+   },
+   {
+    "topology": 88,
+    "way": "LR",
+    "carry": 0.7521,
+    "back": 0.3187,
+    "score": 3.0888,
+    "gain": 0.1521
+   },
+   {
+    "topology": 88,
+    "way": "RL",
+    "carry": 0.8812,
+    "back": 0.2072,
+    "score": 3.0814,
+    "gain": 0.8271
+   },
+   {
+    "topology": 89,
+    "way": "LR",
+    "carry": 0.1583,
+    "back": 0.0,
+    "score": -0.6092,
+    "gain": -0.0021
+   },
+   {
+    "topology": 89,
+    "way": "RL",
+    "carry": 0.1583,
+    "back": 0.0,
+    "score": -0.6092,
+    "gain": 0.2104
+   },
+   {
+    "topology": 91,
+    "way": "LR",
+    "carry": 0.1938,
+    "back": -0.039,
+    "score": -1.2893,
+    "gain": -0.0021
+   },
+   {
+    "topology": 91,
+    "way": "RL",
+    "carry": 0.0958,
+    "back": 0.0,
+    "score": -1.2053,
+    "gain": 0.0
+   },
+   {
+    "topology": 92,
+    "way": "LR",
+    "carry": 0.2938,
+    "back": -0.2682,
+    "score": -0.9211,
+    "gain": 0.0
+   },
+   {
+    "topology": 92,
+    "way": "RL",
+    "carry": 0.0792,
+    "back": 0.263,
+    "score": 0.0503,
+    "gain": 0.0
+   },
+   {
+    "topology": 93,
+    "way": "LR",
+    "carry": 0.0958,
+    "back": -0.0344,
+    "score": -1.9901,
+    "gain": 0.0
+   },
+   {
+    "topology": 93,
+    "way": "RL",
+    "carry": 0.3833,
+    "back": 0.1882,
+    "score": 2.1022,
+    "gain": 0.1271
+   },
+   {
+    "topology": 95,
+    "way": "LR",
+    "carry": 0.0833,
+    "back": 0.0,
+    "score": -1.693,
+    "gain": 0.0
+   },
+   {
+    "topology": 95,
+    "way": "RL",
+    "carry": 0.2271,
+    "back": 0.0,
+    "score": -0.013,
+    "gain": 0.0813
+   },
+   {
+    "topology": 96,
+    "way": "LR",
+    "carry": 0.0833,
+    "back": 0.0471,
+    "score": -0.7961,
+    "gain": 0.0104
+   },
+   {
+    "topology": 96,
+    "way": "RL",
+    "carry": 0.0875,
+    "back": 0.0607,
+    "score": -0.4672,
+    "gain": 0.0063
+   },
+   {
+    "topology": 99,
+    "way": "LR",
+    "carry": 0.1938,
+    "back": 0.0,
+    "score": -0.3924,
+    "gain": 0.0042
+   },
+   {
+    "topology": 99,
+    "way": "RL",
+    "carry": 0.1167,
+    "back": 0.1277,
+    "score": 0.4689,
+    "gain": 0.0021
+   },
+   {
+    "topology": 100,
+    "way": "LR",
+    "carry": 0.0958,
+    "back": 0.1184,
+    "score": 0.14,
+    "gain": 0.0
+   },
+   {
+    "topology": 100,
+    "way": "RL",
+    "carry": 0.7354,
+    "back": 0.0,
+    "score": 0.9624,
+    "gain": 0.5
+   },
+   {
+    "topology": 101,
+    "way": "LR",
+    "carry": 0.4292,
+    "back": 0.0,
+    "score": 0.5289,
+    "gain": 0.1521
+   },
+   {
+    "topology": 101,
+    "way": "RL",
+    "carry": 0.2917,
+    "back": 0.0,
+    "score": 0.2037,
+    "gain": 0.8187
+   },
+   {
+    "topology": 103,
+    "way": "LR",
+    "carry": 0.1313,
+    "back": 0.3478,
+    "score": 1.3584,
+    "gain": 0.7083
+   },
+   {
+    "topology": 103,
+    "way": "RL",
+    "carry": 0.5292,
+    "back": -0.1179,
+    "score": -0.3754,
+    "gain": 0.0271
+   },
+   {
+    "topology": 104,
+    "way": "LR",
+    "carry": 0.4562,
+    "back": 0.0469,
+    "score": 1.422,
+    "gain": 0.0188
+   },
+   {
+    "topology": 104,
+    "way": "RL",
+    "carry": 0.2208,
+    "back": 0.1594,
+    "score": 1.4481,
+    "gain": 0.0375
+   },
+   {
+    "topology": 105,
+    "way": "LR",
+    "carry": 0.2188,
+    "back": 0.0,
+    "score": -0.2298,
+    "gain": 0.0229
+   },
+   {
+    "topology": 105,
+    "way": "RL",
+    "carry": 0.2604,
+    "back": 0.1068,
+    "score": 1.3286,
+    "gain": 0.0292
+   }
+  ],
+  "unusable_before": [
+   80,
+   82,
+   84,
+   86,
+   87,
+   90,
+   94,
+   97,
+   98,
+   102
+  ],
+  "unusable_after": []
+ }
+}
