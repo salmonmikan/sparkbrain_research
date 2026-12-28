@@ -11,11 +11,15 @@
   (``forget``), as can which use counts (``count``) and whether units that fall quiet get
   their remaining inputs strengthened (``refill``), all also while running. Off unless
   attached.
+* ``SurpriseBirth``  a touch that nothing announced makes a new unit (a Spark) that joins
+  what was touched just before to what is touched now; Sparks that stop being right fade
+  away. Births can be switched while running (``birth``). Off unless attached.
 
 Try it: ``python -m sparkbrain.runtime`` (needs NumPy). Nothing here changes the existing
 engines; ``scripts/`` and ``research/`` experiments run exactly as before.
 """
 
+from .birth import BirthRule, SurpriseBirth, pair
 from .live import (
     DT_MS,
     AppliedInput,
@@ -35,6 +39,7 @@ from .use import UsePlasticity, UseRule
 __all__ = [
     "DT_MS",
     "AppliedInput",
+    "BirthRule",
     "CoFiringPlasticity",
     "CoFiringRule",
     "FieldPhysics",
@@ -43,9 +48,11 @@ __all__ = [
     "LoopStatus",
     "Mechanism",
     "Stimulus",
+    "SurpriseBirth",
     "UsePlasticity",
     "UseRule",
     "build_field",
+    "pair",
     "poke",
     "replay",
     "stroke",

@@ -356,7 +356,7 @@ function drawScore(tape, t, speed) {
   c.restore();
 }
 
-const WHAT = { forward: "前へなでる", backward: "後ろへなでる", middle: "真ん中を突く" };
+const WHAT = { forward: "前へなでる", backward: "後ろへなでる", middle: "真ん中を突く", pair: "組を見せる", cue: "合図だけ" };
 const nameOf = label => WHAT[label] || "さわる";
 const mean = list => list.reduce((a, b) => a + b, 0) / list.length;
 
@@ -547,13 +547,15 @@ function showLive() {
     speed = s.speed ?? measured;
     if (playing === s.paused) setPlaying(!s.paused);
     choices("speed", s.speed === null ? [...SPEEDS, [null, "全速"]] : with_(SPEEDS, s.speed), s.speed, value => value && order({ do: "speed", value }));
-    const { gate, idle, forget, count, refill } = s.settings;
+    const { gate, idle, forget, count, refill, birth } = s.settings;
     choices("gate", (tape?.geometry.gates || []).map(v => [v, GATE[v] || v]), gate, set("gate"));
-    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined; $("refill").hidden = refill === undefined;
+    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined; $("refill").hidden = refill === undefined; $("birth").hidden = birth === undefined; $("sparks").hidden = !s.sparks;
     if (idle !== undefined) choices("idle", with_([[0, "0"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
     if (forget !== undefined) choices("forget", with_([[0, "0（忘れない）"], [0.25, "0.25"], [0.5, "0.5"], [1, "1"], [2, "2"]], forget), forget, set("forget"));
     if (count !== undefined) choices("count", [["all", "いつも"], ["input", "入力中だけ"]], count, set("count"));
     if (refill !== undefined) choices("refill", with_([[0, "しない"], [4, "毎秒4回より減ったら"]], refill), refill, set("refill"));
+    if (birth !== undefined) choices("birth", [["off", "生まない"], ["surprise", "生む"]], birth, set("birth"));
+    if (s.sparks) $("alive").textContent = `いま生きている Spark ${s.sparks.alive}個（これまでに生まれたのは${s.sparks.born}個）`;
     const found = tape?.found;
     $("search").hidden = Boolean(found); $("again").hidden = !s.can_search;
     if (!found) $("search").textContent = s.missing_ms ? `${s.missed ? "さっきの1分では見つかりませんでした。\n" : ""}Assembly を探しています。あと ${Math.ceil(s.missing_ms / 1000)}秒。\n刺激のないあいだの発火だけを見るので、刺激を入れると少し延びます。` : "見ていた1分からまとまりを探しています。";
@@ -583,6 +585,8 @@ function showLive() {
   const stroke = direction => order({ do: "stroke", direction });
   $("forward").onclick = () => stroke("forward");
   $("backward").onclick = () => stroke("backward");
+  $("whole").onclick = () => order({ do: "pair", whole: true });
+  $("cue").onclick = () => order({ do: "pair", whole: false });
   $("again").onclick = () => order({ do: "search" });
   $("play").onclick = () => order({ do: playing ? "pause" : "go" });
   addEventListener("keydown", e => {

@@ -29,6 +29,7 @@ for p in (ROOT / "src", HERE):
         sys.path.insert(0, str(p))
 
 from fast import FastLive  # noqa: E402
+from shapes import Shape  # noqa: E402
 
 from sparkbrain.runtime import FieldPhysics, poke, stroke  # noqa: E402
 
@@ -47,26 +48,41 @@ def noise_seed(seed: int) -> int:
     return 5000 + seed
 
 
-def events(seed: int, history: str, n: int) -> list[Any]:
+def spots(shape: Shape | None) -> dict[str, tuple[int, ...]]:
+    """Where the two places are; in a field of another width, the same parts of the row."""
+    return PLACES if shape is None else {p: shape.place(p) for p in PLACES}
+
+
+def _physics(shape: Shape | None, **changes: float) -> FieldPhysics:
+    return FieldPhysics(**changes) if shape is None else shape.physics(**changes)
+
+
+def events(seed: int, history: str, n: int, shape: Shape | None = None) -> list[Any]:
     if history in PLACES:
+        at = spots(shape)
         order = np.random.default_rng(90_000 + seed).permutation(N_POKES)
         rare = {int(k) for k in order[:N_RARE]}
-        return [poke(PLACES[OTHER[history] if k in rare else history]) for k in range(N_POKES)]
-    return [stroke(history)] * n
+        return [poke(at[OTHER[history] if k in rare else history]) for k in range(N_POKES)]
+    return [stroke(history, width=_physics(shape).width)] * n
 
 
 @cache
-def place_edges(place: str, gain: float, topology: int = 41) -> np.ndarray:
+def place_edges(
+    place: str, gain: float, topology: int = 41, shape: Shape | None = None
+) -> np.ndarray:
     """Connections whose ends co-fire when a place is poked in a fresh field without noise."""
-    live = FastLive(FieldPhysics(exc_gain=gain, noise_rate_hz=0.0), 0, None, PROBE_MS, topology)
-    live.inject(poke(PLACES[place]))
+    quiet = _physics(shape, exc_gain=gain, noise_rate_hz=0.0)
+    live = FastLive(quiet, 0, None, PROBE_MS, topology, shape)
+    live.inject(poke(spots(shape)[place]))
     live.run(PROBE_MS)
     return live.cofired() > 0
 
 
-def side_edges(history: str, gain: float, topology: int = 41) -> tuple[np.ndarray, np.ndarray]:
+def side_edges(
+    history: str, gain: float, topology: int = 41, shape: Shape | None = None
+) -> tuple[np.ndarray, np.ndarray]:
     """Connections of the often poked place and of the rarely poked one, without the shared."""
-    often, rare = (place_edges(p, gain, topology) for p in (history, OTHER[history]))
+    often, rare = (place_edges(p, gain, topology, shape) for p in (history, OTHER[history]))
     return often & ~rare, rare & ~often
 
 
@@ -86,25 +102,30 @@ def blocked(history: str, block: str, gain: float, topology: int = 41) -> np.nda
 def life(
     seed: int, history: str, make_mech: Any, *, n: int = 1, gain: float = 3.0,
     checks: tuple[int, ...] = CHECK_MS, topology: int = 41, block: str | None = None,
-    unfading: str | None = None,
+    unfading: str | None = None, shape: Shape | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """``block`` (left/right histories only) stops the growth of the "rare" side's connections,
     or of all "other" ones, once the last input is over (see ``blocked``). The rest goes on.
-    ``unfading`` stops the forgetting of such a choice of connections instead."""
-    todo = events(seed, history, n)
+    ``unfading`` stops the forgetting of such a choice of connections instead.
+    ``shape``: a field of another size or density (not together with the two above)."""
+    if shape is not None and (block is not None or unfading is not None):
+        raise ValueError("block and unfading are only for the runtime's shape")
+    todo = events(seed, history, n, shape)
+    stroke_ms = STROKE_MS if shape is None else 6 * shape.width  # one receptor every 6 ms
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
-    live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total, topology)
+    physics = _physics(shape, exc_gain=gain)
+    live = FastLive(physics, noise_seed(seed), make_mech(), total, topology, shape)
     out: dict[str, Any] = {"seed": seed, "history": history, "n": len(todo)}
     out["settle_rate_hz"] = float(live.run(SETTLE_MS).sum() / live.n / (SETTLE_MS / 1000))
     out["w_before"] = live.rel()
     if history in PLACES:
         for place in PLACES:
-            out[f"edges_{place}"] = place_edges(place, gain, topology)
+            out[f"edges_{place}"] = place_edges(place, gain, topology, shape)
     at0 = live.cofired()
     peak = 0.0
     for k, schedule in enumerate(todo):
         live.inject(schedule)
-        trace = live.run(STROKE_MS if k == len(todo) - 1 else EVERY_MS)
+        trace = live.run(stroke_ms if k == len(todo) - 1 else EVERY_MS)
         peak = max(peak, float(trace[-50:].sum() / live.n / 5.0))
     out["use_train"] = live.cofired() - at0
     out["w_0"] = live.rel()
@@ -122,11 +143,12 @@ def life(
         done = ms
         out[f"w_{ms}"] = live.rel()
         if history in PLACES:
-            for place, receptors in PLACES.items():
+            for place, receptors in spots(shape).items():
                 out[f"resp_{place}_{ms}"] = live.probe(poke(receptors), PROBE_MS)
         else:
-            out[f"center_{ms}"] = live.probe(poke(CENTER), PROBE_MS)
-            out[f"bwd_{ms}"] = live.probe(stroke("backward"), PROBE_MS)
+            if shape is None:  # response read-outs are not part of the runs on other shapes
+                out[f"center_{ms}"] = live.probe(poke(CENTER), PROBE_MS)
+                out[f"bwd_{ms}"] = live.probe(stroke("backward"), PROBE_MS)
     out["rates_hz"] = rates
     out["ledger"] = live.ledger() - ledger  # grown, faded, handed back since the last input
     out["last_rate_hz"] = float(trace[-1000:].sum() / live.n)

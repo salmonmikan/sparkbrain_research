@@ -165,18 +165,29 @@ static int by_time(const void *a, const void *b) {
     return x->u - y->u;
 }
 
+/* k events of one time. Global inhibition alone (one event, target -1 = every unit) skips the
+ * sorting; it is most of what the field delivers. */
 static void deliver(Sim *s, double t, Ev *g, int k) {
-    qsort(g, k, sizeof(Ev), by_target);
-    for (int a = 0; a < k;) {
-        int u = g[a].target, b = a;
-        CS p = {0, 0}, q = {0, 0};
-        for (; b < k && g[b].target == u; b++) {
-            csum(&p, g[b].cur > 0 ? g[b].cur : 0.0); csum(&q, -g[b].cur > 0 ? -g[b].cur : 0.0);
+    int all = k == 1 && g[0].target < 0, end = all ? s->n : k;
+    double el_was = -1.0, fade_pot = 1.0, fade_adapt = 1.0;
+    if (!all) qsort(g, k, sizeof(Ev), by_target);
+    for (int a = 0; a < end;) {
+        int u = a, b = a + 1;
+        double net = g[0].cur;
+        if (!all) {
+            CS p = {0, 0}, q = {0, 0};
+            u = g[a].target;
+            for (b = a; b < k && g[b].target == u; b++) {
+                csum(&p, g[b].cur > 0 ? g[b].cur : 0.0); csum(&q, -g[b].cur > 0 ? -g[b].cur : 0.0);
+            }
+            net = cget(p) - cget(q);
         }
         a = b;
         double el = t - s->upd[u];
-        if (el > 0) { s->pot[u] *= exp(-el / 18.0); s->adapt[u] *= exp(-el / s->fat_tau); s->upd[u] = t; }
-        double net = cget(p) - cget(q);
+        if (el > 0) {
+            if (el != el_was) { el_was = el; fade_pot = exp(-el / 18.0); fade_adapt = exp(-el / s->fat_tau); }
+            s->pot[u] *= fade_pot; s->adapt[u] *= fade_adapt; s->upd[u] = t;
+        }
         if (t < s->refr[u]) { s->pot[u] += net < 0 ? net : 0.0; continue; }
         s->pot[u] += net;
         double thr = s->base[u] + (s->adapt[u] > 0 ? s->adapt[u] : 0.0);
@@ -268,11 +279,18 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
                 if (k == gcap) { gcap = gcap ? 2 * gcap : 1024; g = realloc(g, sizeof(Ev) * gcap); }
                 g[k++] = pop(s);
             }
+            if (k > 1) for (int j = 0; j < k; j++) if (g[j].target < 0) { /* one event per unit */
+                Ev all = g[j];
+                if (k + s->n > gcap) { gcap = 2 * (k + s->n); g = realloc(g, sizeof(Ev) * gcap); }
+                g[j] = g[--k];
+                for (int u = 0; u < s->n; u++) { all.target = u; g[k++] = all; }
+                break;
+            }
             deliver(s, t, g, k);
         }
         if (s->inh > 0 && s->spn) {
             double c = -s->inh * s->spn / s->n;
-            for (int u = 0; u < s->n; u++) push(s, end + 1.0, u, c);
+            push(s, end + 1.0, -1, c);
         }
         s->t = end;
         for (int i = 0; i < s->spn; i++) { s->hcount[s->sp[i].u]++; counts[s->sp[i].u]++; }

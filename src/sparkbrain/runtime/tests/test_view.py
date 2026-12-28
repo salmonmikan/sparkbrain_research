@@ -24,6 +24,7 @@ from sparkbrain.runtime import (  # noqa: E402
     LiveField,
     LiveLoop,
     Stimulus,
+    SurpriseBirth,
     UsePlasticity,
     UseRule,
     replay,
@@ -245,6 +246,32 @@ def test_orders_without_sense_are_refused(view: ViewServer, order: Any) -> None:
     assert not view.loop.live.input_log and view.status()["settings"]["gate"] == "off"
 
 
+def test_sparks_can_be_switched_taught_and_counted() -> None:
+    still = FieldPhysics(noise_rate_hz=0.0)  # in a busy field a touch may fail to fire
+    live = LiveField(still, mechanisms=[UsePlasticity(gate="off"), SurpriseBirth()])
+    loop = LiveLoop(live, speed=None)
+    server = ViewServer(loop, port=0)
+    try:
+        loop.start()
+        assert server.status()["settings"]["birth"] == "off"
+        assert server.status()["sparks"] == {"alive": 0, "born": 0}
+        server.do({"do": "set", "name": "birth", "value": "surprise"})
+        server.do({"do": "pair", "whole": True})
+        _wait(lambda: server.status()["sparks"] == {"alive": 1, "born": 1})
+        server.do({"do": "pair", "whole": False})
+        _wait(lambda: len(loop.live.input_log) == 2)
+        labels = [a.stimulus.label for a in loop.live.input_log]
+        assert [len(a.stimulus.schedule) for a in loop.live.input_log] == [6, 3]
+        assert labels == ["pair", "cue"]
+        assert server.status()["settings"]["birth"] == "surprise"
+        for bad in ({"do": "pair"}, {"do": "set", "name": "birth", "value": "on"}):
+            with pytest.raises(ValueError):
+                server.do(bad)
+    finally:
+        loop.stop()
+        server.http.server_close()
+
+
 def test_other_web_sites_are_kept_out(view: ViewServer) -> None:
     order = {"do": "stroke", "direction": "forward"}
     assert _ask(view, order, Content_Type="text/plain")[0] == 403
@@ -288,8 +315,8 @@ def test_command_line(
     assert json.loads(plain.read_text(encoding="utf-8"))["mechanisms"] == {}
     page_at = ["--view", "--view-port", "0"]
     assert "page: http://127.0.0.1:" in run(f"save {viewed}", *page_at)
-    kept = json.loads(viewed.read_text(encoding="utf-8"))["mechanisms"]["use_dependent"]
-    assert kept["gate"] == "off"
+    kept = json.loads(viewed.read_text(encoding="utf-8"))["mechanisms"]
+    assert kept["use_dependent"]["gate"] == kept["surprise_birth"]["birth"] == "off"
     for snap in (plain, viewed):  # both can be opened again with the page
         assert "learn" not in run("pause", "--load", str(snap), *page_at)
     with socket.socket() as taken:
