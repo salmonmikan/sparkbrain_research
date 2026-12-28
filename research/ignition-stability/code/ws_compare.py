@@ -7,7 +7,7 @@ The task itself is in ``ws_task.py``. ``src/`` is not modified; the clocks are t
 
     python research/ignition-stability/code/ws_compare.py --out <dir>
 
-About four minutes on four CPUs.
+About six minutes on four CPUs.
 """
 
 from __future__ import annotations
