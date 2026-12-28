@@ -11,6 +11,9 @@ a run is what is pressed on the page, and that goes the same way as the typed co
 inputs through ``LiveLoop.inject`` (kept in ``input_log``), settings through the mechanism
 (kept in ``settings_log``).
 
+``AssemblyReader`` (assemblies.py) runs beside it, so the page can also show which Assemblies
+come on and which follow which. It too only reads, and compares with copies of the field.
+
 ``ViewServer`` serves one static page and a stream of server-sent events, with the
 standard library only. ``sparkbrain.runtime.record`` writes the same page with recorded
 runs in it, to look at without running anything.
@@ -33,6 +36,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
+from .assemblies import AssemblyReader
 from .live import LiveField, Spikes, build_field, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
@@ -40,7 +44,7 @@ from .plasticity import CoFiringPlasticity
 STATIC = Path(__file__).with_name("static")
 WEIGHT_MS = 200  # field ms between two looks at the weights
 WEIGHT_STEP = 1 / 80  # one unit of a weight byte, as a share of the starting weight
-SETTINGS = ("gate", "idle", "forget")
+SETTINGS = ("gate", "idle", "forget", "count")
 KEEP_MS = 60_000  # how much of the past the live tape holds
 FRAME_S = 0.04  # wall seconds between two events of the stream
 MAX_BODY = 4096
@@ -66,7 +70,8 @@ class Tape:
 
     An event is ``(number, kind, t_ms, value)``: ``"s"`` spikes of one step (unit ids),
     ``"w"`` weights (one byte per excitatory connection: weight / starting weight in steps
-    of 1/80), ``"i"`` an input, ``"set"`` settings. ``keep_ms=None`` keeps everything.
+    of 1/80), ``"i"`` an input, ``"set"`` settings. ``note`` takes more kinds from other
+    observers (``AssemblyReader``). ``keep_ms=None`` keeps everything.
     """
 
     def __init__(
@@ -109,6 +114,10 @@ class Tape:
     def _add(self, kind: str, t: float, value: Any) -> None:
         self._events.append((self._next, kind, t, value))
         self._next += 1
+
+    def note(self, kind: str, t: float, value: Any) -> None:
+        with self._lock:
+            self._add(kind, t, value)
 
     def _weights(self) -> bytes:
         return bytes(min(255, round(e.weight / w0 / WEIGHT_STEP)) for e, w0 in self._edges)
@@ -172,6 +181,7 @@ class ViewServer:
     def __init__(self, loop: LiveLoop, *, host: str = "127.0.0.1", port: int = 8765) -> None:
         self.loop = loop
         self.tape = loop.read(Tape)
+        self.reader = loop.read(lambda live: AssemblyReader(live, self.tape.note))
         self.stopping = threading.Event()
         self.local = _is_loopback(host)
         view = self
@@ -192,6 +202,7 @@ class ViewServer:
         self.stopping.set()
         self.http.shutdown()
         self.http.server_close()
+        self.reader.close()
 
     def status(self) -> dict[str, Any]:
         st = self.loop.status()
@@ -201,6 +212,9 @@ class ViewServer:
             "lag_ms": round(st.lag_ms),
             "speed": self.loop.speed,
             "settings": self.loop.read(setting_values),
+            "missing_ms": self.reader.missing_ms,
+            "can_search": self.reader.can_search,
+            "missed": self.reader.missed,
         }
 
     def do(self, order: dict[str, Any]) -> None:
@@ -226,6 +240,8 @@ class ViewServer:
             loop.resume()
         elif what == "speed":
             loop.speed = _number(order.get("value"), 0.001, 1000.0)
+        elif what == "search":
+            loop.read(lambda _: self.reader.search())
         elif what == "set":
             self._set(order.get("name"), order.get("value"))
         else:
@@ -234,7 +250,7 @@ class ViewServer:
     def _set(self, name: Any, value: Any) -> None:
         if name not in SETTINGS:
             raise ValueError("unknown setting")
-        value = str(value) if name == "gate" else _number(value, 0.0, 1000.0)
+        value = str(value) if name in ("gate", "count") else _number(value, 0.0, 1000.0)
 
         def change(live: LiveField) -> None:
             for mech in live.mechanisms:
@@ -333,10 +349,14 @@ class _Handler(BaseHTTPRequestHandler):
         self.end_headers()
         try:
             self._event("field", view.tape.geometry)
+            found, at = view.reader.found, view.reader.found_at
+            # the tape may have forgotten when they were found: tell it first
+            known = [["g", at, found.to_json()]] if found else []
             number = 0
             while not view.stopping.is_set():
                 number, t, events = view.tape.since(number)
-                self._event("frame", {"t": t, "events": to_json(events), "loop": view.status()})
+                new, known = known + to_json(events), []
+                self._event("frame", {"t": t, "events": new, "loop": view.status()})
                 time.sleep(FRAME_S)
         except (BrokenPipeError, ConnectionError, TimeoutError):
             pass  # the page was closed
