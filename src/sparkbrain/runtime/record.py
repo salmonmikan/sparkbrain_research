@@ -150,7 +150,8 @@ def _rule(text: str) -> UseRule | None:
         raise ValueError(
             "--learn needs none, or idle=X, forget=X and count=all|input with commas between"
         )
-    return UseRule(**{k: v if k == "count" else float(v) for k, v in given.items()})
+    count = given.pop("count", "all")
+    return UseRule(**{k: float(v) for k, v in given.items()}, count=count)
 
 
 def main(argv: list[str] | None = None) -> int:
