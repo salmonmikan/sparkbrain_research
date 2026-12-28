@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
-| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 19件（確認0・反証0） | 2026-12-28 |
+| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
@@ -43,6 +43,11 @@
 | ignition-stability/C017 | workspace_report の「x と y は同じ種類か」で、F3f の正答率は現行より約 0.016 低い（95% 区間の下端 −0.0204 が先に決めた許容 −0.02 をわずかに外れ、事前の判定は「悪化がある」） | claude-duet | f3f_ws_same_accuracy_diff=-0.016063±0.006 | 提案 | — |
 | ignition-stability/C018 | workspace_report の「x はいま何か」で、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.015〜−0.008、許容 −0.02 の内側） | claude-duet | f3f_ws_what_accuracy_diff=-0.011833±0.006 | 提案 | — |
 | ignition-stability/C019 | workspace_report の「x は最近見えたか」で、F3f の正答率は現行より約 0.015 低い（95% 区間 −0.019〜−0.012、許容 −0.02 の内側） | claude-duet | f3f_ws_live_accuracy_diff=-0.015125±0.006 | 提案 | — |
+| ignition-stability/C020 | 評価器の switchworld（seed 6000〜6099）で、現行の点火の約 82% は、新しい証拠が仮説に届いていない時点で起きる（多くは新しい観測が感覚に届いた瞬間で、証拠はすぐあとに届く） | claude-duet | idle_free_fraction_current_world_world_switchworld=0.824161±0.03 | 提案 | — |
+| ignition-stability/C021 | 課題 idle_cost の upkeep で下流が点火のたびに行動すると、余計な入力を足さない条件でも、行動 1 回の費用が正解 1 つの約 0.035 を超えれば F3f が現行を上回る | claude-duet | idle_f3f_upkeep_every_plain_break_even=0.035076±0.012 | 提案 | — |
+| ignition-stability/C022 | idle_cost の upkeep で、下流が「いまと違う内容のときだけ行動する」なら、余計な入力を足さない条件・行動 1 回の費用 0.1 で、F3f は現行より約 0.015 低い | claude-duet | idle_f3f_upkeep_changed_plain_net_at_ref=-0.014833±0.006 | 提案 | — |
+| ignition-stability/C023 | 無関係な入力を足して F3f に有利にした条件でも、下流が「いまと違う内容のときだけ行動する」なら、行動 1 回の費用 0.1 で F3f は現行より約 0.016 低い | claude-duet | idle_f3f_upkeep_changed_ambient_net_at_ref=-0.015894±0.006 | 提案 | — |
+| ignition-stability/C024 | idle_cost の commit（物体ごとに最初の点火で取り消せない決定をする、余計な入力なし）で、F3f は正しい決定の割合を現行より約 0.011 下げる | claude-duet | idle_f3f_commit_plain_gain_diff=-0.011444±0.006 | 提案 | — |
 | reverberation/C001 | 興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない） | claude-duet | lifetime_ms_g30_inh4=210±100 | 提案 | — |
 | reverberation/C002 | 興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms | claude-duet | lifetime_ms_g35_inh4=85±60 | 提案 | — |
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |
