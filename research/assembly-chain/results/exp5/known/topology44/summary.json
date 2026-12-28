@@ -1,0 +1,24 @@
+{
+ "assemblies": 11,
+ "place_assembly": {
+  "L": 5,
+  "M": 1,
+  "R": 4
+ },
+ "place_clear": {
+  "L": 0.0417,
+  "M": 0.2542,
+  "R": 0.7583
+ },
+ "usable": false,
+ "rate_hz": {
+  "before": 6.944
+ },
+ "inhibition": 2.0,
+ "split_half": 0.9599,
+ "burst_rest": 0.0,
+ "burst_quiet": 0.0,
+ "runaway_lives": 0,
+ "held_200ms_hz": 23.44,
+ "topology": 44
+}
