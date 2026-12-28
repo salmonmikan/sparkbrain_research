@@ -57,7 +57,7 @@ class Plan:
     arms: dict[str, dict[str, float] | None]
     kinds: Kinds
     pairs: tuple[tuple[str, str], ...]  # differences to take, first minus second
-    unfading: tuple[str, ...] = ()  # arms where connections of neither side stop fading
+    unfading: tuple[str, ...] = ()  # arms where connections neither place uses stop fading
 
     def learners(self, kind: str) -> tuple[str, ...]:
         return tuple(a for a in self.kinds[kind][2] if a != "off")
@@ -72,7 +72,7 @@ def job(plan: Plan, key: Key) -> tuple[dict[str, Any], np.ndarray | None]:
     rule, (_, n, _, checks) = plan.arms[arm], plan.kinds[kind]
     r = life(seed, history, lambda: None if rule is None else UsePlasticity(UseRule(**rule)),
              n=n, gain=GAIN, checks=checks, topology=topology,
-             unfading="other" if arm in plan.unfading else None)  # fmt: skip
+             unfading="unused" if arm in plan.unfading else None)  # fmt: skip
     row = dict(zip(("topology", "kind", "arm", "seed", "history"), key, strict=True))
     row["rates_hz"] = [round(x, 5) for x in r["rates_hz"]]
     row["peak_rate"] = round(r["peak_rate"], 4)
@@ -175,6 +175,7 @@ def main(argv: list[str] | None = None, plan: Plan = PLAN, about: str | None = _
     parser.add_argument("--first-seed", type=int, default=1000)
     parser.add_argument("--seeds", type=int, default=12)
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--redo", help="run one arm again and keep the other rows of --out")
     args = parser.parse_args(argv)
     if args.check:
         want = json.loads((args.out / "result.json").read_text(encoding="utf-8"))
@@ -189,9 +190,25 @@ def main(argv: list[str] | None = None, plan: Plan = PLAN, about: str | None = _
     place_edges("left", GAIN)  # compiles fast.c once, before the workers start
     git = ["git", "rev-parse", "--short", "HEAD"]
     head = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    started = time.time()
+    started, lives, redone = time.time(), len(keys), None
+    kept: dict[Key, tuple[dict[str, Any], np.ndarray | None]] = {}
+    if args.redo:
+        old = json.loads((args.out / "result.json").read_text(encoding="utf-8"))
+        if (old["config"]["topologies"], old["seeds"]) != (ts, seeds):
+            parser.error("--redo needs the wirings and seeds of --out")
+        redone, head = {"arm": args.redo, "commit": head}, old["commit"]
+        old_rows, old_wiring = load(args.out)
+        for r in old_rows:
+            t, k, a, s, h = key = tuple(
+                r[n] for n in ("topology", "kind", "arm", "seed", "history")
+            )
+            w = old_wiring.get(f"t{t}_{k}_{a}_{h}")
+            kept[key] = (r, None if w is None else w[seeds.index(s)])
+    todo = [k for k in keys if not args.redo or k[2] == args.redo]
     with Pool(args.jobs) as pool:
-        done = pool.map(partial(job, plan), keys, chunksize=len(keys) // len(ts) // len(seeds))
+        new = pool.map(partial(job, plan), todo, chunksize=max(1, lives // len(ts) // len(seeds)))
+    kept.update(zip(todo, new, strict=True))
+    done = [kept[k] for k in keys]
     rows, stacks = [r for r, _ in done], {}
     for (t, k, a, _, h), (_, w) in zip(keys, done, strict=True):
         if w is not None:
@@ -222,7 +239,8 @@ def main(argv: list[str] | None = None, plan: Plan = PLAN, about: str | None = _
             "gain": GAIN,
             "checks_ms": list(CHECKS),
             "trace_at_ms": TRACE_AT,
-            "lives": len(keys),
+            "lives": lives,
+            **({"redone": redone} if redone else {}),
             "noise_seed": "5000 + seed",
             "lines": {"gap": GAP_LINE, "rate_part": RATE_LINE, "trace_n20": TRACE_LINE},
         },
@@ -241,7 +259,7 @@ def main(argv: list[str] | None = None, plan: Plan = PLAN, about: str | None = _
     for k, v in metrics.items():
         if k.startswith("wirings_"):
             print(k, v)
-    print(f"{len(keys)} lives in {time.time() - started:.0f} s -> {args.out}")
+    print(f"{len(todo)} of {lives} lives in {time.time() - started:.0f} s -> {args.out}")
     return 0
 
 

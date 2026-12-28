@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2] / "src")]
 
 from fast import FastLive  # noqa: E402
+from life import blocked, place_edges  # noqa: E402
 from rule import UsePlasticity, UseRule  # noqa: E402
 
 from sparkbrain.runtime import (  # noqa: E402
@@ -168,6 +169,14 @@ def test_refill_lifts_a_quiet_unit_to_its_budget_and_keeps_the_ratios() -> None:
     )
     assert rel[quiet][0] / rel[quiet][1] == pytest.approx(2.0)
     assert rel[busy] == pytest.approx([0.8] + [0.4] * (len(rel[busy]) - 1))
+
+
+def test_unused_connections_leave_out_those_both_places_use() -> None:
+    left, right = (place_edges(p, 3.0, 71) for p in ("left", "right"))
+    unused = blocked("left", "unused", 3.0, 71)
+    assert (left & right).any() and not (unused & (left | right)).any()
+    assert (unused | left | right).all()
+    assert (unused == blocked("right", "unused", 3.0, 71)).all()
 
 
 def test_fading_can_be_stopped_for_chosen_connections() -> None:

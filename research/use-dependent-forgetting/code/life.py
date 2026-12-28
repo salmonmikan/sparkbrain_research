@@ -71,6 +71,10 @@ def side_edges(history: str, gain: float, topology: int = 41) -> tuple[np.ndarra
 
 
 def blocked(history: str, block: str, gain: float, topology: int = 41) -> np.ndarray:
+    """ "rare": only the rare place's. "other": all but the two places' own ones, so the ones both
+    places use are in it (experiment 3; 2 of 202 on wiring 41). "unused": what neither uses."""
+    if block == "unused":
+        return ~(place_edges("left", gain, topology) | place_edges("right", gain, topology))
     often, rare = side_edges(history, gain, topology)
     if block == "rare":
         return rare
@@ -85,8 +89,8 @@ def life(
     unfading: str | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """``block`` (left/right histories only) stops the growth of the "rare" side's connections,
-    or of all "other" ones (neither side's), once the last input is over. The rest goes on.
-    ``unfading`` stops the forgetting of the same choice of connections instead."""
+    or of all "other" ones, once the last input is over (see ``blocked``). The rest goes on.
+    ``unfading`` stops the forgetting of such a choice of connections instead."""
     todo = events(seed, history, n)
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
     live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total, topology)
