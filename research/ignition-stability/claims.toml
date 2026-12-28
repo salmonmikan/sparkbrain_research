@@ -152,3 +152,69 @@ value = 0.0
 tolerance = 0.0
 command = "python research/ignition-stability/code/f3f_src_equivalence.py --out {out}"
 result = "research/ignition-stability/results/f3f_src_equivalence/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-28
+statement = "src の評価器の multi_object_world（seed 6000〜6099）が点火しないのは、感覚源の名前が物体ごとに 1 つしかなく、首位の連合の源の数が最大 1 で、点火の条件（2 つ以上）を一度も満たさないため（現行・F3b・F3f とも）"
+metric = "multi_object_as_is_top_diversity_max"
+value = 1.0
+tolerance = 0.0
+command = "python research/ignition-stability/code/ws_no_ignition.py --out {out}"
+result = "research/ignition-stability/results/ws_no_ignition/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-28
+statement = "multi_object_world の感覚源の名前だけを「物体と証拠の種類ごと」に分けると、同じエピソード（seed 6000〜6099）で現行は 1 エピソードあたり約 25 回点火する"
+metric = "multi_object_split_sensor_ignitions_per_episode_current"
+value = 24.76
+tolerance = 2.0
+command = "python research/ignition-stability/code/ws_no_ignition.py --out {out}"
+result = "research/ignition-stability/results/ws_no_ignition/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-28
+statement = "課題 workspace_report（seed 100000〜103999）は作業空間の中身を使わないと解けない。中身を別のエピソードと入れ替えるか、聞かれた物体の項目を隠す（what・same）と、正答率は偶然の水準から 0.03 以内になる（いちばん離れた組で約 0.012）"
+metric = "ws_controls_max_distance_from_chance"
+value = 0.012125
+tolerance = 0.017
+command = "python research/ignition-stability/code/ws_compare.py --out {out}"
+result = "research/ignition-stability/results/ws_compare/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-28
+statement = "workspace_report の「x と y は同じ種類か」で、F3f の正答率は現行より約 0.016 低い（95% 区間の下端 −0.0204 が先に決めた許容 −0.02 をわずかに外れ、事前の判定は「悪化がある」）"
+metric = "f3f_ws_same_accuracy_diff"
+value = -0.016063
+tolerance = 0.006
+command = "python research/ignition-stability/code/ws_compare.py --out {out}"
+result = "research/ignition-stability/results/ws_compare/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-28
+statement = "workspace_report の「x はいま何か」で、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.015〜−0.008、許容 −0.02 の内側）"
+metric = "f3f_ws_what_accuracy_diff"
+value = -0.011833
+tolerance = 0.006
+command = "python research/ignition-stability/code/ws_compare.py --out {out}"
+result = "research/ignition-stability/results/ws_compare/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-28
+statement = "workspace_report の「x は最近見えたか」で、F3f の正答率は現行より約 0.015 低い（95% 区間 −0.019〜−0.012、許容 −0.02 の内側）"
+metric = "f3f_ws_live_accuracy_diff"
+value = -0.015125
+tolerance = 0.006
+command = "python research/ignition-stability/code/ws_compare.py --out {out}"
+result = "research/ignition-stability/results/ws_compare/result.json"
