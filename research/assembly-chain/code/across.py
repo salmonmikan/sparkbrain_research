@@ -3,6 +3,7 @@
 python research/assembly-chain/code/across.py --runs research/assembly-chain/results/exp1 --out DIR
 
 Wiring 41 counts only when both seed blocks agree. The summaries are read, not re-run.
+criterion_* is the line the user chose after the run (notes/criterion_20261228.md).
 """
 
 from __future__ import annotations
@@ -17,6 +18,12 @@ from field import ROOT
 from run import PAIRS, STIMS, shown
 
 MAIN, OTHERS = ("seeds300", "seeds400"), [f"topology{t}" for t in range(42, 49)]
+
+
+def by_chance(x: dict) -> bool:
+    """Beyond direct firing, more than chance and in order; "none" is not compared."""
+    beyond = x["beyond_stim"][1] > x["beyond_cut"][2]
+    return beyond and x["chain_p"] <= 0.01 and x["order_own"][1] > max(0.5, x["order_null"])
 
 
 def main() -> None:
@@ -38,12 +45,20 @@ def main() -> None:
             table[f"{name}_{g}"] = [all(ok[d] for d in MAIN), *(ok[d] for d in OTHERS)]
         ok = {d: bool(v[d][f"overlap_{g}"]) for d in s}
         table[f"overlap_{g}"] = [all(ok[d] for d in MAIN), *(ok[d] for d in OTHERS)]
+    for g, pairs in PAIRS.items():
+        names = sorted({n for pair in pairs for n in pair})
+        ok = {d: v[d][f"depends_{g}"] != "no" and all(by_chance(s[d][n]) for n in names) for d in s}
+        table[f"criterion_{g}"] = [all(ok[d] for d in MAIN), *(ok[d] for d in OTHERS)]
     metrics: dict[str, float] = {f"wirings_{k}": sum(x) for k, x in table.items()}
     cells = [table[f"all_{n}"][i] for n in STIMS for i in range(8)]
     metrics["cells_all"], metrics["cells"] = sum(cells), len(cells)
     metrics["wirings_any_stimulus"] = sum(
         any(table[f"all_{n}"][i] for n in STIMS) for i in range(8)
     )
+    metrics["cells_criterion"] = sum(sum(table[f"criterion_{g}"]) for g in PAIRS)
+    metrics["cells_chance"] = sum(by_chance(s[d][n]) for d in s for n in STIMS)
+    metrics["runs_none_chance"] = sum(by_chance(s[d]["none"]) for d in s)
+    metrics["sham_depends"] = sum(s[d]["sham"]["decode_links"][1] > 0.5 for d in s)
     for g in PAIRS:
         for kind in ("links", "links_late", "units"):
             x = [s[d][f"pair_{g}"][f"decode_{kind}"][0] for d in (MAIN[0], *OTHERS)]
