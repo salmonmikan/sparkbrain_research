@@ -218,3 +218,58 @@ value = -0.015125
 tolerance = 0.006
 command = "python research/ignition-stability/code/ws_compare.py --out {out}"
 result = "research/ignition-stability/results/ws_compare/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-28
+statement = "評価器の switchworld（seed 6000〜6099）で、現行の点火の約 82% は、新しい証拠が仮説に届いていない時点で起きる（多くは新しい観測が感覚に届いた瞬間で、証拠はすぐあとに届く）"
+metric = "idle_free_fraction_current_world_world_switchworld"
+value = 0.824161
+tolerance = 0.03
+command = "python research/ignition-stability/code/idle_compare.py --out {out}"
+result = "research/ignition-stability/results/idle_compare/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-28
+statement = "課題 idle_cost の upkeep で下流が点火のたびに行動すると、余計な入力を足さない条件でも、行動 1 回の費用が正解 1 つの約 0.035 を超えれば F3f が現行を上回る"
+metric = "idle_f3f_upkeep_every_plain_break_even"
+value = 0.035076
+tolerance = 0.012
+command = "python research/ignition-stability/code/idle_compare.py --out {out}"
+result = "research/ignition-stability/results/idle_compare/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-28
+statement = "idle_cost の upkeep で、下流が「いまと違う内容のときだけ行動する」なら、余計な入力を足さない条件・行動 1 回の費用 0.1 で、F3f は現行より約 0.015 低い"
+metric = "idle_f3f_upkeep_changed_plain_net_at_ref"
+value = -0.014833
+tolerance = 0.006
+command = "python research/ignition-stability/code/idle_compare.py --out {out}"
+result = "research/ignition-stability/results/idle_compare/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-28
+statement = "無関係な入力を足して F3f に有利にした条件でも、下流が「いまと違う内容のときだけ行動する」なら、行動 1 回の費用 0.1 で F3f は現行より約 0.016 低い"
+metric = "idle_f3f_upkeep_changed_ambient_net_at_ref"
+value = -0.015894
+tolerance = 0.006
+command = "python research/ignition-stability/code/idle_compare.py --out {out}"
+result = "research/ignition-stability/results/idle_compare/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-28
+statement = "idle_cost の commit（物体ごとに最初の点火で取り消せない決定をする、余計な入力なし）で、F3f は正しい決定の割合を現行より約 0.011 下げる"
+metric = "idle_f3f_commit_plain_gain_diff"
+value = -0.011444
+tolerance = 0.006
+command = "python research/ignition-stability/code/idle_compare.py --out {out}"
+result = "research/ignition-stability/results/idle_compare/result.json"

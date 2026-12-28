@@ -1,0 +1,103 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "ignition-stability",
+ "agent": "claude-duet",
+ "command": "python research/ignition-stability/code/idle_compare.py --out {out}",
+ "commit": "10dddabf",
+ "seeds": [
+  400000,
+  402999
+ ],
+ "config": {
+  "clocks": {
+   "current": "evaluation",
+   "F3b": "evidence_competition",
+   "F3f": "evidence_gated"
+  },
+  "seed_ranges": {
+   "main": [
+    400000,
+    402999
+   ],
+   "noise": [
+    500000,
+    500499
+   ],
+   "worlds": [
+    6000,
+    6099
+   ]
+  },
+  "bootstrap": {
+   "resamples": 2000,
+   "rng_seed": 0
+  },
+  "raw_sha256_uncompressed": "cd0308194cb90d0ff3f26c7f237271b0637e7e73119ce778ea7bc9de1fd77e74",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "metrics": {
+  "idle_f3f_commit_plain_gain_diff": -0.011444,
+  "idle_f3f_commit_plain_priced_diff": -0.005889,
+  "idle_f3f_commit_plain_net_at_ref": -0.005556,
+  "idle_f3f_commit_plain_break_even": 1.943397,
+  "idle_f3f_commit_ambient_gain_diff": -0.010222,
+  "idle_f3f_commit_ambient_priced_diff": -0.006,
+  "idle_f3f_commit_ambient_net_at_ref": -0.004222,
+  "idle_f3f_commit_ambient_break_even": 1.703704,
+  "idle_f3f_commit_resend_gain_diff": -0.006222,
+  "idle_f3f_commit_resend_priced_diff": -0.001778,
+  "idle_f3f_commit_resend_net_at_ref": -0.004444,
+  "idle_f3f_commit_resend_break_even": 3.499999,
+  "idle_f3f_upkeep_every_plain_gain_diff": -0.017667,
+  "idle_f3f_upkeep_every_plain_priced_diff": -0.503667,
+  "idle_f3f_upkeep_every_plain_net_at_ref": 0.0327,
+  "idle_f3f_upkeep_every_plain_break_even": 0.035076,
+  "idle_f3f_upkeep_every_ambient_gain_diff": -0.019,
+  "idle_f3f_upkeep_every_ambient_priced_diff": -2.076333,
+  "idle_f3f_upkeep_every_ambient_net_at_ref": 0.188633,
+  "idle_f3f_upkeep_every_ambient_break_even": 0.009151,
+  "idle_f3f_upkeep_every_resend_gain_diff": -0.007833,
+  "idle_f3f_upkeep_every_resend_priced_diff": -1.035389,
+  "idle_f3f_upkeep_every_resend_net_at_ref": 0.095706,
+  "idle_f3f_upkeep_every_resend_break_even": 0.007566,
+  "idle_f3f_upkeep_changed_plain_gain_diff": -0.017667,
+  "idle_f3f_upkeep_changed_plain_priced_diff": -0.028333,
+  "idle_f3f_upkeep_changed_plain_net_at_ref": -0.014833,
+  "idle_f3f_upkeep_changed_plain_break_even": 0.62353,
+  "idle_f3f_upkeep_changed_ambient_gain_diff": -0.019,
+  "idle_f3f_upkeep_changed_ambient_priced_diff": -0.031056,
+  "idle_f3f_upkeep_changed_ambient_net_at_ref": -0.015894,
+  "idle_f3f_upkeep_changed_ambient_break_even": 0.611807,
+  "idle_f3f_upkeep_changed_resend_gain_diff": -0.007833,
+  "idle_f3f_upkeep_changed_resend_priced_diff": -0.024333,
+  "idle_f3f_upkeep_changed_resend_net_at_ref": -0.0054,
+  "idle_f3f_upkeep_changed_resend_break_even": 0.321918,
+  "idle_free_fraction_current_main_commit_ambient": 0.805041,
+  "idle_input_fraction_current_main_commit_ambient": 0.540114,
+  "idle_free_fraction_current_main_commit_plain": 0.733556,
+  "idle_input_fraction_current_main_commit_plain": 0.0,
+  "idle_free_fraction_current_main_commit_resend": 0.829394,
+  "idle_input_fraction_current_main_commit_resend": 0.202001,
+  "idle_free_fraction_current_main_upkeep_ambient": 0.793961,
+  "idle_input_fraction_current_main_upkeep_ambient": 0.535955,
+  "idle_free_fraction_current_main_upkeep_plain": 0.720199,
+  "idle_input_fraction_current_main_upkeep_plain": 0.0,
+  "idle_free_fraction_current_main_upkeep_resend": 0.824391,
+  "idle_input_fraction_current_main_upkeep_resend": 0.203226,
+  "idle_free_fraction_current_world_world_contradiction_world": 0.845677,
+  "idle_input_fraction_current_world_world_contradiction_world": 0.0,
+  "idle_free_fraction_current_world_world_delayed_evidence_world": 0.767488,
+  "idle_input_fraction_current_world_world_delayed_evidence_world": 0.0,
+  "idle_free_fraction_current_world_world_goal_conflict_world": 0.841882,
+  "idle_input_fraction_current_world_world_goal_conflict_world": 0.0,
+  "idle_free_fraction_current_world_world_reliability_world": 0.82245,
+  "idle_input_fraction_current_world_world_reliability_world": 0.108217,
+  "idle_free_fraction_current_world_world_switchworld": 0.824161,
+  "idle_input_fraction_current_world_world_switchworld": 0.0
+ },
+ "raw": [
+  "research/ignition-stability/results/idle_compare/raw_rows.jsonl.gz"
+ ],
+ "created": "2026-12-28T09:50:00+00:00"
+}
