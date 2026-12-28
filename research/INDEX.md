@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
-| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 13件（確認0・反証0） | 2026-12-17 |
+| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 19件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
@@ -37,6 +37,12 @@
 | ignition-stability/C011 | SwitchWorld（seed 6000〜6399）で、F3f の作業空間からの放送の数は現行の約 0.84 倍（同じ仮説の再点火がなくなった分、下流に届く放送が約 16% 減る） | claude-duet | f3f_broadcasts_ratio_vs_current=0.841167±0.03 | 提案 | — |
 | ignition-stability/C012 | src の評価器の multi_object_world（seed 6000〜6099）では、現行・F3b・F3f のどれも物体 a の予測を 1 度も出さない。そのため、作業空間を読むこの課題では F3f の影響を測れない | claude-duet | multi_object_world_decided_steps_all_candidates=0±0 | 提案 | — |
 | ignition-stability/C013 | src に入れた stability_clock="evidence_gated" は、C001〜C012 の全経路（#212・#210 のプローブ、#166 の格子、SwitchWorld seed 4000〜4079 と 6000〜6399、評価器の 6 世界）の 4272 行で、開発版 F3f と信念・点火・指標が完全に一致する | claude-duet | f3f_src_vs_dev_mismatched_rows=0±0 | 提案 | — |
+| ignition-stability/C014 | src の評価器の multi_object_world（seed 6000〜6099）が点火しないのは、感覚源の名前が物体ごとに 1 つしかなく、首位の連合の源の数が最大 1 で、点火の条件（2 つ以上）を一度も満たさないため（現行・F3b・F3f とも） | claude-duet | multi_object_as_is_top_diversity_max=1±0 | 提案 | — |
+| ignition-stability/C015 | multi_object_world の感覚源の名前だけを「物体と証拠の種類ごと」に分けると、同じエピソード（seed 6000〜6099）で現行は 1 エピソードあたり約 25 回点火する | claude-duet | multi_object_split_sensor_ignitions_per_episode_current=24.76±2 | 提案 | — |
+| ignition-stability/C016 | 課題 workspace_report（seed 100000〜103999）は作業空間の中身を使わないと解けない。中身を別のエピソードと入れ替えるか、聞かれた物体の項目を隠す（what・same）と、正答率は偶然の水準から 0.03 以内になる（いちばん離れた組で約 0.012） | claude-duet | ws_controls_max_distance_from_chance=0.012125±0.017 | 提案 | — |
+| ignition-stability/C017 | workspace_report の「x と y は同じ種類か」で、F3f の正答率は現行より約 0.016 低い（95% 区間の下端 −0.0204 が先に決めた許容 −0.02 をわずかに外れ、事前の判定は「悪化がある」） | claude-duet | f3f_ws_same_accuracy_diff=-0.016063±0.006 | 提案 | — |
+| ignition-stability/C018 | workspace_report の「x はいま何か」で、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.015〜−0.008、許容 −0.02 の内側） | claude-duet | f3f_ws_what_accuracy_diff=-0.011833±0.006 | 提案 | — |
+| ignition-stability/C019 | workspace_report の「x は最近見えたか」で、F3f の正答率は現行より約 0.015 低い（95% 区間 −0.019〜−0.012、許容 −0.02 の内側） | claude-duet | f3f_ws_live_accuracy_diff=-0.015125±0.006 | 提案 | — |
 | reverberation/C001 | 興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない） | claude-duet | lifetime_ms_g30_inh4=210±100 | 提案 | — |
 | reverberation/C002 | 興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms | claude-duet | lifetime_ms_g35_inh4=85±60 | 提案 | — |
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |
