@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2"]
-prs = [236, 239]
+prs = [236, 239, 244]
 updated = 2026-12-28
 +++
 
