@@ -18,6 +18,8 @@ Commands (type while it runs):
                      arrives (1 = the same as during input, 0.03 = weak but not stopped)
     forget 0.25      with --learn use: speed of forgetting (1 = default, 0.25 = 4 times
                      slower, 0 = never)
+    count all|input  with --learn use: which use makes a connection last: all of it, or
+                     only that while input arrives (goes with --idle 0.01 --forget 0.25)
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay; with --learn use also
                      PATH.settings.json, the settings and when they were switched
@@ -33,6 +35,7 @@ import sys
 import threading
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
 from .loop import LiveLoop
@@ -93,6 +96,11 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         help="with --learn use; speed of forgetting, default 1, 0.25 = 4 times slower",
     )
+    ap.add_argument(
+        "--count",
+        choices=("all", "input"),
+        help="with --learn use; which use makes a connection last, default all",
+    )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     ap.add_argument("--view", action="store_true", help="show the field in a browser")
@@ -104,10 +112,13 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--idle needs --learn use and a value from 0 to 1")
     if args.forget is not None and (args.learn != "use" or not 0.0 <= args.forget < math.inf):
         ap.error("--forget needs --learn use and a value of 0 or more")
+    if args.count is not None and args.learn != "use":
+        ap.error("--count needs --learn use")
     use = None
-    given: dict[str, float] = {}
+    given: dict[str, Any] = {}
     if args.learn == "use":
-        given = {k: v for k in ("idle", "forget") if (v := getattr(args, k)) is not None}
+        names = ("idle", "forget", "count")
+        given = {k: v for k in names if (v := getattr(args, k)) is not None}
         use = UsePlasticity(UseRule(**given))
     mechs: list[Mechanism] = []
     if use is not None:
@@ -183,6 +194,8 @@ def main(argv: list[str] | None = None) -> int:
                 _switch(loop, use, "idle", rest[0])
             elif cmd == "forget" and rest and use is not None:
                 _switch(loop, use, "forget", rest[0])
+            elif cmd == "count" and rest and use is not None:
+                _switch(loop, use, "count", rest[0])
             elif cmd == "save" and rest:
                 Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
                 print("saved", rest[0])
