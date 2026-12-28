@@ -1,0 +1,1076 @@
+{
+ "by_shape": {
+  "16x8": {
+   "often_use": 65.903,
+   "rare_use": 42.699,
+   "weight_gap": 0.378
+  },
+  "8x8": {
+   "often_use": 58.881,
+   "rare_use": 36.095,
+   "weight_gap": 0.536
+  },
+  "16x16": {
+   "often_use": 46.104,
+   "rare_use": 34.117,
+   "weight_gap": 0.25
+  },
+  "32x16": {
+   "often_use": 46.507,
+   "rare_use": 36.508,
+   "weight_gap": 0.213
+  },
+  "sparse": {
+   "often_use": 41.856,
+   "rare_use": 32.173,
+   "weight_gap": 0.223
+  },
+  "dense": {
+   "often_use": 64.358,
+   "rare_use": 44.066,
+   "weight_gap": 0.445
+  },
+  "denser": {
+   "often_use": 66.462,
+   "rare_use": 43.811,
+   "weight_gap": 0.551
+  },
+  "dense_raw": {
+   "often_use": 59.863,
+   "rare_use": 46.703,
+   "weight_gap": 0.288
+  }
+ },
+ "correlation_with_weight_gap": {
+  "often_use_exp6": 0.601,
+  "often_use_exp6_wirings200": 0.461,
+  "often_minus_rare_exp6": 0.542,
+  "often_minus_rare_exp6_wirings200": 0.445
+ },
+ "wirings": [
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 101,
+   "often_use": 67.033,
+   "rare_use": 41.391,
+   "weight_gap": 0.5373
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 102,
+   "often_use": 64.544,
+   "rare_use": 39.502,
+   "weight_gap": 0.3979
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 103,
+   "often_use": 74.722,
+   "rare_use": 46.349,
+   "weight_gap": 0.3784
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 104,
+   "often_use": 49.496,
+   "rare_use": 37.231,
+   "weight_gap": 0.2456
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 105,
+   "often_use": 27.478,
+   "rare_use": 25.748,
+   "weight_gap": 0.3251
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 106,
+   "often_use": 44.819,
+   "rare_use": 30.914,
+   "weight_gap": 0.1788
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 107,
+   "often_use": 56.78,
+   "rare_use": 35.45,
+   "weight_gap": 0.4545
+  },
+  {
+   "run": "exp6",
+   "shape": "16x8",
+   "topology": 108,
+   "often_use": 68.136,
+   "rare_use": 31.573,
+   "weight_gap": 0.3866
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 101,
+   "often_use": 83.19,
+   "rare_use": 44.756,
+   "weight_gap": 0.582
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 102,
+   "often_use": 82.22,
+   "rare_use": 38.046,
+   "weight_gap": 0.5348
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 105,
+   "often_use": 52.084,
+   "rare_use": 29.299,
+   "weight_gap": 0.5658
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 107,
+   "often_use": 55.202,
+   "rare_use": 60.345,
+   "weight_gap": 0.4766
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 109,
+   "often_use": 49.331,
+   "rare_use": 34.776,
+   "weight_gap": 0.3436
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 110,
+   "often_use": 63.177,
+   "rare_use": 37.738,
+   "weight_gap": 0.3893
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 111,
+   "often_use": 60.742,
+   "rare_use": 42.953,
+   "weight_gap": 0.6666
+  },
+  {
+   "run": "exp6",
+   "shape": "8x8",
+   "topology": 112,
+   "often_use": 67.72,
+   "rare_use": 31.895,
+   "weight_gap": 0.5214
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 101,
+   "often_use": 43.073,
+   "rare_use": 38.569,
+   "weight_gap": 0.1672
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 102,
+   "often_use": 43.325,
+   "rare_use": 25.785,
+   "weight_gap": 0.2305
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 103,
+   "often_use": 41.797,
+   "rare_use": 18.86,
+   "weight_gap": 0.3065
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 104,
+   "often_use": 43.344,
+   "rare_use": 41.132,
+   "weight_gap": 0.2636
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 105,
+   "often_use": 35.783,
+   "rare_use": 29.508,
+   "weight_gap": 0.266
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 106,
+   "often_use": 41.869,
+   "rare_use": 64.704,
+   "weight_gap": 0.1035
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 108,
+   "often_use": 73.188,
+   "rare_use": 49.821,
+   "weight_gap": 0.3919
+  },
+  {
+   "run": "exp6",
+   "shape": "16x16",
+   "topology": 109,
+   "often_use": 23.01,
+   "rare_use": 25.891,
+   "weight_gap": 0.1706
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 101,
+   "often_use": 58.882,
+   "rare_use": 47.917,
+   "weight_gap": 0.2219
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 102,
+   "often_use": 56.273,
+   "rare_use": 40.269,
+   "weight_gap": 0.2799
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 103,
+   "often_use": 42.86,
+   "rare_use": 36.605,
+   "weight_gap": 0.1572
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 104,
+   "often_use": 38.663,
+   "rare_use": 38.137,
+   "weight_gap": 0.255
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 105,
+   "often_use": 45.255,
+   "rare_use": 43.675,
+   "weight_gap": 0.1611
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 106,
+   "often_use": 52.673,
+   "rare_use": 45.029,
+   "weight_gap": 0.2484
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 107,
+   "often_use": 40.438,
+   "rare_use": 36.782,
+   "weight_gap": 0.158
+  },
+  {
+   "run": "exp6",
+   "shape": "32x16",
+   "topology": 108,
+   "often_use": 51.925,
+   "rare_use": 34.739,
+   "weight_gap": 0.2742
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 101,
+   "often_use": 19.142,
+   "rare_use": 25.453,
+   "weight_gap": 0.2703
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 102,
+   "often_use": 50.148,
+   "rare_use": 28.037,
+   "weight_gap": 0.1876
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 103,
+   "often_use": 37.24,
+   "rare_use": 43.197,
+   "weight_gap": 0.1889
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 104,
+   "often_use": 50.498,
+   "rare_use": 43.568,
+   "weight_gap": 0.2897
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 105,
+   "often_use": 50.624,
+   "rare_use": 52.815,
+   "weight_gap": 0.1238
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 106,
+   "often_use": 25.141,
+   "rare_use": 22.763,
+   "weight_gap": 0.0432
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 107,
+   "often_use": 33.163,
+   "rare_use": 37.157,
+   "weight_gap": 0.253
+  },
+  {
+   "run": "exp6",
+   "shape": "sparse",
+   "topology": 108,
+   "often_use": 71.619,
+   "rare_use": 30.713,
+   "weight_gap": 0.2238
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 101,
+   "often_use": 55.709,
+   "rare_use": 51.593,
+   "weight_gap": 0.4246
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 102,
+   "often_use": 62.433,
+   "rare_use": 41.194,
+   "weight_gap": 0.4165
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 103,
+   "often_use": 76.443,
+   "rare_use": 55.144,
+   "weight_gap": 0.53
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 104,
+   "often_use": 62.549,
+   "rare_use": 35.0,
+   "weight_gap": 0.5695
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 105,
+   "often_use": 47.864,
+   "rare_use": 39.197,
+   "weight_gap": 0.1803
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 107,
+   "often_use": 57.403,
+   "rare_use": 33.662,
+   "weight_gap": 0.4541
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 108,
+   "often_use": 70.32,
+   "rare_use": 39.918,
+   "weight_gap": 0.382
+  },
+  {
+   "run": "exp6",
+   "shape": "dense",
+   "topology": 109,
+   "often_use": 50.062,
+   "rare_use": 36.626,
+   "weight_gap": 0.628
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 101,
+   "often_use": 58.25,
+   "rare_use": 38.092,
+   "weight_gap": 0.4157
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 102,
+   "often_use": 58.572,
+   "rare_use": 47.403,
+   "weight_gap": 0.425
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 103,
+   "often_use": 79.691,
+   "rare_use": 56.765,
+   "weight_gap": 0.5598
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 104,
+   "often_use": 64.429,
+   "rare_use": 38.839,
+   "weight_gap": 0.8323
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 105,
+   "often_use": 51.1,
+   "rare_use": 37.502,
+   "weight_gap": 0.3352
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 107,
+   "often_use": 50.882,
+   "rare_use": 31.936,
+   "weight_gap": 0.6266
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 108,
+   "often_use": 50.406,
+   "rare_use": 53.739,
+   "weight_gap": 0.4516
+  },
+  {
+   "run": "exp6",
+   "shape": "denser",
+   "topology": 110,
+   "often_use": 74.34,
+   "rare_use": 52.07,
+   "weight_gap": 0.5089
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 101,
+   "often_use": 63.78,
+   "rare_use": 49.378,
+   "weight_gap": 0.2558
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 102,
+   "often_use": 71.135,
+   "rare_use": 47.956,
+   "weight_gap": 0.2939
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 103,
+   "often_use": 45.934,
+   "rare_use": 48.096,
+   "weight_gap": 0.2858
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 104,
+   "often_use": 30.053,
+   "rare_use": 76.453,
+   "weight_gap": 0.0974
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 105,
+   "often_use": 51.852,
+   "rare_use": 43.638,
+   "weight_gap": 0.1133
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 106,
+   "often_use": 47.19,
+   "rare_use": 33.147,
+   "weight_gap": 0.0985
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 107,
+   "often_use": 71.886,
+   "rare_use": 47.849,
+   "weight_gap": 0.5088
+  },
+  {
+   "run": "exp6",
+   "shape": "dense_raw",
+   "topology": 108,
+   "often_use": 66.139,
+   "rare_use": 31.774,
+   "weight_gap": 0.3472
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 201,
+   "often_use": 85.539,
+   "rare_use": 58.129,
+   "weight_gap": 0.4378
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 202,
+   "often_use": 77.344,
+   "rare_use": 59.805,
+   "weight_gap": 0.3496
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 203,
+   "often_use": 71.705,
+   "rare_use": 46.524,
+   "weight_gap": 0.2844
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 204,
+   "often_use": 77.099,
+   "rare_use": 50.621,
+   "weight_gap": 0.4391
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 205,
+   "often_use": 63.131,
+   "rare_use": 44.007,
+   "weight_gap": 0.3618
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 206,
+   "often_use": 83.934,
+   "rare_use": 57.398,
+   "weight_gap": 0.3714
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 207,
+   "often_use": 77.398,
+   "rare_use": 58.518,
+   "weight_gap": 0.3555
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x8",
+   "topology": 208,
+   "often_use": 65.289,
+   "rare_use": 20.019,
+   "weight_gap": 0.5451
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 206,
+   "often_use": 64.756,
+   "rare_use": 46.244,
+   "weight_gap": 0.6743
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 207,
+   "often_use": 47.571,
+   "rare_use": 26.761,
+   "weight_gap": 0.6506
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 209,
+   "often_use": 41.525,
+   "rare_use": 21.975,
+   "weight_gap": 0.8128
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 210,
+   "often_use": 76.696,
+   "rare_use": 38.463,
+   "weight_gap": 0.6455
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 212,
+   "often_use": 33.865,
+   "rare_use": 23.276,
+   "weight_gap": 0.2079
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 213,
+   "often_use": 51.685,
+   "rare_use": 50.379,
+   "weight_gap": 0.549
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 214,
+   "often_use": 65.804,
+   "rare_use": 30.921,
+   "weight_gap": 0.6044
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "8x8",
+   "topology": 216,
+   "often_use": 46.534,
+   "rare_use": 19.687,
+   "weight_gap": 0.3473
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 201,
+   "often_use": 34.324,
+   "rare_use": 14.35,
+   "weight_gap": 0.1516
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 202,
+   "often_use": 61.389,
+   "rare_use": 46.07,
+   "weight_gap": 0.1532
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 203,
+   "often_use": 40.787,
+   "rare_use": 16.476,
+   "weight_gap": 0.2981
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 204,
+   "often_use": 41.456,
+   "rare_use": 36.849,
+   "weight_gap": 0.1631
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 205,
+   "often_use": 60.368,
+   "rare_use": 33.416,
+   "weight_gap": 0.5238
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 206,
+   "often_use": 36.437,
+   "rare_use": 35.441,
+   "weight_gap": 0.4552
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 207,
+   "often_use": 68.686,
+   "rare_use": 31.39,
+   "weight_gap": 0.2271
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "16x16",
+   "topology": 208,
+   "often_use": 48.824,
+   "rare_use": 37.602,
+   "weight_gap": 0.1207
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 201,
+   "often_use": 35.809,
+   "rare_use": 45.365,
+   "weight_gap": 0.1586
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 202,
+   "often_use": 63.606,
+   "rare_use": 43.098,
+   "weight_gap": 0.2981
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 203,
+   "often_use": 35.194,
+   "rare_use": 23.432,
+   "weight_gap": 0.1669
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 204,
+   "often_use": 38.426,
+   "rare_use": 23.634,
+   "weight_gap": 0.1714
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 205,
+   "often_use": 61.204,
+   "rare_use": 36.933,
+   "weight_gap": 0.2463
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 206,
+   "often_use": 37.467,
+   "rare_use": 30.589,
+   "weight_gap": 0.2329
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 207,
+   "often_use": 34.933,
+   "rare_use": 23.299,
+   "weight_gap": 0.1292
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "32x16",
+   "topology": 208,
+   "often_use": 50.506,
+   "rare_use": 34.622,
+   "weight_gap": 0.2447
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 201,
+   "often_use": 50.694,
+   "rare_use": 23.013,
+   "weight_gap": 0.3587
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 202,
+   "often_use": 30.504,
+   "rare_use": 26.994,
+   "weight_gap": 0.2801
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 203,
+   "often_use": 42.202,
+   "rare_use": 42.087,
+   "weight_gap": 0.1558
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 204,
+   "often_use": 47.586,
+   "rare_use": 26.207,
+   "weight_gap": 0.3105
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 205,
+   "often_use": 32.276,
+   "rare_use": 22.089,
+   "weight_gap": 0.2476
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 206,
+   "often_use": 40.598,
+   "rare_use": 40.061,
+   "weight_gap": 0.1889
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 207,
+   "often_use": 55.195,
+   "rare_use": 31.246,
+   "weight_gap": 0.2977
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "sparse",
+   "topology": 208,
+   "often_use": 33.069,
+   "rare_use": 19.37,
+   "weight_gap": 0.1542
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 201,
+   "often_use": 78.803,
+   "rare_use": 47.919,
+   "weight_gap": 0.4868
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 202,
+   "often_use": 72.626,
+   "rare_use": 50.214,
+   "weight_gap": 0.4361
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 203,
+   "often_use": 55.955,
+   "rare_use": 35.242,
+   "weight_gap": 0.3359
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 204,
+   "often_use": 61.356,
+   "rare_use": 44.792,
+   "weight_gap": 0.5373
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 205,
+   "often_use": 58.832,
+   "rare_use": 45.917,
+   "weight_gap": 0.4703
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 206,
+   "often_use": 74.421,
+   "rare_use": 50.629,
+   "weight_gap": 0.5635
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 207,
+   "often_use": 69.364,
+   "rare_use": 49.829,
+   "weight_gap": 0.4059
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense",
+   "topology": 208,
+   "often_use": 75.58,
+   "rare_use": 48.182,
+   "weight_gap": 0.2913
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 201,
+   "often_use": 85.259,
+   "rare_use": 64.632,
+   "weight_gap": 0.4572
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 202,
+   "often_use": 67.326,
+   "rare_use": 33.33,
+   "weight_gap": 0.6123
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 203,
+   "often_use": 62.058,
+   "rare_use": 32.976,
+   "weight_gap": 0.478
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 204,
+   "often_use": 66.458,
+   "rare_use": 40.784,
+   "weight_gap": 0.7027
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 206,
+   "often_use": 80.77,
+   "rare_use": 41.838,
+   "weight_gap": 0.6324
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 207,
+   "often_use": 81.848,
+   "rare_use": 44.096,
+   "weight_gap": 0.5347
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 208,
+   "often_use": 60.206,
+   "rare_use": 40.942,
+   "weight_gap": 0.758
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "denser",
+   "topology": 209,
+   "often_use": 71.789,
+   "rare_use": 46.036,
+   "weight_gap": 0.4783
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 201,
+   "often_use": 77.166,
+   "rare_use": 24.803,
+   "weight_gap": 0.3979
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 202,
+   "often_use": 49.913,
+   "rare_use": 43.643,
+   "weight_gap": 0.3355
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 203,
+   "often_use": 33.297,
+   "rare_use": 31.371,
+   "weight_gap": 0.1308
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 204,
+   "often_use": 67.487,
+   "rare_use": 52.096,
+   "weight_gap": 0.4309
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 205,
+   "often_use": 61.941,
+   "rare_use": 51.921,
+   "weight_gap": 0.336
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 206,
+   "often_use": 65.783,
+   "rare_use": 58.372,
+   "weight_gap": 0.4386
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 207,
+   "often_use": 84.865,
+   "rare_use": 74.821,
+   "weight_gap": 0.2484
+  },
+  {
+   "run": "exp6_wirings200",
+   "shape": "dense_raw",
+   "topology": 208,
+   "often_use": 69.383,
+   "rare_use": 31.923,
+   "weight_gap": 0.289
+  }
+ ]
+}

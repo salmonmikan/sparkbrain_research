@@ -18,6 +18,7 @@ from typing import Any
 
 import numpy as np
 from rule import UsePlasticity
+from shapes import Shape
 
 from sparkbrain.runtime import CoFiringPlasticity, FieldPhysics, LiveField
 
@@ -71,6 +72,15 @@ def draw_kicks(noise_seed: int, n: int, prob: float, total_ms: int) -> tuple[Any
     return ptr[: total_ms + 1], units[:last], times[:last]
 
 
+def reshape(live: LiveField, shape: Shape) -> LiveField:
+    """Give a fresh runtime field (no mechanisms yet) the wiring of another shape."""
+    if (live.physics.width, live.physics.height) != (shape.width, shape.height) or live.mechanisms:
+        raise ValueError("needs a fresh field of the shape's own size")
+    live.field = shape.build(live.physics, live.topology_seed)
+    live.receptors = sorted(live.field.receptor_ids, key=lambda u: live.field.units[u].x)
+    return live
+
+
 class FastLive:
     def __init__(
         self,
@@ -79,8 +89,11 @@ class FastLive:
         mech: Any,
         total_ms: int,
         topology_seed: int = 41,
+        shape: Shape | None = None,
     ) -> None:
         live = LiveField(physics, noise_seed=noise_seed, topology_seed=topology_seed)
+        if shape is not None:
+            live = reshape(live, shape)
         fld = live.field
         p = physics
         n = p.n_units

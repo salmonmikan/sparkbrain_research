@@ -1,0 +1,147 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。偶然は 0.5。
+# 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261229.md）。
+# 許容幅には、別の 24 配線（results/exp1_long_b、exp1_brief_b）での値も入る。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-29
+statement = "規則が青から緑に変わって 10 分たっても、別の Spark が生まれる場では、古い続き（青）を約 94% 当てられる（もう 1 組の 24 配線では 82%）"
+metric = "old_2_160__own"
+value = 0.9375
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ時点で、新しい続き（緑）も約 85% 当てられる"
+metric = "new_2_160__own"
+value = 0.8542
+tolerance = 0.12
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-29
+statement = "規則が青に戻って 10 分たった時点で、青を約 94% 当てられる"
+metric = "old_3_160__own"
+value = 0.9375
+tolerance = 0.12
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ時点で、10 分来ていない緑も約 84% 当てられる。古い記憶と新しい記憶の両方が残る"
+metric = "new_3_160__own"
+value = 0.8403
+tolerance = 0.12
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 期の終わりの青は、1 つの Spark のつながりを移していく場合より約 32 ポイント高い（移す側が忘れるのは、ほとんど作りの上で決まっている）"
+metric = "old_2_160__own-overwrite"
+value = 0.3194
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-29
+statement = "3 期の終わりの緑も、つながりを移していく場合より約 44 ポイント高い"
+metric = "new_3_160__own-overwrite"
+value = 0.4444
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-29
+statement = "今ある Spark に新しいつながりを足すだけでも、3 期の終わりの緑を約 88% 当てられる。新しい Spark が生まれることは必須ではない"
+metric = "new_3_160__add"
+value = 0.875
+tolerance = 0.12
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-29
+statement = "青に戻って 10 分たっても、合図の約 31% では来なくなった緑のほうが強く出る（もう 1 組は 42%。偶然 50%）"
+metric = "newfirst_3_160__own"
+value = 0.3125
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-29
+statement = "緑に変わって 10 分たっても、緑のほうが強く出るとは言えない（緑が強い割合 0.40、もう 1 組は 0.58。偶然 0.5）"
+metric = "newfirst_2_160__own"
+value = 0.3958
+tolerance = 0.2
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れた Spark を弱めると、2 期の終わりに緑のほうが強く出る（緑が強い割合 0.67、もう 1 組は 0.85）"
+metric = "newfirst_2_160__doubt"
+value = 0.6667
+tolerance = 0.2
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その代わり、青に戻ったあとの緑は約 56% まで薄れる（弱めない場合は 84%）"
+metric = "new_3_160__doubt"
+value = 0.5625
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part long --seeds 3000 3024 --arms own overwrite add never gone doubt"
+result = "research/rule-reversal/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 秒しか経験していない青は、そのあと何も来なくても 10 分で約 54%（偶然 50%）まで薄れる"
+metric = "old_2_160__gone"
+value = 0.5417
+tolerance = 0.15
+command = "python research/rule-reversal/code/run.py --out {out} --part brief --seeds 3000 3024 --arms own overwrite never gone stay"
+result = "research/rule-reversal/results/exp1_brief_a/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-29
+statement = "規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線）"
+metric = "alive_16_8__own"
+value = 6.0
+tolerance = 1.0
+command = "python research/rule-reversal/code/run.py --out {out} --part flips --seeds 3200 3212 --arms own overwrite doubt"
+result = "research/rule-reversal/results/exp1_flips/result.json"
