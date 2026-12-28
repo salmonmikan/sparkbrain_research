@@ -13,7 +13,7 @@
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 15件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 56件（確認0・反証0） | 2026-12-28 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -192,6 +192,17 @@
 | use-dependent-forgetting/C054 | どちらの刺激にも使われなかったつながりだけ忘れないようにすると、戻さない規則の発火が約 20 ポイント上がる（発火が落ちる主な原因は、使われなかったつながりが消えること。減った分の約 3 分の 2） | claude-duet | diff_rate_unused_kept_minus_new_i01_t20_600000=0.1994±0.09 | 提案 | — |
 | use-dependent-forgetting/C055 | refill で 20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.93 で当たる | claude-duet | trace_refill_n20=0.9299±0.08 | 提案 | — |
 | use-dependent-forgetting/C056 | refill で 1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 80% 残る | claude-duet | rate_part_refill_n1_180000=0.8025±0.04 | 提案 | — |
+| use-dependent-forgetting/C057 | 今の大きさの場（16×8）の、まだ使っていない配線 8 種類のうち 7 つで、refill の差 0.2 以上と発火 80% 以上が並ぶ | claude-duet | 16x8_wirings_both=7±1 | 提案 | — |
+| use-dependent-forgetting/C058 | 小さい場（8×8）では、差を測れる配線 8 種類の全部で、refill の差 0.2 以上と発火 80% 以上が並ぶ | claude-duet | 8x8_wirings_both=8±2 | 提案 | — |
+| use-dependent-forgetting/C059 | 入力の合計をそろえた密な場（1 細胞に約 11 本）では、配線 8 種類のうち 7 つで差と発火の両方が残る | claude-duet | dense_wirings_both=7±1 | 提案 | — |
+| use-dependent-forgetting/C060 | 入力の合計をそろえたもっと密な場（約 17 本）では、配線 8 種類の全部で差と発火の両方が残る | claude-duet | denser_wirings_both=8±2 | 提案 | — |
+| use-dependent-forgetting/C061 | 2 倍の大きさの場（16×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない | claude-duet | 16x16_wirings_both=5±1 | 提案 | — |
+| use-dependent-forgetting/C062 | 4 倍の大きさの場（32×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない | claude-duet | 32x16_wirings_both=5±1 | 提案 | — |
+| use-dependent-forgetting/C063 | まばらな場（約 5 本）では、差と発火の両方が残る配線は 8 種類のうち 4 つで、線（6 つ）に届かない | claude-duet | sparse_wirings_both=4±1 | 提案 | — |
+| use-dependent-forgetting/C064 | 32×16 の場では、refill の 10 分後の差は配線 8 種類の平均で約 0.22（今の場は約 0.36） | claude-duet | 32x16_weight_gap_600000=0.2195±0.07 | 提案 | — |
+| use-dependent-forgetting/C065 | いちばん大きい 32×16 の場でも、refill の発火は学習なしの約 86% 残る（5〜10 分） | claude-duet | 32x16_rate_part_600000=0.8559±0.04 | 提案 | — |
+| use-dependent-forgetting/C066 | まばらな場で発火がいちばん低い配線でも、学習なしの 80% 以上が残る | claude-duet | sparse_rate_part_600000_min=0.8337±0.05 | 提案 | — |
+| use-dependent-forgetting/C067 | 約 17 本の密な場では、refill の 10 分後の差は配線 8 種類の平均で約 0.52 | claude-duet | denser_weight_gap_600000=0.5194±0.13 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
