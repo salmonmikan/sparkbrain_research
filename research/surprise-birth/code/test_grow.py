@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -167,3 +168,70 @@ def test_a_blind_half_hour_has_as_many_births_in_every_five_minutes() -> None:
     assert len(model.sparks) == len(other.sparks) > 5
     a, b = (np.bincount([s.t // BLOCK_MS for s in x.sparks], minlength=2) for x in (model, other))
     assert np.abs(a - b).max() <= 1  # a pick at the very end can be made up in the next five
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+@pytest.mark.parametrize(("seed", "topology"), [(3, 41), (4, 7), (5, 41)])
+def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: int) -> None:
+    """``SurpriseBirth`` against the life of exp2 ("own"): the same Sparks at the same times,
+    and every spike of the field and of the Sparks, with pairs coming, changing and ending."""
+    from exp2 import OWN
+    from life import CURRENT, GAP
+
+    from sparkbrain.runtime import SurpriseBirth
+
+    ms, rule = 56_000, MECHS["slow"]
+    life = Life(seed, OWN, rule, ms + 10, topology=topology)
+    birth = SurpriseBirth(birth="surprise")
+    live = LiveField(
+        noise_seed=seed, topology_seed=topology, mechanisms=[UsePlasticity(rule), birth]
+    )
+    rng = np.random.default_rng(seed)
+    places = [tuple(sorted(rng.choice(16, 3, replace=False).tolist())) for _ in range(16)]
+    touches: dict[int, tuple[int, ...]] = {}
+    for i, t in enumerate(range(1000, 40_000, 400)):
+        k = i if i < 4 else 4 + int(rng.integers(4))  # four pairs come only once
+        touches[t], touches[t + GAP] = places[2 * k], places[2 * k + 1]
+    spikes: tuple[list, list] = [], []
+    fired: list[tuple[float, int]] = []
+    seen: dict[int, Any] = {}
+
+    def step() -> None:
+        spikes[0].extend(live.step())
+        fired.extend(birth.fired)
+        seen.update({s.number: s for s in birth.sparks})
+
+    keep = life.g.run
+
+    def run(n: int) -> Any:  # what Life sees, kept
+        t, u, own = keep(n)
+        spikes[1].extend(zip(t[u < 128].tolist(), u[u < 128].tolist(), strict=True))
+        return t, u, own
+
+    life.g.run = run  # type: ignore[method-assign]
+    while live.t < ms:
+        now = int(live.t)
+        if now in touches:
+            live.inject([(0.0, r, CURRENT) for r in touches[now]])
+            life.touch(touches[now], "")
+            step()
+            step()
+        else:
+            life.run(1)
+            step()
+    assert spikes[0] == spikes[1]
+    assert [(s.born_ms, s.source, s.target, s.lag) for s in seen.values()] == [
+        (s.t, s.source.tolist(), s.target.tolist(), s.delay[0]) for s in life.sparks
+    ]
+    theirs = [(t, n + 1) for n, s in enumerate(life.sparks) for t in s.fired]
+    assert sorted(fired) == sorted(theirs)
+    assert len(theirs) > 50
+    living = [n + 1 for n, s in enumerate(life.sparks) if s.died is None]
+    assert [s.number for s in birth.sparks] == living
+    assert birth.born > len(living) > 0  # some are gone
+    state = life.g.state()
+    for s, theirs_ in zip(birth.sparks, [life.sparks[n - 1] for n in living], strict=True):
+        mine = state["src"] == theirs_.unit
+        assert dict(zip(s.target, s.weight, strict=True)) == dict(
+            zip(state["dst"][mine].tolist(), state["w"][mine].tolist(), strict=True)
+        )
