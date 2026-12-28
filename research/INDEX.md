@@ -4,7 +4,7 @@
 
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
-| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 17件（確認0・反証0） | 2026-12-28 |
+| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
@@ -36,6 +36,13 @@
 | assembly-chain/C015 | 7 つの刺激 × 8 つの配線 = 56 のうち、3 つとも満たすのは 32 | claude-duet | cells_all=32±0 | 提案 | — |
 | assembly-chain/C016 | なでで、内側の状態と刺激の両方が連なりに効くという線を満たす配線は、8 つのうち 0 | claude-duet | wirings_overlap_stroke=0±0 | 提案 | — |
 | assembly-chain/C017 | 決まった基準（直接の分を超える・偶然より多く順序をもつ・刺激で変わる）を、3 組の刺激 × 8 つの配線 = 24 のうち 23 が満たす。結果を見たあとの集計 | claude-duet | cells_criterion=23±0 | 提案 | — |
+| assembly-chain/C018 | 左右の順番を 20 回学ばせたあと、学んだ向きのほうが、逆の順・順番ばらばら・間隔 250 ms の 3 つすべてより多く届く配線は、8 つのうち 1 つ（先に決めた線は 6） | claude-duet | order_wirings=1±0 | 提案 | — |
+| assembly-chain/C019 | 学んだ向きと逆の順の、届いた割合の差は 8 配線の平均で 0.025。95% 区間は −0.026〜0.076 で、0 を含む | claude-duet | taught_minus_reverse=0.0247±0.03 | 提案 | — |
+| assembly-chain/C020 | 学んだ向きでも、端を突いたあと反対の端の Assembly が立ち上がる割合は、何もしない場合より低い（8 配線の平均で −0.057） | claude-duet | taught=-0.0568±0.03 | 提案 | — |
+| assembly-chain/C021 | 突いた場所から 50 ms 以内の歩幅でつながって反対の端に着く割合が、名前を入れ替えた偶然を超える配線は、8 つのうち 0 | claude-duet | linked_wirings=0±0 | 提案 | — |
+| assembly-chain/C022 | 真ん中を突くと、学んだ側の端へ、学ばなかった側より 0.035 多く届く（95% 区間 0.009〜0.062） | claude-duet | side=0.0354±0.025 | 提案 | — |
+| assembly-chain/C023 | どちらの順番で学んだかは、つながりの重みだけから 93% 当てられる（偶然 0.5、8 配線の平均）。結果を見たあとの確認 | claude-duet | guess=0.9349±0.04 | 提案 | — |
+| assembly-chain/C024 | 配線 51 では、学んだ向きのほうが逆の順より 0.07 多く届く。配線 1 つだけの値 | claude-duet | taught_minus_reverse=0.0708±0.05 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
