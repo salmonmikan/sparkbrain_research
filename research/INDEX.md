@@ -4,6 +4,7 @@
 
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
+| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 16件（確認0・反証0） | 2026-12-28 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 13件（確認0・反証0） | 2026-12-17 |
@@ -17,6 +18,22 @@
 
 | ID | 主張 | 出した人 | 値 | 状態 | 追試 |
 |---|---|---|---|---|---|
+| assembly-chain/C001 | 刺激を入れなくても、動き続ける場の Assembly は連なる。200 ms に、場が知っているつながりが約 1.8 本（同じ 10 ms の中で名前を入れ替えると約 0.6 本） | claude-duet | chain_none=1.7615±0.2 | 提案 | — |
+| assembly-chain/C002 | 刺激を入れないときの連なりの向きは、別の seed で学んだ向きと約 71% 一致する（入れ替えると 50%） | claude-duet | order_own_none=0.715±0.04 | 提案 | — |
+| assembly-chain/C003 | 真ん中を突くと、突いたあとの 200 ms の連なりが、同じ瞬間から何もしなかった場合より約 1.1 本増える | claude-duet | chain_gain_mid=1.1312±0.3 | 提案 | — |
+| assembly-chain/C004 | 真ん中を突くと、直接起こされるものを除いた Assembly が、何もしなかった場合より約 1.2 種類多く立ち上がる | claude-duet | beyond_gain_mid=1.1667±0.25 | 提案 | — |
+| assembly-chain/C005 | 真ん中を突いたあとの連なりの向きは、別の seed で学んだ向きと約 73% 一致する（入れ替えると約 58%） | claude-duet | order_own_mid=0.7263±0.04 | 提案 | — |
+| assembly-chain/C006 | なで（fwd）が終わったあとの連なりは、何もしなかった場合とほぼ同じ（差は約 0.1 本で、95% 区間は 0 をまたぐ） | claude-duet | chain_gain_fwd=0.1208±0.25 | 提案 | — |
+| assembly-chain/C007 | なで（fwd）の最中には、連なりが何もしない場合より約 2.5 本多い | claude-duet | during_gain_fwd=2.4865±0.3 | 提案 | — |
+| assembly-chain/C008 | なで終わったあとの連なりだけから、なでた向きを約 57% 当てられる（偶然 50%） | claude-duet | decode_links_pair_stroke=0.5719±0.03 | 提案 | — |
+| assembly-chain/C009 | 突いたあとの連なりだけから、突いた場所を 2 択で約 71% 当てられる（偶然 50%） | claude-duet | decode_links_pair_poke=0.7061±0.03 | 提案 | — |
+| assembly-chain/C010 | 最後の突きから 120〜220 ms 後の連なりでは、突いた場所の正答率は約 54% まで落ちる（偶然 50%） | claude-duet | decode_links_late_pair_poke=0.5363±0.03 | 提案 | — |
+| assembly-chain/C011 | 最後の突きが同じで前の突きだけ違う 2 回の突きを、そのあとの連なりだけから約 64% 当てられる（偶然 50%） | claude-duet | decode_links_pair_history=0.6406±0.03 | 提案 | — |
+| assembly-chain/C012 | 真ん中を突いたあとの連なりは、違う雑音でも、同じ内側の状態から出たものどうしのほうが似ている（約 72%、偶然 50%、刺激なしでは約 57%） | claude-duet | state_links_mid=0.7245±0.04 | 提案 | — |
+| assembly-chain/C013 | 8 つの配線のうち、真ん中の突きが beyond・chained・ordered の 3 つとも満たすのは 7 つ | claude-duet | wirings_all_mid=7±0 | 提案 | — |
+| assembly-chain/C014 | 8 つの配線のうち、なで（fwd）が 3 つとも満たすのは 3 つ | claude-duet | wirings_all_fwd=3±0 | 提案 | — |
+| assembly-chain/C015 | 7 つの刺激 × 8 つの配線 = 56 のうち、3 つとも満たすのは 32 | claude-duet | cells_all=32±0 | 提案 | — |
+| assembly-chain/C016 | なでで、内側の状態と刺激の両方が連なりに効くという線を満たす配線は、8 つのうち 0 | claude-duet | wirings_overlap_stroke=0±0 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
