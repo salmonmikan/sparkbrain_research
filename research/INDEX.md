@@ -11,7 +11,7 @@
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 25件（確認0・反証0） | 2026-12-27 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 38件（確認0・反証0） | 2026-12-28 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -99,6 +99,19 @@
 | use-dependent-forgetting/C023 | 0.1 倍では、C022 の差は約 0.01 で、よく来た刺激とまれな刺激の強さの差が残らない | claude-duet | weight_gap_idle010_freq_180000=0.0118±0.05 | 提案 | — |
 | use-dependent-forgetting/C024 | C019 と同じ設定（ゆっくり忘れる）でも、C022 の差は約 0.01 で残らない | claude-duet | weight_gap_slow4_idle003_freq_180000=0.0051±0.05 | 提案 | — |
 | use-dependent-forgetting/C025 | 0.1 倍では、1 回なでた向きを、3 分後に逆向きになでた応答から当てる正答率は約 0.53 で、ほぼ偶然 | claude-duet | decode_bwd_idle010_n1_180000=0.5252±0.05 | 提案 | — |
+| use-dependent-forgetting/C026 | 4 倍ゆっくり忘れる前の規則（`--learn use --forget 0.25`）では、左右を 18 回と 2 回なでた直後にもう、よく来た側とまれな側のつながりの強さの差は約 0.01（出発点の重みを 1）しかない。差は「あとで消える」のではない | claude-duet | weight_gap_old_i03_t20_freq_0=0.0119±0.05 | 提案 | — |
+| use-dependent-forgetting/C027 | C026 の設定で、最後の刺激のあとの育ちだけを、まれな側のつながりで止めると、3 分後の差が約 0.37 広がる。差がないのは、自分で回る発火がまれな側まで育て直すため | claude-duet | diff_gap_old_i03_t20_stop_rare_minus_old_i03_t20=0.3681±0.1 | 提案 | — |
+| use-dependent-forgetting/C028 | C027 の比べる相手: 育ちを、どちらの側でもないつながりで止めても、差は広がらない（約 0） | claude-duet | diff_gap_old_i03_t20_stop_other_minus_old_i03_t20=-0.0042±0.05 | 提案 | — |
+| use-dependent-forgetting/C029 | 消えにくさを刺激が来ているあいだの使用だけで決める規則（idle_use = 0）に、ほかの設定（0.03 倍、時定数 5 秒）を変えずに入れ替えると、発火は学習なしの約 39% まで落ちる | claude-duet | rate_part_new_i03_t5_freq=0.3948±0.08 | 提案 | — |
+| use-dependent-forgetting/C030 | C029 の規則で、入力がないあいだの学びを 0.01 倍、時定数を 20 秒にすると、3 分後の差は約 0.26 残る | claude-duet | weight_gap_new_i01_t20_freq_180000=0.259±0.08 | 提案 | — |
+| use-dependent-forgetting/C031 | C030 と同じ設定で、発火は学習なしの約 81%（別の seed では 79%） | claude-duet | rate_part_new_i01_t20_freq=0.8082±0.05 | 提案 | — |
+| use-dependent-forgetting/C032 | 前の規則でも、入力がないあいだの学びを 0.01 倍、時定数を 15 秒にすると、3 分後の差は約 0.21 残る。3 分後なら、新しい規則は必須ではない | claude-duet | weight_gap_old_i01_t15_freq_180000=0.2113±0.08 | 提案 | — |
+| use-dependent-forgetting/C033 | 発火をそろえた組（新しい規則の 0.01 倍・30 秒と、前の規則の 0.01 倍・20 秒）で比べると、3 分後の差は新しい規則のほうが約 0.06 大きいだけ | claude-duet | diff_gap_new_i01_t30_minus_old_i01_t20=0.0571±0.04 | 提案 | — |
+| use-dependent-forgetting/C034 | C030 と同じ設定で、1 回だけなでたあとの発火は学習なしの約 53% に落ちる | claude-duet | rate_part_new_i01_t20_n1=0.5296±0.08 | 提案 | — |
+| use-dependent-forgetting/C035 | 10 分後には、新しい規則（C030 の設定）の差は、前の規則（C032 の設定）の差より約 0.16 大きい | claude-duet | diff_gap_new_i01_t20_minus_old_i01_t15_600000=0.1557±0.08 | 提案 | — |
+| use-dependent-forgetting/C036 | 新しい規則（C030 の設定）の差は、10 分後に約 0.33 で、3 分後（約 0.27）より広がる | claude-duet | weight_gap_new_i01_t20_600000=0.3251±0.08 | 提案 | — |
+| use-dependent-forgetting/C037 | 前の規則（C032 の設定）の差は、10 分後に約 0.17 で、3 分後（約 0.21）より縮む | claude-duet | weight_gap_old_i01_t15_600000=0.1695±0.06 | 提案 | — |
+| use-dependent-forgetting/C038 | 新しい規則（C030 の設定）の発火は、5〜10 分では学習なしの約 78% で、少しずつ下がる | claude-duet | rate_part_new_i01_t20_600000=0.7764±0.05 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
