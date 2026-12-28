@@ -50,6 +50,9 @@ class UseRule:
     use_tau_ms: float = math.inf
     idle: float = 1.0
     input_tail_ms: float = 50.0
+    # how much one co-firing counts as use while no input arrives (None: as much as ``idle``).
+    # 0 = only what is used while an input arrives makes a connection hard to forget.
+    idle_use: float | None = None
 
 
 class UsePlasticity:
@@ -92,10 +95,13 @@ class UsePlasticity:
 
     def after_step(self, live: Any, spikes: Any) -> None:
         on = self.gate == "on"
-        much = 1.0 if live.t <= self.busy_until else self.rule.idle
+        r = self.rule
+        busy = live.t <= self.busy_until
+        much = 1.0 if busy else r.idle
+        used = 1.0 if busy else r.idle if r.idle_use is None else r.idle_use
         for t_ms, unit in sorted(spikes):
             if on:
-                self._co_fire(t_ms, unit, much)
+                self._co_fire(t_ms, unit, much, used)
             self.last[unit] = t_ms
         if not on:
             return
@@ -104,7 +110,7 @@ class UsePlasticity:
             self._fade(self.since_ms)
             self.since_ms = 0.0
 
-    def _co_fire(self, t_ms: float, unit: int, much: float) -> None:
+    def _co_fire(self, t_ms: float, unit: int, much: float, used: float) -> None:
         r = self.rule
         rows = self.incoming[unit]
         changed = False
@@ -115,7 +121,7 @@ class UsePlasticity:
                 continue
             w0 = self.w0[i]
             e.weight = min(e.weight + much * r.eta * w0, max(r.cap * w0, e.weight))
-            self.use[i] += much
+            self.use[i] += used
             changed = True
         if changed:
             self._keep_budget(rows, self.budget[unit])
@@ -160,6 +166,7 @@ class UsePlasticity:
 
     def state_dict(self) -> dict[str, Any]:
         rule = {k: (None if v == math.inf else v) for k, v in asdict(self.rule).items()}
+        rule["idle_use"] = self.rule.idle if self.rule.idle_use is None else self.rule.idle_use
         return {
             "rule": rule,
             "gate": self.gate,

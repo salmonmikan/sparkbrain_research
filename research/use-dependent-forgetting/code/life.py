@@ -64,10 +64,27 @@ def place_edges(place: str, gain: float) -> np.ndarray:
     return live.cofired() > 0
 
 
+def side_edges(history: str, gain: float) -> tuple[np.ndarray, np.ndarray]:
+    """Connections of the often poked place and of the rarely poked one, without the shared."""
+    often, rare = place_edges(history, gain), place_edges(OTHER[history], gain)
+    return often & ~rare, rare & ~often
+
+
+def blocked(history: str, block: str, gain: float) -> np.ndarray:
+    often, rare = side_edges(history, gain)
+    if block == "rare":
+        return rare
+    if block != "other":
+        raise ValueError(block)
+    return ~(often | rare)
+
+
 def life(
     seed: int, history: str, make_mech: Any, *, n: int = 1, gain: float = 3.0,
-    checks: tuple[int, ...] = CHECK_MS, topology: int = 41,
+    checks: tuple[int, ...] = CHECK_MS, topology: int = 41, block: str | None = None,
 ) -> dict[str, Any]:  # fmt: skip
+    """``block`` (left/right histories only) stops the growth of the "rare" side's connections,
+    or of all "other" ones (neither side's), once the last input is over. The rest goes on."""
     todo = events(seed, history, n)
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
     live = FastLive(FieldPhysics(exc_gain=gain), noise_seed(seed), make_mech(), total, topology)
@@ -85,6 +102,9 @@ def life(
         peak = max(peak, float(trace[-50:].sum() / live.n / 5.0))
     out["use_train"] = live.cofired() - at0
     out["w_0"] = live.rel()
+    ledger = live.ledger()
+    if block is not None:
+        live.set_idle_growth(~blocked(history, block, gain))
     done, rates = 0, []
     for ms in checks:
         trace = live.run(ms - done)
@@ -100,6 +120,7 @@ def life(
             out[f"center_{ms}"] = live.probe(poke(CENTER), PROBE_MS)
             out[f"bwd_{ms}"] = live.probe(stroke("backward"), PROBE_MS)
     out["rates_hz"] = rates
+    out["ledger"] = live.ledger() - ledger  # grown, faded, handed back since the last input
     out["last_rate_hz"] = float(trace[-1000:].sum() / live.n)
     # reverberation's runaway line: 50 ms averaging >= 0.5 spikes per unit per 10 ms
     out["peak_rate"] = peak
