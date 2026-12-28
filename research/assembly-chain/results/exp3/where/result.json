@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "assembly-chain",
  "agent": "claude-duet",
- "commit": "4f8be48",
+ "commit": "4964b46",
  "metrics": {
   "wirings": 16,
   "taught_start": 0.8163,
@@ -17,7 +17,7 @@
   "quiet_middle": 0.093,
   "quiet_end": 0.0944
  },
- "created": "2026-12-28T20:52:23+09:00",
+ "created": "2026-12-28T20:57:33+09:00",
  "command": "python research/assembly-chain/code/relay_where.py --out research/assembly-chain/results/exp3/where",
  "seeds": [
   1100,
