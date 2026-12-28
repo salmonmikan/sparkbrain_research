@@ -209,11 +209,20 @@ def share(d: np.ndarray, part: np.ndarray, unit: np.ndarray) -> float:
     return float(top / low) if low > 1e-9 else float("nan")
 
 
+def split(same: float, other: float, k: int) -> tuple[float, float]:
+    """Covariance between two lives of the same world and of different worlds -> the part all
+    worlds share, and the part of the differences between these ``k`` worlds. The differences
+    add up to 0 over the worlds, so they pull ``other`` down by their part / (k - 1)."""
+    world = (same - other) * (k - 1) / k
+    return float(same - world), float(world)
+
+
 def causes(x: np.ndarray) -> tuple[float, float, float]:
     """x: lives x worlds x units x roles. Parts of the spread of a role over the units of one
-    life: same in every life and world (the starting wiring), same in every life of that world
-    only (experience), and the rest (luck). From covariances between different lives, so luck
-    is not counted twice. Mean over the roles."""
+    life: the mean of the worlds (the starting wiring, and what both worlds share), how this
+    world differs from that mean in every life (experience), and the rest (luck). From
+    covariances between different lives, so luck is not counted twice. Mean over the roles.
+    ``split`` turns the two covariances into the two parts."""
     x = x - x.mean(axis=2, keepdims=True)
     n, k = len(x), x.shape[1]
     total = (x**2).mean(axis=(0, 1, 2))
@@ -224,12 +233,12 @@ def causes(x: np.ndarray) -> tuple[float, float, float]:
         other += ((s[p] * s[q] - (x[:, p] * x[:, q]).sum(0)) / (n * (n - 1))).mean(0)
     other /= k * (k - 1)
     ok = total > 1e-9
-    wiring, world = (other[ok] / total[ok]).mean(), ((same - other)[ok] / total[ok]).mean()
-    return float(wiring), float(world), float(1 - wiring - world)
+    wiring, world = split((same[ok] / total[ok]).mean(), (other[ok] / total[ok]).mean(), k)
+    return wiring, world, 1 - wiring - world
 
 
 def causes_two_labs(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float, float]:
-    """As ``causes``, with the same lives read in two labs: wiring, experience, what this life
+    """As ``causes``, with the same lives read in two labs: shared, experience, what this life
     alone brought (both labs see it), and the shakiness of one reading."""
     x, y = (v - v.mean(axis=2, keepdims=True) for v in (x, y))
     n, k = x.shape[:2]
@@ -241,7 +250,7 @@ def causes_two_labs(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float, 
             for at in (~life & ~world, ~life & world, life & world)]  # fmt: skip
     ok = total > 1e-9
     a, b, e = ((v[ok] / total[ok]).mean() for v in mean)
-    return float(a), float(b - a), float(e - b), float(1 - e)
+    return (*split(b, a, k), float(e - b), float(1 - e))
 
 
 def without_answer(d: np.ndarray) -> np.ndarray:
@@ -431,6 +440,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", default=list(range(71_000, 71_008)))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--recount", action="store_true", help="new numbers from the old raw file")
     args = ap.parse_args()
     raw = args.out / "raw.npz"
     if args.check:
@@ -439,6 +449,14 @@ def main() -> None:
         bad = [k for k in m if not np.isclose(m[k], old[k], atol=1e-6, equal_nan=True)]
         print(f"{len(m)} numbers, {len(bad)} differ", bad[:5])
         raise SystemExit(bool(bad))
+    if args.recount:
+        path = args.out / "result.json"
+        result = json.loads(path.read_text())
+        values, m = numbers(*load(raw))
+        result |= {"metrics": m, "per_wiring": {str(t): v for t, v in values.items()},
+                   "recounted": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")}  # fmt: skip
+        path.write_text(json.dumps(result, indent=1) + "\n")
+        return
     start = time.time()
     args.out.mkdir(parents=True, exist_ok=True)
     save(raw, *experiment(args.wirings, args.seeds, args.workers))
