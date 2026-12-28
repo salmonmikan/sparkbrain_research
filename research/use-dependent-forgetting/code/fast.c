@@ -27,6 +27,9 @@ typedef struct {
     double eta, window, cap, tau, hold, use_tau, idle, tail, since_fade;
     double busy_until;        /* an input is being given, or was within the last tail ms */
     double *use, *budget, *last;
+    double idle_use;          /* what one co-firing counts as use while no input arrives */
+    double *grow;             /* growth of each connection while no input arrives, x this */
+    double *grown, *faded, *given; /* ledger: weight gained, faded, handed back to the budget */
     double *cofire;           /* outside observer's co-firing count (never fades) */
     /* noise: kicks sorted by ms */
     int *nk_ptr, *nk_unit; double *nk_t; int nk_ms; double nk_cur;
@@ -87,7 +90,9 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->spcap = 1 << 12; s->sp = malloc(sizeof(Spike) * s->spcap);
     s->kind = kind; s->gate = gate; s->open_until = -1.0;
     s->eta = rule[0]; s->window = rule[1]; s->cap = rule[2]; s->tau = rule[3]; s->hold = rule[4];
-    s->use_tau = rule[5]; s->idle = rule[6]; s->tail = rule[7]; s->busy_until = -1.0;
+    s->use_tau = rule[5]; s->idle = rule[6]; s->tail = rule[7]; s->idle_use = rule[8]; s->busy_until = -1.0;
+    s->grow = malloc(8 * m); for (int e = 0; e < m; e++) s->grow[e] = 1.0;
+    s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
     s->use = calloc(m, 8); s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
     for (int u = 0; u < n; u++) {
         s->last[u] = -INFINITY;
@@ -104,7 +109,7 @@ Sim *sim_clone(const Sim *o) {
     D(pot, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n); D(hcount, 8*n);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
-    D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
+    D(grow, 8*m); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
     s->q = malloc(sizeof(Ev) * o->qcap); memcpy(s->q, o->q, sizeof(Ev) * o->qn);
@@ -115,10 +120,15 @@ void sim_free(Sim *s) {
     free(s->pot); free(s->base); free(s->adapt); free(s->refr); free(s->upd); free(s->hcount);
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
     free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->use);
+    free(s->grow); free(s->grown); free(s->faded); free(s->given);
     free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
 }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
+void sim_grow(Sim *s, const double *grow) { memcpy(s->grow, grow, 8 * s->m); }
+void sim_ledger(const Sim *s, double *grown, double *faded, double *given) {
+    memcpy(grown, s->grown, 8 * s->m); memcpy(faded, s->faded, 8 * s->m); memcpy(given, s->given, 8 * s->m);
+}
 void sim_tau(Sim *s, double tau) { s->tau = tau; }
 void sim_inject(Sim *s, int k, const double *off, const int *unit, const double *cur) {
     double span = 0;
@@ -183,14 +193,17 @@ static void learn_cofire(Sim *s, double t, int u) {
     double f = s->budget[u] / cget(tot);
     for (int j = a; j < b; j++) s->w[s->in_idx[j]] *= f;
 }
-static void learn_use(Sim *s, double t, int u, double much) {
+static void learn_use(Sim *s, double t, int u, int busy) {
+    double used = busy ? 1.0 : s->idle_use;
     int changed = 0, a = s->in_ptr[u], b = s->in_ptr[u + 1];
     for (int j = a; j < b; j++) {
         int e = s->in_idx[j]; double l = s->last[s->src[e]];
         if (!(t - s->window <= l && l < t)) continue;
+        double much = busy ? 1.0 : s->idle * s->grow[e], was = s->w[e];
         double x = s->w[e] + much * s->eta * s->w0[e], c = s->cap * s->w0[e];
         if (s->w[e] > c) c = s->w[e];
-        s->w[e] = x < c ? x : c; s->use[e] += much; changed = 1;
+        s->w[e] = x < c ? x : c; s->use[e] += used; changed = 1;
+        s->grown[e] += s->w[e] - was;
     }
     if (!changed) return;
     double tot = 0;
@@ -204,7 +217,7 @@ static void learn_use(Sim *s, double t, int u, double much) {
             int e = s->in_idx[j];
             double part = s->w[e] / (1.0 + s->hold * s->use[e]), give = over * part / share;
             if (s->w[e] < give) give = s->w[e];
-            s->w[e] -= give; left -= give;
+            s->w[e] -= give; left -= give; s->given[e] += give;
         }
         over = left;
     }
@@ -252,15 +265,16 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
                 if (t - 20.0 <= l && l < t) s->cofire[e] += 1.0;
             }
             if (learn && s->kind == 1) learn_cofire(s, t, u);
-            if (learn && s->kind == 2) learn_use(s, t, u, s->t <= s->busy_until ? 1.0 : s->idle);
+            if (learn && s->kind == 2) learn_use(s, t, u, s->t <= s->busy_until);
             s->last[u] = t;
         }
         if (s->kind == 2 && s->gate == 1) {
             s->since_fade += 1.0;
             if (s->since_fade >= 50.0) {
                 for (int j = 0; j < s->in_ptr[s->n]; j++) {
-                    int e = s->in_idx[j];
+                    int e = s->in_idx[j]; double was = s->w[e];
                     if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade / (s->tau * (1.0 + s->hold * s->use[e])));
+                    s->faded[e] += was - s->w[e];
                     if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_tau);
                 }
                 s->since_fade = 0;

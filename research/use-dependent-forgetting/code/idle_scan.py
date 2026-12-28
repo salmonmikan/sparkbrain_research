@@ -155,11 +155,14 @@ def metrics_from(cells: dict[str, Any]) -> dict[str, float]:
                     m[f"{k}_{tag}_{ms}{sfx}"] = c[f"{k}_{ms}"]
         for k in ("rate_hz", "rate_part", "rate_part_min", "lives_below_line", "peak_rate"):
             m[f"{k}_{tag}{sfx}"] = c[k]
-        m[f"both_{c['arm']}{sfx}"] = float(both_stay(cells, c["topology"], c["arm"])["both"])
+        if f"t{c['topology']}|{c['arm']}|n1" in cells:
+            m[f"both_{c['arm']}{sfx}"] = float(both_stay(cells, c["topology"], c["arm"])["both"])
     return {k: round(float(v), 4) for k, v in sorted(m.items()) if math.isfinite(v)}
 
 
-def write_raw(out: Path, runs: dict[Key, dict[str, Any]]) -> list[Path]:
+def write_raw(
+    out: Path, runs: dict[Key, dict[str, Any]], names: tuple[str, ...] = WIRING
+) -> list[Path]:
     """One line per life, and the wiring in an npz (each check as the change in steps since
     the one before, uint8, wrapping; ``load_raw`` undoes it)."""
     order = sorted(runs)
@@ -167,11 +170,11 @@ def write_raw(out: Path, runs: dict[Key, dict[str, Any]]) -> list[Path]:
         for key in order:
             row: dict[str, Any] = dict(zip(("topology", "arm", "kind"), key, strict=False))
             for k, v in runs[key].items():
-                if k not in WIRING:
+                if k not in names:
                     row[k] = v.tolist() if isinstance(v, np.ndarray) else v
             f.write((json.dumps(row) + "\n").encode())
     packed, last = {}, np.uint8(0)
-    for k in WIRING:
+    for k in names:
         # topologies differ in the number of connections: laid end to end
         steps = np.concatenate([runs[key][k] for key in order])
         packed[k], last = steps - last, steps
@@ -180,11 +183,11 @@ def write_raw(out: Path, runs: dict[Key, dict[str, Any]]) -> list[Path]:
     return [out / "raw_rows.jsonl.gz", out / "raw_wiring.npz"]
 
 
-def load_raw(out: Path) -> dict[Key, dict[str, Any]]:
+def load_raw(out: Path, names: tuple[str, ...] = WIRING) -> dict[Key, dict[str, Any]]:
     z = np.load(out / "raw_wiring.npz")
     cuts = np.cumsum(z["length"])[:-1]
     wiring, steps = {}, np.uint8(0)
-    for k in WIRING:
+    for k in names:
         steps = steps + z[k]
         wiring[k] = np.split(steps, cuts)
     runs = {}

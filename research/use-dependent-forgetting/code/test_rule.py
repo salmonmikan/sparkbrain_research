@@ -29,6 +29,7 @@ MECHS = {
     "cofire-input": lambda: CoFiringPlasticity(gate="input"),
     "use": lambda: UsePlasticity(UseRule(tau_ms=3000.0, use_tau_ms=8000.0)),
     "use-idle": lambda: UsePlasticity(UseRule(idle=0.1)),
+    "input-use": lambda: UsePlasticity(UseRule(idle=0.1, idle_use=0.0)),
     "flat": lambda: UsePlasticity(UseRule(hold=0.0)),
 }
 
@@ -114,3 +115,35 @@ def test_snapshot_round_trip() -> None:
     b.run(300)
     assert a.field.state_hash() == b.field.state_hash()
     assert a.mechanisms[0].use == b.mechanisms[0].use
+
+
+def test_only_use_during_input_counts_when_idle_use_is_zero() -> None:
+    rule = UseRule(idle=0.1, idle_use=0.0)
+    fast = FastLive(FieldPhysics(), 77, UsePlasticity(rule), 4000)
+    fast.run(1000)
+    assert fast.cofired().sum() > 0 and fast._get()[1].sum() == 0  # it fired, nothing counted
+    fast.inject(stroke("forward"))
+    fast.run(400)
+    use = fast._get()[1]
+    assert use.sum() > 0
+    fast.run(2000)
+    assert np.array_equal(use, fast._get()[1])
+
+
+def test_the_ledger_adds_up_to_the_weight() -> None:
+    fast = FastLive(FieldPhysics(), 77, UsePlasticity(UseRule(idle=0.1)), 3000)
+    fast.inject(stroke("forward"))
+    fast.run(3000)
+    grown, faded, given = fast.ledger()
+    np.testing.assert_allclose(1 + grown - faded - given, fast.rel(), atol=1e-9)
+    assert min(grown.sum(), faded.sum(), given.sum()) > 0
+
+
+def test_growth_while_idle_can_be_blocked_for_chosen_connections() -> None:
+    fast = FastLive(FieldPhysics(), 77, UsePlasticity(UseRule(idle=0.1)), 2000)
+    block = np.zeros(len(fast.w0))
+    block[::2] = 1.0
+    fast.set_idle_growth(block)
+    fast.run(2000)
+    grown = fast.ledger()[0]
+    assert grown[1::2].sum() == 0 and grown[::2].sum() > 0
