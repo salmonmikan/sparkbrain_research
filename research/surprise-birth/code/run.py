@@ -125,9 +125,9 @@ def seconds(per_100ms: list[int]) -> list[float]:
     return np.round(np.array(per_100ms[:n]).reshape(-1, 10).sum(1) / SPLIT, 2).tolist()
 
 
-def matched(seed: int, model: dict[str, Any], how: str) -> Birth:
+def matched(seed: int, model: dict[str, Any], how: str, draw: int = 0) -> Birth:
     """As many births as ``model`` had in each phase, at touches (or moments) drawn blindly."""
-    rng = np.random.default_rng([seed, 7])
+    rng = np.random.default_rng([seed, 7, draw] if draw else [seed, 7])
     touches, cut = model["touches"], model["phase_a"]
     at: list[int] = []
     for lo, hi in ((0, cut), (cut, len(touches))):
@@ -140,19 +140,41 @@ def matched(seed: int, model: dict[str, Any], how: str) -> Birth:
     return replace(B, when=how, at=tuple(sorted(at)))
 
 
+def born_in(row: dict[str, Any]) -> tuple[int, int]:
+    """Births at touches in each phase."""
+    born = [e[2] for e in row["touches"]]
+    return sum(born[: row["phase_a"]]), sum(born[row["phase_a"] :])
+
+
+def as_many(
+    seed: int, model: dict[str, Any], birth: Birth, rule: UseRule | None, topology: int
+) -> dict[str, Any]:
+    """A life with births at touches drawn blindly, and as many of them in each phase as
+    ``model`` had. A drawn touch can fail to give birth (too few places fired just before
+    it); then the whole draw is made again."""
+    for k in range(200):
+        at = matched(seed, model, "picked", k).at
+        row = live(seed, replace(birth, at=at), rule, topology)
+        if born_in(row) == born_in(model):
+            return {**row, "draws": k + 1}
+    raise RuntimeError(f"no draw with as many births: seed {seed}")
+
+
 def job(args: tuple[int, tuple[str, ...], str, int]) -> list[dict[str, Any]]:
     """The arms of one seed: the same stimuli, noise and wiring."""
     seed, arms, rule, topology = args
     model, rows = None, []
     past: dict[str, dict[str, Any]] = {}
     for arm in arms:
-        if arm in MATCHED:
+        if arm == "picked":
+            assert model is not None, "surprise must come first"
+            row = as_many(seed, model, replace(B, when="picked"), RULES[rule], topology)
+        elif arm == "moment":
             assert model is not None, "surprise must come first"
             row = live(seed, matched(seed, model, arm), RULES[rule], topology)
         elif arm in AFTER:
             like, birth = AFTER[arm]
-            at = matched(seed, past[like], "picked").at
-            row = live(seed, replace(birth, at=at), RULES[rule], topology)
+            row = as_many(seed, past[like], birth, RULES[rule], topology)
         elif arm == "off":
             row = live(seed, ARMS["never"], None, topology)
         else:

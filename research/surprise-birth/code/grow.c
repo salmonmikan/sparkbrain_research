@@ -180,6 +180,7 @@ int sim_birth(Sim *s, double threshold, int homeo, int apart, int ki, const int 
     }
     return u;
 }
+static int by_heap(const void *a, const void *b) { return lt(a, b) ? -1 : lt(b, a); }
 void sim_death(Sim *s, int u) {
     for (int e = s->m0; e < s->m; e++) {
         if (s->src[e] < 0 || (s->src[e] != u && s->dst[e] != u)) continue;
@@ -187,6 +188,11 @@ void sim_death(Sim *s, int u) {
         s->src[e] = -1; s->w[e] = 0;
     }
     s->alive[u] = 0;
+    /* what was on its way to u is lost: the slot can belong to another unit by then */
+    int k = 0;
+    for (int i = 0; i < s->qn; i++) if (s->q[i].target != u) s->q[k++] = s->q[i];
+    s->qn = k;
+    qsort(s->q, k, sizeof(Ev), by_heap); /* sorted is a heap */
 }
 
 static int by_target(const void *a, const void *b) {

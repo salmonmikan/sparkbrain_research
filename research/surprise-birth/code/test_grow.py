@@ -107,3 +107,26 @@ def test_a_unit_whose_announcement_never_comes_true_goes() -> None:
     assert len(life.at) == 1
     life.run(75_000)
     assert not life.at and life.sparks[0].died
+
+
+def test_what_was_on_its_way_to_a_dead_unit_does_not_reach_the_next_one_in_its_place() -> None:
+    from sparkbrain.runtime import FieldPhysics
+
+    g = Growing(1, 2000, None, FieldPhysics(noise_rate_hz=0.0, exc_gain=0.0, inhibition=0.0))
+    row = g.receptors
+    unit = g.birth((row[:3], [0.41] * 3, [20.0] * 3), ([row[9]], [1.2], [20.0]),
+                   threshold=0.8, homeo=False, apart=True)  # fmt: skip
+    g.inject(poke((0, 1, 2)))
+    g.run(2)
+    g.death(unit)
+    again = g.birth(([row[5]], [0.1], [3.0]), ([row[9]], [1.2], [20.0]),
+                    threshold=0.8, homeo=False, apart=True)  # fmt: skip
+    assert again == unit
+    assert unit not in g.run(60)[1]
+
+
+def test_a_blind_draw_gives_as_many_births_in_each_phase() -> None:
+    from run import born_in, job
+
+    rows = {r["arm"]: r for r in job((1000, ("surprise", "picked"), "slow", 41))}
+    assert born_in(rows["picked"]) == born_in(rows["surprise"])
