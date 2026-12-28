@@ -10,7 +10,7 @@
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
-| [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | 実験中 | 主張なし | なし | 2026-12-29 |
+| [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
@@ -96,6 +96,19 @@
 | reverberation/C004 | ゲイン 3.0・抑制 4 でノイズを抜くと、発火が続く時間の中央値は約 790 ms に伸びる（ノイズありの 210 ms より長い） | claude-duet | lifetime_ms_g30_inh4_no_noise=790±300 | 提案 | — |
 | reverberation/C005 | ゲイン 3.5・抑制 4 では、刺激が直接届く範囲の外で、300 ms のうちに約 84 個（全 112 個中）が余分に発火する | claude-duet | extra_outside_units_g35_inh4=84.25±20 | 提案 | — |
 | reverberation/C006 | 前の刺激が前向きのなでか後ろ向きのなでかを、次の刺激（後ろ向きのなで）への応答から seed をまたいで当てる正答率は、全設定の平均で約 0.46 で、偶然（0.5）を上回らない（刺激なしの履歴はこの指標に入っていない） | claude-duet | history_decode_pair_accuracy_mean=0.4635±0.08 | 提案 | — |
+| rule-reversal/C001 | 規則が青から緑に変わって 10 分たっても、別の Spark が生まれる場では、古い続き（青）を約 94% 当てられる（もう 1 組の 24 配線では 82%） | claude-duet | old_2_160__own=0.9375±0.15 | 提案 | — |
+| rule-reversal/C002 | 同じ時点で、新しい続き（緑）も約 85% 当てられる | claude-duet | new_2_160__own=0.8542±0.12 | 提案 | — |
+| rule-reversal/C003 | 規則が青に戻って 10 分たった時点で、青を約 94% 当てられる | claude-duet | old_3_160__own=0.9375±0.12 | 提案 | — |
+| rule-reversal/C004 | 同じ時点で、10 分来ていない緑も約 84% 当てられる。古い記憶と新しい記憶の両方が残る | claude-duet | new_3_160__own=0.8403±0.12 | 提案 | — |
+| rule-reversal/C005 | 2 期の終わりの青は、1 つの Spark のつながりを移していく場合より約 32 ポイント高い（移す側が忘れるのは、ほとんど作りの上で決まっている） | claude-duet | old_2_160__own-overwrite=0.3194±0.15 | 提案 | — |
+| rule-reversal/C006 | 3 期の終わりの緑も、つながりを移していく場合より約 44 ポイント高い | claude-duet | new_3_160__own-overwrite=0.4444±0.15 | 提案 | — |
+| rule-reversal/C007 | 今ある Spark に新しいつながりを足すだけでも、3 期の終わりの緑を約 88% 当てられる。新しい Spark が生まれることは必須ではない | claude-duet | new_3_160__add=0.875±0.12 | 提案 | — |
+| rule-reversal/C008 | 青に戻って 10 分たっても、合図の約 31% では来なくなった緑のほうが強く出る（もう 1 組は 42%。偶然 50%） | claude-duet | newfirst_3_160__own=0.3125±0.15 | 提案 | — |
+| rule-reversal/C009 | 緑に変わって 10 分たっても、緑のほうが強く出るとは言えない（緑が強い割合 0.40、もう 1 組は 0.58。偶然 0.5） | claude-duet | newfirst_2_160__own=0.3958±0.2 | 提案 | — |
+| rule-reversal/C010 | 外れた Spark を弱めると、2 期の終わりに緑のほうが強く出る（緑が強い割合 0.67、もう 1 組は 0.85） | claude-duet | newfirst_2_160__doubt=0.6667±0.2 | 提案 | — |
+| rule-reversal/C011 | その代わり、青に戻ったあとの緑は約 56% まで薄れる（弱めない場合は 84%） | claude-duet | new_3_160__doubt=0.5625±0.15 | 提案 | — |
+| rule-reversal/C012 | 30 秒しか経験していない青は、そのあと何も来なくても 10 分で約 54%（偶然 50%）まで薄れる | claude-duet | old_2_160__gone=0.5417±0.15 | 提案 | — |
+| rule-reversal/C013 | 規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線） | claude-duet | alive_16_8__own=6±1 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
