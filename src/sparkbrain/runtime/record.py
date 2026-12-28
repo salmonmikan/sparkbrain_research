@@ -23,7 +23,6 @@ from pathlib import Path
 from typing import Any
 
 from .. import __version__
-
 from .live import FieldPhysics, LiveField, stroke
 from .use import UsePlasticity, UseRule
 from .view import Tape, page
