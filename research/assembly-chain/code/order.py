@@ -287,7 +287,9 @@ def record(out: Path, summary: dict[str, Any], extra: dict[str, Any]) -> None:
     metrics = {
         k: v[0] if isinstance(v, list) else v
         for k, v in summary.items()
-        if isinstance(v, list | int | float) and not k.startswith("when_")
+        if isinstance(v, list | int | float)
+        and not isinstance(v, bool)
+        and not k.startswith("when_")
     }
     result = {
         "schema": "sparkbrain-result/1",
