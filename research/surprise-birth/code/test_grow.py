@@ -130,3 +130,40 @@ def test_a_blind_draw_gives_as_many_births_in_each_phase() -> None:
 
     rows = {r["arm"]: r for r in job((1000, ("surprise", "picked"), "slow", 41))}
     assert born_in(rows["picked"]) == born_in(rows["surprise"])
+
+
+def test_a_unit_that_needs_all_its_inputs_together_stays_silent_on_two_or_apart() -> None:
+    from sparkbrain.runtime import FieldPhysics
+
+    g = Growing(1, 3000, None, FieldPhysics(noise_rate_hz=0.0, exc_gain=0.0, inhibition=0.0))
+    row = g.receptors
+    each = 1.4 * 0.8 / 3
+    unit = g.birth((row[:3], [each] * 3, [3.0] * 3), ([row[9]], [1.2], [20.0]),
+                   threshold=0.8, homeo=False, apart=True, fade=4.0)  # fmt: skip
+    g.inject(poke((0, 1, 2)))
+    assert unit in g.run(500)[1]
+    g.inject(poke((0, 1)))
+    assert unit not in g.run(500)[1]
+    g.inject([(0, 0, 1.2), (6, 1, 1.2), (12, 2, 1.2)])
+    assert unit not in g.run(500)[1]
+
+
+def test_what_counts_as_the_same_pair() -> None:
+    from dataclasses import replace
+
+    own, most = Life(3, replace(Birth(), same="all"), None, 10), Life(3, Birth(), None, 10)
+    three = np.array([1, 2, 3])
+    assert most.shares(three, [1, 2, 4]) and not own.shares(three, [1, 2, 4])
+    assert own.shares(three, [1, 2, 3]) and own.shares(three, [1, 2])  # one did not fire
+
+
+def test_a_blind_half_hour_has_as_many_births_in_every_five_minutes() -> None:
+    from exp2 import ARMS, BLOCK_MS, blind
+    from long import through
+    from run import RULE
+
+    model, *_ = through(2, ARMS["own"], RULE, minutes=6)
+    other, *_ = through(2, blind(2, model), RULE, minutes=6)
+    assert len(model.sparks) == len(other.sparks) > 5
+    a, b = (np.bincount([s.t // BLOCK_MS for s in x.sparks], minlength=2) for x in (model, other))
+    assert np.abs(a - b).max() <= 1  # a pick at the very end can be made up in the next five

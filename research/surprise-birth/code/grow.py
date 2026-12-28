@@ -152,17 +152,24 @@ class Growing:
         threshold: float,
         homeo: bool,
         apart: bool,
+        fade: float = 18.0,
     ) -> int:
         """A new unit. inp / out are (units, weights, delays). Negative if there is no room."""
         return int(
             self.lib.sim_birth(
-                self.ptr, ct.c_double(threshold), int(homeo), int(apart), len(inp[0]), _i(inp[0]),
-                _d(inp[1]), _d(inp[2]), len(out[0]), _i(out[0]), _d(out[1]), _d(out[2]),
+                self.ptr, ct.c_double(threshold), ct.c_double(fade), int(homeo), int(apart),
+                len(inp[0]), _i(inp[0]), _d(inp[1]), _d(inp[2]),
+                len(out[0]), _i(out[0]), _d(out[1]), _d(out[2]),
             )
         )  # fmt: skip
 
     def hit(self, unit: int, targets: Any) -> None:
         self.lib.sim_hit(self.ptr, unit, len(targets), _i(targets))
+
+    def retune(self, unit: int, threshold: float, fade: float, much: float) -> None:
+        """The unit fires on other terms from now on (``much``: its links in, times this)."""
+        args = (ct.c_double(threshold), ct.c_double(fade), ct.c_double(much))
+        self.lib.sim_retune(self.ptr, unit, *args)
 
     def keep_by_hits(self, on: bool) -> None:
         self.lib.sim_by_hit(self.ptr, int(on))
