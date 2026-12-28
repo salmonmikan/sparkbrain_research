@@ -1,0 +1,511 @@
+[
+ {
+  "seed": 1000,
+  "arm": "surprise",
+  "own": 1.9351851851851851,
+  "other": 1.5972222222222225,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   4.914634146341464,
+   4.844380403458214,
+   3.8621794871794872
+  ],
+  "late_surprise": [
+   0.1,
+   0.10666666666666667,
+   0.1
+  ],
+  "new_alive": 16,
+  "new_alive_unseen_5min": 15
+ },
+ {
+  "seed": 1000,
+  "arm": "never",
+  "own": 0.3703703703703704,
+  "other": 0.4907407407407407,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1001,
+  "arm": "surprise",
+  "own": 1.5740740740740742,
+  "other": 1.5648148148148149,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   2.9559748427672954,
+   4.921450151057402,
+   5.117647058823529
+  ],
+  "late_surprise": [
+   0.16666666666666669,
+   0.12666666666666668,
+   0.0
+  ],
+  "new_alive": 14,
+  "new_alive_unseen_5min": 10
+ },
+ {
+  "seed": 1001,
+  "arm": "never",
+  "own": 0.8611111111111112,
+  "other": 0.7453703703703702,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1002,
+  "arm": "surprise",
+  "own": 1.0185185185185184,
+  "other": 0.7268518518518517,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   3.7551622418879056,
+   7.1080246913580245,
+   3.349514563106796
+  ],
+  "late_surprise": [
+   0.22,
+   0.14666666666666667,
+   0.12
+  ],
+  "new_alive": 11,
+  "new_alive_unseen_5min": 10
+ },
+ {
+  "seed": 1002,
+  "arm": "never",
+  "own": 0.3148148148148148,
+  "other": 0.18055555555555555,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1003,
+  "arm": "surprise",
+  "own": 1.7314814814814816,
+  "other": 1.8101851851851853,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   6.752906976744186,
+   4.286567164179105,
+   4.13946587537092
+  ],
+  "late_surprise": [
+   0.1,
+   0.10666666666666667,
+   0.12
+  ],
+  "new_alive": 14,
+  "new_alive_unseen_5min": 11
+ },
+ {
+  "seed": 1003,
+  "arm": "never",
+  "own": 1.0925925925925926,
+  "other": 0.9120370370370371,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1004,
+  "arm": "surprise",
+  "own": 1.2685185185185184,
+  "other": 1.2268518518518519,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   4.1909090909090905,
+   2.721362229102167,
+   5.734072022160665
+  ],
+  "late_surprise": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "new_alive": 12,
+  "new_alive_unseen_5min": 9
+ },
+ {
+  "seed": 1004,
+  "arm": "never",
+  "own": 1.5185185185185188,
+  "other": 1.5462962962962965,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1005,
+  "arm": "surprise",
+  "own": 1.8703703703703705,
+  "other": 1.7453703703703702,
+  "alive": [
+   2,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   11.063091482649842,
+   11.056782334384858,
+   9.577844311377245,
+   6.458715596330276
+  ],
+  "late_surprise": [
+   0.12666666666666668,
+   0.19333333333333336,
+   0.22
+  ],
+  "new_alive": 18,
+  "new_alive_unseen_5min": 15
+ },
+ {
+  "seed": 1005,
+  "arm": "never",
+  "own": 0.5833333333333334,
+  "other": 0.49537037037037024,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1006,
+  "arm": "surprise",
+  "own": 1.6944444444444444,
+  "other": 1.6388888888888886,
+  "alive": [
+   2,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   5.755287009063444,
+   2.495468277945619,
+   0.8774193548387097,
+   4.401294498381877
+  ],
+  "late_surprise": [
+   0.12,
+   0.12,
+   0.2
+  ],
+  "new_alive": 16,
+  "new_alive_unseen_5min": 12
+ },
+ {
+  "seed": 1006,
+  "arm": "never",
+  "own": 0.7777777777777778,
+  "other": 0.9166666666666666,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1007,
+  "arm": "surprise",
+  "own": 1.5740740740740742,
+  "other": 1.6157407407407405,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   9.763754045307444,
+   10.441791044776119,
+   5.202857142857143
+  ],
+  "late_surprise": [
+   0.08666666666666668,
+   0.13333333333333333,
+   0.08
+  ],
+  "new_alive": 18,
+  "new_alive_unseen_5min": 15
+ },
+ {
+  "seed": 1007,
+  "arm": "never",
+  "own": 0.5925925925925926,
+  "other": 0.36111111111111116,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1008,
+  "arm": "surprise",
+  "own": 1.9259259259259263,
+  "other": 1.7407407407407411,
+  "alive": [
+   1,
+   1,
+   3
+  ],
+  "fires_per_coming": [
+   10.553191489361701,
+   5.4733727810650885,
+   3.029850746268657,
+   2.235820895522388,
+   1.5731343283582089
+  ],
+  "late_surprise": [
+   0.17333333333333337,
+   0.12666666666666668,
+   0.1
+  ],
+  "new_alive": 12,
+  "new_alive_unseen_5min": 10
+ },
+ {
+  "seed": 1008,
+  "arm": "never",
+  "own": 0.6388888888888888,
+  "other": 0.6157407407407408,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1009,
+  "arm": "surprise",
+  "own": 1.462962962962963,
+  "other": 1.6064814814814816,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   3.459940652818991,
+   6.228668941979522,
+   4.676630434782608
+  ],
+  "late_surprise": [
+   0.06,
+   0.14666666666666667,
+   0.14
+  ],
+  "new_alive": 13,
+  "new_alive_unseen_5min": 10
+ },
+ {
+  "seed": 1009,
+  "arm": "never",
+  "own": 0.7407407407407408,
+  "other": 0.6944444444444445,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1010,
+  "arm": "surprise",
+  "own": 1.175925925925926,
+  "other": 0.8796296296296294,
+  "alive": [
+   1,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   5.625377643504532,
+   6.037151702786378,
+   7.258566978193146
+  ],
+  "late_surprise": [
+   0.05333333333333334,
+   0.10666666666666667,
+   0.14
+  ],
+  "new_alive": 13,
+  "new_alive_unseen_5min": 9
+ },
+ {
+  "seed": 1010,
+  "arm": "never",
+  "own": 1.0462962962962965,
+  "other": 0.9259259259259262,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ },
+ {
+  "seed": 1011,
+  "arm": "surprise",
+  "own": 2.0648148148148144,
+  "other": 2.0416666666666665,
+  "alive": [
+   2,
+   1,
+   1
+  ],
+  "fires_per_coming": [
+   10.16822429906542,
+   6.850467289719626,
+   10.061162079510703,
+   5.476190476190476
+  ],
+  "late_surprise": [
+   0.08,
+   0.17333333333333337,
+   0.10666666666666667
+  ],
+  "new_alive": 11,
+  "new_alive_unseen_5min": 9
+ },
+ {
+  "seed": 1011,
+  "arm": "never",
+  "own": 0.3055555555555556,
+  "other": 0.5648148148148148,
+  "alive": [
+   0,
+   0,
+   0
+  ],
+  "fires_per_coming": [],
+  "late_surprise": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new_alive": 0,
+  "new_alive_unseen_5min": 0
+ }
+]
