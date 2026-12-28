@@ -42,5 +42,5 @@ def test_relayed_needs_the_middle_between_the_ends():
 
 def test_a_life_repeats():
     owner = np.arange(128) % 12
-    a, b = (relay.life((1, "shuffled", 41, owner)) for _ in range(2))
-    assert (a[0] == b[0]).all() and a[1] == b[1]
+    a, b = (relay.life((1, "shuffled", 41, owner, order.exp1.PHYSICS)) for _ in range(2))
+    assert (a[0] == b[0]).all() and a[1] == b[1] and (a[2] == b[2]).all()

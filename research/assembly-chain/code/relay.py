@@ -48,26 +48,36 @@ def cycles(arm: str, seed: int) -> list[list[tuple[float, int, float]]]:
     return out
 
 
-def life(args: tuple[int, str, int, np.ndarray]) -> tuple[np.ndarray, float]:
-    seed, arm, topology, owner = args
-    learned = None if arm == "before" else order.train(seed, topology, cycles(arm, seed))
-    return order.respond(seed, topology, owner, learned, RUN_MS, 0)
+def life(
+    args: tuple[int, str, int, np.ndarray, order.FieldPhysics],
+) -> tuple[np.ndarray, float, np.ndarray]:
+    seed, arm, topology, owner, physics = args
+    learned = None if arm == "before" else order.train(seed, topology, cycles(arm, seed), physics)
+    return order.respond(seed, topology, owner, learned, RUN_MS, 0, physics)
 
 
-def collect(seeds: list[int], topology: int, jobs: int) -> dict[str, Any]:
+def collect(
+    seeds: list[int],
+    topology: int,
+    jobs: int,
+    physics: order.FieldPhysics = order.exp1.PHYSICS,
+    arms: tuple[str, ...] = ARMS,
+) -> dict[str, Any]:
     """Teaches only if the field before learning shows a clear Assembly for each place."""
-    rows, rates = [], []
+    rows, rates, highs = [], [], []
     with Pool(jobs) as pool:
-        raw = order.exp1.find_assemblies(pool, topology)
+        raw = order.exp1.find_assemblies(pool, topology, physics)
         raw["seeds"] = np.array(seeds)
-        for i, arm in enumerate(ARMS):
-            todo = [(s, arm, topology, raw["owner"]) for s in seeds]
-            for j, (r, rate) in enumerate(pool.map(life, todo, chunksize=1)):
+        for i, arm in enumerate(arms):
+            todo = [(s, arm, topology, raw["owner"], physics) for s in seeds]
+            for j, (r, rate, high) in enumerate(pool.map(life, todo, chunksize=1)):
                 # arm, life, poke, branch, ms, Assembly
                 rows.append(np.insert(np.insert(np.delete(r, 1, 1), 0, j, 1), 0, i, 1))
                 rates.append(rate)
+                highs.append(high)
             raw["events"] = np.concatenate(rows).astype(np.uint16)
             raw["rates"] = np.array(rates).reshape(i + 1, len(seeds))
+            raw["highs"] = np.array(highs, np.float32).reshape(i + 1, len(seeds), -1, 2)
             if arm == "before" and not places(came_on(raw)[0])["usable"]:
                 break
     return raw
