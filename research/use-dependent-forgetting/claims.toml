@@ -428,3 +428,116 @@ value = 0.7764
 tolerance = 0.05
 command = "python research/use-dependent-forgetting/code/long_gap.py --out {out}"
 result = "research/use-dependent-forgetting/results/exp3b/result.json"
+
+# 実験4。数える単位は配線（1 配線 12 seed）。計画は notes/exp4_plan_20261228.md。
+# 許容幅は、別の 8 種類の配線（61〜68、results/exp4_wirings60/）での値も入るように決めた。
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-28
+statement = "まだ使っていなかった 8 種類の配線（topology seed 51〜58）で、C030 と同じ設定の新しい規則は、10 分後の差が 0.2 以上の配線が 8 のうち 6 ある"
+metric = "wirings_gap_new_i01_t20"
+value = 6
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ 8 種類の配線の平均で、10 分後の差は、新しい規則が C032 の設定の前の規則より約 0.13 大きい"
+metric = "diff_weight_new_i01_t20_minus_old_i01_t15_600000"
+value = 0.1257
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-28
+statement = "同じ 8 種類の配線の平均で、弱さと忘れる速さをそろえて数え方だけを変えると、10 分後の差は新しい規則のほうが約 0.16 大きい"
+metric = "diff_weight_new_i01_t20_minus_old_i01_t20_600000"
+value = 0.1597
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-28
+statement = "その代わり、数え方だけを変えると、発火（学習なしとの比）は約 12 ポイント下がる"
+metric = "diff_rate_new_i01_t20_minus_old_i01_t20_600000"
+value = -0.1226
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-28
+statement = "新しい規則の差が 3 分後より 10 分後に大きい配線は、8 のうち 6 ある"
+metric = "wirings_widening_new_i01_t20"
+value = 6
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-28
+statement = "新しい規則の 5〜10 分の発火は、8 種類の配線の平均では学習なしの約 66% で、配線 41 の約 78%（C038）より低い"
+metric = "rate_part_new_i01_t20_freq_600000"
+value = 0.6619
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-28
+statement = "新しい規則の発火が学習なしの 80% 以上残る配線は、8 のうち 1 つしかない"
+metric = "wirings_rate_new_i01_t20"
+value = 1
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-28
+statement = "20 回なでた向きは、3 分後のつながりから、8 種類の配線の平均で約 0.85 で当たる"
+metric = "trace_new_i01_t20_n20"
+value = 0.8546
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-28
+statement = "20 回なでたあとの発火は、8 種類の配線の平均で学習なしの約 92% 残る"
+metric = "rate_part_new_i01_t20_n20_180000"
+value = 0.9187
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-28
+statement = "1 回だけなでたあとの発火は、8 種類の配線の平均で学習なしの約 47% に落ちる"
+metric = "rate_part_new_i01_t20_n1_180000"
+value = 0.4733
+tolerance = 0.06
+command = "python research/use-dependent-forgetting/code/wirings.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp4/result.json"
