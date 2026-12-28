@@ -190,6 +190,41 @@ def test_replay_makes_the_same_switches() -> None:
     assert again.mechanisms[1].state_dict() == birth.state_dict()
 
 
+@pytest.mark.parametrize("wait", range(24, 30))  # around the birth, 26 ms after the input
+def test_replay_switches_between_the_same_steps(wait: int) -> None:
+    birth = SurpriseBirth(birth="surprise")
+    live = LiveField(STILL, mechanisms=[birth])
+    live.inject(pair(CUE, AFTER))
+    _spikes(live, wait)
+    birth.birth = "off"
+    _spikes(live, 50)
+    assert birth.born == (wait >= 26)
+    mechs = [SurpriseBirth.from_settings(birth.settings_log)]
+    again = replay(STILL, live.input_log, live.t, mechanisms=mechs)
+    assert again.state_dict() == live.state_dict()
+
+
+@pytest.mark.parametrize("birth", ["surprise", "off"])
+@pytest.mark.parametrize("wait", [0, 10, 25, 333])  # also with a touch still on its way
+def test_a_field_that_got_it_later_can_be_replayed(wait: int, birth: str) -> None:
+    before = LiveField(noise_seed=8)
+    _spikes(before, 120)
+    before.inject(pair(CUE, AFTER))
+    _spikes(before, wait)
+    live = LiveField.from_state_dict(json.loads(json.dumps(before.state_dict())))
+    late = SurpriseBirth(birth=birth)
+    live.add_mechanism(late)
+    live.inject(pair(CUE, AFTER))
+    _spikes(live, 400)
+    late.birth = "surprise"
+    live.inject(pair((4, 5, 6), (12, 13, 14)))
+    _spikes(live, 400)
+    assert late.born or birth == "off"  # a place may fail to fire, so not always more
+    mechs = [SurpriseBirth.from_settings(late.settings_log)]
+    again = replay(live.physics, live.input_log, live.t, noise_seed=8, mechanisms=mechs)
+    assert again.state_dict() == live.state_dict()
+
+
 def test_command_line(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:
@@ -227,5 +262,14 @@ def test_command_line(
     run(f"save {first}")  # a snapshot from a run without it
     assert kept(first) == {}
     assert "? birth" in run("birth surprise", "--load", str(first))
-    run(f"save {second}", "--load", str(first), "--birth", "surprise")
+    typed = f"pair 1 2 3 - 9 10 11\npause\nsave {second}\nlog {log}"
+    run(typed, "--load", str(first), "--birth", "surprise")
     assert kept(second)["surprise_birth"]["birth"] == "surprise"
+    mech = SurpriseBirth.from_settings(json.loads(Path(f"{log}.birth.json").read_text("utf-8")))
+    inputs = [
+        AppliedInput(r["t_ms"], Stimulus.of(r["schedule"], r["label"]))
+        for r in json.loads(log.read_text(encoding="utf-8"))
+    ]
+    snap = json.loads(second.read_text(encoding="utf-8"))
+    again = replay(LiveField().physics, inputs, snap["t_ms"], mechanisms=[mech])
+    assert json.loads(json.dumps(again.state_dict())) == snap

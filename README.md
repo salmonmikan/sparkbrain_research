@@ -101,7 +101,7 @@ python -m sparkbrain.runtime --birth surprise --learn use --forget 0.25   # 動�
 
 弱いところもあります。生きている数は 60 分たってもゆっくり増えていました。別の配線では、3 つのうち 2 つで合格の線が 1 か所ずつ落ちました。
 なでる刺激（`f` / `b`）では、同じなで方でも、1 回ごとに新しい Spark がほぼ 1 つ生まれます。合図が欠けた場合や、ずれた場合は確かめていません。
-切り替えた時刻は、`log PATH` の隣の `PATH.birth.json` に残ります。`SurpriseBirth.from_settings(...)` を `replay` に渡せば作り直せます。
+切り替えた時刻は、`log PATH` の隣の `PATH.birth.json` に残ります。`SurpriseBirth.from_settings(...)` を `replay` に渡せば作り直せます。この仕組みなしで保存した場を `--load` し、途中から付けた場合も同じです。
 
 ### 画面で見る
 

@@ -37,7 +37,8 @@ Known limits: the number of living Sparks still grew slowly after 60 minutes, 2 
 wirings missed one line each, and cues that come incomplete or late were not tested.
 
 ``settings_log`` and ``from_settings`` work as in ``UsePlasticity``: with the field's
-``input_log`` they rebuild a run in which births were switched.
+``input_log`` they rebuild a run in which births were switched, also one that got this
+mechanism only later (``add_mechanism``, or a snapshot made without it).
 """
 
 from __future__ import annotations
@@ -140,7 +141,19 @@ class SurpriseBirth:
             t, inputs = self._planned[0]["t_ms"], self._planned[0]["inputs"]
             if t > live.t or (t == live.t and inputs > self.inputs):
                 return  # not yet, or an input of the same moment came first
-            self.birth = self._planned.pop(0)["birth"]
+            row = self._planned.pop(0)
+            if row.get("attached"):
+                self._start_afresh()
+                self._birth = row["birth"]
+                self.settings_log.append(dict(row))
+            else:
+                self.birth = row["birth"]
+
+    def _start_afresh(self) -> None:
+        self.touches: deque[dict[str, Any]] = deque()  # still to come or just come
+        self.felt: list[tuple[float, int]] = []  # touched places that fired at the touch
+        self.last_birth: float | None = None
+        self.since_ms = 0.0
 
     # -- Mechanism ---------------------------------------------------------
 
@@ -149,19 +162,21 @@ class SurpriseBirth:
         self.sparks: list[Spark] = []  # the living, oldest first
         self.born = 0  # so far, with those that are gone
         self.fired: list[tuple[float, int]] = []  # (time, number) in the last ms
-        self.touches: deque[dict[str, Any]] = deque()  # still to come or just come
-        self.felt: list[tuple[float, int]] = []  # touched places that fired at the touch
-        self.last_birth: float | None = None
-        self.since_ms = 0.0
+        self._start_afresh()
         self.inputs = 0
         self._leaving: dict[int, list[tuple[Spark, float]]] = {}  # unit -> links into Sparks
-        start = {"birth": self.birth, **asdict(self.rule)}
-        self.settings_log = [{"t_ms": live.t, "inputs": self.inputs} | start]
-        self._make_planned_changes(live)
+        late = live.t > 0.0 or bool(live.input_log)
+        start = {"birth": "off" if late else self.birth, **asdict(self.rule)}
+        self.settings_log = [{"t_ms": 0.0, "inputs": 0} | start]
+        if late:  # to a field that ran without it: until now it was as good as off
+            self.inputs = len(live.input_log)
+            now = {"t_ms": live.t, "inputs": self.inputs, "birth": self.birth}
+            self.settings_log.append(now | {"attached": True})
+        else:
+            self._make_planned_changes(live)
 
     def on_input(self, live: LiveField, applied: AppliedInput) -> None:
         self.inputs += 1
-        self._make_planned_changes(live)
         at: dict[float, list[int]] = {}
         for offset, receptor, current in applied.stimulus.schedule:
             unit = live.receptors[receptor]
@@ -173,6 +188,7 @@ class SurpriseBirth:
                 self.touches.append({"t_ms": t, "places": places, "surprise": None})
         self.touches = deque(sorted(self.touches, key=lambda x: x["t_ms"]))
         self._meet_touches(live)
+        self._make_planned_changes(live)
 
     def after_step(self, live: LiveField, spikes: Spikes) -> None:
         self.fired = []
@@ -195,10 +211,10 @@ class SurpriseBirth:
             if any(max(s.weight) < least for s in self.sparks):
                 self.sparks = [s for s in self.sparks if max(s.weight) >= least]
                 self._index()
-        if self._planned:
-            self._make_planned_changes(live)
         if self.touches:
             self._meet_touches(live)
+        if self._planned:  # last: a switch was made between this step and the next
+            self._make_planned_changes(live)
 
     # -- the Sparks ----------------------------------------------------------
 

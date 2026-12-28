@@ -11,8 +11,10 @@ usual strength, how many Sparks they leave and how much the field fires.
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +24,8 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[2] / "src")]
 
 from sparkbrain.runtime import (  # noqa: E402
+    BirthRule,
+    FieldPhysics,
     LiveField,
     SurpriseBirth,
     UsePlasticity,
@@ -32,12 +36,13 @@ from sparkbrain.runtime import (  # noqa: E402
 from sparkbrain.runtime.view import PAIR  # noqa: E402
 
 SEEDS = range(900, 916)
+LEARNING = UseRule(idle=0.03, forget=0.25)
 
 
 def one(args: tuple[int, str, str]) -> dict[str, Any]:
     seed, kind, switch = args
     birth = SurpriseBirth(birth=switch)
-    learning = UsePlasticity(UseRule(idle=0.03, forget=0.25))
+    learning = UsePlasticity(LEARNING)
     live = LiveField(noise_seed=seed, mechanisms=[learning, birth])
     out: dict[str, Any] = {"seed": seed, "kind": kind, "birth": switch}
 
@@ -80,8 +85,20 @@ def main() -> None:
             } | {"born_range": [min(r["born"] for r in some), max(r["born"] for r in some)]}
     out = HERE.parent / "results" / "runtime_switch" / "result.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    rule = {"idle": 0.03, "forget": 0.25}
-    value = {"learning": rule, "summary": summary, "rows": rows}
+    git = ["git", "rev-parse", "--short", "HEAD"]
+    commit = subprocess.run(git, cwd=HERE, capture_output=True, text=True).stdout.strip()
+    value = {
+        "command": "python research/surprise-birth/code/runtime_switch.py",
+        "commit": commit or "unknown",
+        "seeds": list(SEEDS),
+        "topology_seed": 41,
+        "physics": asdict(FieldPhysics()),
+        "learning": asdict(LEARNING),
+        "birth": asdict(BirthRule()),
+        "pair": PAIR,
+        "summary": summary,
+        "rows": rows,
+    }
     out.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=1))
 
