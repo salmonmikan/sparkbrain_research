@@ -629,3 +629,124 @@ value = 0.8025
 tolerance = 0.04
 command = "python research/use-dependent-forgetting/code/refill.py --out {out} --topologies 71 72 73 74 75 76 77 78 --first-seed 1200"
 result = "research/use-dependent-forgetting/results/exp5/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-29
+statement = "今の大きさの場（16×8）の、まだ使っていない配線 8 種類のうち 7 つで、refill の差 0.2 以上と発火 80% 以上が並ぶ"
+metric = "16x8_wirings_both"
+value = 7
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 16x8"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-29
+statement = "小さい場（8×8）では、差を測れる配線 8 種類の全部で、refill の差 0.2 以上と発火 80% 以上が並ぶ"
+metric = "8x8_wirings_both"
+value = 8
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 8x8"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入力の合計をそろえた密な場（1 細胞に約 11 本）では、配線 8 種類のうち 7 つで差と発火の両方が残る"
+metric = "dense_wirings_both"
+value = 7
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes dense"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入力の合計をそろえたもっと密な場（約 17 本）では、配線 8 種類の全部で差と発火の両方が残る"
+metric = "denser_wirings_both"
+value = 8
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes denser"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 倍の大きさの場（16×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない"
+metric = "16x16_wirings_both"
+value = 5
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 16x16"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-29
+statement = "4 倍の大きさの場（32×16）では、差と発火の両方が残る配線は 8 種類のうち 5 つで、線（6 つ）に届かない"
+metric = "32x16_wirings_both"
+value = 5
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-29
+statement = "まばらな場（約 5 本）では、差と発火の両方が残る配線は 8 種類のうち 4 つで、線（6 つ）に届かない"
+metric = "sparse_wirings_both"
+value = 4
+tolerance = 1
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes sparse"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-29
+statement = "32×16 の場では、refill の 10 分後の差は配線 8 種類の平均で約 0.22（今の場は約 0.36）"
+metric = "32x16_weight_gap_600000"
+value = 0.2195
+tolerance = 0.07
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-29
+statement = "いちばん大きい 32×16 の場でも、refill の発火は学習なしの約 86% 残る（5〜10 分）"
+metric = "32x16_rate_part_600000"
+value = 0.8559
+tolerance = 0.04
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-29
+statement = "まばらな場で発火がいちばん低い配線でも、学習なしの 80% 以上が残る"
+metric = "sparse_rate_part_600000_min"
+value = 0.8337
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes sparse"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-29
+statement = "約 17 本の密な場では、refill の 10 分後の差は配線 8 種類の平均で約 0.52"
+metric = "denser_weight_gap_600000"
+value = 0.5194
+tolerance = 0.13
+command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes denser"
+result = "research/use-dependent-forgetting/results/exp6/result.json"
