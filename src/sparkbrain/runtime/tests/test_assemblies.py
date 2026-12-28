@@ -188,9 +188,10 @@ def test_links_and_what_chance_gives(found: Found) -> None:
     assert 0 < chance and ms == 5000 - 20
 
 
-def test_a_learning_run_and_its_copies(found: Found) -> None:
+@pytest.mark.parametrize("count", ["all", "input"])
+def test_a_learning_run_and_its_copies(found: Found, count: str) -> None:
     """The copy without the input goes on learning as the run itself would have."""
-    rule = UseRule(idle=1.0)
+    rule = UseRule(idle=1.0, count=count)
     run = rec.record([(400.0, "forward")], 0.8, rule=rule, seed=3, found=found)
     (case,) = [v for kind, _, v in run["assemblies"] if kind == "c"]
     quiet = rec.record([], 0.8, rule=rule, seed=3, found=found)

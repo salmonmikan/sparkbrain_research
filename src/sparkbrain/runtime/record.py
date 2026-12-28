@@ -131,7 +131,8 @@ def title(rule: UseRule | None) -> str:
         return "学ばない"
     idle = "いつも同じ強さで学ぶ" if rule.idle == 1 else f"入力がない間は{rule.idle:g}倍で学ぶ"
     speed = {1.0: "", 0.0: "、忘れない"}.get(rule.forget, f"、忘れる速さ{rule.forget:g}倍")
-    return idle + speed
+    count = "、消えにくさは入力中の使用だけ" if rule.count == "input" else ""
+    return idle + speed + count
 
 
 def _clock(seconds: float) -> str:
@@ -175,9 +176,12 @@ def _rule(text: str) -> UseRule | None:
     if text == "none":
         return None
     given = dict(part.split("=", 1) for part in text.split(","))
-    if not set(given) <= {"idle", "forget"}:
-        raise ValueError("--learn needs none, or idle=X and forget=X with a comma between")
-    return UseRule(**{k: float(v) for k, v in given.items()})
+    if not set(given) <= {"idle", "forget", "count"}:
+        raise ValueError(
+            "--learn needs none, or idle=X, forget=X and count=all|input with commas between"
+        )
+    count = given.pop("count", "all")
+    return UseRule(**{k: float(v) for k, v in given.items()}, count=count)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -189,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--seconds", type=float, default=60.0)
     ap.add_argument("--input", nargs="+", action="append", default=[], metavar="WORD")
-    ap.add_argument("--learn", action="append", metavar="none|idle=X,forget=X")
+    ap.add_argument("--learn", action="append", metavar="none|idle=X,forget=X,count=input")
     ap.add_argument("--quiet", action="store_true", help="also the same runs without input")
     ap.add_argument("--assemblies", action="store_true", help="also read the Assemblies")
     ap.add_argument("--seed", type=int, default=0)
