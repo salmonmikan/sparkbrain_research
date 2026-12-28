@@ -8,6 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import predict
+import predict_why
 
 
 def _rows(link, wirings=40):
@@ -53,3 +54,10 @@ def test_told_when_linked_not_when_random():
 def test_no_verdict_with_too_few_wirings():
     s = predict.judge(_rows(1.0, 39))
     assert predict.verdict(s) == {"predict": "not enough wirings"}
+
+
+def test_halves_agree_only_when_the_gain_belongs_to_the_wiring():
+    rng = np.random.default_rng(2)
+    own, noise = rng.random((80, 1)), rng.random((80, 12))
+    assert predict_why.halves(own + 0.1 * noise)[0] > 0.9
+    assert abs(predict_why.halves(noise)[0]) < 0.2
