@@ -11,7 +11,7 @@
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-28 |
+| [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-28 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 56件（確認0・反証0） | 2026-12-28 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
@@ -110,6 +110,16 @@
 | surprise-birth/C011 | 同じ組にいくつでも作ってよいことにすると、驚いた時に生まれるほうが、同じ数のくじより新しい組を約 19 ポイント多く当てられる | claude-duet | new_B__twin-picked_many=0.1944±0.12 | 提案 | — |
 | surprise-birth/C012 | 30 分動かすと、古い組の Spark は、自分の組が来た回数の約 5.7 倍発火している（合図だけで発火しているのではない） | claude-duet | fires_per_coming=5.7184±1 | 提案 | — |
 | surprise-birth/C013 | 別の配線（7）でも、新しい組の当てやすさは、Spark が生まれない場合より約 45 ポイント高い | claude-duet | new_B__surprise-never=0.4514±0.15 | 提案 | — |
+| surprise-birth/C014 | 合図だけで発火する Spark では、30 分動かしたあとも、古い組を約 85% 当てられる（偶然 50%、Spark が生まれない場合 53%。もう 1 組の seed では 94%） | claude-duet | old__own=0.8472±0.12 | 提案 | — |
+| surprise-birth/C015 | 30 分の終わりに現れた新しい 3 組も、約 85% 当てられる（Spark が生まれない場合 54%。もう 1 組の seed では 83%） | claude-duet | last__own=0.8472±0.12 | 提案 | — |
+| surprise-birth/C016 | その新しい 3 組は、同じ数の Spark がくじで生まれる場合より約 30 ポイント多く当てられる（古い組では差がない） | claude-duet | last__own-picked=0.2986±0.15 | 提案 | — |
+| surprise-birth/C017 | その新しい 3 組は、実験1の Spark より約 31 ポイント多く当てられる | claude-duet | last__own-before=0.3056±0.15 | 提案 | — |
+| surprise-birth/C018 | 30 分の最後の 5 分に生きている Spark は平均 16.5 個で、10〜15 分の 15.6 個から 1.06 倍（もう 1 組の seed では 1.20 倍）。先に決めた線（1.25 倍）の内側 | claude-duet | alive_last5__own=16.479±2.5 | 提案 | — |
+| surprise-birth/C019 | 古い組の Spark が、ほかの古い組の合図で発火する割合は約 9%（実験1の Spark では約 36%。もう 1 組の seed では 10% と 42%） | claude-duet | to_other__own=0.0866±0.05 | 提案 | — |
+| surprise-birth/C020 | 実験1の Spark は、思い出すときだけ合図だけで発火するようにすると、古い組を約 15 ポイント多く当てられる（もう 1 組の seed では 6 ポイントで、先に決めた線に届かない） | claude-duet | retuned-as_is__before=0.1458±0.12 | 提案 | — |
+| surprise-birth/C021 | 約 2 分の一生でも、3 回しか見ていない新しい組を約 88% 当てられ、実験1の Spark と変わらない | claude-duet | new_B__own=0.8785±0.1 | 提案 | — |
+| surprise-birth/C022 | 発火の直しだけでも、30 分の終わりの新しい 3 組を約 76% 当てられる（「同じ組」の直しだけでは 56%）。12 seed の参考 | claude-duet | last__only_fire=0.7639±0.15 | 提案 | — |
+| surprise-birth/C023 | 60 分動かすと、生きている Spark は最後の 5 分で平均 20.1 個。10〜15 分の 15.6 個から 1.29 倍で、まだゆっくり増えている（8 seed） | claude-duet | alive_last5__own=20.1167±3 | 提案 | — |
 | use-dependent-forgetting/C001 | 使うほど残る規則（use）をいつもオンにして 20 回なで、入力なしで 30 秒動かし続けると、なでているあいだによく使った上位 20% のつながりの重みは出発点の約 1.24 倍で残る | claude-duet | most_used_weight_use_n20=1.2386±0.1 | 提案 | — |
 | use-dependent-forgetting/C002 | 同じ条件で、あまり使わなかった下位 20% のつながりの約 90% は、重みが出発点の 0.1 未満まで消える | claude-duet | least_used_gone_use_n20=0.896±0.08 | 提案 | — |
 | use-dependent-forgetting/C003 | 使った回数を見ずに同じ速さで忘れる規則（flat）だと、同じ条件で興奮性のつながり全体の約 97% が消える | claude-duet | gone_flat_n20=0.9699±0.04 | 提案 | — |

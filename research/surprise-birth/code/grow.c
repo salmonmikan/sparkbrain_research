@@ -15,6 +15,7 @@ typedef struct {
     int m0, m, cap_m;               /* the same for connections */
     double inh, h_eta, h_target, h_period, h_min, h_max, fat_inc, fat_tau;
     double *pot, *drv, *base, *adapt, *refr, *upd, *hcount, *last, *budget;
+    double *fade;                   /* how long a push lasts in a unit, ms (18 in the field) */
     char *alive, *homeo, *apart;    /* apart: its links stand outside the shared budget */
     int by_hit;                     /* links of ``apart`` units: kept by sim_hit, not by firing together */
     int *src, *dst; char *born;
@@ -83,7 +84,7 @@ Sim *sim_new(int n, int m, int cap_n, int cap_m, const double *phys, const doubl
     s->nk_cur = phys[8];
     s->pot = calloc(cap_n, 8); s->drv = calloc(cap_n, 8); s->adapt = calloc(cap_n, 8);
     s->refr = calloc(cap_n, 8); s->upd = calloc(cap_n, 8); s->hcount = calloc(cap_n, 8);
-    s->budget = calloc(cap_n, 8); s->last = calloc(cap_n, 8);
+    s->budget = calloc(cap_n, 8); s->last = calloc(cap_n, 8); s->fade = calloc(cap_n, 8);
     s->base = dup(base, 8 * n, 8 * cap_n);
     s->alive = calloc(cap_n, 1); s->apart = calloc(cap_n, 1); s->homeo = calloc(cap_n, 1);
     s->src = dup(src, 4 * m, 4 * cap_m); s->dst = dup(dst, 4 * m, 4 * cap_m);
@@ -91,7 +92,7 @@ Sim *sim_new(int n, int m, int cap_n, int cap_m, const double *phys, const doubl
     s->w = dup(w, 8 * m, 8 * cap_m); s->w0 = dup(w, 8 * m, 8 * cap_m);
     s->delay = dup(delay, 8 * m, 8 * cap_m); s->use = calloc(cap_m, 8);
     s->out = calloc(cap_n, sizeof(List)); s->in = calloc(cap_n, sizeof(List));
-    for (int u = 0; u < cap_n; u++) s->last[u] = -INFINITY;
+    for (int u = 0; u < cap_n; u++) { s->last[u] = -INFINITY; s->fade[u] = 18.0; }
     for (int u = 0; u < n; u++) {
         s->alive[u] = s->homeo[u] = 1;
         for (int j = out_ptr[u]; j < out_ptr[u + 1]; j++) add(&s->out[u], out_idx[j]);
@@ -111,7 +112,7 @@ Sim *sim_clone(const Sim *o) {
     size_t n = o->cap_n, m = o->cap_m;
 #define D(f, b) s->f = dup(o->f, b, b)
     D(pot, 8*n); D(drv, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n);
-    D(hcount, 8*n); D(last, 8*n); D(budget, 8*n); D(alive, n); D(homeo, n); D(apart, n);
+    D(hcount, 8*n); D(last, 8*n); D(budget, 8*n); D(fade, 8*n); D(alive, n); D(homeo, n); D(apart, n);
     D(src, 4*m); D(dst, 4*m); D(born, m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m); D(use, 8*m);
     D(out, sizeof(List)*n); D(in, sizeof(List)*n);
 #undef D
@@ -126,7 +127,7 @@ Sim *sim_clone(const Sim *o) {
 void sim_free(Sim *s) {
     for (int u = 0; u < s->cap_n; u++) { free(s->out[u].e); free(s->in[u].e); }
     void *all[] = {s->pot, s->drv, s->base, s->adapt, s->refr, s->upd, s->hcount, s->last,
-                   s->budget, s->alive, s->homeo, s->apart, s->src, s->dst, s->born, s->w, s->w0, s->delay,
+                   s->budget, s->fade, s->alive, s->homeo, s->apart, s->src, s->dst, s->born, s->w, s->w0, s->delay,
                    s->use, s->out, s->in, s->q, s->sp, s};
     for (size_t i = 0; i < sizeof all / sizeof *all; i++) free(all[i]);
 }
@@ -148,13 +149,13 @@ void sim_get(const Sim *s, double *w, double *use, double *base, int *src, int *
 
 /* The inside push on each unit now (the same as ``own`` below, before dividing). */
 void sim_push(const Sim *s, double *out) {
-    for (int u = 0; u < s->n; u++) out[u] = s->alive[u] ? s->drv[u] * exp(-(s->t - s->upd[u]) / 18.0) : 0;
+    for (int u = 0; u < s->n; u++) out[u] = s->alive[u] ? s->drv[u] * exp(-(s->t - s->upd[u]) / s->fade[u]) : 0;
 }
 
 /* A new unit u with its connections. Slots of the dead are used again. ``apart``:
  * its links stand next to what their targets had (never above the weight they were born
  * with, never trimmed). Otherwise they share the target's fixed incoming total. */
-int sim_birth(Sim *s, double threshold, int homeo, int apart, int ki, const int *from,
+int sim_birth(Sim *s, double threshold, double fade, int homeo, int apart, int ki, const int *from,
               const double *win, const double *din, int ko, const int *to, const double *wout,
               const double *dout) {
     int u = s->n0;
@@ -163,7 +164,7 @@ int sim_birth(Sim *s, double threshold, int homeo, int apart, int ki, const int 
     if (u == s->n) s->n++;
     s->pot[u] = s->drv[u] = s->adapt[u] = s->hcount[u] = s->budget[u] = 0;
     s->refr[u] = 0; s->upd[u] = s->t; s->last[u] = -INFINITY;
-    s->base[u] = threshold; s->alive[u] = 1; s->homeo[u] = homeo; s->apart[u] = apart;
+    s->base[u] = threshold; s->fade[u] = fade; s->alive[u] = 1; s->homeo[u] = homeo; s->apart[u] = apart;
     int e = 0;
     e = s->m0;
     for (int i = 0; i < ki + ko; i++) {
@@ -220,7 +221,7 @@ static void deliver(Sim *s, double t, Ev *g, int k) {
         if (!s->alive[u]) continue;
         double el = t - s->upd[u];
         if (el > 0) {
-            double f = exp(-el / 18.0);
+            double f = exp(-el / s->fade[u]);
             s->pot[u] *= f; s->drv[u] *= f; s->adapt[u] *= exp(-el / s->fat_tau); s->upd[u] = t;
         }
         double net = cget(p) - cget(q), before = s->drv[u];
@@ -248,6 +249,12 @@ void sim_hit(Sim *s, int u, int k, const int *target) {
         int e = s->out[u].e[j];
         for (int i = 0; i < k; i++) if (s->dst[e] == target[i]) { s->w[e] = s->w0[e]; s->use[e] += 1; }
     }
+}
+/* Unit u from now on fires on other terms: its threshold, how long a push lasts in it, and
+ * its links in times ``much``. */
+void sim_retune(Sim *s, int u, double threshold, double fade, double much) {
+    s->base[u] = threshold; s->fade[u] = fade;
+    for (int j = 0; j < s->in[u].n; j++) { s->w[s->in[u].e[j]] *= much; s->w0[s->in[u].e[j]] *= much; }
 }
 void sim_by_hit(Sim *s, int on) { s->by_hit = on; }
 static void learn_use(Sim *s, double t, int u, double much) {

@@ -1,12 +1,13 @@
-"""The pass lines of notes/exp1_plan_20261228.md and exp1b_plan, applied to the summaries.
+"""The pass lines of the plans in notes/, applied to the summaries.
 
-python research/surprise-birth/code/judge.py --out OUT [--results DIR]
+python research/surprise-birth/code/judge.py --out OUT [--results DIR] [--exp 2]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -50,20 +51,12 @@ def after(s: dict[str, Any]) -> dict[str, bool]:
     }
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--results", type=Path, default=HERE / "results")
-    p.add_argument("--out", type=Path)
-    a = p.parse_args()
-
-    def read(name: str) -> dict[str, Any]:
-        return json.loads((a.results / f"exp1_{name}" / "summary.json").read_text())
-
+def judge1(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     blocks = {b: block(read(b)) for b in ("a", "b")}
     grown = growth(read("long"))
     both = {j: blocks["a"][j] and blocks["b"][j] for j in blocks["a"]}
     both["J5"] = all(grown.values())
-    out = {
+    return {
         "both_blocks": dict(sorted(both.items())),
         "yes": all(both[j] for j in ("J1", "J2", "J3", "J5")),
         "blocks": blocks,
@@ -73,6 +66,45 @@ def main() -> None:
             n: three(read(n)) for n in ("wiring7", "wiring11", "wiring23", "forget1", "idle1")
         },
     }
+
+
+def second(s: dict[str, Any], long: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 2: ``own`` stands where experiment 1 had ``surprise``."""
+    named = {k.replace("own", "surprise"): v for k, v in s.items()}
+    me, more, none = long["own"], long["own-never"], long["never"]
+    return {
+        "M1": all(three(named).values()),
+        "M2": me["old"][0] >= 0.75 and more["old"][1] > 0,
+        "M3": me["last"][0] >= 0.75 and more["last"][1] > 0,
+        "M4": me["alive_last5"][0] <= 1.25 * me["alive_10to15"][0]
+        and me["alive_ever_most"] < 50
+        and me["hz_ever_most"] <= 50
+        and abs(me["hz"][0] / none["hz"][0] - 1) <= 0.10,
+        "M5": long["before"]["retuned-as_is"][1] > 0,
+    }
+
+
+def judge2(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: second(read(f"short_{b}"), read(f"long_{b}")) for b in ("a", "b")}
+    both = {m: blocks["a"][m] and blocks["b"][m] for m in blocks["a"]}
+    return {
+        "both_blocks": both,
+        "yes": all(both[m] for m in ("M1", "M2", "M3", "M4")),
+        "blocks": blocks,
+    }
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    p.add_argument("--results", type=Path, default=HERE / "results")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--exp", type=int, choices=(1, 2), default=1)
+    a = p.parse_args()
+
+    def read(name: str) -> dict[str, Any]:
+        return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
+
+    out = judge2(read) if a.exp == 2 else judge1(read)
     text = json.dumps(out, indent=1)
     print(text)
     if a.out:

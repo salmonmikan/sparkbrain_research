@@ -37,6 +37,7 @@ class Birth:
     few: int = FEW  # active / now: this many units at most, 0 = all of them
     threshold: float = 0.8
     reach: float = 2.0  # all links in together, times the threshold
+    fade: float = 18.0  # ms a push lasts in it; short = its inputs must come together
     push: float = 3.0  # weight of each link out: as strong as the field's own links can grow
     homeo: bool = False  # also gets the field's threshold regulation and noise
     apart: bool = True  # links out stand next to the target's own incoming total
@@ -44,7 +45,11 @@ class Birth:
     wait: int = 100  # ms between births
     known: float = 0.4  # a link announces while it is at least this share of ``push``
     twin: bool = False  # born even if a living unit already joins the same two touches
+    same: str = "most"
+    # a living unit joins the same two touches if it shares most: more than half of its places
+    # on each side | all: every place (of those that fired; both sides)
     once: bool = False  # never twins, whatever ``when`` is; a pick that would be one waits
+    owe: bool = False  # picked: a pick that could not give birth is made up at the next touch
     die: float = 0.1  # the unit goes when its strongest link out is below this share
 
 
@@ -79,7 +84,7 @@ class Life:
         self.alive: list[int] = []  # born units alive, per second
         self.moments = sorted(birth.at) if birth.when == "moment" else []
         self._bin = 0
-        self.owed = 0  # picked and ``once``: births still to come
+        self.owed = 0  # picked with ``once`` or ``owe``: births still to come
 
     # -- time ----------------------------------------------------------------
 
@@ -151,7 +156,7 @@ class Life:
             go = ev[b.when] > b.line
         else:
             go = b.when == "every" or (b.when == "picked" and number in b.at)
-        if b.when == "picked" and b.once:
+        if b.when == "picked" and (b.once or b.owe):
             self.owed += b.at.count(number)
             go = self.owed > 0
         self.touches.append(ev)
@@ -190,6 +195,10 @@ class Life:
             keep = sorted(self.rng.choice(keep, self.birth.few, replace=False).tolist())
         return {u: spikes[u] for u in keep}
 
+    def shares(self, its: np.ndarray, now: Any) -> bool:
+        n = int(np.isin(its, now).sum())
+        return n == min(len(its), len(now)) if self.birth.same == "all" else 2 * n > len(its)
+
     def bear(self, label: str, units: np.ndarray) -> bool:
         b, g = self.birth, self.g
         t = g.t
@@ -214,8 +223,7 @@ class Life:
             same = [
                 s
                 for s in self.at.values()
-                if 2 * np.isin(s.source, list(early)).sum() > len(s.source)
-                and 2 * np.isin(s.target, target).sum() > len(s.target)
+                if self.shares(s.source, list(early)) and self.shares(s.target, target)
             ]
             for s in same:
                 g.hit(s.unit, s.target[np.isin(s.target, target)])
@@ -229,7 +237,8 @@ class Life:
         delay = np.full(len(target), lag)
         unit = g.birth((source, weight, 3.0 + when.max() - when),
                        (target, np.full(len(target), b.push), delay),
-                       threshold=b.threshold, homeo=b.homeo, apart=b.apart)  # fmt: skip
+                       threshold=b.threshold, homeo=b.homeo, apart=b.apart,
+                       fade=b.fade)  # fmt: skip
         if unit < 0:
             return False
         spark = Spark(unit, t, source, target, delay, label)

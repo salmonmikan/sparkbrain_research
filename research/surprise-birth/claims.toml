@@ -147,3 +147,113 @@ value = 0.4514
 tolerance = 0.15
 command = "python research/surprise-birth/code/run.py --out {out} --seeds 1200 1224 --topology 7 --arms surprise never quiet picked moment"
 result = "research/surprise-birth/results/exp1_wiring7/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-28
+statement = "合図だけで発火する Spark では、30 分動かしたあとも、古い組を約 85% 当てられる（偶然 50%、Spark が生まれない場合 53%。もう 1 組の seed では 94%）"
+metric = "old__own"
+value = 0.8472
+tolerance = 0.12
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-28
+statement = "30 分の終わりに現れた新しい 3 組も、約 85% 当てられる（Spark が生まれない場合 54%。もう 1 組の seed では 83%）"
+metric = "last__own"
+value = 0.8472
+tolerance = 0.12
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-28
+statement = "その新しい 3 組は、同じ数の Spark がくじで生まれる場合より約 30 ポイント多く当てられる（古い組では差がない）"
+metric = "last__own-picked"
+value = 0.2986
+tolerance = 0.15
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-28
+statement = "その新しい 3 組は、実験1の Spark より約 31 ポイント多く当てられる"
+metric = "last__own-before"
+value = 0.3056
+tolerance = 0.15
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-28
+statement = "30 分の最後の 5 分に生きている Spark は平均 16.5 個で、10〜15 分の 15.6 個から 1.06 倍（もう 1 組の seed では 1.20 倍）。先に決めた線（1.25 倍）の内側"
+metric = "alive_last5__own"
+value = 16.479
+tolerance = 2.5
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-28
+statement = "古い組の Spark が、ほかの古い組の合図で発火する割合は約 9%（実験1の Spark では約 36%。もう 1 組の seed では 10% と 42%）"
+metric = "to_other__own"
+value = 0.0866
+tolerance = 0.05
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-28
+statement = "実験1の Spark は、思い出すときだけ合図だけで発火するようにすると、古い組を約 15 ポイント多く当てられる（もう 1 組の seed では 6 ポイントで、先に決めた線に届かない）"
+metric = "retuned-as_is__before"
+value = 0.1458
+tolerance = 0.12
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2024"
+result = "research/surprise-birth/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-28
+statement = "約 2 分の一生でも、3 回しか見ていない新しい組を約 88% 当てられ、実験1の Spark と変わらない"
+metric = "new_B__own"
+value = 0.8785
+tolerance = 0.1
+command = "python research/surprise-birth/code/exp2.py --out {out} --part short --seeds 2000 2048"
+result = "research/surprise-birth/results/exp2_short_a/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-28
+statement = "発火の直しだけでも、30 分の終わりの新しい 3 組を約 76% 当てられる（「同じ組」の直しだけでは 56%）。12 seed の参考"
+metric = "last__only_fire"
+value = 0.7639
+tolerance = 0.15
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2000 2012 --arms own only_fire only_same once"
+result = "research/surprise-birth/results/exp2_long_parts/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-28
+statement = "60 分動かすと、生きている Spark は最後の 5 分で平均 20.1 個。10〜15 分の 15.6 個から 1.29 倍で、まだゆっくり増えている（8 seed）"
+metric = "alive_last5__own"
+value = 20.1167
+tolerance = 3.0
+command = "python research/surprise-birth/code/exp2.py --out {out} --part long --seeds 2300 2308 --minutes 60 --arms own never"
+result = "research/surprise-birth/results/exp2_long_60min/result.json"
