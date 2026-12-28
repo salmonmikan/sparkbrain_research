@@ -268,3 +268,80 @@ value = 0.0708
 tolerance = 0.05
 command = "python research/assembly-chain/code/order.py --out {out} --topology 51"
 result = "research/assembly-chain/results/exp2/topology51/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-28
+statement = "左 → 中 → 右と 20 回学ばせ、端だけを突いて、中を通って反対の端まで連なる割合は、逆の順で学んだ場より 0.5 ポイント多いだけで、0 と区別がつかない（16 配線、95% 区間 −0.1〜1.0 ポイント）"
+metric = "relay_minus_reverse"
+value = 0.0046
+tolerance = 0.005
+command = "python research/assembly-chain/code/relay.py --out {out} --across research/assembly-chain/results/exp3/topology61 research/assembly-chain/results/exp3/topology63 research/assembly-chain/results/exp3/topology66 research/assembly-chain/results/exp3/topology67 research/assembly-chain/results/exp3/topology68 research/assembly-chain/results/exp3/topology69 research/assembly-chain/results/exp3/topology70 research/assembly-chain/results/exp3/topology71 research/assembly-chain/results/exp3/topology72 research/assembly-chain/results/exp3/topology73 research/assembly-chain/results/exp3/topology74 research/assembly-chain/results/exp3/topology75 research/assembly-chain/results/exp3/topology76 research/assembly-chain/results/exp3/topology77 research/assembly-chain/results/exp3/topology78 research/assembly-chain/results/exp3/topology79"
+result = "research/assembly-chain/results/exp3/across/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-28
+statement = "学んだ順に、中を通って反対の端まで連なる線を満たした配線は、16 のうち 0（先に決めた線は 12）"
+metric = "relay_wirings"
+value = 0
+tolerance = 0
+command = "python research/assembly-chain/code/relay.py --out {out} --across research/assembly-chain/results/exp3/topology61 research/assembly-chain/results/exp3/topology63 research/assembly-chain/results/exp3/topology66 research/assembly-chain/results/exp3/topology67 research/assembly-chain/results/exp3/topology68 research/assembly-chain/results/exp3/topology69 research/assembly-chain/results/exp3/topology70 research/assembly-chain/results/exp3/topology71 research/assembly-chain/results/exp3/topology72 research/assembly-chain/results/exp3/topology73 research/assembly-chain/results/exp3/topology74 research/assembly-chain/results/exp3/topology75 research/assembly-chain/results/exp3/topology76 research/assembly-chain/results/exp3/topology77 research/assembly-chain/results/exp3/topology78 research/assembly-chain/results/exp3/topology79"
+result = "research/assembly-chain/results/exp3/across/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-28
+statement = "中をつないで学ばせても、中をつながりの外に置いた場より中継が多いとは言えない（+0.6 ポイント、95% 区間 −0.1〜1.4）"
+metric = "relay_minus_skip"
+value = 0.0064
+tolerance = 0.007
+command = "python research/assembly-chain/code/relay.py --out {out} --across research/assembly-chain/results/exp3/topology61 research/assembly-chain/results/exp3/topology63 research/assembly-chain/results/exp3/topology66 research/assembly-chain/results/exp3/topology67 research/assembly-chain/results/exp3/topology68 research/assembly-chain/results/exp3/topology69 research/assembly-chain/results/exp3/topology70 research/assembly-chain/results/exp3/topology71 research/assembly-chain/results/exp3/topology72 research/assembly-chain/results/exp3/topology73 research/assembly-chain/results/exp3/topology74 research/assembly-chain/results/exp3/topology75 research/assembly-chain/results/exp3/topology76 research/assembly-chain/results/exp3/topology77 research/assembly-chain/results/exp3/topology78 research/assembly-chain/results/exp3/topology79"
+result = "research/assembly-chain/results/exp3/across/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-28
+statement = "端を突いて中へ進む一歩は、逆の順で学んだ場より 4.9 ポイント多く見えるが、0 と区別がつかない（95% 区間 −0.3〜10.1）"
+metric = "step1_minus_reverse"
+value = 0.0492
+tolerance = 0.05
+command = "python research/assembly-chain/code/relay.py --out {out} --across research/assembly-chain/results/exp3/topology61 research/assembly-chain/results/exp3/topology63 research/assembly-chain/results/exp3/topology66 research/assembly-chain/results/exp3/topology67 research/assembly-chain/results/exp3/topology68 research/assembly-chain/results/exp3/topology69 research/assembly-chain/results/exp3/topology70 research/assembly-chain/results/exp3/topology71 research/assembly-chain/results/exp3/topology72 research/assembly-chain/results/exp3/topology73 research/assembly-chain/results/exp3/topology74 research/assembly-chain/results/exp3/topology75 research/assembly-chain/results/exp3/topology76 research/assembly-chain/results/exp3/topology77 research/assembly-chain/results/exp3/topology78 research/assembly-chain/results/exp3/topology79"
+result = "research/assembly-chain/results/exp3/across/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-28
+statement = "学んだ向きで中が立ち上がったあと、80 ms 以内に反対の端が立ち上がるのは 10% で、何も突かない場の 9% とほぼ同じ。結果を見たあとの確認"
+metric = "taught_end"
+value = 0.1005
+tolerance = 0.03
+command = "python research/assembly-chain/code/relay_where.py --out {out}"
+result = "research/assembly-chain/results/exp3/where/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-28
+statement = "学んだ向きで突いた場所が立ち上がったあと、80 ms 以内に中が立ち上がるのは 17%（逆の順で学んだ場は 8%）。結果を見たあとの確認"
+metric = "taught_middle"
+value = 0.1698
+tolerance = 0.05
+command = "python research/assembly-chain/code/relay_where.py --out {out}"
+result = "research/assembly-chain/results/exp3/where/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-28
+statement = "配線 61 では、中を突いたあと次の端が立ち上がる割合が、逆の順で学んだ場より 15 ポイント多い。配線 1 つだけの値"
+metric = "step2_minus_reverse"
+value = 0.15
+tolerance = 0.08
+command = "python research/assembly-chain/code/relay.py --out {out} --topology 61"
+result = "research/assembly-chain/results/exp3/topology61/result.json"
