@@ -32,7 +32,7 @@ from idle_scan import STEP, TRACE_LINE  # noqa: E402
 from input_use import ARMS, GAIN, GAP_LINE, RATE_LINE  # noqa: E402
 from life import ROOT, life, pair_accuracy, place_edges, side_edges  # noqa: E402
 from rule import UsePlasticity, UseRule  # noqa: E402
-from run import _rel  # noqa: E402
+from run import FADED, _rel  # noqa: E402
 
 NEW, OLD, SAME = "new_i01_t20", "old_i01_t15", "old_i01_t20"  # SAME: only the count differs
 CHECKS = (60_000, 180_000, 300_000, 600_000)
@@ -57,7 +57,7 @@ def job(key: Key) -> tuple[dict[str, Any], np.ndarray | None]:
     if kind == "freq":
         for name, side in zip(("often", "rare"), side_edges(history, GAIN, topology), strict=True):
             row[name] = [round(float(r[f"w_{ms}"][side].mean()), 5) for ms in checks]
-        row["gone"] = [round(float((r[f"w_{ms}"] < 0.05).mean()), 4) for ms in checks]
+        row["gone"] = [round(float((r[f"w_{ms}"] < FADED).mean()), 4) for ms in checks]
     if kind == "freq" or arm == "off":
         return row, None
     w = np.minimum(np.floor(r[f"w_{TRACE_AT}"] * STEP + 1e-9), 255).astype(np.uint8)
