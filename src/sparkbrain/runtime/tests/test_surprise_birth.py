@@ -8,6 +8,7 @@ from __future__ import annotations
 import io
 import json
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -19,6 +20,7 @@ from sparkbrain.runtime import (  # noqa: E402
     BirthRule,
     FieldPhysics,
     LiveField,
+    LiveLoop,
     Stimulus,
     SurpriseBirth,
     UsePlasticity,
@@ -229,6 +231,18 @@ def test_command_line(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:
     first, second, log = (tmp_path / n for n in ("a.json", "b.json", "log.json"))
+    inject = LiveLoop.inject
+
+    def inject_and_wait(loop: LiveLoop, *args: object) -> None:
+        """The loop takes an input at its next step. Lines typed with no gap can reach ``save``
+        before that, and the saved field then lacks the input, so wait until it is in."""
+        inject(loop, *args)
+        until = time.monotonic() + 30.0
+        while loop.status().inputs_waiting:
+            assert time.monotonic() < until, "the loop never took the input"
+            time.sleep(0.001)
+
+    monkeypatch.setattr(LiveLoop, "inject", inject_and_wait)
 
     def run(typed: str, *args: str) -> str:
         monkeypatch.setattr(sys, "stdin", io.StringIO(typed + "\nq\n"))
