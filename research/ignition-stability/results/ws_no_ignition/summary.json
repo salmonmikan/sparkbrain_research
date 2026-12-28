@@ -1,0 +1,107 @@
+{
+ "as_is": {
+  "F3b": {
+   "accuracy_all_steps": 0.0,
+   "evaluations": 15464,
+   "fails_margin": 5006,
+   "fails_only_sources": 3940,
+   "fails_score": 11046,
+   "fails_sources": 15464,
+   "fails_stability": 2771,
+   "ignitions": 0,
+   "top_diversity_max": 1
+  },
+  "F3f": {
+   "accuracy_all_steps": 0.0,
+   "evaluations": 15454,
+   "fails_margin": 4855,
+   "fails_only_sources": 3734,
+   "fails_score": 11288,
+   "fails_sources": 15454,
+   "fails_stability": 2969,
+   "ignitions": 0,
+   "top_diversity_max": 1
+  },
+  "current": {
+   "accuracy_all_steps": 0.0,
+   "evaluations": 15464,
+   "fails_margin": 5500,
+   "fails_only_sources": 4053,
+   "fails_score": 10817,
+   "fails_sources": 15464,
+   "fails_stability": 1220,
+   "ignitions": 0,
+   "top_diversity_max": 1
+  }
+ },
+ "one_source_enough": {
+  "F3b": {
+   "accuracy_all_steps": 0.482,
+   "evaluations": 16616,
+   "fails_margin": 5069,
+   "fails_only_sources": 0,
+   "fails_score": 11092,
+   "fails_sources": 79,
+   "fails_stability": 2779,
+   "ignitions": 1156,
+   "top_diversity_max": 1
+  },
+  "F3f": {
+   "accuracy_all_steps": 0.467333,
+   "evaluations": 16228,
+   "fails_margin": 4901,
+   "fails_only_sources": 0,
+   "fails_score": 11327,
+   "fails_sources": 79,
+   "fails_stability": 2969,
+   "ignitions": 777,
+   "top_diversity_max": 1
+  },
+  "current": {
+   "accuracy_all_steps": 0.484333,
+   "evaluations": 16641,
+   "fails_margin": 5617,
+   "fails_only_sources": 0,
+   "fails_score": 10861,
+   "fails_sources": 79,
+   "fails_stability": 1212,
+   "ignitions": 1185,
+   "top_diversity_max": 1
+  }
+ },
+ "sensor_per_evidence": {
+  "F3b": {
+   "accuracy_all_steps": 0.584333,
+   "evaluations": 17704,
+   "fails_margin": 4505,
+   "fails_only_sources": 71,
+   "fails_score": 4050,
+   "fails_sources": 1291,
+   "fails_stability": 2870,
+   "ignitions": 2403,
+   "top_diversity_max": 8
+  },
+  "F3f": {
+   "accuracy_all_steps": 0.560333,
+   "evaluations": 17289,
+   "fails_margin": 4300,
+   "fails_only_sources": 66,
+   "fails_score": 4082,
+   "fails_sources": 1296,
+   "fails_stability": 2907,
+   "ignitions": 1945,
+   "top_diversity_max": 8
+  },
+  "current": {
+   "accuracy_all_steps": 0.590667,
+   "evaluations": 17750,
+   "fails_margin": 4958,
+   "fails_only_sources": 72,
+   "fails_score": 3554,
+   "fails_sources": 1298,
+   "fails_stability": 1122,
+   "ignitions": 2476,
+   "top_diversity_max": 8
+  }
+ }
+}

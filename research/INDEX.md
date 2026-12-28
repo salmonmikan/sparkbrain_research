@@ -4,9 +4,10 @@
 
 | テーマ | 問い | 担当 | 進み具合 | 確かさ | 主張 | 最終更新 |
 |---|---|---|---|---|---|---|
+| [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 17件（確認0・反証0） | 2026-12-28 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
-| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 13件（確認0・反証0） | 2026-12-17 |
+| [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
@@ -17,6 +18,23 @@
 
 | ID | 主張 | 出した人 | 値 | 状態 | 追試 |
 |---|---|---|---|---|---|
+| assembly-chain/C001 | 刺激を入れなくても、動き続ける場の Assembly は連なる。200 ms に、場が知っているつながりが約 1.8 本（同じ 10 ms の中で名前を入れ替えると約 0.6 本） | claude-duet | chain_none=1.7615±0.2 | 提案 | — |
+| assembly-chain/C002 | 刺激を入れないときの連なりの向きは、別の seed で学んだ向きと約 71% 一致する（入れ替えると 50%） | claude-duet | order_own_none=0.715±0.04 | 提案 | — |
+| assembly-chain/C003 | 真ん中を突くと、突いたあとの 200 ms の連なりが、同じ瞬間から何もしなかった場合より約 1.1 本増える | claude-duet | chain_gain_mid=1.1312±0.3 | 提案 | — |
+| assembly-chain/C004 | 真ん中を突くと、直接起こされるものを除いた Assembly が、何もしなかった場合より約 1.2 種類多く立ち上がる | claude-duet | beyond_gain_mid=1.1667±0.25 | 提案 | — |
+| assembly-chain/C005 | 真ん中を突いたあとの連なりの向きは、別の seed で学んだ向きと約 73% 一致する（入れ替えると約 58%） | claude-duet | order_own_mid=0.7263±0.04 | 提案 | — |
+| assembly-chain/C006 | なで（fwd）が終わったあとの連なりは、何もしなかった場合とほぼ同じ（差は約 0.1 本で、95% 区間は 0 をまたぐ） | claude-duet | chain_gain_fwd=0.1208±0.25 | 提案 | — |
+| assembly-chain/C007 | なで（fwd）の最中には、連なりが何もしない場合より約 2.5 本多い | claude-duet | during_gain_fwd=2.4865±0.3 | 提案 | — |
+| assembly-chain/C008 | なで終わったあとの連なりだけから、なでた向きを約 57% 当てられる（偶然 50%） | claude-duet | decode_links_pair_stroke=0.5719±0.03 | 提案 | — |
+| assembly-chain/C009 | 突いたあとの連なりだけから、突いた場所を 2 択で約 71% 当てられる（偶然 50%） | claude-duet | decode_links_pair_poke=0.7061±0.03 | 提案 | — |
+| assembly-chain/C010 | 最後の突きから 120〜220 ms 後の連なりでは、突いた場所の正答率は約 54% まで落ちる（偶然 50%） | claude-duet | decode_links_late_pair_poke=0.5363±0.03 | 提案 | — |
+| assembly-chain/C011 | 最後の突きが同じで前の突きだけ違う 2 回の突きを、そのあとの連なりだけから約 64% 当てられる（偶然 50%） | claude-duet | decode_links_pair_history=0.6406±0.03 | 提案 | — |
+| assembly-chain/C012 | 真ん中を突いたあとの連なりは、違う雑音でも、同じ内側の状態から出たものどうしのほうが似ている（約 72%、偶然 50%、刺激なしでは約 57%） | claude-duet | state_links_mid=0.7245±0.04 | 提案 | — |
+| assembly-chain/C013 | 8 つの配線のうち、真ん中の突きが beyond・chained・ordered の 3 つとも満たすのは 7 つ | claude-duet | wirings_all_mid=7±0 | 提案 | — |
+| assembly-chain/C014 | 8 つの配線のうち、なで（fwd）が 3 つとも満たすのは 3 つ | claude-duet | wirings_all_fwd=3±0 | 提案 | — |
+| assembly-chain/C015 | 7 つの刺激 × 8 つの配線 = 56 のうち、3 つとも満たすのは 32 | claude-duet | cells_all=32±0 | 提案 | — |
+| assembly-chain/C016 | なでで、内側の状態と刺激の両方が連なりに効くという線を満たす配線は、8 つのうち 0 | claude-duet | wirings_overlap_stroke=0±0 | 提案 | — |
+| assembly-chain/C017 | 決まった基準（直接の分を超える・偶然より多く順序をもつ・刺激で変わる）を、3 組の刺激 × 8 つの配線 = 24 のうち 23 が満たす。結果を見たあとの集計 | claude-duet | cells_criterion=23±0 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
@@ -37,6 +55,17 @@
 | ignition-stability/C011 | SwitchWorld（seed 6000〜6399）で、F3f の作業空間からの放送の数は現行の約 0.84 倍（同じ仮説の再点火がなくなった分、下流に届く放送が約 16% 減る） | claude-duet | f3f_broadcasts_ratio_vs_current=0.841167±0.03 | 提案 | — |
 | ignition-stability/C012 | src の評価器の multi_object_world（seed 6000〜6099）では、現行・F3b・F3f のどれも物体 a の予測を 1 度も出さない。そのため、作業空間を読むこの課題では F3f の影響を測れない | claude-duet | multi_object_world_decided_steps_all_candidates=0±0 | 提案 | — |
 | ignition-stability/C013 | src に入れた stability_clock="evidence_gated" は、C001〜C012 の全経路（#212・#210 のプローブ、#166 の格子、SwitchWorld seed 4000〜4079 と 6000〜6399、評価器の 6 世界）の 4272 行で、開発版 F3f と信念・点火・指標が完全に一致する | claude-duet | f3f_src_vs_dev_mismatched_rows=0±0 | 提案 | — |
+| ignition-stability/C014 | src の評価器の multi_object_world（seed 6000〜6099）が点火しないのは、感覚源の名前が物体ごとに 1 つしかなく、首位の連合の源の数が最大 1 で、点火の条件（2 つ以上）を一度も満たさないため（現行・F3b・F3f とも） | claude-duet | multi_object_as_is_top_diversity_max=1±0 | 提案 | — |
+| ignition-stability/C015 | multi_object_world の感覚源の名前だけを「物体と証拠の種類ごと」に分けると、同じエピソード（seed 6000〜6099）で現行は 1 エピソードあたり約 25 回点火する | claude-duet | multi_object_split_sensor_ignitions_per_episode_current=24.76±2 | 提案 | — |
+| ignition-stability/C016 | 課題 workspace_report（seed 100000〜103999）は作業空間の中身を使わないと解けない。中身を別のエピソードと入れ替えるか、聞かれた物体の項目を隠す（what・same）と、正答率は偶然の水準から 0.03 以内になる（いちばん離れた組で約 0.012） | claude-duet | ws_controls_max_distance_from_chance=0.012125±0.017 | 提案 | — |
+| ignition-stability/C017 | workspace_report の「x と y は同じ種類か」で、F3f の正答率は現行より約 0.016 低い（95% 区間の下端 −0.0204 が先に決めた許容 −0.02 をわずかに外れ、事前の判定は「悪化がある」） | claude-duet | f3f_ws_same_accuracy_diff=-0.016063±0.006 | 提案 | — |
+| ignition-stability/C018 | workspace_report の「x はいま何か」で、F3f の正答率は現行より約 0.012 低い（95% 区間 −0.015〜−0.008、許容 −0.02 の内側） | claude-duet | f3f_ws_what_accuracy_diff=-0.011833±0.006 | 提案 | — |
+| ignition-stability/C019 | workspace_report の「x は最近見えたか」で、F3f の正答率は現行より約 0.015 低い（95% 区間 −0.019〜−0.012、許容 −0.02 の内側） | claude-duet | f3f_ws_live_accuracy_diff=-0.015125±0.006 | 提案 | — |
+| ignition-stability/C020 | 評価器の switchworld（seed 6000〜6099）で、現行の点火の約 82% は、新しい証拠が仮説に届いていない時点で起きる（多くは新しい観測が感覚に届いた瞬間で、証拠はすぐあとに届く） | claude-duet | idle_free_fraction_current_world_world_switchworld=0.824161±0.03 | 提案 | — |
+| ignition-stability/C021 | 課題 idle_cost の upkeep で下流が点火のたびに行動すると、余計な入力を足さない条件でも、行動 1 回の費用が正解 1 つの約 0.035 を超えれば F3f が現行を上回る | claude-duet | idle_f3f_upkeep_every_plain_break_even=0.035076±0.012 | 提案 | — |
+| ignition-stability/C022 | idle_cost の upkeep で、下流が「いまと違う内容のときだけ行動する」なら、余計な入力を足さない条件・行動 1 回の費用 0.1 で、F3f は現行より約 0.015 低い | claude-duet | idle_f3f_upkeep_changed_plain_net_at_ref=-0.014833±0.006 | 提案 | — |
+| ignition-stability/C023 | 無関係な入力を足して F3f に有利にした条件でも、下流が「いまと違う内容のときだけ行動する」なら、行動 1 回の費用 0.1 で F3f は現行より約 0.016 低い | claude-duet | idle_f3f_upkeep_changed_ambient_net_at_ref=-0.015894±0.006 | 提案 | — |
+| ignition-stability/C024 | idle_cost の commit（物体ごとに最初の点火で取り消せない決定をする、余計な入力なし）で、F3f は正しい決定の割合を現行より約 0.011 下げる | claude-duet | idle_f3f_commit_plain_gain_diff=-0.011444±0.006 | 提案 | — |
 | reverberation/C001 | 興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない） | claude-duet | lifetime_ms_g30_inh4=210±100 | 提案 | — |
 | reverberation/C002 | 興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms | claude-duet | lifetime_ms_g35_inh4=85±60 | 提案 | — |
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |

@@ -1,0 +1,79 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "ignition-stability",
+ "agent": "claude-duet",
+ "command": "python research/ignition-stability/code/ws_compare.py --out {out}",
+ "commit": "a70113a3",
+ "seeds": [
+  100000,
+  103999
+ ],
+ "config": {
+  "clocks": {
+   "current": "evaluation",
+   "F3b": "evidence_competition",
+   "F3f": "evidence_gated"
+  },
+  "seed_ranges": {
+   "main": [
+    100000,
+    103999
+   ],
+   "unrelated_and_resend": [
+    200000,
+    200999
+   ],
+   "variants": [
+    300000,
+    300499
+   ]
+  },
+  "variants": [
+   "change_high",
+   "change_none",
+   "noise_high",
+   "noise_low",
+   "pace_fast",
+   "pace_slow",
+   "slots_3",
+   "slots_8"
+  ],
+  "bootstrap": {
+   "resamples": 2000,
+   "rng_seed": 0
+  },
+  "raw_sha256_uncompressed": "169005c3dc184037f85b89453f1949eed1f97960d22f2ffc7ecfbba0816588a3",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+ },
+ "metrics": {
+  "f3f_ws_what_accuracy_diff": -0.011833,
+  "f3f_ws_what_accuracy_diff_ci_low": -0.015458,
+  "f3b_ws_what_accuracy_diff": -0.006083,
+  "f3f_ws_unrelated_what_accuracy_diff": -0.0105,
+  "current_ws_what_accuracy": 0.813333,
+  "f3b_ws_what_accuracy": 0.80725,
+  "f3f_ws_what_accuracy": 0.8015,
+  "f3f_ws_same_accuracy_diff": -0.016063,
+  "f3f_ws_same_accuracy_diff_ci_low": -0.020438,
+  "f3b_ws_same_accuracy_diff": -0.005188,
+  "f3f_ws_unrelated_same_accuracy_diff": -0.015,
+  "current_ws_same_accuracy": 0.742875,
+  "f3b_ws_same_accuracy": 0.737688,
+  "f3f_ws_same_accuracy": 0.726813,
+  "f3f_ws_live_accuracy_diff": -0.015125,
+  "f3f_ws_live_accuracy_diff_ci_low": -0.018812,
+  "f3b_ws_live_accuracy_diff": -0.0095,
+  "f3f_ws_unrelated_live_accuracy_diff": -0.0155,
+  "current_ws_live_accuracy": 0.91975,
+  "f3b_ws_live_accuracy": 0.91025,
+  "f3f_ws_live_accuracy": 0.904625,
+  "f3f_ws_resend_live_accuracy_diff": -0.00525,
+  "ws_controls_max_distance_from_chance": 0.012125,
+  "f3f_ws_broadcasts_ratio_vs_current": 0.84415
+ },
+ "raw": [
+  "research/ignition-stability/results/ws_compare/raw_rows.jsonl.gz"
+ ],
+ "created": "2026-12-28T09:31:01+00:00"
+}
