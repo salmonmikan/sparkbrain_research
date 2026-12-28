@@ -35,18 +35,21 @@ MECHS = {
 
 
 def _weights(live: LiveField) -> np.ndarray:
-    exc = {k for k, e in LiveField(live.physics).field.connections.items() if e.weight > 0}
+    fresh = LiveField(live.physics, topology_seed=live.topology_seed)
+    exc = {k for k, e in fresh.field.connections.items() if e.weight > 0}
     return np.array([live.field.connections[k].weight for k in sorted(exc)])
 
 
 @pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
 @pytest.mark.parametrize("gain", [3.0, 3.5])
 @pytest.mark.parametrize("name", MECHS)
-def test_fast_field_is_spike_for_spike_the_runtime(name: str, gain: float) -> None:
+@pytest.mark.parametrize("topology", [41, 55])
+def test_fast_field_is_spike_for_spike_the_runtime(topology: int, name: str, gain: float) -> None:
     physics = FieldPhysics(exc_gain=gain)
     mech = MECHS[name]()
-    live = LiveField(physics, noise_seed=77, mechanisms=[] if mech is None else [mech])
-    fast = FastLive(physics, 77, MECHS[name](), 4000)
+    live = LiveField(physics, noise_seed=77, topology_seed=topology,
+                     mechanisms=[] if mech is None else [mech])  # fmt: skip
+    fast = FastLive(physics, 77, MECHS[name](), 4000, topology)
     for schedule, ms in ((None, 1000), (stroke("forward"), 500), (stroke("backward"), 700),
                          (poke((6, 7, 8, 9)), 1500)):  # fmt: skip
         if schedule is not None:

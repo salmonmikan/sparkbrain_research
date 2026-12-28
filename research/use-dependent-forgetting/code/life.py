@@ -56,22 +56,22 @@ def events(seed: int, history: str, n: int) -> list[Any]:
 
 
 @cache
-def place_edges(place: str, gain: float) -> np.ndarray:
+def place_edges(place: str, gain: float, topology: int = 41) -> np.ndarray:
     """Connections whose ends co-fire when a place is poked in a fresh field without noise."""
-    live = FastLive(FieldPhysics(exc_gain=gain, noise_rate_hz=0.0), 0, None, PROBE_MS)
+    live = FastLive(FieldPhysics(exc_gain=gain, noise_rate_hz=0.0), 0, None, PROBE_MS, topology)
     live.inject(poke(PLACES[place]))
     live.run(PROBE_MS)
     return live.cofired() > 0
 
 
-def side_edges(history: str, gain: float) -> tuple[np.ndarray, np.ndarray]:
+def side_edges(history: str, gain: float, topology: int = 41) -> tuple[np.ndarray, np.ndarray]:
     """Connections of the often poked place and of the rarely poked one, without the shared."""
-    often, rare = place_edges(history, gain), place_edges(OTHER[history], gain)
+    often, rare = (place_edges(p, gain, topology) for p in (history, OTHER[history]))
     return often & ~rare, rare & ~often
 
 
-def blocked(history: str, block: str, gain: float) -> np.ndarray:
-    often, rare = side_edges(history, gain)
+def blocked(history: str, block: str, gain: float, topology: int = 41) -> np.ndarray:
+    often, rare = side_edges(history, gain, topology)
     if block == "rare":
         return rare
     if block != "other":
@@ -93,7 +93,7 @@ def life(
     out["w_before"] = live.rel()
     if history in PLACES:
         for place in PLACES:
-            out[f"edges_{place}"] = place_edges(place, gain)
+            out[f"edges_{place}"] = place_edges(place, gain, topology)
     at0 = live.cofired()
     peak = 0.0
     for k, schedule in enumerate(todo):
@@ -104,7 +104,7 @@ def life(
     out["w_0"] = live.rel()
     ledger = live.ledger()
     if block is not None:
-        live.set_idle_growth(~blocked(history, block, gain))
+        live.set_idle_growth(~blocked(history, block, gain, topology))
     done, rates = 0, []
     for ms in checks:
         trace = live.run(ms - done)
