@@ -1,0 +1,26 @@
+{
+ "both_blocks": {
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "N4": false,
+  "N5": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "N1": true,
+   "N2": true,
+   "N3": true,
+   "N4": false,
+   "N5": true
+  },
+  "b": {
+   "N1": true,
+   "N2": true,
+   "N3": true,
+   "N4": false,
+   "N5": true
+  }
+ }
+}

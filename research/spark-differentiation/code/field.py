@@ -85,6 +85,18 @@ class Newborns:
 
 
 @dataclass(frozen=True)
+class Rivals:
+    """Units of the grid that quiet each other: each unit (no receptors) with the ``k`` others
+    whose excitatory inputs at the start are most alike (cosine), both ways. ``scatter`` lays the
+    same net over units drawn at random: as many links, as strong, but not between likes."""
+
+    k: int = 4
+    weight: float = -1.0
+    delay_ms: float = 1.0
+    scatter: bool = False
+
+
+@dataclass(frozen=True)
 class Net:
     """The wiring a field starts with, as arrays. Units ``n_grid`` and up are newborns."""
 
@@ -101,10 +113,36 @@ class Net:
     out_idx: np.ndarray
     in_ptr: np.ndarray
     in_idx: np.ndarray
+    rival: np.ndarray  # which connections are those of ``Rivals``
+
+
+def alike(rows: list[tuple[int, int, float, float]], excit: list[bool], n: int) -> np.ndarray:
+    """Units x units: how alike their excitatory inputs are, 0 to 1."""
+    x = np.zeros((n, n))
+    for s, t, w, _ in rows:
+        if excit[s] and w > 0:
+            x[t, s] += w
+    size = np.linalg.norm(x, axis=1, keepdims=True)
+    x /= np.where(size > 0, size, 1.0)
+    return x @ x.T
+
+
+def rival_pairs(like: np.ndarray, units: np.ndarray, rule: Rivals, seed: int) -> np.ndarray:
+    pairs = set()
+    for u in units:
+        near = sorted((int(v) for v in units if v != u), key=lambda v: (-like[u, v], v))
+        pairs |= {(min(u, v), max(u, v)) for v in near[: rule.k]}
+    out = np.array(sorted(pairs), dtype=int)
+    if rule.scatter:
+        to = np.arange(len(like))
+        to[units] = np.random.default_rng([seed, 11]).permutation(units)
+        out = to[out]
+    return out
 
 
 @lru_cache(maxsize=16)
-def net(topology: int, gain: float = 3.0, born: Newborns | None = None) -> Net:
+def net(topology: int, gain: float = 3.0, born: Newborns | None = None,
+        rivals: Rivals | None = None) -> Net:  # fmt: skip
     live = LiveField(FieldPhysics(exc_gain=gain), noise_seed=0, topology_seed=topology)
     fld = live.field
     n = len(fld.units)
@@ -112,7 +150,12 @@ def net(topology: int, gain: float = 3.0, born: Newborns | None = None) -> Net:
     rows = [(e.source_id, e.target_id, e.weight, e.delay_ms) for e in conns]
     base = [fld.units[u].base_threshold for u in range(n)]
     excit = [fld.units[u].excitatory for u in range(n)]
-    grid = n
+    grid, plain = n, len(rows)
+    if rivals:
+        units = np.setdiff1d(np.arange(n), live.receptors)
+        for a, b in rival_pairs(alike(rows, excit, n), units, rivals, topology).tolist():
+            rows += [(a, b, rivals.weight, rivals.delay_ms), (b, a, rivals.weight, rivals.delay_ms)]
+    rival = np.arange(plain, len(rows))
     for k in range(2 * len(born.sources) if born else 0):
         rows += [(s, n, born.weight_in, born.delay_ms) for s in born.sources[k // 2]]
         rows += [(n, t, born.weight_out, born.delay_ms) for t in born.targets[k // 2]]
@@ -127,7 +170,7 @@ def net(topology: int, gain: float = 3.0, born: Newborns | None = None) -> Net:
         out[s].append(i)
         if excit[s] and w > 0:
             into[t].append(i)
-    if born is None:  # the runtime's own order, so that firing is identical
+    if born is None and rivals is None:  # the runtime's own order, so that firing is identical
         index = {(e.source_id, e.target_id): i for i, e in enumerate(conns)}
         out = [[index[e.source_id, e.target_id] for e in fld.outgoing[u]] for u in range(n)]
         into = [[i for e in fld.incoming[u]
@@ -139,7 +182,7 @@ def net(topology: int, gain: float = 3.0, born: Newborns | None = None) -> Net:
     return Net(
         n, grid, *(np.array([r[k] for r in rows]) for k in range(4)), np.array(base),
         np.array(excit), tuple(live.receptors), ptr[0],
-        np.concatenate(out).astype(int), ptr[1], np.concatenate(into).astype(int),
+        np.concatenate(out).astype(int), ptr[1], np.concatenate(into).astype(int), rival,
     )  # fmt: skip
 
 

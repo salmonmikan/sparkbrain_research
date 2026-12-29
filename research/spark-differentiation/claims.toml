@@ -167,3 +167,157 @@ value = 2.2629
 tolerance = 0.75
 command = "python research/spark-differentiation/code/run.py --out {out}"
 result = "research/spark-differentiation/results/exp1/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-29
+statement = "似た Spark どうしを弱く抑え合わせても（−1）、経験の割合は増えない（抑え合いなしとの差が 0 をまたぐ）"
+metric = "real_experience_like_weak_minus_none"
+value = -0.0158
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせると（−3）、経験の割合は抑え合いなしの場より小さくなる"
+metric = "real_experience_like_strong_minus_none"
+value = -0.0471
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせると、その一生だけの巡り合わせの割合が、同じ強さをでたらめな相手に張った場より大きくなる"
+metric = "real_this_life_like_strong_minus_scatter"
+value = 0.1673
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせても、経験の取り分は配線の取り分より小さい"
+metric = "experience_minus_wiring_like_strong"
+value = -0.1166
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合う場は、その一生でたまたま中継になった 8 ユニットを黙らせると、ほかの一生で黙らせたときより答えの約 45% ぶん多く失う（答えそのものは約 6 分の 1 に減っている）"
+metric = "leans_life_like_strong"
+value = 0.4533
+tolerance = 0.18
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合う場の、つついたときの答えは約 11 発（抑え合いなしは約 66 発）"
+metric = "answer_like_strong"
+value = 11.1063
+tolerance = 4
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-29
+statement = "抑え合いなしの場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 3 割多く失う（線は決めていなかった）"
+metric = "leans_world_none"
+value = 0.3349
+tolerance = 0.13
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-29
+statement = "経験を 2 か所 2 分から 8 か所 10 分に増やしても、経験の取り分は増えない（差はほぼ 0）"
+metric = "real_experience_many_10_minus_two_2"
+value = 0.0043
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所の経験を 2 分から 10 分に延ばしても、経験の取り分は増えない（差はほぼ 0）"
+metric = "real_experience_two_10_minus_two_2"
+value = 0.0039
+tolerance = 0.025
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-29
+statement = "10 分経験したあとの経験の取り分は、読み取りの揺れを除いて約 13%"
+metric = "real_experience_two_10"
+value = 0.1266
+tolerance = 0.035
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-29
+statement = "先に 8 分刺激なしで過ごした場に 2 分の経験をさせると、始めから 2 分経験した場より経験の取り分が約 6 ポイント小さい（線は決めていなかった）"
+metric = "real_experience_old_2_minus_two_2"
+value = -0.0585
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所 10 分の場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 4 割多く失う"
+metric = "leans_world_two_10"
+value = 0.3712
+tolerance = 0.18
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに失う答えが約 2 割多い"
+metric = "leans_match_two_10"
+value = 0.1961
+tolerance = 0.14
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所 10 分の経験による違いは、入力を 2 分止めたあとも約 7 割残る"
+metric = "kept_two_10"
+value = 0.7237
+tolerance = 0.28
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"

@@ -750,3 +750,146 @@ value = 0.5194
 tolerance = 0.13
 command = "python research/use-dependent-forgetting/code/other_fields.py --out {out} --shapes denser"
 result = "research/use-dependent-forgetting/results/exp6/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16×16 の場では、よく突く回数を 18 回から 72 回に増やすと、差は戻らず約 0.10 縮む"
+metric = "16x16_p72_minus_p18_all_gap"
+value = -0.1034
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-29
+statement = "32×16 の場でも、18 回から 72 回に増やすと、差は約 0.08 縮む"
+metric = "32x16_p72_minus_p18_all_gap"
+value = -0.0847
+tolerance = 0.07
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-29
+statement = "まばらな場では、18 回から 36 回に増やしても、差はほとんど変わらない"
+metric = "sparse_p36_minus_p18_all_gap"
+value = -0.0182
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes sparse"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-29
+statement = "32×16 で差が戻らないのは、まれな側も強くなるため。突くのは 2 回のままなのに、よく突く側を 72 回にすると約 0.38 強くなる"
+metric = "32x16_p72_minus_p18_all_rare"
+value = 0.3827
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じとき、よく突いた側が強くなるのは約 0.30 で、まれな側の増えより小さい"
+metric = "32x16_p72_minus_p18_all_often"
+value = 0.298
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-29
+statement = "18 回突いたとき、32×16 のよく突いた側のつながりは、今の場（16×8）より約 0.20 弱い"
+metric = "32x16_shortfall_as_is"
+value = 0.1965
+tolerance = 0.11
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x8 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2026-12-29
+statement = "使われた回数を今の場にそろえて比べると、32×16 の不足は消える（同じ回数なら、むしろ少し強い）"
+metric = "32x16_shortfall_equal_use"
+value = -0.0654
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x8 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16×16 でも、使われた回数をそろえると不足は消える"
+metric = "16x16_shortfall_equal_use"
+value = -0.0554
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x8 16x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16×16 でも、入口に近い 4 列から出るつながりだけなら、差は約 0.47 残る"
+metric = "16x16_p18_near_gap"
+value = 0.4709
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16×16 で、入口から遠いつながりには、差がほとんどつかない"
+metric = "16x16_p18_far_gap"
+value = 0.0193
+tolerance = 0.16
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2026-12-29
+statement = "32×16 でも、入口に近いつながりだけなら、差は約 0.43 残る"
+metric = "32x16_p18_near_gap"
+value = 0.4297
+tolerance = 0.09
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-29
+statement = "32×16 で、入口から遠いつながりの差は約 0.11 にとどまる"
+metric = "32x16_p18_far_gap"
+value = 0.1083
+tolerance = 0.06
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 32x16"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16×8 で突く回数を 9 回に半分にすると、差は約 0.07 縮む（別の組では約 0.05 で、区間が 0 に触れる）"
+metric = "16x8_p9_minus_p18_all_gap"
+value = -0.0652
+tolerance = 0.07
+command = "python research/use-dependent-forgetting/code/poke_count.py --out {out} --shapes 16x8"
+result = "research/use-dependent-forgetting/results/exp7/result.json"
