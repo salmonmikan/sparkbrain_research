@@ -19,6 +19,7 @@ from run import TRIES, main, seconds
 from scene import GAP, TAP, Placed, Scenes, stimuli
 from turn import GROUPS, lead, told_apart
 
+AWAY = 80  # visits, about 12 minutes
 NEAR = 14  # ms from the scene to the cue: within reach of the rule that joins touches
 
 
@@ -53,6 +54,10 @@ class Plan:
     gaps: tuple[int, ...] = (1000,)  # ms from the scene to the cue in a reading
     more: tuple[int, ...] = (100, 1000, 10000, 60000)  # at the end, for ``scene``
     swap: int = 0  # from this visit on, each scene has the rests of the other (0: never)
+    learn: int = 0  # after that many visits to all scenes scene 0 stays away, then scene 1 (AWAY)
+    scenes: int = 2
+    drawn: int = 2  # that many are drawn, the first ``scenes`` of them are used
+    alike: bool = False  # scene.py: scenes that agree on some cues
 
 
 PLANS = {
@@ -65,11 +70,15 @@ PLANS = {
 
 def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] = ARMS,
          kind: type[Scenes] = Scenes) -> dict[str, Any]:  # fmt: skip
-    arm, (pairs, scenes) = arms[name], stimuli(seed)
+    arm, (pairs, scenes) = arms[name], stimuli(seed, plan.drawn, plan.alike)
+    pairs, scenes = pairs[: 3 * plan.scenes], scenes[: plan.scenes]
     rng = np.random.default_rng([seed, 32])
-    where = rng.integers(0, 2, plan.visits)
+    where = rng.integers(0, plan.scenes, plan.visits)
     if plan.blocks:
         where = np.arange(plan.visits) // plan.blocks % 2
+    for away, start in enumerate(range(plan.learn, plan.visits, AWAY) if plan.learn else ()):
+        others = [s for s in range(plan.scenes) if s != away]
+        where[start : start + AWAY] = rng.choice(others, len(where[start : start + AWAY]))
     told = rng.integers(0, 2, plan.visits) if arm.blind else where
     order = [[rng.permutation(3).tolist() for _ in range(plan.rounds)] for _ in where]
     wait = rng.integers(900, 1500, (plan.visits, 1 + 3 * plan.rounds))
@@ -79,6 +88,7 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
     tests: list[dict[str, Any]] = []
     told_so = getattr(arm.way, "told", False)  # doubt.py: the program says where it is
     stood = []  # at each cue: does the scene that is there stand?
+    picked: list[int] = []  # doubt.py: each time another scene was put up, was it that one?
 
     def unit_of(scene: int) -> int:
         source = set(life.row[list(scenes[scene])].tolist())
@@ -123,9 +133,11 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                     life.run(NEAR - 2)
                 stood.append(int(life.stands == unit_of(told[v])))
                 cue, rest = pairs[i + 3 * rule]
-                life.touch(cue, f"{'XY'[rule]}{i}:cue")
+                life.touch(cue, f"{'XYZW'[rule]}{i}:cue")
                 life.run(GAP - 2)
-                life.touch(rest, f"{'XY'[rule]}{i}")
+                life.touch(rest, f"{'XYZW'[rule]}{i}")
+                if len(getattr(life, "doubts", ())) > len(picked):
+                    picked.append(int(life.stands == unit_of(told[v])))
                 k += 1
                 life.run(int(wait[v, k]))
     test(plan.visits, plan.more if name in ("scene", "older") and not plan.blocks else normal)
@@ -139,7 +151,7 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
         "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
         "marks": [[s.t, len(s.fired)] for s in life.marks.values()],
         "hz": seconds(life.rate),
-        **({"doubts": life.doubts} if hasattr(life, "doubts") else {}),
+        **({"doubts": life.doubts, "picked": picked} if hasattr(life, "doubts") else {}),
     }
 
 
