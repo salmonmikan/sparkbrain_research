@@ -54,6 +54,11 @@ this field's own rate (about 5 spikes a second per unit); a field of another siz
 need another number. A connection that has faded to exactly nothing does not come back.
 ``mech.refill = 4`` switches it while the field runs.
 
+``RECOMMENDED`` is that set of four. ``python -m sparkbrain.runtime --learn use`` starts with
+it (not together with ``--birth surprise``, which was only tested without it); ``UseRule()``
+itself keeps the defaults named above. In fields of 16x16 and 32x16 units and in a sparse one
+the gap between places is smaller with it (C061-C064).
+
 Every change of a setting is kept in ``settings_log`` with its field time and the number of
 inputs that had come by then (which of the two came first at the same time can matter).
 Together with the field's ``input_log`` it rebuilds a run in which settings were switched:
@@ -106,6 +111,10 @@ class UseRule:
             raise ValueError("refill must be 0 (off) or more, in spikes per second (4 = tested)")
         if not self.refill_ms > 0.0:
             raise ValueError("refill_ms must be more than 0")
+
+
+# keeps both the gap between places and the firing (C049-C052, C057); use it from the start
+RECOMMENDED = UseRule(idle=0.01, forget=0.5, count="input", refill=4.0)
 
 
 def _to_json(settings: dict[str, Any]) -> dict[str, Any]:
