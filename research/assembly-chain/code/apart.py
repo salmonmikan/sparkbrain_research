@@ -183,7 +183,6 @@ def main() -> None:
         if len(used) >= NEEDED:  # the plan: fewer, no verdict
             summary |= over_wirings(used)
         extra = {
-            "metrics": weaker.flat(summary),
             "command": f"{command} --across {shown(a.across)}",
             "raw": [f"{shown(d)}/summary.json" for d in dirs],
         }

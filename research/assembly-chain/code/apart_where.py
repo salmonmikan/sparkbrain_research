@@ -4,8 +4,9 @@
 
 Reads the stored raw data of results/exp7/inh2. Per way to cap and amount taught it counts
 how often each step of the relay follows once the one before it happened, and where the
-excitatory weight into the three Assemblies comes from. Not part of the plan; nothing is
-judged here.
+excitatory weight into the three Assemblies comes from. It also gives how much more the relay
+shows with the group cap than with one cap, per order taught, wrong orders included. Not part
+of the plan; nothing is judged here.
 """
 
 from __future__ import annotations
@@ -70,17 +71,28 @@ def sources(raw: dict[str, np.ndarray], who: dict[str, int], topology: int) -> d
     return out
 
 
+def rises(rows: list[dict]) -> dict[str, list[float]]:
+    """Relay with the group cap - with one cap, per order that was taught."""
+    out = {}
+    for n in apart.CYCLES:
+        for kind in ("taught", "reverse", "shuffled"):
+            x = [r[f"{kind}_group{n}"][0] - r[f"{kind}_one{n}"][0] for r in rows]
+            out[f"rise_{kind}_{n}"] = amount.interval(np.array(x))
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--root", type=Path, default=EXP7, help="directory of topology*/")
     a = p.parse_args()
-    rows, came, used, seeds = [], [], [], []
+    rows, came, kept, used, seeds = [], [], [], [], []
     for d in sorted(a.root.glob("topology*")):
         s = json.loads((d / "summary.json").read_text())
         if not s["usable"]:
             continue
         used.append(d.name)
+        kept.append(s)
         with np.load(d / "raw.npz") as z:
             raw = dict(z)
         seeds = [int(x) for x in raw["seeds"]]
@@ -92,6 +104,7 @@ def main() -> None:
         for step, v in zip(("start", "middle", "end"), values, strict=True):
             out[f"{k}_{step}"] = v
     out |= {k: round(float(np.mean([c[k] for c in came])), 4) for k in came[0]}
+    out |= rises(kept)
     a.out.mkdir(parents=True, exist_ok=True)
     shown = order.exp1.shown
     command = f"python research/assembly-chain/code/apart_where.py --out {shown(a.out)}"
