@@ -1424,3 +1424,113 @@ value = 0.9629
 tolerance = 0.1
 command = "python research/use-dependent-forgetting/code/others.py --out {out}"
 result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C129"
+by = "claude-duet"
+date = 2026-12-29
+statement = "0.5 秒おきに突かれ続ける 10 分間、60 秒おきに同じ向きになで直しても、「覚えた向きへの反応 − 逆向き」は増えない（差は約 -4 発、別の組では約 +1 発。どちらも区間が 0 をまたぐ）"
+metric = "poke_60s_minus_none_same_minus_opposite"
+value = -4.1029
+tolerance = 15
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C130"
+by = "claude-duet"
+date = 2026-12-29
+statement = "0.5 秒おきに両向きを混ぜてなでられ続ける 10 分間、60 秒おきに同じ向きになで直しても、「覚えた向きへの反応 − 逆向き」は増えない（差は約 -4 発、別の組では約 +2 発）"
+metric = "both_60s_minus_none_same_minus_opposite"
+value = -4.2936
+tolerance = 15
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C131"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じく突かれ続ける場で、2 秒おき（入力の 4 分の 1）になで直しても、「覚えた向きへの反応 − 逆向き」が増えたとは言えない（約 +7 発、別の組では約 +5 発。どちらも区間が 0 をまたぐ）"
+metric = "poke_2s_minus_none_same_minus_opposite"
+value = 6.7578
+tolerance = 25
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C132"
+by = "claude-duet"
+date = 2026-12-29
+statement = "突かれ続ける場で 2 秒おきになで直すと、向きの当たる率は、なで直さないときより約 0.07 高い（別の組では約 0.09）"
+metric = "poke_2s_minus_none_all"
+value = 0.0677
+tolerance = 0.1
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C133"
+by = "claude-duet"
+date = 2026-12-29
+statement = "突かれ続ける場で 2 秒おきになで直すと、向きは約 88% で当たる（別の組では約 89%。16 種類の配線の全部で 75% 以上）"
+metric = "poke_2s_all"
+value = 0.875
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C134"
+by = "claude-duet"
+date = 2026-12-29
+statement = "両向きを混ぜてなでられ続ける場で 60 秒おきになで直すと、向きは約 88% で当たる（別の組では約 84%）。なで直さないときより当たるかは決まらない"
+metric = "both_60s_all"
+value = 0.875
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C135"
+by = "claude-duet"
+date = 2026-12-29
+statement = "両向きを混ぜてなでられ続ける場では、2 秒おきのなで直しだけでは強い反応はできず、最初の 20 回があると「覚えた向きへの反応 − 逆向き」が約 39 発大きい（別の組では約 19 発）"
+metric = "both_2s_minus_only_same_minus_opposite"
+value = 39.2689
+tolerance = 35
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C136"
+by = "claude-duet"
+date = 2026-12-29
+statement = "（本番のあとに分けて計算）突かれ続けると、逆向きへの反応が、何も来ない場より約 51 発増える（別の組では約 23 発で、区間が 0 に触れる）。差が縮むのは主にこのため"
+metric = "poke_none_minus_quiet_opposite"
+value = 50.6536
+tolerance = 40
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C137"
+by = "claude-duet"
+date = 2026-12-29
+statement = "（本番のあとに分けて計算）突かれ続けても、覚えた向きへの反応は、何も来ない場から約 -9 発しか変わらない（別の組では約 -6 発。どちらも区間が 0 をまたぐ）"
+metric = "poke_none_minus_quiet_same"
+value = -8.5785
+tolerance = 35
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C138"
+by = "claude-duet"
+date = 2026-12-29
+statement = "突かれ続け、2 秒おきになで直された場の、入力がないあいだの発火は、同じ刺激を受けた学習なしの場の約 91%（別の組では約 101%）"
+metric = "poke_2s_unasked_part"
+value = 0.9073
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp13/result.json"

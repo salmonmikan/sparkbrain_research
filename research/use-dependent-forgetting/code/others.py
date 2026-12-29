@@ -127,8 +127,10 @@ def job(key: Key) -> dict[str, Any]:
     return row
 
 
-def table(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
-    """measure -> one value per wiring."""
+def table(
+    rows: list[dict[str, Any]], ts: list[int], lives: dict[str, Any] = LIVES
+) -> dict[str, np.ndarray]:
+    """measure -> one value per wiring. The first of ``lives`` got no other input."""
     out: dict[str, list[float]] = {}
 
     def add(key: str, value: float) -> None:
@@ -141,7 +143,7 @@ def table(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
             for h in WAYS_TO_STROKE
         ]  # fmt: skip
         quiet: list[np.ndarray] = []
-        for name, (arm, _, _) in LIVES.items():
+        for name, (arm, *_) in lives.items():
             # seed x probe x (nothing, forward, backward) x unit
             spikes = [
                 np.array([[[unpack(s) for s in p] for p in r[name]["spikes"]] for r in side], float)
@@ -150,7 +152,7 @@ def table(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
             x = [s[:, :, 1:] - s[:, :, :1] for s in spikes]
             x = [s.reshape(*s.shape[:2], -1) for s in x]
             mean = [s.mean(axis=1) for s in x]
-            quiet = quiet or mean  # "quiet" is the first of LIVES
+            quiet = quiet or mean
             add(f"{name}_all", guess(*mean, *(m[:, None] for m in mean)))
             add(f"{name}_one", guess(*mean, *x))
             if arm == R:
