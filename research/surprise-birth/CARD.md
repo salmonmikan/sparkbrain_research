@@ -5,7 +5,7 @@ question = "予測が外れたときに新しい Spark が生まれると、前�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime"]
+branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3"]
 prs = [245, 251, 252]
 updated = 2026-12-29
 +++
@@ -18,7 +18,8 @@ updated = 2026-12-29
 2. 30 分でも「はい」（配線 41）。生まれた Spark が**自分の合図だけで**発火するように直すと、古い組も、最後に現れた新しい組も 8 割以上当てられ、数も線の内側（C014〜C018）。直す前は届かなかった（C008、C009）。
 3. ただし、別の配線では 3 つのうち 2 つで線が 1 か所ずつ落ち、60 分では数がまだゆっくり増えている（C023）。
 4. 効いたのは主に「合図だけで発火する」こと（C022）。それが実験1の失敗の原因だったかは、向きは合うが線に届かず、確かめきれていない（C020）。
-5. 当てやすさに効いているのは「この組をつなぐ Spark がまだいない」の部分。予告の外れを測っても当てやすさは良くならない（C010）。
+5. 同じ刺激なら前の Spark を**使い回す**と、数は増え続けなくなる（同じなで方 15 分で 88 個 → 26 個、新しい組が来続ける 60 分で 21 個 → 14 個。C024〜C027）。ただし先に決めた線では「いいえ」: 60 分後の古い組が今の形と同じだと確かめられなかった（−13 / −4 ポイント。C028）。
+6. 当てやすさに効いているのは「この組をつなぐ Spark がまだいない」の部分。予告の外れを測っても当てやすさは良くならない（C010）。
 
 ## おすすめ（runtime に切り替え式で入れた。既定は変えていない）
 
@@ -31,6 +32,8 @@ updated = 2026-12-29
 - 2026-12-28 ゆうきさん「試す」: 合図だけで発火する Spark に直し、30 分をやり直す → 実験2。
 - 2026-12-29 ゆうきさん「入れる」: runtime に切り替え式で入れる → `SurpriseBirth`（`--birth surprise`、既定は off）。実験2の「own」と、発火、生まれた Spark、消えた Spark、重みが一致する（3 つの場、各 56 秒、`test_grow.py`）。
 
+- 2026-12-29 ゆうきさん「試す」: Spark が増え続けないようにする実験をする → 実験3。
+
 ## runtime で動かして見えたこと（主張ではない。`results/runtime_switch/`、16 seed）
 
 - 組を 5 回見せたあと合図だけを入れると、続きの 3 か所のうち発火したのは 91 %。生まれない場合は 5 %。
@@ -38,17 +41,16 @@ updated = 2026-12-29
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 次に、数が増え続けないようにする実験をするか。
+- 使い回す形を、runtime に別の切り替えとして入れるか、先に「60 分後の古い組」を seed を増やして確かめるか。
 
 ## 次の候補
 
-- 同じなで方では新しい Spark が増えないようにする。
-- もう来ない組の Spark を消して、60 分でも数が落ち着くようにする。
+- 使い回す形で、60 分後の古い組が本当に下がるのかを、seed を増やして確かめる。
 - 合図が欠けたり、時刻がばらついたりしても思い出せるか。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)
-- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)
-- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`judge.py` 判定、`runtime_switch.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
+- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)
+- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)
+- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`judge.py` 判定、`runtime_switch.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
 - 結果: `results/`
