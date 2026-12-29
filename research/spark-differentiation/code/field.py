@@ -271,6 +271,15 @@ class Field:
     def load(self, s: State) -> None:
         self.lib.sim_set(self.ptr, _d(s.w), _d(s.base), _d(s.tau))
 
+    def use(self, value: np.ndarray | None = None) -> np.ndarray:
+        """How often each connection was used, which is what keeps it from being cut back;
+        with ``value``, set it first."""
+        if value is not None:
+            self.lib.sim_set_use(self.ptr, _d(value))
+        out = np.zeros(self.m)
+        self.lib.sim_use(self.ptr, _d(out))
+        return out
+
     def mute(self, units: Any) -> None:
         flags = np.zeros(self.n, dtype=np.int32)
         flags[list(units)] = 1

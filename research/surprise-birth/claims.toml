@@ -378,3 +378,69 @@ value = 0.081
 tolerance = 0.06
 command = "python research/surprise-birth/code/exp4.py --out {out} --seeds 3300 3396"
 result = "research/surprise-birth/results/exp4_a/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分のあいだ別の刺激が来続けると、20 回見て来なくなった組を当てられるのは約 4 分（もう 1 組の seed では約 5 分）。使い回さない形は 4.5 分と 6.0 分"
+metric = "minutes__busy__reuse_many"
+value = 4.1154
+tolerance = 2.0
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-29
+statement = "5 回見て来なくなった組を当てられるのは 1〜2 分（使い回す形で 1.8 分、もう 1 組の seed では 0.8 分。使い回さない形は 1.6 分と 1.0 分）"
+metric = "minutes__busy__reuse_few"
+value = 1.7647
+tolerance = 1.1
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-29
+statement = "Spark を使い回しても、来なくなった組の当てやすさ（20 回見た組、止まってから 15 分の平均）は 配線 41 では 10 ポイント以上は下がらない（差は −3 [−7, +1] ポイント、もう 1 組の seed では −3 [−6, 0] ポイント）。別の配線 7 では −7 [−11, −3] ポイントで、この線に届かない"
+metric = "held__busy__reuse-own_many"
+value = -0.0306
+tolerance = 0.05
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-29
+statement = "20 回見た組は、5 回見た組より長く覚えている（使い回す形で 2.4 分長い。比は 2.3 倍 [1.5, 3.3]、もう 1 組の seed では 6.3 倍 [2.4, 10.9]）。先に決めた「2 倍より長い」の線には、1 組目が届かない"
+metric = "minutes__busy__reuse_many-reuse_few"
+value = 2.3507
+tolerance = 2.3
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-29
+statement = "止まったあと何も来なくても、同じくらいの速さで忘れる（20 回見た組で 3.6 分、もう 1 組の seed では 6.4 分）。忘れるのは、新しい刺激に押し出されるからではない"
+metric = "minutes__quiet__reuse_many"
+value = 3.5909
+tolerance = 3.0
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-29
+statement = "20〜30 分後には、20 回見た組も偶然と見分けがつかない（当てやすさ 0.45、もう 1 組の seed では 0.51。0.5 が偶然）"
+metric = "late__busy__reuse_many"
+value = 0.447
+tolerance = 0.12
+command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
+result = "research/surprise-birth/results/exp5_a/result.json"
