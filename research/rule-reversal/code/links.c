@@ -1,5 +1,5 @@
 /* The field of research/surprise-birth with one more thing: a link out of a born unit can be
- * added, or given another weight, while the unit lives. */
+ * added, or given another weight or delay, while the unit lives. */
 #include "../../surprise-birth/code/grow.c"
 
 /* The link u -> to now has this weight, and this is its full strength (what sim_hit brings
@@ -19,4 +19,9 @@ int sim_link(Sim *s, int u, int to, double full, double w, double delay, int use
     s->use[e] = 0; s->born[e] = 1;
     add(&s->out[u], e); add(&s->in[to], e);
     return 1;
+}
+
+/* What unit u says arrives this long after it fires, from now on. */
+void sim_delay(Sim *s, int u, double delay) {
+    for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = delay;
 }

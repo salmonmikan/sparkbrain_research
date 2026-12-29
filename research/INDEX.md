@@ -10,7 +10,7 @@
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
-| [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
+| [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 24件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 26件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-29 |
@@ -117,6 +117,17 @@
 | rule-reversal/C011 | その代わり、青に戻ったあとの緑は約 56% まで薄れる（弱めない場合は 84%） | claude-duet | new_3_160__doubt=0.5625±0.15 | 提案 | — |
 | rule-reversal/C012 | 30 秒しか経験していない青は、そのあと何も来なくても 10 分で約 54%（偶然 50%）まで薄れる | claude-duet | old_2_160__gone=0.5417±0.15 | 提案 | — |
 | rule-reversal/C013 | 規則が 30 秒ごとに入れ替わっても、生きている Spark は 16 期目の終わりで 6 個（合図 3 つ × 続き 2 つ）のまま増えない（12 配線） | claude-duet | alive_16_8__own=6±1 | 提案 | — |
+| rule-reversal/C014 | 外れた Spark を 7 ms 遅らせると、規則が変わったあと（2 期と 3 期の終わり）に今の規則が先に出る割合は約 90%（もう 1 組は 93%） | claude-duet | first_ends__late=0.8993±0.1 | 提案 | — |
+| rule-reversal/C015 | そのとき、今の規則でないほうの記憶も約 86% 当てられる（もう 1 組は 81%） | claude-duet | other_ends__late=0.8646±0.1 | 提案 | — |
+| rule-reversal/C016 | 何もしないと、今の規則が先に出る割合は約 55%（もう 1 組は 60%）で、ほとんど選べない | claude-duet | first_ends__own=0.5521±0.12 | 提案 | — |
+| rule-reversal/C017 | 外れた Spark のつながりを弱める方法では、今の規則でないほうの記憶は約 63% まで薄れる（もう 1 組は 57%） | claude-duet | other_ends__doubt=0.625±0.12 | 提案 | — |
+| rule-reversal/C018 | 規則が変わって 3 巡で、今の規則が先に出る割合は約 89% になる（もう 1 組は 88%） | claude-duet | first_soon__late=0.8924±0.1 | 提案 | — |
+| rule-reversal/C019 | 両方の記憶と先に出ることが 1 つの配線の中で全部そろうのは約 46%（もう 1 組は 33%）で、過半数に届かない | claude-duet | does_both__late=0.4583±0.2 | 提案 | — |
+| rule-reversal/C020 | 外れた Spark を黙らせると、今の規則でないほうは合図では約 55%（偶然 50%）しか当てられない（もう 1 組は 45%） | claude-duet | other_ends__quiet=0.5521±0.15 | 提案 | — |
+| rule-reversal/C021 | 黙らせた Spark の控えを解くと、2 期の終わりの青は約 90% 当てられる。消えたのではなく隠れている（もう 1 組は 86%） | claude-duet | old_lifted_2_160__quiet=0.9028±0.15 | 提案 | — |
+| rule-reversal/C022 | 2 割の例外が混ざっても、今の規則が先に出る割合は約 87%（もう 1 組は 85%） | claude-duet | first_steady__late=0.8744±0.08 | 提案 | — |
+| rule-reversal/C023 | 1 回外れただけで控えにすると、2 割の例外で約 75% に落ちる（もう 1 組も 75%） | claude-duet | first_steady__hasty=0.7477±0.08 | 提案 | — |
+| rule-reversal/C024 | 何も来ないまま 10 分たつと、どちらが今の規則だったかは約 49%（偶然 50%）で、分からなくなる（12 配線） | claude-duet | first_3_160__late=0.4861±0.2 | 提案 | — |
 | sense-to-ignition/C001 | なでる向きの課題（clean_switch, 8 seed）で、Assembly 由来の証拠（S_profile）の正答率は約0.53で、生の発火データ（R_raster 0.54）を上回らない | claude-duet | accuracy_clean=0.5312±0.02 | 提案 | — |
 | sense-to-ignition/C002 | 位置 ±0.3・時刻 ±0.5 ms のずれ（jitter_switch）で、S_profile の正答率は約0.39に落ちる（R_raster は0.53） | claude-duet | accuracy_jitter=0.3854±0.03 | 提案 | — |
 | similar-stimuli/C001 | 覚えた合図が少し違う形（1 か所欠ける、1 か所または全部が 1 つ隣にずれる、2 ms ずつばらつく）で来ても、候補の Spark は約 76% で続きを思い出す（Spark がないと約 5%。決めた線は 75% 以上で、別の 8 配線では 74.6% とわずかに届かない） | claude-duet | right_small__alike=0.7615±0.08 | 提案 | — |
