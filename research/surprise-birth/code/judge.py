@@ -195,17 +195,38 @@ def judge6(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def seventh(s: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 7: ten comings in a row, or with gaps between them."""
+    held, cover = s["held"], s["cover"]
+    apart = [held[f"reuse_{p}-row"] for p in ("short", "grow")]
+    return {
+        "R1": all(x[2] < 0.07 for x in apart),
+        "R2": all(x[1] > -0.07 for x in apart),
+        "R3": cover["reuse_grow-early"][1] > 0 and held["reuse_grow-once"][1] > 0,
+        "R4": held["reuse_even-row"][2] < 0 and cover["reuse_grow-even"][1] > 0,
+    }
+
+
+def judge7(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: seventh(read(b)) for b in "ab"}
+    return {
+        "both_blocks": {r: blocks["a"][r] and blocks["b"][r] for r in blocks["a"]},
+        "blocks": blocks,
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
-    p.add_argument("--exp", type=int, choices=(1, 2, 3, 4, 5, 6), default=1)
+    p.add_argument("--exp", type=int, choices=(1, 2, 3, 4, 5, 6, 7), default=1)
     a = p.parse_args()
 
     def read(name: str) -> dict[str, Any]:
         return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
 
-    out = {1: judge1, 2: judge2, 3: judge3, 4: judge4, 5: judge5, 6: judge6}[a.exp](read)
+    judges = (judge1, judge2, judge3, judge4, judge5, judge6, judge7)
+    out = judges[a.exp - 1](read)
     text = json.dumps(out, indent=1)
     print(text)
     if a.out:
