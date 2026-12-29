@@ -1,0 +1,261 @@
+{
+ "assemblies": 13,
+ "place_assembly": {
+  "L": 2,
+  "M": 5,
+  "R": 1
+ },
+ "place_clear": {
+  "L": 0.6333,
+  "M": 0.6979,
+  "R": 0.675
+ },
+ "usable": true,
+ "inhibition": 2.0,
+ "runaway_before": 0,
+ "taught_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_LR_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_RL_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reverse_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_5": [
+  0.0104,
+  0.0,
+  0.026
+ ],
+ "over_reverse_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "calm_over_reverse_5": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_shuffled_5": [
+  -0.0104,
+  -0.026,
+  0.0
+ ],
+ "calm_over_shuffled_5": [
+  -0.0101,
+  -0.0254,
+  0.0
+ ],
+ "null_5": 0.002,
+ "null_max_5": 0.0042,
+ "runaway_5": 0,
+ "burst_5": 0.0288,
+ "passes_5": false,
+ "taught_20": [
+  0.0083,
+  0.0,
+  0.0188
+ ],
+ "taught_LR_20": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_RL_20": [
+  0.0167,
+  0.0,
+  0.0376
+ ],
+ "reverse_20": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_20": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_reverse_20": [
+  0.0083,
+  0.0,
+  0.0188
+ ],
+ "calm_over_reverse_20": [
+  0.009,
+  0.0,
+  0.0206
+ ],
+ "over_shuffled_20": [
+  0.0083,
+  0.0,
+  0.0188
+ ],
+ "calm_over_shuffled_20": [
+  0.009,
+  0.0,
+  0.0206
+ ],
+ "null_20": 0.016,
+ "null_max_20": 0.024,
+ "runaway_20": 0,
+ "burst_20": 0.02,
+ "passes_20": false,
+ "taught_80": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "taught_LR_80": [
+  0.0042,
+  0.0,
+  0.0104
+ ],
+ "taught_RL_80": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reverse_80": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_80": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_reverse_80": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "calm_over_reverse_80": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "over_shuffled_80": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "calm_over_shuffled_80": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "null_80": 0.0005,
+ "null_max_80": 0.0021,
+ "runaway_80": 0,
+ "burst_80": 0.0063,
+ "passes_80": false,
+ "taught_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_LR_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_RL_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reverse_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_320": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "over_reverse_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "calm_over_reverse_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_shuffled_320": [
+  -0.001,
+  -0.0031,
+  0.0
+ ],
+ "calm_over_shuffled_320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "null_320": 0.0009,
+ "null_max_320": 0.0021,
+ "runaway_320": 0,
+ "burst_320": 0.0056,
+ "passes_320": false,
+ "taught_keep": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "taught_LR_keep": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_RL_keep": [
+  0.0021,
+  0.0,
+  0.0063
+ ],
+ "reverse_keep": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_reverse_keep": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "calm_over_reverse_keep": [
+  0.0014,
+  0.0,
+  0.0042
+ ],
+ "null_keep": 0.0022,
+ "null_max_keep": 0.0042,
+ "runaway_keep": 0,
+ "burst_keep": 0.0125,
+ "order_5": 0.7136,
+ "order_20": 0.8681,
+ "order_80": 0.9619,
+ "order_320": 1.0,
+ "order_keep": 1.066,
+ "like_320_5": 0.4629,
+ "like_320_20": 0.821,
+ "like_320_80": 0.9638,
+ "like_320_320": 1.0,
+ "like_320_keep": 0.8791,
+ "topology": 224
+}
