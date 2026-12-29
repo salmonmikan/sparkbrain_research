@@ -96,4 +96,5 @@ def test_the_deep_poke_is_in_the_places_own_columns() -> None:
         for p in PLACES:
             assert {u % w for u in deep[p]} == set(SHAPES[name].place(p))
             assert {u // w for u in deep[p]} == {0, *DEEP_ROWS} == {u // w for u in middle[p]}
+            assert len(set(deep[p])) == len(set(middle[p])) == len(deep[p])  # equal input
         assert middle["left"][w // 16 * 5 :] == middle["right"][w // 16 * 5 :]

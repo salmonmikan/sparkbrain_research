@@ -6,7 +6,7 @@ Experiment 7 found that in larger fields the often/rare difference is missing in
 far from the receptors, which a poke hardly uses. Here every poke also hits units of three
 deeper rows at the same moment, in the columns of the poked place ("deep"). Beside it: pokes at the
 receptors only ("entrance"), and the same deeper rows hit in the middle columns whichever place
-is poked ("middle": more input, but none that belongs to a place).
+is poked ("middle": as much input as "deep", but none that belongs to a place).
 The connections read out are the ones of experiments 6 and 7: a place's own, by a poke at the
 receptors of the untouched field. ``stim`` reads out the ones the arm's own input uses instead.
 A wiring is the unit: its lives are averaged first.
@@ -57,10 +57,11 @@ def units(name: str, poked: str) -> dict[str, tuple[int, ...]]:
     """The units hit by a poke at each place (row * width + column)."""
     shape = SHAPES[name]
     w = shape.width
-    middle = tuple(range(6 * w // 16, 10 * w // 16))
     out = {}
     for place in PLACES:
         top = shape.place(place)
+        first = (w - len(top)) // 2  # as many units as a place has, so the input is the same size
+        middle = tuple(range(first, first + len(top)))
         columns = {"entrance": (), "deep": top, "middle": middle}[poked]
         out[place] = top + tuple(row * w + x for row in DEEP_ROWS for x in columns)
     return out
