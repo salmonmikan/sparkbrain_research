@@ -132,6 +132,7 @@ void sim_free(Sim *s) {
     free(s->q); free(s->sp); free(s);
 }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
+void sim_weights(Sim *s, const double *w) { memcpy(s->w, w, 8 * s->m); }
 void sim_grow(Sim *s, const double *grow) { memcpy(s->grow, grow, 8 * s->m); }
 void sim_fadex(Sim *s, const double *x) { memcpy(s->fadex, x, 8 * s->m); }
 void sim_ledger(const Sim *s, double *grown, double *faded, double *given) {

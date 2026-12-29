@@ -1,0 +1,331 @@
+{
+ "assemblies": 13,
+ "place_assembly": {
+  "L": 3,
+  "M": 8,
+  "R": 10
+ },
+ "place_clear": {
+  "L": 0.6333,
+  "M": 0.6667,
+  "R": 0.5646
+ },
+ "usable": true,
+ "inhibition": 2.0,
+ "runaway_before": 0,
+ "taught_one20": [
+  0.1219,
+  0.0771,
+  0.175
+ ],
+ "taught_LR_one20": [
+  0.2042,
+  0.1271,
+  0.3
+ ],
+ "taught_RL_one20": [
+  0.0396,
+  0.0042,
+  0.1
+ ],
+ "reverse_one20": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_one20": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_reverse_one20": [
+  0.1219,
+  0.0771,
+  0.175
+ ],
+ "calm_over_reverse_one20": [
+  0.12,
+  0.0769,
+  0.1684
+ ],
+ "over_shuffled_one20": [
+  0.1219,
+  0.0771,
+  0.175
+ ],
+ "calm_over_shuffled_one20": [
+  0.12,
+  0.0769,
+  0.1684
+ ],
+ "null_one20": 0.0764,
+ "null_max_one20": 0.0917,
+ "runaway_one20": 0,
+ "burst_one20": 0.0729,
+ "passes_one20": false,
+ "taught_one320": [
+  0.2115,
+  0.1323,
+  0.2959
+ ],
+ "taught_LR_one320": [
+  0.4229,
+  0.2646,
+  0.5917
+ ],
+ "taught_RL_one320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reverse_one320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_one320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_reverse_one320": [
+  0.2115,
+  0.1323,
+  0.2959
+ ],
+ "calm_over_reverse_one320": [
+  0.2094,
+  0.1301,
+  0.2937
+ ],
+ "over_shuffled_one320": [
+  0.2115,
+  0.1323,
+  0.2959
+ ],
+ "calm_over_shuffled_one320": [
+  0.2094,
+  0.1301,
+  0.2937
+ ],
+ "null_one320": 0.0926,
+ "null_max_one320": 0.1021,
+ "runaway_one320": 0,
+ "burst_one320": 0.0462,
+ "passes_one320": true,
+ "taught_group20": [
+  0.0969,
+  0.0656,
+  0.1313
+ ],
+ "taught_LR_group20": [
+  0.175,
+  0.1146,
+  0.2417
+ ],
+ "taught_RL_group20": [
+  0.0187,
+  0.0042,
+  0.0354
+ ],
+ "reverse_group20": [
+  0.0031,
+  0.0,
+  0.0063
+ ],
+ "shuffled_group20": [
+  0.0052,
+  0.001,
+  0.0094
+ ],
+ "over_reverse_group20": [
+  0.0938,
+  0.0615,
+  0.1292
+ ],
+ "calm_over_reverse_group20": [
+  0.0947,
+  0.0617,
+  0.1329
+ ],
+ "over_shuffled_group20": [
+  0.0917,
+  0.0615,
+  0.126
+ ],
+ "calm_over_shuffled_group20": [
+  0.0926,
+  0.061,
+  0.1299
+ ],
+ "null_group20": 0.0584,
+ "null_max_group20": 0.0677,
+ "runaway_group20": 0,
+ "burst_group20": 0.005,
+ "passes_group20": false,
+ "taught_group320": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "taught_LR_group320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "taught_RL_group320": [
+  0.0021,
+  0.0,
+  0.0063
+ ],
+ "reverse_group320": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "shuffled_group320": [
+  0.0063,
+  0.0021,
+  0.0104
+ ],
+ "over_reverse_group320": [
+  0.0,
+  -0.0031,
+  0.0031
+ ],
+ "calm_over_reverse_group320": [
+  0.0,
+  -0.0031,
+  0.0031
+ ],
+ "over_shuffled_group320": [
+  -0.0052,
+  -0.0094,
+  -0.0021
+ ],
+ "calm_over_shuffled_group320": [
+  -0.0052,
+  -0.0094,
+  -0.0021
+ ],
+ "null_group320": 0.0072,
+ "null_max_group320": 0.0104,
+ "runaway_group320": 0,
+ "burst_group320": 0.0021,
+ "passes_group320": false,
+ "taught_random20": [
+  0.074,
+  0.0427,
+  0.1073
+ ],
+ "taught_LR_random20": [
+  0.0792,
+  0.0271,
+  0.1438
+ ],
+ "taught_RL_random20": [
+  0.0687,
+  0.0396,
+  0.1
+ ],
+ "reverse_random20": [
+  0.001,
+  0.0,
+  0.0031
+ ],
+ "shuffled_random20": [
+  0.0125,
+  0.0021,
+  0.026
+ ],
+ "over_reverse_random20": [
+  0.0729,
+  0.0427,
+  0.1052
+ ],
+ "calm_over_reverse_random20": [
+  0.0755,
+  0.0439,
+  0.1089
+ ],
+ "over_shuffled_random20": [
+  0.0615,
+  0.0354,
+  0.0896
+ ],
+ "calm_over_shuffled_random20": [
+  0.0646,
+  0.0372,
+  0.0934
+ ],
+ "null_random20": 0.0548,
+ "null_max_random20": 0.0667,
+ "runaway_random20": 0,
+ "burst_random20": 0.0255,
+ "passes_random20": false,
+ "taught_random320": [
+  0.0448,
+  0.0125,
+  0.0854
+ ],
+ "taught_LR_random320": [
+  0.0896,
+  0.025,
+  0.1708
+ ],
+ "taught_RL_random320": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reverse_random320": [
+  0.0021,
+  0.0,
+  0.0052
+ ],
+ "shuffled_random320": [
+  0.0042,
+  0.0,
+  0.0094
+ ],
+ "over_reverse_random320": [
+  0.0427,
+  0.0115,
+  0.0823
+ ],
+ "calm_over_reverse_random320": [
+  0.0422,
+  0.0112,
+  0.0818
+ ],
+ "over_shuffled_random320": [
+  0.0406,
+  0.0094,
+  0.0792
+ ],
+ "calm_over_shuffled_random320": [
+  0.0415,
+  0.0093,
+  0.0816
+ ],
+ "null_random320": 0.0178,
+ "null_max_random320": 0.025,
+ "runaway_random320": 0,
+ "burst_random320": 0.0312,
+ "passes_random320": false,
+ "topology": 299,
+ "own_before": 0.5623,
+ "onward_before": 0.0122,
+ "own_one20": 0.5622,
+ "onward_one20": 0.0001,
+ "own_one320": 0.6246,
+ "onward_one320": 0.0,
+ "own_group20": 0.5634,
+ "onward_group20": 0.0041,
+ "own_group320": 0.5779,
+ "onward_group320": 0.0022,
+ "own_random20": 0.5333,
+ "onward_random20": 0.0,
+ "own_random320": 0.6167,
+ "onward_random320": 0.0001
+}

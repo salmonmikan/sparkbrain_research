@@ -587,3 +587,80 @@ value = 0.4448
 tolerance = 0.1
 command = "python research/assembly-chain/code/amount.py --out {out} --inhibition 2 --topology 244 --seeds 1400 1424"
 result = "research/assembly-chain/results/exp6/inh2/topology244/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-29
+statement = "上限を中と外で分けて 320 回学ばせても、学んだ順に連なる線を満たす配線は 32 のうち 1 つで、合格の線（24）に届かない（おさえる力 2、新しい配線）"
+metric = "passes_group320"
+value = 1
+tolerance = 0
+command = "python research/assembly-chain/code/apart.py --out {out} --across research/assembly-chain/results/exp7/inh2"
+result = "research/assembly-chain/results/exp7/across/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-29
+statement = "分けて 320 回学ばせた場は、分けずに 20 回学ばせた場より、学んだ順の連なり（逆の順との差）が多いとは言えない（−2.4 ポイント、98.33% 区間 [−7.0, 2.2]）"
+metric = "grows_over_reverse"
+value = -0.0239
+tolerance = 0.03
+command = "python research/assembly-chain/code/apart.py --out {out} --across research/assembly-chain/results/exp7/inh2"
+result = "research/assembly-chain/results/exp7/across/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 320 回でも、分けたほうが学んだ順に連なるとは言えない（shuffled との差の違いは −0.7 ポイント、98.33% 区間 [−4.4, 3.0]）"
+metric = "holds_over_shuffled"
+value = -0.0067
+tolerance = 0.03
+command = "python research/assembly-chain/code/apart.py --out {out} --across research/assembly-chain/results/exp7/inh2"
+result = "research/assembly-chain/results/exp7/across/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-29
+statement = "分けない場では、320 回学ばせると学んだ順の連なり（逆の順との差）が 20 回より 4.9 ポイント減る（98.33% 区間 [−8.6, −1.2]）。C046 の減りが、別の 32 配線でも出た"
+metric = "drop_one"
+value = -0.0493
+tolerance = 0.03
+command = "python research/assembly-chain/code/apart.py --out {out} --across research/assembly-chain/results/exp7/inh2"
+result = "research/assembly-chain/results/exp7/across/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-29
+statement = "分けると、でたらめな順で 320 回学んだ場の連なりも 6.9 ポイント増える（98.33% 区間 [1.8, 12.1]、事後の確認）。増えた分は、学んだ順だからではない"
+metric = "rise_shuffled_320"
+value = 0.0694
+tolerance = 0.03
+command = "python research/assembly-chain/code/apart_where.py --out {out}"
+result = "research/assembly-chain/results/exp7/where/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-29
+statement = "分けて 320 回学ばせても、まとまりに入る重みのうち、学んだ順で一つ前の場所から来る分は 2.1% で、学ぶ前の 2.4% を超えない（事後の確認）"
+metric = "from_onward_group320"
+value = 0.0206
+tolerance = 0.002
+command = "python research/assembly-chain/code/apart_where.py --out {out}"
+result = "research/assembly-chain/results/exp7/where/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-29
+statement = "配線 285 では、分けて 320 回学ばせると、学んだ順の連なりが逆の順で学んだ場より 44 ポイント多い（分けないと 2 ポイント）。配線 1 つだけの値で、ほぼ左からの向きだけ"
+metric = "over_reverse_group320"
+value = 0.4375
+tolerance = 0.1
+command = "python research/assembly-chain/code/apart.py --out {out} --topology 285 --seeds 1500 1524"
+result = "research/assembly-chain/results/exp7/inh2/topology285/result.json"

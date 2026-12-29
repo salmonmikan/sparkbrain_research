@@ -1,0 +1,554 @@
+{
+ "doubting_steadies_it": true,
+ "final": {
+  "D1_both_kept": true,
+  "D2_right_one_first_when_back": true,
+  "D3_better_than_without": true,
+  "D4_finds_the_scene": true,
+  "D5_most_wirings": true,
+  "D6_no_worse_when_mixed": true,
+  "D7_mishearing_is_the_cause": true,
+  "D8_still_learns_a_real_change": true
+ },
+ "blocks": {
+  "a": {
+   "D1_both_kept": true,
+   "D2_right_one_first_when_back": true,
+   "D3_better_than_without": true,
+   "D4_finds_the_scene": true,
+   "D5_most_wirings": true,
+   "D6_no_worse_when_mixed": false,
+   "D7_mishearing_is_the_cause": true,
+   "D8_still_learns_a_real_change": true
+  },
+  "b": {
+   "D1_both_kept": true,
+   "D2_right_one_first_when_back": true,
+   "D3_better_than_without": true,
+   "D4_finds_the_scene": true,
+   "D5_most_wirings": true,
+   "D6_no_worse_when_mixed": false,
+   "D7_mishearing_is_the_cause": true,
+   "D8_still_learns_a_real_change": true
+  },
+  "both": {
+   "D1_both_kept": true,
+   "D2_right_one_first_when_back": true,
+   "D3_better_than_without": true,
+   "D4_finds_the_scene": true,
+   "D5_most_wirings": true,
+   "D6_no_worse_when_mixed": true,
+   "D7_mishearing_is_the_cause": true,
+   "D8_still_learns_a_real_change": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "here_160_plain": [
+    0.9167,
+    0.8672,
+    0.9609
+   ],
+   "other_160_plain": [
+    0.8542,
+    0.8021,
+    0.9062
+   ],
+   "here_end_plain": [
+    0.9219,
+    0.875,
+    0.9635
+   ],
+   "other_end_plain": [
+    0.8385,
+    0.7917,
+    0.8854
+   ],
+   "first0_160_plain": [
+    0.7188,
+    0.5938,
+    0.8229
+   ],
+   "first1_end_plain": [
+    0.7031,
+    0.5729,
+    0.8229
+   ],
+   "back_plain": [
+    0.7109,
+    0.6302,
+    0.7865
+   ],
+   "back_does_plain": [
+    0.5625,
+    0.375,
+    0.7188
+   ],
+   "here_160_doubt": [
+    0.9427,
+    0.901,
+    0.9792
+   ],
+   "other_160_doubt": [
+    0.8359,
+    0.776,
+    0.8932
+   ],
+   "here_end_doubt": [
+    0.9271,
+    0.8854,
+    0.9635
+   ],
+   "other_end_doubt": [
+    0.8281,
+    0.7682,
+    0.8854
+   ],
+   "first0_160_doubt": [
+    0.8333,
+    0.7396,
+    0.9167
+   ],
+   "first1_end_doubt": [
+    0.7604,
+    0.6562,
+    0.849
+   ],
+   "back_doubt": [
+    0.7969,
+    0.7318,
+    0.8568
+   ],
+   "back_does_doubt": [
+    0.7812,
+    0.625,
+    0.9062
+   ],
+   "here_160_told": [
+    0.9375,
+    0.8984,
+    0.974
+   ],
+   "other_160_told": [
+    0.8411,
+    0.7865,
+    0.8932
+   ],
+   "here_end_told": [
+    0.9323,
+    0.8906,
+    0.9688
+   ],
+   "other_end_told": [
+    0.8333,
+    0.7839,
+    0.8828
+   ],
+   "first0_160_told": [
+    0.8906,
+    0.8281,
+    0.9479
+   ],
+   "first1_end_told": [
+    0.8177,
+    0.7448,
+    0.8802
+   ],
+   "back_told": [
+    0.8542,
+    0.8151,
+    0.8932
+   ],
+   "back_does_told": [
+    0.9062,
+    0.7812,
+    1.0
+   ],
+   "back_doubt-plain": [
+    0.0859,
+    0.0104,
+    0.1667
+   ],
+   "back_told-plain": [
+    0.1432,
+    0.0729,
+    0.2188
+   ],
+   "back_told-doubt": [
+    0.0573,
+    0.0052,
+    0.1198
+   ],
+   "late_right_doubt-plain": [
+    0.6286,
+    0.4581,
+    0.8054
+   ],
+   "mixed_doubt-plain": [
+    0.0052,
+    -0.0521,
+    0.0625
+   ],
+   "new_first_plain": [
+    0.8177,
+    0.7396,
+    0.8906
+   ],
+   "new_first_doubt": [
+    0.724,
+    0.5625,
+    0.875
+   ],
+   "new_first_never": [
+    0.151,
+    0.0938,
+    0.2135
+   ],
+   "new_first_doubt-never": [
+    0.5729,
+    0.4115,
+    0.7396
+   ],
+   "wirings": 32,
+   "misheard_in": 7
+  },
+  "b": {
+   "here_160_plain": [
+    0.862,
+    0.8177,
+    0.9062
+   ],
+   "other_160_plain": [
+    0.8151,
+    0.7526,
+    0.8724
+   ],
+   "here_end_plain": [
+    0.8802,
+    0.8073,
+    0.9427
+   ],
+   "other_end_plain": [
+    0.8177,
+    0.75,
+    0.8854
+   ],
+   "first0_160_plain": [
+    0.5833,
+    0.4427,
+    0.724
+   ],
+   "first1_end_plain": [
+    0.7708,
+    0.6719,
+    0.8646
+   ],
+   "back_plain": [
+    0.6771,
+    0.6016,
+    0.7552
+   ],
+   "back_does_plain": [
+    0.375,
+    0.2188,
+    0.5312
+   ],
+   "here_160_doubt": [
+    0.9036,
+    0.849,
+    0.9505
+   ],
+   "other_160_doubt": [
+    0.8047,
+    0.7396,
+    0.8646
+   ],
+   "here_end_doubt": [
+    0.8958,
+    0.8333,
+    0.948
+   ],
+   "other_end_doubt": [
+    0.8177,
+    0.7448,
+    0.8854
+   ],
+   "first0_160_doubt": [
+    0.8646,
+    0.7812,
+    0.9375
+   ],
+   "first1_end_doubt": [
+    0.7865,
+    0.6927,
+    0.875
+   ],
+   "back_doubt": [
+    0.8255,
+    0.7682,
+    0.8802
+   ],
+   "back_does_doubt": [
+    0.6875,
+    0.5,
+    0.8438
+   ],
+   "here_160_told": [
+    0.8568,
+    0.7839,
+    0.9219
+   ],
+   "other_160_told": [
+    0.8125,
+    0.7448,
+    0.875
+   ],
+   "here_end_told": [
+    0.8984,
+    0.8359,
+    0.9557
+   ],
+   "other_end_told": [
+    0.8151,
+    0.737,
+    0.888
+   ],
+   "first0_160_told": [
+    0.8438,
+    0.7708,
+    0.9062
+   ],
+   "first1_end_told": [
+    0.8229,
+    0.7292,
+    0.9062
+   ],
+   "back_told": [
+    0.8333,
+    0.776,
+    0.8854
+   ],
+   "back_does_told": [
+    0.7812,
+    0.625,
+    0.9062
+   ],
+   "back_doubt-plain": [
+    0.1484,
+    0.0729,
+    0.224
+   ],
+   "back_told-plain": [
+    0.1562,
+    0.0885,
+    0.2292
+   ],
+   "back_told-doubt": [
+    0.0078,
+    -0.0208,
+    0.0365
+   ],
+   "late_right_doubt-plain": [
+    0.6181,
+    0.4836,
+    0.7633
+   ],
+   "mixed_doubt-plain": [
+    -0.0156,
+    -0.0573,
+    0.026
+   ],
+   "new_first_plain": [
+    0.9115,
+    0.8542,
+    0.9635
+   ],
+   "new_first_doubt": [
+    0.8854,
+    0.8333,
+    0.9271
+   ],
+   "new_first_never": [
+    0.1354,
+    0.0729,
+    0.2083
+   ],
+   "new_first_doubt-never": [
+    0.75,
+    0.6354,
+    0.8438
+   ],
+   "wirings": 32,
+   "misheard_in": 9
+  },
+  "both": {
+   "here_160_plain": [
+    0.8893,
+    0.8542,
+    0.9219
+   ],
+   "other_160_plain": [
+    0.8346,
+    0.7942,
+    0.875
+   ],
+   "here_end_plain": [
+    0.901,
+    0.8594,
+    0.9401
+   ],
+   "other_end_plain": [
+    0.8281,
+    0.7852,
+    0.8672
+   ],
+   "first0_160_plain": [
+    0.651,
+    0.5573,
+    0.7396
+   ],
+   "first1_end_plain": [
+    0.737,
+    0.6562,
+    0.8151
+   ],
+   "back_plain": [
+    0.694,
+    0.6393,
+    0.7487
+   ],
+   "back_does_plain": [
+    0.4688,
+    0.3438,
+    0.5938
+   ],
+   "here_160_doubt": [
+    0.9232,
+    0.8893,
+    0.9544
+   ],
+   "other_160_doubt": [
+    0.8203,
+    0.776,
+    0.8633
+   ],
+   "here_end_doubt": [
+    0.9115,
+    0.8776,
+    0.9453
+   ],
+   "other_end_doubt": [
+    0.8229,
+    0.7747,
+    0.8672
+   ],
+   "first0_160_doubt": [
+    0.849,
+    0.7865,
+    0.9062
+   ],
+   "first1_end_doubt": [
+    0.7734,
+    0.7031,
+    0.8411
+   ],
+   "back_doubt": [
+    0.8112,
+    0.7682,
+    0.8516
+   ],
+   "back_does_doubt": [
+    0.7344,
+    0.625,
+    0.8438
+   ],
+   "here_160_told": [
+    0.8971,
+    0.8542,
+    0.9349
+   ],
+   "other_160_told": [
+    0.8268,
+    0.7839,
+    0.8685
+   ],
+   "here_end_told": [
+    0.9154,
+    0.8789,
+    0.9492
+   ],
+   "other_end_told": [
+    0.8242,
+    0.776,
+    0.8685
+   ],
+   "first0_160_told": [
+    0.8672,
+    0.8151,
+    0.9115
+   ],
+   "first1_end_told": [
+    0.8203,
+    0.763,
+    0.875
+   ],
+   "back_told": [
+    0.8438,
+    0.8112,
+    0.8763
+   ],
+   "back_does_told": [
+    0.8438,
+    0.75,
+    0.9219
+   ],
+   "back_doubt-plain": [
+    0.1172,
+    0.0651,
+    0.1745
+   ],
+   "back_told-plain": [
+    0.1497,
+    0.099,
+    0.2018
+   ],
+   "back_told-doubt": [
+    0.0326,
+    0.0013,
+    0.0664
+   ],
+   "late_right_doubt-plain": [
+    0.6227,
+    0.5101,
+    0.7352
+   ],
+   "mixed_doubt-plain": [
+    -0.0052,
+    -0.0391,
+    0.0286
+   ],
+   "new_first_plain": [
+    0.8646,
+    0.8125,
+    0.9141
+   ],
+   "new_first_doubt": [
+    0.8047,
+    0.7135,
+    0.8854
+   ],
+   "new_first_never": [
+    0.1432,
+    0.099,
+    0.1901
+   ],
+   "new_first_doubt-never": [
+    0.6615,
+    0.5572,
+    0.763
+   ],
+   "wirings": 64,
+   "misheard_in": 16
+  }
+ }
+}

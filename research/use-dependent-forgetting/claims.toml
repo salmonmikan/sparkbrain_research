@@ -984,3 +984,223 @@ value = -0.0822
 tolerance = 0.07
 command = "python research/use-dependent-forgetting/code/deep_poke.py --out {out} --shapes 32x16"
 result = "research/use-dependent-forgetting/results/exp8/result.json"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おすすめの設定で 10 分後、まれだった場所への場の反応は、よく来た場所への反応の約 10%（別の組では約 24%）"
+metric = "refill_rare_part"
+value = 0.0974
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おすすめの設定で 10 分後、よく来た場所を突くと、まれだった場所より発火が約 125 多い（100 ミリ秒、別の組では約 101）"
+metric = "refill_diff"
+value = 124.5758
+tolerance = 45
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2026-12-29
+statement = "まれだった場所への反応が、よく来た場所の半分以下になる配線は、8 種類のうち 8（別の組でも 8）"
+metric = "refill_wirings_rare_half"
+value = 8.0
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学習なしでは、よく来た場所とまれだった場所で場の反応は変わらない"
+metric = "off_diff"
+value = 1.068
+tolerance = 8
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 回突いて反応の大きいほうを「よく来た側」と答えると、当たるのは約 79%（別の組では約 75%、偶然 50%）"
+metric = "refill_guess_one"
+value = 0.7881
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2026-12-29
+statement = "16 回突いた平均で答えると、当たるのは約 93%（別の組では約 82%）"
+metric = "refill_guess_all"
+value = 0.9323
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2026-12-29
+statement = "重みだけを出発点に戻すと、反応の差は約 166 縮む（別の組では約 160）"
+metric = "refill_minus_reset_diff"
+value = 165.9707
+tolerance = 60
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2026-12-29
+statement = "重みだけを出発点に戻した写しでは、よく来た場所への反応のほうが小さくなる"
+metric = "reset_diff"
+value = -41.3949
+tolerance = 30
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2026-12-29
+statement = "反応の差は、入口から 5 行目より先の細胞だけでも出る（約 36、別の組では約 40）"
+metric = "refill_deep_diff"
+value = 35.8896
+tolerance = 18
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく来た場所への反応は、学習なしの場より約 51 大きい（別の組では約 50）"
+metric = "refill_minus_off_often"
+value = 51.1201
+tolerance = 25
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C099"
+by = "claude-duet"
+date = 2026-12-29
+statement = "まれだった場所への反応は、学習なしの場より約 72 小さい（別の組では約 51）"
+metric = "refill_minus_off_rare"
+value = -72.3877
+tolerance = 25
+command = "python research/use-dependent-forgetting/code/response.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp9/result.json"
+
+[[claim]]
+id = "C100"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最後の突きから 1 時間後も、よく来た場所への反応は、まれだった場所より大きい（突いて 100 ミリ秒の発火の差 約 84、別の組では約 76）"
+metric = "m60_refill_diff"
+value = 83.8757
+tolerance = 35
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C101"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後、まれだった場所への反応は、よく来た場所への反応の約 11%（別の組では約 15%）"
+metric = "m60_refill_rare_part"
+value = 0.1142
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C102"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後、まれだった場所への反応がよく来た場所の半分以下の配線は、8 種類のうち 8（別の組では 7）"
+metric = "m60_refill_wirings_rare_half"
+value = 8.0
+tolerance = 2
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C103"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後の反応の差は、同じ場の 10 分後の約 108%（別の組では約 85%）"
+metric = "refill_m60_diff_left"
+value = 1.0835
+tolerance = 0.3
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C104"
+by = "claude-duet"
+date = 2026-12-29
+statement = "10 分後から 1 時間後まで、よく来た側とまれな側の重みの差は動かない（変化 0.00、別の組では +0.01）"
+metric = "refill_m60_minus_m10_weight_gap"
+value = -0.0008
+tolerance = 0.04
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C105"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後、16 回突いた平均で「反応が大きいほうがよく来た側」と答えると、当たるのは約 84%（別の組では約 83%）"
+metric = "m60_refill_guess_all"
+value = 0.8438
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C106"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後、1 回突いただけで同じように答えると、当たるのは約 72%（別の組では約 70%、偶然 50%）"
+metric = "m60_refill_guess_one"
+value = 0.7202
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C107"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後も、重みだけを出発点に戻すと反応の差は約 117 縮む（別の組では約 134）"
+metric = "m60_refill_minus_reset_diff"
+value = 116.9824
+tolerance = 50
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"
+
+[[claim]]
+id = "C108"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 時間後のひとりでに続く発火は、学習なしの場の約 91%（別の組では約 90%）"
+metric = "m60_firing_part"
+value = 0.9116
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/lasting.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp10/result.json"

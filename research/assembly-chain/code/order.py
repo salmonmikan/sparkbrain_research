@@ -74,10 +74,14 @@ def train(
     cycles: list[list[tuple[float, int, float]]],
     physics: FieldPhysics = exp1.PHYSICS,
     rule: UseRule = RULE,
+    prepare: Any = None,
 ) -> dict[tuple[int, int], float]:
-    """Learned excitatory weights by (source, target), one second after the last cycle."""
+    """Learned excitatory weights by (source, target), one second after the last cycle.
+    ``prepare`` gets the field before it starts to run."""
     total = TRAIN_SETTLE_MS + len(cycles) * EVERY_MS + REST_MS
     live = FastLive(physics, 1_000_000 + seed, UsePlasticity(rule), total, topology)
+    if prepare:
+        prepare(live)
     live.run(TRAIN_SETTLE_MS)
     for pokes in cycles:
         live.inject(pokes)

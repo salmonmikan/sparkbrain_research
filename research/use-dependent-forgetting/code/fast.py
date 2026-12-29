@@ -212,12 +212,24 @@ class FastLive:
         """Each connection's record of use, as the rule counts it (what makes it hard to forget)."""
         return self._get()[1]
 
-    def probe(self, schedule: Any, ms: int) -> np.ndarray:
-        """Spikes per unit of a frozen copy given an input; the life itself is not touched."""
+    def twin(self) -> FastLive:
+        """A copy of this moment, noise to come included, that no longer learns."""
         twin = object.__new__(FastLive)
         twin.__dict__.update(self.__dict__)
         twin.ptr = ct.c_void_p(self.lib.sim_clone(self.ptr))
         self.lib.sim_gate(twin.ptr, 0)
+        return twin
+
+    def set_rel(self, rel: np.ndarray) -> None:
+        """Replace the learnable weights, as multiples of where they started (a test only)."""
+        every = np.zeros(self.m)
+        self.lib.sim_get(self.ptr, _d(every), *(_d(np.zeros(k)) for k in (self.m, self.m, self.n)))
+        every[self.pick] = self.w0 * rel
+        self.lib.sim_weights(self.ptr, _d(every))
+
+    def probe(self, schedule: Any, ms: int) -> np.ndarray:
+        """Spikes per unit of a frozen copy given an input; the life itself is not touched."""
+        twin = self.twin()
         twin.inject(schedule)
         twin.run(ms)
         return twin.counts
