@@ -102,7 +102,8 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
         hits, right = [], []
         here = life.stands
         for s, places in enumerate(scenes):
-            tell(s)
+            if not getattr(arm.way, "listens", False):  # weigh.py: in a reading it has to hear
+                tell(s)
             h, at = life.ask(places, cues, gaps, TRIES, seed + 10**6, arm.taps)
             hits.append(np.rint(h * TRIES).astype(int))
             right.append((at == unit_of(s)).sum(1).tolist())

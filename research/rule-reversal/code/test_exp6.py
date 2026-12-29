@@ -102,7 +102,32 @@ def test_listens_writes_like_told_but_has_to_hear() -> None:
     assert told["births"] == ears["births"] and told["hz"] == ears["hz"]
     assert min(told["stood"]) == min(ears["stood"]) == 1
     assert all(min(t["right"]) == 12 for t in told["tests"][1:])
-    assert any(min(t["right"]) < 12 for t in ears["tests"]) or ears["tests"] == told["tests"]
+
+
+def test_listens_hears_in_a_reading_and_told_does_not() -> None:
+    pairs, scenes = stimuli(SEED)
+    for told, listens in ((True, False), (True, True)):
+        x = life(replace(WEIGH, told=told, listens=listens))
+        first, second = x.marks
+        x.change(first)
+        cue = [pairs[0][0]]
+        _, silent = x.ask((), cue, (400,), 4, 1, 3)
+        _, touched = x.ask(scenes[1], cue, (400,), 4, 1, 3)
+        assert set(silent.ravel().tolist()) == {first}
+        assert set(touched.ravel().tolist()) == {second if listens else first}
+        assert x.stands == first
+
+
+def test_every_reading_of_listens_starts_from_the_scene_the_life_is_in(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    held: list[int | None] = []
+    ask = Weigh.ask
+    monkeypatch.setattr(Weigh, "ask", lambda x, *a: (held.append(x.stands), ask(x, *a))[1])
+    plan = Plan(6, 0, 1, (5,), ("listens",), more=(1000,))
+    live(SEED, "listens", plan, SEED, ARMS, Weigh)
+    assert len(held) == 4 and None not in held
+    assert held[0] == held[1] and held[2] == held[3]
 
 
 def test_a_short_life_can_be_read() -> None:

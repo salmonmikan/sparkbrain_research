@@ -88,7 +88,9 @@ def main() -> None:
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
-    rows = [r for b in ("a", "b") for r in read(a.results / f"exp6_alike_{b}")]
+    rows = [r for b in ("a", "b") for r in read(a.results / f"exp6_alike_{b}")
+            if r["arm"] != "listens"]  # fmt: skip
+    rows += [r for b in ("a", "b") for r in read(a.results / f"exp6_listens_{b}")]
     got = {"by_hearing": by_hearing(rows), "given_up": given_up(rows),
            "after_a_wrong_start": standing(rows)}  # fmt: skip
     text = json.dumps(got, indent=1)

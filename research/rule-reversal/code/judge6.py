@@ -63,6 +63,8 @@ def main() -> None:
     p.add_argument("--out", type=Path)
     a = p.parse_args()
     sets = {b: [table(a.results / f"exp6_{part}_{b}") for part in PARTS] for b in ("a", "b")}
+    for b in ("a", "b"):  # read again; what ``alike`` holds of this arm was read wrongly
+        sets[b][0]["listens"] = table(a.results / f"exp6_listens_{b}")["listens"]
     sets["both"] = [joined(x, y) for x, y in zip(sets["a"], sets["b"], strict=True)]
     judged = {b: lines(*t) for b, t in sets.items()}
     blocks = {b: got for b, (got, _) in judged.items()}

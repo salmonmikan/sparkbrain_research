@@ -126,12 +126,7 @@ class Weigh(Doubt):
     def ask(self, *args: Any) -> tuple[np.ndarray, np.ndarray]:
         if not self.way.listens:
             return super().ask(*args)
-        was = self.stands
-        self.stands = was if self.before is None else self.before
-        try:
-            return super(Doubt, self).ask(*args)
-        finally:
-            self.stands = was
+        return super(Doubt, self).ask(*args)  # not heard: the scene the life is in stays
 
 
 __all__ = ["Weigh", "Weighing"]
