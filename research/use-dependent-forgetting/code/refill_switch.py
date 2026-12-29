@@ -16,7 +16,7 @@ import subprocess
 from dataclasses import asdict
 from multiprocessing import Pool
 
-from life import N_POKES, EVERY_MS, ROOT, SETTLE_MS, events, noise_seed, side_edges
+from life import EVERY_MS, N_POKES, ROOT, SETTLE_MS, events, noise_seed, side_edges
 from rule import UsePlasticity, UseRule
 
 from sparkbrain.runtime import FieldPhysics

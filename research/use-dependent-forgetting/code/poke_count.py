@@ -157,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--shapes", nargs="+", choices=POKES, default=list(POKES))
     parser.add_argument("--first-wiring", type=int, default=301)
     parser.add_argument("--first-seed", type=int, default=1600)
-    parser.add_argument("--seeds", type=int, default=4)
+    parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args(argv)
     if args.check:
