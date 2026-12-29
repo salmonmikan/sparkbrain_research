@@ -152,20 +152,28 @@ def missing(live: Any, there: set[tuple[int, int]], senders: set[int]) -> np.nda
     return np.array([e for e in ends if e not in there])
 
 
-def delays(pairs: np.ndarray) -> np.ndarray:
+def delays(pairs: np.ndarray, width: int = WIDTH) -> np.ndarray:
     """Conduction times as in v04/topology.py: 1 ms and 1.4 ms per unit of distance."""
-    (ax, ay), (bx, by) = ((pairs[:, i] % WIDTH, pairs[:, i] // WIDTH) for i in (0, 1))
+    (ax, ay), (bx, by) = ((pairs[:, i] % width, pairs[:, i] // width) for i in (0, 1))
     return 1.0 + 1.4 * np.hypot(ax - bx, ay - by)
 
 
-def use(live: Any, src: np.ndarray, dst: np.ndarray, w: np.ndarray, g: Growth, seed: int) -> None:
+def use(
+    live: Any,
+    src: np.ndarray,
+    dst: np.ndarray,
+    w: np.ndarray,
+    g: Growth,
+    seed: int,
+    width: int = WIDTH,
+) -> None:
     """``src``, ``dst``, ``w``: every connection the field has. Call before it runs."""
     if not getattr(live.lib, "grows", False):
         raise RuntimeError("call grow.install() before the field is made")
     there = set(zip(src.tolist(), dst.tolist(), strict=True))
     pairs = missing(live, there, set(src[w > 0].tolist()))
     ints = [pairs[:, i].astype(np.int32) for i in (0, 1)]
-    far = delays(pairs)
+    far = delays(pairs, width)
     lot = (2 * seed + 1) * 2654435761 if g.lot else 0
     live.lib.sim_growth(
         live.ptr, len(pairs), *(x.ctypes.data_as(ct.c_void_p) for x in ints),

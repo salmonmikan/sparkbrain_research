@@ -763,3 +763,113 @@ value = 0.1755
 tolerance = 0.07
 command = "python research/assembly-chain/code/grown_cut.py --out {out} --root research/assembly-chain/results/exp8/inh2"
 result = "research/assembly-chain/results/exp8/cut/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりが生える場に 2 つの順番を別々の途中で学ばせると、突いた側の終わりがもう一方の終わりより 11 ポイント多く点く（97.5% 区間 [7, 16]、おさえる力 2、横幅 48、新しい配線 24 通り）。平均では、突いた場所によって続きが変わる"
+metric = "lead_separate_grow"
+value = 0.1138
+tolerance = 0.047
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-29
+statement = "ただし一般に分かれるとは言えない。線を満たした配線は 24 のうち 14 で、合格の線 18 に届かない（途中が別々）"
+metric = "passes_separate_grow"
+value = 14
+tolerance = 3
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-29
+statement = "途中の場所を共有した場合も、満たした配線は 24 のうち 11 で、線 18 に届かない"
+metric = "passes_shared_grow"
+value = 11
+tolerance = 3
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-29
+statement = "途中の場所を共有しても、分かれ方は変わらない（別々 − 共有の差は −0.2 ポイント、97.5% 区間 [−4.4, 4.0] で、先に決めた ±5 ポイントに収まる）"
+metric = "middle_lead"
+value = -0.0017
+tolerance = 0.042
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学習が見る時間を 60 ms から 100 ms に延ばして、共有の分かれ方が良くなるかは決められない（差 2 ポイント、97.5% 区間 [−2, 6]）"
+metric = "trace_lead"
+value = 0.0195
+tolerance = 0.042
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2026-12-29
+statement = "混ざりが大きい。突いた側と違う順番の終わりも 28% 点く（97.5% 区間 [23, 33]、突かないときは 12%）"
+metric = "other_separate_grow"
+value = 0.2788
+tolerance = 0.047
+command = "python research/assembly-chain/code/two.py --out {out} --across research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/across/result.json"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2026-12-29
+statement = "混ざりは学んだあとに増えたもの。学ぶ前は、突いて終わりが点く上乗せは 3 ポイントだけ（95% 区間 [1, 5]、事後の確認）。学んだあと、違う順番の終わりの上乗せは 15 ポイント"
+metric = "before_gain"
+value = 0.0302
+tolerance = 0.018
+command = "python research/assembly-chain/code/two_before.py --out {out} --root research/assembly-chain/results/exp9"
+result = "research/assembly-chain/results/exp9/before/result.json"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2026-12-29
+statement = "生えたつながりを全部取り除くと、続きの分かれ方はほぼ消える（差は 1 ポイント、95% 区間 [−1, 3]、別々の途中、事後の確認）"
+metric = "lead_separate_none"
+value = 0.013
+tolerance = 0.021
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学んだ順で後の場所へ伸びた約 180 本だけ残すと（全体は約 2,710 本）、もう一方の終わりが点く割合は 15 ポイント減る（95% 区間 [11, 19]、29% → 14%、別々の途中、事後の確認）。同じ本数をくじ引きで取った場とは比べていない"
+metric = "other_separate_all_minus_only_taught"
+value = 0.1488
+tolerance = 0.038
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-29
+statement = "そのとき自分の終わりが点く割合も 14 ポイント減る（95% 区間 [10, 17]、42% → 28%、別々の途中、事後の確認）"
+metric = "own_separate_all_minus_only_taught"
+value = 0.137
+tolerance = 0.035
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
