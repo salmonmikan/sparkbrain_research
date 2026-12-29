@@ -267,3 +267,104 @@ value = 0.4861
 tolerance = 0.2
 command = "python research/rule-reversal/code/exp2.py --out {out} --part rest --seeds 3500 3512 --arms own late quiet"
 result = "research/rule-reversal/results/exp2_rest/result.json"
+
+# C025〜: 実験3（計画は notes/exp3_plan_20261229.md）。別の 24 配線は exp3_mixed_b、exp3_back_b。
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 つの場面が入れ替わるあいだ、場面の合図を受けただけで、一度も外れる前に、その場面の続きが約 92% で先に出る（もう 1 組の 24 配線では 83%。偶然 50%）"
+metric = "first_end__scene"
+value = 0.9167
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-29
+statement = "そのとき、その場面の規則でないほうの記憶も約 94% 当てられる（もう 1 組は 89%）"
+metric = "other_end__scene"
+value = 0.9444
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面のあと 60 秒なにも来なくても、正しいほうが約 87% で先に出る（もう 1 組は 82%）"
+metric = "first_end_60000__scene"
+value = 0.8681
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面を見ない実験2の仕組みでは、外れる前は約 51%（もう 1 組は 50%）で選べない（作りから決まっている）"
+metric = "first_end__late"
+value = 0.5139
+tolerance = 0.08
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-29
+statement = "触れる場面が規則と無関係なら、同じ仕組みでも約 51%（もう 1 組は 37%）で選べない"
+metric = "first_end__blind"
+value = 0.5139
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面を合図の直前に触れてつながりに任せるだけでは、その場面の規則の記憶も約 56%（もう 1 組は 60%。偶然 50%）で、ほとんど覚えられない"
+metric = "here_end__near"
+value = 0.5625
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面を 1 回だけ触れる場合でも、正しいほうが約 87% で先に出る（もう 1 組は 84%）。3 回触れて良くなるのは聞き取りで、先に出る割合はほぼ同じ"
+metric = "first_end__once"
+value = 0.8715
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp3.py --out {out} --part mixed --seeds 3600 3624 --arms own late scene blind once near"
+result = "research/rule-reversal/results/exp3_mixed_a/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-29
+statement = "別の場面に約 12 分いてから戻ると、合図の前に正しいほうが先に出るのは約 58%（区間 43〜73%）で、偶然と区別できない"
+metric = "first0_160__scene"
+value = 0.5833
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp3.py --out {out} --part back --seeds 3600 3624 --arms own late scene"
+result = "research/rule-reversal/results/exp3_back_a/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-29
+statement = "別の 24 配線では、同じ条件で約 82%（区間 74〜90%）。戻ったときの強さは配線の組で安定しない"
+metric = "first0_160__scene"
+value = 0.8194
+tolerance = 0.15
+command = "python research/rule-reversal/code/exp3.py --out {out} --part back --seeds 3700 3724 --arms own late scene"
+result = "research/rule-reversal/results/exp3_back_b/result.json"
