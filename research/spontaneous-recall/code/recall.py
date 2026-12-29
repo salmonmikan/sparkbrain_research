@@ -64,7 +64,9 @@ int sim_logged(void) { int n = log_n; log_n = -1; return n; }
 def install() -> None:
     """The library whose fields can grow, which can also write down who fired when."""
     edits = [(old, BUFFER + new) if old.startswith(HEAD) else (old, new) for old, new in grow.EDITS]
-    split.install([*edits, (TRACE, TRACE + LOG)], "grows")
+    # its own mark: with "grows", a library loaded by grow.install() would be taken for this one
+    split.install([*edits, (TRACE, TRACE + LOG)], "logs_spikes")
+    split.fast._lib.grows = True  # grow.use asks for this
 
 
 def spikes(live: Any, ms: int) -> tuple[np.ndarray, np.ndarray]:
