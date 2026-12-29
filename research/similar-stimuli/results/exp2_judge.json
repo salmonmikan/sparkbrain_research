@@ -1,0 +1,41 @@
+{
+ "both_blocks": {
+  "N1_fewer_mixups": true,
+  "N2_still_recalled": false,
+  "N2_twins_recalled": true,
+  "N3_the_one_that_was_wrong": true,
+  "N4_not_more": true,
+  "N5_fewer_mixups": true,
+  "N5_still_recalled": true,
+  "N5_settles": true,
+  "N5_below_50": true,
+  "N5_no_runaway": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "N1_fewer_mixups": true,
+   "N2_still_recalled": false,
+   "N2_twins_recalled": true,
+   "N3_the_one_that_was_wrong": true,
+   "N4_not_more": true,
+   "N5_fewer_mixups": true,
+   "N5_still_recalled": true,
+   "N5_settles": true,
+   "N5_below_50": true,
+   "N5_no_runaway": true
+  },
+  "b": {
+   "N1_fewer_mixups": true,
+   "N2_still_recalled": true,
+   "N2_twins_recalled": true,
+   "N3_the_one_that_was_wrong": true,
+   "N4_not_more": true,
+   "N5_fewer_mixups": true,
+   "N5_still_recalled": true,
+   "N5_settles": true,
+   "N5_below_50": true,
+   "N5_no_runaway": true
+  }
+ }
+}

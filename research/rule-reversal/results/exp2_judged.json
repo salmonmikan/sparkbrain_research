@@ -1,0 +1,211 @@
+{
+ "keeps_and_chooses": true,
+ "both_blocks": {
+  "L1_both_kept": true,
+  "L2_right_one_first": true,
+  "L3_keeps_more_than_doubt": true,
+  "L4_after_three_rounds": true,
+  "L5_with_exceptions": true,
+  "L6_small_steps_help": true,
+  "L7_most_wirings": false,
+  "L8_quiet_hides_only": true
+ },
+ "blocks": {
+  "a": {
+   "L1_both_kept": true,
+   "L2_right_one_first": true,
+   "L3_keeps_more_than_doubt": true,
+   "L4_after_three_rounds": true,
+   "L5_with_exceptions": true,
+   "L6_small_steps_help": true,
+   "L7_most_wirings": false,
+   "L8_quiet_hides_only": true
+  },
+  "b": {
+   "L1_both_kept": true,
+   "L2_right_one_first": true,
+   "L3_keeps_more_than_doubt": true,
+   "L4_after_three_rounds": true,
+   "L5_with_exceptions": true,
+   "L6_small_steps_help": true,
+   "L7_most_wirings": false,
+   "L8_quiet_hides_only": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "old_2_160": [
+    0.8472,
+    0.7361,
+    0.9444
+   ],
+   "old_3_160": [
+    0.9514,
+    0.8958,
+    1.0
+   ],
+   "new_2_160": [
+    0.9583,
+    0.9167,
+    0.9931
+   ],
+   "new_3_160": [
+    0.8819,
+    0.8056,
+    0.9514
+   ],
+   "first_2_160": [
+    0.9028,
+    0.8194,
+    0.9722
+   ],
+   "first_3_160": [
+    0.8958,
+    0.8056,
+    0.9722
+   ],
+   "first_late-own": [
+    0.3472,
+    0.2917,
+    0.4028
+   ],
+   "other_late-doubt": [
+    0.2396,
+    0.1424,
+    0.3403
+   ],
+   "first_soon": [
+    0.8924,
+    0.8403,
+    0.9375
+   ],
+   "odd_first": [
+    0.8744,
+    0.8409,
+    0.9057
+   ],
+   "odd_first_late-own": [
+    0.3646,
+    0.3229,
+    0.4034
+   ],
+   "odd_first_late-hasty": [
+    0.1267,
+    0.0851,
+    0.162
+   ],
+   "does_both": [
+    0.4583,
+    0.25,
+    0.6667
+   ],
+   "does_both_own": [
+    0.2083,
+    0.0417,
+    0.375
+   ],
+   "quiet_other": [
+    0.5521,
+    0.4583,
+    0.6389
+   ],
+   "quiet_other_lifted": [
+    0.8611,
+    0.7986,
+    0.9167
+   ],
+   "quiet_other_gain": [
+    0.309,
+    0.236,
+    0.3854
+   ]
+  },
+  "b": {
+   "old_2_160": [
+    0.7847,
+    0.6944,
+    0.875
+   ],
+   "old_3_160": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "new_2_160": [
+    0.9583,
+    0.9167,
+    1.0
+   ],
+   "new_3_160": [
+    0.8264,
+    0.7292,
+    0.9167
+   ],
+   "first_2_160": [
+    0.9444,
+    0.875,
+    1.0
+   ],
+   "first_3_160": [
+    0.9236,
+    0.8542,
+    0.9792
+   ],
+   "first_late-own": [
+    0.3333,
+    0.2604,
+    0.3993
+   ],
+   "other_late-doubt": [
+    0.2396,
+    0.1562,
+    0.3264
+   ],
+   "first_soon": [
+    0.8819,
+    0.8264,
+    0.9375
+   ],
+   "odd_first": [
+    0.853,
+    0.8084,
+    0.8924
+   ],
+   "odd_first_late-own": [
+    0.3472,
+    0.2934,
+    0.3993
+   ],
+   "odd_first_late-hasty": [
+    0.1065,
+    0.0723,
+    0.1389
+   ],
+   "does_both": [
+    0.3333,
+    0.1667,
+    0.5417
+   ],
+   "does_both_own": [
+    0.0417,
+    0.0,
+    0.125
+   ],
+   "quiet_other": [
+    0.4514,
+    0.3472,
+    0.559
+   ],
+   "quiet_other_lifted": [
+    0.8333,
+    0.75,
+    0.903
+   ],
+   "quiet_other_gain": [
+    0.3819,
+    0.2743,
+    0.4862
+   ]
+  }
+ }
+}
