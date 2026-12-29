@@ -1,0 +1,639 @@
+{
+ "command": "python research/surprise-birth/code/runtime_reuse.py",
+ "commit": "7dd05755",
+ "seeds": {
+  "pair": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907,
+   908,
+   909,
+   910,
+   911,
+   912,
+   913,
+   914,
+   915
+  ],
+  "stroke": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907
+  ]
+ },
+ "topology_seed": 41,
+ "physics": {
+  "width": 16,
+  "height": 8,
+  "exc_gain": 3.0,
+  "fatigue_increment": 0.16,
+  "fatigue_tau_ms": 90.0,
+  "inhibition": 4.0,
+  "noise_rate_hz": 2.0,
+  "noise_current": 0.45,
+  "homeo_eta": 0.0005,
+  "homeo_target_hz": 5.0,
+  "homeo_period_ms": 50.0,
+  "homeo_min": 0.3,
+  "homeo_max": 2.5
+ },
+ "learning": {
+  "eta": 0.1,
+  "window_ms": 20.0,
+  "cap": 3.0,
+  "tau_ms": 5000.0,
+  "hold": 1.0,
+  "use_tau_ms": Infinity,
+  "idle": 0.03,
+  "input_tail_ms": 50.0,
+  "forget": 0.25,
+  "count": "all",
+  "refill": 0.0,
+  "refill_ms": 1000.0
+ },
+ "birth": {
+  "line": 0.5,
+  "threshold": 0.8,
+  "reach": 1.4,
+  "fade_ms": 4.0,
+  "push": 3.0,
+  "wait_ms": 100.0,
+  "known": 0.4,
+  "die": 0.1,
+  "tau_ms": 20000.0,
+  "hold": 1.0,
+  "room": 256,
+  "least": 0.2,
+  "poor": 0.2
+ },
+ "pair": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   10,
+   11,
+   12
+  ]
+ ],
+ "summary": {
+  "pair/reuse off": {
+   "before": 0.062,
+   "after": 0.911,
+   "born": 1.0,
+   "alive": 1.0,
+   "born_range": [
+    1,
+    1
+   ]
+  },
+  "pair/reuse on": {
+   "before": 0.062,
+   "after": 0.911,
+   "born": 1.0,
+   "alive": 1.0,
+   "born_range": [
+    1,
+    1
+   ]
+  },
+  "stroke/reuse off": {
+   "alive_after": [
+    8.625,
+    14.125,
+    20.875,
+    25.5
+   ],
+   "born": 25.5,
+   "alive": 25.5,
+   "born_range": [
+    22,
+    29
+   ]
+  },
+  "stroke/reuse on": {
+   "alive_after": [
+    7.625,
+    10.875,
+    12.875,
+    13.0
+   ],
+   "born": 13.0,
+   "alive": 13.0,
+   "born_range": [
+    13,
+    13
+   ]
+  }
+ },
+ "rows": [
+  {
+   "seed": 900,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 900,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 901,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 901,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 902,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.75,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 902,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.75,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 903,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 1.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 903,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 1.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 904,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 904,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 905,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.9583333333333333,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 905,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.9583333333333333,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 906,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 906,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 907,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 907,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 908,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 908,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 909,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 909,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 910,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.75,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 910,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.75,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 911,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 911,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 912,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.625,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 912,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.625,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 913,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 913,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 914,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 914,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 1.0,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 915,
+   "kind": "pair",
+   "reuse": "off",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 915,
+   "kind": "pair",
+   "reuse": "on",
+   "before": 0.0,
+   "after": 0.875,
+   "born": 1,
+   "alive": 1
+  },
+  {
+   "seed": 900,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    7,
+    13,
+    19,
+    23
+   ],
+   "born": 23,
+   "alive": 23
+  },
+  {
+   "seed": 900,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    6,
+    10,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 901,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    10,
+    15,
+    19,
+    22
+   ],
+   "born": 22,
+   "alive": 22
+  },
+  {
+   "seed": 901,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    8,
+    13,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 902,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    8,
+    16,
+    24,
+    29
+   ],
+   "born": 29,
+   "alive": 29
+  },
+  {
+   "seed": 902,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    8,
+    13,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 903,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    9,
+    16,
+    21,
+    27
+   ],
+   "born": 27,
+   "alive": 27
+  },
+  {
+   "seed": 903,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    8,
+    12,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 904,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    10,
+    16,
+    23,
+    27
+   ],
+   "born": 27,
+   "alive": 27
+  },
+  {
+   "seed": 904,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    9,
+    13,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 905,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    7,
+    9,
+    19,
+    23
+   ],
+   "born": 23,
+   "alive": 23
+  },
+  {
+   "seed": 905,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    7,
+    9,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 906,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    9,
+    15,
+    22,
+    27
+   ],
+   "born": 27,
+   "alive": 27
+  },
+  {
+   "seed": 906,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    9,
+    11,
+    13,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  },
+  {
+   "seed": 907,
+   "kind": "stroke",
+   "reuse": "off",
+   "alive_after": [
+    9,
+    13,
+    20,
+    26
+   ],
+   "born": 26,
+   "alive": 26
+  },
+  {
+   "seed": 907,
+   "kind": "stroke",
+   "reuse": "on",
+   "alive_after": [
+    6,
+    6,
+    12,
+    13
+   ],
+   "born": 13,
+   "alive": 13
+  }
+ ]
+}
