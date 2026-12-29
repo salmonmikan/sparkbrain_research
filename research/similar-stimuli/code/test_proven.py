@@ -7,6 +7,9 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import exp6  # noqa: E402  (before near.py puts surprise-birth, which has one too, on the path)
+
+# isort: split
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 from gather import Gather  # noqa: E402
@@ -79,8 +82,6 @@ def test_a_lot_takes_the_record_of_any_living_unit() -> None:
 
 
 def test_the_arms_of_experiment_6() -> None:
-    import exp6
-
     lost = {}
     for arm in exp6.ARMS:
         life = exp6.build(5, arm, 60000, 900)
