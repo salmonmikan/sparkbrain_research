@@ -171,6 +171,12 @@ class Growing:
         args = (ct.c_double(threshold), ct.c_double(fade), ct.c_double(much))
         self.lib.sim_retune(self.ptr, unit, *args)
 
+    def rewire(self, unit: int, inp: tuple[Any, Any, Any], lag: float) -> None:
+        """The unit listens to other units (units, weights, delays) from now on."""
+        args = (len(inp[0]), _i(inp[0]), _d(inp[1]), _d(inp[2]), ct.c_double(lag))
+        if self.lib.sim_rewire(self.ptr, unit, *args) < 0:
+            raise RuntimeError("no room for links")
+
     def keep_by_hits(self, on: bool) -> None:
         self.lib.sim_by_hit(self.ptr, int(on))
 
