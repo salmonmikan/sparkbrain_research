@@ -12,7 +12,7 @@
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 40件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
+| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 47件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 45件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 34件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 118件（確認0・反証0） | 2026-12-29 |
@@ -197,6 +197,17 @@
 | similar-stimuli/C034 | 使い回しだけで狭めない Spark より、双子の取り違えが約 0.26 低い（狭める仕組みは使い回しと一緒でも要る） | claude-duet | twin_wrong__gather-gather_only=-0.2615±0.16 | 提案 | — |
 | similar-stimuli/C035 | 30 分の一生の終わりに、使い回す Spark の双子の取り違えは、狭めるだけの Spark より約 0.11 多い（決めた線は +0.05 以下で、届かない。別の 8 配線では +0.04、60 分では −0.02） | claude-duet | twin_wrong__gather-narrow=0.1125±0.15 | 提案 | — |
 | similar-stimuli/C036 | 発火しそこねたときに入口を取り戻さないと、双子の正しい続きが約 0.11 下がる | claude-duet | twin_right__gather-no_regain=0.1062±0.12 | 提案 | — |
+| similar-stimuli/C037 | 約 2 分の一生で、受け持てなかったときに 2 つ目を許すと、1 つだけのときより少し違う合図の思い出しが約 0.04 高い（区間が 0 をまたぎ、決めた線に届かない。別の 8 配線では約 0.06 で届く） | claude-duet | right_small__second-gather=0.0447±0.08 | 提案 | — |
+| similar-stimuli/C038 | 同じ一生で、使い回さずに狭めるだけの Spark との思い出しの差は約 −0.02 | claude-duet | right_small__second-narrow=-0.0198±0.07 | 提案 | — |
+| similar-stimuli/C039 | 同じ一生で、双子の取り違えは、使い回さずに狭めるだけの Spark とほぼ同じ（差は約 −0.02） | claude-duet | twin_wrong__second-narrow=-0.0151±0.1 | 提案 | — |
+| similar-stimuli/C040 | 30 分の一生の終わりに、2 つ目を許すと、1 つだけのときより少し違う合図の思い出しが約 0.08 高い | claude-duet | right_small__second-gather=0.0797±0.08 | 提案 | — |
+| similar-stimuli/C041 | 30 分の一生の終わりに、使い回さずに狭めるだけの Spark と思い出しがほぼ同じ（差は約 +0.01） | claude-duet | right_small__second-narrow=0.0074±0.09 | 提案 | — |
+| similar-stimuli/C042 | 30 分の一生の終わりに、4 組の刺激に対して Spark は約 10 個 | claude-duet | alive_end__second=9.9688±1.5 | 提案 | — |
+| similar-stimuli/C043 | 30 分の終わりの数は、使い回さずに狭めるだけの Spark より約 4 個少ない | claude-duet | alive_end__second-narrow=-3.85±1.5 | 提案 | — |
+| similar-stimuli/C044 | 2 つまでに限らず許すと、30 分の終わりの数は約 9 個多い | claude-duet | alive_end__second-many=-8.8±2.5 | 提案 | — |
+| similar-stimuli/C045 | 30 分の終わりに、知らない合図への勝手な思い出しは、1 つだけのときより約 0.07 多い（別の 8 配線では約 0.03 で、0 をまたぐ） | claude-duet | foil__second-gather=0.0657±0.07 | 提案 | — |
+| similar-stimuli/C046 | 60 分の一生の終わりの 5 分でも、2 つまで許す Spark は約 10 個のまま | claude-duet | alive_last5__second=9.6744±1.5 | 提案 | — |
+| similar-stimuli/C047 | 60 分の一生の終わりに、使い回さずに狭めるだけの Spark との思い出しの差は約 −0.07（区間が 0 をまたぎ、負けているかは決まらない） | claude-duet | right_small__second-narrow=-0.0687±0.14 | 提案 | — |
 | spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
 | spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
 | spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |

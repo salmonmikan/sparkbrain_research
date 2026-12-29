@@ -1,0 +1,44 @@
+{
+ "both_blocks": {
+  "S1_recall_kept": true,
+  "S1_recall_kept_long": true,
+  "S2_recall_back": false,
+  "S2_recall_back_long": true,
+  "S3_few": true,
+  "S3_stops": true,
+  "S4_no_more_mixups": true,
+  "S4_no_more_mixups_long": true,
+  "S5_limit_needed": true,
+  "S6_below_50": true,
+  "S6_no_runaway": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "S1_recall_kept": true,
+   "S1_recall_kept_long": true,
+   "S2_recall_back": false,
+   "S2_recall_back_long": true,
+   "S3_few": true,
+   "S3_stops": true,
+   "S4_no_more_mixups": true,
+   "S4_no_more_mixups_long": true,
+   "S5_limit_needed": true,
+   "S6_below_50": true,
+   "S6_no_runaway": true
+  },
+  "b": {
+   "S1_recall_kept": true,
+   "S1_recall_kept_long": true,
+   "S2_recall_back": true,
+   "S2_recall_back_long": true,
+   "S3_few": true,
+   "S3_stops": true,
+   "S4_no_more_mixups": true,
+   "S4_no_more_mixups_long": true,
+   "S5_limit_needed": true,
+   "S6_below_50": true,
+   "S6_no_runaway": true
+  }
+ }
+}
