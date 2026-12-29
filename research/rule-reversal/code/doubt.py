@@ -24,6 +24,7 @@ class Doubting(Placed):
     older: bool = True  # as the plan of experiment 3 has it
     patience: int = 0  # 0: never doubt the scene (scene.py)
     gives_in: int = 0  # doubted this often in a row: it is the rule that changed (0: never)
+    guess: bool = False  # doubted for the same reason, but another scene is drawn by lot
     told: bool = False  # nothing is heard: the program says which scene stands (a ceiling)
 
 
@@ -43,6 +44,7 @@ class Doubt(Scenes):
         self.by_ear = False  # this scene stands since it was heard, not since another was doubted
         self.row_of: dict[int | None, int] = {}  # scene -> doubted this often in a row
         self.doubts: list[tuple[int, int, int]] = []  # when, from which scene, to which
+        self.lot = np.random.default_rng([seed, 52])
 
     def stand(self, scene: int) -> None:
         """Called after every run with the scene heard last, and by ``mark``."""
@@ -89,6 +91,8 @@ class Doubt(Scenes):
         if fits and not 0 < self.way.gives_in <= n:
             if self.by_ear and any(0 <= self.heard - t <= ALONE for t in self.alone):
                 self.row_of[self.stands] = n + 1
+            if self.way.guess:
+                fits = [int(self.lot.choice([s for s in self.marks if s != self.stands]))]
             self.move(fits[-1], misses)
         else:
             for miss in misses:

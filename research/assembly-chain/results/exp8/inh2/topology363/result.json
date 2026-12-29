@@ -1,0 +1,68 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "6ff4311",
+ "metrics": {
+  "assemblies": 13,
+  "inhibition": 2.0,
+  "runaway_before": 0,
+  "topology": 363
+ },
+ "created": "2026-12-29T17:27:18+09:00",
+ "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/inh2/topology363 --topology 363 --seeds 1600 1624",
+ "raw": [
+  "research/assembly-chain/results/exp8/inh2/topology363/raw.npz"
+ ],
+ "seeds": [
+  1600,
+  1601,
+  1602,
+  1603,
+  1604,
+  1605,
+  1606,
+  1607,
+  1608,
+  1609,
+  1610,
+  1611,
+  1612,
+  1613,
+  1614,
+  1615,
+  1616,
+  1617,
+  1618,
+  1619,
+  1620,
+  1621,
+  1622,
+  1623
+ ],
+ "config": {
+  "kinds": [
+   "one",
+   "wide",
+   "grow",
+   "lot"
+  ],
+  "cycles": [
+   20,
+   320
+  ],
+  "level": 0.9875,
+  "inhibition": 2.0,
+  "window_ms": 60.0,
+  "reach_ms": 60.0,
+  "need": 10.0,
+  "most": 8,
+  "weight": 0.663,
+  "topology": 363,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}

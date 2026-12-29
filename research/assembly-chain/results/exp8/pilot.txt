@@ -1,0 +1,44 @@
+Mean over known wirings (taught before in earlier experiments), seeds 5200-5207, both ways.
+taught / reverse / shuffled: share of pokes that run through; then runaway lives per wiring (of 24),
+new connections that appeared, that are left (weight > 0.1), and of those left from one taught place to the next.
+
+== 10 wirings 265-286, inhibition 2
+one                             20 cycles  4.8% / 0.2% / 0.9%  runaway 0.5  new    0 left    0 onward 0
+grow need 10                    20 cycles  25.5% / 0.4% / 3.6%  runaway 0.1  new  332 left  287 onward 11
+grow need 20                    20 cycles  15.2% / 0.2% / 2.4%  runaway 0.3  new  261 left  216 onward 10
+grow (old links 20 ms)          20 cycles  45.4% / 1.0% / 6.3%  runaway 0.0  new  813 left  708 onward 36
+lot (old links 20 ms)           20 cycles  28.2% / 0.3% / 2.6%  runaway 0.2  new  815 left  398 onward 10
+grow need 20 most 8             20 cycles  23.8% / 0.3% / 3.4%  runaway 0.2  new  616 left  508 onward 26
+grow need 10 most 3 reach 100   20 cycles  43.4% / 0.5% / 3.3%  runaway 0.1  new  345 left  310 onward 20
+
+== 6 wirings 265-281, inhibition 2
+wide                            20 cycles  22.2% / 0.7% / 2.5%  runaway 0.0  new    0 left    0 onward 0
+grow need 10 most 16            20 cycles  53.7% / 2.2% / 6.3%  runaway 0.2  new 1483 left 1239 onward 53
+grow need 10 most 8 reach 100   20 cycles  65.5% / 1.4% / 9.3%  runaway 0.0  new  855 left  770 onward 48
+grow need 5 most 8              20 cycles  54.1% / 2.2% / 19.7%  runaway 0.0  new  912 left  806 onward 33
+lot need 10 most 16             20 cycles  32.9% / 1.7% / 5.3%  runaway 0.2  new 1447 left  728 onward 18
+
+== 6 wirings 265-281, inhibition 2, longer teaching
+one                             80 cycles  3.0% / 0.2% / 2.5%  runaway 0.0  new    0 left    0 onward 0
+one                            320 cycles  2.8% / 0.1% / 2.0%  runaway 0.0  new    0 left    0 onward 0
+grow (old links 20 ms)          80 cycles  52.2% / 1.1% / 10.5%  runaway 0.0  new  926 left  830 onward 34
+grow (old links 20 ms)         320 cycles  60.8% / 0.5% / 27.9%  runaway 0.0  new  970 left  873 onward 36
+lot (old links 20 ms)           80 cycles  36.3% / 0.4% / 3.7%  runaway 0.0  new  928 left  503 onward 13
+lot (old links 20 ms)          320 cycles  40.9% / 3.2% / 5.1%  runaway 0.0  new  969 left  549 onward 14
+
+== 6 wirings 283-290, inhibition 2
+wide                            20 cycles  30.5% / 0.1% / 0.8%  runaway 0.2  new    0 left    0 onward 0
+grow (as in the main run)       20 cycles  63.9% / 1.0% / 6.9%  runaway 0.0  new  834 left  746 onward 56
+lot (as in the main run)        20 cycles  44.2% / 0.1% / 4.2%  runaway 0.2  new  835 left  438 onward 14
+grow (old links 20 ms)          20 cycles  53.4% / 1.0% / 5.5%  runaway 0.0  new  818 left  724 onward 46
+
+== 6 wirings 283-290, inhibition 2, longer teaching
+wide                           320 cycles  15.8% / 0.1% / 2.2%  runaway 0.3  new    0 left    0 onward 0
+grow (as in the main run)      320 cycles  68.4% / 1.8% / 22.3%  runaway 0.0  new  970 left  863 onward 61
+lot (as in the main run)       320 cycles  55.2% / 0.1% / 10.6%  runaway 0.0  new  974 left  539 onward 16
+
+== 6 wirings 265-281, inhibition 4
+one                             20 cycles  6.4% / 0.2% / 0.4%  runaway 0.0  new    0 left    0 onward 0
+wide                            20 cycles  6.6% / 0.3% / 3.4%  runaway 0.0  new    0 left    0 onward 0
+grow (as in the main run)       20 cycles  27.9% / 0.2% / 2.9%  runaway 0.0  new  691 left  569 onward 18
+lot (as in the main run)        20 cycles  11.8% / 0.1% / 2.3%  runaway 0.0  new  673 left  230 onward 4

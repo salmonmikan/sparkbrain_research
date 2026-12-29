@@ -445,3 +445,80 @@ value = 0.849
 tolerance = 0.12
 command = "python research/rule-reversal/code/exp4.py --out {out} --part changed --seeds 3800 3816 --arms plain doubt never"
 result = "research/rule-reversal/results/exp4_changed_a/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-29
+statement = "続きの似た場面が 4 つあっても、場面を疑って立て直したとき、約 95% で正しい場面を選ぶ（もう 1 組は 97%。くじ引きなら約 34%）"
+metric = "picked__doubt"
+value = 0.9461
+tolerance = 0.06
+command = "python research/rule-reversal/code/exp5.py --out {out} --part alike --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_alike_a/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-29
+statement = "続きが場面ごとに全部違えば、立て直した場面は 99% 以上で正しい（2 組とも）"
+metric = "picked__doubt"
+value = 0.9957
+tolerance = 0.03
+command = "python research/rule-reversal/code/exp5.py --out {out} --part four --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_four_a/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面が 4 つで、約 12 分離れて戻ったとき、疑う場では正しいほうが約 78% で先に出る（もう 1 組は 85%。偶然は 50%）"
+metric = "back_first__doubt"
+value = 0.7847
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp5.py --out {out} --part alike --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_alike_a/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ配線で、疑わなくても約 82% で先に出る（もう 1 組は 76%）。疑うほうがよいとは言えない（合わせた差 +0.03、区間 −0.03〜+0.10）"
+metric = "back_first__plain"
+value = 0.816
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp5.py --out {out} --part alike --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_alike_a/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面をプログラムが教えると約 93%（もう 1 組は 86%）。疑わない形より高く（合わせた差 +0.11）、聞き違いによる損は残っている"
+metric = "back_first__told"
+value = 0.9306
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp5.py --out {out} --part alike --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_alike_a/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-29
+statement = "似た場面が 4 つだと気づくのが遅い。聞き違えた訪問の 3 つめの合図から先で、正しい場面が立っているのは約 60%（もう 1 組は 53%。疑わなければ 5%）"
+metric = "late_right__doubt"
+value = 0.595
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp5.py --out {out} --part alike --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_alike_a/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-29
+statement = "続きが場面ごとに全部違えば、同じ割合は約 81%（2 組とも）"
+metric = "late_right__doubt"
+value = 0.8123
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp5.py --out {out} --part four --seeds 4000 4024"
+result = "research/rule-reversal/results/exp5_four_a/result.json"

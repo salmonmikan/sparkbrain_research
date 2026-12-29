@@ -1,0 +1,48 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "fa636a8",
+ "metrics": {
+  "wirings": 32,
+  "all": 0.5004,
+  "none": 0.05,
+  "no_onward": 0.3143,
+  "no_other": 0.4897,
+  "only_onward": 0.2802,
+  "all_minus_none": 0.4504,
+  "all_minus_no_onward": 0.1861,
+  "all_minus_no_other": 0.0106,
+  "all_minus_only_onward": 0.2202,
+  "no_other_minus_no_onward": 0.1755,
+  "onward": 160.0,
+  "new": 788.1
+ },
+ "created": "2026-12-29T19:12:52+09:00",
+ "command": "python research/assembly-chain/code/grown_cut.py --out research/assembly-chain/results/exp8/cut --root research/assembly-chain/results/exp8/inh2 --seeds 1600 1608",
+ "raw": [
+  "research/assembly-chain/results/exp8/cut/raw.npz"
+ ],
+ "seeds": [
+  1600,
+  1601,
+  1602,
+  1603,
+  1604,
+  1605,
+  1606,
+  1607
+ ],
+ "config": {
+  "cycles": 20,
+  "kind": "grow",
+  "inhibition": 2.0,
+  "cuts": [
+   "all",
+   "none",
+   "no_onward",
+   "no_other",
+   "only_onward"
+  ]
+ }
+}
