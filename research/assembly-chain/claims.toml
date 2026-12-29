@@ -499,3 +499,91 @@ value = 0.4521
 tolerance = 0.1
 command = "python research/assembly-chain/code/weaker.py --out {out} --inhibition 2 --topology 141 --seeds 1312 1324"
 result = "research/assembly-chain/results/exp5/taught/topology141/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 で、順番を 320 回（160 秒）学ばせると、学んだ順の連なり（逆の順との差）は 20 回（10 秒）より 7.6 ポイント減る（98.33% 区間 [−11.9, −3.4]、新しい 32 配線）"
+metric = "inh2_change_over_reverse_320"
+value = -0.0761
+tolerance = 0.03
+command = "python research/assembly-chain/code/amount.py --out {out} --across research/assembly-chain/results/exp6"
+result = "research/assembly-chain/results/exp6/across/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-29
+statement = "80 回（40 秒）でも、20 回より 6.1 ポイント減る（98.33% 区間 [−9.9, −2.3]）"
+metric = "inh2_change_over_reverse_80"
+value = -0.0612
+tolerance = 0.03
+command = "python research/assembly-chain/code/amount.py --out {out} --across research/assembly-chain/results/exp6"
+result = "research/assembly-chain/results/exp6/across/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-29
+statement = "320 回学ばせても、学んだ順に連なる線を満たす配線は 32 のうち 5 つで、合格の線（24）に届かない"
+metric = "inh2_passes_320"
+value = 5
+tolerance = 0
+command = "python research/assembly-chain/code/amount.py --out {out} --across research/assembly-chain/results/exp6"
+result = "research/assembly-chain/results/exp6/across/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-29
+statement = "20 回でも、線を満たす配線は 32 のうち 9 つ。試した 4 つの回数でいちばん多いが、合格の線（24）に届かない"
+metric = "inh2_passes_20"
+value = 9
+tolerance = 0
+command = "python research/assembly-chain/code/amount.py --out {out} --across research/assembly-chain/results/exp6"
+result = "research/assembly-chain/results/exp6/across/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-29
+statement = "忘れる働きを止めて 320 回学ばせても、連なりは 20 回より 7.6 ポイント少ない（98.33% 区間 [−12.0, −3.3]）。減るのは、使わないつながりが忘れられるせいではない"
+metric = "inh2_keep_minus_base"
+value = -0.0763
+tolerance = 0.03
+command = "python research/assembly-chain/code/amount.py --out {out} --across research/assembly-chain/results/exp6"
+result = "research/assembly-chain/results/exp6/across/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学ばせるほど、まとまりに入る重みのうち、自分の中から来る分が増える（学ぶ前 63% → 20 回 74% → 320 回 77%、事後の確認）"
+metric = "share_self_320"
+value = 0.7679
+tolerance = 0.01
+command = "python research/assembly-chain/code/amount_where.py --out {out}"
+result = "research/assembly-chain/results/exp6/where/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-29
+statement = "順番の一つ前の場所から来る重みの割合は、320 回では学ぶ前（2.1%）より小さい 1.6% になる（事後の確認）"
+metric = "share_onward_320"
+value = 0.0157
+tolerance = 0.001
+command = "python research/assembly-chain/code/amount_where.py --out {out}"
+result = "research/assembly-chain/results/exp6/where/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-29
+statement = "配線 244 では、おさえる力 2 で 320 回学ばせたとき、学んだ順の連なりが逆の順で学んだ場より 44 ポイント多い（20 回では 61 ポイント）。配線 1 つだけの値"
+metric = "over_reverse_320"
+value = 0.4448
+tolerance = 0.1
+command = "python research/assembly-chain/code/amount.py --out {out} --inhibition 2 --topology 244 --seeds 1400 1424"
+result = "research/assembly-chain/results/exp6/inh2/topology244/result.json"

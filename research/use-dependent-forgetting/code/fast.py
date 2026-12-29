@@ -125,7 +125,10 @@ class FastLive:
         phys = [p.inhibition, p.homeo_eta, p.homeo_target_hz, p.homeo_period_ms, p.homeo_min,
                 p.homeo_max, p.fatigue_increment, p.fatigue_tau_ms, p.noise_current]  # fmt: skip
         self.n, self.m, self.total_ms, self.t = n, len(conns), total_ms, 0
-        self.receptors = live.receptors
+        # an input names a receptor by its place in the row; from ``width`` on, a deeper unit
+        # by its id (row * width + column). The runtime itself only takes input at receptors.
+        inside = sorted(set(range(n)) - set(live.receptors))
+        self.receptors = [*live.receptors, *inside]
         # learnable connections in the order Wiring and UsePlasticity use
         self.pick = np.array([index[k] for k in sorted(index) if exc[index[k]]])
         # how many rows from the receptors each of them starts (receptors are row 0)
@@ -209,12 +212,24 @@ class FastLive:
         """Each connection's record of use, as the rule counts it (what makes it hard to forget)."""
         return self._get()[1]
 
-    def probe(self, schedule: Any, ms: int) -> np.ndarray:
-        """Spikes per unit of a frozen copy given an input; the life itself is not touched."""
+    def twin(self) -> FastLive:
+        """A copy of this moment, noise to come included, that no longer learns."""
         twin = object.__new__(FastLive)
         twin.__dict__.update(self.__dict__)
         twin.ptr = ct.c_void_p(self.lib.sim_clone(self.ptr))
         self.lib.sim_gate(twin.ptr, 0)
+        return twin
+
+    def set_rel(self, rel: np.ndarray) -> None:
+        """Replace the learnable weights, as multiples of where they started (a test only)."""
+        every = np.zeros(self.m)
+        self.lib.sim_get(self.ptr, _d(every), *(_d(np.zeros(k)) for k in (self.m, self.m, self.n)))
+        every[self.pick] = self.w0 * rel
+        self.lib.sim_weights(self.ptr, _d(every))
+
+    def probe(self, schedule: Any, ms: int) -> np.ndarray:
+        """Spikes per unit of a frozen copy given an input; the life itself is not touched."""
+        twin = self.twin()
         twin.inject(schedule)
         twin.run(ms)
         return twin.counts
