@@ -135,7 +135,24 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         ):
             x = col(f"lead_{t}_{a}") - col(f"lead_{t}_{b}")
             out[f"{t}_{a}_minus_{b}"] = amount.interval(x, 0.95)
+        for k in ("own", "other"):
+            x = col(f"{k}_{t}_all") - col(f"{k}_{t}_only_taught")
+            out[f"{k}_{t}_all_minus_only_taught"] = amount.interval(x, 0.95)
     return out
+
+
+def teach_all(pairs: Any, seeds: list[int], jobs: int) -> tuple[np.ndarray, np.ndarray]:
+    todo = []
+    for d, s in pairs:
+        with np.load(d / "raw.npz") as z:
+            owner = z["owner"]
+        rest = (s["topology"], owner, s["at"], s["place_assembly"])
+        todo += [(seed, w, *rest) for w in WAYS for seed in seeds]
+    with Pool(jobs) as pool:
+        got = pool.map(life, todo, chunksize=1)
+    size = (len(pairs), len(WAYS), len(seeds))
+    on = np.array([x for x, _ in got]).reshape(*size, *got[0][0].shape)
+    return on, np.array([x for _, x in got], np.int32).reshape(*size, len(CUTS))
 
 
 def main() -> None:
@@ -144,6 +161,7 @@ def main() -> None:
     p.add_argument("--root", type=Path, required=True, help="the wirings of the main run")
     p.add_argument("--seeds", type=int, nargs=2, default=[1700, 1708], help="first, last + 1")
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--again", action="store_true", help="summarise the raw.npz already there")
     p.add_argument("--check", action="store_true", help="recompute the summary from raw.npz")
     a = p.parse_args()
     dirs = sorted(d.parent for d in a.root.glob("topology*/summary.json"))
@@ -158,17 +176,13 @@ def main() -> None:
         print("wirings.json and summary.json match raw.npz")
         return
     seeds = list(range(*a.seeds))
-    todo = []
-    for d, s in pairs:
-        with np.load(d / "raw.npz") as z:
-            owner = z["owner"]
-        rest = (s["topology"], owner, s["at"], s["place_assembly"])
-        todo += [(seed, w, *rest) for w in WAYS for seed in seeds]
-    with Pool(a.jobs) as pool:
-        got = pool.map(life, todo, chunksize=1)
-    size = (len(pairs), len(WAYS), len(seeds))
-    on = np.array([x for x, _ in got]).reshape(*size, *got[0][0].shape)
-    took = np.array([x for _, x in got], np.int32).reshape(*size, len(CUTS))
+    if a.again:
+        with np.load(a.out / "raw.npz") as z:
+            on, took = z["on"], z["took"]
+        if on.shape[2] != len(seeds):
+            raise SystemExit("--seeds does not match raw.npz")
+    else:
+        on, took = teach_all(pairs, seeds, a.jobs)
     rows = [wiring(s, on[i], took[i]) for i, (_, s) in enumerate(pairs)]
     summary = summarise(rows)
     a.out.mkdir(parents=True, exist_ok=True)
