@@ -630,3 +630,124 @@ value = 0.2018
 tolerance = 0.07
 command = "python research/similar-stimuli/code/exp5.py --out {out} --seeds 4600 4648 --wirings 381"
 result = "research/similar-stimuli/results/exp5_a/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく当たってきた Spark を狭まりにくくすると、来なくなって約 2.5 分たった刺激を、少し違う合図で約 0.49 思い出す（いつも 0.25 失う形は約 0.31）"
+metric = "small_gone_1__proven_swap"
+value = 0.4905
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-29
+statement = "いつも 0.25 失う形では、来なくなって約 2.5 分たった刺激の思い出しは約 0.31"
+metric = "small_gone_1__second_swap"
+value = 0.311
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく当たってきた Spark を狭まりにくくすると、来なくなって約 5 分たった刺激の思い出しは約 0.35（いつも 0.25 失う形は約 0.21）"
+metric = "small_gone_2__proven_swap"
+value = 0.3549
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-29
+statement = "いつも 0.25 失う形では、来なくなって約 5 分たった刺激の思い出しは約 0.21"
+metric = "small_gone_2__second_swap"
+value = 0.206
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-29
+statement = "失う割合の平均が同じくらいでも、だれを守るかをくじで決めると、来なくなって約 2.5 分と 5 分の思い出しの平均は約 0.34（よく当たってきたものを守ると約 0.42）"
+metric = "gone_soon__lot_swap"
+value = 0.3373
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく当たってきた Spark を守ると、来なくなって約 2.5 分と 5 分の思い出しの平均は約 0.42"
+metric = "gone_soon__proven_swap"
+value = 0.4227
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入口をまったく狭めないと、来なくなって約 2.5 分と 5 分の思い出しの平均は約 0.54 で、忘れにくい"
+metric = "gone_soon__still_swap"
+value = 0.5409
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく当たってきた Spark を守っても、12 組に増えた終わりの、少し違う合図での思い出しは約 0.59 で、守らない形（約 0.58）と変わらない"
+metric = "small_end_coming__proven_add"
+value = 0.5872
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守らない形では、12 組に増えた終わりの思い出しは約 0.58"
+metric = "small_end_coming__second_add"
+value = 0.582
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-29
+statement = "よく当たってきた Spark を守っても、いま来ている組の合図でほかの続きが来る割合は約 0.12 で、守らない形（約 0.11）と変わらない"
+metric = "wrong_end_coming__proven_swap"
+value = 0.1214
+tolerance = 0.04
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入れ替わる一生で、あとから来た組の 12 回来た直後の思い出しは、守る形で約 0.62（守らない形は約 0.67）"
+metric = "small_young_late__proven_swap"
+value = 0.6166
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp6.py --out {out} --seeds 4800 4848 --wirings 421"
+result = "research/similar-stimuli/results/exp6_a/result.json"
