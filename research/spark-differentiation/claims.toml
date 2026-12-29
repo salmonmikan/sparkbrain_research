@@ -497,3 +497,102 @@ value = 0.2841
 tolerance = 0.13
 command = "python research/spark-differentiation/code/exp5.py --out {out}"
 result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年上をつながりごと取り除いた場所に生まれても、年下から出るつながりは、年上が残る場とほとんど変わらない（10 分後。差は約 0.01、生まれたときが 1）"
+metric = "out_replace_minus_both_after_10"
+value = 0.009
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下から出るつながりが、まわりと同じだけ「使われた回数」を持って始まると、10 分後のつながりが約 0.31 強い（生まれたときが 1）。弱いままなのは、生まれたてで先に削られるため"
+metric = "out_guarded_minus_replace_after_10"
+value = 0.3121
+tolerance = 0.08
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-29
+statement = "空いた場所に生まれた年下 8 つを黙らせると、場の答えが約 4% 減る（10 分後）"
+metric = "lost_replace_after_10"
+value = 0.0377
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりを守った年下 8 つを黙らせると、場の答えが約 11% 減る（10 分後）"
+metric = "lost_guarded_after_10"
+value = 0.1102
+tolerance = 0.035
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりを守った年下を黙らせると、あとに経験した側の答えが反対側より約 20%（答え全体に対して）多く減る（10 分後）"
+metric = "leans_second_guarded_after_10"
+value = 0.1988
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場所を空けると、年下が使われる割合は約 1 ポイントだけ増える（10 分後。わずか）"
+metric = "lost_replace_minus_both_after_10"
+value = 0.0112
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりを守った年下がいると、誰も生まれない場より、もとの Spark の答えが約 11 ポイント大きい（10 分後）"
+metric = "answer_guarded_minus_gone_after_10"
+value = 0.1094
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりを守ると、年下に残るあとの経験の跡が約 0.13 深くなる（10 分後。年上が最初の 2 分で得た跡が 1）"
+metric = "mark_in_second_guarded_minus_replace_after_10"
+value = 0.1314
+tolerance = 0.13
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年上がそばにいるまま年下 8 つを黙らせても、場の答えはほとんど減らない（10 分後。実験5と同じ結果が新しい配線でも出た）"
+metric = "lost_beside_after_10"
+value = 0.0042
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp6.py --out {out}"
+result = "research/spark-differentiation/results/exp6/result.json"
