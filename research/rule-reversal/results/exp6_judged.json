@@ -1,0 +1,2189 @@
+{
+ "adding_up_steadies_it": true,
+ "final": {
+  "G1_all_kept": true,
+  "G2_right_scene_by_the_third_cue": true,
+  "G3_better_than_without": true,
+  "G4_better_than_two_misses": false,
+  "G5_nothing_left_to_notice": false,
+  "G6_hearing_is_what_is_left": true,
+  "G7_no_worse_when_mixed": true,
+  "G8_still_learns_a_real_change": true
+ },
+ "blocks": {
+  "a": {
+   "G1_all_kept": true,
+   "G2_right_scene_by_the_third_cue": true,
+   "G3_better_than_without": true,
+   "G4_better_than_two_misses": false,
+   "G5_nothing_left_to_notice": false,
+   "G6_hearing_is_what_is_left": false,
+   "G7_no_worse_when_mixed": true,
+   "G8_still_learns_a_real_change": false
+  },
+  "b": {
+   "G1_all_kept": true,
+   "G2_right_scene_by_the_third_cue": true,
+   "G3_better_than_without": true,
+   "G4_better_than_two_misses": false,
+   "G5_nothing_left_to_notice": false,
+   "G6_hearing_is_what_is_left": true,
+   "G7_no_worse_when_mixed": true,
+   "G8_still_learns_a_real_change": true
+  },
+  "both": {
+   "G1_all_kept": true,
+   "G2_right_scene_by_the_third_cue": true,
+   "G3_better_than_without": true,
+   "G4_better_than_two_misses": false,
+   "G5_nothing_left_to_notice": false,
+   "G6_hearing_is_what_is_left": true,
+   "G7_no_worse_when_mixed": true,
+   "G8_still_learns_a_real_change": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "plain_back_first": [
+    0.7005,
+    0.6146,
+    0.7839
+   ],
+   "plain_back0_first": [
+    0.7396,
+    0.625,
+    0.8438
+   ],
+   "plain_back1_first": [
+    0.6615,
+    0.5417,
+    0.7812
+   ],
+   "plain_back_heard": [
+    0.9232,
+    0.8854,
+    0.957
+   ],
+   "plain_back_kept": [
+    0.9248,
+    0.8838,
+    0.9603
+   ],
+   "plain_back_turned": [
+    0.8333,
+    0.75,
+    0.9062
+   ],
+   "plain_mixed_first": [
+    0.8229,
+    0.7773,
+    0.8672
+   ],
+   "plain_mixed_kept": [
+    0.9163,
+    0.8691,
+    0.958
+   ],
+   "plain_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "plain_misheard": [
+    0.1506,
+    0.094,
+    0.2138
+   ],
+   "plain_wrong_at": [
+    0.1273,
+    0.0817,
+    0.1781
+   ],
+   "plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_max_hz": [
+    19.0322,
+    17.218,
+    20.9064
+   ],
+   "plain_cue2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_cue3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_cue4": [
+    0.0005,
+    0.0,
+    0.0016
+   ],
+   "plain_cue5": [
+    0.0007,
+    0.0,
+    0.0019
+   ],
+   "plain_cue6": [
+    0.001,
+    0.0,
+    0.0026
+   ],
+   "doubt_back_first": [
+    0.7682,
+    0.6953,
+    0.8333
+   ],
+   "doubt_back0_first": [
+    0.7865,
+    0.6927,
+    0.875
+   ],
+   "doubt_back1_first": [
+    0.75,
+    0.6562,
+    0.8438
+   ],
+   "doubt_back_heard": [
+    0.9036,
+    0.8555,
+    0.944
+   ],
+   "doubt_back_kept": [
+    0.9421,
+    0.9115,
+    0.9688
+   ],
+   "doubt_back_turned": [
+    0.9167,
+    0.8646,
+    0.9635
+   ],
+   "doubt_mixed_first": [
+    0.8177,
+    0.7682,
+    0.8672
+   ],
+   "doubt_mixed_kept": [
+    0.9307,
+    0.8926,
+    0.9619
+   ],
+   "doubt_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "doubt_misheard": [
+    0.1573,
+    0.0982,
+    0.222
+   ],
+   "doubt_wrong_at": [
+    0.0916,
+    0.0567,
+    0.1291
+   ],
+   "doubt_doubted": [
+    56.0625,
+    35.9367,
+    77.75
+   ],
+   "doubt_max_hz": [
+    19.2028,
+    17.4537,
+    20.9915
+   ],
+   "doubt_cue2": [
+    0.0023,
+    0.0,
+    0.006
+   ],
+   "doubt_cue3": [
+    0.2958,
+    0.261,
+    0.3368
+   ],
+   "doubt_cue4": [
+    0.6078,
+    0.5594,
+    0.6581
+   ],
+   "doubt_cue5": [
+    0.7254,
+    0.6782,
+    0.7741
+   ],
+   "doubt_cue6": [
+    0.7244,
+    0.671,
+    0.7781
+   ],
+   "weigh_back_first": [
+    0.776,
+    0.7083,
+    0.8411
+   ],
+   "weigh_back0_first": [
+    0.8073,
+    0.7188,
+    0.8958
+   ],
+   "weigh_back1_first": [
+    0.7448,
+    0.6458,
+    0.8333
+   ],
+   "weigh_back_heard": [
+    0.931,
+    0.8997,
+    0.9583
+   ],
+   "weigh_back_kept": [
+    0.9378,
+    0.9098,
+    0.9632
+   ],
+   "weigh_back_turned": [
+    0.9245,
+    0.8724,
+    0.9688
+   ],
+   "weigh_mixed_first": [
+    0.8451,
+    0.8034,
+    0.8828
+   ],
+   "weigh_mixed_kept": [
+    0.9281,
+    0.8867,
+    0.9632
+   ],
+   "weigh_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "weigh_misheard": [
+    0.131,
+    0.0935,
+    0.1707
+   ],
+   "weigh_wrong_at": [
+    0.0551,
+    0.0364,
+    0.0757
+   ],
+   "weigh_doubted": [
+    69.125,
+    49.5938,
+    89.2188
+   ],
+   "weigh_max_hz": [
+    19.1281,
+    17.3456,
+    20.9557
+   ],
+   "weigh_cue2": [
+    0.34,
+    0.3002,
+    0.3797
+   ],
+   "weigh_cue3": [
+    0.907,
+    0.8705,
+    0.9395
+   ],
+   "weigh_cue4": [
+    0.9416,
+    0.9071,
+    0.9707
+   ],
+   "weigh_cue5": [
+    0.9462,
+    0.9144,
+    0.9736
+   ],
+   "weigh_cue6": [
+    0.9475,
+    0.915,
+    0.9749
+   ],
+   "told_back_first": [
+    0.875,
+    0.8177,
+    0.9219
+   ],
+   "told_back0_first": [
+    0.9271,
+    0.875,
+    0.9688
+   ],
+   "told_back1_first": [
+    0.8229,
+    0.7396,
+    0.8958
+   ],
+   "told_back_heard": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_back_kept": [
+    0.9342,
+    0.8991,
+    0.9652
+   ],
+   "told_back_turned": [
+    0.9948,
+    0.9844,
+    1.0
+   ],
+   "told_mixed_first": [
+    0.8828,
+    0.8477,
+    0.9154
+   ],
+   "told_mixed_kept": [
+    0.9242,
+    0.887,
+    0.9577
+   ],
+   "told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_max_hz": [
+    19.0334,
+    17.2146,
+    20.9053
+   ],
+   "told_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_back_first": [
+    0.8542,
+    0.7969,
+    0.901
+   ],
+   "listens_back0_first": [
+    0.9062,
+    0.8542,
+    0.9479
+   ],
+   "listens_back1_first": [
+    0.8021,
+    0.7083,
+    0.875
+   ],
+   "listens_back_heard": [
+    0.9427,
+    0.9114,
+    0.9688
+   ],
+   "listens_back_kept": [
+    0.9359,
+    0.902,
+    0.9658
+   ],
+   "listens_back_turned": [
+    0.9896,
+    0.974,
+    1.0
+   ],
+   "listens_mixed_first": [
+    0.8451,
+    0.8086,
+    0.8802
+   ],
+   "listens_mixed_kept": [
+    0.9206,
+    0.8796,
+    0.9557
+   ],
+   "listens_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_max_hz": [
+    19.0334,
+    17.2146,
+    20.9053
+   ],
+   "listens_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "back_first_weigh-plain": [
+    0.0755,
+    0.0026,
+    0.1536
+   ],
+   "back_turned_weigh-plain": [
+    0.0911,
+    0.0234,
+    0.1641
+   ],
+   "mixed_first_weigh-plain": [
+    0.0221,
+    -0.0208,
+    0.0651
+   ],
+   "back_heard_weigh-plain": [
+    0.0078,
+    -0.0299,
+    0.0469
+   ],
+   "wrong_at_weigh-plain": [
+    -0.0721,
+    -0.1196,
+    -0.0318
+   ],
+   "back_first_weigh-doubt": [
+    0.0078,
+    -0.0417,
+    0.0599
+   ],
+   "back_turned_weigh-doubt": [
+    0.0078,
+    -0.0339,
+    0.0521
+   ],
+   "mixed_first_weigh-doubt": [
+    0.0273,
+    -0.0104,
+    0.0677
+   ],
+   "back_heard_weigh-doubt": [
+    0.0273,
+    -0.013,
+    0.0703
+   ],
+   "wrong_at_weigh-doubt": [
+    -0.0364,
+    -0.0668,
+    -0.0086
+   ],
+   "back_first_doubt-plain": [
+    0.0677,
+    -0.0052,
+    0.1458
+   ],
+   "back_turned_doubt-plain": [
+    0.0833,
+    0.026,
+    0.1458
+   ],
+   "mixed_first_doubt-plain": [
+    -0.0052,
+    -0.0521,
+    0.0443
+   ],
+   "back_heard_doubt-plain": [
+    -0.0195,
+    -0.0443,
+    0.0039
+   ],
+   "wrong_at_doubt-plain": [
+    -0.0357,
+    -0.0574,
+    -0.017
+   ],
+   "back_first_listens-weigh": [
+    0.0781,
+    0.0182,
+    0.138
+   ],
+   "back_turned_listens-weigh": [
+    0.0651,
+    0.0208,
+    0.1172
+   ],
+   "mixed_first_listens-weigh": [
+    0.0,
+    -0.043,
+    0.0404
+   ],
+   "back_heard_listens-weigh": [
+    0.0117,
+    -0.0221,
+    0.0456
+   ],
+   "wrong_at_listens-weigh": [
+    -0.0551,
+    -0.0757,
+    -0.0364
+   ],
+   "back_first_listens-plain": [
+    0.1536,
+    0.0807,
+    0.2318
+   ],
+   "back_turned_listens-plain": [
+    0.1562,
+    0.0833,
+    0.2396
+   ],
+   "mixed_first_listens-plain": [
+    0.0221,
+    -0.0156,
+    0.0612
+   ],
+   "back_heard_listens-plain": [
+    0.0195,
+    -0.0065,
+    0.0495
+   ],
+   "wrong_at_listens-plain": [
+    -0.1273,
+    -0.1781,
+    -0.0817
+   ],
+   "back_first_told-listens": [
+    0.0208,
+    0.0,
+    0.0469
+   ],
+   "back_turned_told-listens": [
+    0.0052,
+    0.0,
+    0.0156
+   ],
+   "mixed_first_told-listens": [
+    0.0378,
+    0.0221,
+    0.056
+   ],
+   "back_heard_told-listens": [
+    0.0573,
+    0.0312,
+    0.0886
+   ],
+   "wrong_at_told-listens": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "back_first_told-weigh": [
+    0.099,
+    0.0338,
+    0.1667
+   ],
+   "back_turned_told-weigh": [
+    0.0703,
+    0.026,
+    0.1224
+   ],
+   "mixed_first_told-weigh": [
+    0.0378,
+    -0.0052,
+    0.0794
+   ],
+   "back_heard_told-weigh": [
+    0.069,
+    0.0417,
+    0.1003
+   ],
+   "wrong_at_told-weigh": [
+    -0.0551,
+    -0.0757,
+    -0.0364
+   ],
+   "cue3_weigh-doubt": [
+    0.6112,
+    0.5631,
+    0.6552
+   ],
+   "cue3_weigh_often": [
+    0.907,
+    0.8705,
+    0.9395
+   ],
+   "new_first_plain_4": [
+    0.3125,
+    0.1875,
+    0.4583
+   ],
+   "new_first_plain_8": [
+    0.8333,
+    0.7083,
+    0.9375
+   ],
+   "new_first_plain_16": [
+    0.9167,
+    0.8333,
+    0.9792
+   ],
+   "new_first_plain_32": [
+    0.875,
+    0.7917,
+    0.9375
+   ],
+   "new_first_plain_80": [
+    0.8125,
+    0.7292,
+    0.8958
+   ],
+   "new_first_doubt_4": [
+    0.1042,
+    0.0417,
+    0.1875
+   ],
+   "new_first_doubt_8": [
+    0.125,
+    0.0417,
+    0.2292
+   ],
+   "new_first_doubt_16": [
+    0.1563,
+    0.0625,
+    0.25
+   ],
+   "new_first_doubt_32": [
+    0.1875,
+    0.0833,
+    0.2917
+   ],
+   "new_first_doubt_80": [
+    0.8438,
+    0.7812,
+    0.9062
+   ],
+   "new_first_weigh_4": [
+    0.1146,
+    0.0417,
+    0.1875
+   ],
+   "new_first_weigh_8": [
+    0.1458,
+    0.0417,
+    0.25
+   ],
+   "new_first_weigh_16": [
+    0.1562,
+    0.0521,
+    0.2812
+   ],
+   "new_first_weigh_32": [
+    0.1667,
+    0.0625,
+    0.2917
+   ],
+   "new_first_weigh_80": [
+    0.6875,
+    0.4583,
+    0.875
+   ],
+   "wirings": 32,
+   "began_wrong_in": 32
+  },
+  "b": {
+   "plain_back_first": [
+    0.7448,
+    0.6615,
+    0.8229
+   ],
+   "plain_back0_first": [
+    0.7188,
+    0.625,
+    0.8021
+   ],
+   "plain_back1_first": [
+    0.7708,
+    0.6615,
+    0.875
+   ],
+   "plain_back_heard": [
+    0.8841,
+    0.8255,
+    0.9323
+   ],
+   "plain_back_kept": [
+    0.9694,
+    0.9479,
+    0.9896
+   ],
+   "plain_back_turned": [
+    0.849,
+    0.776,
+    0.9167
+   ],
+   "plain_mixed_first": [
+    0.8581,
+    0.8099,
+    0.9023
+   ],
+   "plain_mixed_kept": [
+    0.9661,
+    0.9437,
+    0.985
+   ],
+   "plain_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "plain_misheard": [
+    0.1042,
+    0.0639,
+    0.1498
+   ],
+   "plain_wrong_at": [
+    0.0898,
+    0.0573,
+    0.1274
+   ],
+   "plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_max_hz": [
+    18.4534,
+    16.5243,
+    20.4655
+   ],
+   "plain_cue2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_cue3": [
+    0.0005,
+    0.0,
+    0.0016
+   ],
+   "plain_cue4": [
+    0.0009,
+    0.0,
+    0.0027
+   ],
+   "plain_cue5": [
+    0.0009,
+    0.0,
+    0.0027
+   ],
+   "plain_cue6": [
+    0.0011,
+    0.0,
+    0.0033
+   ],
+   "doubt_back_first": [
+    0.8698,
+    0.8099,
+    0.9193
+   ],
+   "doubt_back0_first": [
+    0.8438,
+    0.7708,
+    0.9115
+   ],
+   "doubt_back1_first": [
+    0.8958,
+    0.8333,
+    0.9583
+   ],
+   "doubt_back_heard": [
+    0.8685,
+    0.7904,
+    0.9336
+   ],
+   "doubt_back_kept": [
+    0.9749,
+    0.9554,
+    0.9915
+   ],
+   "doubt_back_turned": [
+    0.9349,
+    0.8776,
+    0.9792
+   ],
+   "doubt_mixed_first": [
+    0.8867,
+    0.8542,
+    0.9193
+   ],
+   "doubt_mixed_kept": [
+    0.9639,
+    0.9342,
+    0.9873
+   ],
+   "doubt_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "doubt_misheard": [
+    0.114,
+    0.073,
+    0.1577
+   ],
+   "doubt_wrong_at": [
+    0.0636,
+    0.041,
+    0.0887
+   ],
+   "doubt_doubted": [
+    42.0625,
+    27.8438,
+    57.2508
+   ],
+   "doubt_max_hz": [
+    18.4728,
+    16.5675,
+    20.4866
+   ],
+   "doubt_cue2": [
+    0.0008,
+    0.0,
+    0.002
+   ],
+   "doubt_cue3": [
+    0.2968,
+    0.2476,
+    0.347
+   ],
+   "doubt_cue4": [
+    0.6232,
+    0.5789,
+    0.6687
+   ],
+   "doubt_cue5": [
+    0.7696,
+    0.725,
+    0.8126
+   ],
+   "doubt_cue6": [
+    0.7906,
+    0.7473,
+    0.831
+   ],
+   "weigh_back_first": [
+    0.8307,
+    0.7708,
+    0.8854
+   ],
+   "weigh_back0_first": [
+    0.7969,
+    0.7135,
+    0.875
+   ],
+   "weigh_back1_first": [
+    0.8646,
+    0.7812,
+    0.9375
+   ],
+   "weigh_back_heard": [
+    0.849,
+    0.7669,
+    0.918
+   ],
+   "weigh_back_kept": [
+    0.9593,
+    0.9206,
+    0.987
+   ],
+   "weigh_back_turned": [
+    0.9323,
+    0.8802,
+    0.9792
+   ],
+   "weigh_mixed_first": [
+    0.8581,
+    0.8164,
+    0.8984
+   ],
+   "weigh_mixed_kept": [
+    0.959,
+    0.9261,
+    0.9854
+   ],
+   "weigh_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "weigh_misheard": [
+    0.1078,
+    0.0758,
+    0.1456
+   ],
+   "weigh_wrong_at": [
+    0.0408,
+    0.026,
+    0.0618
+   ],
+   "weigh_doubted": [
+    55.875,
+    39.9367,
+    74.2812
+   ],
+   "weigh_max_hz": [
+    18.5172,
+    16.6365,
+    20.5066
+   ],
+   "weigh_cue2": [
+    0.3212,
+    0.2779,
+    0.3705
+   ],
+   "weigh_cue3": [
+    0.9177,
+    0.8772,
+    0.9508
+   ],
+   "weigh_cue4": [
+    0.9552,
+    0.9187,
+    0.9828
+   ],
+   "weigh_cue5": [
+    0.9554,
+    0.9189,
+    0.983
+   ],
+   "weigh_cue6": [
+    0.9575,
+    0.9214,
+    0.9847
+   ],
+   "told_back_first": [
+    0.9193,
+    0.875,
+    0.9583
+   ],
+   "told_back0_first": [
+    0.8958,
+    0.8333,
+    0.9479
+   ],
+   "told_back1_first": [
+    0.9427,
+    0.8802,
+    0.9948
+   ],
+   "told_back_heard": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_back_kept": [
+    0.9642,
+    0.9375,
+    0.987
+   ],
+   "told_back_turned": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_mixed_first": [
+    0.9115,
+    0.8724,
+    0.9466
+   ],
+   "told_mixed_kept": [
+    0.9574,
+    0.9294,
+    0.9814
+   ],
+   "told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_max_hz": [
+    18.4625,
+    16.5499,
+    20.4816
+   ],
+   "told_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_back_first": [
+    0.8698,
+    0.8073,
+    0.9245
+   ],
+   "listens_back0_first": [
+    0.8229,
+    0.7448,
+    0.8958
+   ],
+   "listens_back1_first": [
+    0.9167,
+    0.8438,
+    0.9792
+   ],
+   "listens_back_heard": [
+    0.8841,
+    0.8099,
+    0.9414
+   ],
+   "listens_back_kept": [
+    0.9639,
+    0.9362,
+    0.987
+   ],
+   "listens_back_turned": [
+    0.9427,
+    0.8854,
+    0.9896
+   ],
+   "listens_mixed_first": [
+    0.8724,
+    0.8307,
+    0.9115
+   ],
+   "listens_mixed_kept": [
+    0.9564,
+    0.9268,
+    0.9814
+   ],
+   "listens_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_max_hz": [
+    18.4625,
+    16.5499,
+    20.4816
+   ],
+   "listens_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "back_first_weigh-plain": [
+    0.0859,
+    0.0234,
+    0.1536
+   ],
+   "back_turned_weigh-plain": [
+    0.0833,
+    0.026,
+    0.151
+   ],
+   "mixed_first_weigh-plain": [
+    -0.0,
+    -0.0378,
+    0.0365
+   ],
+   "back_heard_weigh-plain": [
+    -0.0352,
+    -0.0846,
+    0.0026
+   ],
+   "wrong_at_weigh-plain": [
+    -0.049,
+    -0.0816,
+    -0.0206
+   ],
+   "back_first_weigh-doubt": [
+    -0.0391,
+    -0.0964,
+    0.0208
+   ],
+   "back_turned_weigh-doubt": [
+    -0.0026,
+    -0.0495,
+    0.0547
+   ],
+   "mixed_first_weigh-doubt": [
+    -0.0286,
+    -0.056,
+    -0.0013
+   ],
+   "back_heard_weigh-doubt": [
+    -0.0195,
+    -0.043,
+    0.0065
+   ],
+   "wrong_at_weigh-doubt": [
+    -0.0229,
+    -0.0442,
+    -0.0027
+   ],
+   "back_first_doubt-plain": [
+    0.125,
+    0.0677,
+    0.1824
+   ],
+   "back_turned_doubt-plain": [
+    0.0859,
+    0.0365,
+    0.138
+   ],
+   "mixed_first_doubt-plain": [
+    0.0286,
+    -0.0065,
+    0.0651
+   ],
+   "back_heard_doubt-plain": [
+    -0.0156,
+    -0.0612,
+    0.0247
+   ],
+   "wrong_at_doubt-plain": [
+    -0.0262,
+    -0.0406,
+    -0.013
+   ],
+   "back_first_listens-weigh": [
+    0.0391,
+    -0.0286,
+    0.1068
+   ],
+   "back_turned_listens-weigh": [
+    0.0104,
+    -0.0365,
+    0.0573
+   ],
+   "mixed_first_listens-weigh": [
+    0.0143,
+    -0.0209,
+    0.0482
+   ],
+   "back_heard_listens-weigh": [
+    0.0352,
+    -0.0026,
+    0.0794
+   ],
+   "wrong_at_listens-weigh": [
+    -0.0408,
+    -0.0618,
+    -0.026
+   ],
+   "back_first_listens-plain": [
+    0.125,
+    0.0573,
+    0.1927
+   ],
+   "back_turned_listens-plain": [
+    0.0938,
+    0.0208,
+    0.1667
+   ],
+   "mixed_first_listens-plain": [
+    0.0143,
+    -0.0208,
+    0.0508
+   ],
+   "back_heard_listens-plain": [
+    0.0,
+    -0.0365,
+    0.0352
+   ],
+   "wrong_at_listens-plain": [
+    -0.0898,
+    -0.1274,
+    -0.0573
+   ],
+   "back_first_told-listens": [
+    0.0495,
+    0.0156,
+    0.0885
+   ],
+   "back_turned_told-listens": [
+    0.0573,
+    0.0104,
+    0.1146
+   ],
+   "mixed_first_told-listens": [
+    0.0391,
+    0.0195,
+    0.0612
+   ],
+   "back_heard_told-listens": [
+    0.1159,
+    0.0586,
+    0.1901
+   ],
+   "wrong_at_told-listens": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "back_first_told-weigh": [
+    0.0885,
+    0.0208,
+    0.1641
+   ],
+   "back_turned_told-weigh": [
+    0.0677,
+    0.0208,
+    0.1198
+   ],
+   "mixed_first_told-weigh": [
+    0.0534,
+    0.0234,
+    0.082
+   ],
+   "back_heard_told-weigh": [
+    0.151,
+    0.082,
+    0.2331
+   ],
+   "wrong_at_told-weigh": [
+    -0.0408,
+    -0.0618,
+    -0.026
+   ],
+   "cue3_weigh-doubt": [
+    0.6208,
+    0.5457,
+    0.6869
+   ],
+   "cue3_weigh_often": [
+    0.9177,
+    0.8772,
+    0.9508
+   ],
+   "new_first_plain_4": [
+    0.3125,
+    0.125,
+    0.4375
+   ],
+   "new_first_plain_8": [
+    0.875,
+    0.75,
+    1.0
+   ],
+   "new_first_plain_16": [
+    0.875,
+    0.75,
+    0.9792
+   ],
+   "new_first_plain_32": [
+    0.9792,
+    0.9375,
+    1.0
+   ],
+   "new_first_plain_80": [
+    0.9688,
+    0.9271,
+    1.0
+   ],
+   "new_first_doubt_4": [
+    0.0417,
+    0.0,
+    0.1042
+   ],
+   "new_first_doubt_8": [
+    0.0417,
+    0.0,
+    0.1042
+   ],
+   "new_first_doubt_16": [
+    0.0417,
+    0.0,
+    0.1042
+   ],
+   "new_first_doubt_32": [
+    0.1354,
+    0.0521,
+    0.2292
+   ],
+   "new_first_doubt_80": [
+    0.875,
+    0.625,
+    1.0
+   ],
+   "new_first_weigh_4": [
+    0.0417,
+    0.0,
+    0.1042
+   ],
+   "new_first_weigh_8": [
+    0.0729,
+    0.0208,
+    0.1458
+   ],
+   "new_first_weigh_16": [
+    0.0625,
+    0.0208,
+    0.125
+   ],
+   "new_first_weigh_32": [
+    0.0417,
+    0.0,
+    0.1042
+   ],
+   "new_first_weigh_80": [
+    0.8333,
+    0.7083,
+    0.9375
+   ],
+   "wirings": 32,
+   "began_wrong_in": 32
+  },
+  "both": {
+   "plain_back_first": [
+    0.7227,
+    0.6615,
+    0.7826
+   ],
+   "plain_back0_first": [
+    0.7292,
+    0.6613,
+    0.7969
+   ],
+   "plain_back1_first": [
+    0.7161,
+    0.6328,
+    0.7943
+   ],
+   "plain_back_heard": [
+    0.9036,
+    0.8698,
+    0.9336
+   ],
+   "plain_back_kept": [
+    0.9471,
+    0.9225,
+    0.9688
+   ],
+   "plain_back_turned": [
+    0.8411,
+    0.7865,
+    0.8932
+   ],
+   "plain_mixed_first": [
+    0.8405,
+    0.8053,
+    0.875
+   ],
+   "plain_mixed_kept": [
+    0.9412,
+    0.9142,
+    0.9637
+   ],
+   "plain_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "plain_misheard": [
+    0.1274,
+    0.0918,
+    0.1664
+   ],
+   "plain_wrong_at": [
+    0.1085,
+    0.0794,
+    0.1409
+   ],
+   "plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_max_hz": [
+    18.7428,
+    17.4173,
+    20.094
+   ],
+   "plain_cue2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plain_cue3": [
+    0.0003,
+    0.0,
+    0.0008
+   ],
+   "plain_cue4": [
+    0.0007,
+    0.0,
+    0.0019
+   ],
+   "plain_cue5": [
+    0.0008,
+    0.0,
+    0.002
+   ],
+   "plain_cue6": [
+    0.0011,
+    0.0,
+    0.0024
+   ],
+   "doubt_back_first": [
+    0.819,
+    0.7695,
+    0.8646
+   ],
+   "doubt_back0_first": [
+    0.8151,
+    0.7578,
+    0.8724
+   ],
+   "doubt_back1_first": [
+    0.8229,
+    0.7604,
+    0.8802
+   ],
+   "doubt_back_heard": [
+    0.8861,
+    0.8411,
+    0.9245
+   ],
+   "doubt_back_kept": [
+    0.9585,
+    0.9401,
+    0.9745
+   ],
+   "doubt_back_turned": [
+    0.9258,
+    0.8867,
+    0.9596
+   ],
+   "doubt_mixed_first": [
+    0.8522,
+    0.821,
+    0.8835
+   ],
+   "doubt_mixed_kept": [
+    0.9473,
+    0.9237,
+    0.9674
+   ],
+   "doubt_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "doubt_misheard": [
+    0.1357,
+    0.099,
+    0.1752
+   ],
+   "doubt_wrong_at": [
+    0.0776,
+    0.0562,
+    0.1008
+   ],
+   "doubt_doubted": [
+    49.0625,
+    36.484,
+    62.3441
+   ],
+   "doubt_max_hz": [
+    18.8378,
+    17.5453,
+    20.1516
+   ],
+   "doubt_cue2": [
+    0.0015,
+    0.0003,
+    0.0034
+   ],
+   "doubt_cue3": [
+    0.2963,
+    0.2667,
+    0.3278
+   ],
+   "doubt_cue4": [
+    0.6155,
+    0.5828,
+    0.6497
+   ],
+   "doubt_cue5": [
+    0.7475,
+    0.7147,
+    0.7798
+   ],
+   "doubt_cue6": [
+    0.7575,
+    0.7231,
+    0.7907
+   ],
+   "weigh_back_first": [
+    0.8034,
+    0.7578,
+    0.8464
+   ],
+   "weigh_back0_first": [
+    0.8021,
+    0.7396,
+    0.862
+   ],
+   "weigh_back1_first": [
+    0.8047,
+    0.737,
+    0.8646
+   ],
+   "weigh_back_heard": [
+    0.89,
+    0.8444,
+    0.9271
+   ],
+   "weigh_back_kept": [
+    0.9486,
+    0.9246,
+    0.9684
+   ],
+   "weigh_back_turned": [
+    0.9284,
+    0.8945,
+    0.9596
+   ],
+   "weigh_mixed_first": [
+    0.8516,
+    0.8229,
+    0.8789
+   ],
+   "weigh_mixed_kept": [
+    0.9435,
+    0.917,
+    0.9665
+   ],
+   "weigh_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "weigh_misheard": [
+    0.1194,
+    0.0936,
+    0.1485
+   ],
+   "weigh_wrong_at": [
+    0.048,
+    0.0352,
+    0.0627
+   ],
+   "weigh_doubted": [
+    62.5,
+    49.5613,
+    77.0625
+   ],
+   "weigh_max_hz": [
+    18.8227,
+    17.5383,
+    20.1487
+   ],
+   "weigh_cue2": [
+    0.3306,
+    0.3013,
+    0.3631
+   ],
+   "weigh_cue3": [
+    0.9123,
+    0.887,
+    0.9359
+   ],
+   "weigh_cue4": [
+    0.9484,
+    0.9239,
+    0.9696
+   ],
+   "weigh_cue5": [
+    0.9508,
+    0.927,
+    0.9711
+   ],
+   "weigh_cue6": [
+    0.9525,
+    0.9288,
+    0.9725
+   ],
+   "told_back_first": [
+    0.8971,
+    0.8607,
+    0.9297
+   ],
+   "told_back0_first": [
+    0.9115,
+    0.8698,
+    0.9479
+   ],
+   "told_back1_first": [
+    0.8828,
+    0.8255,
+    0.9323
+   ],
+   "told_back_heard": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_back_kept": [
+    0.9492,
+    0.9271,
+    0.9688
+   ],
+   "told_back_turned": [
+    0.9974,
+    0.9922,
+    1.0
+   ],
+   "told_mixed_first": [
+    0.8971,
+    0.8704,
+    0.9232
+   ],
+   "told_mixed_kept": [
+    0.9408,
+    0.9173,
+    0.9616
+   ],
+   "told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "told_max_hz": [
+    18.748,
+    17.4289,
+    20.0916
+   ],
+   "told_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "told_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_back_first": [
+    0.862,
+    0.8203,
+    0.8997
+   ],
+   "listens_back0_first": [
+    0.8646,
+    0.8151,
+    0.9115
+   ],
+   "listens_back1_first": [
+    0.8594,
+    0.8021,
+    0.9115
+   ],
+   "listens_back_heard": [
+    0.9134,
+    0.8743,
+    0.946
+   ],
+   "listens_back_kept": [
+    0.9499,
+    0.9281,
+    0.9692
+   ],
+   "listens_back_turned": [
+    0.9661,
+    0.9375,
+    0.9896
+   ],
+   "listens_mixed_first": [
+    0.8587,
+    0.8294,
+    0.8867
+   ],
+   "listens_mixed_kept": [
+    0.9385,
+    0.9134,
+    0.9604
+   ],
+   "listens_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_wrong_at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "listens_max_hz": [
+    18.748,
+    17.4289,
+    20.0916
+   ],
+   "listens_cue2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue3": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "listens_cue6": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "back_first_weigh-plain": [
+    0.0807,
+    0.0339,
+    0.1302
+   ],
+   "back_turned_weigh-plain": [
+    0.0872,
+    0.043,
+    0.1354
+   ],
+   "mixed_first_weigh-plain": [
+    0.0111,
+    -0.0169,
+    0.0397
+   ],
+   "back_heard_weigh-plain": [
+    -0.0137,
+    -0.0436,
+    0.0137
+   ],
+   "wrong_at_weigh-plain": [
+    -0.0606,
+    -0.0876,
+    -0.0353
+   ],
+   "back_first_weigh-doubt": [
+    -0.0156,
+    -0.0534,
+    0.0234
+   ],
+   "back_turned_weigh-doubt": [
+    0.0026,
+    -0.0299,
+    0.0391
+   ],
+   "mixed_first_weigh-doubt": [
+    -0.0007,
+    -0.0247,
+    0.0241
+   ],
+   "back_heard_weigh-doubt": [
+    0.0039,
+    -0.0202,
+    0.0299
+   ],
+   "wrong_at_weigh-doubt": [
+    -0.0296,
+    -0.0483,
+    -0.0125
+   ],
+   "back_first_doubt-plain": [
+    0.0964,
+    0.0495,
+    0.1432
+   ],
+   "back_turned_doubt-plain": [
+    0.0846,
+    0.0456,
+    0.125
+   ],
+   "mixed_first_doubt-plain": [
+    0.0117,
+    -0.0189,
+    0.0423
+   ],
+   "back_heard_doubt-plain": [
+    -0.0176,
+    -0.0436,
+    0.0065
+   ],
+   "wrong_at_doubt-plain": [
+    -0.0309,
+    -0.0432,
+    -0.0193
+   ],
+   "back_first_listens-weigh": [
+    0.0586,
+    0.0117,
+    0.1029
+   ],
+   "back_turned_listens-weigh": [
+    0.0378,
+    0.0039,
+    0.0729
+   ],
+   "mixed_first_listens-weigh": [
+    0.0072,
+    -0.0208,
+    0.0339
+   ],
+   "back_heard_listens-weigh": [
+    0.0234,
+    -0.0026,
+    0.0514
+   ],
+   "wrong_at_listens-weigh": [
+    -0.048,
+    -0.0627,
+    -0.0352
+   ],
+   "back_first_listens-plain": [
+    0.1393,
+    0.0872,
+    0.1914
+   ],
+   "back_turned_listens-plain": [
+    0.125,
+    0.0677,
+    0.1797
+   ],
+   "mixed_first_listens-plain": [
+    0.0182,
+    -0.0072,
+    0.0449
+   ],
+   "back_heard_listens-plain": [
+    0.0098,
+    -0.013,
+    0.0332
+   ],
+   "wrong_at_listens-plain": [
+    -0.1085,
+    -0.1409,
+    -0.0794
+   ],
+   "back_first_told-listens": [
+    0.0352,
+    0.0156,
+    0.0586
+   ],
+   "back_turned_told-listens": [
+    0.0312,
+    0.0078,
+    0.0599
+   ],
+   "mixed_first_told-listens": [
+    0.0384,
+    0.0254,
+    0.0521
+   ],
+   "back_heard_told-listens": [
+    0.0866,
+    0.054,
+    0.1257
+   ],
+   "wrong_at_told-listens": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "back_first_told-weigh": [
+    0.0938,
+    0.0443,
+    0.1419
+   ],
+   "back_turned_told-weigh": [
+    0.069,
+    0.0378,
+    0.1042
+   ],
+   "mixed_first_told-weigh": [
+    0.0456,
+    0.0195,
+    0.0716
+   ],
+   "back_heard_told-weigh": [
+    0.11,
+    0.0729,
+    0.1556
+   ],
+   "wrong_at_told-weigh": [
+    -0.048,
+    -0.0627,
+    -0.0352
+   ],
+   "cue3_weigh-doubt": [
+    0.616,
+    0.5733,
+    0.6566
+   ],
+   "cue3_weigh_often": [
+    0.9123,
+    0.887,
+    0.9359
+   ],
+   "new_first_plain_4": [
+    0.3125,
+    0.2083,
+    0.4167
+   ],
+   "new_first_plain_8": [
+    0.8542,
+    0.7604,
+    0.9479
+   ],
+   "new_first_plain_16": [
+    0.8958,
+    0.8229,
+    0.9583
+   ],
+   "new_first_plain_32": [
+    0.9271,
+    0.875,
+    0.9688
+   ],
+   "new_first_plain_80": [
+    0.8906,
+    0.8281,
+    0.9479
+   ],
+   "new_first_doubt_4": [
+    0.0729,
+    0.0313,
+    0.125
+   ],
+   "new_first_doubt_8": [
+    0.0833,
+    0.0313,
+    0.1458
+   ],
+   "new_first_doubt_16": [
+    0.099,
+    0.0417,
+    0.1615
+   ],
+   "new_first_doubt_32": [
+    0.1615,
+    0.0938,
+    0.2344
+   ],
+   "new_first_doubt_80": [
+    0.8594,
+    0.7238,
+    0.9531
+   ],
+   "new_first_weigh_4": [
+    0.0781,
+    0.0365,
+    0.1302
+   ],
+   "new_first_weigh_8": [
+    0.1094,
+    0.0469,
+    0.1771
+   ],
+   "new_first_weigh_16": [
+    0.1094,
+    0.0469,
+    0.1875
+   ],
+   "new_first_weigh_32": [
+    0.1042,
+    0.0417,
+    0.1771
+   ],
+   "new_first_weigh_80": [
+    0.7604,
+    0.625,
+    0.875
+   ],
+   "wirings": 64,
+   "began_wrong_in": 64
+  }
+ }
+}
