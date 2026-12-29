@@ -125,7 +125,10 @@ class FastLive:
         phys = [p.inhibition, p.homeo_eta, p.homeo_target_hz, p.homeo_period_ms, p.homeo_min,
                 p.homeo_max, p.fatigue_increment, p.fatigue_tau_ms, p.noise_current]  # fmt: skip
         self.n, self.m, self.total_ms, self.t = n, len(conns), total_ms, 0
-        self.receptors = live.receptors
+        # an input names a receptor by its place in the row; from ``width`` on, a deeper unit
+        # by its id (row * width + column). The runtime itself only takes input at receptors.
+        inside = sorted(set(range(n)) - set(live.receptors))
+        self.receptors = [*live.receptors, *inside]
         # learnable connections in the order Wiring and UsePlasticity use
         self.pick = np.array([index[k] for k in sorted(index) if exc[index[k]]])
         # how many rows from the receptors each of them starts (receptors are row 0)
