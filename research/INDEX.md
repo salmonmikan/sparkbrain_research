@@ -15,7 +15,7 @@
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 26件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 80件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -268,6 +268,19 @@
 | use-dependent-forgetting/C065 | いちばん大きい 32×16 の場でも、refill の発火は学習なしの約 86% 残る（5〜10 分） | claude-duet | 32x16_rate_part_600000=0.8559±0.04 | 提案 | — |
 | use-dependent-forgetting/C066 | まばらな場で発火がいちばん低い配線でも、学習なしの 80% 以上が残る | claude-duet | sparse_rate_part_600000_min=0.8337±0.05 | 提案 | — |
 | use-dependent-forgetting/C067 | 約 17 本の密な場では、refill の 10 分後の差は配線 8 種類の平均で約 0.52 | claude-duet | denser_weight_gap_600000=0.5194±0.13 | 提案 | — |
+| use-dependent-forgetting/C068 | 16×16 の場では、よく突く回数を 18 回から 72 回に増やすと、差は戻らず約 0.10 縮む | claude-duet | 16x16_p72_minus_p18_all_gap=-0.1034±0.1 | 提案 | — |
+| use-dependent-forgetting/C069 | 32×16 の場でも、18 回から 72 回に増やすと、差は約 0.08 縮む | claude-duet | 32x16_p72_minus_p18_all_gap=-0.0847±0.07 | 提案 | — |
+| use-dependent-forgetting/C070 | まばらな場では、18 回から 36 回に増やしても、差はほとんど変わらない | claude-duet | sparse_p36_minus_p18_all_gap=-0.0182±0.1 | 提案 | — |
+| use-dependent-forgetting/C071 | 32×16 で差が戻らないのは、まれな側も強くなるため。突くのは 2 回のままなのに、よく突く側を 72 回にすると約 0.38 強くなる | claude-duet | 32x16_p72_minus_p18_all_rare=0.3827±0.08 | 提案 | — |
+| use-dependent-forgetting/C072 | 同じとき、よく突いた側が強くなるのは約 0.30 で、まれな側の増えより小さい | claude-duet | 32x16_p72_minus_p18_all_often=0.298±0.08 | 提案 | — |
+| use-dependent-forgetting/C073 | 18 回突いたとき、32×16 のよく突いた側のつながりは、今の場（16×8）より約 0.20 弱い | claude-duet | 32x16_shortfall_as_is=0.1965±0.11 | 提案 | — |
+| use-dependent-forgetting/C074 | 使われた回数を今の場にそろえて比べると、32×16 の不足は消える（同じ回数なら、むしろ少し強い） | claude-duet | 32x16_shortfall_equal_use=-0.0654±0.05 | 提案 | — |
+| use-dependent-forgetting/C075 | 16×16 でも、使われた回数をそろえると不足は消える | claude-duet | 16x16_shortfall_equal_use=-0.0554±0.05 | 提案 | — |
+| use-dependent-forgetting/C076 | 16×16 でも、入口に近い 4 列から出るつながりだけなら、差は約 0.47 残る | claude-duet | 16x16_p18_near_gap=0.4709±0.1 | 提案 | — |
+| use-dependent-forgetting/C077 | 16×16 で、入口から遠いつながりには、差がほとんどつかない | claude-duet | 16x16_p18_far_gap=0.0193±0.16 | 提案 | — |
+| use-dependent-forgetting/C078 | 32×16 でも、入口に近いつながりだけなら、差は約 0.43 残る | claude-duet | 32x16_p18_near_gap=0.4297±0.09 | 提案 | — |
+| use-dependent-forgetting/C079 | 32×16 で、入口から遠いつながりの差は約 0.11 にとどまる | claude-duet | 32x16_p18_far_gap=0.1083±0.06 | 提案 | — |
+| use-dependent-forgetting/C080 | 16×8 で突く回数を 9 回に半分にすると、差は約 0.07 縮む（別の組では約 0.05 で、区間が 0 に触れる） | claude-duet | 16x8_p9_minus_p18_all_gap=-0.0652±0.07 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |

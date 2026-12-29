@@ -58,11 +58,12 @@ def _physics(shape: Shape | None, **changes: float) -> FieldPhysics:
 
 
 def events(seed: int, history: str, n: int, shape: Shape | None = None) -> list[Any]:
+    """For the two places ``n`` counts all pokes; ``N_RARE`` of them are at the other place."""
     if history in PLACES:
         at = spots(shape)
-        order = np.random.default_rng(90_000 + seed).permutation(N_POKES)
+        order = np.random.default_rng(90_000 + seed).permutation(n)
         rare = {int(k) for k in order[:N_RARE]}
-        return [poke(at[OTHER[history] if k in rare else history]) for k in range(N_POKES)]
+        return [poke(at[OTHER[history] if k in rare else history]) for k in range(n)]
     return [stroke(history, width=_physics(shape).width)] * n
 
 
@@ -129,6 +130,7 @@ def life(
         peak = max(peak, float(trace[-50:].sum() / live.n / 5.0))
     out["use_train"] = live.cofired() - at0
     out["w_0"] = live.rel()
+    out["use_0"] = live.used()
     ledger = live.ledger()
     if block is not None:
         live.set_idle_growth(~blocked(history, block, gain, topology))
