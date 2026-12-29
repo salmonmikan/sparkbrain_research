@@ -15,7 +15,7 @@ from typing import Any
 import numpy as np
 from exp3 import quantities
 from judge2 import HERE, Table
-from judge3 import table
+from judge3 import lines, table
 
 
 def look(mixed: Table, back: Table) -> dict[str, dict[str, float]]:
@@ -67,6 +67,18 @@ def misheard(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
     return out
 
 
+def with_older(results: Path, b: str) -> dict[str, Any]:
+    """The same pass lines with ``older`` in place of ``scene`` (same seeds, not in the plan)."""
+    tables = []
+    for part in ("mixed", "back"):
+        others = table(results / f"exp3_{part}_{b}")
+        tables.append(others | {"scene": table(results / f"exp3_older_{part}_{b}")["older"]})
+    met, numbers = lines(*tables)
+    keep = ("here_end", "other_end", "first_end", "first_end_60000", "first_16", "does_all_end",
+            "back_scene", "back_scene-late")  # fmt: skip
+    return {"lines": met, "numbers": {k: numbers[k] for k in keep}}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
@@ -76,6 +88,7 @@ def main() -> None:
     for b in ("a", "b"):
         got[b] = look(*(table(a.results / f"exp3_{part}_{b}") for part in ("mixed", "back")))
         got[b]["misheard_while_away"] = misheard(read(a.results / f"exp3_back_{b}"))
+        got[b]["older_instead_of_scene"] = with_older(a.results, b)
     text = json.dumps(got, indent=1)
     print(text)
     if a.out:

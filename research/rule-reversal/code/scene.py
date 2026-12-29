@@ -23,7 +23,8 @@ ALONE = 42  # ms on either side: the reach of the rule that joins two touches
 class Placed(Way):
     reach: float = 1.4  # a scene's unit: all links in together, times its threshold
     sure: bool = True  # a scene stands once its unit has fired twice within half a second
-    abroad: float = 1.25  # a unit starts held back this far in the scenes it was not born in
+    abroad: float = 1.25  # a unit starts held back this far in the other scenes known by then
+    older: bool = False  # and in a scene that becomes known later, too
     scenes: bool = False  # held back per scene; False = one level per unit, whatever the scene
 
 
@@ -100,6 +101,8 @@ class Scenes(Turning):
     def stand(self, scene: int) -> None:
         if scene == self.stands:
             return
+        if self.way.older and scene not in self.levels and self.stands is not None:
+            self.levels[scene] = {u: self.way.abroad for u in self.at if u not in self.marks}
         was, self.stands = self.held, scene
         self.held = self.levels.setdefault(scene, {})
         for spark in self.at.values():

@@ -62,6 +62,19 @@ def test_a_unit_is_held_back_where_it_does_not_belong() -> None:
         assert life.levels[mine].get(unit, 0.0) < 0.5 <= life.levels[not_mine][unit]
 
 
+def test_older_units_start_held_back_in_a_scene_that_becomes_known_later() -> None:
+    pairs, scenes = stimuli(SEED)
+    for older, level in ((False, 0.0), (True, 1.25)):
+        life = visits(Scenes(SEED, replace(KNOWS, older=older), 60000, SEED), "00")
+        before = list(life.at)
+        life.touch(scenes[1], "scene")
+        life.run(TAP - 2)
+        life.touch(scenes[1], "scene")  # now the first of these two is known to have come alone
+        second = list(life.marks)[1]
+        assert life.stands == second and len(before) >= 3
+        assert [life.levels[second].get(unit, 0.0) for unit in before] == [level] * len(before)
+
+
 def test_settled_wants_two_in_half_a_second() -> None:
     life = Scenes(SEED, KNOWS, 1000, SEED)
     assert life.settled([]) == life.settled([10.0]) == life.settled([10.0, 15.0]) == -np.inf
@@ -89,4 +102,4 @@ def test_a_life_and_its_numbers() -> None:
     assert row["where"] == [0, 0, 1, 1] and len(row["stood"]) == 24
     q = quantities(row)
     assert {"first_2", "first0_2", "first_end", "other_end", "stood"} <= set(q)
-    assert set(ARMS) == {"own", "late", "scene", "blind", "once", "near"}
+    assert set(ARMS) == {"own", "late", "scene", "older", "blind", "once", "near"}

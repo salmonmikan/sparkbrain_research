@@ -36,6 +36,7 @@ ARMS = {
     "own": Arm(),
     "late": Arm(Placed(hold="late", each=0.3)),
     "scene": Arm(KNOWS),
+    "older": Arm(replace(KNOWS, older=True)),  # not in the plan: run after the review of #269
     "blind": Arm(KNOWS, blind=True),
     "once": Arm(replace(KNOWS, sure=False), taps=1),
     "near": Arm(taps=1, near=True),
@@ -114,7 +115,7 @@ def live(seed: int, name: str, plan: Plan, topology: int) -> dict[str, Any]:
                 life.touch(rest, f"{'XY'[s]}{i}")
                 k += 1
                 life.run(int(wait[v, k]))
-    test(plan.visits, plan.more if name == "scene" and not plan.blocks else normal)
+    test(plan.visits, plan.more if name in ("scene", "older") and not plan.blocks else normal)
     return {
         "topology": topology,
         "pairs": pairs,
