@@ -5,7 +5,7 @@ question = "同じ性質で始まった Spark が、経験だけで、残る・�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6"]
+branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7"]
 prs = [256, 264, 267, 271, 280, 283]
 updated = 2026-12-29
 +++
@@ -24,8 +24,9 @@ updated = 2026-12-29
 8. 途中で経験を左右入れ替えても、最初の経験の跡は残る。あとの経験が 5 倍の長さでも、違いの約 55% は最初の 2 分が決め、場はその跡に頼っている（C030、C031、C033、C034）。あとの 10 分に刺激があると、ないときより跡は小さいが（C032）、二度目の経験は最初ほど入らない（C036）。最初とあとのどちらが勝つかは決まらず、残り方は配線で大きく違う。
 9. 入れ替えのときに生まれたての Spark を足すと、つながりが同じ双子は生まれた時期で分かれる。先に生まれたほうに最初の経験が残り、場はそれに頼る（C037、C038、C040）。新しいほうもあとの経験の跡をいくらか持つが（C039）、場がそれを使っているとは言えない（C041、C042）。過去のある場では、生まれたてでも経験は浅くしか入らない（C044）。
 10. 年上を取り除いて場所を空けても、年下から出るつながりは育たず（C046）、場が使うのは少しだけ（C048、C051）。弱いままなのは、生まれたてのつながりが先に削られるため（C047）。そこを守ると、場は年下を使い、あとの経験のぶんを年下に頼る（C049、C050）。守りは原因を見るための操作で、規則としてすすめるものではない。
+11. 年上を残したまま年下のつながりだけを守ると、場は年下も少し使う（C055）。ただし受け持ちは分かれない。年上は最初の経験で頼られるが、年下があとの経験で頼られているとは言えず（C058、C059）、守っても差は広がらない（C060）。代わりに、もとの Spark の最初の経験の跡が 1 割ほど減る（C061、C062）。
 
-細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)。
+細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)。
 
 ## 前に試されたこと
 
@@ -33,10 +34,10 @@ C08 と C17 はどちらも集団が対象で、否定的な結果だった。1 
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 次に、年上を残したまま年下のつながりだけを守り、場が年上に最初の経験を、年下にあとの経験を頼るようになる（役目を分け合う）かを測るか。
+- 次に、年上と年下の双子どうしだけを抑え合わせて、受け持ちが分かれるかを測るか。
 
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`test_*.py` 照合）
-- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`
+- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`exp7.py` / `exp7_compare.py` 実験7、`test_*.py` 照合）
+- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`、`results/exp7/`
