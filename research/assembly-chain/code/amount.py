@@ -54,7 +54,14 @@ def life(args: tuple[int, int, int, np.ndarray, order.FieldPhysics]) -> tuple[An
     return rows[ends], high, np.array(list(learned.values()))
 
 
-def collect(seeds: list[int], topology: int, jobs: int, physics: Any) -> dict[str, Any]:
+def collect(
+    seeds: list[int],
+    topology: int,
+    jobs: int,
+    physics: Any,
+    run: Any = life,
+    conditions: list[tuple[str, int, Any]] = CONDITIONS,
+) -> dict[str, Any]:
     """Teaches only if the field before learning shows a clear Assembly for each place."""
     with Pool(jobs) as pool:
         raw = order.exp1.find_assemblies(pool, topology, physics)
@@ -62,15 +69,15 @@ def collect(seeds: list[int], topology: int, jobs: int, physics: Any) -> dict[st
 
         def lives(conditions: list[int]) -> list[tuple[Any, ...]]:
             todo = [(s, c, topology, raw["owner"], physics) for c in conditions for s in seeds]
-            return pool.map(life, todo, chunksize=1)
+            return pool.map(run, todo, chunksize=1)
 
         got = lives([0])
         raw |= pack(got, len(seeds))
         if relay.places(came_on(raw, 0))["usable"]:
-            got += lives(list(range(1, len(CONDITIONS))))
+            got += lives(list(range(1, len(conditions))))
             raw |= pack(got, len(seeds))
             learned = np.array([w for *_, w in got[len(seeds) :]])
-            learned = learned.reshape(len(CONDITIONS) - 1, len(seeds), -1)
+            learned = learned.reshape(len(conditions) - 1, len(seeds), -1)
             halves = [learned[:, i::2].mean(1) for i in (0, 1)]
             raw["weights"] = np.stack(halves, 1).astype(np.float32)  # condition, half, link
     return raw
@@ -100,35 +107,39 @@ def came_on(raw: dict[str, Any], condition: int) -> np.ndarray:
     return on
 
 
-def summarise(raw: dict[str, Any]) -> dict[str, Any]:
+def summarise(
+    raw: dict[str, Any],
+    conditions: list[tuple[str, int, Any]] = CONDITIONS,
+    names: dict[str, tuple[int, Any]] = NAMES,
+) -> dict[str, Any]:
     boot = order.exp1.boot
     n = len(raw["seeds"])
     before = came_on(raw, 0)
     out: dict[str, Any] = {"assemblies": before.shape[3], **relay.places(before)}
     out["inhibition"] = float(raw["inhibition"])
     out["runaway_before"] = int((raw["highs"][0, ..., 1] >= weaker.HIGH_HZ).any(-1).sum())
-    if len(raw["highs"]) < len(CONDITIONS):
+    if len(raw["highs"]) < len(conditions):
         return out
     who = out["place_assembly"]
-    on = {c: came_on(raw, i) for i, c in enumerate(CONDITIONS)}
+    on = {c: came_on(raw, i) for i, c in enumerate(conditions)}
     burst = raw["highs"][:, :, 1:, 0] >= weaker.HIGH_HZ
-    burst = burst.reshape(len(CONDITIONS), n, order.BRANCHES, len(order.POKES))
+    burst = burst.reshape(len(conditions), n, order.BRANCHES, len(order.POKES))
 
-    def trials(c: tuple[str, int, bool], a: str) -> np.ndarray:
+    def trials(c: tuple[str, int, Any], a: str) -> np.ndarray:
         x = on[c][:, order.POKES.index(a)]
         return x.reshape(n * order.BRANCHES, *x.shape[2:])
 
-    def rates(c: tuple[str, int, bool], a: str, b: str) -> tuple[np.ndarray, np.ndarray]:
+    def rates(c: tuple[str, int, Any], a: str, b: str) -> tuple[np.ndarray, np.ndarray]:
         """Per life: how often a poke on a runs through to b; the same without bursts."""
         hit = relay.relayed(trials(c, a), who[a], who["M"], who[b]).reshape(n, -1)
-        keep = ~burst[CONDITIONS.index(c), :, :, order.POKES.index(a)]
+        keep = ~burst[conditions.index(c), :, :, order.POKES.index(a)]
         return hit.mean(1), (hit & keep).sum(1) / np.maximum(keep.sum(1), 1)
 
     rng = np.random.default_rng(1)
-    for name, c in NAMES.items():
+    for name, c in names.items():
         arms = {arm: (arm, *c) for arm in TEACH}
         kinds = {"taught": lambda a: relay.WAYS[a][0], "reverse": lambda a: relay.WAYS[a][1]}
-        if c[1]:
+        if arms["shuffled"] in conditions:
             kinds["shuffled"] = lambda a: "shuffled"
         both, calm = {}, {}
         for kind, arm in kinds.items():
@@ -149,17 +160,18 @@ def summarise(raw: dict[str, Any]) -> dict[str, Any]:
         chance = np.mean(null, 0)
         out[f"null_{name}"] = round(float(chance.mean()), 4)
         out[f"null_max_{name}"] = round(float(chance.max()), 4)
-        used = [CONDITIONS.index(arms[arm]) for arm in TEACH if arms[arm] in CONDITIONS]
+        used = [conditions.index(arms[arm]) for arm in TEACH if arms[arm] in conditions]
         high = raw["highs"][used]
         out[f"runaway_{name}"] = int((high[..., 1] >= weaker.HIGH_HZ).any(-1).sum())
         out[f"burst_{name}"] = round(float((high[:, :, 1:, 0] >= weaker.HIGH_HZ).mean()), 4)
-        if c[1]:
+        if "shuffled" in kinds:
             out[f"passes_{name}"] = (
                 all(out[f"over_{k}_{name}"][1] > 0 for k in ("reverse", "shuffled"))
                 and out[f"taught_{name}"][1] > out[f"null_max_{name}"]
                 and out[f"runaway_{name}"] == 0
             )
-    out |= wiring_change(raw["weights"])
+    if names is NAMES:
+        out |= wiring_change(raw["weights"])
     return out
 
 
