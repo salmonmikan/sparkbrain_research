@@ -5,8 +5,8 @@ question = "予測が外れたときに新しい Spark が生まれると、前�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5", "claude-duet/surprise-birth-exp6"]
-prs = [245, 251, 252, 259, 262, 274, 278, 282, 288]
+branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5", "claude-duet/surprise-birth-exp6", "claude-duet/surprise-birth-exp7"]
+prs = [245, 251, 252, 259, 262, 274, 278, 282, 288, 292]
 updated = 2026-12-29
 +++
 
@@ -22,6 +22,7 @@ updated = 2026-12-29
 6. 当てやすさに効いているのは「この組をつなぐ Spark がまだいない」の部分。予告の外れを測っても当てやすさは良くならない（C010）。
 7. **来なくなった組は、数分で忘れる**（忘れる速さ 0.25）。5 回見た組は 1〜2 分、20 回見た組は 4〜5 分で当てられなくなり、20 分後には偶然と同じ（C035、C036、C040）。何も来なくても同じくらいの速さで忘れる（C039）。使い回しても大きくは短くならない（C037）が、別の配線 3 つのうち 1 つ（配線 7）では、20 回見た組が 10 分から 5 分に短くなった（24 seed）。「たくさん見たほど長い」は向きは合うが、先に決めた 2 倍の線に 1 組目が届かなかった（C038）。
 8. **忘れかけた組は、Spark が残っているうちなら、1 回来るだけで記憶が戻り**、はじめと同じくらい覚えている（C041〜C043）。これは作りどおり。使い回しても大きくは悪くならない（C044）。Spark が消えたあと（5 回見た組で約 4 分、20 回見た組で約 15 分より後）では、初めて見る組との差は見つからなかったが、先に決めた線にはわずかに届かず、言い切れない（C045）。
+9. **間をあけて来ても、続けて来ても、同じ回数なら最後からの覚えている長さはほぼ同じ**（10 回で約 2 分。C046）。Spark が消える前にまた来るなら、そのたびに戻って覚え続ける（22.5 分のあいだ平均 0.73 と 0.75。C047）。間が Spark の寿命より長いと、来るたびにはじめからになり、10 回見ても 1 回見たのとほとんど変わらない（C048）。どれも作りどおりで、「間をあけると長く残る」はこの作りには入っていない。
 
 ## おすすめ（runtime に切り替え式で入れた。既定は変えていない）
 
@@ -41,6 +42,7 @@ updated = 2026-12-29
 
 - 2026-12-29 ゆうきさん「確かめる」: 来なくなった刺激をどれだけ長く覚えているかを、使い回す形と今の形で比べる → 実験5。
 - 2026-12-29 ゆうきさん「確かめる」: 忘れかけた組が 1 回だけまた来たとき、記憶が戻るかを確かめる → 実験6。
+- 2026-12-29 ゆうきさん「確かめる」: 間をあけて何度も来ると記憶がどこまで延びるかを、続けて同じ回数だけ見せた場合と比べる → 実験7。
 
 ## runtime で動かして見えたこと（主張ではない。`results/runtime_switch/`、16 seed）
 
@@ -54,13 +56,13 @@ updated = 2026-12-29
 
 ## 次の候補
 
-- 間をあけて何度も来ると、記憶はどこまで延びるか（続けて見せるのと比べる）。
+- 久しぶりに当たったときほど忘れにくくする規則を足すと、「間をあけると長く残る」が起きるか。
 - 忘れる速さや、寿命の延び方を変えると、どれだけ長く残るか。
 - 合図が欠けたり、時刻がばらついたりしても思い出せるか。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)
-- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)
-- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`exp5.py` 実験5、`exp6.py` 実験6、`judge.py` 判定、`runtime_switch.py` と `runtime_reuse.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
+- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261229.md)
+- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)
+- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`exp5.py` 実験5、`exp6.py` 実験6、`exp7.py` 実験7、`judge.py` 判定、`runtime_switch.py` と `runtime_reuse.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
 - 結果: `results/`
