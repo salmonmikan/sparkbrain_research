@@ -192,7 +192,11 @@ def measure(r: dict[str, Any]) -> dict[str, float]:
     return q
 
 
-def summed(rows: list[dict[str, Any]], parts: dict[str, tuple[str, ...]] = PARTS) -> dict[str, Any]:
+def summed(
+    rows: list[dict[str, Any]],
+    parts: dict[str, tuple[str, ...]] = PARTS,
+    measure: Any = measure,
+) -> dict[str, Any]:
     """Means over wirings: each part and arm, then the differences the plan names."""
     cell: dict[str, dict[int, list[dict[str, float]]]] = {}
     for r in rows:

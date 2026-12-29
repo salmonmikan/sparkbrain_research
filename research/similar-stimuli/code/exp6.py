@@ -51,18 +51,12 @@ def job(args: tuple[Any, ...]) -> dict[str, Any]:
     return exp5.job(args, build)
 
 
-measured = exp5.measure
-
-
 def measure(r: dict[str, Any]) -> dict[str, float]:
     """gone_soon: recall of stimuli that stopped 2.5 and 5 minutes ago."""
-    q = measured(r) | {"taken": r["taken"]}
+    q = exp5.measure(r) | {"taken": r["taken"]}
     if r["part"] == "swap":
         q["gone_soon"] = (q["small_gone_1"] + q["small_gone_2"]) / 2
     return q
-
-
-exp5.measure = measure
 
 
 def main() -> None:
@@ -75,7 +69,9 @@ def main() -> None:
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
     a = p.parse_args()
     if a.check:
-        if exp5.summed(load(a.out), PARTS) != json.loads((a.out / "summary.json").read_text()):
+        if exp5.summed(load(a.out), PARTS, measure) != json.loads(
+            (a.out / "summary.json").read_text()
+        ):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")
         return
@@ -87,7 +83,7 @@ def main() -> None:
         rows = pool.map(job, todo, chunksize=len(cells))
     with gzip.open(a.out / "raw.jsonl.gz", "wt") as f:
         f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-    summary = exp5.summed(rows, PARTS)
+    summary = exp5.summed(rows, PARTS, measure)
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     config = {
         "part": a.part,
