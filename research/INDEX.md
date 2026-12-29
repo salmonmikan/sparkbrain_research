@@ -13,7 +13,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 33件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 29件（確認0・反証0） | 2026-12-29 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 30件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 99件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
@@ -212,6 +212,13 @@
 | spark-differentiation/C027 | 2 か所 10 分の場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 4 割多く失う | claude-duet | leans_world_two_10=0.3712±0.18 | 提案 | — |
 | spark-differentiation/C028 | 同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに失う答えが約 2 割多い | claude-duet | leans_match_two_10=0.1961±0.14 | 提案 | — |
 | spark-differentiation/C029 | 2 か所 10 分の経験による違いは、入力を 2 分止めたあとも約 7 割残る | claude-duet | kept_two_10=0.7237±0.28 | 提案 | — |
+| spark-differentiation/C030 | 最初の 2 分とあとの 10 分を左右 2 通りずつ組み合わせると、同じ側を続けた一生どうしの違いの約 55% は最初の 2 分が決めている（1 = 最初だけ、0 = あとだけ。刺激の回数で割れば 0.17） | claude-duet | first_decides_after_10=0.5504±0.09 | 提案 | — |
+| spark-differentiation/C031 | 最初の 2 分が決める割合は、あとの経験が 2 分でも 10 分でも変わらない（差は約 0） | claude-duet | first_decides_10_minus_2=-0.0208±0.09 | 提案 | — |
+| spark-differentiation/C032 | 最初の跡は、あとの 10 分を刺激なしで過ごした場より、刺激を受けて過ごした場（左と右の平均）で小さい（始めの跡を 1 とした差） | claude-duet | erased_after_10=0.2739±0.09 | 提案 | — |
+| spark-differentiation/C033 | あとの 10 分（左と右の平均）のあとでも、最初の経験で中継が育った 8 ユニットを黙らせると、最初が反対だった場で黙らせたときより答えを約 36% 多く失う | claude-duet | leans_world_first_after_10=0.3607±0.09 | 提案 | — |
+| spark-differentiation/C034 | 同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに答えを約 21% 多く失う | claude-duet | leans_match_first_after_10=0.2127±0.1 | 提案 | — |
+| spark-differentiation/C035 | あとの経験で中継が育った 8 ユニットは、似た仕事量の 8 ユニットと、黙らせたときの失い方が変わらない（差は約 0） | claude-duet | leans_match_second_after_10=-0.0009±0.09 | 提案 | — |
+| spark-differentiation/C036 | 二度目の 2 分の経験が残す跡は、始まったばかりの場に 2 分の経験が残す跡の約 4 割 | claude-duet | start_mark_in_second_after_2=0.4136±0.1 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
