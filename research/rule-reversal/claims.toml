@@ -368,3 +368,80 @@ value = 0.8194
 tolerance = 0.15
 command = "python research/rule-reversal/code/exp3.py --out {out} --part back --seeds 3700 3724 --arms own late scene"
 result = "research/rule-reversal/results/exp3_back_b/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れが続いたら場面のほうを疑うと、別の場面に約 12 分いて戻ったとき、合図の前に正しいほうが約 80%（区間 73〜86%）で先に出る"
+metric = "back__doubt"
+value = 0.7969
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp4.py --out {out} --part back --seeds 3800 3832 --arms plain doubt told"
+result = "research/rule-reversal/results/exp4_back_a/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-29
+statement = "別の 32 配線でも、同じ条件で約 83%（区間 77〜88%）"
+metric = "back__doubt"
+value = 0.8255
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp4.py --out {out} --part back --seeds 3900 3932 --arms plain doubt told"
+result = "research/rule-reversal/results/exp4_back_b/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-29
+statement = "疑わないと、同じ配線で約 68%（区間 60〜76%）にとどまる（もう 1 組は 71%）"
+metric = "back__plain"
+value = 0.6771
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp4.py --out {out} --part back --seeds 3900 3932 --arms plain doubt told"
+result = "research/rule-reversal/results/exp4_back_b/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面を聞かせずプログラムが教えると約 85%（もう 1 組は 83%）。戻ったときの弱さの多くは、場面の聞き違いによる"
+metric = "back__told"
+value = 0.8542
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp4.py --out {out} --part back --seeds 3800 3832 --arms plain doubt told"
+result = "research/rule-reversal/results/exp4_back_a/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場面を疑うと、規則がほんとうに入れ替わったことに気づくのが遅い。32 回の訪問のあとも、古い規則が約 86% で先に出る（疑わなければ 14%）"
+metric = "first_112__doubt"
+value = 0.8594
+tolerance = 0.15
+command = "python research/rule-reversal/code/exp4.py --out {out} --part changed --seeds 3800 3816 --arms plain doubt never"
+result = "research/rule-reversal/results/exp4_changed_a/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-29
+statement = "それでも 80 回の訪問のあとには切り替わり、古い規則が先に出るのは約 11% になる（もう 1 組は 28%）"
+metric = "first_end__doubt"
+value = 0.1146
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp4.py --out {out} --part changed --seeds 3900 3916 --arms plain doubt never"
+result = "research/rule-reversal/results/exp4_changed_b/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ場面を 16 回疑ったら規則のほうを疑う、という決まりがないと、80 回の訪問のあとも古い規則が約 85% で先に出る"
+metric = "first_end__never"
+value = 0.849
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp4.py --out {out} --part changed --seeds 3800 3816 --arms plain doubt never"
+result = "research/rule-reversal/results/exp4_changed_a/result.json"
