@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "assembly-chain",
  "agent": "claude-duet",
- "commit": "b8c6e88",
+ "commit": "4fa8de3",
  "metrics": {
   "wirings": 32,
   "taught_5_start": 0.8604,
@@ -54,7 +54,7 @@
   "share_onward_keep": 0.0157,
   "share_back_keep": 0.0086
  },
- "created": "2026-12-29T14:04:34+09:00",
+ "created": "2026-12-29T14:13:27+09:00",
  "command": "python research/assembly-chain/code/amount_where.py --out research/assembly-chain/results/exp6/where",
  "seeds": [
   1400,
