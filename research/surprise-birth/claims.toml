@@ -499,3 +499,36 @@ value = 0.0231
 tolerance = 0.13
 command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
 result = "research/surprise-birth/results/exp6_a/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 10 回なら、間を 0.5 分から 4.5 分へ延ばしながら見せても、続けて見せても、最後に来てから 8 分の当てやすさの平均は 7 ポイント以上は違わない（差は +1 [−2, +5] ポイント、もう 1 組の seed では +3 [0, +6]）"
+metric = "held__reuse_grow-row"
+value = 0.014
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp7.py --out {out} --seeds 4400 4464"
+result = "research/surprise-birth/results/exp7_a/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-29
+statement = "間を延ばしながら 10 回見せると、はじめに続けて 10 回見せただけの場合より、はじめて来てから 22.5 分の当てやすさの平均が高い（差は +18 [+15, +21] ポイント、もう 1 組の seed では +17 [+14, +20]）"
+metric = "cover__reuse_grow-early"
+value = 0.1785
+tolerance = 0.07
+command = "python research/surprise-birth/code/exp7.py --out {out} --seeds 4400 4464"
+result = "research/surprise-birth/results/exp7_a/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-29
+statement = "間が Spark の寿命より長いと積み上がらない。同じ 10 回を 2.5 分おきに見せると、続けて見せた場合より、最後に来てから 8 分の当てやすさの平均が低い（差は −14 [−17, −10] ポイント、もう 1 組の seed では −12 [−16, −8]）"
+metric = "held__reuse_even-row"
+value = -0.1369
+tolerance = 0.07
+command = "python research/surprise-birth/code/exp7.py --out {out} --seeds 4400 4464"
+result = "research/surprise-birth/results/exp7_a/result.json"
