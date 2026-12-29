@@ -2,6 +2,7 @@
 # 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。偶然は 0.5。
 # 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261229.md）。
 # 許容幅には、別の 24 配線（results/exp1_long_b、exp1_brief_b）での値も入る。
+# C014〜: 実験2（計画は notes/exp2_plan_20261229.md）。別の 24 配線は exp2_long_b、exp2_odd_b。
 
 [[claim]]
 id = "C001"
@@ -145,3 +146,124 @@ value = 6.0
 tolerance = 1.0
 command = "python research/rule-reversal/code/run.py --out {out} --part flips --seeds 3200 3212 --arms own overwrite doubt"
 result = "research/rule-reversal/results/exp1_flips/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れた Spark を 7 ms 遅らせると、規則が変わったあと（2 期と 3 期の終わり）に今の規則が先に出る割合は約 90%（もう 1 組は 93%）"
+metric = "first_ends__late"
+value = 0.8993
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-29
+statement = "そのとき、今の規則でないほうの記憶も約 86% 当てられる（もう 1 組は 81%）"
+metric = "other_ends__late"
+value = 0.8646
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-29
+statement = "何もしないと、今の規則が先に出る割合は約 55%（もう 1 組は 60%）で、ほとんど選べない"
+metric = "first_ends__own"
+value = 0.5521
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れた Spark のつながりを弱める方法では、今の規則でないほうの記憶は約 63% まで薄れる（もう 1 組は 57%）"
+metric = "other_ends__doubt"
+value = 0.625
+tolerance = 0.12
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-29
+statement = "規則が変わって 3 巡で、今の規則が先に出る割合は約 89% になる（もう 1 組は 88%）"
+metric = "first_soon__late"
+value = 0.8924
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-29
+statement = "両方の記憶と先に出ることが 1 つの配線の中で全部そろうのは約 46%（もう 1 組は 33%）で、過半数に届かない"
+metric = "does_both__late"
+value = 0.4583
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れた Spark を黙らせると、今の規則でないほうは合図では約 55%（偶然 50%）しか当てられない（もう 1 組は 45%）"
+metric = "other_ends__quiet"
+value = 0.5521
+tolerance = 0.15
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-29
+statement = "黙らせた Spark の控えを解くと、2 期の終わりの青は約 90% 当てられる。消えたのではなく隠れている（もう 1 組は 86%）"
+metric = "old_lifted_2_160__quiet"
+value = 0.9028
+tolerance = 0.15
+command = "python research/rule-reversal/code/exp2.py --out {out} --part long --seeds 3300 3324 --arms own doubt late quiet"
+result = "research/rule-reversal/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 割の例外が混ざっても、今の規則が先に出る割合は約 87%（もう 1 組は 85%）"
+metric = "first_steady__late"
+value = 0.8744
+tolerance = 0.08
+command = "python research/rule-reversal/code/exp2.py --out {out} --part odd --seeds 3300 3324 --arms own doubt late hasty"
+result = "research/rule-reversal/results/exp2_odd_a/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-29
+statement = "1 回外れただけで控えにすると、2 割の例外で約 75% に落ちる（もう 1 組も 75%）"
+metric = "first_steady__hasty"
+value = 0.7477
+tolerance = 0.08
+command = "python research/rule-reversal/code/exp2.py --out {out} --part odd --seeds 3300 3324 --arms own doubt late hasty"
+result = "research/rule-reversal/results/exp2_odd_a/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-29
+statement = "何も来ないまま 10 分たつと、どちらが今の規則だったかは約 49%（偶然 50%）で、分からなくなる（12 配線）"
+metric = "first_3_160__late"
+value = 0.4861
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp2.py --out {out} --part rest --seeds 3500 3512 --arms own late quiet"
+result = "research/rule-reversal/results/exp2_rest/result.json"

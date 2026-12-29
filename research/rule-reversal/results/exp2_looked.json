@@ -1,0 +1,62 @@
+{
+ "a": {
+  "own": {
+   "wirings": 24,
+   "kept_all_four": 13,
+   "right_one_first": 7,
+   "does_both": 5,
+   "first_with_one_memory": 0.8888888888888888
+  },
+  "doubt": {
+   "wirings": 24,
+   "kept_all_four": 5,
+   "right_one_first": 18,
+   "does_both": 4,
+   "first_with_one_memory": 0.8888888888888888
+  },
+  "late": {
+   "wirings": 24,
+   "kept_all_four": 11,
+   "right_one_first": 21,
+   "does_both": 11,
+   "first_with_one_memory": 0.8888888888888888
+  },
+  "quiet": {
+   "wirings": 24,
+   "kept_all_four": 1,
+   "right_one_first": 24,
+   "does_both": 1,
+   "first_with_one_memory": 0.8888888888888888
+  }
+ },
+ "b": {
+  "own": {
+   "wirings": 24,
+   "kept_all_four": 9,
+   "right_one_first": 8,
+   "does_both": 1,
+   "first_with_one_memory": 0.9375
+  },
+  "doubt": {
+   "wirings": 24,
+   "kept_all_four": 1,
+   "right_one_first": 21,
+   "does_both": 1,
+   "first_with_one_memory": 0.9375
+  },
+  "late": {
+   "wirings": 24,
+   "kept_all_four": 9,
+   "right_one_first": 22,
+   "does_both": 8,
+   "first_with_one_memory": 0.9375
+  },
+  "quiet": {
+   "wirings": 24,
+   "kept_all_four": 1,
+   "right_one_first": 23,
+   "does_both": 1,
+   "first_with_one_memory": 0.9375
+  }
+ }
+}
