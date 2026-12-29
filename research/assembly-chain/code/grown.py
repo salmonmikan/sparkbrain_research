@@ -26,7 +26,7 @@ import order
 import relay
 import weaker
 
-INHIBITION, NEEDED, FIRST = 2.0, 32, 320
+INHIBITION, NEEDED, REFERENCE, FIRST = 2.0, 32, 16, 320
 KINDS, CYCLES = ("one", "wide", "grow", "lot"), (20, 320)
 CONDITIONS: list[tuple[str, int, Any]] = [
     ("before", 0, "one"),
@@ -200,8 +200,11 @@ def main() -> None:
         rows = [json.loads((d / "summary.json").read_text()) for d in dirs]
         used = [r for r in rows if r["usable"]]
         summary: dict[str, Any] = {"run": len(rows), "usable": len(used)}
-        if len(used) >= NEEDED:  # the plan: fewer, no verdict
+        judged = a.inhibition == INHIBITION  # today's strength (4) is only for reference
+        if len(used) >= (NEEDED if judged else REFERENCE):  # the plan: fewer, no verdict
             summary |= over_wirings(used)
+        if not judged:
+            summary.pop("verdict", None)
         extra = {
             "command": f"{command} --across {shown(a.across)}",
             "raw": [f"{shown(d)}/summary.json" for d in dirs],
