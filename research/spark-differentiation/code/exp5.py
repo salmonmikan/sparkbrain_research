@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from exp2 import PLACE, loss  # noqa: E402
-from exp3 import BLOCK, events, load, save  # noqa: E402
+from exp3 import BLOCK, events, save  # noqa: E402
 from exp4 import cross  # noqa: E402
 from field import Field, Net, Newborns, State, net  # noqa: E402
 from lab import LAB_SEEDS, ROLES, SECOND_LAB, inner, roles  # noqa: E402
@@ -165,9 +165,11 @@ def parts(got: dict[Any, Any], topology: int, seeds: list[int]) -> dict[str, np.
             first = (v["LL"] + v["LR"] - v["RL"] - v["RR"]) / 2
             second = (v["LL"] + v["RL"] - v["LR"] - v["RR"]) / 2
             same = v["LL"] - v["RR"]
-            for name, x, y in (("same", same, same), ("first_in_same", first, same),
-                               ("first", first, first), ("second", second, second),
-                               ("start_in_first", d2, first), ("start_in_second", d2, second)):  # fmt: skip
+            for name, x, y in (
+                ("same", same, same), ("first_in_same", first, same),
+                ("first", first, first), ("second", second, second),
+                ("start_in_first", d2, first), ("start_in_second", d2, second),
+            ):  # fmt: skip
                 p[f"{name}_{g}_{case}"] = (cross(x, y) + cross(y, x)) / 2
     return p
 
@@ -185,8 +187,9 @@ def cut_parts(got: dict[Any, Any], topology: int, seeds: list[int]) -> dict[str,
             side = {k: x[0] - x[1] for k, x in lost.items()}
             m[f"whole_{g}_{case}"] = float(np.mean([x[:2] for x in v.values()]))
             m[f"lost_{g}_{case}"] = float(np.mean(list(lost.values())))
-            m[f"lost_first_{g}_{case}"] = float(side["LL"] + side["LR"] - side["RL"] - side["RR"]) / 4
-            m[f"lost_second_{g}_{case}"] = float(side["LL"] + side["RL"] - side["LR"] - side["RR"]) / 4
+            same, swap = side["LL"] - side["RR"], side["LR"] - side["RL"]
+            m[f"lost_first_{g}_{case}"] = float(same + swap) / 4
+            m[f"lost_second_{g}_{case}"] = float(same - swap) / 4
     return m
 
 
@@ -205,9 +208,10 @@ def ratios(p: dict[str, np.ndarray], cut: dict[str, np.ndarray]) -> dict[str, np
                 out[f"mark_in_{x}_{tag}"] = m[f"start_in_{x}_{tag}"] / begin
                 out[f"size_{x}_{tag}"] = m[f"{x}_{tag}"] / begin
         for x in ("first_decides", "mark_in_first", "mark_in_second"):
-            out[f"{x}_young_minus_elder_{case}"] = out[f"{x}_young_{case}"] - out[f"{x}_elder_{case}"]
+            v = {g: out[f"{x}_{g}_{case}"] for g in GROUPS}
+            out[f"{x}_young_minus_elder_{case}"] = v["young"] - v["elder"]
             for g in ("old", "elder"):
-                out[f"{x}_{g}_minus_none_{case}"] = out[f"{x}_{g}_{case}"] - out[f"{x}_{g}_none_{case}"]
+                out[f"{x}_{g}_minus_none_{case}"] = v[g] - v[f"{g}_none"]
         whole = (c[f"whole_elder_{case}"] + c[f"whole_young_{case}"]) / 2
         for g in ("elder", "young"):
             out[f"lost_{g}_{case}"] = c[f"lost_{g}_{case}"] / whole
@@ -216,6 +220,29 @@ def ratios(p: dict[str, np.ndarray], cut: dict[str, np.ndarray]) -> dict[str, np
         for x in ("first", "second"):
             out[f"leans_{x}_young_minus_elder_{case}"] = (
                 out[f"leans_{x}_young_{case}"] - out[f"leans_{x}_elder_{case}"])  # fmt: skip
+    return out
+
+
+def lines(m: dict[str, float]) -> dict[str, bool]:
+    """The lines of the plan, fixed before the run."""
+    out: dict[str, bool] = {}
+    for k in AFTER:
+        c = f"after_{k}"
+        out[f"Q1_{k}_young_take_on_the_second"] = m[f"mark_in_second_young_{c}_low"] > 0
+        out[f"Q2_{k}_second_wins_in_young"] = m[f"first_decides_young_{c}_high"] < 0.5
+        out[f"Q3_{k}_elder_keep_the_first"] = m[f"first_decides_elder_{c}_low"] > 2 / (2 + k)
+        out[f"Q4_{k}_young_and_elder_differ"] = (
+            m[f"first_decides_young_minus_elder_{c}_high"] < 0)  # fmt: skip
+        out[f"Q5_{k}_field_leans_on_young_for_the_second"] = m[f"leans_second_young_{c}_low"] > 0
+        out[f"Q5b_{k}_field_leans_on_elder_for_the_first"] = m[f"leans_first_elder_{c}_low"] > 0
+        out[f"Q6_{k}_young_protect_the_old"] = m[f"first_decides_old_minus_none_{c}_low"] > 0
+        out[f"Q6b_{k}_young_help_overwrite_the_old"] = (
+            m[f"first_decides_old_minus_none_{c}_high"] < 0)  # fmt: skip
+        out[f"Q9_{k}_young_get_a_mark_they_never_lived"] = m[f"mark_in_first_young_{c}_low"] > 0
+    c = "after_2"
+    out["Q7_what_comes_first_for_a_spark_goes_in_deeper"] = (
+        m[f"mark_in_second_young_minus_elder_{c}_low"] > 0)  # fmt: skip
+    out["Q8_a_field_with_a_past_takes_in_less"] = m[f"mark_in_second_young_{c}_high"] < 1
     return out
 
 
@@ -237,6 +264,7 @@ def numbers(got: dict[Any, Any]) -> tuple[Any, Any]:
             if v:
                 m[f"rate_{case}{tail}"] = float(np.mean(v, 0)[0])
                 m[f"peak_{case}{tail}"] = float(np.max(v, 0)[1])
+    m |= {f"line_{k}": float(v) for k, v in lines(m).items()}
     plain = {t: {k: v.round(6).tolist() for k, v in values[t].items()} | cut[t] for t in tops}
     return plain, m
 
@@ -261,7 +289,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--wirings", type=int, nargs="+", default=list(range(281, 305)))
-    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(75_000, 75_012)))
+    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(75_000, 75_008)))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--check", action="store_true", help="recalculate from the raw file")
     args = ap.parse_args()
