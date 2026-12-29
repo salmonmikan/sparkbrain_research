@@ -264,7 +264,13 @@ def test_sparks_can_be_switched_taught_and_counted() -> None:
         assert [len(a.stimulus.schedule) for a in loop.live.input_log] == [6, 3]
         assert labels == ["pair", "cue"]
         assert server.status()["settings"]["birth"] == "surprise"
-        for bad in ({"do": "pair"}, {"do": "set", "name": "birth", "value": "on"}):
+        server.do({"do": "set", "name": "reuse", "value": "on"})
+        assert server.status()["settings"]["reuse"] == "on"
+        for bad in (
+            {"do": "pair"},
+            {"do": "set", "name": "birth", "value": "on"},
+            {"do": "set", "name": "reuse", "value": 1},
+        ):
             with pytest.raises(ValueError):
                 server.do(bad)
     finally:
