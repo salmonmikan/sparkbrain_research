@@ -586,8 +586,8 @@ statement = "外れを書く先を一度も間違えなくても、戻ったと�
 metric = "back_first__listens"
 value = 0.8542
 tolerance = 0.1
-command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
-result = "research/rule-reversal/results/exp6_alike_a/result.json"
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632 --arms listens"
+result = "research/rule-reversal/results/exp6_listens_a/result.json"
 
 [[claim]]
 id = "C054"

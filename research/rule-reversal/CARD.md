@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/rule-reversal-exp1", "claude-duet/rule-reversal-exp2", "claude-duet/rule-reversal-exp3", "claude-duet/rule-reversal-exp4", "claude-duet/rule-reversal-exp5", "claude-duet/rule-reversal-exp6"]
-prs = [255, 263, 269, 276, 285]
+prs = [255, 263, 269, 276, 285, 295]
 updated = 2026-12-29
 +++
 
