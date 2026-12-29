@@ -122,8 +122,8 @@ def main() -> None:
         summary[f"all_minus_{k}"] = amount.interval(col("all") - col(k), 0.95)
     summary["no_other_minus_no_onward"] = amount.interval(col("no_other") - col("no_onward"), 0.95)
     summary |= {k: round(float(col(k).mean()), 1) for k in ("onward", "new")}
-    summary["rows"] = rows
     a.out.mkdir(parents=True, exist_ok=True)
+    (a.out / "wirings.json").write_text(json.dumps(rows, indent=1) + "\n")
     shown = order.exp1.shown
     extra = {
         "command": f"python research/assembly-chain/code/grown_cut.py --out {shown(a.out)} "
@@ -133,7 +133,7 @@ def main() -> None:
         "config": {"cycles": 20, "kind": "grow", "inhibition": grown.INHIBITION, "cuts": CUTS},
     }
     order.record(a.out, summary, extra)
-    print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, indent=1))
+    print(json.dumps(summary, indent=1))
 
 
 if __name__ == "__main__":

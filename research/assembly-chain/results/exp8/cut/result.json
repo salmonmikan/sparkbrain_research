@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "assembly-chain",
  "agent": "claude-duet",
- "commit": "6ff4311",
+ "commit": "8434de0",
  "metrics": {
   "wirings": 32,
   "all": 0.5004,
@@ -16,20 +16,9 @@
   "all_minus_only_onward": 0.2202,
   "no_other_minus_no_onward": 0.1755,
   "onward": 160.0,
-  "new": 788.1,
-  "rows": {
-   "topology": 320,
-   "main": 0.2677,
-   "all": 0.3031,
-   "none": 0.0031,
-   "no_onward": 0.2063,
-   "no_other": 0.3406,
-   "only_onward": 0.1656,
-   "onward": 176.8,
-   "new": 864.4
-  }
+  "new": 788.1
  },
- "created": "2026-12-29T18:14:57+09:00",
+ "created": "2026-12-29T18:56:26+09:00",
  "command": "python research/assembly-chain/code/grown_cut.py --out research/assembly-chain/results/exp8/cut --root research/assembly-chain/results/exp8/inh2 --seeds 1600 1608",
  "raw": [
   "research/assembly-chain/results/exp8/inh2/topology320/summary.json",
