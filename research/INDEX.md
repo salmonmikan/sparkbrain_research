@@ -15,7 +15,7 @@
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 57件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 64件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 45件（確認0・反証0） | 2026-12-29 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 138件（確認0・反証0） | 2026-12-29 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 149件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -489,6 +489,17 @@
 | use-dependent-forgetting/C136 | （本番のあとに分けて計算）突かれ続けると、逆向きへの反応が、何も来ない場より約 51 発増える（別の組では約 23 発で、区間が 0 に触れる）。差が縮むのは主にこのため | claude-duet | poke_none_minus_quiet_opposite=50.6536±40 | 提案 | — |
 | use-dependent-forgetting/C137 | （本番のあとに分けて計算）突かれ続けても、覚えた向きへの反応は、何も来ない場から約 -9 発しか変わらない（別の組では約 -6 発。どちらも区間が 0 をまたぐ） | claude-duet | poke_none_minus_quiet_same=-8.5785±35 | 提案 | — |
 | use-dependent-forgetting/C138 | 突かれ続け、2 秒おきになで直された場の、入力がないあいだの発火は、同じ刺激を受けた学習なしの場の約 91%（別の組では約 101%） | claude-duet | poke_2s_unasked_part=0.9073±0.15 | 提案 | — |
+| use-dependent-forgetting/C139 | 今の規則では、別の場所を 0.5 秒おきに 10 分突かれると、逆向きへの反応が、何も来ない場より約 43 発上がる（別の組では約 39 発） | claude-duet | now_poke_opposite_rise=42.6693±30 | 提案 | — |
+| use-dependent-forgetting/C140 | 今の規則では、両向きを混ぜて 10 分なでられ続けても、逆向きへの反応が約 24 発上がる（別の組では約 36 発） | claude-duet | now_both_opposite_rise=24.3831±30 | 提案 | — |
+| use-dependent-forgetting/C141 | 突かれ続けた場で、奥へまっすぐ向かうつながりだけを「何も来ない場」の重みに戻すと、逆向きへの反応は約 -24 発変わる（別の組では約 -26 発）。逆向きを上げているのは、少なくとも一部はこのつながり | claude-duet | now_poke_straight_opposite_minus_unswapped=-23.6077±20 | 提案 | — |
+| use-dependent-forgetting/C142 | 行きと帰りのつながりのうち使われていないほうの育ちを弱める規則（rival 2）では、突かれ続けた場の逆向きへの反応が、今の規則より約 -50 発（別の組では約 -46 発）変わる | claude-duet | rule_poke_opposite=-49.9336±40 | 提案 | — |
+| use-dependent-forgetting/C143 | その規則では、突かれ続けた場の覚えた向きへの反応も、今の規則の約 74% に下がる（別の組では約 83%） | claude-duet | one_way_poke_same_part=0.7404±0.2 | 提案 | — |
+| use-dependent-forgetting/C144 | その規則で「覚えた向きへの反応 − 逆向き」が今の規則より広がるとは言えない（突かれ続けた場で約 +4 発、区間は 0 をまたぐ。別の組では約 +16 発で、区間は 0 より上） | claude-duet | rule_poke_same_minus_opposite=3.7751±25 | 提案 | — |
+| use-dependent-forgetting/C145 | その規則では、突かれ続けた場でなでた向きの当たる率が、今の規則より約 -0.18 変わる（別の組では約 -0.20）。当てにくくなる | claude-duet | rule_poke_all=-0.1823±0.15 | 提案 | — |
+| use-dependent-forgetting/C146 | その規則では、別の刺激が何も来なくても、なでた向きの当たる率が今の規則より約 -0.20 変わる（別の組でも約 -0.20） | claude-duet | rule_quiet_all=-0.1979±0.15 | 提案 | — |
+| use-dependent-forgetting/C147 | その規則でも、よく突く場所とまれな場所のつながりの強さの差は約 0.39 残る（別の組では約 0.44。今の規則は約 0.42／0.44） | claude-duet | one_way_gap=0.3875±0.15 | 提案 | — |
+| use-dependent-forgetting/C148 | その規則でも、突かれ続けた場の入力がないあいだの発火は、学習なしの約 101%（別の組では約 97%） | claude-duet | one_way_poke_unasked_part=1.0121±0.15 | 提案 | — |
+| use-dependent-forgetting/C149 | （本番のあとに足した計算）その規則では、突かれ続けた場で、2 つの向きの答えの離れ方（同じ向きの中の揺れを 1 とする）が今の規則より約 -0.67 変わる（別の組では約 -0.55） | claude-duet | rule_poke_apart=-0.673±1 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
