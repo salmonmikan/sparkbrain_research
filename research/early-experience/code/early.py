@@ -53,7 +53,7 @@ ARM_NAMES = (
 PARTS = ("links_raw", "links", *ROLES)  # links: as a share of all input the unit gets
 PAIRS = (("quiet8", "quiet2"), ("quiet8_level", "quiet8"), ("even8_unused", "even8"),
          ("even8_level", "even8"), ("young_weak", "quiet8"), ("quiet8_level", "young_weak"),
-         ("even8", "quiet8"))  # fmt: skip
+         ("even8", "quiet8"), ("even8", "even2"))  # fmt: skip
 
 
 def owner(w: Net) -> np.ndarray:
@@ -295,6 +295,8 @@ def main() -> None:
     ap.add_argument("--repeats", type=int, default=4)
     ap.add_argument("--arms", nargs="+", default=list(ARM_NAMES), choices=ARM_NAMES)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--numbers", metavar="COMMIT",
+                    help="only calculate, from a raw file that this commit made")  # fmt: skip
     ap.add_argument("--check", action="store_true", help="recalculate from the raw file")
     args = ap.parse_args()
     path = args.out / "raw.npz"
@@ -305,14 +307,18 @@ def main() -> None:
         print(f"{len(m)} numbers, {len(bad)} differ", bad[:5])
         raise SystemExit(bool(bad))
     start = time.time()
-    args.out.mkdir(parents=True, exist_ok=True)
-    save(path, experiment(args.wirings, args.seeds, args.repeats, tuple(args.arms), args.workers))
+    commit = args.numbers
+    if not commit:
+        args.out.mkdir(parents=True, exist_ok=True)
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                text=True).stdout.strip()  # fmt: skip
+        save(path, experiment(args.wirings, args.seeds, args.repeats, tuple(args.arms),
+                              args.workers))  # fmt: skip
     values, m = numbers(load(path))
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
     result = {
         "schema": "sparkbrain-result/1", "theme": THEME, "agent": "claude-duet",
         "command": f"python research/{THEME}/code/early.py " + " ".join(sys.argv[1:]),
-        "commit": commit.stdout.strip(), "seeds": args.seeds, "wirings": args.wirings,
+        "commit": commit, "seeds": args.seeds, "wirings": args.wirings,
         "config": {"repeats": args.repeats, "later_minutes": LATER, "parts": PARTS},
         "date": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d"),
         "seconds": round(time.time() - start), "metrics": m,

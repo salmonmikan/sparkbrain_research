@@ -1,2 +1,136 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# どれも新しい配線 16（topology 3101〜3116）× 待った場 3 つ（seed 91000・91002・91004）× 4 回。計画と線は本番の前に固定した（notes/exp1_plan_20261229.md）。
+# 許容幅は、配線にわたる 95% 区間の広いほうの片側。再現コマンドは 4 並列で約 41 分。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-29
+statement = "刺激なしで 8 分過ごした場では、同じ 2 分の経験がつながりに残す跡（4 分後）が、始めてすぐの場の約 3 分の 1 になる（すぐの場 = 1。16 配線すべてで 1 より下）"
+metric = "links_later_quiet8"
+value = 0.3452
+tolerance = 0.15
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-29
+statement = "刺激なしで 8 分過ごした場の反応の強さを始めの場にそろえても、つながりの跡は約半分にとどまる（すぐの場 = 1）"
+metric = "links_later_quiet8_level"
+value = 0.5074
+tolerance = 0.19
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-29
+statement = "始めてすぐの場でも、反応の強さを 8 分後の場まで下げると、つながりの跡は約 6 割に減る（すぐの場 = 1）"
+metric = "links_later_young_weak"
+value = 0.6177
+tolerance = 0.16
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-29
+statement = "刺激なしで待つ時間が 2 分か 8 分かで、つながりの跡に差があるとは決められない（区間が 0 をまたぐ）"
+metric = "links_later_quiet8_minus_quiet2"
+value = -0.1411
+tolerance = 0.15
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激を受けて 8 分過ごした場では、同じ 2 分の経験のつながりの跡がほとんど残らない（すぐの場 = 1）"
+metric = "links_later_even8"
+value = 0.0259
+tolerance = 0.03
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激で 8 分過ごした場は、反応の強さを始めの場にそろえても、つながりの跡がほとんど残らない（すぐの場 = 1）"
+metric = "links_later_even8_level"
+value = 0.0388
+tolerance = 0.03
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激を受けて待つ時間は、2 分より 8 分のほうがつながりの跡が小さい"
+metric = "links_later_even8_minus_even2"
+value = -0.0861
+tolerance = 0.05
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激で 8 分過ごした場の、つながりの使った回数だけを 0 に戻すと、つながりの跡の一部が戻る"
+metric = "links_later_even8_unused_minus_even8"
+value = 0.1350
+tolerance = 0.04
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-29
+statement = "刺激なしで 8 分過ごした場で、ユニットの働きの跡が小さくなるかは決められない（すぐの場 = 1。区間が 1 をまたぐ）"
+metric = "roles_later_quiet8"
+value = 0.7794
+tolerance = 0.50
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-29
+statement = "反応の強さをそろえた場でも、ユニットの働きの跡が小さくなるかは決められない（すぐの場 = 1。区間が 1 をまたぐ）"
+metric = "roles_later_quiet8_level"
+value = 0.7135
+tolerance = 0.52
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激を受けて 8 分過ごした場では、ユニットの働きの跡もほとんど残らない（すぐの場 = 1）"
+metric = "roles_later_even8"
+value = 0.0738
+tolerance = 0.13
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-29
+statement = "左右半々の刺激で 8 分過ごした場は、反応の強さをそろえても、ユニットの働きの跡がほとんど残らない（すぐの場 = 1）"
+metric = "roles_later_even8_level"
+value = 0.0487
+tolerance = 0.19
+command = "python research/early-experience/code/early.py --out {out}"
+result = "research/early-experience/results/exp1/result.json"

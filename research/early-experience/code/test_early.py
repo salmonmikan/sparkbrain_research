@@ -82,6 +82,15 @@ def test_the_raw_file_gives_the_same_numbers(tmp_path: Path) -> None:
     assert a["line_A1_quiet_wait_leaves_less"] == 0
 
 
+def test_every_line_can_pass() -> None:
+    """Also the later half of a line that is only looked at when the first half holds."""
+    size = dict.fromkeys(ARM_NAMES, 0.1) | {"young": 1.0, "quiet2": 0.6, "even2": 0.6}
+    m = numbers(made_up(size | {"even8_unused": 0.5}, noise=0.3))[1]
+    lines = {k: v for k, v in m.items() if k.startswith("line_")}
+    assert len(lines) == 18
+    assert all(v == (0 if "no_difference" in k else 1) for k, v in lines.items()), lines
+
+
 def test_level_keeps_the_pattern_and_takes_the_level() -> None:
     w = net(41)
     rng = np.random.default_rng(0)
