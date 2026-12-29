@@ -15,9 +15,10 @@ SHARE_NEW = 0.3
 
 def through(
     seed: int, birth: Birth, rule: UseRule, topology: int = 41, minutes: int = 30,
-    make: Any = Life,
+    make: Any = Life, watch: Any = None,
 ) -> tuple[Any, list[Pair], list[Pair]]:  # fmt: skip
-    """The life at its end, the three old pairs and the new ones in order."""
+    """The life at its end, the three old pairs and the new ones in order. ``watch`` is called
+    with (epochs so far, life, old, new) after each epoch; it must not change the life."""
     from run import give
 
     rng = np.random.default_rng([seed, 8])
@@ -39,6 +40,8 @@ def through(
             give(life, new[k] if fresh else old[i], f"new{k}" if fresh else f"old{i}")
             life.run(int(rng.integers(900, 1500)))
         life.run(end - life.g.t)
+        if watch is not None:
+            watch(k + 1, life, old, new)
     return life, old, new
 
 
