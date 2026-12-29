@@ -132,7 +132,8 @@ class LiveLoop:
     def inject(self, stimulus: Stimulus | Schedule, label: str = "") -> None:
         """Queue an input from any thread; it goes in at the next step boundary.
 
-        While the loop is paused, inputs wait and go in when it resumes."""
+        While the loop is paused, inputs wait and go in when it resumes or when a snapshot
+        is taken. Field time stands still meanwhile, so their field time is the same."""
         stim = stimulus if isinstance(stimulus, Stimulus) else Stimulus.of(stimulus, label)
         self._inbox.put(stim)
         self._wake.set()
@@ -169,7 +170,16 @@ class LiveLoop:
             return fn(self.live)
 
     def snapshot(self) -> dict[str, Any]:
-        return self.read(lambda live: live.state_dict())
+        """The field's state, with every input given before this call in it.
+
+        Inputs still waiting for the next step go in first, at the field time they would have
+        got anyway; without this they would be missing from what is saved."""
+        with self._access():
+            try:
+                self._drain_inbox()
+            except Exception as exc:  # an input the field refuses stops the loop, as in _run
+                self._fail(exc)
+            return self.live.state_dict()
 
     # -- the loop ----------------------------------------------------------
 
@@ -214,8 +224,12 @@ class LiveLoop:
                         if self._check_runaway():
                             break
         except BaseException as exc:  # keep the reason; the thread must not die silently
-            self.error = exc
-            self._reason = f"error: {exc!r}"
+            self._fail(exc)
+
+    def _fail(self, exc: BaseException) -> None:
+        self.error = exc
+        self._reason = f"error: {exc!r}"
+        self._stop.set()
 
     def _check_runaway(self) -> bool:
         """Mean population rate over the last ``runaway_ms`` above ``runaway_rate_hz``."""
