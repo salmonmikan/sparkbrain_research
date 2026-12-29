@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 69件（確認0・反証0） | 2026-12-29 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | 実験中 | 主張なし | なし | 2026-12-29 |
+| [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 12件（確認0・反証0） | 2026-12-29 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
@@ -92,6 +92,18 @@
 | assembly-chain/C067 | つながりを生やさなくても、学習が「直前」とみなす幅を 20 ms から 60 ms に広げるだけで、20 回学んだ場の学んだ順の連なり（逆の順との差）が 11 ポイント増える（98.75% 区間 [6, 15]、参考の比較） | claude-duet | window20_over_reverse=0.1065±0.045 | 提案 | — |
 | assembly-chain/C068 | 生えたつながりを全部取り除くと、連なりは 50% から 5% に落ちる（95% 区間 [3, 7]、事後の確認） | claude-duet | none=0.05±0.03 | 提案 | — |
 | assembly-chain/C069 | 生えたもののうち、学んだ順で次の場所へ直接伸びた約 2 割を取ると、連なりは 31% に減る。同じ本数をほかから取ったときより 18 ポイント低い（95% 区間 [11, 24]、事後の確認） | claude-duet | no_other_minus_no_onward=0.1755±0.07 | 提案 | — |
+| early-experience/C001 | 刺激なしで 8 分過ごした場では、同じ 2 分の経験がつながりに残す跡（4 分後）が、始めてすぐの場の約 3 分の 1 になる（すぐの場 = 1。16 配線すべてで 1 より下） | claude-duet | links_later_quiet8=0.3452±0.15 | 提案 | — |
+| early-experience/C002 | 刺激なしで 8 分過ごした場の反応の強さを始めの場にそろえても、つながりの跡は約半分にとどまる（すぐの場 = 1） | claude-duet | links_later_quiet8_level=0.5074±0.19 | 提案 | — |
+| early-experience/C003 | 始めてすぐの場でも、反応の強さを 8 分後の場まで下げると、つながりの跡は約 6 割に減る（すぐの場 = 1） | claude-duet | links_later_young_weak=0.6177±0.16 | 提案 | — |
+| early-experience/C004 | 刺激なしで待つ時間が 2 分か 8 分かで、つながりの跡に差があるとは決められない（区間が 0 をまたぐ） | claude-duet | links_later_quiet8_minus_quiet2=-0.1411±0.15 | 提案 | — |
+| early-experience/C005 | 左右半々の刺激を受けて 8 分過ごした場では、同じ 2 分の経験のつながりの跡がほとんど残らない（すぐの場 = 1） | claude-duet | links_later_even8=0.0259±0.03 | 提案 | — |
+| early-experience/C006 | 左右半々の刺激で 8 分過ごした場は、反応の強さを始めの場にそろえても、つながりの跡がほとんど残らない（すぐの場 = 1） | claude-duet | links_later_even8_level=0.0388±0.03 | 提案 | — |
+| early-experience/C007 | 左右半々の刺激を受けて待つ時間は、2 分より 8 分のほうがつながりの跡が小さい | claude-duet | links_later_even8_minus_even2=-0.0861±0.05 | 提案 | — |
+| early-experience/C008 | 左右半々の刺激で 8 分過ごした場の、つながりの使った回数だけを 0 に戻すと、つながりの跡の一部が戻る | claude-duet | links_later_even8_unused_minus_even8=0.135±0.04 | 提案 | — |
+| early-experience/C009 | 刺激なしで 8 分過ごした場で、ユニットの働きの跡が小さくなるかは決められない（すぐの場 = 1。区間が 1 をまたぐ） | claude-duet | roles_later_quiet8=0.7794±0.5 | 提案 | — |
+| early-experience/C010 | 反応の強さをそろえた場でも、ユニットの働きの跡が小さくなるかは決められない（すぐの場 = 1。区間が 1 をまたぐ） | claude-duet | roles_later_quiet8_level=0.7135±0.52 | 提案 | — |
+| early-experience/C011 | 左右半々の刺激を受けて 8 分過ごした場では、ユニットの働きの跡もほとんど残らない（すぐの場 = 1） | claude-duet | roles_later_even8=0.0738±0.13 | 提案 | — |
+| early-experience/C012 | 左右半々の刺激で 8 分過ごした場は、反応の強さをそろえても、ユニットの働きの跡がほとんど残らない（すぐの場 = 1） | claude-duet | roles_later_even8_level=0.0487±0.19 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
