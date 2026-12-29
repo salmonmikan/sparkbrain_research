@@ -2,8 +2,8 @@
  "schema": "sparkbrain-result/1",
  "theme": "early-experience",
  "agent": "claude-duet",
- "command": "python research/early-experience/code/early.py --out results/exp1 --numbers daa507db56f9b7c1f680dfb50bc83f7265e87985",
- "commit": "daa507db56f9b7c1f680dfb50bc83f7265e87985",
+ "command": "python research/early-experience/code/early.py --out research/early-experience/results/exp1",
+ "commit": "8e661a5417a1a9d088ecbdc80c00225fa73e4b57",
  "seeds": [
   91000,
   91002,
@@ -42,7 +42,7 @@
   ]
  },
  "date": "2026-12-29",
- "seconds": 0,
+ "seconds": 2667,
  "metrics": {
   "links_end_young": 1.0,
   "links_end_young_low": 1.0,
@@ -6683,6 +6683,7 @@
   }
  },
  "raw": [
-  "research/early-experience/results/exp1/raw.npz"
+  "research/early-experience/results/exp1/raw.npz",
+  "research/early-experience/results/exp1/lives.npz"
  ]
 }
