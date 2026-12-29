@@ -289,3 +289,113 @@ value = 13.4998
 tolerance = 2.0
 command = "python research/similar-stimuli/code/exp2.py --out {out} --part long --seeds 3600 3616 --wirings 321"
 result = "research/similar-stimuli/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-29
+statement = "来るたびに形が違う 30 分の一生の終わりに、少し違う形も同じ刺激とみなして使い回す Spark は 4 組に約 4.6 個"
+metric = "alive_last5__gather"
+value = 4.625
+tolerance = 1.0
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part long --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_long_a/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 30 分の終わりの数は、使い回さずに狭めるだけの Spark より約 9 個少ない"
+metric = "alive_end__gather-narrow"
+value = -8.9375
+tolerance = 2.5
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part long --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_long_a/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分の一生の終わりにも、使い回す Spark は約 5.8 個のまま（25〜30 分から増えていない）"
+metric = "alive_last5__gather"
+value = 5.7665
+tolerance = 1.5
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part hour --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_hour_a/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分の一生の終わりに、使い回さずに狭めるだけの Spark は約 16 個"
+metric = "alive_last5__narrow"
+value = 15.9812
+tolerance = 2.5
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part hour --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_hour_a/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-29
+statement = "ぴったり同じ刺激だけの使い回しより、30 分の終わりの数が約 8 個少ない"
+metric = "alive_end__gather-exact"
+value = -7.75
+tolerance = 2.5
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part long --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_long_a/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-29
+statement = "約 2 分の一生で、使い回す Spark は、使い回さずに狭めるだけの Spark より少し違う合図の思い出しが約 0.09 低い（決めた線は −0.05 以上で、届かない）"
+metric = "right_small__gather-narrow"
+value = -0.0867
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part varied --seeds 3800 3848 --wirings 341"
+result = "research/similar-stimuli/results/exp3_varied_a/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、双子の取り違えは、狭めも使い回しもしない Spark より約 0.23 低い"
+metric = "twin_wrong__gather-alike"
+value = -0.2271
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part varied --seeds 3800 3848 --wirings 341"
+result = "research/similar-stimuli/results/exp3_varied_a/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-29
+statement = "使い回しだけで狭めない Spark より、双子の取り違えが約 0.26 低い（狭める仕組みは使い回しと一緒でも要る）"
+metric = "twin_wrong__gather-gather_only"
+value = -0.2615
+tolerance = 0.16
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part varied --seeds 3800 3848 --wirings 341"
+result = "research/similar-stimuli/results/exp3_varied_a/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、使い回す Spark の双子の取り違えは、狭めるだけの Spark より約 0.11 多い（決めた線は +0.05 以下で、届かない。別の 8 配線では +0.04、60 分では −0.02）"
+metric = "twin_wrong__gather-narrow"
+value = 0.1125
+tolerance = 0.15
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part long --seeds 4000 4016 --wirings 341"
+result = "research/similar-stimuli/results/exp3_long_a/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-29
+statement = "発火しそこねたときに入口を取り戻さないと、双子の正しい続きが約 0.11 下がる"
+metric = "twin_right__gather-no_regain"
+value = 0.1062
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp3.py --out {out} --part varied --seeds 3800 3848 --wirings 341"
+result = "research/similar-stimuli/results/exp3_varied_a/result.json"

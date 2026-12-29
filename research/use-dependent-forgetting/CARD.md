@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = []
-prs = [231, 232, 233, 234, 241, 243, 246, 248, 249, 253, 260, 265]
+prs = [231, 232, 233, 234, 241, 243, 246, 248, 249, 253, 260, 265, 268]
 updated = 2026-12-29
 +++
 
@@ -41,7 +41,8 @@ updated = 2026-12-29
 - **大きさや密度の違う場でも、発火は残る。差は場による**（実験6、8 つの場、それぞれ配線 8 種類 × 2 組、設定は同じまま）。今の大きさ・8×8・入力の合計をそろえた密な場では両方が残る（C057〜C060）。16×16・32×16・まばらな場では差が 0.2 前後に縮み、線を越える配線は半分ほど（C061〜C064）。発火はどの配線でも 82% 以上（C065, C066）。縮むのは、よく来た側が強くなりきらないため。
 
 - **よく来た側が弱いのは、つながりが使われる回数が少ないから。でも、突く回数を増やしても差は戻らない**（実験7、配線 8 種類 × 2 組）。大きい場では、使われた回数をそろえると不足が消える（C073〜C075）。回数を増やすと、まれな側も同じくらい強くなり、72 回では差が縮む（C068, C069, C071, C072）。
-- **差が弱いのは、入口から遠いつながり**。入口に近い 4 列だけなら大きい場でも差は約 0.4〜0.5 残り、奥ではほとんどつかない（C076〜C079）。大きい場ほど奥が多いので、平均が下がる。奥まで届くようにすれば戻るかは、まだ試していない。
+- **差が弱いのは、入口から遠いつながり**。入口に近い 4 列だけなら大きい場でも差は約 0.4〜0.5 残り、奥ではほとんどつかない（C076〜C079）。大きい場ほど奥が多いので、平均が下がる。
+- **大きい場で奥の場所も一緒に突くと、差は大きくなる向き。でも「戻った」とは言い切れない**（実験8、配線 8 種類 × 2 組）。32×16 では奥のつながりに差がつく（C081）。全体の差の増えは 0.03〜0.09 で、2 組のうち片方では区間が 0 に触れた（C084〜C087）。同じ量の刺激を場所に関係なく真ん中へ入れると差は縮むので、効くのは「場所に合った奥」に届くこと（C082, C083, C088）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
@@ -68,8 +69,9 @@ updated = 2026-12-29
 - 2026-12-29 ゆうきさん「まとめる」: `python -m sparkbrain.runtime --learn use` とだけ打てば、実験5 の 4 つの組（`--idle 0.01 --forget 0.5 --count input --refill 4`、`sparkbrain.runtime.RECOMMENDED`）で始まるようにする。1 つだけ打てば、それだけが変わる。学習なしの動きは同じ。これより前の記録で「`--learn use`」「`--learn use` の既定」と書いてあるのは、前の設定（`--idle 0.03 --forget 1 --count all --refill 0`）のこと。
 - 前の設定で始まるままにしたもの（claude-duet が決めた。変えられる）: `--birth surprise` と一緒のとき（Spark の誕生は 0.03 倍・`--forget 0.25`・`all`・refill なしとしか試していない）。動作中に `birth surprise` へ切り替えても、学びの設定は変えない（打った切り替えのほかは動かさないため。4 つの組と誕生を一緒に動かすことは、まだ試していない）。`--load` では保存された設定が続く。Python の `UseRule()` も前の値のまま（ほかのテーマの実験を変えないため）。
 - 2026-12-29 ゆうきさん「確かめる」: 大きい場とまばらな場で差が弱まる原因を、突く回数を変えて確かめる（実験7、`notes/exp7_20261229.md`）。
+- 2026-12-29 ゆうきさん「確かめる」: 大きい場で、突く場所を奥にも置くと差が戻るかを確かめる（実験8、`notes/exp8_20261229.md`）。奥を突くのは実験のコードだけで、runtime は変えていない。
 
-決めなくても進められる次の一歩: 大きい場で、刺激が奥まで届くようにする（突く場所を奥にも置くなど）と差が戻るかを確かめる。
+決めなくても進められる次の一歩: 今の大きさの場とおすすめの設定で、よく来た刺激とまれな刺激への場の反応が違うかを確かめる（ここまでの差は、つながりの中を直接見たもの。refill を入れてからは、応答を測っていない）。
 
 ## ファイル
 
@@ -80,11 +82,13 @@ updated = 2026-12-29
 - 計画・報告（発火を保つ規則）: `notes/exp5_plan_20261228.md`（本番の前に固定）、`notes/exp5_20261228.md`
 - 計画・報告（大きさや密度の違う場）: `notes/exp6_plan_20261229.md`（本番の前に固定）、`notes/exp6_20261229.md`
 - 計画・報告（差が弱まる原因）: `notes/exp7_plan_20261229.md`（本番の前に固定）、`notes/exp7_20261229.md`
-- コード: `code/poke_count.py`（実験7）、`code/other_fields.py`（実験6）、`code/shapes.py`（場の形）、`code/place_use.py`（つながりが使われた回数の観察）、`code/test_shapes.py`（どの形の場でも発火が完全一致するか。手元で実行）、`code/refill.py`（実験5）、`code/refill_long.py`（30 分の観察）、`code/wirings.py`（実験4、5 の共通部分）、`code/input_use.py`（実験3）、`code/long_gap.py`（実験3b）、`code/idle_scan.py`（弱さの走査）、`code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/long_run.py`（3 分の観察）、`code/forget_switch.py`（忘れる速さを途中で変える観察）、`code/refill_switch.py`（強め直しを途中で変える観察）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
+- 計画・報告（奥の場所も突く）: `notes/exp8_plan_20261229.md`（本番の前に固定）、`notes/exp8_20261229.md`
+- コード: `code/deep_poke.py`（実験8）、`code/poke_count.py`（実験7）、`code/other_fields.py`（実験6）、`code/shapes.py`（場の形）、`code/place_use.py`（つながりが使われた回数の観察）、`code/test_shapes.py`（どの形の場でも発火が完全一致するか。手元で実行）、`code/refill.py`（実験5）、`code/refill_long.py`（30 分の観察）、`code/wirings.py`（実験4、5 の共通部分）、`code/input_use.py`（実験3）、`code/long_gap.py`（実験3b）、`code/idle_scan.py`（弱さの走査）、`code/rule.py`（規則。runtime の Mechanism としてそのまま差せる）、`code/run.py`（本番）、`code/long_run.py`（3 分の観察）、`code/forget_switch.py`（忘れる速さを途中で変える観察）、`code/refill_switch.py`（強め直しを途中で変える観察）、`code/life.py`（1 回の流れと読み取り）、`code/fast.c` と `code/fast.py`（runtime の場の C 版）、`code/test_rule.py`（発火が完全一致するか。手元で実行）
 - 結果（実験3）: `results/exp3/`（主張のもと、seed 500〜547）、`results/exp3_seeds600/`、10 分版 `results/exp3b/`（主張のもと、seed 800〜847）、`results/exp3b_seeds900/`、きっかけの観察 `results/long_gap/`（主張ではない）
 - 結果（実験4）: `results/exp4/`（主張のもと、配線 51〜58）、`results/exp4_wirings60/`（配線 61〜68）。配線ごとの値は `summary.json`
 - 結果（実験5）: `results/exp5/`（主張のもと、配線 71〜78）、`results/exp5_wirings80/`（配線 81〜88）、`results/refill_long/`（30 分の観察。主張ではない）、`results/refill_switch/`（途中で切り替えた観察。主張ではない）
 - 結果（実験6）: `results/exp6/`（主張のもと、配線 101 から）、`results/exp6_wirings200/`（配線 201 から）、`results/place_use/`（使われた回数の観察。主張ではない）
 - 結果（実験7）: `results/exp7/`（主張のもと、配線 301 から）、`results/exp7_set2/`（配線 401 から）
+- 結果（実験8）: `results/exp8/`（主張のもと、配線 501 から）、`results/exp8_set2/`（配線 601 から）
 - 結果（弱さの走査）: `results/exp2/`（主張のもと、seed 300〜347）、`results/exp2_seeds400/`（同じものを 400〜447 で）、`results/exp2_topologies/`（別の配線）
 - 結果: `results/exp1/`（主張のもと、seed 100〜147）、`results/exp1_seeds200/`（同じものを seed 200〜247 で）。`raw_rows.jsonl.gz` は 1 行 1 回、`raw_wiring.npz` は各時点の重み（出発点の 1/200 刻み）。`code/run.py --check --out <フォルダ>` で全部の数字を計算し直せる
