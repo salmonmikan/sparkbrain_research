@@ -1,5 +1,5 @@
 #!/bin/sh
-# Every run of experiment 6, one after another (about 90 minutes on 4 cores).
+# Every run of experiment 6, one after another (about 80 minutes on 4 cores).
 set -e
 cd "$(dirname "$0")/../../.."
 export OMP_NUM_THREADS=1
