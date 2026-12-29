@@ -39,3 +39,12 @@ def test_crossing() -> None:
     assert exp5.crossing(np.array([1.0, 0.7, 0.9, 0.9]), asked) == 4  # one low asking is noise
     assert exp5.crossing(np.array([0.5, 0.5, 0.9, 0.9]), asked) == 0
     assert exp5.crossing(np.array([1.0, 1.0, 1.0, 0.5]), asked) == 3
+
+
+def test_held_needs_all_of_its_minutes() -> None:
+    kept = {f"{f}_{g}": np.ones((3, 9)) for f in ("reuse", "own") for g in exp5.GROUPS}
+    short = exp5.held(kept, np.array(exp5.ASK[:9], float))  # asked up to 6 min
+    assert set(short) == {"reuse_few", "own_few", "reuse-own_few"}
+    assert short["reuse_few"][0] == 1
+    whole = {k: np.ones((3, len(exp5.ASK))) for k in kept}
+    assert exp5.held(whole, np.array(exp5.ASK, float))["reuse_many"][0] == 1

@@ -151,10 +151,13 @@ def lengths(
 
 
 def held(told: dict[str, np.ndarray], asked: np.ndarray) -> dict[str, Any]:
-    """Told apart, on average over the first minutes after the stop, and reuse against own."""
+    """Told apart, on average over the first minutes after the stop, and reuse against own. A
+    group whose minutes were not all asked about is left out."""
     q = {}
     for k, x in told.items():
         until = HELD[k.split("_")[1]]
+        if asked[-1] < until:
+            continue
         at = asked <= until
         q[k] = np.trapezoid(x[:, at], asked[at], axis=1) / until
     out = {k: boot(v) for k, v in q.items()}
@@ -184,7 +187,10 @@ def count(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "at_stop": {k: boot(x[:, 0]) for k, x in told.items()},
             "late": {k: boot(x[:, late].mean(1)) for k, x in told.items()} if late.any() else {},
             "curve": {k: [round(float(v), 4) for v in x.mean(0)] for k, x in told.items()},
-            "alive_end": {f: boot(np.array([r["alive"][-1] for r in of[f]], float)) for f in forms},
+            # the count is kept once a minute, so this is from somewhere in the last minute
+            "alive_last_minute": {
+                f: boot(np.array([r["alive"][-1] for r in of[f]], float)) for f in forms
+            },
             "max_hz": {f: max(r["max_hz"] for r in of[f]) for f in forms},
         }
         # the median pair: minutes after the stop at which the last of its Sparks went
