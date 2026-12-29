@@ -1,0 +1,157 @@
+mean over wirings: taught - reverse (both ways), share from the previous place, runaway lives
+one       n  20   24.4%   2.1%  0/192  (12 wirings)
+one       n 320   12.9%   1.9%  0/192  (12 wirings)
+group     n  20   10.4%   2.1%  0/192  (12 wirings)
+group     n 320   10.1%   2.1%  0/192  (12 wirings)
+random    n  20   19.2%   2.0%  0/192  (12 wirings)
+random    n 320    8.5%   1.6%  0/192  (12 wirings)
+group+20  n  20    4.2%   1.7%  7/192  (12 wirings)
+group+20  n 320    6.0%   1.7%  1/192  (12 wirings)
+all+13    n  20   20.3%   2.1%  21/192  (12 wirings)
+all+13    n 320   13.5%   1.6%  12/192  (12 wirings)
+
+Wirings used before, inhibition 2, seeds 5200-5207. Taught/reverse, both ways.
+== 34 inside frac 0.63
+one       n  20 LR 0.00/0.00 RL 0.29/0.00 | prev 0.5% runaway 0/16 burst 0.32 rate 62
+one       n 320 LR 0.00/0.01 RL 0.00/0.00 | prev 0.0% runaway 0/16 burst 0.17 rate 58
+group     n  20 LR 0.01/0.00 RL 0.39/0.46 | prev 1.1% runaway 0/16 burst 0.00 rate 54
+group     n 320 LR 0.00/0.00 RL 0.16/0.11 | prev 1.1% runaway 0/16 burst 0.10 rate 52
+random    n  20 LR 0.00/0.00 RL 0.66/0.00 | prev 0.9% runaway 0/16 burst 0.14 rate 60
+random    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 0.0% runaway 0/16 burst 0.06 rate 50
+group+20  n  20 LR 0.01/0.00 RL 0.12/0.33 | prev 1.0% runaway 0/16 burst 0.06 rate 63
+group+20  n 320 LR 0.01/0.01 RL 0.39/0.34 | prev 1.0% runaway 0/16 burst 0.06 rate 61
+all+13    n  20 LR 0.00/0.01 RL 0.39/0.08 | prev 0.7% runaway 3/16 burst 0.32 rate 58
+all+13    n 320 LR 0.00/0.00 RL 0.11/0.00 | prev 0.1% runaway 1/16 burst 0.36 rate 52
+42.3 s
+== 48 inside frac 0.64
+one       n  20 LR 0.37/0.00 RL 0.78/0.00 | prev 6.4% runaway 0/16 burst 0.32 rate 73
+one       n 320 LR 0.19/0.00 RL 0.00/0.00 | prev 5.6% runaway 0/16 burst 0.24 rate 71
+group     n  20 LR 0.16/0.00 RL 0.07/0.07 | prev 5.1% runaway 0/16 burst 0.05 rate 53
+group     n 320 LR 0.40/0.00 RL 0.02/0.01 | prev 5.4% runaway 0/16 burst 0.11 rate 60
+random    n  20 LR 0.11/0.00 RL 0.38/0.00 | prev 6.5% runaway 0/16 burst 0.22 rate 62
+random    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 5.9% runaway 0/16 burst 0.15 rate 59
+group+20  n  20 LR 0.06/0.00 RL 0.11/0.06 | prev 4.4% runaway 0/16 burst 0.13 rate 61
+group+20  n 320 LR 0.32/0.00 RL 0.17/0.02 | prev 4.2% runaway 0/16 burst 0.23 rate 67
+all+13    n  20 LR 0.03/0.01 RL 0.39/0.01 | prev 5.1% runaway 2/16 burst 0.33 rate 71
+all+13    n 320 LR 0.00/0.00 RL 0.69/0.03 | prev 4.5% runaway 1/16 burst 0.30 rate 76
+40.4 s
+== 85 inside frac 0.67
+one       n  20 LR 0.21/0.00 RL 0.21/0.00 | prev 1.4% runaway 0/16 burst 0.18 rate 58
+one       n 320 LR 0.00/0.00 RL 0.29/0.00 | prev 1.1% runaway 0/16 burst 0.16 rate 59
+group     n  20 LR 0.23/0.03 RL 0.12/0.01 | prev 1.4% runaway 0/16 burst 0.07 rate 55
+group     n 320 LR 0.12/0.03 RL 0.07/0.01 | prev 1.1% runaway 0/16 burst 0.06 rate 53
+random    n  20 LR 0.08/0.00 RL 0.43/0.00 | prev 1.3% runaway 0/16 burst 0.11 rate 55
+random    n 320 LR 0.00/0.00 RL 0.03/0.00 | prev 1.0% runaway 0/16 burst 0.04 rate 54
+group+20  n  20 LR 0.00/0.01 RL 0.03/0.00 | prev 1.0% runaway 0/16 burst 0.17 rate 60
+group+20  n 320 LR 0.03/0.01 RL 0.00/0.01 | prev 0.7% runaway 0/16 burst 0.17 rate 60
+all+13    n  20 LR 0.32/0.00 RL 0.26/0.01 | prev 1.9% runaway 4/16 burst 0.32 rate 70
+all+13    n 320 LR 0.00/0.00 RL 0.36/0.00 | prev 1.8% runaway 0/16 burst 0.25 rate 65
+40.2 s
+== 88 inside frac 0.61
+one       n  20 LR 0.29/0.00 RL 0.84/0.03 | prev 4.9% runaway 0/16 burst 0.20 rate 68
+one       n 320 LR 0.34/0.00 RL 0.68/0.00 | prev 4.2% runaway 0/16 burst 0.19 rate 65
+group     n  20 LR 0.01/0.00 RL 0.64/0.01 | prev 4.7% runaway 0/16 burst 0.05 rate 54
+group     n 320 LR 0.02/0.00 RL 0.14/0.01 | prev 4.7% runaway 0/16 burst 0.07 rate 49
+random    n  20 LR 0.05/0.00 RL 0.84/0.00 | prev 5.3% runaway 0/16 burst 0.17 rate 63
+random    n 320 LR 0.06/0.00 RL 0.69/0.00 | prev 4.6% runaway 0/16 burst 0.18 rate 64
+group+20  n  20 LR 0.01/0.00 RL 0.33/0.01 | prev 4.0% runaway 0/16 burst 0.09 rate 55
+group+20  n 320 LR 0.00/0.00 RL 0.12/0.01 | prev 4.6% runaway 0/16 burst 0.08 rate 51
+all+13    n  20 LR 0.11/0.00 RL 0.74/0.00 | prev 5.6% runaway 0/16 burst 0.29 rate 69
+all+13    n 320 LR 0.00/0.00 RL 0.24/0.00 | prev 3.8% runaway 0/16 burst 0.24 rate 70
+36.6 s
+== 101 inside frac 0.61
+one       n  20 LR 0.08/0.00 RL 0.81/0.01 | prev 0.2% runaway 0/16 burst 0.30 rate 71
+one       n 320 LR 0.00/0.00 RL 0.67/0.01 | prev 0.0% runaway 0/16 burst 0.30 rate 62
+group     n  20 LR 0.04/0.00 RL 0.86/0.13 | prev 0.4% runaway 0/16 burst 0.16 rate 64
+group     n 320 LR 0.00/0.00 RL 0.56/0.00 | prev 0.2% runaway 0/16 burst 0.07 rate 57
+random    n  20 LR 0.09/0.00 RL 0.83/0.01 | prev 0.1% runaway 0/16 burst 0.32 rate 71
+random    n 320 LR 0.00/0.00 RL 0.89/0.00 | prev 0.1% runaway 0/16 burst 0.25 rate 64
+group+20  n  20 LR 0.06/0.01 RL 0.84/0.16 | prev 0.3% runaway 0/16 burst 0.32 rate 68
+group+20  n 320 LR 0.00/0.00 RL 0.89/0.21 | prev 0.2% runaway 0/16 burst 0.31 rate 66
+all+13    n  20 LR 0.07/0.00 RL 0.78/0.05 | prev 0.5% runaway 2/16 burst 0.38 rate 74
+all+13    n 320 LR 0.00/0.00 RL 0.92/0.01 | prev 0.2% runaway 2/16 burst 0.36 rate 77
+38.6 s
+== 122 inside frac 0.65
+one       n  20 LR 0.00/0.00 RL 0.29/0.00 | prev 3.0% runaway 0/16 burst 0.02 rate 47
+one       n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 3.1% runaway 0/16 burst 0.01 rate 42
+group     n  20 LR 0.02/0.00 RL 0.15/0.14 | prev 2.2% runaway 0/16 burst 0.00 rate 45
+group     n 320 LR 0.11/0.00 RL 0.36/0.00 | prev 2.1% runaway 0/16 burst 0.00 rate 45
+random    n  20 LR 0.00/0.00 RL 0.45/0.00 | prev 3.0% runaway 0/16 burst 0.01 rate 48
+random    n 320 LR 0.00/0.00 RL 0.11/0.00 | prev 2.8% runaway 0/16 burst 0.02 rate 50
+group+20  n  20 LR 0.02/0.00 RL 0.06/0.17 | prev 1.8% runaway 0/16 burst 0.02 rate 49
+group+20  n 320 LR 0.00/0.00 RL 0.19/0.09 | prev 1.8% runaway 0/16 burst 0.05 rate 51
+all+13    n  20 LR 0.00/0.00 RL 0.79/0.00 | prev 2.5% runaway 0/16 burst 0.13 rate 60
+all+13    n 320 LR 0.00/0.00 RL 0.12/0.00 | prev 1.9% runaway 0/16 burst 0.05 rate 47
+36.6 s
+== 140 inside frac 0.61
+one       n  20 LR 0.68/0.10 RL 0.07/0.02 | prev 0.4% runaway 0/16 burst 0.27 rate 62
+one       n 320 LR 0.57/0.14 RL 0.07/0.00 | prev 0.2% runaway 0/16 burst 0.19 rate 56
+group     n  20 LR 0.12/0.02 RL 0.01/0.01 | prev 0.6% runaway 0/16 burst 0.09 rate 52
+group     n 320 LR 0.29/0.08 RL 0.01/0.01 | prev 1.4% runaway 0/16 burst 0.16 rate 57
+random    n  20 LR 0.43/0.12 RL 0.01/0.01 | prev 0.3% runaway 0/16 burst 0.12 rate 55
+random    n 320 LR 0.31/0.21 RL 0.07/0.00 | prev 0.1% runaway 0/16 burst 0.19 rate 58
+group+20  n  20 LR 0.03/0.00 RL 0.01/0.01 | prev 0.6% runaway 0/16 burst 0.09 rate 52
+group+20  n 320 LR 0.05/0.07 RL 0.02/0.02 | prev 0.6% runaway 0/16 burst 0.13 rate 57
+all+13    n  20 LR 0.24/0.03 RL 0.04/0.01 | prev 0.7% runaway 0/16 burst 0.30 rate 55
+all+13    n 320 LR 0.16/0.00 RL 0.02/0.00 | prev 0.1% runaway 2/16 burst 0.34 rate 56
+43.8 s
+== 141 inside frac 0.7
+one       n  20 LR 0.28/0.00 RL 0.70/0.01 | prev 0.7% runaway 0/16 burst 0.34 rate 74
+one       n 320 LR 0.01/0.00 RL 0.35/0.00 | prev 0.2% runaway 0/16 burst 0.20 rate 64
+group     n  20 LR 0.01/0.01 RL 0.00/0.01 | prev 0.9% runaway 0/16 burst 0.13 rate 57
+group     n 320 LR 0.01/0.00 RL 0.02/0.01 | prev 0.2% runaway 0/16 burst 0.08 rate 57
+random    n  20 LR 0.19/0.03 RL 0.12/0.01 | prev 0.4% runaway 0/16 burst 0.27 rate 68
+random    n 320 LR 0.01/0.00 RL 0.04/0.00 | prev 0.3% runaway 0/16 burst 0.22 rate 59
+group+20  n  20 LR 0.00/0.02 RL 0.00/0.00 | prev 0.5% runaway 5/16 burst 0.14 rate 51
+group+20  n 320 LR 0.00/0.00 RL 0.04/0.01 | prev 0.2% runaway 1/16 burst 0.05 rate 57
+all+13    n  20 LR 0.38/0.04 RL 0.44/0.02 | prev 0.7% runaway 4/16 burst 0.48 rate 68
+all+13    n 320 LR 0.17/0.03 RL 0.56/0.02 | prev 0.4% runaway 1/16 burst 0.40 rate 87
+38.2 s
+== 157 inside frac 0.62
+one       n  20 LR 0.04/0.00 RL 0.03/0.00 | prev 4.8% runaway 0/16 burst 0.13 rate 57
+one       n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 5.1% runaway 0/16 burst 0.14 rate 61
+group     n  20 LR 0.03/0.00 RL 0.01/0.01 | prev 5.7% runaway 0/16 burst 0.13 rate 56
+group     n 320 LR 0.02/0.00 RL 0.01/0.01 | prev 6.3% runaway 0/16 burst 0.10 rate 55
+random    n  20 LR 0.00/0.00 RL 0.02/0.00 | prev 3.6% runaway 0/16 burst 0.18 rate 59
+random    n 320 LR 0.00/0.00 RL 0.01/0.00 | prev 1.8% runaway 0/16 burst 0.21 rate 63
+group+20  n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 4.6% runaway 0/16 burst 0.27 rate 60
+group+20  n 320 LR 0.00/0.00 RL 0.01/0.00 | prev 4.7% runaway 0/16 burst 0.29 rate 58
+all+13    n  20 LR 0.02/0.00 RL 0.00/0.00 | prev 5.3% runaway 0/16 burst 0.27 rate 59
+all+13    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 5.0% runaway 1/16 burst 0.27 rate 60
+42.0 s
+== 41 inside frac 0.66
+one       n  20 LR 0.03/0.00 RL 0.03/0.00 | prev 0.2% runaway 0/16 burst 0.35 rate 63
+one       n 320 LR 0.00/0.00 RL 0.09/0.00 | prev 0.1% runaway 0/16 burst 0.17 rate 54
+group     n  20 LR 0.05/0.01 RL 0.07/0.00 | prev 0.7% runaway 0/16 burst 0.18 rate 60
+group     n 320 LR 0.00/0.00 RL 0.01/0.00 | prev 0.5% runaway 0/16 burst 0.15 rate 57
+random    n  20 LR 0.01/0.00 RL 0.09/0.01 | prev 0.3% runaway 0/16 burst 0.29 rate 63
+random    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 0.1% runaway 0/16 burst 0.21 rate 59
+group+20  n  20 LR 0.00/0.00 RL 0.06/0.01 | prev 0.5% runaway 2/16 burst 0.23 rate 66
+group+20  n 320 LR 0.00/0.00 RL 0.03/0.01 | prev 0.3% runaway 0/16 burst 0.23 rate 65
+all+13    n  20 LR 0.00/0.00 RL 0.14/0.01 | prev 0.2% runaway 0/16 burst 0.46 rate 60
+all+13    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 0.0% runaway 0/16 burst 0.42 rate 60
+43.9 s
+== 63 inside frac 0.66
+one       n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 0.3% runaway 0/16 burst 0.18 rate 47
+one       n 320 LR 0.00/0.01 RL 0.00/0.00 | prev 0.4% runaway 0/16 burst 0.19 rate 49
+group     n  20 LR 0.01/0.01 RL 0.00/0.00 | prev 0.3% runaway 0/16 burst 0.00 rate 45
+group     n 320 LR 0.04/0.02 RL 0.00/0.00 | prev 0.1% runaway 0/16 burst 0.00 rate 44
+random    n  20 LR 0.02/0.00 RL 0.00/0.00 | prev 0.4% runaway 0/16 burst 0.08 rate 52
+random    n 320 LR 0.03/0.01 RL 0.00/0.00 | prev 0.1% runaway 0/16 burst 0.04 rate 46
+group+20  n  20 LR 0.01/0.00 RL 0.00/0.00 | prev 0.3% runaway 0/16 burst 0.05 rate 48
+group+20  n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 0.1% runaway 0/16 burst 0.03 rate 51
+all+13    n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 0.2% runaway 5/16 burst 0.17 rate 41
+all+13    n 320 LR 0.00/0.01 RL 0.00/0.00 | prev 0.1% runaway 4/16 burst 0.20 rate 40
+40.8 s
+== 149 inside frac 0.66
+one       n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 2.6% runaway 0/16 burst 0.29 rate 62
+one       n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 2.7% runaway 0/16 burst 0.25 rate 59
+group     n  20 LR 0.07/0.02 RL 0.47/0.11 | prev 2.4% runaway 0/16 burst 0.13 rate 56
+group     n 320 LR 0.00/0.00 RL 0.52/0.17 | prev 2.3% runaway 0/16 burst 0.17 rate 59
+random    n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 2.2% runaway 0/16 burst 0.24 rate 59
+random    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 2.1% runaway 0/16 burst 0.23 rate 60
+group+20  n  20 LR 0.02/0.00 RL 0.12/0.11 | prev 1.9% runaway 0/16 burst 0.25 rate 62
+group+20  n 320 LR 0.03/0.01 RL 0.15/0.18 | prev 1.5% runaway 0/16 burst 0.31 rate 57
+all+13    n  20 LR 0.00/0.00 RL 0.00/0.00 | prev 2.1% runaway 1/16 burst 0.40 rate 50
+all+13    n 320 LR 0.00/0.00 RL 0.00/0.00 | prev 1.7% runaway 0/16 burst 0.41 rate 57
+41.1 s
