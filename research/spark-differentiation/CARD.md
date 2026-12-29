@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2"]
-prs = [256]
+prs = [256, 264]
 updated = 2026-12-29
 +++
 
