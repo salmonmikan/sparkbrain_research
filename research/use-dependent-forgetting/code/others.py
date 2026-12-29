@@ -162,7 +162,10 @@ def table(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
             tilt = [s[:, 1] - s[:, 2] for s in total]
             add(f"{name}_same_minus_opposite", (tilt[0].mean() - tilt[1].mean()) / 2)
             add(f"{name}_answer", np.mean([(s[:, 1] + s[:, 2]) / 2 - s[:, 0] for s in total]))
+            # the last minute, with the other inputs still coming in
             add(f"{name}_rate_hz", np.mean([r[name]["rate_hz"] for side in mine for r in side]))
+            # the copies that got nothing: spikes per 100 ms without any input
+            add(f"{name}_unasked", np.mean([s[:, 0] for s in total]))
     return {k: np.array(v) for k, v in out.items()}
 
 
@@ -187,6 +190,7 @@ def metrics_from(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, float]:
             put(f"{name}_minus_off_{k}", at[f"{name}_{k}"] - at[f"{off}_{k}"])
             put(f"quiet_minus_{name}_{k}", at[f"quiet_{k}"] - at[f"{name}_{k}"])
         put(f"{name}_firing_part", at[f"{name}_rate_hz"] / at[f"{off}_rate_hz"])
+        put(f"{name}_unasked_part", at[f"{name}_unasked"] / at[f"{off}_unasked"])
         m[f"wirings_{name}_firing_part"] = (
             at[f"{name}_rate_hz"] >= FIRING * at[f"{off}_rate_hz"]
         ).sum()

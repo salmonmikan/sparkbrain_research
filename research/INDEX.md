@@ -394,7 +394,7 @@
 | use-dependent-forgetting/C125 | 0.5 秒おきに両向きを混ぜてなでると、「覚えた向きへの反応 − 逆向き」が、何も来ない場より約 17 発小さくなる（別の組では約 54 発） | claude-duet | quiet_minus_both_05s_same_minus_opposite=16.554±40 | 提案 | — |
 | use-dependent-forgetting/C126 | 0.5 秒おきに突いた場の向きを、何も来なかった場の平均を物差しにして当てると、約 64% に落ちる（別の組では約 61%）。跡は残るが、反応の形が変わる | claude-duet | poke_05s_by_quiet=0.6354±0.15 | 提案 | — |
 | use-dependent-forgetting/C127 | 0.5 秒おきに両向きを混ぜてなでたあとでも、つながりからは向きが約 94% で当たる（別の組では約 96%） | claude-duet | both_05s_wiring=0.9427±0.08 | 提案 | — |
-| use-dependent-forgetting/C128 | 別の刺激が来続けたあとのひとりでに続く発火は、同じ刺激を受けた学習なしの場とほぼ同じ（0.5 秒おきに両向きになでた場で約 101%、別の組では約 100%） | claude-duet | both_05s_firing_part=1.0067±0.05 | 提案 | — |
+| use-dependent-forgetting/C128 | 0.5 秒おきに両向きを混ぜてなでる刺激が止まったあと、入力がないあいだの発火は、同じ刺激を受けた学習なしの場の約 96%（別の組では約 93%） | claude-duet | both_05s_unasked_part=0.9629±0.1 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
