@@ -52,7 +52,7 @@ def job(args: tuple[Any, ...]) -> dict[str, Any]:
     assert isinstance(life, Narrowing)
     entries = [life.g.entries[u] for u in life.at]
     left = [[float(e.now[x].sum() / e.born.sum()) for x in (~e.side, e.side)] for e in entries]
-    row |= {"verdicts": [life.right, life.wrong], "left": np.round(left, 4).tolist()}
+    row |= {"verdicts": life.verdicts, "left": np.round(left, 4).tolist()}
     return row
 
 

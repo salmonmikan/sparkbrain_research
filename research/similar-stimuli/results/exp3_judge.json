@@ -1,0 +1,44 @@
+{
+ "both_blocks": {
+  "G1_few": true,
+  "G1_stops": true,
+  "G2_fewer_mixups": true,
+  "G2_no_more_than_narrow": false,
+  "G3_still_recalled": false,
+  "G3_still_recalled_long": false,
+  "G3_twins_recalled": true,
+  "G4_near_not_exact": true,
+  "G5_narrowing_needed": true,
+  "G6_below_50": true,
+  "G6_no_runaway": true
+ },
+ "yes": false,
+ "blocks": {
+  "a": {
+   "G1_few": true,
+   "G1_stops": true,
+   "G2_fewer_mixups": true,
+   "G2_no_more_than_narrow": false,
+   "G3_still_recalled": false,
+   "G3_still_recalled_long": false,
+   "G3_twins_recalled": true,
+   "G4_near_not_exact": true,
+   "G5_narrowing_needed": true,
+   "G6_below_50": true,
+   "G6_no_runaway": true
+  },
+  "b": {
+   "G1_few": true,
+   "G1_stops": true,
+   "G2_fewer_mixups": true,
+   "G2_no_more_than_narrow": true,
+   "G3_still_recalled": false,
+   "G3_still_recalled_long": false,
+   "G3_twins_recalled": true,
+   "G4_near_not_exact": true,
+   "G5_narrowing_needed": true,
+   "G6_below_50": true,
+   "G6_no_runaway": true
+  }
+ }
+}

@@ -47,9 +47,9 @@ def test_the_first_unit_loses_when_wrong_and_the_field_holds_what_python_says() 
     follow(life, [REST, REST])
     first = next(iter(life.at))
     e = life.g.entries[first]
-    assert np.array_equal(e.now, e.born) and e.side.any() and life.right >= 1
+    assert np.array_equal(e.now, e.born) and e.side.any() and life.verdicts[0] >= 1
     follow(life, [OTHER] * 4)
-    assert life.wrong >= 1
+    assert life.verdicts[1] >= 1
     assert e.now[~e.side].sum() < e.born[~e.side].sum() and (e.now <= e.born).all()
     field = into(life, first)
     assert field == {int(u): {float(w)} for u, w in zip(e.source, e.now, strict=True)}

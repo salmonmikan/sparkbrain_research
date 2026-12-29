@@ -107,7 +107,7 @@ class Narrowing(Alike):
         self.g.entries = {}
         self.narrow = narrow
         self.lot = np.random.default_rng([seed, 0xB2])
-        self.right = self.wrong = 0
+        self.verdicts = [0, 0]  # right, wrong
 
     def touch(self, places: Places, label: str) -> dict[str, Any]:
         self.settle(self.row[list(places)])
@@ -126,8 +126,7 @@ class Narrowing(Alike):
             if not due:
                 continue
             right = 2 * int(np.isin(spark.target, units).sum()) > len(spark.target)
-            self.right += right
-            self.wrong += not right
+            self.verdicts[not right] += 1
             e = self.g.entries[spark.unit]
             used = self.used(e, due[-1])
             if right:
