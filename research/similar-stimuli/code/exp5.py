@@ -102,7 +102,7 @@ def timetable(part: str, rng: np.random.Generator) -> list[int]:
     return order
 
 
-def job(args: tuple[Any, ...]) -> dict[str, Any]:
+def job(args: tuple[Any, ...], build: Any = None) -> dict[str, Any]:
     seed, arm, topology, part = args
     rng = np.random.default_rng([seed, 51])
     cues, rests, foils = world(rng)
@@ -112,7 +112,7 @@ def job(args: tuple[Any, ...]) -> dict[str, Any]:
     order = timetable(part, own)
     how = [str(own.choice(VARIED)) for _ in order]
     given = [alter(k, cues[i], own) for k, i in zip(how, order, strict=True)]
-    life = exp4.build(seed, arm, ALONE_MS + SLOTS * (GAP_MS + 40) + 1000, topology)
+    life = (build or exp4.build)(seed, arm, ALONE_MS + SLOTS * (GAP_MS + 40) + 1000, topology)
     life.run(ALONE_MS)
     asked: list[Any] = []
 
@@ -142,7 +142,7 @@ def job(args: tuple[Any, ...]) -> dict[str, Any]:
         "births": [[s.t, s.label, s.died] for s in life.sparks],
         "hz": [round(float(hz.mean()), 3), round(float(hz.max()), 3)],
         "verdicts": life.verdicts, "seconds": getattr(life, "seconds", 0),
-    }  # fmt: skip
+    } | getattr(life, "more", dict)()  # fmt: skip
 
 
 def measure(r: dict[str, Any]) -> dict[str, float]:
@@ -192,7 +192,7 @@ def measure(r: dict[str, Any]) -> dict[str, float]:
     return q
 
 
-def summed(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def summed(rows: list[dict[str, Any]], parts: dict[str, tuple[str, ...]] = PARTS) -> dict[str, Any]:
     """Means over wirings: each part and arm, then the differences the plan names."""
     cell: dict[str, dict[int, list[dict[str, float]]]] = {}
     for r in rows:
@@ -209,11 +209,11 @@ def summed(rows: list[dict[str, Any]]) -> dict[str, Any]:
             s[a][f"{k}_ever"] = max(q[k] for lives in w.values() for q in lives)
     same_part = [
         (f"{x}_{p}", f"{y}_{p}")
-        for p, arms in PARTS.items()
+        for p, arms in parts.items()
         for x, y in itertools.combinations(arms, 2)
         if y != "never"
     ]
-    same_arm = [(f"{x}_{p}", f"{x}_few") for p in ("add", "swap") for x in PARTS["few"]]
+    same_arm = [(f"{x}_{p}", f"{x}_few") for p in ("add", "swap") for x in parts.get("few", ())]
     for x, y in same_part + same_arm:
         both = [k for k in mean[x] if k in mean[y]]
         s[f"{x}-{y}"] = {k: boot(mean[x][k] - mean[y][k]) for k in both}

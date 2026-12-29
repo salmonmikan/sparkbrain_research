@@ -65,6 +65,8 @@ class Entry:
     born: np.ndarray
     now: np.ndarray
     side: np.ndarray
+    right: int = 0  # how often the unit was right, and wrong, so far
+    wrong: int = 0
 
 
 class Narrowed(Fanned):
@@ -128,6 +130,7 @@ class Narrowing(Alike):
             right = 2 * int(np.isin(spark.target, units).sum()) > len(spark.target)
             self.verdicts[not right] += 1
             e = self.g.entries[spark.unit]
+            e.right, e.wrong = e.right + right, e.wrong + (not right)
             used = self.used(e, due[-1])
             if right:
                 self.gain(e, used)
