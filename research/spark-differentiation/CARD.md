@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7", "claude-duet/spark-differentiation-exp8"]
-prs = [256, 264, 267, 271, 280, 283, 289]
+prs = [256, 264, 267, 271, 280, 283, 289, 293]
 updated = 2026-12-29
 +++
 
