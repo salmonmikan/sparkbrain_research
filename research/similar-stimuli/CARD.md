@@ -5,8 +5,8 @@ question = "動き続ける場は、覚えた刺激が少し違う形で来て�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2"]
-prs = [254, 261]
+branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3"]
+prs = [254, 261, 270]
 updated = 2026-12-29
 +++
 
@@ -16,11 +16,12 @@ updated = 2026-12-29
 
 1. 今の Spark は、合図が少し欠けたりずれたりすると約 17% しか思い出せない。入口を広げた候補は約 75% 思い出すが、よく似た合図の取り違えも増えた（実験1、C001〜C006）。
 2. **取り違えたら入口を狭め、当たったら戻す**ようにすると、取り違えが半分ほどに減り、30 分でも保つ（C015、C024）。外れた本人を狭めるから効く（C017）。思い出しは 2 分の一生でわずかに下がり、決めた線に片方の組で届かなかった（C018）ので、**線の上での答えは「いいえ」**。30 分では下がっていない（C025）。
-3. 知らない合図への勝手な思い出しは残る（C023）。Spark の数は 30 分で約 14 個まで来て、まだゆっくり増える（C026）。
+3. 知らない合図への勝手な思い出しは残る（C023）。狭めるだけだと、Spark の数は 60 分で約 16 個まで増え、まだ増える（C030）。
+4. **少し違う形も同じ刺激とみなして Spark を使い回す**と、数は 60 分でも約 5 個で止まり（C029）、取り違えも少ないまま（C033）。代わりに少し違う合図の思い出しが約 0.1 下がり（C032）、**線の上での答えは「いいえ」**。1 つの刺激に Spark 1 つでは、来方を全部は受け持てない（実験3）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 入口を狭める仕組みを、surprise-birth で試している Spark の使い回し（数を止める仕組み）と組み合わせて測るか。
+- 1 つの刺激に、受け持てない形があるときだけ 2 つ目の Spark を許す形を試すか。
 
 ## 次の候補
 
@@ -30,7 +31,7 @@ updated = 2026-12-29
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)
-- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`test_*.py` 確認）
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)
+- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`test_*.py` 確認）
 - 結果: `results/`
