@@ -15,7 +15,7 @@ import datetime as dt
 import gzip
 import json
 import subprocess
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -154,7 +154,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     return q
 
 
-def analyse(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def analyse(rows: list[dict[str, Any]], quantities: Any = quantities) -> dict[str, Any]:
     t: dict[str, dict[str, np.ndarray]] = {}
     for arm in dict.fromkeys(r["arm"] for r in rows):
         mine = [quantities(r) for r in sorted(rows, key=lambda r: r["seed"]) if r["arm"] == arm]
@@ -163,7 +163,7 @@ def analyse(rows: list[dict[str, Any]]) -> dict[str, Any]:
     for arm in t:
         s[arm]["max_hz_ever"] = float(t[arm]["max_hz"].max())
         if arm != "own" and "own" in t:
-            s[f"own-{arm}"] = {k: boot(t["own"][k] - v) for k, v in t[arm].items()}
+            s[f"own-{arm}"] = {k: boot(t["own"][k] - v) for k, v in t[arm].items() if k in t["own"]}
     return s
 
 
@@ -172,12 +172,14 @@ def flat(s: dict[str, Any]) -> dict[str, float]:
             for g, q in s.items() for k, v in q.items()}  # fmt: skip
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+def main(doc: Any, arms_: dict[str, Any], plans: dict[str, Any], job: Any, quantities: Any,
+         script: str = "run") -> None:  # fmt: skip
+    """The command line both experiments share."""
+    p = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--part", choices=PLANS, default="long")
+    p.add_argument("--part", choices=plans, default="long")
     p.add_argument("--seeds", type=int, nargs=2, default=[3000, 3024], help="first, last + 1")
-    p.add_argument("--arms", nargs="*", choices=ARMS)
+    p.add_argument("--arms", nargs="*", choices=arms_)
     p.add_argument("--topology", type=int, help="one wiring for all (default: the seed)")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
@@ -186,12 +188,12 @@ def main() -> None:
     if a.check:
         with gzip.open(raw_file, "rt") as f:
             rows = [json.loads(x) for x in f]
-        again = json.loads(json.dumps(analyse(rows)))
+        again = json.loads(json.dumps(analyse(rows, quantities)))
         if again != json.loads((a.out / "summary.json").read_text()):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")
         return
-    arms = tuple(a.arms or PLANS[a.part].arms)
+    arms = tuple(a.arms or plans[a.part].arms)
     seeds = list(range(*a.seeds))
     a.out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -201,7 +203,7 @@ def main() -> None:
             print(f"seed {got[0]['seed']} done", flush=True)
     with gzip.open(raw_file, "wt") as f:
         f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)))))
+    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), quantities)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]
     commit = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -212,14 +214,14 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "rule-reversal",
         "agent": "claude-duet",
-        "command": f"python research/rule-reversal/code/run.py --out {where} --part {a.part} "
+        "command": f"python research/rule-reversal/code/{script}.py --out {where} --part {a.part} "
         f"--seeds {a.seeds[0]} {a.seeds[1]} --arms {' '.join(arms)}{wiring}",
         "commit": commit or "unknown",
         "seeds": seeds,
         "config": {
             "part": a.part,
-            "phases": PLANS[a.part].phases,
-            "arms": {n: {"middle": ARMS[n].middle, **_way(ARMS[n].way)} for n in arms},
+            **vars(plans[a.part]),
+            "arms": {n: asdict(arms_[n]) for n in arms},
             "topology": "the seed" if a.topology is None else a.topology,
         },
         "metrics": flat(summary),
@@ -229,10 +231,5 @@ def main() -> None:
     (a.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
 
 
-def _way(w: Way) -> dict[str, Any]:
-    return {"birth": vars(w.birth), "one": w.one, "step": w.step, "doubt": w.doubt,
-            "floor": w.floor}  # fmt: skip
-
-
 if __name__ == "__main__":
-    main()
+    main(__doc__, ARMS, PLANS, job, quantities)

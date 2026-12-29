@@ -167,3 +167,80 @@ value = 2.2629
 tolerance = 0.75
 command = "python research/spark-differentiation/code/run.py --out {out}"
 result = "research/spark-differentiation/results/exp1/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-29
+statement = "似た Spark どうしを弱く抑え合わせても（−1）、経験の割合は増えない（抑え合いなしとの差が 0 をまたぐ）"
+metric = "real_experience_like_weak_minus_none"
+value = -0.0158
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせると（−3）、経験の割合は抑え合いなしの場より小さくなる"
+metric = "real_experience_like_strong_minus_none"
+value = -0.0471
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせると、その一生だけの巡り合わせの割合が、同じ強さをでたらめな相手に張った場より大きくなる"
+metric = "real_this_life_like_strong_minus_scatter"
+value = 0.1673
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合わせても、経験の取り分は配線の取り分より小さい"
+metric = "experience_minus_wiring_like_strong"
+value = -0.1166
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合う場は、その一生でたまたま中継になった 8 ユニットを黙らせると、ほかの一生で黙らせたときより答えの約 45% ぶん多く失う（答えそのものは約 6 分の 1 に減っている）"
+metric = "leans_life_like_strong"
+value = 0.4533
+tolerance = 0.18
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-29
+statement = "強く抑え合う場の、つついたときの答えは約 11 発（抑え合いなしは約 66 発）"
+metric = "answer_like_strong"
+value = 11.1063
+tolerance = 4
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-29
+statement = "抑え合いなしの場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 3 割多く失う（線は決めていなかった）"
+metric = "leans_world_none"
+value = 0.3349
+tolerance = 0.13
+command = "python research/spark-differentiation/code/exp2.py --out {out}"
+result = "research/spark-differentiation/results/exp2/result.json"
