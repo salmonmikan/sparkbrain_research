@@ -444,3 +444,58 @@ value = 0.447
 tolerance = 0.12
 command = "python research/surprise-birth/code/exp5.py --out {out} --seeds 3600 3664"
 result = "research/surprise-birth/results/exp5_a/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-29
+statement = "20 回見て来なくなり、8 分たって忘れかけた組は、もう 1 回来るだけで、一度も来たことのない組より当てられるようになる（もう 1 回のあと 6 分の平均の差 +26 [+19, +34] ポイント。もう 1 組の seed では +29 [+21, +37]）"
+metric = "held__many8__reuse_back-fresh"
+value = 0.2641
+tolerance = 0.1
+command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
+result = "research/surprise-birth/results/exp6_a/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-29
+statement = "5 回見て来なくなり、3 分たって忘れかけた組も、もう 1 回来るだけで、一度も来たことのない組より当てられるようになる（もう 1 回のあと 2 分の平均の差 +25 [+17, +33] ポイント。もう 1 組の seed では +24 [+17, +32]）"
+metric = "held__few3__reuse_back-fresh"
+value = 0.2489
+tolerance = 0.1
+command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
+result = "research/surprise-birth/results/exp6_a/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-29
+statement = "もう 1 回来たあとは、はじめに止まったときと同じくらい覚えている（20 回見た組。差は +1 [−2, +4] ポイント、もう 1 組の seed では −1 [−4, +2]）"
+metric = "held__many8__reuse_back-first"
+value = 0.0079
+tolerance = 0.05
+command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
+result = "research/surprise-birth/results/exp6_a/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-29
+statement = "Spark を使い回しても、もう 1 回来たあとの覚え方は 10 ポイント以上は悪くならない（20 回見た組。差は +2 [−1, +6] ポイント、もう 1 組の seed では 0 [−4, +4]）"
+metric = "held__many8__reuse-own_back"
+value = 0.0244
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
+result = "research/surprise-birth/results/exp6_a/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-29
+statement = "Spark が全部消えたあとにもう 1 回来た組と、初めて来た組の差は見つからない（+2 [−7, +11] ポイント、もう 1 組の seed では +3 [−5, +11]）。先に決めた「差は 10 ポイントより小さい」の線には、2 組とも届かない"
+metric = "held__gone__reuse_back-fresh"
+value = 0.0231
+tolerance = 0.13
+command = "python research/surprise-birth/code/exp6.py --out {out} --seeds 4000 4064"
+result = "research/surprise-birth/results/exp6_a/result.json"
