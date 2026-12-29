@@ -7,7 +7,7 @@ As experiment 12 (others.py): 20 strokes one way, ten minutes in which another i
 stroke of the first 20 comes again in the place of one of the other inputs, every 60 s or every 2 s.
 "only" lives get those later strokes but not the first 20, "off" lives do not learn.
 Every life gets 1199 inputs in the ten minutes, "quiet" none.
-Plan and lines: ../notes/exp13_plan_20261229.md. About eight minutes on four cores. ``--check``
+Plan and lines: ../notes/exp13_plan_20261229.md. About six minutes on four cores. ``--check``
 recalculates every number from the raw file.
 """  # noqa: E501
 
@@ -39,6 +39,7 @@ from direction import (  # noqa: E402
     RATE_MS,
     WAYS_TO_STROKE,
     Key,
+    unpack,
 )
 from fast import FastLive  # noqa: E402
 from idle_scan import TRACE_LINE  # noqa: E402
@@ -110,6 +111,25 @@ def job(key: Key) -> dict[str, Any]:
     return row
 
 
+def sides(
+    rows: list[dict[str, Any]], ts: list[int], lives: dict[str, Any] = LIVES
+) -> dict[str, np.ndarray]:
+    """Added after the main run: the two halves of "same minus opposite", one value per wiring.
+    Spikes that a stroke in the learned / the opposite direction adds to those without a stroke."""
+    out: dict[str, np.ndarray] = {}
+    for name in lives:
+        got: dict[tuple[str, int], list[float]] = {}
+        for r in rows:
+            asks = np.array([[sum(unpack(s)) for s in p] for p in r[name]["spikes"]], float)
+            nothing, *both = asks.mean(axis=0)
+            learned = WAYS_TO_STROKE.index(r["history"])
+            got.setdefault(("same", r["topology"]), []).append(both[learned] - nothing)
+            got.setdefault(("opposite", r["topology"]), []).append(both[1 - learned] - nothing)
+        for side in ("same", "opposite"):
+            out[f"{name}_{side}"] = np.array([np.mean(got[side, t]) for t in ts])
+    return out
+
+
 def metrics_from(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, float]:
     m: dict[str, float] = {}
     idx = np.random.default_rng(8).integers(0, len(ts), (4000, len(ts)))
@@ -119,7 +139,7 @@ def metrics_from(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, float]:
         m.update({key: v.mean(), f"{key}_low": low, f"{key}_high": high,
                   f"{key}_min": v.min(), f"{key}_max": v.max()})  # fmt: skip
 
-    at = table(rows, ts, LIVES)
+    at = table(rows, ts, LIVES) | sides(rows, ts)
     for k, v in at.items():
         put(k, v)
         if k.endswith(("_all", "_one", "_by_quiet", "_wiring")):
@@ -136,6 +156,8 @@ def metrics_from(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, float]:
                     put(f"{name}_minus_none_{k}", at[f"{name}_{k}"] - at[f"{none}_{k}"])
             put(f"{name}_unasked_part", at[f"{name}_unasked"] / at[f"{off}_unasked"])
             m[f"{name}_tilt_left"] = at[f"{name}_{TILT}"].mean() / at[f"quiet_{TILT}"].mean()
+            for side in ("same", "opposite"):
+                put(f"{name}_minus_quiet_{side}", at[f"{name}_{side}"] - at[f"quiet_{side}"])
         # what the first 20 strokes add when the later ones come anyway
         for k in ("all", TILT):
             put(f"{kind}_2s_minus_only_{k}", at[f"{kind}_2s_{k}"] - at[f"{kind}_only_2s_{k}"])
@@ -171,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
         for r in rows:
             f.write((json.dumps(r) + "\n").encode())
     metrics = metrics_from(rows, ts)
-    values = table(rows, ts, LIVES)
+    values = table(rows, ts, LIVES) | sides(rows, ts)
     summary = {
         f"t{t}": {k: round(float(v[i]), 4) for k, v in values.items()} for i, t in enumerate(ts)
     }
@@ -219,7 +241,8 @@ def main(argv: list[str] | None = None) -> int:
     for name, (arm, *_) in LIVES.items():
         parts = ("all", "one", *(("by_quiet", "wiring") if arm == R else ()), TILT)
         print(name, *(f"{k} {show(f'{name}_{k}')} ({metrics[f'wirings_{name}_{k}']:.0f})"
-                      for k in parts), "answer", show(f"{name}_answer"))  # fmt: skip
+                      for k in parts), *(f"{k} {show(f'{name}_{k}')}"
+                      for k in ("answer", "same", "opposite")))  # fmt: skip
     for k in metrics:
         if f"{k}_low" in metrics and ("_minus_" in k.replace(TILT, "") or k.endswith("_part")):
             print("  ", k, show(k))
