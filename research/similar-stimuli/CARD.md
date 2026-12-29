@@ -5,8 +5,8 @@ question = "動き続ける場は、覚えた刺激が少し違う形で来て�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3"]
-prs = [254, 261, 270]
+branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3", "claude-duet/similar-stimuli-exp4"]
+prs = [254, 261, 270, 279]
 updated = 2026-12-29
 +++
 
@@ -18,10 +18,11 @@ updated = 2026-12-29
 2. **取り違えたら入口を狭め、当たったら戻す**ようにすると、取り違えが半分ほどに減り、30 分でも保つ（C015、C024）。外れた本人を狭めるから効く（C017）。思い出しは 2 分の一生でわずかに下がり、決めた線に片方の組で届かなかった（C018）ので、**線の上での答えは「いいえ」**。30 分では下がっていない（C025）。
 3. 知らない合図への勝手な思い出しは残る（C023）。狭めるだけだと、Spark の数は 60 分で約 16 個まで増え、まだ増える（C030）。
 4. **少し違う形も同じ刺激とみなして Spark を使い回す**と、数は 60 分でも約 5 個で止まり（C029）、取り違えも少ないまま（C033）。代わりに少し違う合図の思い出しが約 0.1 下がり（C032）、**線の上での答えは「いいえ」**。1 つの刺激に Spark 1 つでは、来方を全部は受け持てない（実験3）。
+5. **思い出せなかったときだけ、1 つの刺激に 2 つ目の Spark を許す**と、30 分では使い回しなしと同じくらい思い出し（C041）、数は 60 分でも約 10 個で止まり（C046）、取り違えも増えたようには見えない（C039）。「2 つまで」に限らないと数は増える（C044）。ただし 2 分の一生で「1 つだけより戻った」と言う線に片方の組でわずかに届かず（C037）、**線の上での答えは「いいえ」**（11 本のうち 10 本）。60 分の思い出しは使い回しなしに少し負けているかもしれないが、決まらない（C047）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 1 つの刺激に、受け持てない形があるときだけ 2 つ目の Spark を許す形を試すか。
+- あとから新しい刺激が次々に来る一生で、同じ仕組みを試すか。
 
 ## 次の候補
 
@@ -31,7 +32,7 @@ updated = 2026-12-29
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)
-- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`test_*.py` 確認）
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)
+- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`second.py` 2 つ目を許す仕組み、`exp4.py` 実験4、`judge4.py` 判定、`test_*.py` 確認）
 - 結果: `results/`

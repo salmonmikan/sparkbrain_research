@@ -5,8 +5,8 @@ question = "予測が外れたときに新しい Spark が生まれると、前�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4"]
-prs = [245, 251, 252, 259, 262]
+branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5"]
+prs = [245, 251, 252, 259, 262, 274, 278, 282]
 updated = 2026-12-29
 +++
 
@@ -20,12 +20,14 @@ updated = 2026-12-29
 4. 効いたのは主に「合図だけで発火する」こと（C022）。それが実験1の失敗の原因だったかは、向きは合うが線に届かず、確かめきれていない（C020）。
 5. 同じ刺激なら前の Spark を**使い回す**と、数は増え続けなくなる（同じなで方 15 分で 88 個 → 26 個、新しい組が来続ける 60 分で 21 個 → 14 個。C024〜C027）。ただし先に決めた線では「いいえ」: 60 分後の古い組が今の形と同じだと確かめられなかった（−13 / −4 ポイント。C028）。seed を 4 倍にして確かめると、**大きくは下がらない**（91 % と 91 %、88 % と 93 %。差は 0 / −5 ポイントで、下がっていても 15 ポイントより小さい。C031、C032）。数ポイント下がる見込みは残る。
 6. 当てやすさに効いているのは「この組をつなぐ Spark がまだいない」の部分。予告の外れを測っても当てやすさは良くならない（C010）。
+7. **来なくなった組は、数分で忘れる**（忘れる速さ 0.25）。5 回見た組は 1〜2 分、20 回見た組は 4〜5 分で当てられなくなり、20 分後には偶然と同じ（C035、C036、C040）。何も来なくても同じくらいの速さで忘れる（C039）。使い回しても大きくは短くならない（C037）が、別の配線 3 つのうち 1 つ（配線 7）では、20 回見た組が 10 分から 5 分に短くなった（24 seed）。「たくさん見たほど長い」は向きは合うが、先に決めた 2 倍の線に 1 組目が届かなかった（C038）。
 
 ## おすすめ（runtime に切り替え式で入れた。既定は変えていない）
 
 - 驚きの測り方: 直前に触れた場所といま触れた場所をつなぐ Spark が、まだいないこと。予告も測ると、30 分では少ない数で済む。
 - つなぐ先: 直前に触れられた場所 → 新しい Spark → いま触れられた場所。
 - 発火: 合図の場所が、ほぼ同時に全部そろったときだけ（入口 1.4 倍、残る時間 4 ms）。
+- 数: 同じ刺激なら前の Spark を使い回す（`--reuse on`。これも既定は off）。
 
 ## 決まったこと
 
@@ -34,24 +36,29 @@ updated = 2026-12-29
 
 - 2026-12-29 ゆうきさん「試す」: Spark が増え続けないようにする実験をする → 実験3。
 - 2026-12-29 ゆうきさん「先に古い記憶を確かめる」: 使い回す形を runtime に入れる前に、60 分後の古い組を seed を増やして確かめる → 実験4。
+- 2026-12-29 ゆうきさん「入れる」: 使い回す形を runtime に別の切り替えで入れる → `SurpriseBirth(reuse="on")`（`--reuse on`、既定は off）。実験3の「adopt + one」と、発火、生まれた Spark、消えた Spark、重み、合図の覚え方が一致する（5 つの場、`test_grow.py`）。off なら、入れる前の版と発火も Spark も同じ（3 seed）。
+
+- 2026-12-29 ゆうきさん「確かめる」: 来なくなった刺激をどれだけ長く覚えているかを、使い回す形と今の形で比べる → 実験5。
 
 ## runtime で動かして見えたこと（主張ではない。`results/runtime_switch/`、16 seed）
 
 - 組を 5 回見せたあと合図だけを入れると、続きの 3 か所のうち発火したのは 91 %。生まれない場合は 5 %。
 - 同じ向きに 10 回なでると、Spark が 6〜10 個（平均 8.4）生まれる。なで方が同じでも、前の Spark が使い回されず増える。
+- 使い回す形（`results/runtime_reuse/`）: 同じ向きに 0.7 秒おきに 40 回なでると、使い回さない場合は 22〜29 個（平均 25.5、まだ増えている）、使い回すと 8 seed とも 13 個で止まる。組の合図への反応はどちらも 91 %（16 seed）で変わらない。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 使い回す形を、runtime に別の切り替えとして入れるか（既定は変えない）。
+- いまはない。どちらの切り替えも、既定は off のまま。
 
 ## 次の候補
 
-- 来なくなった組を、使い回す形でどれだけ長く覚えているか。
+- 忘れかけた組が 1 回だけまた来たとき、記憶が戻るか。
+- 忘れる速さや、寿命の延び方を変えると、どれだけ長く残るか。
 - 合図が欠けたり、時刻がばらついたりしても思い出せるか。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)
-- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)
-- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`judge.py` 判定、`runtime_switch.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
+- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)
+- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)
+- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`exp5.py` 実験5、`judge.py` 判定、`runtime_switch.py` と `runtime_reuse.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
 - 結果: `results/`

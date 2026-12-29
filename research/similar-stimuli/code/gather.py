@@ -40,6 +40,7 @@ class Gathering(Reusing, Narrowing):
         self.cues: dict[int, Any] = {}
         self.key, self.its, self.kept = ((), ()), None, False
         self.missed = 0
+        self.mine: list[Any] = []  # all units whose stimulus came last, ``its`` among them
 
     def feel(self, x: Touch, label: str) -> None:
         if x.span or x.current != CURRENT:  # else ``touch`` does it
@@ -59,13 +60,14 @@ class Gathering(Reusing, Narrowing):
         listens hardest to what came; then the oldest."""
         now = self.g.t
         before = {u for t, u in self.touched if 8 <= now - t <= 42}
-        mine = []
+        mine: list[Any] = []
         for s in self.at.values():
             e = self.g.entries[s.unit]
             here = np.isin(e.source, list(before))
             if 2 * int(here.sum()) > len(before) and self.shares(s.target, units):
                 fired = self.said(s, now)
                 mine.append((fired, 0.0 if fired else float(e.now[here].sum()), -s.t, s))
+        self.mine = [x[3] for x in mine]
         return max(mine, key=lambda x: x[:3])[3] if mine else None
 
     @staticmethod

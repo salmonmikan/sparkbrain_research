@@ -399,3 +399,124 @@ value = 0.1062
 tolerance = 0.12
 command = "python research/similar-stimuli/code/exp3.py --out {out} --part varied --seeds 3800 3848 --wirings 341"
 result = "research/similar-stimuli/results/exp3_varied_a/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-29
+statement = "約 2 分の一生で、受け持てなかったときに 2 つ目を許すと、1 つだけのときより少し違う合図の思い出しが約 0.04 高い（区間が 0 をまたぎ、決めた線に届かない。別の 8 配線では約 0.06 で届く）"
+metric = "right_small__second-gather"
+value = 0.0447
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part varied --seeds 4200 4296 --wirings 361"
+result = "research/similar-stimuli/results/exp4_varied_a/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、使い回さずに狭めるだけの Spark との思い出しの差は約 −0.02"
+metric = "right_small__second-narrow"
+value = -0.0198
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part varied --seeds 4200 4296 --wirings 361"
+result = "research/similar-stimuli/results/exp4_varied_a/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、双子の取り違えは、使い回さずに狭めるだけの Spark とほぼ同じ（差は約 −0.02）"
+metric = "twin_wrong__second-narrow"
+value = -0.0151
+tolerance = 0.1
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part varied --seeds 4200 4296 --wirings 361"
+result = "research/similar-stimuli/results/exp4_varied_a/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、2 つ目を許すと、1 つだけのときより少し違う合図の思い出しが約 0.08 高い"
+metric = "right_small__second-gather"
+value = 0.0797
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、使い回さずに狭めるだけの Spark と思い出しがほぼ同じ（差は約 +0.01）"
+metric = "right_small__second-narrow"
+value = 0.0074
+tolerance = 0.09
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、4 組の刺激に対して Spark は約 10 個"
+metric = "alive_end__second"
+value = 9.9688
+tolerance = 1.5
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の終わりの数は、使い回さずに狭めるだけの Spark より約 4 個少ない"
+metric = "alive_end__second-narrow"
+value = -3.85
+tolerance = 1.5
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 つまでに限らず許すと、30 分の終わりの数は約 9 個多い"
+metric = "alive_end__second-many"
+value = -8.8
+tolerance = 2.5
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の終わりに、知らない合図への勝手な思い出しは、1 つだけのときより約 0.07 多い（別の 8 配線では約 0.03 で、0 をまたぐ）"
+metric = "foil__second-gather"
+value = 0.0657
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part long --seeds 4400 4432 --wirings 361"
+result = "research/similar-stimuli/results/exp4_long_a/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分の一生の終わりの 5 分でも、2 つまで許す Spark は約 10 個のまま"
+metric = "alive_last5__second"
+value = 9.6744
+tolerance = 1.5
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part hour --seeds 4400 4416 --wirings 361"
+result = "research/similar-stimuli/results/exp4_hour_a/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分の一生の終わりに、使い回さずに狭めるだけの Spark との思い出しの差は約 −0.07（区間が 0 をまたぎ、負けているかは決まらない）"
+metric = "right_small__second-narrow"
+value = -0.0687
+tolerance = 0.14
+command = "python research/similar-stimuli/code/exp4.py --out {out} --part hour --seeds 4400 4416 --wirings 361"
+result = "research/similar-stimuli/results/exp4_hour_a/result.json"

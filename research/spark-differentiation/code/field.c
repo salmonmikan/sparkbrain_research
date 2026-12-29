@@ -149,6 +149,8 @@ void sim_set(Sim *s, const double *w, const double *base, const double *mtau) {
 void sim_state(const Sim *s, double *w, double *base, double *mtau) {
     memcpy(w, s->w, 8 * s->m); memcpy(base, s->base, 8 * s->n); memcpy(mtau, s->mtau, 8 * s->n);
 }
+void sim_use(const Sim *s, double *use) { memcpy(use, s->use, 8 * s->m); }
+void sim_set_use(Sim *s, const double *use) { memcpy(s->use, use, 8 * s->m); }
 void sim_mute(Sim *s, const int *mute) { memcpy(s->mute, mute, 4 * s->n); }
 void sim_homeo(Sim *s, double eta) { s->homeo_eta = eta; }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
