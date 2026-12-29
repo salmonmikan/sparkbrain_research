@@ -398,3 +398,102 @@ value = 0.4136
 tolerance = 0.1
 command = "python research/spark-differentiation/code/exp4.py --out {out}"
 result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最初の経験の前に生まれた Spark（年上）では、あとの 10 分の経験のあとも、左右の違いの約 73% を最初の 2 分が決めている"
+metric = "first_decides_elder_after_10"
+value = 0.7302
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-29
+statement = "経験を入れ替えるときに生まれた、つながりが同じ双子（年下）では、最初の 2 分が決める割合が年上より約 0.32 低い（10 分後）。双子は生まれた時期で分かれる"
+metric = "first_decides_young_minus_elder_after_10"
+value = -0.3147
+tolerance = 0.12
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下に残るあとの 10 分の経験の跡は、年上が最初の 2 分で得た跡の約 36%"
+metric = "mark_in_second_young_after_10"
+value = 0.3616
+tolerance = 0.15
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年上 8 つを黙らせると、最初に経験した側の答えが反対側より約 11%（答え全体に対して）多く減る（10 分後）"
+metric = "leans_first_elder_after_10"
+value = 0.1092
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下 8 つを黙らせても、あとに経験した側の答えが余計に減るとは言えない（約 0.02、区間は 0 を含む。10 分後）"
+metric = "leans_second_young_after_10"
+value = 0.0186
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下 8 つを黙らせても、場の答えはほとんど減らない（10 分後。約 0）"
+metric = "lost_young_after_10"
+value = -0.0032
+tolerance = 0.015
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下がいてもいなくても、もとの Spark で最初の 2 分が決める割合は変わらない（10 分後。差は約 0）"
+metric = "first_decides_old_minus_none_after_10"
+value = -0.0166
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-29
+statement = "過去のある場に生まれた Spark が 2 分の経験で得る跡は、始まったばかりの場で同じつながりの Spark が得る跡の約 4 分の 1"
+metric = "mark_in_second_young_after_2"
+value = 0.2565
+tolerance = 0.13
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下は、自分が生まれる前の経験の跡も場から受け取る（年上が最初の 2 分で得た跡の約 3 割。10 分後）"
+metric = "mark_in_first_young_after_10"
+value = 0.2841
+tolerance = 0.13
+command = "python research/spark-differentiation/code/exp5.py --out {out}"
+result = "research/spark-differentiation/results/exp5/result.json"
