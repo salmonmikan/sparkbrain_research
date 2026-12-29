@@ -70,22 +70,32 @@ loop.stop()
 共起学習（`research/firing-and-wiring` の規則）は `CoFiringPlasticity` として差し込めます。
 
 よく使うつながりほど残り、使わないものは忘れる規則（`research/use-dependent-forgetting`）は `UsePlasticity` です。
-入力がないあいだは学びを 0.03 倍に弱め（止めません）、動かしながら切り替えられます。差し込まなければ何も変わりません。
+`--learn` を付けなければ、学びません。
 
 ```bash
-python -m sparkbrain.runtime --learn use                # 動作中に idle 1 で弱めない、idle 0.03 で弱める
-python -m sparkbrain.runtime --learn use --forget 0.25  # 忘れる速さ。1 が既定、0.25 で 4 倍ゆっくり、0 で忘れない
-python -m sparkbrain.runtime --learn use --count input --idle 0.01 --forget 0.5 --refill 4
+python -m sparkbrain.runtime --learn use                # 下の 4 つの設定で始まる
+python -m sparkbrain.runtime --learn use --forget 0.25  # 1 つだけ変える。ほかの 3 つはそのまま
+python -m sparkbrain.runtime --learn use --idle 0.03 --forget 1 --count all --refill 0  # 2026-12-29 より前の --learn use
 ```
 
-3 行目の `--count input` は、入力が来ているあいだの使用だけを、つながりの消えにくさに数えます（既定の `all` は、ひとりでに発火しているあいだの使用も数えます）。
-よく来た刺激のつながりが、まれな刺激のものより強いまま残ります。これだけ選ぶと、ひとりでに続く発火が学習なしの約 4 割に落ちます。
+`--learn use` は、実験で一緒に確かめた 4 つの設定で始まります。始めに、選ばれた設定を 1 行で出します。
 
-`--refill 4` は、発火が毎秒 4 回より減ったユニットだけ、残っているつながりを同じ倍率でまとめて強め直します（既定の 0 は、しない）。
-3 行目の組では、配線 16 種類の全部で、10 分後も強さの差と発火（学習なしの約 9 割）の両方が残りました。組のまま、起動時から使ってください。
-細ったあとに `refill` だけ入れると、発火は戻りますが、強さの差はほぼ消えます。場の大きさと密度を変えた場合は確かめていません。
+- `--idle 0.01`: 入力がないあいだは、学びを 0.01 倍に弱めます（止めません。1 で弱めない）。
+- `--forget 0.5`: 忘れる速さ。1 で時定数 5 秒、0.5 でその 2 倍ゆっくり、0 で忘れません。
+- `--count input`: 入力が来ているあいだの使用だけを、つながりの消えにくさに数えます（`all` は、ひとりでに発火しているあいだの使用も数えます）。
+- `--refill 4`: 発火が毎秒 4 回より減ったユニットだけ、残っているつながりを同じ倍率でまとめて強め直します（0 は、しない）。
 
-忘れる速さ、数え方、強め直しも、動作中に `forget 0.5`、`count input`、`refill 4` のように打って変えられます。切り替えた時刻は `save` の中と、`log PATH` の隣の
+この組では、今の大きさの場の新しい配線 32 種類のうち 31 で、10 分後も強さの差（よく来た刺激とまれな刺激）と発火（学習なしの約 9 割）の両方が残りました。
+2 倍と 4 倍の大きさの場と、まばらな場では、発火は残りますが、差は弱まります。組のまま、起動時から使ってください。
+前の設定で細ったあとに `refill` だけ入れると、発火は戻りますが、強さの差はほぼ消えます。
+
+次の 3 つでは、4 つの組は選ばれません。
+
+- `--birth surprise` と一緒のとき: 前の設定で始まります。Spark の誕生は、4 つの組とではまだ試していないためです。動作中に `birth surprise` と打った場合は、学びの設定は変わりません。
+- `--load` で、この規則を使っていた場を開くとき: 保存されている設定が続きます。
+- Python から `UsePlasticity()` を使うときと、`--view` だけで開いて画面から学びをオンにするとき: 前の設定のままです。4 つの組は `UsePlasticity(RECOMMENDED)` です。
+
+4 つとも、動作中に `idle 0.03`、`forget 1`、`count all`、`refill 0` のように打って変えられます。切り替えた時刻は `save` の中と、`log PATH` の隣の
 `PATH.settings.json` に残るので、`replay` に `UsePlasticity.from_settings(...)` を渡せば、途中の切り替えも含めて作り直せます。
 
 予想外の触れ方に出会うと新しいユニット（Spark）が生まれる仕組み（`research/surprise-birth`）は `SurpriseBirth` です。

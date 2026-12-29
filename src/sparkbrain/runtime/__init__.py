@@ -34,10 +34,11 @@ from .live import (
 )
 from .loop import LiveLoop, LoopStatus
 from .plasticity import CoFiringPlasticity, CoFiringRule
-from .use import UsePlasticity, UseRule
+from .use import RECOMMENDED, UsePlasticity, UseRule
 
 __all__ = [
     "DT_MS",
+    "RECOMMENDED",
     "AppliedInput",
     "BirthRule",
     "CoFiringPlasticity",
