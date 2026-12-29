@@ -664,3 +664,102 @@ value = 0.4375
 tolerance = 0.1
 command = "python research/assembly-chain/code/apart.py --out {out} --topology 285 --seeds 1500 1524"
 result = "research/assembly-chain/results/exp7/inh2/topology285/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-29
+statement = "おさえる力 2 の場で、順に発火した所のあいだに新しいつながりが生えるようにして 20 回学ばせると、学んだ順に端から端まで連なる線を、新しい 32 配線のうち 28 が満たす（合格の線は 24）"
+metric = "passes_grow20"
+value = 28
+tolerance = 4
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-29
+statement = "そのとき、端を突くと 50% の試しで中を通って反対の端まで連なる（98.75% 区間 [40, 60]。逆の順で学んだ場 2.5%、でたらめな順 9.5%、試行を入れ替えた偶然の水準 15.5%）"
+metric = "taught_grow20"
+value = 0.5016
+tolerance = 0.1
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりが生えない場（学習が見る幅は同じ 60 ms）より、学んだ順の連なり（逆の順との差）が 30 ポイント多い（98.75% 区間 [22, 39]）"
+metric = "new20_over_reverse"
+value = 0.304
+tolerance = 0.09
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ決まりで元だけをくじ引きにして生やした場より、学んだ順の連なり（shuffled との差）が 14 ポイント多い（98.75% 区間 [7, 22]）。生えた場所も効いている"
+metric = "where20_over_shuffled"
+value = 0.1448
+tolerance = 0.075
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-29
+statement = "320 回学ばせた場では、くじ引きで生やした場より多いとは言えない（shuffled との差の違いは 2.5 ポイント、98.75% 区間 [−8.7, 13.7]）"
+metric = "where320_over_shuffled"
+value = 0.0249
+tolerance = 0.11
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-29
+statement = "320 回学ばせると、でたらめな順で学んだ場も 30% 連なる（98.75% 区間 [21, 38]。20 回では 9.5%）。長く学ばせると、順に関係なく広がりやすくなる"
+metric = "shuffled_grow320"
+value = 0.2958
+tolerance = 0.09
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりを生やさなくても、学習が「直前」とみなす幅を 20 ms から 60 ms に広げるだけで、20 回学んだ場の学んだ順の連なり（逆の順との差）が 11 ポイント増える（98.75% 区間 [6, 15]、参考の比較）"
+metric = "window20_over_reverse"
+value = 0.1065
+tolerance = 0.045
+command = "python research/assembly-chain/code/grown.py --out {out} --across research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/across/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-29
+statement = "生えたつながりを全部取り除くと、連なりは 50% から 5% に落ちる（95% 区間 [3, 7]、事後の確認）"
+metric = "none"
+value = 0.05
+tolerance = 0.03
+command = "python research/assembly-chain/code/grown_cut.py --out {out} --root research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/cut/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-29
+statement = "生えたもののうち、学んだ順で次の場所へ直接伸びた約 2 割を取ると、連なりは 31% に減る。同じ本数をほかから取ったときより 18 ポイント低い（95% 区間 [11, 24]、事後の確認）"
+metric = "no_other_minus_no_onward"
+value = 0.1755
+tolerance = 0.07
+command = "python research/assembly-chain/code/grown_cut.py --out {out} --root research/assembly-chain/results/exp8/inh2"
+result = "research/assembly-chain/results/exp8/cut/result.json"

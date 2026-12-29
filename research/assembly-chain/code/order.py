@@ -90,7 +90,7 @@ def train(
     ref = Field(physics, 0, 1, topology)
     rows = zip(ref.src, ref.dst, ref.w, strict=True)
     keys = sorted((int(s), int(t)) for s, t, w in rows if w > 0)
-    return dict(zip(keys, live._get()[0], strict=True))
+    return dict(zip(keys, live._get()[0][: len(keys)], strict=True))
 
 
 def teach(seed: int, arm: str, topology: int) -> dict[tuple[int, int], float]:
@@ -116,12 +116,14 @@ def respond(
     run_ms: int = RUN_MS,
     cut_branches: int = CUT_BRANCHES,
     physics: FieldPhysics = exp1.PHYSICS,
+    extra: Any = (),
 ) -> tuple[np.ndarray, float, np.ndarray]:
     """Rows of (poke, cut, branch, ms, Assembly), the resting rate, and per run (at rest first, then
-    by branch and poke) the rates (Hz) held for 50 and 200 ms. Learning is off."""
+    by branch and poke) the rates (Hz) held for 50 and 200 ms. Learning is off.
+    ``extra``: connections the field did not start with, see field.py."""
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     total = WARM_MS + BRANCHES * BETWEEN_MS + run_ms
-    f = Field(physics, 3_000_000 + seed, total, topology)
+    f = Field(physics, 3_000_000 + seed, total, topology, extra)
     if learned is not None:
         ends = zip(f.src, f.dst, f.w, strict=True)
         f.w = np.array([learned.get((int(s), int(t)), x) for s, t, x in ends])
