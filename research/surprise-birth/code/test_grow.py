@@ -11,8 +11,10 @@ import pytest
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+from exp2 import OWN  # noqa: E402
 from grow import Growing  # noqa: E402
 from life import Birth, Life  # noqa: E402
+from reuse import Reuse, Reusing  # noqa: E402
 
 from sparkbrain.runtime import LiveField, UsePlasticity, UseRule, poke, stroke  # noqa: E402
 
@@ -235,3 +237,113 @@ def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: in
         assert dict(zip(s.target, s.weight, strict=True)) == dict(
             zip(state["dst"][mine].tolist(), state["w"][mine].tolist(), strict=True)
         )
+
+
+RULE = UseRule(idle=0.03, forget=0.25)
+
+
+def test_with_both_switches_off_a_reusing_life_is_the_old_life() -> None:
+    one = Life(3, OWN, RULE, 30_000)
+    two = Reusing(3, OWN, Reuse(adopt=False, one=False), RULE, 30_000)
+    for life in (one, two):
+        life.run(500)
+        for k in range(8):
+            _pair(life, str(k))
+            for i in range(16):  # and something that is a little different every time
+                life.touch((i,), "stroke")
+                life.run(4)
+            life.run(900)
+    assert one.touches == two.touches and one.rate == two.rate
+    assert [(s.t, s.fired) for s in one.sparks] == [(s.t, s.fired) for s in two.sparks]
+
+
+def test_a_stroke_gets_one_unit_for_each_place_however_often_it_comes(monkeypatch: Any) -> None:
+    monkeypatch.setattr("life.CURRENT", 1.2)  # weak: other places fire every time
+    born = {}
+    for on in (True, False):
+        life = Reusing(4, OWN, Reuse(adopt=on, one=on), RULE, 60_000)
+        life.run(500)
+        for _ in range(40):
+            for i in range(16):
+                life.touch((i,), "stroke")
+                life.run(4)
+            life.run(1000)
+        born[on] = len(life.sparks)
+        if on:
+            keys = [life.cues[u].key for u in life.at]
+            assert len(set(keys)) == len(keys)
+            for spark in life.at.values():  # it listens to its own cue and nothing else
+                assert set(spark.source.tolist()) <= set(life.cues[spark.unit].key[0])
+    assert born[True] <= 14 < born[False]
+
+
+def test_rewired_it_answers_to_the_new_places_and_keeps_its_life() -> None:
+    g = Growing(1, 3000, None)
+    g.run(1000)
+    a, b = np.array(g.receptors[:3]), np.array(g.receptors[8:11])
+    out = (np.array(g.receptors[12:15]), np.full(3, 3.0), np.full(3, 15.0))
+    unit = g.birth((a, np.full(3, 0.5), np.full(3, 3.0)), out,
+                   threshold=1.0, homeo=False, apart=True, fade=4.0)  # fmt: skip
+    g.hit(unit, out[0])
+    had = g.state()
+    g.rewire(unit, (b, np.full(3, 0.5), np.full(3, 3.0)), 9.0)
+    now = g.state()
+    assert sorted(now["src"][now["dst"] == unit]) == sorted(b)
+    for k in ("w", "use"):
+        assert np.array_equal(now[k][now["src"] == unit], had[k][had["src"] == unit])
+    said = {}
+    for first in (0, 8):  # the old places, then the new ones; the field's inhibition can stop it
+        for noise in range(10):
+            twin = g.frozen(noise, 300)
+            twin.run(200)
+            twin.inject([(0.0, first + i, 3.0) for i in range(3)])
+            t, u, _ = twin.run(20)
+            late = [np.abs(t[u == x] - 212.0).min(initial=99.0) < 1.0 for x in out[0]]
+            said.setdefault(first, []).append((bool((t[u == unit] < 206.0).any()), all(late)))
+    assert not any(fired for fired, _ in said[0])
+    assert sum(fired for fired, _ in said[8]) >= 3
+    # 3 ms to the unit and, from now on, 9 ms from it to what it says
+    assert sum(fired and late for fired, late in said[8]) >= 2
+
+
+def test_only_one_unit_is_kept_by_what_came() -> None:
+    use = {}
+    for one in (True, False):
+        life = Reusing(5, OWN, Reuse(adopt=False, one=one), RULE, 20_000)
+        life.run(500)
+        both = ((1, 2, 3), (4, 5, 6))
+        lives = ((both[0], (9, 10, 11)), (both[1], (9, 10, 12)))
+        for cue, rest in (*lives, (both[0] + both[1], (9, 10, 11))):  # then both announce
+            life.touch(cue, "cue")
+            life.run(22)
+            life.touch(rest, "rest")
+            life.run(1000)
+        s = life.g.state()
+        use[one] = [s["use"][s["src"] == x.unit].max() for x in life.sparks]
+        assert len(use[one]) == 2
+    assert use[True][0] > 0.5 and use[True][1] == 0.0  # the first said all of it
+    assert min(use[False]) > 0.5
+
+
+def test_only_one_unit_is_kept_when_a_birth_is_refused() -> None:
+    use = {}
+    for one in (True, False):
+        life = Reusing(5, OWN, Reuse(one=one), RULE, 20_000)
+        life.run(500)
+        rest = (9, 10, 11)
+        for cue in ((1, 2, 3), (4, 5, 6)):
+            life.touch(cue, "cue")
+            life.run(22)
+            life.touch(rest, "rest")
+            life.run(1000)
+        assert len(life.sparks) == 2
+        for spark in life.at.values():  # neither says anything, so what comes is a surprise
+            spark.fired.clear()
+        life.announced = lambda units: np.zeros(len(units), bool)  # type: ignore[method-assign]
+        life.touch((1, 2, 3, 4, 5, 6), "cue")
+        life.run(22)
+        assert not life.touch(rest, "rest")["born"]
+        s = life.g.state()
+        use[one] = [float(s["use"][s["src"] == x.unit].max()) for x in life.sparks]
+    assert use[True][0] > 0.0 and use[True][1] == 0.0  # both are right: the older
+    assert min(use[False]) > 0.0

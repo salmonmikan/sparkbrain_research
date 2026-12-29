@@ -1,6 +1,6 @@
 """The pass lines of the plans in notes/, applied to the summaries.
 
-python research/surprise-birth/code/judge.py --out OUT [--results DIR] [--exp 2]
+python research/surprise-birth/code/judge.py --out OUT [--results DIR] [--exp 1|2|3]
 """
 
 from __future__ import annotations
@@ -94,17 +94,54 @@ def judge2(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def third(strokes: dict[str, Any], pairs: dict[str, Any], short: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 3: does reusing Sparks stop the growth, and at what price?"""
+    me, own = strokes["reuse"], strokes["own"]
+    lives = (strokes, pairs)
+    return {
+        "N1": me["alive_last5"][0] <= 1.05 * me["alive_middle5"][0]
+        and me["births_2nd_half"][0] <= 1.0
+        and me["alive_last5"][0] <= 0.5 * own["alive_last5"][0],
+        "N2": strokes["reuse-never"]["carries_on"][1] > 0
+        and strokes["reuse-own"]["carries_on"][1] > -0.05
+        and strokes["reuse-culled"]["carries_on"][1] > 0,
+        "N3": pairs["reuse"]["alive_last5"][0] <= 1.10 * pairs["reuse"]["alive_10to15"][0]
+        and pairs["reuse-own"]["alive_last5"][2] < 0
+        and all(
+            s["reuse"]["alive_ever_most"] < 50
+            and s["reuse"]["hz_ever_most"] <= 50
+            and abs(s["reuse"]["hz"][0] / s["never"]["hz"][0] - 1) <= 0.10
+            for s in lives
+        ),
+        "N4": all(
+            pairs["reuse"][k][0] >= 0.75 and pairs["reuse-own"][k][1] > -0.15
+            for k in ("old", "last")
+        ),
+        "N5": all(
+            short["reuse"][k][0] >= 0.75 and short["reuse-own"][k][1] > -0.10
+            for k in ("old", "new")
+        )
+        and short["reuse-never"]["new"][1] > 0,
+    }
+
+
+def judge3(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: third(*(read(f"{x}_{b}") for x in ("strokes", "pairs", "short"))) for b in "ab"}
+    both = {n: blocks["a"][n] and blocks["b"][n] for n in blocks["a"]}
+    return {"both_blocks": both, "yes": all(both.values()), "blocks": blocks}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
-    p.add_argument("--exp", type=int, choices=(1, 2), default=1)
+    p.add_argument("--exp", type=int, choices=(1, 2, 3), default=1)
     a = p.parse_args()
 
     def read(name: str) -> dict[str, Any]:
         return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
 
-    out = judge2(read) if a.exp == 2 else judge1(read)
+    out = {1: judge1, 2: judge2, 3: judge3}[a.exp](read)
     text = json.dumps(out, indent=1)
     print(text)
     if a.out:
