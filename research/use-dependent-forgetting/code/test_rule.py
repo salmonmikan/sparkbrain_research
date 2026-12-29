@@ -32,6 +32,8 @@ MECHS = {
     "use-idle": lambda: UsePlasticity(UseRule(idle=0.1)),
     "input-use": lambda: UsePlasticity(UseRule(idle=0.1, idle_use=0.0)),
     "refill": lambda: UsePlasticity(UseRule(tau_ms=1000.0, refill_ms=300.0, refill_hz=6.0)),
+    "rival": lambda: UsePlasticity(UseRule(tau_ms=3000.0, idle=0.1, rival=2.0)),
+    "rival-half": lambda: UsePlasticity(UseRule(idle_use=0.0, refill_ms=300.0, rival=0.5)),
     "flat": lambda: UsePlasticity(UseRule(hold=0.0)),
 }
 
@@ -216,3 +218,21 @@ def test_fading_can_be_stopped_for_chosen_connections() -> None:
     fast.run(2000)
     faded = fast.ledger()[1]
     assert faded[::2].sum() == 0 and faded[1::2].min() > 0
+
+
+def test_the_way_back_grows_less_the_more_the_way_there_was_used() -> None:
+    _, mech = _pair(UseRule(tau_ms=np.inf, hold=0.0, rival=1.0))
+    there = next(i for i, o in enumerate(mech.back) if o is not None)
+    back = mech.back[there]
+    assert back is not None and mech.back[back] == there
+    assert mech.keys[back] == mech.keys[there][::-1]
+    mech.use[there], mech.use[back] = 9.0, 0.0
+    for i in (there, back):
+        mech.budget[mech.keys[i][1]] = 1e9  # no ceiling, so only the growth shows
+        source, target = mech.keys[i]
+        mech.last = dict.fromkeys(mech.last)
+        mech.last[source] = 5.0
+        mech._co_fire(10.0, target, 1.0, 1.0)
+    assert mech.edges[there].weight == pytest.approx(1.1 * mech.w0[there])
+    assert mech.edges[back].weight == pytest.approx((1 + 0.1 / 11) * mech.w0[back])
+    assert mech.use[there] == 10.0 and mech.use[back] == pytest.approx(1 / 11)

@@ -1,0 +1,46 @@
+{
+ "both_blocks": {
+  "L1_gone_2_5min": true,
+  "L2_gone_5min": true,
+  "M1_recall_of_twelve": false,
+  "S1_mixups": true,
+  "S2_unknown_cues": true,
+  "S3_new_learned": true,
+  "S4_number": true,
+  "S5_no_runaway": true,
+  "W1_not_by_lot": true,
+  "W2_not_just_softer": true
+ },
+ "yes": {
+  "longer": true,
+  "many": false,
+  "no_cost": true,
+  "whose": true
+ },
+ "blocks": {
+  "a": {
+   "L1_gone_2_5min": true,
+   "L2_gone_5min": true,
+   "M1_recall_of_twelve": false,
+   "S1_mixups": true,
+   "S2_unknown_cues": true,
+   "S3_new_learned": true,
+   "S4_number": true,
+   "S5_no_runaway": true,
+   "W1_not_by_lot": true,
+   "W2_not_just_softer": true
+  },
+  "b": {
+   "L1_gone_2_5min": true,
+   "L2_gone_5min": true,
+   "M1_recall_of_twelve": false,
+   "S1_mixups": true,
+   "S2_unknown_cues": true,
+   "S3_new_learned": true,
+   "S4_number": true,
+   "S5_no_runaway": true,
+   "W1_not_by_lot": true,
+   "W2_not_just_softer": true
+  }
+ }
+}

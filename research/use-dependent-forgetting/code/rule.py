@@ -22,6 +22,10 @@ excitatory connection carries two numbers that change while the field runs:
    total is back at its budget. What faded on unused inputs so returns to the inputs that
    are left, and the ratios between them do not change.
 
+5. Rival (off by default; ``rival``): of two connections that join the same two units, one each
+   way, the less used one grows and counts its use more slowly, in proportion to how far it is
+   behind. So the way that was learned first is not joined by the way back.
+
 ``idle`` (default 1 = no difference) is for experiment arms only: growth and use count
 ``idle`` times as much while no input is arriving, i.e. later than ``input_tail_ms`` after
 the last arrival. Learning still never stops; it is weaker while the field runs by itself.
@@ -64,6 +68,9 @@ class UseRule:
     # nearer it is to ``refill_hz``. Ratios between its inputs stay. inf = off.
     refill_ms: float = math.inf
     refill_hz: float = 4.0
+    # Where two units are connected both ways and t -> s has been used more than s -> t, growth
+    # and use of s -> t count ((1 + its use) / (1 + use of t -> s)) ** rival times. 0 = off.
+    rival: float = 0.0
 
 
 class UsePlasticity:
@@ -94,6 +101,8 @@ class UsePlasticity:
         self.incoming: dict[int, list[int]] = {u: [] for u in live.field.units}
         for i, (_, t) in enumerate(self.keys):
             self.incoming[t].append(i)
+        at = {k: i for i, k in enumerate(self.keys)}
+        self.back = [at.get((t, s)) for s, t in self.keys]  # the connection the other way
         self.budget = {}
         for u, rows in self.incoming.items():
             total = 0.0
@@ -132,9 +141,11 @@ class UsePlasticity:
             last = self.last[e.source_id]
             if last is None or not (t_ms - r.window_ms <= last < t_ms):
                 continue
-            w0 = self.w0[i]
-            e.weight = min(e.weight + much * r.eta * w0, max(r.cap * w0, e.weight))
-            self.use[i] += used
+            w0, part, other = self.w0[i], 1.0, self.back[i]
+            if r.rival > 0 and other is not None and self.use[other] > self.use[i]:
+                part = ((1.0 + self.use[i]) / (1.0 + self.use[other])) ** r.rival
+            e.weight = min(e.weight + much * part * r.eta * w0, max(r.cap * w0, e.weight))
+            self.use[i] += used * part
             changed = True
         if changed:
             self._keep_budget(rows, self.budget[unit])
