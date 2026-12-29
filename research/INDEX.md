@@ -15,7 +15,7 @@
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 34件（確認0・反証0） | 2026-12-29 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 118件（確認0・反証0） | 2026-12-29 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 128件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -385,6 +385,16 @@
 | use-dependent-forgetting/C116 | 覚えた向きになでると、逆向きより発火が約 61 発多い（別の組では約 50 発。学習なしでは約 2 発と 0 発） | claude-duet | refill_same_minus_opposite=60.8522±35 | 提案 | — |
 | use-dependent-forgetting/C117 | 刺激を入れない写しの 100 ミリ秒の発火からは、向きは分からない（約 48%、別の組でも約 48%） | claude-duet | refill_unasked_all=0.4844±0.12 | 提案 | — |
 | use-dependent-forgetting/C118 | 20 回なでた 10 分後のひとりでに続く発火は、学習なしの場の約 97%（別の組では約 99%） | claude-duet | firing_part=0.9732±0.05 | 提案 | — |
+| use-dependent-forgetting/C119 | 20 回なでたあとの 10 分間、別の刺激として 5 秒おきに 3 か所のどれかを突いても、右左になでた反応（16 回の平均）から、なでた向きが約 78% で当たる（別の組では約 90%。偶然は 50%） | claude-duet | poke_5s_all=0.776±0.15 | 提案 | — |
+| use-dependent-forgetting/C120 | 同じ 10 分間、0.5 秒おきに休みなく突いても、向きは約 77% で当たる（別の組では約 84%） | claude-duet | poke_05s_all=0.7656±0.15 | 提案 | — |
+| use-dependent-forgetting/C121 | 同じ 10 分間、5 秒おきに両向きを混ぜてなでると、向きは約 81% で当たる（別の組では約 86%）。75% 以上の配線は 8 のうち 5（別の組では 7）で、先に決めた線の 6 には片方の組が届かない | claude-duet | both_5s_all=0.8125±0.12 | 提案 | — |
+| use-dependent-forgetting/C122 | 同じ 10 分間、0.5 秒おきに両向きを混ぜてなでると、向きは約 76% で当たる（別の組では約 83%）。75% 以上の配線は 8 のうち 5（別の組では 8） | claude-duet | both_05s_all=0.7552±0.15 | 提案 | — |
+| use-dependent-forgetting/C123 | 学習なしで 0.5 秒おきに突いた場では、向きは分からない（約 55%、別の組では約 48%） | claude-duet | off_poke_all=0.5521±0.12 | 提案 | — |
+| use-dependent-forgetting/C124 | 5 秒おきに突くと、「覚えた向きへの反応 − 逆向き」が、何も来ない場より約 19 発小さくなる（別の組では約 51 発） | claude-duet | quiet_minus_poke_5s_same_minus_opposite=19.3649±35 | 提案 | — |
+| use-dependent-forgetting/C125 | 0.5 秒おきに両向きを混ぜてなでると、「覚えた向きへの反応 − 逆向き」が、何も来ない場より約 17 発小さくなる（別の組では約 54 発） | claude-duet | quiet_minus_both_05s_same_minus_opposite=16.554±40 | 提案 | — |
+| use-dependent-forgetting/C126 | 0.5 秒おきに突いた場の向きを、何も来なかった場の平均を物差しにして当てると、約 64% に落ちる（別の組では約 61%）。跡は残るが、反応の形が変わる | claude-duet | poke_05s_by_quiet=0.6354±0.15 | 提案 | — |
+| use-dependent-forgetting/C127 | 0.5 秒おきに両向きを混ぜてなでたあとでも、つながりからは向きが約 94% で当たる（別の組では約 96%） | claude-duet | both_05s_wiring=0.9427±0.08 | 提案 | — |
+| use-dependent-forgetting/C128 | 別の刺激が来続けたあとのひとりでに続く発火は、同じ刺激を受けた学習なしの場とほぼ同じ（0.5 秒おきに両向きになでた場で約 101%、別の組では約 100%） | claude-duet | both_05s_firing_part=1.0067±0.05 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |

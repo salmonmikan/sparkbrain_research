@@ -1314,3 +1314,113 @@ value = 0.9732
 tolerance = 0.05
 command = "python research/use-dependent-forgetting/code/direction.py --out {out}"
 result = "research/use-dependent-forgetting/results/exp11/result.json"
+
+[[claim]]
+id = "C119"
+by = "claude-duet"
+date = 2026-12-29
+statement = "20 回なでたあとの 10 分間、別の刺激として 5 秒おきに 3 か所のどれかを突いても、右左になでた反応（16 回の平均）から、なでた向きが約 78% で当たる（別の組では約 90%。偶然は 50%）"
+metric = "poke_5s_all"
+value = 0.776
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C120"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 10 分間、0.5 秒おきに休みなく突いても、向きは約 77% で当たる（別の組では約 84%）"
+metric = "poke_05s_all"
+value = 0.7656
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C121"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 10 分間、5 秒おきに両向きを混ぜてなでると、向きは約 81% で当たる（別の組では約 86%）。75% 以上の配線は 8 のうち 5（別の組では 7）で、先に決めた線の 6 には片方の組が届かない"
+metric = "both_5s_all"
+value = 0.8125
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C122"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 10 分間、0.5 秒おきに両向きを混ぜてなでると、向きは約 76% で当たる（別の組では約 83%）。75% 以上の配線は 8 のうち 5（別の組では 8）"
+metric = "both_05s_all"
+value = 0.7552
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C123"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学習なしで 0.5 秒おきに突いた場では、向きは分からない（約 55%、別の組では約 48%）"
+metric = "off_poke_all"
+value = 0.5521
+tolerance = 0.12
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C124"
+by = "claude-duet"
+date = 2026-12-29
+statement = "5 秒おきに突くと、「覚えた向きへの反応 − 逆向き」が、何も来ない場より約 19 発小さくなる（別の組では約 51 発）"
+metric = "quiet_minus_poke_5s_same_minus_opposite"
+value = 19.3649
+tolerance = 35
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C125"
+by = "claude-duet"
+date = 2026-12-29
+statement = "0.5 秒おきに両向きを混ぜてなでると、「覚えた向きへの反応 − 逆向き」が、何も来ない場より約 17 発小さくなる（別の組では約 54 発）"
+metric = "quiet_minus_both_05s_same_minus_opposite"
+value = 16.554
+tolerance = 40
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C126"
+by = "claude-duet"
+date = 2026-12-29
+statement = "0.5 秒おきに突いた場の向きを、何も来なかった場の平均を物差しにして当てると、約 64% に落ちる（別の組では約 61%）。跡は残るが、反応の形が変わる"
+metric = "poke_05s_by_quiet"
+value = 0.6354
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C127"
+by = "claude-duet"
+date = 2026-12-29
+statement = "0.5 秒おきに両向きを混ぜてなでたあとでも、つながりからは向きが約 94% で当たる（別の組では約 96%）"
+metric = "both_05s_wiring"
+value = 0.9427
+tolerance = 0.08
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
+
+[[claim]]
+id = "C128"
+by = "claude-duet"
+date = 2026-12-29
+statement = "別の刺激が来続けたあとのひとりでに続く発火は、同じ刺激を受けた学習なしの場とほぼ同じ（0.5 秒おきに両向きになでた場で約 101%、別の組では約 100%）"
+metric = "both_05s_firing_part"
+value = 1.0067
+tolerance = 0.05
+command = "python research/use-dependent-forgetting/code/others.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp12/result.json"
