@@ -321,3 +321,80 @@ value = 0.7237
 tolerance = 0.28
 command = "python research/spark-differentiation/code/exp3.py --out {out}"
 result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最初の 2 分とあとの 10 分を左右 2 通りずつ組み合わせると、同じ側を続けた一生どうしの違いの約 55% は最初の 2 分が決めている（1 = 最初だけ、0 = あとだけ。刺激の回数で割れば 0.17）"
+metric = "first_decides_after_10"
+value = 0.5504
+tolerance = 0.09
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最初の 2 分が決める割合は、あとの経験が 2 分でも 10 分でも変わらない（差は約 0）"
+metric = "first_decides_10_minus_2"
+value = -0.0208
+tolerance = 0.09
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最初の跡は、あとの 10 分を刺激なしで過ごした場より、刺激を受けて過ごした場（左と右の平均）で小さい（始めの跡を 1 とした差）"
+metric = "erased_after_10"
+value = 0.2739
+tolerance = 0.09
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-29
+statement = "あとの 10 分（左と右の平均）のあとでも、最初の経験で中継が育った 8 ユニットを黙らせると、最初が反対だった場で黙らせたときより答えを約 36% 多く失う"
+metric = "leans_world_first_after_10"
+value = 0.3607
+tolerance = 0.09
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに答えを約 21% 多く失う"
+metric = "leans_match_first_after_10"
+value = 0.2127
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-29
+statement = "あとの経験で中継が育った 8 ユニットは、似た仕事量の 8 ユニットと、黙らせたときの失い方が変わらない（差は約 0）"
+metric = "leans_match_second_after_10"
+value = -0.0009
+tolerance = 0.09
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-29
+statement = "二度目の 2 分の経験が残す跡は、始まったばかりの場に 2 分の経験が残す跡の約 4 割"
+metric = "start_mark_in_second_after_2"
+value = 0.4136
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp4.py --out {out}"
+result = "research/spark-differentiation/results/exp4/result.json"
