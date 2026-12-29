@@ -1,0 +1,42 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "4c1f9ba",
+ "metrics": {
+  "wirings": 24,
+  "answers": 17280,
+  "runaway_separate_grow": 0,
+  "highest_separate_grow": 27.08,
+  "highest50_separate_grow": 70.57,
+  "runaway_separate_long": 0,
+  "highest_separate_long": 25.78,
+  "highest50_separate_long": 77.6,
+  "runaway_separate_lot": 0,
+  "highest_separate_lot": 38.8,
+  "highest50_separate_lot": 71.35,
+  "runaway_shared_grow": 0,
+  "highest_shared_grow": 28.65,
+  "highest50_shared_grow": 76.82,
+  "runaway_shared_long": 0,
+  "highest_shared_long": 26.56,
+  "highest50_shared_long": 72.66,
+  "runaway_shared_lot": 0,
+  "highest_shared_lot": 37.24,
+  "highest50_shared_lot": 71.35,
+  "runaway": 0,
+  "runaway_at_rest": 0
+ },
+ "created": "2026-12-30T01:27:09+09:00",
+ "command": "python research/assembly-chain/code/two_runaway.py --out research/assembly-chain/results/exp9/runaway --root research/assembly-chain/results/exp9 --seeds 1700 1701",
+ "raw": [
+  "research/assembly-chain/results/exp9/runaway/raw.npz"
+ ],
+ "seeds": [
+  1700
+ ],
+ "config": {
+  "watch_ms": 400,
+  "inhibition": 2.0
+ }
+}

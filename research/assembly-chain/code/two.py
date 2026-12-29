@@ -255,6 +255,7 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
         out |= {f"{k}_{name}": v for k, v in s.items()}
         both = [CONDITIONS.index((task, p, kind)) for p in PAIRS]
         out[f"new_{name}"] = round(float(raw["new"][both].mean()), 1)
+        # Only the quiet time before the pokes: the answers are too short (see two_runaway.py).
         out[f"runaway_{name}"] = int((raw["highs"][both] >= 50).sum())
         out[f"passes_{name}"] = bool(
             s["lead"][1] > 0 and s["gain"][1] > 0 and min(s["lead_A"][0], s["lead_C"][0]) > 0
