@@ -522,3 +522,91 @@ value = 0.8123
 tolerance = 0.1
 command = "python research/rule-reversal/code/exp5.py --out {out} --part four --seeds 4000 4024"
 result = "research/rule-reversal/results/exp5_four_a/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-29
+statement = "当たり外れを足し合わせて場面を選ぶと、聞き違えた訪問の約 91% で、3 つめの合図までに正しい場面へ直る（もう 1 組は 92%）"
+metric = "cue3__weigh"
+value = 0.907
+tolerance = 0.08
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-29
+statement = "続けて 2 回外れたら疑う形では、同じ割合が約 30%（もう 1 組も 30%）"
+metric = "cue3__doubt"
+value = 0.2958
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-29
+statement = "足し合わせる形では、約 12 分離れて戻ったとき、正しいほうが約 78% で先に出る（もう 1 組は 83%。偶然は 50%）"
+metric = "back_first__weigh"
+value = 0.776
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-29
+statement = "早く気づいても、続けて 2 回待つ形（約 77%、もう 1 組は 87%）より戻りがよいとは言えない（合わせた差 −0.02、区間 −0.05〜+0.02）"
+metric = "back_first__doubt"
+value = 0.7682
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ配線で、疑わないと約 70%（もう 1 組は 74%）。足し合わせる形のほうが高い（合わせた差 +0.08、区間 +0.03〜+0.13）"
+metric = "back_first__plain"
+value = 0.7005
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れを書く先を一度も間違えなくても、戻ったときに場面を自分で聞くなら約 85%（もう 1 組は 87%）。気づく仕組みだけで届くのはここまで"
+metric = "back_first__listens"
+value = 0.8542
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632 --arms listens"
+result = "research/rule-reversal/results/exp6_listens_a/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-29
+statement = "戻ったときも場面を教えると約 88%（もう 1 組は 92%）。書く先だけ教えた形より高い（合わせた差 +0.04、区間 +0.02〜+0.06）"
+metric = "back_first__told"
+value = 0.875
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp6.py --out {out} --part alike --seeds 5600 5632"
+result = "research/rule-reversal/results/exp6_alike_a/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-29
+statement = "規則がほんとうに変わったとき、足し合わせる形でも気づくのは遅い。32 回の訪問のあとも、約 83% で古いほうが先に出る（もう 1 組は 96%）"
+metric = "first_112__weigh"
+value = 0.8333
+tolerance = 0.2
+command = "python research/rule-reversal/code/exp6.py --out {out} --part changed --seeds 5600 5608"
+result = "research/rule-reversal/results/exp6_changed_a/result.json"
