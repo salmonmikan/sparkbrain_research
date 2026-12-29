@@ -15,6 +15,7 @@ import pytest
 np = pytest.importorskip("numpy")  # optional "learned" extra, not in .[dev]
 
 from sparkbrain.runtime import (  # noqa: E402
+    RECOMMENDED,
     AppliedInput,
     LiveField,
     Stimulus,
@@ -25,6 +26,7 @@ from sparkbrain.runtime import (  # noqa: E402
     stroke,
 )
 from sparkbrain.runtime.__main__ import main  # noqa: E402
+from sparkbrain.runtime.use import _from_json  # noqa: E402
 
 RULE = Path(__file__).resolve().parents[4] / "research/use-dependent-forgetting/code/rule.py"
 
@@ -569,7 +571,7 @@ def test_command_line_forget_save_load_and_log(
     run(f"save {second}\nq\n", "--load", str(first))
     assert rule(second)["forget"] == 0.25  # kept without saying it again
     run(f"b\npause\nsave {second}\nlog {log}\nq\n", "--load", str(first), "--forget", "2")
-    assert rule(second)["forget"] == 2.0 and rule(second)["idle"] == 0.03
+    assert rule(second)["forget"] == 2.0 and rule(second)["idle"] == 0.01
 
     snap = json.loads(second.read_text(encoding="utf-8"))
     settings = json.loads(Path(f"{log}.settings.json").read_text(encoding="utf-8"))
@@ -590,3 +592,68 @@ def test_command_line_forget_save_load_and_log(
     for bad in (["--forget", "0.5"], ["--learn", "use", "--forget", "-1"]):
         with pytest.raises(SystemExit):
             main(bad)
+
+
+def _kept_rule(snap: dict) -> UseRule:
+    return UseRule(**_from_json(snap["mechanisms"]["use_dependent"]["rule"]))
+
+
+def test_command_line_learn_use_starts_with_the_recommended_set(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    four = ("--idle", "0.01", "--forget", "0.5", "--count", "input", "--refill", "4")
+    old = ("--idle", "0.03", "--forget", "1", "--count", "all", "--refill", "0")
+    use = ("--learn", "use")
+    path = tmp_path / "s.json"
+
+    def run(*args: str, typed: str = "") -> dict:
+        monkeypatch.setattr(sys, "stdin", io.StringIO(f"{typed}save {path}\nq\n"))
+        assert main(["--speed", "0", "--report-every", "0", *args]) == 0
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def rule(*args: str) -> UseRule:
+        return _kept_rule(run(*args))
+
+    assert UseRule(idle=0.01, forget=0.5, count="input", refill=4.0) == RECOMMENDED
+    capsys.readouterr()
+    assert rule(*use) == rule(*use, *four) == RECOMMENDED
+    assert "learning: idle 0.01, forget 0.5, count input, refill 4" in capsys.readouterr().out
+    assert rule(*use, *old) == UseRule()
+    for flag, value in zip(old[::2], old[1::2], strict=True):  # one given replaces only itself
+        name = flag[2:]
+        kept = value if name == "count" else float(value)
+        assert rule(*use, flag, value) == replace(RECOMMENDED, **{name: kept})
+    assert run()["mechanisms"] == {}  # without --learn nothing learns, as before
+
+    # births were tested with the earlier settings only, so they keep starting with those
+    births = ("--birth", "surprise")
+    assert rule(*use, *births) == UseRule()
+    assert rule(*use, *births, "--forget", "0.25") == UseRule(forget=0.25)
+    assert rule(*use, "--birth", "off") == RECOMMENDED
+    switched = run(*use, "--birth", "off", typed="birth surprise\n")
+    assert switched["mechanisms"]["surprise_birth"]["birth"] == "surprise"
+    assert _kept_rule(switched) == RECOMMENDED  # the switch leaves it
+
+    snap = tmp_path / "before.json"
+    snap.write_text(json.dumps(run(*use, *old)), encoding="utf-8")
+    assert rule(*use, "--load", str(snap)) == UseRule()  # a snapshot keeps its own settings
+    assert rule(*use, "--load", str(snap), "--refill", "4") == UseRule(refill=4.0)
+
+
+def test_recommended_from_the_command_line_fires_like_the_rule(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    path = tmp_path / "s.json"
+    monkeypatch.setattr(sys, "stdin", io.StringIO(f"f\nsave {path}\nq\n"))
+    assert main(["--speed", "0", "--report-every", "0", "--learn", "use"]) == 0
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    inputs = [
+        AppliedInput(row["t_ms"], Stimulus.of(row["schedule"], row["label"]))
+        for row in snap["input_log"]
+    ]
+    mech = UsePlasticity(UseRule(idle=0.01, forget=0.5, count="input", refill=4.0))
+    again = replay(LiveField().physics, inputs, snap["t_ms"], mechanisms=[mech])
+    again.run(500)
+    live = LiveField.from_state_dict(snap, mechanisms=[UsePlasticity()])
+    live.run(500)
+    assert again.field.state_hash() == live.field.state_hash()

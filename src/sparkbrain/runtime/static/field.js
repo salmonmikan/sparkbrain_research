@@ -550,7 +550,7 @@ function showLive() {
     const { gate, idle, forget, count, refill, birth } = s.settings;
     choices("gate", (tape?.geometry.gates || []).map(v => [v, GATE[v] || v]), gate, set("gate"));
     $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined; $("refill").hidden = refill === undefined; $("birth").hidden = birth === undefined; $("sparks").hidden = !s.sparks;
-    if (idle !== undefined) choices("idle", with_([[0, "0"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
+    if (idle !== undefined) choices("idle", with_([[0, "0"], [0.01, "0.01"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
     if (forget !== undefined) choices("forget", with_([[0, "0（忘れない）"], [0.25, "0.25"], [0.5, "0.5"], [1, "1"], [2, "2"]], forget), forget, set("forget"));
     if (count !== undefined) choices("count", [["all", "いつも"], ["input", "入力中だけ"]], count, set("count"));
     if (refill !== undefined) choices("refill", with_([[0, "しない"], [4, "毎秒4回より減ったら"]], refill), refill, set("refill"));
