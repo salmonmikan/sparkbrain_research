@@ -64,7 +64,8 @@ class Way:
     hold: str = ""
     # a unit whose cue came and was followed by something else is held back, its links left as
     # they are; late: what it says comes ``later`` ms later | quiet: it does not fire
-    each: float = 1.0  # one wrong adds this, one right takes it off (0..1); held from 0.5 on
+    each: float = 1.0  # one wrong adds this, one right takes it off; held from 0.5 on
+    ends: tuple[float, float] = (0.0, 1.0)  # it goes no further than this
     ease_s: float = 300.0  # being held also wears off with time
     later: float = 7.0
 
@@ -98,7 +99,9 @@ class Turning(Life):
         for spark in self.at.values():
             if self.shares(spark.source, early):
                 by = -self.way.each if self.shares(spark.target, units) else self.way.each
-                self.keep_back(spark, float(np.clip(self.held.get(spark.unit, 0.0) + by, 0, 1)))
+                self.keep_back(
+                    spark, float(np.clip(self.held.get(spark.unit, 0.0) + by, *self.way.ends))
+                )
 
     def keep_back(self, spark: Spark, h: float) -> None:
         was, self.held[spark.unit] = self.held.get(spark.unit, 0.0) >= 0.5, h

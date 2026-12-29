@@ -57,10 +57,13 @@ def _physics(shape: Shape | None, **changes: float) -> FieldPhysics:
     return FieldPhysics(**changes) if shape is None else shape.physics(**changes)
 
 
-def events(seed: int, history: str, n: int, shape: Shape | None = None) -> list[Any]:
+def events(
+    seed: int, history: str, n: int, shape: Shape | None = None,
+    at: dict[str, tuple[int, ...]] | None = None,
+) -> list[Any]:  # fmt: skip
     """For the two places ``n`` counts all pokes; ``N_RARE`` of them are at the other place."""
     if history in PLACES:
-        at = spots(shape)
+        at = at or spots(shape)
         order = np.random.default_rng(90_000 + seed).permutation(n)
         rare = {int(k) for k in order[:N_RARE]}
         return [poke(at[OTHER[history] if k in rare else history]) for k in range(n)]
@@ -104,14 +107,17 @@ def life(
     seed: int, history: str, make_mech: Any, *, n: int = 1, gain: float = 3.0,
     checks: tuple[int, ...] = CHECK_MS, topology: int = 41, block: str | None = None,
     unfading: str | None = None, shape: Shape | None = None,
+    at: dict[str, tuple[int, ...]] | None = None,
 ) -> dict[str, Any]:  # fmt: skip
     """``block`` (left/right histories only) stops the growth of the "rare" side's connections,
     or of all "other" ones, once the last input is over (see ``blocked``). The rest goes on.
     ``unfading`` stops the forgetting of such a choice of connections instead.
-    ``shape``: a field of another size or density (not together with the two above)."""
+    ``shape``: a field of another size or density (not together with the two above).
+    ``at``: the units poked at each place, when not just the receptors of ``spots`` (see
+    ``FastLive`` for how deeper units are named). What is read out stays the same."""
     if shape is not None and (block is not None or unfading is not None):
         raise ValueError("block and unfading are only for the runtime's shape")
-    todo = events(seed, history, n, shape)
+    todo = events(seed, history, n, shape, at)
     stroke_ms = STROKE_MS if shape is None else 6 * shape.width  # one receptor every 6 ms
     total = SETTLE_MS + EVERY_MS * len(todo) + checks[-1] + 2 * PROBE_MS
     physics = _physics(shape, exc_gain=gain)

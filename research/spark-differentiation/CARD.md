@@ -5,8 +5,8 @@ question = "同じ性質で始まった Spark が、経験だけで、残る・�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2"]
-prs = [256, 264]
+branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4"]
+prs = [256, 264, 267, 271]
 updated = 2026-12-29
 +++
 
@@ -19,8 +19,11 @@ updated = 2026-12-29
 3. 違いを残すのは主につながり。しきい値だけだと、経験が終わると消える（C008〜C010）。
 4. 生まれたての双子は、抑え合いがなければ分かれず、抑え合うと分かれる（C013、C014）。役割を決めずに生まれても、よく刺激される側に寄る（C015）。
 5. 似た Spark どうしの抑え合いを場の全体に入れても、経験の割合は増えない（C016、C017）。強くすると、違いは経験ではなくその一生の巡り合わせで決まるようになる（C018）。場の答えも約 6 分の 1 に弱る（C021）。
+6. 経験を増やしても、経験の取り分は増えない。最初の 2 分で約 12% に届き、10 分に延ばしても、刺激の場所を 2 から 8 に増やしても同じ（C023〜C025）。10 分の場は、その違いに頼っている（2 か所のとき。C027、C028）。
+7. 同じ 2 分の経験でも、先に 8 分刺激なしで過ごした場では跡が半分ほどになる（C026。線は決めていなかった）。
+8. 途中で経験を左右入れ替えても、最初の経験の跡は残る。あとの経験が 5 倍の長さでも、違いの約 55% は最初の 2 分が決め、場はその跡に頼っている（C030、C031、C033、C034）。あとの 10 分に刺激があると、ないときより跡は小さいが（C032）、二度目の経験は最初ほど入らない（C036）。最初とあとのどちらが勝つかは決まらず、残り方は配線で大きく違う。
 
-細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)。
+細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)。
 
 ## 前に試されたこと
 
@@ -28,10 +31,10 @@ C08 と C17 はどちらも集団が対象で、否定的な結果だった。1 
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 次に、規則ではなく経験の側を変えて（一生を 2 分から 10 分に、刺激の場所を増やす）、経験の割合が育つかを測るか。
+- 次に、経験を入れ替えるときに生まれたての Spark を足して、新しい Spark があとの経験を引き受け、もとの Spark が最初の跡を持ち続けるかを測るか。
 
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`test_*.py` 照合）
-- 結果: `results/exp1/`、`results/exp2/`
+- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`test_*.py` 照合）
+- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`
