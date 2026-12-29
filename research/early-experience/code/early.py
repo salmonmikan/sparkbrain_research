@@ -105,6 +105,11 @@ def waited(w: Net, seed: int, arms: tuple[str, ...]) -> dict[str, tuple[State, n
     return {a: out[a] for a in arms}
 
 
+def kept_lives(arms: Any) -> list[tuple[str, str]]:
+    """The looks of which every single life is kept: all that the lines of the plan use."""
+    return [(a, "later") for a in arms] + [("young", "end")] * ("young" in arms)
+
+
 def one_field(job: tuple[int, int, int, tuple[str, ...]]) -> Any:
     """One field, waited in every way of ``arms``, each ``repeats`` times through both worlds.
     Kept: what L and R leave different, per repeat, in links and roles."""
@@ -138,6 +143,10 @@ def one_field(job: tuple[int, int, int, tuple[str, ...]]) -> Any:
             mean = [np.mean([v[k] for (_, _, at), v in seen.items() if at == look], 0)
                     for k in range(len(PARTS))]  # fmt: skip
             got[arm, look] = {"d": d, "spread": [float(m.var()) for m in mean], "start": start}
+            if (arm, look) in kept_lives((arm,)):
+                got[arm, look]["lives"] = np.array(
+                    [[np.concatenate([seen[r, x, look][0], *seen[r, x, look][2:]])
+                      for x in WORLDS] for r in range(repeats)], dtype=np.float16)  # fmt: skip
     return topology, seed, got
 
 
@@ -152,6 +161,17 @@ def grams(fields: list[Any], arm: str, look: str) -> np.ndarray:
         d = np.concatenate([f[arm, look]["d"][k] for f in fields])
         out.append(d @ d.T / d.shape[1])
     return np.array(out)
+
+
+def grams_of_lives(w: Net, lives: np.ndarray) -> np.ndarray:
+    """``grams`` again from single lives (repeats x worlds x link weights and roles)."""
+    links, own = len(w.in_idx), owner(w)
+    v = lives.reshape(-1, len(WORLDS), lives.shape[-1]).astype(float)
+    into = np.stack([[np.bincount(own, x[:links], w.n) for x in pair] for pair in v])
+    share = v[..., :links] / np.maximum(into, 1e-9)[..., own]
+    roles_ = np.moveaxis(v[..., links:].reshape(*v.shape[:2], N, -1), 2, 0)
+    d = [x[:, 0] - x[:, 1] for x in (v[..., :links], share, *roles_)]
+    return np.array([x @ x.T / x.shape[1] for x in d])
 
 
 def mark(gram: np.ndarray, repeats: int, own: bool = True) -> np.ndarray:
@@ -250,7 +270,7 @@ def lines(m: dict[str, float]) -> dict[str, bool]:
 def experiment(tops: list[int], seeds: list[int], repeats: int, arms: tuple[str, ...],
                workers: int) -> dict[str, Any]:  # fmt: skip
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "repeats": repeats, "arms": list(arms),
-                           "gram": {}, "spread": {}, "start": {}}  # fmt: skip
+                           "gram": {}, "spread": {}, "start": {}, "lives": {}}  # fmt: skip
     here: dict[int, dict[int, Any]] = {t: {} for t in tops}
     with Pool(workers) as pool:
         jobs = [(t, s, repeats, arms) for t in tops for s in seeds]
@@ -265,6 +285,8 @@ def experiment(tops: list[int], seeds: list[int], repeats: int, arms: tuple[str,
                     raw["gram"][t, arm, look] = grams(fields, arm, look)
                     raw["spread"][t, arm, look] = np.mean(
                         [f[arm, look]["spread"] for f in fields], 0)  # fmt: skip
+            for arm, look in kept_lives(arms):
+                raw["lives"][t, arm, look] = np.array([f[arm, look]["lives"] for f in fields])
             here[t] = dict.fromkeys(seeds)  # its fields can be dropped
             print(t, "done", flush=True)
     return raw
@@ -275,6 +297,21 @@ def save(path: Path, raw: dict[str, Any]) -> None:
             for kind in ("gram", "spread", "start") for k, v in raw[kind].items()}  # fmt: skip
     plain = {k: raw[k] for k in ("wirings", "seeds", "repeats", "arms")}
     np.savez_compressed(path, plain=json.dumps(plain), **flat)
+    lives = {"|".join(map(str, k)): v for k, v in raw["lives"].items()}
+    np.savez_compressed(path.with_name("lives.npz"), **lives)
+
+
+def lives_differ(path: Path, raw: dict[str, Any]) -> float:
+    """How far the marks counted from single lives (kept in half precision) are from those of
+    the raw file, as a share of the young field's mark: the largest over wirings and arms."""
+    z, worst = np.load(path.with_name("lives.npz")), 0.0
+    for name in z.files:
+        t, arm, look = name.split("|")
+        again = mark(grams_of_lives(net(int(t)), z[name]), raw["repeats"])
+        first = mark(raw["gram"][int(t), arm, look], raw["repeats"])
+        unit = np.abs(mark(raw["gram"][int(t), "young", "later"], raw["repeats"]))
+        worst = max(worst, float((np.abs(again - first) / unit)[1]))
+    return worst
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -301,7 +338,9 @@ def main() -> None:
     args = ap.parse_args()
     path = args.out / "raw.npz"
     if args.check:
-        _, m = numbers(load(path))
+        raw = load(path)
+        _, m = numbers(raw)
+        print("links, from single lives: off by at most", round(lives_differ(path, raw), 5))
         old = json.loads((args.out / "result.json").read_text())["metrics"]
         bad = [k for k in m if not np.isclose(m[k], old[k], atol=1e-6, equal_nan=True)]
         print(f"{len(m)} numbers, {len(bad)} differ", bad[:5])
@@ -314,15 +353,16 @@ def main() -> None:
                                 text=True).stdout.strip()  # fmt: skip
         save(path, experiment(args.wirings, args.seeds, args.repeats, tuple(args.arms),
                               args.workers))  # fmt: skip
-    values, m = numbers(load(path))
+    raw = load(path)
+    values, m = numbers(raw)
     result = {
         "schema": "sparkbrain-result/1", "theme": THEME, "agent": "claude-duet",
         "command": f"python research/{THEME}/code/early.py " + " ".join(sys.argv[1:]),
-        "commit": commit, "seeds": args.seeds, "wirings": args.wirings,
-        "config": {"repeats": args.repeats, "later_minutes": LATER, "parts": PARTS},
+        "commit": commit, "seeds": raw["seeds"], "wirings": raw["wirings"],
+        "config": {"repeats": raw["repeats"], "later_minutes": LATER, "parts": PARTS},
         "date": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d"),
         "seconds": round(time.time() - start), "metrics": m,
-        "per_wiring": values, "raw": [shown(path)],
+        "per_wiring": values, "raw": [shown(path), shown(path.with_name("lives.npz"))],
     }  # fmt: skip
     (args.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
 

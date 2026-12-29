@@ -17,6 +17,7 @@ from early import (  # noqa: E402
     PARTS,
     State,
     grams,
+    grams_of_lives,
     level,
     load,
     mark,
@@ -36,7 +37,8 @@ def made_up(arms: dict[str, float], common: float = 0.0, noise: float = 1.0) -> 
     """Every field has a mark of this size; ``common`` is the part all fields share."""
     rng = np.random.default_rng(3)
     raw: dict[str, Any] = {"wirings": [1, 2, 3, 4], "seeds": SEEDS, "repeats": REPEATS,
-                           "arms": list(arms), "gram": {}, "spread": {}, "start": {}}  # fmt: skip
+                           "arms": list(arms), "gram": {}, "spread": {}, "start": {},
+                           "lives": {}}  # fmt: skip
     for t in raw["wirings"]:
         for arm, size in arms.items():
             for look in LOOKS:
@@ -123,3 +125,12 @@ def test_one_field_is_the_same_twice() -> None:
         x, y = a["young", look]["d"], b["young", look]["d"]
         assert all(np.array_equal(p, q) for p, q in zip(x, y, strict=True))
         assert np.abs(x[0]).max() > 0
+
+
+def test_single_lives_give_the_same_marks() -> None:
+    field = one_field((41, 1, 1, ("young",)))[2]
+    for look in LOOKS:
+        kept = field["young", look]["lives"]
+        assert kept.shape[:2] == (1, 2)
+        again, first = grams_of_lives(net(41), kept), grams([field], "young", look)
+        assert again == pytest.approx(first, rel=0.02)
