@@ -17,23 +17,31 @@ Commands (type while it runs):
     w                firing per unit over the last 200 ms, as a 16 x 8 map
     pause / go       pause / resume
     learn on|off|input   switch the learning gate (with --learn; "input" not with use)
-    idle 0.03        with --learn use: how much of the learning is left while no input
-                     arrives (1 = the same as during input, 0.03 = weak but not stopped)
-    forget 0.25      with --learn use: speed of forgetting (1 = default, 0.25 = 4 times
-                     slower, 0 = never)
+    idle 0.01        with --learn use: how much of the learning is left while no input
+                     arrives (1 = the same as during input, 0.01 = weak but not stopped)
+    forget 0.5       with --learn use: speed of forgetting (1 = time constant 5 s, 0.5 =
+                     half as fast, 0 = never)
     count all|input  with --learn use: which use makes a connection last: all of it, or
-                     only that while input arrives (goes with --idle 0.01 --forget 0.25)
+                     only that while input arrives
     refill 4         with --learn use: a unit firing less than 4 times a second gets the
-                     inputs it has left strengthened together (0 = off, the default; goes
-                     with --count input --idle 0.01 --forget 0.5)
+                     inputs it has left strengthened together (0 = off)
     birth surprise|off   with --birth: a touch that no Spark announced makes a new Spark
                      that joins what was touched just before to it (goes with --learn use
-                     --forget 0.25); off = no new ones, those there live on
+                     --forget 0.25); off = no new ones, those there live on. Switching it
+                     leaves the learning settings as they are
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay; with --learn use also
                      PATH.settings.json, the settings and when they were switched, and with
                      --birth PATH.birth.json, the same for births
     q                stop
+
+--learn use alone starts with the four settings that were tested together:
+    --idle 0.01 --forget 0.5 --count input --refill 4
+Each one given replaces only itself. The settings --learn use had until 2026-12-29 are
+    --idle 0.03 --forget 1 --count all --refill 0
+and they are still what it starts with together with --birth surprise, because births were
+only tested that way (with --forget 0.25). With --load the settings in the snapshot stay,
+except those given.
 """
 
 from __future__ import annotations
@@ -51,7 +59,7 @@ from .birth import SurpriseBirth, pair
 from .live import FieldPhysics, LiveField, Mechanism, poke, stroke
 from .loop import LiveLoop
 from .plasticity import CoFiringPlasticity
-from .use import UsePlasticity, UseRule
+from .use import RECOMMENDED, UsePlasticity, UseRule
 from .view import ViewServer
 
 SHADES = " .:-=+*#%@"
@@ -101,22 +109,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--speed", type=float, default=1.0, help="field ms per wall ms; 0 = max")
     ap.add_argument("--learn", choices=("none", "on", "off", "input", "use"), default="none")
-    ap.add_argument("--idle", type=float, help="with --learn use; 0 to 1, default 0.03")
+    ap.add_argument("--idle", type=float, help="with --learn use; 0 to 1, default 0.01")
     ap.add_argument(
         "--forget",
         type=float,
-        help="with --learn use; speed of forgetting, default 1, 0.25 = 4 times slower",
+        help="with --learn use; speed of forgetting, default 0.5, 1 = twice as fast",
     )
     ap.add_argument(
         "--count",
         choices=("all", "input"),
-        help="with --learn use; which use makes a connection last, default all",
+        help="with --learn use; which use makes a connection last, default input",
     )
     ap.add_argument(
         "--refill",
         type=float,
         help="with --learn use; units firing less often than this per second get their "
-        "remaining inputs strengthened, default 0 = off, tested with 4",
+        "remaining inputs strengthened, default 4, 0 = off",
     )
     ap.add_argument(
         "--birth",
@@ -144,7 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.learn == "use":
         names = ("idle", "forget", "count", "refill")
         given = {k: v for k in names if (v := getattr(args, k)) is not None}
-        use = UsePlasticity(UseRule(**given))
+        start = UseRule() if args.birth == "surprise" else RECOMMENDED
+        use = UsePlasticity(replace(start, **given))
     mechs: list[Mechanism] = []
     if use is not None:
         mechs = [use]
@@ -185,6 +194,11 @@ def main(argv: list[str] | None = None) -> int:
             ap.error(f"the page cannot open at {args.view_host}:{args.view_port}: {err}")
         view.start()
         print("page:", view.url)
+    if args.learn == "use" and use is not None:
+        r = use.rule
+        print(
+            f"learning: idle {r.idle:g}, forget {r.forget:g}, count {r.count}, refill {r.refill:g}"
+        )
     loop.start()
     done = threading.Event()
 
