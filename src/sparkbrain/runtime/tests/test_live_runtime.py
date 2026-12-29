@@ -233,6 +233,44 @@ def test_loop_keeps_running_and_takes_input_from_other_threads() -> None:
     assert again.field.state_dict() == snap["field"]
 
 
+def test_a_snapshot_holds_the_inputs_given_just_before_it() -> None:
+    """An input waits for the next step. A snapshot taken before that step used to lack it."""
+    loop = LiveLoop(LiveField(noise_seed=11), speed=None)
+    loop.start()
+    try:
+        _wait(lambda: loop.status().t_ms >= 50)
+        loop.pause()  # no step comes, so the inputs are surely still waiting
+        loop.inject(stroke("forward"), "f")
+        loop.inject(poke([7, 8]), "p")
+        assert loop.status().inputs_waiting == 2
+        snap = loop.snapshot()
+        assert loop.status().inputs_waiting == 0
+        assert loop.status().inputs_applied == 2
+        t_saved = loop.status().t_ms
+        loop.resume()
+        _wait(lambda: loop.status().t_ms >= t_saved + 100)
+        loop.pause()
+        on = loop.snapshot()
+    finally:
+        loop.stop()
+    assert loop.error is None
+    assert [(a["t_ms"], a["label"]) for a in snap["input_log"]] == [(t_saved, "f"), (t_saved, "p")]
+    again = LiveField.from_state_dict(json.loads(json.dumps(snap)))  # goes on as the loop did
+    again.run(on["t_ms"] - t_saved)
+    assert again.state_dict() == on
+
+
+def test_a_refused_input_stops_the_loop_also_when_a_snapshot_finds_it() -> None:
+    loop = LiveLoop(LiveField(noise_seed=11), speed=None)
+    loop.start()
+    loop.pause()
+    loop.inject(poke([999]), "no such place")
+    snap = loop.snapshot()
+    assert snap["input_log"] == []
+    loop.stop()
+    assert isinstance(loop.error, ValueError) and "error" in loop.status().reason
+
+
 def test_pause_and_status_get_in_at_full_speed() -> None:
     """The loop used to take the lock back at once: pause() could wait for seconds, and one
     more chunk could run after it had returned."""
