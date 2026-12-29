@@ -177,7 +177,7 @@
   "back_new_lot320": 5.0208
  },
  "created": "2026-12-29T18:33:08+09:00",
- "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/inh4/topology432 --topology 432 --seeds 1600 1624",
+ "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/inh4/topology432 --inhibition 4 --topology 432 --seeds 1600 1624",
  "raw": [
   "research/assembly-chain/results/exp8/inh4/topology432/raw.npz"
  ],

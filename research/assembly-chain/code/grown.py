@@ -190,6 +190,7 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     shown = order.exp1.shown
     command = f"python research/assembly-chain/code/grown.py --out {shown(a.out)}"
+    command += f" --inhibition {a.inhibition:g}"
     g = GROWTH["grow"]
     config: dict[str, Any] = {"kinds": KINDS, "cycles": CYCLES, "level": LEVEL}
     config |= {"inhibition": a.inhibition, "window_ms": WIDE.window_ms}

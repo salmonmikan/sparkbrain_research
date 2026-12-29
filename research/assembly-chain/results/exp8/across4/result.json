@@ -248,7 +248,7 @@
   "sign_p_longer_lot": 0.0312
  },
  "created": "2026-12-29T18:52:50+09:00",
- "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/across4 --across research/assembly-chain/results/exp8/inh4",
+ "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/across4 --inhibition 4 --across research/assembly-chain/results/exp8/inh4",
  "raw": [
   "research/assembly-chain/results/exp8/inh4/topology421/summary.json",
   "research/assembly-chain/results/exp8/inh4/topology422/summary.json",

@@ -82,37 +82,46 @@ def life(args: tuple[int, int, str, np.ndarray]) -> tuple[list[np.ndarray], int,
     return out, int(on.sum()), len(new)
 
 
-def wiring(pool: Any, d: Path, seeds: list[int]) -> dict[str, Any]:
-    s = json.loads((d / "summary.json").read_text())
+def collect(pool: Any, d: Path, seeds: list[int]) -> tuple[np.ndarray, np.ndarray]:
+    """Every life of one wiring, and every moment an Assembly came on after a poke.
+
+    lives: topology, seed, end, onward connections, new connections
+    on: topology, seed, end, cut, branch, Assembly, ms
+    """
+    topology = json.loads((d / "summary.json").read_text())["topology"]
     with np.load(d / "raw.npz") as z:
         owner = z["owner"]
+    todo = [(seed, topology, a, owner) for a, _ in amount.ENDS for seed in seeds]
+    lives, on = [], []
+    got = pool.imap(life, todo, chunksize=1)
+    for (seed, _, a, _), (x, ways, new) in zip(todo, got, strict=True):
+        key = (topology, seed, order.POKES.index(a))
+        lives.append((*key, ways, new))
+        for c, hit in enumerate(x):
+            at = np.argwhere(hit)
+            on.append(np.column_stack([np.tile([*key, c], (len(at), 1)), at]))
+    return np.array(lives, np.int32), np.concatenate(on).astype(np.int16)
+
+
+def wiring(d: Path, lives: np.ndarray, on: np.ndarray) -> dict[str, Any]:
+    s = json.loads((d / "summary.json").read_text())
     who, out = s["place_assembly"], {"topology": s["topology"], "main": s["taught_grow20"][0]}
-    todo = [(seed, s["topology"], a, owner) for a, _ in amount.ENDS for seed in seeds]
-    got = pool.map(life, todo, chunksize=1)
+    lives, on = lives[lives[:, 0] == s["topology"]], on[on[:, 0] == s["topology"]]
+    size = (order.BRANCHES, max(int(on[:, 5].max()), *who.values()) + 1, relay.RUN_MS)
     for c, cut in enumerate(CUTS):
         hit = []
-        for (_, _, a, _), (x, _, _) in zip(todo, got, strict=True):
-            b = order.OTHER[a]
-            hit.append(relay.relayed(x[c], who[a], who["M"], who[b]).mean())
+        for seed, end in lives[:, 1:3]:
+            a = order.POKES[end]
+            x = np.zeros(size, bool)
+            mine = on[(on[:, 1] == seed) & (on[:, 2] == end) & (on[:, 3] == c)]
+            x[mine[:, 4], mine[:, 5], mine[:, 6]] = True
+            hit.append(relay.relayed(x, who[a], who["M"], who[order.OTHER[a]]).mean())
         out[cut] = round(float(np.mean(hit)), 4)
-    out["onward"] = round(float(np.mean([g[1] for g in got])), 1)
-    out["new"] = round(float(np.mean([g[2] for g in got])), 1)
+    out["onward"], out["new"] = (round(float(lives[:, i].mean()), 1) for i in (3, 4))
     return out
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--root", type=Path, required=True, help="the wirings of the main run")
-    p.add_argument("--seeds", type=int, nargs=2, default=[1600, 1608], help="first, last + 1")
-    p.add_argument("--jobs", type=int, default=4)
-    a = p.parse_args()
-    dirs = sorted(d.parent for d in a.root.glob("topology*/summary.json"))
-    dirs = [d for d in dirs if json.loads((d / "summary.json").read_text())["usable"]]
-    seeds = list(range(*a.seeds))
-    with Pool(a.jobs) as pool:
-        rows = [wiring(pool, d, seeds) for d in dirs]
-
+def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
     def col(k: str) -> np.ndarray:
         return np.array([r[k] for r in rows])
 
@@ -121,14 +130,41 @@ def main() -> None:
     for k in CUTS[1:]:
         summary[f"all_minus_{k}"] = amount.interval(col("all") - col(k), 0.95)
     summary["no_other_minus_no_onward"] = amount.interval(col("no_other") - col("no_onward"), 0.95)
-    summary |= {k: round(float(col(k).mean()), 1) for k in ("onward", "new")}
+    return summary | {k: round(float(col(k).mean()), 1) for k in ("onward", "new")}
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--root", type=Path, required=True, help="the wirings of the main run")
+    p.add_argument("--seeds", type=int, nargs=2, default=[1600, 1608], help="first, last + 1")
+    p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--check", action="store_true", help="recompute the summary from raw.npz")
+    a = p.parse_args()
+    dirs = sorted(d.parent for d in a.root.glob("topology*/summary.json"))
+    dirs = [d for d in dirs if json.loads((d / "summary.json").read_text())["usable"]]
+    if a.check:
+        with np.load(a.out / "raw.npz") as z:
+            rows = [wiring(d, z["lives"], z["on"]) for d in dirs]
+        for name, again in (("wirings", rows), ("summary", summarise(rows))):
+            if json.loads(json.dumps(again)) != json.loads((a.out / f"{name}.json").read_text()):
+                raise SystemExit(f"{a.out}/{name}.json does not match raw.npz")
+        print("wirings.json and summary.json match raw.npz")
+        return
+    seeds = list(range(*a.seeds))
+    with Pool(a.jobs) as pool:
+        got = [collect(pool, d, seeds) for d in dirs]
+    lives, on = (np.concatenate(x) for x in zip(*got, strict=True))
+    rows = [wiring(d, lives, on) for d in dirs]
+    summary = summarise(rows)
     a.out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(a.out / "raw.npz", lives=lives, on=on)
     (a.out / "wirings.json").write_text(json.dumps(rows, indent=1) + "\n")
     shown = order.exp1.shown
     extra = {
         "command": f"python research/assembly-chain/code/grown_cut.py --out {shown(a.out)} "
         f"--root {shown(a.root)} --seeds {a.seeds[0]} {a.seeds[1]}",
-        "raw": [f"{shown(d)}/summary.json" for d in dirs],
+        "raw": [f"{shown(a.out)}/raw.npz"],
         "seeds": seeds,
         "config": {"cycles": 20, "kind": "grow", "inhibition": grown.INHIBITION, "cuts": CUTS},
     }

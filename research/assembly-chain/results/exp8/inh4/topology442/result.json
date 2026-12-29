@@ -10,7 +10,7 @@
   "topology": 442
  },
  "created": "2026-12-29T18:47:20+09:00",
- "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/inh4/topology442 --topology 442 --seeds 1600 1624",
+ "command": "python research/assembly-chain/code/grown.py --out research/assembly-chain/results/exp8/inh4/topology442 --inhibition 4 --topology 442 --seeds 1600 1624",
  "raw": [
   "research/assembly-chain/results/exp8/inh4/topology442/raw.npz"
  ],
