@@ -244,3 +244,80 @@ value = 0.3349
 tolerance = 0.13
 command = "python research/spark-differentiation/code/exp2.py --out {out}"
 result = "research/spark-differentiation/results/exp2/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-29
+statement = "経験を 2 か所 2 分から 8 か所 10 分に増やしても、経験の取り分は増えない（差はほぼ 0）"
+metric = "real_experience_many_10_minus_two_2"
+value = 0.0043
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所の経験を 2 分から 10 分に延ばしても、経験の取り分は増えない（差はほぼ 0）"
+metric = "real_experience_two_10_minus_two_2"
+value = 0.0039
+tolerance = 0.025
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-29
+statement = "10 分経験したあとの経験の取り分は、読み取りの揺れを除いて約 13%"
+metric = "real_experience_two_10"
+value = 0.1266
+tolerance = 0.035
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-29
+statement = "先に 8 分刺激なしで過ごした場に 2 分の経験をさせると、始めから 2 分経験した場より経験の取り分が約 6 ポイント小さい（線は決めていなかった）"
+metric = "real_experience_old_2_minus_two_2"
+value = -0.0585
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所 10 分の場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 4 割多く失う"
+metric = "leans_world_two_10"
+value = 0.3712
+tolerance = 0.18
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに失う答えが約 2 割多い"
+metric = "leans_match_two_10"
+value = 0.1961
+tolerance = 0.14
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-29
+statement = "2 か所 10 分の経験による違いは、入力を 2 分止めたあとも約 7 割残る"
+metric = "kept_two_10"
+value = 0.7237
+tolerance = 0.28
+command = "python research/spark-differentiation/code/exp3.py --out {out}"
+result = "research/spark-differentiation/results/exp3/result.json"
