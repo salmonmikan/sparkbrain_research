@@ -98,3 +98,22 @@ def test_the_deep_poke_is_in_the_places_own_columns() -> None:
             assert {u // w for u in deep[p]} == {0, *DEEP_ROWS} == {u // w for u in middle[p]}
             assert len(set(deep[p])) == len(set(middle[p])) == len(deep[p])  # equal input
         assert middle["left"][w // 16 * 5 :] == middle["right"][w // 16 * 5 :]
+
+
+def test_a_copy_can_get_other_connections_and_the_life_goes_on_untouched() -> None:
+    def start() -> FastLive:
+        live = FastLive(FieldPhysics(), 79, UsePlasticity(UseRule(**ARMS[R])), 4000, 57)
+        live.inject(stroke("forward"))
+        live.run(2000)
+        return live
+
+    live, alone = start(), start()
+    now = live.rel()
+    same, reset = live.twin(), live.twin()
+    same.set_rel(now)
+    reset.set_rel(np.ones(len(now)))
+    assert np.array_equal(reset.rel(), np.ones(len(now))) and not np.array_equal(now, reset.rel())
+    ahead = live.twin().run(1000).tolist()
+    assert same.run(1000).tolist() == ahead != reset.run(1000).tolist()
+    assert np.array_equal(live.rel(), now)
+    assert live.run(1000).tolist() == alone.run(1000).tolist()
