@@ -15,8 +15,10 @@ gone    20 times each, back after 20 min in which nothing at all came: no Spark 
 many20  20 times each, back after 20 min with other stimuli: most of their Sparks are gone, but
         some have been kept by stimuli that are like theirs
 
-Asked as in experiment 5: frozen copies of the life are given the cues, so asking changes
-nothing, and 0.5 = forgotten.
+Asked as in experiment 5: frozen copies of the life are given the cues, and 0.5 = forgotten.
+The other stimuli pause for up to 1.7 s before each asking, so *when* it is asked shifts when
+they come (alike for both forms and all pairs). With ``--free`` they come on their own, and it
+is asked in the first pause after the minute: then asking changes nothing at all.
 """
 
 from __future__ import annotations
@@ -64,7 +66,9 @@ FORMS = ("reuse", "own")
 GROUPS: dict[str, tuple[int, ...]] = {"back": (0, 1, 2), "fresh": (3, 4, 5)}
 
 
-def returned(args: tuple[int, tuple[str, ...], tuple[str, ...], int]) -> list[dict[str, Any]]:
+def returned(
+    args: tuple[int, tuple[str, ...], tuple[str, ...], int], free: bool = False
+) -> list[dict[str, Any]]:
     seed, forms, cases, topology = args
     rows = []
     for name in cases:
@@ -79,20 +83,21 @@ def returned(args: tuple[int, tuple[str, ...], tuple[str, ...], int]) -> list[di
         start = 3000 + sum(waits) + 26 * len(order)
         back = start + case.back * MINUTE
         after = back + sum(pauses) + 26 * 6
-        total = after + int(last * MINUTE)
+        total = after + int(last * MINUTE) + 4000 * free
         for form in forms:
             birth, reuse = ARMS[form]
             life = Reusing(seed, birth, reuse, RULES["slow"], total, topology)
             draws = np.random.default_rng([seed, 19])
 
             def until(end: int, life: Reusing = life, rng: np.random.Generator = draws) -> None:
-                """Other stimuli keep coming; none is under way when ``end`` is reached."""
+                """Other stimuli keep coming; none is under way when this returns."""
                 while life.g.t < end:
                     k = (life.g.t - start) // EPOCH_MS  # noqa: B023
-                    if life.g.t < end - 1700:
+                    if free or life.g.t < end - 1700:
                         fresh, i = rng.random() < SHARE_NEW, int(rng.integers(3))
                         give(life, new[k] if fresh else stay[i], f"new{k}" if fresh else f"s{i}")  # noqa: B023
-                        life.run(min(int(rng.integers(900, 1500)), end - life.g.t))
+                        wait = int(rng.integers(900, 1500))
+                        life.run(wait if free else min(wait, end - life.g.t))
                     else:
                         life.run(end - life.g.t)
 
@@ -118,12 +123,13 @@ def returned(args: tuple[int, tuple[str, ...], tuple[str, ...], int]) -> list[di
             for k, wait in zip(again, pauses, strict=True):
                 give(life, pairs[k], f"p{k}")
                 life.run(wait)
-            assert life.g.t == after
+            assert free or life.g.t == after
+            again_from = life.g.t
             born = [s.label for s in life.sparks[made:]]
             row["born"] = [born.count(f"p{k}") for k in range(6)]
             row["then"] = {g: [] for g in GROUPS}
             for at in case.ask:
-                until(after + int(at * MINUTE))
+                until(again_from + int(at * MINUTE))
                 for g, x in ask().items():
                     row["then"][g].append(x)
             row["max_hz"] = max(seconds(life.rate))
@@ -180,6 +186,7 @@ def main() -> None:
     p.add_argument("--arms", nargs="+", choices=FORMS, default=list(FORMS))
     p.add_argument("--cases", nargs="+", choices=list(CASES), default=list(CASES))
     p.add_argument("--topology", type=int, default=41)
+    p.add_argument("--free", action="store_true", help="asking does not shift the other stimuli")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
     a = p.parse_args()
@@ -196,7 +203,7 @@ def main() -> None:
     rows = []
     with Pool(a.jobs) as pool:
         work = [(x, tuple(a.arms), tuple(a.cases), a.topology) for x in seeds]
-        for got in pool.imap(returned, work):
+        for got in pool.imap(functools.partial(returned, free=a.free), work):
             rows += got
             print(f"seed {got[0]['seed']} done", flush=True)
     with gzip.open(raw_file, "wt") as f:
@@ -213,11 +220,12 @@ def main() -> None:
         "agent": "claude-duet",
         "command": f"python research/surprise-birth/code/exp6.py --out {where} "
         f"--seeds {a.seeds[0]} {a.seeds[1]} --topology {a.topology} "
-        f"--arms {' '.join(a.arms)} --cases {' '.join(a.cases)}",
+        f"--arms {' '.join(a.arms)} --cases {' '.join(a.cases)}{' --free' * a.free}",
         "commit": commit or "unknown",
         "seeds": seeds,
         "config": {
             "arms": a.arms, "rule": "slow", "topology": a.topology, "line": LINE, "tries": TRIES,
+            "free": a.free,
             "cases": {n: vars(CASES[n]) for n in a.cases},
         },
         "metrics": metrics(summary),
