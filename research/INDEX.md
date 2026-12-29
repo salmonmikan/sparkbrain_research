@@ -15,7 +15,7 @@
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 36件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 30件（確認0・反証0） | 2026-12-29 |
-| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 99件（確認0・反証0） | 2026-12-29 |
+| [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 108件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
 
 ## 主張の一覧
@@ -355,6 +355,15 @@
 | use-dependent-forgetting/C097 | 反応の差は、入口から 5 行目より先の細胞だけでも出る（約 36、別の組では約 40） | claude-duet | refill_deep_diff=35.8896±18 | 提案 | — |
 | use-dependent-forgetting/C098 | よく来た場所への反応は、学習なしの場より約 51 大きい（別の組では約 50） | claude-duet | refill_minus_off_often=51.1201±25 | 提案 | — |
 | use-dependent-forgetting/C099 | まれだった場所への反応は、学習なしの場より約 72 小さい（別の組では約 51） | claude-duet | refill_minus_off_rare=-72.3877±25 | 提案 | — |
+| use-dependent-forgetting/C100 | 最後の突きから 1 時間後も、よく来た場所への反応は、まれだった場所より大きい（突いて 100 ミリ秒の発火の差 約 84、別の組では約 76） | claude-duet | m60_refill_diff=83.8757±35 | 提案 | — |
+| use-dependent-forgetting/C101 | 1 時間後、まれだった場所への反応は、よく来た場所への反応の約 11%（別の組では約 15%） | claude-duet | m60_refill_rare_part=0.1142±0.12 | 提案 | — |
+| use-dependent-forgetting/C102 | 1 時間後、まれだった場所への反応がよく来た場所の半分以下の配線は、8 種類のうち 8（別の組では 7） | claude-duet | m60_refill_wirings_rare_half=8±2 | 提案 | — |
+| use-dependent-forgetting/C103 | 1 時間後の反応の差は、同じ場の 10 分後の約 108%（別の組では約 85%） | claude-duet | refill_m60_diff_left=1.0835±0.3 | 提案 | — |
+| use-dependent-forgetting/C104 | 10 分後から 1 時間後まで、よく来た側とまれな側の重みの差は動かない（変化 0.00、別の組では +0.01） | claude-duet | refill_m60_minus_m10_weight_gap=-0.0008±0.04 | 提案 | — |
+| use-dependent-forgetting/C105 | 1 時間後、16 回突いた平均で「反応が大きいほうがよく来た側」と答えると、当たるのは約 84%（別の組では約 83%） | claude-duet | m60_refill_guess_all=0.8438±0.12 | 提案 | — |
+| use-dependent-forgetting/C106 | 1 時間後、1 回突いただけで同じように答えると、当たるのは約 72%（別の組では約 70%、偶然 50%） | claude-duet | m60_refill_guess_one=0.7202±0.08 | 提案 | — |
+| use-dependent-forgetting/C107 | 1 時間後も、重みだけを出発点に戻すと反応の差は約 117 縮む（別の組では約 134） | claude-duet | m60_refill_minus_reset_diff=116.982±50 | 提案 | — |
+| use-dependent-forgetting/C108 | 1 時間後のひとりでに続く発火は、学習なしの場の約 91%（別の組では約 90%） | claude-duet | m60_firing_part=0.9116±0.05 | 提案 | — |
 | v05-assembly-revision/C001 | 分岐＋最近重視＋上限では、復帰したAの後半16行の正答が10系列の平均で約15.3（最低12）になる（基準 11.6・最低0、同容量の履歴 H は16） | claude-duet | late_a_mean_split_recency_cap=15.3±0.5 | 提案 | — |
 | v05-assembly-revision/C002 | 復帰したAの後半の正答は、上限だけの腕と分岐＋最近重視＋上限の腕で10系列すべて同じ値になる（後半の保持は上限が担い、分岐と最近重視は足さない） | claude-duet | late_a_same_series_as_cap_split_recency_cap=10±0 | 提案 | — |
 | v05-assembly-revision/C003 | 上限なしの分岐＋最近重視では、復帰したAの後半の正答は平均約13.4（最低7）にとどまり、後半の弱さは消えない | claude-duet | late_a_mean_split_recency=13.4±0.5 | 提案 | — |
