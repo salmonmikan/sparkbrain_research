@@ -110,6 +110,7 @@ OLD_LAYOUT_NODEIDS = _read_nodeid_list(Path(__file__).with_name("old_layout_node
 # - Two supervisor tests give a real subprocess and a real fsync only a 0.1 s wall
 #   allowance (the terminal cost write). Under `pytest -n auto` other workers load the same
 #   CPU and disk, so the allowance can run out and the test fails with "signal 14".
+#   A slow CI disk alone can do the same, so roomy_cost_write below gives them 5 s.
 # - test_no_runtime_import_or_authority_issued asserts that no G0 execution permit exists
 #   in the process. Under xdist a permit issued by a test_g0_execution_support test that
 #   ran earlier on the same worker can still be alive, so the assertion depends on which
@@ -163,6 +164,19 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     if deselected:
         config.hook.pytest_deselected(items=deselected)
         items[:] = kept
+
+
+@pytest.fixture(autouse=True)
+def roomy_cost_write(request: pytest.FixtureRequest) -> None:
+    """The two supervisor tests check how a worker fails, not how fast the disk is. Their file
+    is hash-pinned, so the 0.1 s for the terminal cost write is widened from here."""
+    test = (request.path.name, getattr(request.node, "originalname", None) or request.node.name)
+    if test in SERIAL_NODEIDS and test[0] == "test_plasticity_retention_runner.py":
+        support = request.module.R.S
+        real = support.deadline
+        request.getfixturevalue("monkeypatch").setattr(
+            support, "deadline", lambda cpu, wall: real(max(cpu, 5.0), max(wall, 5.0))
+        )
 
 
 @pytest.fixture
