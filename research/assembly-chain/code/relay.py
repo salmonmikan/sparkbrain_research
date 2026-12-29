@@ -32,12 +32,12 @@ WAYS = {"L": ("LMR", "RML", "skipLR"), "R": ("RML", "LMR", "skipRL")}
 AGAINST = ("reverse", "shuffled", "skip", "before")
 
 
-def cycles(arm: str, seed: int) -> list[list[tuple[float, int, float]]]:
+def cycles(arm: str, seed: int, pairs: int = order.PAIRS) -> list[list[tuple[float, int, float]]]:
     rng = np.random.default_rng(4_000_000 + seed)
     some = [ORDERS[i] for i in rng.permutation(len(ORDERS))]
-    mixed = rng.permutation([some[k % len(some)] for k in range(order.PAIRS)])
+    mixed = rng.permutation([some[k % len(some)] for k in range(pairs)])
     out = []
-    for k in range(order.PAIRS):
+    for k in range(pairs):
         if arm.startswith("skip"):
             at = {arm[4]: 0, arm[5]: 2 * GAP_MS, "M": LATE_MS}
         else:
