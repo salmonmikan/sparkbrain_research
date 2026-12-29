@@ -1,1 +1,116 @@
-# 番号つきの主張。書き方は research/_template/claims.toml
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# 計画と判定の線は本番の前に固定した（notes/exp1_plan_20261229.md）。
+# 本番は配線 600–656 の 57 通り（使えたのは 32）、seed 1700–1723、おさえる力 2。
+# C001–C009 は保存した配線ごとの summary.json をまとめるだけで、場は動かし直さない。
+# C010 は事後の確認で、場を動かし直す。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-29
+statement = "入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均）"
+metric = "taught_held"
+value = 47.1315
+tolerance = 10
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-29
+statement = "つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24）"
+metric = "passes_held"
+value = 28
+tolerance = 3
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-29
+statement = "教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28"
+metric = "passes_alive"
+value = 28
+tolerance = 3
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-29
+statement = "教えた順の連なりは、逆の順を教えた場より 1 分に約 42 回多い（97.5% 区間 [33, 52]）"
+metric = "over_reverse_held"
+value = 42.2936
+tolerance = 9.5
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-29
+statement = "教えた順の連なりは、ばらばらの順を教えた場より 1 分に約 35 回多い（97.5% 区間 [26, 44]）"
+metric = "over_shuffled_held"
+value = 34.8464
+tolerance = 9.5
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-29
+statement = "教えた順の連なりは、何も教えない場より 1 分に約 44 回多い（97.5% 区間 [34, 54]）"
+metric = "over_none_held"
+value = 43.8229
+tolerance = 10
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-29
+statement = "教えた場をそのまま動かし続けたとき、逆の順を教えた場より 1 分に約 42 回多い（97.5% 区間 [32, 52]）"
+metric = "over_reverse_alive"
+value = 42.4069
+tolerance = 10
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-29
+statement = "3 か所を通る連なり全体のうち、教えた順は 55%（6 通りあるので偶然は約 17%）"
+metric = "share_held"
+value = 0.5535
+tolerance = 0.075
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最後の 30 秒（入力を止めてから約 100〜130 秒後）でも、教えた順は 1 分に約 47 回で、減っていない"
+metric = "taught_q4_held"
+value = 47.169
+tolerance = 10
+command = "python research/spontaneous-recall/code/recall.py --out {out} --across research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-29
+statement = "場の小さな雑音も止めると、30 秒後まで発火が続く場は 1024 のうち 0（事後の確認）"
+metric = "still_firing"
+value = 0
+tolerance = 10
+command = "python research/spontaneous-recall/code/no_noise.py --out {out} --root research/spontaneous-recall/results/exp1/main"
+result = "research/spontaneous-recall/results/exp1/no_noise/result.json"

@@ -1,0 +1,43 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "1332ecf",
+ "metrics": {
+  "wirings": 32,
+  "lives": 1024,
+  "still_firing": 0,
+  "runs": 55,
+  "last_ms_median": 0.0,
+  "last_ms_max": 3248,
+  "last_ms_LMR": 0.0,
+  "last_ms_RML": 0.0,
+  "last_ms_shuffled": 0.0,
+  "last_ms_none": 0.0
+ },
+ "created": "2026-12-29T22:44:21+09:00",
+ "command": "python research/spontaneous-recall/code/no_noise.py --out research/spontaneous-recall/results/exp1/no_noise --root research/spontaneous-recall/results/exp1/main --seeds 1700 1708",
+ "seeds": [
+  1700,
+  1701,
+  1702,
+  1703,
+  1704,
+  1705,
+  1706,
+  1707
+ ],
+ "config": {
+  "quiet_ms": 30000,
+  "settle_ms": 10000,
+  "arms": [
+   "LMR",
+   "RML",
+   "shuffled",
+   "none"
+  ]
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp1/no_noise/raw.npz"
+ ]
+}

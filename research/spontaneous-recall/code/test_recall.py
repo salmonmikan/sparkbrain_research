@@ -52,3 +52,21 @@ def test_runs():
     assert count([10, 200], [50, 240], [90, 280]) == 2
     assert count([10], [20, 60], [130]) == 1  # any onset of the middle will do
     assert count([], [50], [90]) == 0
+
+
+def test_no_noise_reads_the_same_field():
+    """With the noise left on, no_noise.held gives the onsets recall.life writes down."""
+    import no_noise
+
+    owner = np.repeat(np.arange(8), 16)
+    who = [1, 3, 5]
+    rows, _ = recall.life((3, "LMR", TOP, owner, PHYSICS, who, 2000, "grow"))
+    f = no_noise.held(3, "LMR", TOP, PHYSICS)
+    f.run(recall.SETTLE_MS)
+    t, u = f.run(2000)
+    raster = recall.asm.ms_raster(t - recall.SETTLE_MS, u, 2000, f.n)
+    ms, a = recall.asm.onsets(raster, [np.flatnonzero(owner == j) for j in who])
+    first = rows[rows[:, 0] == 0]
+    assert np.array_equal(first[:, 1], a) and np.array_equal(first[:, 2], ms)
+    f.use_noise((np.zeros(f.total_ms + 1, np.int32), np.zeros(1, np.int32), np.zeros(1)))
+    assert len(f.run(5000)[0]) < len(t)

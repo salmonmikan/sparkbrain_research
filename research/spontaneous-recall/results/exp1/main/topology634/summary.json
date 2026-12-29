@@ -1,0 +1,276 @@
+{
+ "topology": 634,
+ "usable": true,
+ "assemblies": 11,
+ "inhibition": 2.0,
+ "taught_held": [
+  42.3438,
+  32.937,
+  52.2521
+ ],
+ "reverse_held": [
+  4.1875,
+  1.7182,
+  6.9896
+ ],
+ "shuffled_held": [
+  22.8854,
+  17.301,
+  29.7508
+ ],
+ "none_held": [
+  1.1146,
+  0.9167,
+  1.3125
+ ],
+ "over_reverse_held": [
+  38.1562,
+  27.1346,
+  49.8872
+ ],
+ "over_shuffled_held": [
+  19.4583,
+  10.031,
+  30.3771
+ ],
+ "over_none_held": [
+  41.2292,
+  31.8328,
+  51.1565
+ ],
+ "over_chance_held": [
+  40.0458,
+  30.6276,
+  50.0799
+ ],
+ "taught_LMR_held": [
+  36.6042,
+  34.2078,
+  39.3125
+ ],
+ "through_LMR_held": [
+  0.5097,
+  0.4733,
+  0.5498
+ ],
+ "taught_RML_held": [
+  48.0833,
+  29.0609,
+  68.2297
+ ],
+ "through_RML_held": [
+  0.4037,
+  0.2305,
+  0.6094
+ ],
+ "taught_q1_held": 45.375,
+ "taught_q2_held": 41.25,
+ "taught_q3_held": 40.833,
+ "taught_q4_held": 41.875,
+ "share_LMR_in_LMR_held": [
+  0.598,
+  0.5526,
+  0.6447
+ ],
+ "share_RML_in_LMR_held": [
+  0.0034,
+  0.0014,
+  0.0055
+ ],
+ "on_LMR_held": [
+  71.81,
+  80.02,
+  84.21
+ ],
+ "share_LMR_in_RML_held": [
+  0.0697,
+  0.028,
+  0.1138
+ ],
+ "share_RML_in_RML_held": [
+  0.4105,
+  0.2407,
+  0.6052
+ ],
+ "on_RML_held": [
+  144.0,
+  128.96,
+  119.1
+ ],
+ "share_LMR_in_shuffled_held": [
+  0.3177,
+  0.1985,
+  0.4616
+ ],
+ "share_RML_in_shuffled_held": [
+  0.1735,
+  0.0385,
+  0.2877
+ ],
+ "on_shuffled_held": [
+  88.29,
+  88.0,
+  91.35
+ ],
+ "share_LMR_in_none_held": [
+  0.047,
+  0.0154,
+  0.0822
+ ],
+ "share_RML_in_none_held": [
+  0.6711,
+  0.609,
+  0.7436
+ ],
+ "on_none_held": [
+  30.77,
+  48.44,
+  58.06
+ ],
+ "rate_hz_held": [
+  5.076,
+  5.135,
+  5.093,
+  5.209
+ ],
+ "runaway_held": 0,
+ "passes_held": true,
+ "taught_alive": [
+  37.8021,
+  28.8224,
+  47.4076
+ ],
+ "reverse_alive": [
+  4.0625,
+  1.5622,
+  6.9172
+ ],
+ "shuffled_alive": [
+  20.3021,
+  15.1456,
+  26.3654
+ ],
+ "none_alive": [
+  0.0104,
+  0.0,
+  0.0312
+ ],
+ "over_reverse_alive": [
+  33.7396,
+  23.1036,
+  45.2302
+ ],
+ "over_shuffled_alive": [
+  17.5,
+  8.1661,
+  28.1401
+ ],
+ "over_none_alive": [
+  37.7917,
+  28.8122,
+  47.3865
+ ],
+ "over_chance_alive": [
+  35.7563,
+  26.7389,
+  45.4738
+ ],
+ "taught_LMR_alive": [
+  32.6042,
+  29.4375,
+  35.8964
+ ],
+ "through_LMR_alive": [
+  0.4618,
+  0.4182,
+  0.51
+ ],
+ "taught_RML_alive": [
+  43.0,
+  25.1448,
+  61.8349
+ ],
+ "through_RML_alive": [
+  0.3894,
+  0.2134,
+  0.5983
+ ],
+ "taught_q1_alive": 34.542,
+ "taught_q2_alive": 40.125,
+ "taught_q3_alive": 38.333,
+ "taught_q4_alive": 38.125,
+ "share_LMR_in_LMR_alive": [
+  0.5387,
+  0.4806,
+  0.5986
+ ],
+ "share_RML_in_LMR_alive": [
+  0.0055,
+  0.0024,
+  0.0089
+ ],
+ "on_LMR_alive": [
+  70.6,
+  76.54,
+  87.4
+ ],
+ "share_LMR_in_RML_alive": [
+  0.0732,
+  0.0265,
+  0.1235
+ ],
+ "share_RML_in_RML_alive": [
+  0.404,
+  0.2288,
+  0.5995
+ ],
+ "on_RML_alive": [
+  141.73,
+  121.33,
+  110.42
+ ],
+ "share_LMR_in_shuffled_alive": [
+  0.3136,
+  0.198,
+  0.4508
+ ],
+ "share_RML_in_shuffled_alive": [
+  0.1785,
+  0.038,
+  0.3075
+ ],
+ "on_shuffled_alive": [
+  85.69,
+  87.12,
+  90.06
+ ],
+ "share_LMR_in_none_alive": [
+  1.0,
+  0.0,
+  1.0
+ ],
+ "share_RML_in_none_alive": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "on_none_alive": [
+  5.04,
+  2.35,
+  3.31
+ ],
+ "rate_hz_alive": [
+  4.868,
+  4.822,
+  4.847,
+  1.678
+ ],
+ "runaway_alive": 0,
+ "passes_alive": true,
+ "new_links": [
+  909.8,
+  918.7,
+  912.8,
+  0.0
+ ]
+}

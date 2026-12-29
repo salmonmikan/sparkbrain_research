@@ -1,0 +1,167 @@
+{
+ "run": 16,
+ "usable": 16,
+ "wirings": 16,
+ "taught_held": [
+  7.1484,
+  1.6931,
+  12.6038
+ ],
+ "reverse_held": [
+  0.263,
+  0.0728,
+  0.4533
+ ],
+ "shuffled_held": [
+  0.7461,
+  0.2145,
+  1.2777
+ ],
+ "none_held": [
+  4.623,
+  1.688,
+  7.5581
+ ],
+ "over_reverse_held": [
+  6.8854,
+  1.384,
+  12.3869
+ ],
+ "over_shuffled_held": [
+  6.4023,
+  1.0712,
+  11.7335
+ ],
+ "over_none_held": [
+  2.5254,
+  -4.2695,
+  9.3203
+ ],
+ "over_chance_held": [
+  6.6126,
+  1.0897,
+  12.1355
+ ],
+ "chance_held": [
+  0.5358,
+  0.1342,
+  0.9374
+ ],
+ "median_held": 3.49,
+ "through_held": [
+  0.1399,
+  0.0196,
+  0.2603
+ ],
+ "share_held": [
+  0.4532,
+  0.3165,
+  0.5899
+ ],
+ "share_reverse_held": [
+  0.0589,
+  0.012,
+  0.1058
+ ],
+ "share_shuffled_held": [
+  0.2125,
+  0.1107,
+  0.3143
+ ],
+ "share_none_held": [
+  0.2076,
+  0.1418,
+  0.2734
+ ],
+ "taught_q1_held": 7.333,
+ "taught_q2_held": 7.138,
+ "taught_q3_held": 7.021,
+ "taught_q4_held": 7.06,
+ "rate_LMR_held": 5.151,
+ "rate_RML_held": 5.162,
+ "rate_shuffled_held": 5.185,
+ "rate_none_held": 5.186,
+ "runaway_held": 4,
+ "passes_held": 7,
+ "taught_alive": [
+  6.6139,
+  1.0519,
+  12.1759
+ ],
+ "reverse_alive": [
+  0.1947,
+  -0.0041,
+  0.3934
+ ],
+ "shuffled_alive": [
+  0.6614,
+  0.1351,
+  1.1878
+ ],
+ "none_alive": [
+  0.0117,
+  0.0017,
+  0.0217
+ ],
+ "over_reverse_alive": [
+  6.4193,
+  0.8217,
+  12.0168
+ ],
+ "over_shuffled_alive": [
+  5.9525,
+  0.5245,
+  11.3804
+ ],
+ "over_none_alive": [
+  6.6022,
+  1.0372,
+  12.1673
+ ],
+ "over_chance_alive": [
+  6.2414,
+  0.6616,
+  11.8212
+ ],
+ "chance_alive": [
+  0.3725,
+  0.1528,
+  0.5923
+ ],
+ "median_alive": 2.542,
+ "through_alive": [
+  0.1364,
+  0.0124,
+  0.2604
+ ],
+ "share_alive": [
+  0.466,
+  0.3067,
+  0.6252
+ ],
+ "share_reverse_alive": [
+  0.0544,
+  -0.0007,
+  0.1096
+ ],
+ "share_shuffled_alive": [
+  0.1856,
+  0.0977,
+  0.2736
+ ],
+ "share_none_alive": [
+  0.1299,
+  0.041,
+  0.2189
+ ],
+ "taught_q1_alive": 7.049,
+ "taught_q2_alive": 6.768,
+ "taught_q3_alive": 6.383,
+ "taught_q4_alive": 6.203,
+ "rate_LMR_alive": 4.95,
+ "rate_RML_alive": 4.959,
+ "rate_shuffled_alive": 5.027,
+ "rate_none_alive": 1.683,
+ "runaway_alive": 0,
+ "passes_alive": 12
+}
