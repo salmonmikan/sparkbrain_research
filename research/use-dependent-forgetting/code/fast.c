@@ -35,6 +35,8 @@ typedef struct {
     double refill, refill_hz; /* a quiet unit's input total returns to its budget, see rule.py */
     double *rate;             /* leaky firing rate of each unit, 1/s */
     double *fadex;            /* fading of each connection, x this (tests only) */
+    double rival;             /* growth is held back by the connection the other way, rule.py */
+    int *back;                /* the connection the other way, or -1 */
     double *cofire;           /* outside observer's co-firing count (never fades) */
     /* noise: kicks sorted by ms */
     int *nk_ptr, *nk_unit; double *nk_t; int nk_ms; double nk_cur;
@@ -97,6 +99,12 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->eta = rule[0]; s->window = rule[1]; s->cap = rule[2]; s->tau = rule[3]; s->hold = rule[4];
     s->use_tau = rule[5]; s->idle = rule[6]; s->tail = rule[7]; s->idle_use = rule[8]; s->busy_until = -1.0;
     s->refill = rule[9]; s->refill_hz = rule[10];
+    s->rival = rule[11];
+    s->back = malloc(4 * m); for (int e = 0; e < m; e++) s->back[e] = -1;
+    for (int j = 0; j < in_ptr[n]; j++) {
+        int e = in_idx[j], u = src[e];
+        for (int k = in_ptr[u]; k < in_ptr[u + 1]; k++) if (src[in_idx[k]] == dst[e]) s->back[e] = in_idx[k];
+    }
     s->rate = calloc(n, 8); s->fadex = malloc(8 * m); for (int e = 0; e < m; e++) s->fadex[e] = 1.0;
     s->grow = malloc(8 * m); for (int e = 0; e < m; e++) s->grow[e] = 1.0;
     s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
@@ -116,7 +124,7 @@ Sim *sim_clone(const Sim *o) {
     D(pot, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n); D(hcount, 8*n);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
-    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
+    D(back, 4*m); D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
     s->q = malloc(sizeof(Ev) * o->qcap); memcpy(s->q, o->q, sizeof(Ev) * o->qn);
@@ -127,7 +135,7 @@ void sim_free(Sim *s) {
     free(s->pot); free(s->base); free(s->adapt); free(s->refr); free(s->upd); free(s->hcount);
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
     free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->use);
-    free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
+    free(s->back); free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
     free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
 }
@@ -223,10 +231,13 @@ static void learn_use(Sim *s, double t, int u, int busy) {
     for (int j = a; j < b; j++) {
         int e = s->in_idx[j]; double l = s->last[s->src[e]];
         if (!(t - s->window <= l && l < t)) continue;
-        double much = busy ? 1.0 : s->idle * s->grow[e], was = s->w[e];
-        double x = s->w[e] + much * s->eta * s->w0[e], c = s->cap * s->w0[e];
+        double much = busy ? 1.0 : s->idle * s->grow[e], was = s->w[e], part = 1.0;
+        int o = s->back[e];
+        if (s->rival > 0 && o >= 0 && s->use[o] > s->use[e])
+            part = pow((1.0 + s->use[e]) / (1.0 + s->use[o]), s->rival);
+        double x = s->w[e] + much * part * s->eta * s->w0[e], c = s->cap * s->w0[e];
         if (s->w[e] > c) c = s->w[e];
-        s->w[e] = x < c ? x : c; s->use[e] += used; changed = 1;
+        s->w[e] = x < c ? x : c; s->use[e] += used * part; changed = 1;
         s->grown[e] += s->w[e] - was;
     }
     if (!changed) return;
