@@ -16,7 +16,7 @@ import subprocess
 from dataclasses import asdict
 from multiprocessing import Pool
 
-from life import EVERY_MS, ROOT, SETTLE_MS, events, noise_seed, side_edges
+from life import N_POKES, EVERY_MS, ROOT, SETTLE_MS, events, noise_seed, side_edges
 from rule import UsePlasticity, UseRule
 
 from sparkbrain.runtime import FieldPhysics
@@ -46,7 +46,7 @@ def run(job: tuple[str, int, int, str]) -> dict[str, object]:
     arm, wiring, seed, side = job
     before, after = ARMS[arm]
     mech = None if before is None else UsePlasticity(UseRule(**RULES[before]))
-    todo = events(seed, side, 1)
+    todo = events(seed, side, N_POKES)
     total = SETTLE_MS + EVERY_MS * len(todo) + PARTS * 30_000 + 1000
     live = FastLive(FieldPhysics(), noise_seed(seed), mech, total, wiring)
     live.run(SETTLE_MS)

@@ -128,6 +128,8 @@ class FastLive:
         self.receptors = live.receptors
         # learnable connections in the order Wiring and UsePlasticity use
         self.pick = np.array([index[k] for k in sorted(index) if exc[index[k]]])
+        # how many rows from the receptors each of them starts (receptors are row 0)
+        self.rows = np.array([fld.units[conns[i].source_id].y for i in self.pick])
         weight = [e.weight for e in conns]
         self.w0 = np.array(weight)[self.pick]
         self.lib = lib()
@@ -202,6 +204,10 @@ class FastLive:
     def cofired(self) -> np.ndarray:
         """How often each connection's ends fired together so far (counted for every arm)."""
         return self._get()[2]
+
+    def used(self) -> np.ndarray:
+        """Each connection's record of use, as the rule counts it (what makes it hard to forget)."""
+        return self._get()[1]
 
     def probe(self, schedule: Any, ms: int) -> np.ndarray:
         """Spikes per unit of a frozen copy given an input; the life itself is not touched."""
