@@ -596,3 +596,113 @@ value = 0.0042
 tolerance = 0.02
 command = "python research/spark-differentiation/code/exp6.py --out {out}"
 result = "research/spark-differentiation/results/exp6/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年上がそばにいるままでも、つながりを守った年下 8 つを黙らせると、場の答えが約 2.5% 減る（10 分後）"
+metric = "lost_young_kept_after_10"
+value = 0.0247
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守らない年下 8 つを、年上がいるまま黙らせても、場の答えはほとんど減らない（10 分後。実験5・6と同じ結果が新しい配線でも出た）"
+metric = "lost_young_both_after_10"
+value = 0.0017
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年上も黙らせておくと、守った年下 8 つを黙らせたときの答えの減りは約 6.5% になる（10 分後）"
+metric = "lost_young_alone_kept_after_10"
+value = 0.0652
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下がそばにいても、年上は最初の経験のほうで頼られる（かたより約 0.14。10 分後）"
+metric = "turn_elder_kept_after_10"
+value = 0.1414
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下が、あとの経験のほうで頼られているとは言えない（かたより約 −0.02。あとの経験なら負。10 分後）"
+metric = "turn_young_kept_after_10"
+value = -0.0212
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-29
+statement = "年下のつながりを守っても、年上と年下の受け持ちの差は広がらない（10 分後）"
+metric = "split_kept_minus_both_after_10"
+value = -0.022
+tolerance = 0.035
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下がいると、もとの Spark に残る最初の経験の跡が約 0.07 浅くなる（10 分後。最初の 2 分で得た跡が 1。誰も生まれない場では約 0.62）"
+metric = "mark_in_first_old_kept_minus_none_after_10"
+value = -0.0738
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下がいると、もとの Spark の答えが最初に経験した側へかたよる分が約 0.13 減る（10 分後。誰も生まれない場では約 0.84）"
+metric = "bias_first_kept_minus_none_after_10"
+value = -0.1281
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下がいると、もとの Spark の答えがあとに経験した側へ約 0.15 動く（10 分後）"
+metric = "bias_second_kept_minus_none_after_10"
+value = 0.1493
+tolerance = 0.085
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-29
+statement = "守った年下がいると、場が最初の経験のぶんを年上に頼る分が約 0.11 減る（10 分後。誰も生まれない場では約 0.20）"
+metric = "leans_first_elder_kept_minus_none_after_10"
+value = -0.1056
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp7.py --out {out}"
+result = "research/spark-differentiation/results/exp7/result.json"

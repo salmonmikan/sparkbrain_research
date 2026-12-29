@@ -23,6 +23,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from sparkbrain.runtime import FieldPhysics, LiveField  # noqa: E402
+from sparkbrain.v04.topology import Connection  # noqa: E402
 
 SOURCE = Path(__file__).with_name("field.c")
 _lib: Any = None
@@ -67,12 +68,21 @@ def draw_kicks(seed: int, n: int, prob: float, total_ms: int) -> tuple[np.ndarra
 
 class Field:
     def __init__(
-        self, physics: FieldPhysics, noise_seed: int, total_ms: int, topology_seed: int = 41
+        self,
+        physics: FieldPhysics,
+        noise_seed: int,
+        total_ms: int,
+        topology_seed: int = 41,
+        extra: Any = (),
     ) -> None:
+        """``extra``: more connections (source, target, weight, delay in ms), after the others."""
         live = LiveField(physics, noise_seed=noise_seed, topology_seed=topology_seed)
         fld, p, n = live.field, physics, physics.n_units
-        edges = [e for u in range(n) for e in fld.outgoing[u]]
-        out_ptr = np.cumsum([0] + [len(fld.outgoing[u]) for u in range(n)])
+        out: list[list[Any]] = [list(fld.outgoing[u]) for u in range(n)]
+        for s, t, w, delay in extra:
+            out[int(s)].append(Connection(int(s), int(t), float(w), float(delay)))
+        edges = [e for row in out for e in row]
+        out_ptr = np.cumsum([0] + [len(row) for row in out])
         self.n, self.total_ms, self.t = n, total_ms, 0
         self.src = np.array([e.source_id for e in edges])
         self.dst = np.array([e.target_id for e in edges])
