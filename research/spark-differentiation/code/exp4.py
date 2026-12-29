@@ -205,8 +205,9 @@ def lines(m: dict[str, float]) -> dict[str, bool]:
         out[f"P3c_{k}_first_counts_more_than_its_pokes"] = low > 2 / (2 + k)
         out[f"P4_{k}_new_experience_erases"] = m[f"erased_{c}_low"] > 0
         for name, which in (("P5", "first"), ("P6", "second")):
-            out[f"{name}_{k}_field_leans_on_{which}"] = (
-                m[f"leans_world_{which}_{c}_low"] > 0 and m[f"leans_match_{which}_{c}_low"] > 0)  # fmt: skip
+            out[f"{name}_{k}_field_leans_on_{which}"] = all(
+                m[f"leans_{x}_{which}_{c}_low"] > 0 for x in ("world", "match")
+            )
     out["P7_second_mark_is_smaller_than_a_first"] = (
         m["start_mark_in_second_after_2_high"] < 1)  # fmt: skip
     return out

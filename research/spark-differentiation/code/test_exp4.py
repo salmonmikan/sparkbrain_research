@@ -19,7 +19,7 @@ SIGN = {"L": 1.0, "R": -1.0, "Q": 0.0}
 
 
 def made_up(first: float, second: float, luck: float = 0.3) -> dict[str, float]:
-    """Lives in which the first experience leaves ``first`` of the mark and the second ``second``."""
+    """Lives in which the first and the second experience leave this much of the mark."""
     rng = np.random.default_rng(1)
     values = {}
     for t in range(4):
