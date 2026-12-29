@@ -840,3 +840,36 @@ value = 0.0302
 tolerance = 0.018
 command = "python research/assembly-chain/code/two_before.py --out {out} --root research/assembly-chain/results/exp9"
 result = "research/assembly-chain/results/exp9/before/result.json"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2026-12-29
+statement = "生えたつながりを全部取り除くと、続きの分かれ方はほぼ消える（差は 1 ポイント、95% 区間 [−1, 3]、別々の途中、事後の確認）"
+metric = "lead_separate_none"
+value = 0.013
+tolerance = 0.021
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2026-12-29
+statement = "学んだ順で後の場所へ伸びた約 180 本だけ残すと（全体は約 2,710 本）、もう一方の終わりが点く割合は 15 ポイント減る（95% 区間 [11, 19]、29% → 14%、別々の途中、事後の確認）。同じ本数をくじ引きで取った場とは比べていない"
+metric = "other_separate_all_minus_only_taught"
+value = 0.1488
+tolerance = 0.038
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-29
+statement = "そのとき自分の終わりが点く割合も 14 ポイント減る（95% 区間 [10, 17]、42% → 28%、別々の途中、事後の確認）"
+metric = "own_separate_all_minus_only_taught"
+value = 0.137
+tolerance = 0.035
+command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
+result = "research/assembly-chain/results/exp9/cut/result.json"
