@@ -1,0 +1,491 @@
+{
+ "run": 35,
+ "usable": 24,
+ "wirings": 24,
+ "own_separate_grow": [
+  0.3926,
+  0.349,
+  0.4363
+ ],
+ "other_separate_grow": [
+  0.2788,
+  0.2317,
+  0.326
+ ],
+ "rest_separate_grow": [
+  0.1243,
+  0.1049,
+  0.1438
+ ],
+ "lead_separate_grow": [
+  0.1138,
+  0.0671,
+  0.1605
+ ],
+ "lead_A_separate_grow": [
+  0.1176,
+  0.0559,
+  0.1793
+ ],
+ "lead_C_separate_grow": [
+  0.11,
+  0.0505,
+  0.1695
+ ],
+ "gain_separate_grow": [
+  0.2683,
+  0.2225,
+  0.3141
+ ],
+ "only_own_separate_grow": [
+  0.2518,
+  0.21,
+  0.2935
+ ],
+ "only_other_separate_grow": [
+  0.138,
+  0.1007,
+  0.1752
+ ],
+ "chain_own_separate_grow": [
+  0.1536,
+  0.1102,
+  0.1971
+ ],
+ "chain_other_separate_grow": [
+  0.1016,
+  0.0666,
+  0.1365
+ ],
+ "chain_lead_separate_grow": [
+  0.0521,
+  0.0212,
+  0.0829
+ ],
+ "chain_null_separate_grow": [
+  0.0566,
+  0.0435,
+  0.0698
+ ],
+ "passes_separate_grow": 14,
+ "runaway_separate_grow": 0,
+ "new_separate_grow": 2707.0,
+ "own_separate_long": [
+  0.4776,
+  0.4284,
+  0.5268
+ ],
+ "other_separate_long": [
+  0.3407,
+  0.3031,
+  0.3782
+ ],
+ "rest_separate_long": [
+  0.1487,
+  0.1292,
+  0.1681
+ ],
+ "lead_separate_long": [
+  0.1369,
+  0.0776,
+  0.1963
+ ],
+ "lead_A_separate_long": [
+  0.1244,
+  0.0515,
+  0.1972
+ ],
+ "lead_C_separate_long": [
+  0.1495,
+  0.0869,
+  0.2122
+ ],
+ "gain_separate_long": [
+  0.3289,
+  0.2769,
+  0.381
+ ],
+ "only_own_separate_long": [
+  0.2937,
+  0.249,
+  0.3384
+ ],
+ "only_other_separate_long": [
+  0.1567,
+  0.1224,
+  0.1911
+ ],
+ "chain_own_separate_long": [
+  0.2101,
+  0.155,
+  0.2652
+ ],
+ "chain_other_separate_long": [
+  0.1441,
+  0.1063,
+  0.1819
+ ],
+ "chain_lead_separate_long": [
+  0.0659,
+  0.0278,
+  0.1041
+ ],
+ "chain_null_separate_long": [
+  0.0749,
+  0.0594,
+  0.0904
+ ],
+ "passes_separate_long": 13,
+ "runaway_separate_long": 0,
+ "new_separate_long": 2805.3,
+ "own_separate_lot": [
+  0.2311,
+  0.1711,
+  0.2912
+ ],
+ "other_separate_lot": [
+  0.1776,
+  0.1208,
+  0.2343
+ ],
+ "rest_separate_lot": [
+  0.0737,
+  0.0607,
+  0.0867
+ ],
+ "lead_separate_lot": [
+  0.0535,
+  0.0259,
+  0.0812
+ ],
+ "lead_A_separate_lot": [
+  0.0344,
+  -0.0072,
+  0.0759
+ ],
+ "lead_C_separate_lot": [
+  0.0727,
+  0.0194,
+  0.126
+ ],
+ "gain_separate_lot": [
+  0.1574,
+  0.1009,
+  0.2139
+ ],
+ "only_own_separate_lot": [
+  0.1768,
+  0.129,
+  0.2246
+ ],
+ "only_other_separate_lot": [
+  0.1233,
+  0.0763,
+  0.1703
+ ],
+ "chain_own_separate_lot": [
+  0.0375,
+  0.0164,
+  0.0587
+ ],
+ "chain_other_separate_lot": [
+  0.0315,
+  0.011,
+  0.052
+ ],
+ "chain_lead_separate_lot": [
+  0.006,
+  -0.0046,
+  0.0166
+ ],
+ "chain_null_separate_lot": [
+  0.0165,
+  0.0101,
+  0.023
+ ],
+ "passes_separate_lot": 7,
+ "runaway_separate_lot": 0,
+ "new_separate_lot": 2548.5,
+ "own_shared_grow": [
+  0.402,
+  0.3483,
+  0.4557
+ ],
+ "other_shared_grow": [
+  0.2865,
+  0.2371,
+  0.3358
+ ],
+ "rest_shared_grow": [
+  0.1254,
+  0.1072,
+  0.1437
+ ],
+ "lead_shared_grow": [
+  0.1155,
+  0.052,
+  0.179
+ ],
+ "lead_A_shared_grow": [
+  0.1051,
+  0.0374,
+  0.1727
+ ],
+ "lead_C_shared_grow": [
+  0.126,
+  0.0451,
+  0.2068
+ ],
+ "gain_shared_grow": [
+  0.2766,
+  0.2241,
+  0.329
+ ],
+ "only_own_shared_grow": [
+  0.2504,
+  0.1935,
+  0.3072
+ ],
+ "only_other_shared_grow": [
+  0.1349,
+  0.101,
+  0.1688
+ ],
+ "chain_own_shared_grow": [
+  0.0961,
+  0.0616,
+  0.1306
+ ],
+ "chain_other_shared_grow": [
+  0.069,
+  0.041,
+  0.0971
+ ],
+ "chain_lead_shared_grow": [
+  0.0271,
+  0.0049,
+  0.0492
+ ],
+ "chain_null_shared_grow": [
+  0.0324,
+  0.0209,
+  0.044
+ ],
+ "passes_shared_grow": 11,
+ "runaway_shared_grow": 0,
+ "new_shared_grow": 2711.3,
+ "own_shared_long": [
+  0.4783,
+  0.4338,
+  0.5227
+ ],
+ "other_shared_long": [
+  0.3433,
+  0.3076,
+  0.3789
+ ],
+ "rest_shared_long": [
+  0.1518,
+  0.1336,
+  0.17
+ ],
+ "lead_shared_long": [
+  0.135,
+  0.0869,
+  0.1831
+ ],
+ "lead_A_shared_long": [
+  0.1399,
+  0.0782,
+  0.2016
+ ],
+ "lead_C_shared_long": [
+  0.1301,
+  0.0726,
+  0.1875
+ ],
+ "gain_shared_long": [
+  0.3265,
+  0.2819,
+  0.3711
+ ],
+ "only_own_shared_long": [
+  0.2714,
+  0.2261,
+  0.3167
+ ],
+ "only_other_shared_long": [
+  0.1364,
+  0.1046,
+  0.1682
+ ],
+ "chain_own_shared_long": [
+  0.1428,
+  0.1011,
+  0.1844
+ ],
+ "chain_other_shared_long": [
+  0.1039,
+  0.0696,
+  0.1382
+ ],
+ "chain_lead_shared_long": [
+  0.0389,
+  0.0179,
+  0.06
+ ],
+ "chain_null_shared_long": [
+  0.0442,
+  0.0327,
+  0.0556
+ ],
+ "passes_shared_long": 14,
+ "runaway_shared_long": 0,
+ "new_shared_long": 2796.1,
+ "own_shared_lot": [
+  0.2324,
+  0.1776,
+  0.2873
+ ],
+ "other_shared_lot": [
+  0.1746,
+  0.1192,
+  0.2299
+ ],
+ "rest_shared_lot": [
+  0.0746,
+  0.0638,
+  0.0855
+ ],
+ "lead_shared_lot": [
+  0.0578,
+  0.0251,
+  0.0906
+ ],
+ "lead_A_shared_lot": [
+  0.0423,
+  -0.0008,
+  0.0854
+ ],
+ "lead_C_shared_lot": [
+  0.0734,
+  0.0182,
+  0.1285
+ ],
+ "gain_shared_lot": [
+  0.1578,
+  0.105,
+  0.2106
+ ],
+ "only_own_shared_lot": [
+  0.1783,
+  0.1336,
+  0.223
+ ],
+ "only_other_shared_lot": [
+  0.1205,
+  0.0706,
+  0.1704
+ ],
+ "chain_own_shared_lot": [
+  0.0095,
+  0.0027,
+  0.0164
+ ],
+ "chain_other_shared_lot": [
+  0.0074,
+  0.0035,
+  0.0112
+ ],
+ "chain_lead_shared_lot": [
+  0.0022,
+  -0.0026,
+  0.0069
+ ],
+ "chain_null_shared_lot": [
+  0.0053,
+  0.0026,
+  0.0079
+ ],
+ "passes_shared_lot": 4,
+ "runaway_shared_lot": 0,
+ "new_shared_lot": 2537.3,
+ "middle_lead": [
+  -0.0017,
+  -0.0439,
+  0.0404
+ ],
+ "middle_chain": [
+  0.025,
+  -0.0056,
+  0.0556
+ ],
+ "trace_lead": [
+  0.0195,
+  -0.0228,
+  0.0618
+ ],
+ "trace_chain": [
+  0.0119,
+  -0.0021,
+  0.0258
+ ],
+ "trace_separate_lead": [
+  0.0231,
+  -0.0164,
+  0.0627
+ ],
+ "trace_separate_chain": [
+  0.0139,
+  -0.0122,
+  0.04
+ ],
+ "middle_long_lead": [
+  0.0019,
+  -0.0472,
+  0.0511
+ ],
+ "middle_long_chain": [
+  0.027,
+  -0.0096,
+  0.0637
+ ],
+ "where_separate_lead": [
+  0.0603,
+  0.0171,
+  0.1034
+ ],
+ "where_separate_chain": [
+  0.0461,
+  0.016,
+  0.0762
+ ],
+ "where_shared_lead": [
+  0.0577,
+  0.0062,
+  0.1092
+ ],
+ "where_shared_chain": [
+  0.0249,
+  0.004,
+  0.0457
+ ],
+ "verdict": {
+  "general_separate_grow": false,
+  "general_separate_long": false,
+  "general_separate_lot": false,
+  "general_shared_grow": false,
+  "general_shared_long": false,
+  "general_shared_lot": false,
+  "middle": {
+   "more": false,
+   "less": false,
+   "level": true
+  },
+  "trace": {
+   "more": false,
+   "less": false,
+   "level": false
+  }
+ }
+}

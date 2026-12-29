@@ -58,6 +58,7 @@ def main() -> None:
         "command": f"python research/assembly-chain/code/two_before.py --out {shown(a.out)} "
         f"--root {shown(a.root)}",
         "raw": [shown(d / "raw.npz") for d, _ in pairs],
+        "seeds": list(range(*two.SEEDS)),
     }
     order.record(a.out, summary, extra)
     print(json.dumps(summary, indent=1))
