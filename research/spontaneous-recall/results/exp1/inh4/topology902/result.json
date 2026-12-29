@@ -1,0 +1,53 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "1332ecf",
+ "metrics": {
+  "topology": 902,
+  "assemblies": 14,
+  "inhibition": 4.0
+ },
+ "created": "2026-12-29T23:06:32+09:00",
+ "command": "python research/spontaneous-recall/code/recall.py --out research/spontaneous-recall/results/exp1/inh4/topology902 --inhibition 4 --kind grow --topology 902 --seeds 1700 1724 --quiet 120000",
+ "seeds": [
+  1700,
+  1701,
+  1702,
+  1703,
+  1704,
+  1705,
+  1706,
+  1707,
+  1708,
+  1709,
+  1710,
+  1711,
+  1712,
+  1713,
+  1714,
+  1715,
+  1716,
+  1717,
+  1718,
+  1719,
+  1720,
+  1721,
+  1722,
+  1723
+ ],
+ "config": {
+  "inhibition": 4.0,
+  "kind": "grow",
+  "cycles": 20,
+  "quiet_ms": 120000,
+  "settle_ms": 10000,
+  "step_ms": 80,
+  "gap_ms": 40,
+  "level": 0.975,
+  "topology": 902
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp1/inh4/topology902/raw.npz"
+ ]
+}
