@@ -13,7 +13,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 26件（確認0・反証0） | 2026-12-29 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 15件（確認0・反証0） | 2026-12-29 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 23件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 67件（確認0・反証0） | 2026-12-29 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
@@ -160,6 +160,13 @@
 | spark-differentiation/C013 | 同じつながりで生まれた双子の Spark は、抑え合いがなければほとんど分かれない（同じ一生の生まれたての Spark どうしのばらつきの約 8%） | claude-duet | part_twin_twins=0.0784±0.06 | 提案 | — |
 | spark-differentiation/C014 | 双子が互いに抑え合うと分かれる（同じばらつきの約 67%） | claude-duet | part_twin_rivals=0.6732±0.07 | 提案 | — |
 | spark-differentiation/C015 | 生まれたての Spark は、よく刺激される側に多く答えるようになる（左右の答えの差が、左の多い一生で約 2.3 発ぶん左寄り） | claude-duet | newborn_to_frequent_twins=2.2629±0.75 | 提案 | — |
+| spark-differentiation/C016 | 似た Spark どうしを弱く抑え合わせても（−1）、経験の割合は増えない（抑え合いなしとの差が 0 をまたぐ） | claude-duet | real_experience_like_weak_minus_none=-0.0158±0.04 | 提案 | — |
+| spark-differentiation/C017 | 強く抑え合わせると（−3）、経験の割合は抑え合いなしの場より小さくなる | claude-duet | real_experience_like_strong_minus_none=-0.0471±0.045 | 提案 | — |
+| spark-differentiation/C018 | 強く抑え合わせると、その一生だけの巡り合わせの割合が、同じ強さをでたらめな相手に張った場より大きくなる | claude-duet | real_this_life_like_strong_minus_scatter=0.1673±0.07 | 提案 | — |
+| spark-differentiation/C019 | 強く抑え合わせても、経験の取り分は配線の取り分より小さい | claude-duet | experience_minus_wiring_like_strong=-0.1166±0.03 | 提案 | — |
+| spark-differentiation/C020 | 強く抑え合う場は、その一生でたまたま中継になった 8 ユニットを黙らせると、ほかの一生で黙らせたときより答えの約 45% ぶん多く失う（答えそのものは約 6 分の 1 に減っている） | claude-duet | leans_life_like_strong=0.4533±0.18 | 提案 | — |
+| spark-differentiation/C021 | 強く抑え合う場の、つついたときの答えは約 11 発（抑え合いなしは約 66 発） | claude-duet | answer_like_strong=11.1063±4 | 提案 | — |
+| spark-differentiation/C022 | 抑え合いなしの場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 3 割多く失う（線は決めていなかった） | claude-duet | leans_world_none=0.3349±0.13 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
