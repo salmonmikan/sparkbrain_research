@@ -1,0 +1,62 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "surprise-birth",
+ "agent": "claude-duet",
+ "command": "python research/surprise-birth/code/why3.py --out research/surprise-birth/results/exp3_why_a --seeds 3000 3024 --arms reuse own --minutes 60",
+ "commit": "52d44bc7",
+ "seeds": [
+  3000,
+  3001,
+  3002,
+  3003,
+  3004,
+  3005,
+  3006,
+  3007,
+  3008,
+  3009,
+  3010,
+  3011,
+  3012,
+  3013,
+  3014,
+  3015,
+  3016,
+  3017,
+  3018,
+  3019,
+  3020,
+  3021,
+  3022,
+  3023
+ ],
+ "config": {
+  "minutes": 60,
+  "topology": 41,
+  "rule": "slow"
+ },
+ "metrics": {
+  "old__reuse": 0.7916666666666666,
+  "after_own__reuse": 1.3005401234567902,
+  "after_other__reuse": 1.029513888888889,
+  "fires_own__reuse": 0.8020833333333334,
+  "fires_other__reuse": 0.046875,
+  "fires_other_sharing0__reuse": 0.01736111111111111,
+  "fires_other_sharing1__reuse": 0.0405982905982906,
+  "fires_other_sharing2__reuse": 0.04166666666666667,
+  "two_are_enough__reuse": 0.0955223880597015,
+  "old__own": 0.923611111111111,
+  "after_own__own": 1.5293209876543212,
+  "after_other__own": 1.1591435185185184,
+  "fires_own__own": 0.8449074074074074,
+  "fires_other__own": 0.0474537037037037,
+  "fires_other_sharing0__own": 0.006944444444444444,
+  "fires_other_sharing1__own": 0.03418803418803419,
+  "fires_other_sharing2__own": 0.07083333333333333,
+  "two_are_enough__own": 0.19301848049281314
+ },
+ "raw": [
+  "research/surprise-birth/results/exp3_why_a/rows.json"
+ ],
+ "created": "2026-12-29T13:07:28+09:00"
+}
