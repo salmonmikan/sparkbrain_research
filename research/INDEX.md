@@ -212,10 +212,10 @@
 | spark-differentiation/C027 | 2 か所 10 分の場で、経験で中継の仕事が増えた 8 ユニットを黙らせると、別の世界で黙らせたときより答えを約 4 割多く失う | claude-duet | leans_world_two_10=0.3712±0.18 | 提案 | — |
 | spark-differentiation/C028 | 同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに失う答えが約 2 割多い | claude-duet | leans_match_two_10=0.1961±0.14 | 提案 | — |
 | spark-differentiation/C029 | 2 か所 10 分の経験による違いは、入力を 2 分止めたあとも約 7 割残る | claude-duet | kept_two_10=0.7237±0.28 | 提案 | — |
-| spark-differentiation/C030 | 最初の 2 分のあと反対の経験を 10 分しても、いまの違いの約 55% は最初の 2 分で決まる（1 = 最初だけ、0 = あとだけ。刺激の回数で割れば 0.17） | claude-duet | first_decides_after_10=0.5504±0.09 | 提案 | — |
-| spark-differentiation/C031 | 最初が決める割合は、反対の経験が 2 分でも 10 分でも変わらない（差は約 0） | claude-duet | first_decides_10_minus_2=-0.0208±0.09 | 提案 | — |
-| spark-differentiation/C032 | 新しい経験は最初の跡を削る。10 分後、刺激なしで過ごした場に残る跡は、新しい経験をした場に残る跡より大きい（始めの跡を 1 とした差） | claude-duet | erased_after_10=0.2739±0.09 | 提案 | — |
-| spark-differentiation/C033 | 反対の経験を含む 10 分のあとでも、最初の経験で中継が育った 8 ユニットを黙らせると、最初が反対だった場で黙らせたときより答えを約 36% 多く失う | claude-duet | leans_world_first_after_10=0.3607±0.09 | 提案 | — |
+| spark-differentiation/C030 | 最初の 2 分とあとの 10 分を左右 2 通りずつ組み合わせると、同じ側を続けた一生どうしの違いの約 55% は最初の 2 分が決めている（1 = 最初だけ、0 = あとだけ。刺激の回数で割れば 0.17） | claude-duet | first_decides_after_10=0.5504±0.09 | 提案 | — |
+| spark-differentiation/C031 | 最初の 2 分が決める割合は、あとの経験が 2 分でも 10 分でも変わらない（差は約 0） | claude-duet | first_decides_10_minus_2=-0.0208±0.09 | 提案 | — |
+| spark-differentiation/C032 | 最初の跡は、あとの 10 分を刺激なしで過ごした場より、刺激を受けて過ごした場（左と右の平均）で小さい（始めの跡を 1 とした差） | claude-duet | erased_after_10=0.2739±0.09 | 提案 | — |
+| spark-differentiation/C033 | あとの 10 分（左と右の平均）のあとでも、最初の経験で中継が育った 8 ユニットを黙らせると、最初が反対だった場で黙らせたときより答えを約 36% 多く失う | claude-duet | leans_world_first_after_10=0.3607±0.09 | 提案 | — |
 | spark-differentiation/C034 | 同じ 8 ユニットは、似た仕事量で変化の小さい 8 ユニットより、黙らせたときに答えを約 21% 多く失う | claude-duet | leans_match_first_after_10=0.2127±0.1 | 提案 | — |
 | spark-differentiation/C035 | あとの経験で中継が育った 8 ユニットは、似た仕事量の 8 ユニットと、黙らせたときの失い方が変わらない（差は約 0） | claude-duet | leans_match_second_after_10=-0.0009±0.09 | 提案 | — |
 | spark-differentiation/C036 | 二度目の 2 分の経験が残す跡は、始まったばかりの場に 2 分の経験が残す跡の約 4 割 | claude-duet | start_mark_in_second_after_2=0.4136±0.1 | 提案 | — |
