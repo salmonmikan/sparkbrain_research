@@ -323,3 +323,27 @@ def test_only_one_unit_is_kept_by_what_came() -> None:
         assert len(use[one]) == 2
     assert use[True][0] > 0.5 and use[True][1] == 0.0  # the first said all of it
     assert min(use[False]) > 0.5
+
+
+def test_only_one_unit_is_kept_when_a_birth_is_refused() -> None:
+    use = {}
+    for one in (True, False):
+        life = Reusing(5, OWN, Reuse(one=one), RULE, 20_000)
+        life.run(500)
+        rest = (9, 10, 11)
+        for cue in ((1, 2, 3), (4, 5, 6)):
+            life.touch(cue, "cue")
+            life.run(22)
+            life.touch(rest, "rest")
+            life.run(1000)
+        assert len(life.sparks) == 2
+        for spark in life.at.values():  # neither says anything, so what comes is a surprise
+            spark.fired.clear()
+        life.announced = lambda units: np.zeros(len(units), bool)  # type: ignore[method-assign]
+        life.touch((1, 2, 3, 4, 5, 6), "cue")
+        life.run(22)
+        assert not life.touch(rest, "rest")["born"]
+        s = life.g.state()
+        use[one] = [float(s["use"][s["src"] == x.unit].max()) for x in life.sparks]
+    assert use[True][0] > 0.0 and use[True][1] == 0.0  # both are right: the older
+    assert min(use[False]) > 0.0

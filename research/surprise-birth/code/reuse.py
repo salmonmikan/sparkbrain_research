@@ -13,6 +13,7 @@ When the same places are touched in the same order again, it is that Spark's sti
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -56,6 +57,7 @@ class Reusing(Life):
         self.cues: dict[int, Cue] = {}  # slot -> what the Spark there knows of its cue
         self.key: Key = ((), ())
         self.its: Spark | None = None  # the Spark whose stimulus is coming now
+        self.kept = False  # whether this touch has kept a Spark already
         self.fate = np.random.default_rng([seed, 0xC1])
 
     def reap(self) -> None:
@@ -73,6 +75,7 @@ class Reusing(Life):
         before = sorted({u for t, u in self.touched if 8 <= now - t <= 40})
         self.key = (tuple(before), tuple(sorted(units)))
         self.touched += [(now, u) for u in units]
+        self.kept = False
         self.its = next((s for u, s in self.at.items() if self.cues[u].key == self.key), None)
         ev = super().touch(places, label)
         if self.reuse.adopt and self.its is not None:
@@ -83,23 +86,37 @@ class Reusing(Life):
         t = self.g.t
         return {u: t - 2 - a for a, u in self.felt if t - 42 <= a <= t - 10}
 
-    def announced(self, units: np.ndarray) -> np.ndarray:
-        """As in ``Life``, but only one Spark is kept by it."""
-        if not self.reuse.one:
-            return super().announced(units)
+    def right(self, ask: Callable[[], Any]) -> tuple[Any, list[tuple[int, Any]]]:
+        """What ``ask`` returns, and the Sparks it would have kept, with what each was right on."""
         right: list[tuple[int, Any]] = []
         real = self.g.hit
         self.g.hit = lambda unit, its: right.append((unit, its))  # type: ignore[method-assign]
         try:
-            said = super().announced(units)
+            return ask(), right
         finally:
             self.g.hit = real  # type: ignore[method-assign]
+
+    def keep(self, unit: int, places: Any) -> None:
+        if not self.kept:
+            self.g.hit(unit, places)
+            self.kept = True
+
+    def keep_one(self, right: list[tuple[int, Any]]) -> None:
         if self.its is not None:
-            if self.reuse.adopt or any(unit == self.its.unit for unit, _ in right):
-                self.g.hit(self.its.unit, self.its.target)
+            if any(unit == self.its.unit for unit, _ in right):
+                self.keep(self.its.unit, self.its.target)
         elif right:  # the one that said most, with the least that did not come; then the oldest
-            self.g.hit(*max(right, key=self.worth))
-        return said
+            self.keep(*max(right, key=self.worth))
+
+    def announced(self, units: np.ndarray) -> np.ndarray:
+        """As in ``Life``, but only one Spark is kept by it."""
+        if not self.reuse.one:
+            return super().announced(units)
+        said, right = self.right(lambda: super(Reusing, self).announced(units))
+        if self.its is not None and self.reuse.adopt:
+            self.keep(self.its.unit, self.its.target)
+        self.keep_one(right)
+        return np.asarray(said)
 
     def worth(self, x: tuple[int, Any]) -> tuple[int, int, int]:
         spark = self.at[x[0]]
@@ -108,7 +125,12 @@ class Reusing(Life):
     def bear(self, label: str, units: np.ndarray) -> bool:
         if self.reuse.adopt and self.its is not None:
             return False
-        born = super().bear(label, units)
+        if self.reuse.one:
+            # no birth because Sparks for it are there: again only one of them is kept
+            born, right = self.right(lambda: super(Reusing, self).bear(label, units))
+            self.keep_one(right)
+        else:
+            born = super().bear(label, units)
         if born:
             cue = self.cues[self.sparks[-1].unit] = Cue(self.key)
             cue.add(self.leads())
