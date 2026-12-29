@@ -13,7 +13,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 47件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 68件（確認0・反証0） | 2026-12-29 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 64件（確認0・反証0） | 2026-12-29 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 76件（確認0・反証0） | 2026-12-29 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか | claude-duet | まとめ中 | 未検証 | 10件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 48件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 実験中 | 未検証 | 149件（確認0・反証0） | 2026-12-29 |
@@ -310,6 +310,18 @@
 | spark-differentiation/C062 | 守った年下がいると、もとの Spark の答えが最初に経験した側へかたよる分が約 0.13 減る（10 分後。誰も生まれない場では約 0.84） | claude-duet | bias_first_kept_minus_none_after_10=-0.1281±0.07 | 提案 | — |
 | spark-differentiation/C063 | 守った年下がいると、もとの Spark の答えがあとに経験した側へ約 0.15 動く（10 分後） | claude-duet | bias_second_kept_minus_none_after_10=0.1493±0.085 | 提案 | — |
 | spark-differentiation/C064 | 守った年下がいると、場が最初の経験のぶんを年上に頼る分が約 0.11 減る（10 分後。誰も生まれない場では約 0.20） | claude-duet | leans_first_elder_kept_minus_none_after_10=-0.1056±0.045 | 提案 | — |
+| spark-differentiation/C065 | 組の年上と抑え合う年下 8 つを黙らせても、もとの Spark の答えが減るとは言えない（約 1%。10 分後） | claude-duet | lost_young_rival_after_10=0.0108±0.025 | 提案 | — |
+| spark-differentiation/C066 | 組の年下と抑え合う年上は、最初の経験のほうで頼られる（かたより約 0.21。10 分後） | claude-duet | turn_elder_rival_after_10=0.2137±0.07 | 提案 | — |
+| spark-differentiation/C067 | 組の年上と抑え合う年下は、あとの経験のほうに寄る（かたより約 −0.07。あとの経験なら負。10 分後） | claude-duet | turn_young_rival_after_10=-0.0689±0.04 | 提案 | — |
+| spark-differentiation/C068 | もとの Spark の答えは、あとの経験のぶんを、組の年上と抑え合う年下に少し頼る（約 0.03。10 分後） | claude-duet | leans_second_young_rival_after_10=0.0282±0.03 | 提案 | — |
+| spark-differentiation/C069 | 組どうしを抑え合わせると、年上と年下の受け持ちの差が約 0.10 広がる（10 分後。抑え合わない場では約 0.18） | claude-duet | split_rival_minus_kept_after_10=0.0995±0.06 | 提案 | — |
+| spark-differentiation/C070 | 受け持ちの差が、組でない相手と抑え合わせた場より広いとは言えない（10 分後） | claude-duet | split_rival_minus_other_after_10=0.0324±0.045 | 提案 | — |
+| spark-differentiation/C071 | 組どうしを抑え合わせると、双子の性質の違いが約 0.36 大きくなる（10 分後。赤の他人どうしの違いが 1。抑え合わない場では約 0.79） | claude-duet | apart_rival_minus_kept_after_10=0.3579±0.1 | 提案 | — |
+| spark-differentiation/C072 | 双子の性質の違いは、組でない相手と抑え合わせた場より約 0.15 大きい（10 分後） | claude-duet | apart_rival_minus_other_after_10=0.1508±0.08 | 提案 | — |
+| spark-differentiation/C073 | 組どうしを抑え合わせた場では、誰も生まれない場より、もとの Spark に残る最初の経験の跡が減るとは言えない（10 分後） | claude-duet | mark_in_first_old_rival_minus_none_after_10=-0.0224±0.08 | 提案 | — |
+| spark-differentiation/C074 | 組どうしを抑え合わせた場では、誰も生まれない場より、もとの Spark の答えが最初に経験した側へかたよる分が約 0.10 減る（10 分後。誰も生まれない場では約 0.78） | claude-duet | bias_first_rival_minus_none_after_10=-0.0956±0.08 | 提案 | — |
+| spark-differentiation/C075 | 組どうしを抑え合わせた場では、誰も生まれない場より、最初の経験のぶんを年上に頼る分が約 0.05 減る（10 分後。誰も生まれない場では約 0.22） | claude-duet | leans_first_elder_rival_minus_none_after_10=-0.0503±0.03 | 提案 | — |
+| spark-differentiation/C076 | 抑え合わなくても、守った年下はあとの経験のほうに少し寄る（かたより約 −0.05。10 分後。線は決めていなかった。C059 の配線では見えなかった） | claude-duet | turn_young_kept_after_10=-0.0484±0.035 | 提案 | — |
 | spontaneous-recall/C001 | 入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均） | claude-duet | taught_held=47.1315±10 | 提案 | — |
 | spontaneous-recall/C002 | つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24） | claude-duet | passes_held=28±3 | 提案 | — |
 | spontaneous-recall/C003 | 教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28 | claude-duet | passes_alive=28±3 | 提案 | — |

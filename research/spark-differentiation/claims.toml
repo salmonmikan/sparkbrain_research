@@ -706,3 +706,135 @@ value = -0.1056
 tolerance = 0.045
 command = "python research/spark-differentiation/code/exp7.py --out {out}"
 result = "research/spark-differentiation/results/exp7/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組の年上と抑え合う年下 8 つを黙らせても、もとの Spark の答えが減るとは言えない（約 1%。10 分後）"
+metric = "lost_young_rival_after_10"
+value = 0.0108
+tolerance = 0.025
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組の年下と抑え合う年上は、最初の経験のほうで頼られる（かたより約 0.21。10 分後）"
+metric = "turn_elder_rival_after_10"
+value = 0.2137
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組の年上と抑え合う年下は、あとの経験のほうに寄る（かたより約 −0.07。あとの経験なら負。10 分後）"
+metric = "turn_young_rival_after_10"
+value = -0.0689
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-29
+statement = "もとの Spark の答えは、あとの経験のぶんを、組の年上と抑え合う年下に少し頼る（約 0.03。10 分後）"
+metric = "leans_second_young_rival_after_10"
+value = 0.0282
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組どうしを抑え合わせると、年上と年下の受け持ちの差が約 0.10 広がる（10 分後。抑え合わない場では約 0.18）"
+metric = "split_rival_minus_kept_after_10"
+value = 0.0995
+tolerance = 0.06
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-29
+statement = "受け持ちの差が、組でない相手と抑え合わせた場より広いとは言えない（10 分後）"
+metric = "split_rival_minus_other_after_10"
+value = 0.0324
+tolerance = 0.045
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組どうしを抑え合わせると、双子の性質の違いが約 0.36 大きくなる（10 分後。赤の他人どうしの違いが 1。抑え合わない場では約 0.79）"
+metric = "apart_rival_minus_kept_after_10"
+value = 0.3579
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-29
+statement = "双子の性質の違いは、組でない相手と抑え合わせた場より約 0.15 大きい（10 分後）"
+metric = "apart_rival_minus_other_after_10"
+value = 0.1508
+tolerance = 0.08
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組どうしを抑え合わせた場では、誰も生まれない場より、もとの Spark に残る最初の経験の跡が減るとは言えない（10 分後）"
+metric = "mark_in_first_old_rival_minus_none_after_10"
+value = -0.0224
+tolerance = 0.08
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組どうしを抑え合わせた場では、誰も生まれない場より、もとの Spark の答えが最初に経験した側へかたよる分が約 0.10 減る（10 分後。誰も生まれない場では約 0.78）"
+metric = "bias_first_rival_minus_none_after_10"
+value = -0.0956
+tolerance = 0.08
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2026-12-29
+statement = "組どうしを抑え合わせた場では、誰も生まれない場より、最初の経験のぶんを年上に頼る分が約 0.05 減る（10 分後。誰も生まれない場では約 0.22）"
+metric = "leans_first_elder_rival_minus_none_after_10"
+value = -0.0503
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2026-12-29
+statement = "抑え合わなくても、守った年下はあとの経験のほうに少し寄る（かたより約 −0.05。10 分後。線は決めていなかった。C059 の配線では見えなかった）"
+metric = "turn_young_kept_after_10"
+value = -0.0484
+tolerance = 0.035
+command = "python research/spark-differentiation/code/exp8.py --out {out}"
+result = "research/spark-differentiation/results/exp8/result.json"
