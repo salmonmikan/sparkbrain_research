@@ -9,6 +9,7 @@ pokes with some of the new connections taken away. Looked at after the main run.
   no_short   those from each start straight to the end taught after it
   no_middle  those from the middles to the ends
   no_other   as many as no_short takes, drawn by lot from the others
+  only_taught  all but those from a place to one that comes after it in the same taught order
   none       every new one
 
 A place here is the columns that were poked, not an Assembly.
@@ -29,7 +30,7 @@ import numpy as np
 import order
 import two
 
-CUTS = ("all", "no_short", "no_middle", "no_other", "none")
+CUTS = ("all", "no_short", "no_middle", "no_other", "only_taught", "none")
 PHYSICS = order.FieldPhysics(inhibition=two.INHIBITION, width=two.WIDTH)
 WAYS = [(t, p) for t in two.TASKS for p in two.PAIRS]
 
@@ -49,6 +50,9 @@ def kept(new: np.ndarray, cut: str, both: Any, places: dict[str, range], rng: An
         return ~short
     if cut == "no_middle":
         return ~leads(new, {(m, b) for _, m, b in both}, places)
+    if cut == "only_taught":
+        steps = {w for a, m, b in both for w in ((a, m), (m, b), (a, b))}
+        return leads(new, steps, places)
     keep = np.full(len(new), cut != "none")
     if cut == "no_other":
         rest = np.flatnonzero(~short)
@@ -105,6 +109,7 @@ def wiring(s: dict[str, Any], on: np.ndarray, took: np.ndarray) -> dict[str, Any
                     x.append((hit[two.NAMES.index(end)], hit[two.NAMES.index(other)]))
             own, wrong = np.mean(x, 0)
             out |= {f"own_{t}_{cut}": round(float(own), 4)}
+            out |= {f"other_{t}_{cut}": round(float(wrong), 4)}
             out |= {f"lead_{t}_{cut}": round(float(own - wrong), 4)}
             out |= {f"took_{t}_{cut}": round(float(took[ways][..., c].mean()), 1)}
     return out
@@ -119,10 +124,15 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         for cut in CUTS:
             out |= {
                 f"{k}_{t}_{cut}": amount.interval(col(f"{k}_{t}_{cut}"), 0.95)
-                for k in ("own", "lead")
+                for k in ("own", "other", "lead")
             }
             out[f"took_{t}_{cut}"] = round(float(col(f"took_{t}_{cut}").mean()), 1)
-        for a, b in (("no_other", "no_short"), ("no_other", "no_middle"), ("all", "none")):
+        for a, b in (
+            ("no_other", "no_short"),
+            ("no_other", "no_middle"),
+            ("all", "none"),
+            ("only_taught", "all"),
+        ):
             x = col(f"lead_{t}_{a}") - col(f"lead_{t}_{b}")
             out[f"{t}_{a}_minus_{b}"] = amount.interval(x, 0.95)
     return out

@@ -23,5 +23,6 @@ def test_each_cut_takes_the_links_it_names() -> None:
     assert took["all"] == set()
     assert took["no_short"] == {0, 1}
     assert took["no_middle"] == {2}
+    assert took["only_taught"] == {4, 5}
     assert took["none"] == set(range(6))
     assert len(took["no_other"]) == 2 and not took["no_other"] & {0, 1}
