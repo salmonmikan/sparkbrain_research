@@ -334,3 +334,47 @@ value = -0.0972
 tolerance = 0.12
 command = "python research/surprise-birth/code/exp3.py --out {out} --part pairs --seeds 3000 3024"
 result = "research/surprise-birth/results/exp3_pairs_a/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-29
+statement = "使い回す形でも、60 分後の古い組を約 91% 当てられる（もう 1 組の seed では 88%。使い回さない形は 91% と 93%）"
+metric = "old__reuse"
+value = 0.9115
+tolerance = 0.05
+command = "python research/surprise-birth/code/exp4.py --out {out} --seeds 3300 3396"
+result = "research/surprise-birth/results/exp4_a/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分後の古い組で、使い回す形が使い回さない形より 15 ポイント以上当てにくくなることはない（96 seed で差は 0 [−4, +4] ポイント、もう 1 組の seed では −5 [−9, −2] ポイント）。C028 の 13 ポイントは、同じ大きさでは出なかった。数ポイント下がる見込みは残る"
+metric = "old__reuse-own"
+value = -0.0017
+tolerance = 0.07
+command = "python research/surprise-birth/code/exp4.py --out {out} --seeds 3300 3396"
+result = "research/surprise-birth/results/exp4_a/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-29
+statement = "60 分後、続きの場所の反応は、使い回す形のほうが約 1 割弱い（差 −0.16 発火。もう 1 組の seed では −0.19）"
+metric = "answer__reuse-own"
+value = -0.161
+tolerance = 0.07
+command = "python research/surprise-birth/code/exp4.py --out {out} --seeds 3300 3396"
+result = "research/surprise-birth/results/exp4_a/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-29
+statement = "聞くときだけ余分な Spark を止めると、使い回す形の反応の弱さは消え、逆に少し強くなる（差 +0.08 発火。もう 1 組の seed では +0.05）。先に決めた「差が ±0.10 の中に収まる」の線には、1 組目が届かない（上端 +0.13）"
+metric = "alone_answer__reuse-own"
+value = 0.081
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp4.py --out {out} --seeds 3300 3396"
+result = "research/surprise-birth/results/exp4_a/result.json"

@@ -1,0 +1,180 @@
+{
+ "a": {
+  "back_by_mishearing": {
+   "never": {
+    "times": 47,
+    "plain": 0.8333333333333331,
+    "doubt": 0.8156028368794327,
+    "told": 0.8581560283687943
+   },
+   "once_or_twice": {
+    "times": 9,
+    "plain": 0.5925925925925926,
+    "doubt": 0.8888888888888888,
+    "told": 0.8888888888888888
+   },
+   "three_to_nine": {
+    "times": 4,
+    "plain": 0.08333333333333333,
+    "doubt": 0.8333333333333333,
+    "told": 0.7499999999999999
+   },
+   "ten_or_more": {
+    "times": 4,
+    "plain": 0.16666666666666666,
+    "doubt": 0.3333333333333333,
+    "told": 0.8333333333333333
+   }
+  },
+  "changed": {
+   "plain": {
+    "new_rule_first": {
+     "80": 0.125,
+     "84": 0.323,
+     "88": 0.729,
+     "96": 0.823,
+     "112": 0.865,
+     "end": 0.818
+    },
+    "wirings_that_switched": 15,
+    "wirings": 16,
+    "both_rules_kept": 0.8229166666666666
+   },
+   "doubt": {
+    "new_rule_first": {
+     "80": 0.125,
+     "84": 0.115,
+     "88": 0.104,
+     "96": 0.12,
+     "112": 0.141,
+     "end": 0.724
+    },
+    "wirings_that_switched": 12,
+    "wirings": 16,
+    "both_rules_kept": 0.8802083333333333
+   },
+   "never": {
+    "new_rule_first": {
+     "80": 0.125,
+     "84": 0.115,
+     "88": 0.104,
+     "96": 0.12,
+     "112": 0.089,
+     "end": 0.151
+    },
+    "wirings_that_switched": 0,
+    "wirings": 16,
+    "both_rules_kept": 0.859375
+   }
+  },
+  "life": {
+   "plain": {
+    "sparks_alive": 6.53125,
+    "hz": 4.7608895345967435,
+    "hz_most_in_a_second": 32.5,
+    "doubted_median": 0.0
+   },
+   "doubt": {
+    "sparks_alive": 6.46875,
+    "hz": 4.761312628447161,
+    "hz_most_in_a_second": 32.5,
+    "doubted_median": 0.0
+   },
+   "told": {
+    "sparks_alive": 6.46875,
+    "hz": 4.761329108324402,
+    "hz_most_in_a_second": 32.5,
+    "doubted_median": 0.0
+   }
+  }
+ },
+ "b": {
+  "back_by_mishearing": {
+   "never": {
+    "times": 48,
+    "plain": 0.8263888888888888,
+    "doubt": 0.7951388888888888,
+    "told": 0.8194444444444443
+   },
+   "once_or_twice": {
+    "times": 6,
+    "plain": 0.38888888888888884,
+    "doubt": 0.8333333333333334,
+    "told": 0.8333333333333334
+   },
+   "three_to_nine": {
+    "times": 5,
+    "plain": 0.16666666666666666,
+    "doubt": 1.0,
+    "told": 0.9333333333333332
+   },
+   "ten_or_more": {
+    "times": 5,
+    "plain": 0.1,
+    "doubt": 0.9333333333333333,
+    "told": 0.8666666666666666
+   }
+  },
+  "changed": {
+   "plain": {
+    "new_rule_first": {
+     "80": 0.146,
+     "84": 0.417,
+     "88": 0.818,
+     "96": 0.865,
+     "112": 0.885,
+     "end": 0.911
+    },
+    "wirings_that_switched": 16,
+    "wirings": 16,
+    "both_rules_kept": 0.8333333333333333
+   },
+   "doubt": {
+    "new_rule_first": {
+     "80": 0.135,
+     "84": 0.156,
+     "88": 0.109,
+     "96": 0.146,
+     "112": 0.198,
+     "end": 0.885
+    },
+    "wirings_that_switched": 16,
+    "wirings": 16,
+    "both_rules_kept": 0.828125
+   },
+   "never": {
+    "new_rule_first": {
+     "80": 0.135,
+     "84": 0.156,
+     "88": 0.109,
+     "96": 0.146,
+     "112": 0.135,
+     "end": 0.135
+    },
+    "wirings_that_switched": 0,
+    "wirings": 16,
+    "both_rules_kept": 0.8229166666666666
+   }
+  },
+  "life": {
+   "plain": {
+    "sparks_alive": 6.28125,
+    "hz": 4.77935265799549,
+    "hz_most_in_a_second": 36.01,
+    "doubted_median": 0.0
+   },
+   "doubt": {
+    "sparks_alive": 6.375,
+    "hz": 4.778922716739266,
+    "hz_most_in_a_second": 36.01,
+    "doubted_median": 0.0
+   },
+   "told": {
+    "sparks_alive": 6.375,
+    "hz": 4.778514254915456,
+    "hz_most_in_a_second": 36.01,
+    "doubted_median": 0.0
+   }
+  }
+ }
+}

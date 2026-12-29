@@ -1,6 +1,6 @@
 """The pass lines of the plans in notes/, applied to the summaries.
 
-python research/surprise-birth/code/judge.py --out OUT [--results DIR] [--exp 1|2|3]
+python research/surprise-birth/code/judge.py --out OUT [--results DIR] [--exp 1|2|3|4]
 """
 
 from __future__ import annotations
@@ -131,17 +131,40 @@ def judge3(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     return {"both_blocks": both, "yes": all(both.values()), "blocks": blocks}
 
 
+def within(x: list[float], much: float) -> bool:
+    return -much < x[1] and x[2] < much
+
+
+def fourth(s: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 4: is it really remembered less well, and why?"""
+    d = s["reuse-own"]
+    return {
+        "P1": d["old"][2] < 0,
+        "P2": s["reuse"]["old"][0] >= 0.75 and d["old"][1] > -0.15,
+        "P3": d["answer"][2] < 0 and within(d["alone_answer"], 0.10) and d["from_leftovers"][2] < 0,
+        "P4": s["one"]["answer"][2] < 0 and within(s["adopt"]["answer"], 0.10),
+    }
+
+
+def judge4(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: fourth(read(b)) for b in "ab"}
+    return {
+        "both_blocks": {p: blocks["a"][p] and blocks["b"][p] for p in blocks["a"]},
+        "blocks": blocks,
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
-    p.add_argument("--exp", type=int, choices=(1, 2, 3), default=1)
+    p.add_argument("--exp", type=int, choices=(1, 2, 3, 4), default=1)
     a = p.parse_args()
 
     def read(name: str) -> dict[str, Any]:
         return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
 
-    out = {1: judge1, 2: judge2, 3: judge3}[a.exp](read)
+    out = {1: judge1, 2: judge2, 3: judge3, 4: judge4}[a.exp](read)
     text = json.dumps(out, indent=1)
     print(text)
     if a.out:
