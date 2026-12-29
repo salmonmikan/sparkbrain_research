@@ -5,6 +5,7 @@
     python -m sparkbrain.runtime --learn input  # co-firing learning while input is given
     python -m sparkbrain.runtime --learn use    # much-used connections stay, unused fade
     python -m sparkbrain.runtime --birth surprise  # what nothing announced makes a Spark
+    python -m sparkbrain.runtime --birth surprise --reuse on  # one Spark per stimulus
     python -m sparkbrain.runtime --load snap.json
     python -m sparkbrain.runtime --view         # also as a page: http://127.0.0.1:8765
 
@@ -29,6 +30,8 @@ Commands (type while it runs):
                      that joins what was touched just before to it (goes with --learn use
                      --forget 0.25); off = no new ones, those there live on. Switching it
                      leaves the learning settings as they are
+    reuse on|off     with --birth: a stimulus that comes again (the same places in the same
+                     order) uses its own Spark, so their number does not keep growing
     save PATH        write a snapshot (JSON); --load continues from it
     log PATH         write the input log (JSON) for replay; with --learn use also
                      PATH.settings.json, the settings and when they were switched, and with
@@ -132,6 +135,12 @@ def main(argv: list[str] | None = None) -> int:
         help="surprise = a touch nothing announced makes a new unit (a Spark); off = none, "
         "but it can be switched on while running",
     )
+    ap.add_argument(
+        "--reuse",
+        choices=("off", "on"),
+        help="with --birth; on = a stimulus that comes again uses the Spark it already has, "
+        "default off",
+    )
     ap.add_argument("--load", type=Path)
     ap.add_argument("--report-every", type=float, default=1.0, help="seconds; 0 = never")
     ap.add_argument("--view", action="store_true", help="show the field in a browser")
@@ -167,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
     saved = {} if snapshot is None else snapshot.get("mechanisms", {})
     birth = None
     if args.birth or args.view or SurpriseBirth.name in saved:  # off, it changes nothing
-        birth = SurpriseBirth(birth=args.birth or "off")
+        birth = SurpriseBirth(birth=args.birth or "off", reuse=args.reuse or "off")
+    elif args.reuse:
+        ap.error("--reuse needs --birth, --view or a snapshot made with --birth")
     if birth is not None and (snapshot is None or birth.name in saved):
         mechs = [*mechs, birth]
     if snapshot is not None:
@@ -184,6 +195,8 @@ def main(argv: list[str] | None = None) -> int:
             live.add_mechanism(mech)
     if birth is not None and args.birth:
         birth.birth = args.birth
+    if birth is not None and args.reuse:
+        birth.reuse = args.reuse
     learning = next((m for m in live.mechanisms if hasattr(m, "gate")), None)
     loop = LiveLoop(live, speed=args.speed or None)
     view = None
@@ -247,6 +260,8 @@ def main(argv: list[str] | None = None) -> int:
                 _switch(loop, learning, "gate", rest[0])
             elif cmd == "birth" and rest and birth is not None:
                 _switch(loop, birth, "birth", rest[0])
+            elif cmd == "reuse" and rest and birth is not None:
+                _switch(loop, birth, "reuse", rest[0])
             elif cmd == "idle" and rest and use is not None:
                 _switch(loop, use, "idle", rest[0])
             elif cmd == "forget" and rest and use is not None:

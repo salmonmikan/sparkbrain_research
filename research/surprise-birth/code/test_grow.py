@@ -172,28 +172,22 @@ def test_a_blind_half_hour_has_as_many_births_in_every_five_minutes() -> None:
     assert np.abs(a - b).max() <= 1  # a pick at the very end can be made up in the next five
 
 
-@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
-@pytest.mark.parametrize(("seed", "topology"), [(3, 41), (4, 7), (5, 41)])
-def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: int) -> None:
-    """``SurpriseBirth`` against the life of exp2 ("own"): the same Sparks at the same times,
-    and every spike of the field and of the Sparks, with pairs coming, changing and ending."""
-    from exp2 import OWN
-    from life import CURRENT, GAP
+def _taught(seed: int, end: int) -> dict[int, tuple[int, ...]]:
+    """Pairs that come, change and end, by the time of each touch."""
+    from life import GAP
 
-    from sparkbrain.runtime import SurpriseBirth
-
-    ms, rule = 56_000, MECHS["slow"]
-    life = Life(seed, OWN, rule, ms + 10, topology=topology)
-    birth = SurpriseBirth(birth="surprise")
-    live = LiveField(
-        noise_seed=seed, topology_seed=topology, mechanisms=[UsePlasticity(rule), birth]
-    )
     rng = np.random.default_rng(seed)
     places = [tuple(sorted(rng.choice(16, 3, replace=False).tolist())) for _ in range(16)]
     touches: dict[int, tuple[int, ...]] = {}
-    for i, t in enumerate(range(1000, 40_000, 400)):
+    for i, t in enumerate(range(1000, end, 400)):
         k = i if i < 4 else 4 + int(rng.integers(4))  # four pairs come only once
         touches[t], touches[t + GAP] = places[2 * k], places[2 * k + 1]
+    return touches
+
+
+def _side_by_side(life: Life, birth: Any, live: LiveField, ms: int,
+                  touches: dict[int, tuple[int, ...]], current: float) -> None:  # fmt: skip
+    """The same Sparks at the same times, and every spike of the field and of the Sparks."""
     spikes: tuple[list, list] = [], []
     fired: list[tuple[float, int]] = []
     seen: dict[int, Any] = {}
@@ -214,7 +208,7 @@ def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: in
     while live.t < ms:
         now = int(live.t)
         if now in touches:
-            live.inject([(0.0, r, CURRENT) for r in touches[now]])
+            live.inject([(0.0, r, current) for r in touches[now]])
             life.touch(touches[now], "")
             step()
             step()
@@ -230,13 +224,70 @@ def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: in
     assert len(theirs) > 50
     living = [n + 1 for n, s in enumerate(life.sparks) if s.died is None]
     assert [s.number for s in birth.sparks] == living
-    assert birth.born > len(living) > 0  # some are gone
+    assert len(living) > 0
     state = life.g.state()
     for s, theirs_ in zip(birth.sparks, [life.sparks[n - 1] for n in living], strict=True):
         mine = state["src"] == theirs_.unit
-        assert dict(zip(s.target, s.weight, strict=True)) == dict(
-            zip(state["dst"][mine].tolist(), state["w"][mine].tolist(), strict=True)
-        )
+        for ours, what in ((s.weight, "w"), (s.use, "use")):
+            assert dict(zip(s.target, ours, strict=True)) == dict(
+                zip(state["dst"][mine].tolist(), state[what][mine].tolist(), strict=True)
+            )
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+@pytest.mark.parametrize(("seed", "topology"), [(3, 41), (4, 7), (5, 41)])
+def test_the_runtime_switch_does_what_the_experiment_did(seed: int, topology: int) -> None:
+    """``SurpriseBirth`` against the life of exp2 ("own")."""
+    from exp2 import OWN
+    from life import CURRENT
+
+    from sparkbrain.runtime import SurpriseBirth
+
+    ms, rule = 56_000, MECHS["slow"]
+    life = Life(seed, OWN, rule, ms + 10, topology=topology)
+    birth = SurpriseBirth(birth="surprise")
+    live = LiveField(
+        noise_seed=seed, topology_seed=topology, mechanisms=[UsePlasticity(rule), birth]
+    )
+    _side_by_side(life, birth, live, ms, _taught(seed, 40_000), CURRENT)
+    assert birth.born > len(birth.sparks)  # some are gone
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
+@pytest.mark.parametrize(
+    ("seed", "topology", "what"),
+    [(3, 41, "pairs"), (4, 7, "pairs"), (5, 41, "strokes"), (6, 7, "strokes"), (7, 41, "both")],
+)
+def test_reuse_in_the_runtime_does_what_the_experiment_did(
+    seed: int, topology: int, what: str, monkeypatch: Any
+) -> None:
+    """``SurpriseBirth(reuse="on")`` against the lives of exp3 and exp4 ("reuse"), with pairs
+    and with weak strokes in both directions, where other places fire every time."""
+    from sparkbrain.runtime import SurpriseBirth
+
+    current = 3.0 if what == "pairs" else 1.2
+    monkeypatch.setattr("life.CURRENT", current)
+    ms, rule = 56_000, MECHS["slow"]
+    life = Reusing(seed, OWN, Reuse(), rule, ms + 10, topology=topology)
+    birth = SurpriseBirth(birth="surprise", reuse="on")
+    live = LiveField(
+        noise_seed=seed, topology_seed=topology, mechanisms=[UsePlasticity(rule), birth]
+    )
+    touches = _taught(seed, 40_000) if what != "strokes" else {}
+    if what != "pairs":
+        for n, t in enumerate(range(1200, 40_000, 800)):
+            order = range(16) if n % 3 else range(15, -1, -1)
+            touches |= {t + 6 * i: (r,) for i, r in enumerate(order)}
+    _side_by_side(life, birth, live, ms, touches, current)
+    comings = [sum(s.cue.sizes) for s in birth.sparks]
+    assert max(comings) > 10
+    for s in birth.sparks:
+        its = life.cues[life.sparks[s.number - 1].unit]
+        assert (tuple(s.cue.before), tuple(s.cue.now)) == its.key
+        assert sum(s.cue.sizes) == len(its.sizes)
+        assert {u: (n, x) for u, n, x in s.cue.count} == {
+            u: (its.count[u], its.lead[u]) for u in its.count
+        }
 
 
 RULE = UseRule(idle=0.03, forget=0.25)

@@ -1,0 +1,22 @@
+{
+ "both_blocks": {
+  "R1": true,
+  "R1_shorter": false,
+  "R2": false,
+  "R3": true
+ },
+ "blocks": {
+  "a": {
+   "R1": true,
+   "R1_shorter": false,
+   "R2": false,
+   "R3": true
+  },
+  "b": {
+   "R1": true,
+   "R1_shorter": true,
+   "R2": true,
+   "R3": true
+  }
+ }
+}

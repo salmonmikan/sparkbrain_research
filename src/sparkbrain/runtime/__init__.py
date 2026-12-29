@@ -13,7 +13,8 @@
   attached.
 * ``SurpriseBirth``  a touch that nothing announced makes a new unit (a Spark) that joins
   what was touched just before to what is touched now; Sparks that stop being right fade
-  away. Births can be switched while running (``birth``). Off unless attached.
+  away. While running, births can be switched (``birth``), and so can using the Spark that is
+  there when its stimulus comes again (``reuse``). Off unless attached.
 
 Try it: ``python -m sparkbrain.runtime`` (needs NumPy). Nothing here changes the existing
 engines; ``scripts/`` and ``research/`` experiments run exactly as before.

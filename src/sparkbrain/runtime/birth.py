@@ -36,13 +36,31 @@ touches of current 3.0 (``pair``); with both, it does what the theme's ``code/li
 Known limits: the number of living Sparks still grew slowly after 60 minutes, 2 of 3 other
 wirings missed one line each, and cues that come incomplete or late were not tested.
 
+``reuse`` "on" (default "off") gives one stimulus one Spark (exp3 and exp4 of the theme,
+``code/reuse.py``). The *stimulus* of a Spark is what was touched at its birth and what had
+been touched 8-40 ms before, whether those places fired or not. When it comes again
+
+- no other Spark is born for it, and its own is kept, whether it announced it or not;
+- its Spark learns how the cue comes: it listens to the places that fired in at least
+  ``least`` of the comings, with their mean lead, and needs as many of them together as all
+  but the ``poor`` worst comings brought.
+
+A touch that is no living Spark's stimulus keeps only the one that was right about most of
+it, not every one. With this the number of Sparks stops growing under repeated strokes; what
+60-minute-old pairs lose by it is small (at most 15 points, C031-C032). Only the same places
+in the same order are "the same"; a stimulus that differs a little gets a Spark of its own.
+``mech.reuse = "on"`` switches it while the field runs, also for the Sparks already there: of
+several with the same stimulus the oldest is used, and the others fade.
+
 ``settings_log`` and ``from_settings`` work as in ``UsePlasticity``: with the field's
 ``input_log`` they rebuild a run in which births were switched, also one that got this
 mechanism only later (``add_mechanism``, or a snapshot made without it).
+Snapshots and logs from before ``reuse`` existed still load, with it "off".
 """
 
 from __future__ import annotations
 
+import copy
 import math
 from collections import deque
 from collections.abc import Iterable, Sequence
@@ -54,6 +72,10 @@ from .live import AppliedInput, LiveField, Spikes
 FADE_EVERY_MS = 50.0
 REAP_EVERY_MS = 1000.0
 REFRACTORY_MS = 3.0
+SWITCHES = {"birth": ("off", "surprise"), "reuse": ("off", "on")}
+# what is not known of a touch before it comes: its share of surprise, what had been touched
+# before it, whether ``reuse`` was on, whose stimulus it is, whether it has kept a Spark
+TOUCH = {"surprise": None, "before": [], "reuse": False, "its": None, "kept": False}
 
 
 def pair(
@@ -78,6 +100,39 @@ class BirthRule:
     tau_ms: float = 20_000.0  # forgetting of links out (5000 at speed 0.25)
     hold: float = 1.0
     room: int = 256  # living Sparks at most
+    least: float = 0.2  # reuse: listen to a place that fired in this share of the comings
+    poor: float = 0.2  # reuse: this share of the comings may bring too few places to fire it
+
+
+@dataclass
+class Cue:
+    """The stimulus of a Spark, and how what comes first in it has come so far."""
+
+    before: list[int]  # units touched 8-40 ms earlier, whether they fired or not
+    now: list[int]  # and the ones touched then; both sorted
+    sizes: list[int] = field(default_factory=list)  # [k]: comings in which k of them fired
+    count: list[list[float]] = field(default_factory=list)  # [unit, times fired, mean lead ms]
+
+    def add(self, leads: dict[int, float]) -> None:
+        self.sizes += [0] * (len(leads) + 1 - len(self.sizes))
+        self.sizes[len(leads)] += 1
+        known = {int(row[0]): row for row in self.count}
+        for unit, lead in leads.items():
+            if unit not in known:
+                known[unit] = [unit, 0, 0.0]
+                self.count.append(known[unit])
+            row = known[unit]
+            row[1] += 1
+            row[2] += (lead - row[2]) / row[1]
+
+    def fired(self, poor: float) -> int:
+        """How many places fired in all but this share of the comings (the worst ones)."""
+        left = int(poor * sum(self.sizes))
+        for size, times in enumerate(self.sizes):
+            if left < times:
+                return size
+            left -= times
+        return len(self.sizes) - 1
 
 
 @dataclass
@@ -90,6 +145,8 @@ class Spark:
     lag: float  # of the links out
     weight: list[float]  # of each link out
     use: list[float]  # how often each link out was right
+    enough: int  # so many links in together fire it
+    cue: Cue
     potential: float = 0.0
     tired: float = 0.0
     refractory_until: float = 0.0
@@ -101,13 +158,16 @@ class Spark:
 class SurpriseBirth:
     name = "surprise_birth"
 
-    def __init__(self, rule: BirthRule | None = None, *, birth: str = "off") -> None:
+    def __init__(
+        self, rule: BirthRule | None = None, *, birth: str = "off", reuse: str = "off"
+    ) -> None:
         self._live: LiveField | None = None
         self.rule = rule or BirthRule()
         self.settings_log: list[dict[str, Any]] = []  # the first row holds every setting
         self._planned: list[dict[str, Any]] = []  # switches a replay still has to make
         self.inputs = 0
         self.birth = birth
+        self.reuse = reuse
 
     @classmethod
     def from_settings(cls, log: Iterable[dict[str, Any]]) -> SurpriseBirth:
@@ -117,7 +177,8 @@ class SurpriseBirth:
         if not rows or rows[0]["t_ms"] != 0.0:
             raise ValueError("the settings log must start at field time 0")
         first = {k: v for k, v in rows[0].items() if k not in ("t_ms", "inputs")}
-        mech = cls(birth=first.pop("birth"), rule=BirthRule(**first))
+        switches = {k: first.pop(k) for k in SWITCHES if k in first}
+        mech = cls(rule=BirthRule(**first), **switches)
         mech._planned = rows[1:]
         return mech
 
@@ -128,13 +189,26 @@ class SurpriseBirth:
 
     @birth.setter
     def birth(self, value: str) -> None:
-        if value not in ("off", "surprise"):
-            raise ValueError("birth must be 'off' or 'surprise'")
-        changed = value != getattr(self, "_birth", value)
-        self._birth = value
+        self._switch("birth", value)
+
+    @property
+    def reuse(self) -> str:
+        """Whether a stimulus that comes again uses its own Spark ("on") or may get another
+        ("off"); can be set while running. A touch goes by what is set when it comes."""
+        return self._reuse
+
+    @reuse.setter
+    def reuse(self, value: str) -> None:
+        self._switch("reuse", value)
+
+    def _switch(self, name: str, value: str) -> None:
+        if value not in SWITCHES[name]:
+            raise ValueError(f"{name} must be " + " or ".join(map(repr, SWITCHES[name])))
+        changed = value != getattr(self, "_" + name, value)
+        setattr(self, "_" + name, value)
         if changed and self._live is not None:
             when = {"t_ms": self._live.t, "inputs": self.inputs}
-            self.settings_log.append(when | {"birth": value})
+            self.settings_log.append(when | {name: value})
 
     def _make_planned_changes(self, live: LiveField) -> None:
         while self._planned:
@@ -144,14 +218,17 @@ class SurpriseBirth:
             row = self._planned.pop(0)
             if row.get("attached"):
                 self._start_afresh()
-                self._birth = row["birth"]
+                self._birth, self._reuse = row["birth"], row.get("reuse", "off")
                 self.settings_log.append(dict(row))
             else:
-                self.birth = row["birth"]
+                for name in SWITCHES:
+                    if name in row:
+                        self._switch(name, row[name])
 
     def _start_afresh(self) -> None:
         self.touches: deque[dict[str, Any]] = deque()  # still to come or just come
         self.felt: list[tuple[float, int]] = []  # touched places that fired at the touch
+        self.touched: list[tuple[float, int]] = []  # and all of them
         self.last_birth: float | None = None
         self.since_ms = 0.0
 
@@ -166,12 +243,13 @@ class SurpriseBirth:
         self.inputs = 0
         self._leaving: dict[int, list[tuple[Spark, float]]] = {}  # unit -> links into Sparks
         late = live.t > 0.0 or bool(live.input_log)
-        start = {"birth": "off" if late else self.birth, **asdict(self.rule)}
+        now = {"birth": self.birth, "reuse": self.reuse}
+        start = (dict.fromkeys(now, "off") if late else now) | asdict(self.rule)
         self.settings_log = [{"t_ms": 0.0, "inputs": 0} | start]
         if late:  # to a field that ran without it: until now it was as good as off
             self.inputs = len(live.input_log)
-            now = {"t_ms": live.t, "inputs": self.inputs, "birth": self.birth}
-            self.settings_log.append(now | {"attached": True})
+            when = {"t_ms": live.t, "inputs": self.inputs}
+            self.settings_log.append(when | now | {"attached": True})
         else:
             self._make_planned_changes(live)
 
@@ -185,7 +263,7 @@ class SurpriseBirth:
                 places.append(unit)
         for t, places in at.items():
             if places:
-                self.touches.append({"t_ms": t, "places": places, "surprise": None})
+                self.touches.append({"t_ms": t, "places": places, **TOUCH})
         self.touches = deque(sorted(self.touches, key=lambda x: x["t_ms"]))
         self._meet_touches(live)
         self._make_planned_changes(live)
@@ -196,7 +274,7 @@ class SurpriseBirth:
             self._run_sparks(live)
             for t_ms, unit in spikes:
                 for spark, delay in self._leaving.get(unit, ()):
-                    push = self.rule.reach * self.rule.threshold / len(spark.source)
+                    push = self.rule.reach * self.rule.threshold / spark.enough
                     spark.coming.append([t_ms + delay, push])
             self._inhibit(live, len(spikes))
         self.since_ms += 1.0
@@ -280,7 +358,8 @@ class SurpriseBirth:
             if touch["t_ms"] > live.t:
                 break
             if touch["surprise"] is None:
-                touch["surprise"] = self._surprise(touch["t_ms"], touch["places"])
+                self._place(touch)
+                touch["surprise"] = self._surprise(touch)
         while self.touches and self.touches[0]["t_ms"] + 2.0 <= live.t:
             touch = self.touches.popleft()
             t, places = touch["t_ms"], touch["places"]
@@ -289,13 +368,30 @@ class SurpriseBirth:
                 last = live.field.units[unit].last_spike_ms
                 if last is not None and last >= t:
                     self.felt.append((last, unit))
+            if touch["its"] is not None:
+                self._learn_cue(touch)
+                continue
             rested = self.last_birth is None or t - self.last_birth >= self.rule.wait_ms
             if self.birth == "surprise" and touch["surprise"] > self.rule.line and rested:
-                self._bear(t, places)
+                self._bear(touch)
 
-    def _surprise(self, t: float, places: list[int]) -> float:
+    def _place(self, touch: dict[str, Any]) -> None:
+        """What had been touched before it, and the Spark whose stimulus this is."""
+        t, places = touch["t_ms"], touch["places"]
+        self.touched = [x for x in self.touched if x[0] > t - 100.0]
+        touch["before"] = sorted({u for at, u in self.touched if 8.0 <= t - at <= 40.0})
+        self.touched += [(t, u) for u in places]
+        touch["reuse"] = self.reuse == "on"
+        if touch["reuse"]:
+            what = (touch["before"], sorted(places))
+            its = (s.number for s in self.sparks if (s.cue.before, s.cue.now) == what)
+            touch["its"] = next(its, None)
+
+    def _surprise(self, touch: dict[str, Any]) -> float:
         """Share of the places no Spark announced. Sparks that were right are kept."""
+        t, places = touch["t_ms"], touch["places"]
         said: set[int] = set()
+        those: list[tuple[Spark, list[int]]] = []
         for s in self.sparks:
             if not s.fired or s.fired[-1] <= t - 60.0:
                 continue
@@ -307,8 +403,23 @@ class SurpriseBirth:
             ]
             said.update(right)
             if 2 * len(right) > len(s.target):
-                self._was_right(s, right)
+                those.append((s, right))
+        self._keep(touch, those)
         return 1.0 - len(said) / len(places)
+
+    def _keep(self, touch: dict[str, Any], those: list[tuple[Spark, list[int]]]) -> None:
+        """Those Sparks were right about these places. With ``reuse`` one touch keeps one: its
+        own, or else the one that said most, with the least that did not come (the oldest)."""
+        if touch["reuse"]:
+            if touch["its"] is not None:
+                those = [(s, s.target) for s in self.sparks if s.number == touch["its"]]
+            elif those:
+                those = [max(those, key=lambda x: (len(x[1]), -len(x[0].target), -x[0].born_ms))]
+            if touch["kept"]:
+                return
+            touch["kept"] = bool(those)
+        for s, right in those:
+            self._was_right(s, right)
 
     def _was_right(self, s: Spark, places: Sequence[int]) -> None:
         for i, unit in enumerate(s.target):
@@ -316,17 +427,43 @@ class SurpriseBirth:
                 s.weight[i] = self.rule.push
                 s.use[i] += 1.0
 
-    def _bear(self, t: float, places: list[int]) -> None:
-        r = self.rule
-        early = {u: at for at, u in self.felt if t - 40.0 <= at <= t - 8.0}
+    def _early(self, t: float) -> dict[int, float]:
+        """Places touched 8-40 ms before ``t`` that fired, and when."""
+        return {u: at for at, u in self.felt if t - 40.0 <= at <= t - 8.0}
+
+    def _learn_cue(self, touch: dict[str, Any]) -> None:
+        """The stimulus of this Spark came again: from now on it listens to what usually
+        comes first in it."""
+        r, t = self.rule, touch["t_ms"]
+        early = self._early(t)
+        s = next((s for s in self.sparks if s.number == touch["its"]), None)
+        if s is None or len(early) < 2:  # as at a birth: nothing to learn a cue from
+            return
+        s.cue.add({u: t - at for u, at in early.items()})
+        comings = sum(s.cue.sizes)
+        usual = [(int(u), lead) for u, n, lead in s.cue.count if n >= r.least * comings]
+        if not usual:  # never the same places twice: what it listens to stays
+            return
+        near = min(lead for _, lead in usual)
+        s.source = [u for u, _ in usual]
+        s.delay = [3.0 + lead - near for _, lead in usual]
+        s.enough = min(len(usual), s.cue.fired(r.poor))
+        s.lag = min(max(near - 4.0, 2.5), 22.0)
+        self._index()
+
+    def _bear(self, touch: dict[str, Any]) -> None:
+        r, t, places = self.rule, touch["t_ms"], touch["places"]
+        early = self._early(t)
         if len(early) < 2:  # one place and what follows cannot be told from noise
             return
         same = [s for s in self.sparks if _same(s.source, early) and _same(s.target, places)]
-        for s in same:  # it was there and did not fire this time
-            self._was_right(s, places)
+        # it was there and did not fire this time
+        self._keep(touch, [(s, [u for u in s.target if u in places]) for s in same])
         if same or len(self.sparks) >= r.room:
             return
         last = max(early.values())
+        cue = Cue(list(touch["before"] or sorted(early)), sorted(places))
+        cue.add({u: t - at for u, at in early.items()})
         self.born += 1
         self.last_birth = t + 2.0
         self.sparks.append(
@@ -341,6 +478,8 @@ class SurpriseBirth:
                 lag=min(max(t - (last + 4.0), 2.5), 22.0),
                 weight=[r.push] * len(places),
                 use=[0.0] * len(places),
+                enough=len(early),
+                cue=cue,
                 updated_ms=t + 2.0,
             )
         )
@@ -352,10 +491,12 @@ class SurpriseBirth:
         return {
             "rule": asdict(self.rule),
             "birth": self.birth,
+            "reuse": self.reuse,
             "sparks": [asdict(s) for s in self.sparks],
             "born": self.born,
             "touches": [dict(x, places=list(x["places"])) for x in self.touches],
             "felt": [list(x) for x in self.felt],
+            "touched": [list(x) for x in self.touched],
             "last_birth": self.last_birth,
             "since_ms": self.since_ms,
             "inputs": self.inputs,
@@ -367,16 +508,13 @@ class SurpriseBirth:
         self._live = None  # restoring is not a switch
         self.rule = BirthRule(**value["rule"])
         self.birth = value["birth"]
-        self.sparks = [
-            Spark(**{k: list(v) if isinstance(v, list) else v for k, v in row.items()})
-            for row in value["sparks"]
-        ]
-        for s in self.sparks:
-            s.coming = [list(x) for x in s.coming]
+        self.reuse = value.get("reuse", "off")
+        self.sparks = [_spark(row) for row in value["sparks"]]
         self.born = int(value["born"])
         self.fired = []
-        self.touches = deque(dict(x, places=list(x["places"])) for x in value["touches"])
+        self.touches = deque(TOUCH | dict(x, places=list(x["places"])) for x in value["touches"])
         self.felt = [(float(t), int(u)) for t, u in value["felt"]]
+        self.touched = [(float(t), int(u)) for t, u in value.get("touched", value["felt"])]
         self.last_birth = value["last_birth"]
         self.since_ms = float(value["since_ms"])
         self.inputs = int(value["inputs"])
@@ -384,6 +522,17 @@ class SurpriseBirth:
         self._planned = [dict(row) for row in value["planned"]]
         self._index()
         self._live = live
+
+
+def _spark(row: dict[str, Any]) -> Spark:
+    row = copy.deepcopy(row)
+    if "cue" in row:
+        row["cue"] = Cue(**row["cue"])
+    else:  # saved before there was ``reuse``: take its links for all there was to its cue
+        cue = row["cue"] = Cue(sorted(row["source"]), sorted(row["target"]))
+        cue.add({u: d + 1.0 + row["lag"] for u, d in zip(row["source"], row["delay"], strict=True)})
+        row["enough"] = len(row["source"])
+    return Spark(**row)
 
 
 def _same(its: Sequence[int], now: Iterable[int]) -> bool:
