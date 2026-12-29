@@ -18,6 +18,7 @@ import datetime as dt
 import gzip
 import json
 import subprocess
+from collections.abc import Callable
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -66,7 +67,13 @@ PARTS: dict[str, tuple[tuple[str, ...], int]] = {  # arms, comings of each pair
 }
 
 
-def live(seed: int, arm: str, topology: int, comings: int, varied: bool) -> dict[str, Any]:
+def build(seed: int, arm: str, total_ms: int, topology: int) -> Alike:
+    birth, fan = ARMS[arm]
+    return Alike(seed, birth, fan, RULE, total_ms, topology)
+
+
+def live(seed: int, arm: str, topology: int, comings: int, varied: bool,
+         build: Callable[..., Alike] = build) -> tuple[dict[str, Any], Alike]:  # fmt: skip
     rng = np.random.default_rng([seed, 31])
     cues, rests, foils = world(rng)
     asked = [(k, i, alter(k, cues[i], rng)) for i in range(4) for k in KINDS]
@@ -74,16 +81,14 @@ def live(seed: int, arm: str, topology: int, comings: int, varied: bool) -> dict
     order = [int(i) for _ in range(comings) for i in rng.permutation(4)]
     how = [str(rng.choice(VARIED)) if varied else "clean" for _ in order]
     given = [alter(k, cues[i], rng) for k, i in zip(how, order, strict=True)]
-    birth, fan = ARMS[arm]
-    total = ALONE_MS + len(order) * (GAP_MS + 40) + 1000
-    life = Alike(seed, birth, fan, RULE, total, topology)
+    life = build(seed, arm, ALONE_MS + len(order) * (GAP_MS + 40) + 1000, topology)
     life.run(ALONE_MS)
     for i, x in zip(order, given, strict=True):
         life.give(x, rests[i], str(i))
         life.run(GAP_MS)
     hits, late = came(life, [x for _, _, x in asked], rests, TRIES, seed + 10**6)
     hz = np.array(life.rate[: len(life.rate) // 10 * 10]).reshape(-1, 10).sum(1) / UNITS
-    return {
+    row = {
         "seed": seed, "arm": arm, "topology": topology, "varied": varied,
         "cues": cues, "rests": rests,
         "hits": [[k, i, h] for (k, i, _), h in zip(asked, hits.tolist(), strict=True)],
@@ -91,10 +96,11 @@ def live(seed: int, arm: str, topology: int, comings: int, varied: bool) -> dict
         "alive": life.alive, "births": [[s.t, s.label, s.died] for s in life.sparks],
         "hz": [round(float(hz.mean()), 3), round(float(hz.max()), 3)],
     }  # fmt: skip
+    return row, life
 
 
 def job(args: tuple[Any, ...]) -> dict[str, Any]:
-    return live(*args)
+    return live(*args)[0]
 
 
 def measure(r: dict[str, Any], part: str) -> dict[str, float]:
@@ -137,7 +143,8 @@ def boot(x: np.ndarray) -> list[float]:
     return [round(float(v), 4) for v in (x.mean(), lo, hi)]
 
 
-def count(rows: list[dict[str, Any]], part: str) -> dict[str, Any]:
+def count(rows: list[dict[str, Any]], part: str, me: str = "alike",
+          measure: Callable[..., dict[str, float]] = measure) -> dict[str, Any]:  # fmt: skip
     cell: dict[str, dict[int, list[dict[str, float]]]] = {}
     for r in rows:
         name = r["arm"] + ("" if r["varied"] or part == "same" else "_clean")
@@ -152,8 +159,8 @@ def count(rows: list[dict[str, Any]], part: str) -> dict[str, Any]:
         s[a]["hz_ever_most"] = max(q["max_hz"] for q in most)
         if part == "long":
             s[a]["alive_ever_most"] = max(q["alive_most"] for q in most)
-        if a != "alike":
-            s[f"alike-{a}"] = {k: boot(mean["alike"][k] - v) for k, v in mean[a].items()}
+        if a != me:
+            s[f"{me}-{a}"] = {k: boot(mean[me][k] - v) for k, v in mean[a].items()}
     return s
 
 
@@ -199,6 +206,17 @@ def main() -> None:
         f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
     summary = json.loads(json.dumps(count(load(a.out), a.part)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    config = {
+        "part": a.part,
+        "arms": {x: {"birth": vars(ARMS[x][0]), "fan": vars(ARMS[x][1])} for x in arms},
+        "wirings": sorted({t for _, _, t, _, _ in todo}),
+        "comings": comings,
+    }
+    write_result("exp1.py", a, seeds, config, summary)
+
+
+def write_result(script: str, a: argparse.Namespace, seeds: list[int], config: dict[str, Any],
+                 summary: dict[str, Any]) -> None:  # fmt: skip
     git = ["git", "rev-parse", "--short", "HEAD"]
     commit = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
     full = a.out.resolve()
@@ -207,16 +225,11 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "similar-stimuli",
         "agent": "claude-duet",
-        "command": f"python research/similar-stimuli/code/exp1.py --out {where} --part {a.part} "
+        "command": f"python research/similar-stimuli/code/{script} --out {where} --part {a.part} "
         f"--seeds {a.seeds[0]} {a.seeds[1]} --wirings {a.wirings}",
         "commit": commit or "unknown",
         "seeds": seeds,
-        "config": {
-            "part": a.part,
-            "arms": {x: {"birth": vars(ARMS[x][0]), "fan": vars(ARMS[x][1])} for x in arms},
-            "wirings": sorted({t for _, _, t, _, _ in todo}),
-            "comings": comings,
-        },
+        "config": config,
         "metrics": flat(summary),
         "raw": [f"{where}/raw.jsonl.gz"],
         "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat("T", "seconds"),

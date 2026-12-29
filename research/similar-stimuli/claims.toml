@@ -157,3 +157,135 @@ value = 25.02
 tolerance = 3.0
 command = "python research/similar-stimuli/code/exp1.py --out {out} --part long --seeds 3200 3216 --wirings 301"
 result = "research/similar-stimuli/results/exp1_long_a/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-29
+statement = "来るたびに形が違う約 2 分の一生で、取り違えたら入口を狭める Spark は、狭めない Spark より双子の取り違えが約 0.17 低い"
+metric = "twin_wrong__narrow-alike"
+value = -0.1656
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、狭める Spark の双子の取り違えは約 24%"
+metric = "twin_wrong__narrow"
+value = 0.2385
+tolerance = 0.1
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-29
+statement = "外れた本人でなくくじで選んだ Spark を同じだけ狭めたときより、双子の取り違えが約 0.18 低い"
+metric = "twin_wrong__narrow-any"
+value = -0.1823
+tolerance = 0.15
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-29
+statement = "同じ一生で、少し違う合図の思い出しは狭めない Spark より約 0.06 低い（決めた線は −0.05 以上で、わずかに届かない）"
+metric = "right_small__narrow-alike"
+value = -0.0555
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-29
+statement = "別の配線の組では、少し違う合図の思い出しの低下は約 0.03（線の内側）"
+metric = "right_small__narrow-alike"
+value = -0.032
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3500 3548 --wirings 331"
+result = "research/similar-stimuli/results/exp2_varied_b/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-29
+statement = "当たったときに入口を戻さないと、少し違う合図の思い出しがさらに約 0.15 低い"
+metric = "right_small__narrow-only_down"
+value = 0.1503
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-29
+statement = "最初から隣の入口なしで生まれる Spark より、狭める Spark は双子の取り違えが約 0.15 低い"
+metric = "twin_wrong__narrow-no_side"
+value = -0.1479
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-29
+statement = "双子が少し違う形で来たとき、狭める Spark が自分の続きを思い出す割合は約 0.05 低い"
+metric = "twin_right_small__narrow-alike"
+value = -0.0461
+tolerance = 0.1
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-29
+statement = "狭めても、知らない合図への勝手な思い出しは変わらない"
+metric = "foil__narrow-alike"
+value = -0.0053
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part varied --seeds 3400 3448 --wirings 321"
+result = "research/similar-stimuli/results/exp2_varied_a/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、狭める Spark は双子の取り違えが狭めない Spark より約 0.34 低い"
+metric = "twin_wrong__narrow-alike"
+value = -0.3375
+tolerance = 0.2
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part long --seeds 3600 3616 --wirings 321"
+result = "research/similar-stimuli/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、少し違う合図の思い出しは狭めない Spark より下がっていない"
+metric = "right_small__narrow-alike"
+value = 0.0602
+tolerance = 0.13
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part long --seeds 3600 3616 --wirings 321"
+result = "research/similar-stimuli/results/exp2_long_a/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-29
+statement = "30 分の一生の終わりに、狭める Spark は 4 組に約 13.5 個"
+metric = "alive_last5__narrow"
+value = 13.4998
+tolerance = 2.0
+command = "python research/similar-stimuli/code/exp2.py --out {out} --part long --seeds 3600 3616 --wirings 321"
+result = "research/similar-stimuli/results/exp2_long_a/result.json"
