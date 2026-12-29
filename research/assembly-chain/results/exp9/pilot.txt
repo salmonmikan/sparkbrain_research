@@ -1,0 +1,64 @@
+試し（code/two.py --topology T --seeds 5200 5208、使用済みの配線 323〜326）
+323 True 0.225 {'A': 2, 'M': 21, 'B': 40, 'C': 15, 'N': 33, 'D': 27}
+  separate_grow  own 0.10 other 0.16 rest 0.12 lead [-0.0578, -0.1234, 0.0] A -0.04 C -0.07 chain 0.03/0.05/0.01 new 2637 run 0 
+  separate_long  own 0.17 other 0.22 rest 0.12 lead [-0.0531, -0.2156, 0.0625] A -0.06 C -0.05 chain 0.04/0.04/0.02 new 2620 run 0 
+  separate_lot   own 0.07 other 0.05 rest 0.09 lead [0.0203, -0.0188, 0.0641] A 0.00 C 0.04 chain 0.00/0.01/0.01 new 2305 run 0 
+  shared_grow    own 0.07 other 0.08 rest 0.08 lead [-0.0125, -0.0938, 0.0688] A -0.02 C -0.01 chain 0.00/0.01/0.00 new 2346 run 0 
+  shared_long    own 0.13 other 0.07 rest 0.07 lead [0.0656, -0.0266, 0.1672] A 0.20 C -0.07 chain 0.05/0.01/0.01 new 2547 run 0 
+  shared_lot     own 0.07 other 0.07 rest 0.06 lead [-0.0031, -0.0344, 0.025] A 0.00 C -0.01 chain 0.02/0.04/0.00 new 2141 run 0 
+324 True 0.525 {'A': 29, 'M': 23, 'B': 13, 'C': 6, 'N': 0, 'D': 18}
+  separate_grow  own 0.45 other 0.15 rest 0.13 lead [0.2938, 0.1609, 0.4141] A 0.37 C 0.22 chain 0.16/0.04/0.04 new 2816 run 0 PASS
+  separate_long  own 0.57 other 0.22 rest 0.16 lead [0.3484, 0.2016, 0.4829] A 0.37 C 0.33 chain 0.18/0.06/0.05 new 2839 run 0 PASS
+  separate_lot   own 0.21 other 0.13 rest 0.07 lead [0.0797, -0.0781, 0.2157] A 0.04 C 0.12 chain 0.06/0.00/0.03 new 2739 run 0 
+  shared_grow    own 0.52 other 0.13 rest 0.13 lead [0.3922, 0.3, 0.4719] A 0.61 C 0.17 chain 0.04/0.01/0.03 new 2791 run 0 PASS
+  shared_long    own 0.53 other 0.25 rest 0.16 lead [0.2766, 0.1609, 0.386] A 0.37 C 0.18 chain 0.06/0.05/0.03 new 2892 run 0 PASS
+  shared_lot     own 0.40 other 0.07 rest 0.10 lead [0.3312, 0.2531, 0.4078] A 0.42 C 0.24 chain 0.00/0.00/0.01 new 2794 run 0 PASS
+325 True 0.45 {'A': 3, 'M': 17, 'B': 36, 'C': 31, 'N': 43, 'D': 25}
+  separate_grow  own 0.49 other 0.30 rest 0.14 lead [0.1969, 0.0515, 0.3828] A 0.35 C 0.04 chain 0.16/0.05/0.07 new 2713 run 0 PASS
+  separate_long  own 0.55 other 0.30 rest 0.10 lead [0.25, 0.0938, 0.4485] A 0.28 C 0.22 chain 0.21/0.08/0.06 new 2836 run 0 PASS
+  separate_lot   own 0.40 other 0.26 rest 0.06 lead [0.1406, -0.0469, 0.3047] A 0.02 C 0.26 chain 0.01/0.00/0.01 new 2694 run 0 
+  shared_grow    own 0.50 other 0.27 rest 0.14 lead [0.225, 0.1296, 0.3359] A 0.32 C 0.13 chain 0.05/0.00/0.02 new 2725 run 0 PASS
+  shared_long    own 0.62 other 0.29 rest 0.10 lead [0.3312, 0.0984, 0.525] A 0.37 C 0.30 chain 0.20/0.03/0.05 new 2884 run 0 PASS
+  shared_lot     own 0.36 other 0.30 rest 0.08 lead [0.0547, -0.1344, 0.2328] A 0.09 C 0.02 chain 0.00/0.00/0.00 new 2601 run 0 
+326 True 0.35 {'A': 9, 'M': 25, 'B': 44, 'C': 37, 'N': 30, 'D': 15}
+  separate_grow  own 0.29 other 0.28 rest 0.07 lead [0.0125, -0.1031, 0.1344] A 0.03 C -0.00 chain 0.06/0.03/0.03 new 2723 run 0 
+  separate_long  own 0.30 other 0.39 rest 0.05 lead [-0.0922, -0.1703, -0.0156] A -0.12 C -0.06 chain 0.06/0.15/0.02 new 2812 run 0 
+  separate_lot   own 0.23 other 0.24 rest 0.07 lead [-0.0109, -0.0766, 0.0688] A -0.06 C 0.04 chain 0.01/0.01/0.01 new 2632 run 0 
+  shared_grow    own 0.26 other 0.22 rest 0.05 lead [0.0406, -0.0766, 0.15] A 0.11 C -0.03 chain 0.03/0.03/0.01 new 2694 run 0 
+  shared_long    own 0.33 other 0.37 rest 0.07 lead [-0.0391, -0.2, 0.1031] A -0.06 C -0.02 chain 0.02/0.09/0.01 new 2806 run 0 
+  shared_lot     own 0.21 other 0.19 rest 0.06 lead [0.0141, -0.1062, 0.1172] A 0.04 C -0.01 chain 0.00/0.01/0.00 new 2651 run 0 
+
+書く前の試し（配線 320〜322、8 seed、own / other。w80 は 1 段 80 ms 以内の連なり、on10-80 は終わりが 10〜80 ms に点く割合）
+320 OK scr0.50 held0.46 {'A': 2, 'M': 19, 'B': 39, 'C': 33, 'N': 25, 'D': 8} 13s
+    alone grow own 0.25 other 0.26 chance 0.07 onlyown 0.24 onlyother 0.25 step1 0.20 runaway 0.0 new 2408 | w80 0.28/0.36 on10-80 0.93/0.81 [ 0.46 -0.47]
+    separate grow own 0.19 other 0.09 chance 0.05 onlyown 0.15 onlyother 0.05 step1 0.18 runaway 0.0 new 2690 | w80 0.26/0.20 on10-80 0.53/0.29 [ 0.31  0.06 -0.12  0.16]
+    shared grow own 0.16 other 0.17 chance 0.04 onlyown 0.05 onlyother 0.06 step1 0.09 runaway 0.0 new 2552 | w80 0.21/0.27 on10-80 0.50/0.37 [-0.01  0.01 -0.2   0.14]
+   81s
+321 OK scr0.25 held0.21 {'A': 1, 'M': 17, 'B': 31, 'C': 7, 'N': 24, 'D': 36} 9s
+    alone grow own 0.22 other 0.22 chance 0.05 onlyown 0.00 onlyother 0.00 step1 0.28 runaway 0.0 new 2315 | w80 0.25/0.28 on10-80 0.85/0.72 [0. 0.]
+    separate grow own 0.15 other 0.02 chance 0.05 onlyown 0.14 onlyother 0.01 step1 0.07 runaway 0.0 new 2584 | w80 0.28/0.17 on10-80 0.55/0.30 [ 0.31 -0.03  0.18  0.05]
+    shared grow own 0.18 other 0.13 chance 0.05 onlyown 0.08 onlyother 0.04 step1 0.15 runaway 0.0 new 2691 | w80 0.24/0.18 on10-80 0.56/0.33 [ 0.17  0.04  0.01 -0.04]
+   70s
+322 OK scr0.44 held0.37 {'A': 43, 'M': 24, 'B': 11, 'C': 35, 'N': 19, 'D': 4} 12s
+    alone grow own 0.28 other 0.11 chance 0.08 onlyown 0.20 onlyother 0.03 step1 0.33 runaway 0.0 new 1874 | w80 0.48/0.29 on10-80 0.49/0.21 [0.2  0.14]
+    separate grow own 0.33 other 0.13 chance 0.10 onlyown 0.26 onlyother 0.06 step1 0.24 runaway 0.0 new 2597 | w80 0.43/0.25 on10-80 0.44/0.23 [-0.16  0.78  0.25 -0.06]
+    shared grow own 0.12 other 0.16 chance 0.06 onlyown 0.06 onlyother 0.10 step1 0.18 runaway 0.0 new 2577 | w80 0.26/0.22 on10-80 0.26/0.24 [-0.16  0.09  0.03 -0.13]
+   75s
+323 OK scr0.12 held0.22 {'A': 2, 'M': 21, 'B': 40, 'C': 15, 'N': 33, 'D': 27} 25s
+320 OK scr0.50 held0.46 {'A': 2, 'M': 19, 'B': 39, 'C': 33, 'N': 25, 'D': 8} 11s
+    separate long own 0.29 other 0.07 chance 0.09 onlyown 0.27 onlyother 0.06 step1 0.23 runaway 0.0 new 2777 | w80 0.37/0.16 on10-80 0.72/0.19 [ 0.42  0.38 -0.2   0.27]
+    separate lot own 0.01 other 0.00 chance 0.01 onlyown 0.01 onlyother 0.00 step1 -0.01 runaway 0.0 new 2528 | w80 0.02/0.04 on10-80 0.28/0.12 [ 0.01 -0.01  0.01  0.01]
+    separate wide own 0.00 other 0.00 chance 0.01 onlyown 0.00 onlyother 0.00 step1 0.02 runaway 0.0 new 0 | w80 0.00/0.00 on10-80 0.22/0.05 [0.   0.   0.01 0.  ]
+    shared long own 0.21 other 0.15 chance 0.07 onlyown 0.15 onlyother 0.09 step1 0.11 runaway 0.0 new 2667 | w80 0.29/0.29 on10-80 0.70/0.32 [ 0.13  0.21 -0.32  0.22]
+    shared lot own 0.01 other 0.01 chance 0.01 onlyown 0.01 onlyother 0.00 step1 0.00 runaway 0.0 new 2393 | w80 0.05/0.05 on10-80 0.27/0.10 [-0.01  0.01  0.02  0.  ]
+    shared wide own 0.00 other 0.00 chance 0.00 onlyown 0.00 onlyother 0.00 step1 0.04 runaway 0.0 new 0 | w80 0.01/0.01 on10-80 0.20/0.09 [ 0.   -0.01  0.    0.01]
+   111s
+321 OK scr0.25 held0.21 {'A': 1, 'M': 17, 'B': 31, 'C': 7, 'N': 24, 'D': 36} 9s
+    separate long own 0.24 other 0.13 chance 0.09 onlyown 0.16 onlyother 0.05 step1 0.17 runaway 0.0 new 2750 | w80 0.39/0.28 on10-80 0.59/0.37 [0.06 0.08 0.24 0.06]
+    separate lot own 0.02 other 0.01 chance 0.01 onlyown 0.02 onlyother 0.01 step1 0.07 runaway 0.0 new 2434 | w80 0.17/0.05 on10-80 0.20/0.10 [ 0.02  0.   -0.02  0.01]
+    separate wide own 0.00 other 0.00 chance 0.01 onlyown 0.00 onlyother 0.00 step1 0.01 runaway 0.0 new 0 | w80 0.03/0.01 on10-80 0.14/0.10 [0. 0. 0. 0.]
+    shared long own 0.20 other 0.14 chance 0.05 onlyown 0.12 onlyother 0.06 step1 0.12 runaway 0.0 new 2773 | w80 0.30/0.21 on10-80 0.58/0.38 [0.12 0.   0.09 0.02]
+    shared lot own 0.00 other 0.00 chance 0.01 onlyown 0.00 onlyother 0.00 step1 0.01 runaway 0.0 new 2503 | w80 0.05/0.03 on10-80 0.21/0.14 [ 0.    0.01 -0.01  0.  ]
+    shared wide own 0.00 other 0.00 chance 0.00 onlyown 0.00 onlyother 0.00 step1 -0.02 runaway 0.0 new 0 | w80 0.01/0.00 on10-80 0.12/0.07 [0.   0.01 0.01 0.  ]
+   99s
+322 OK scr0.44 held0.37 {'A': 43, 'M': 24, 'B': 11, 'C': 35, 'N': 19, 'D': 4} 8s

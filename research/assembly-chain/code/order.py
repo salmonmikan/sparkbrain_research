@@ -117,10 +117,11 @@ def respond(
     cut_branches: int = CUT_BRANCHES,
     physics: FieldPhysics = exp1.PHYSICS,
     extra: Any = (),
+    places: dict[str, range] = PLACES,
 ) -> tuple[np.ndarray, float, np.ndarray]:
     """Rows of (poke, cut, branch, ms, Assembly), the resting rate, and per run (at rest first, then
     by branch and poke) the rates (Hz) held for 50 and 200 ms. Learning is off.
-    ``extra``: connections the field did not start with, see field.py."""
+    ``extra``: connections the field did not start with, see field.py. ``places``: what is poked."""
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     total = WARM_MS + BRANCHES * BETWEEN_MS + run_ms
     f = Field(physics, 3_000_000 + seed, total, topology, extra)
@@ -135,13 +136,13 @@ def respond(
     high = [(held(t, f.n), held(t, f.n, 20))]
     rows = []
     for k in range(BRANCHES):
-        for s, name in enumerate(POKES):
+        for s, name in enumerate(("none", *places)):
             for cut in (0, 1) if k < cut_branches else (0,):
                 b = f.branch()
                 if cut:
                     b.cut(from_receptor)
                 if name != "none":
-                    b.inject(poke(PLACES[name]))
+                    b.inject(poke(places[name]))
                 t, u = b.run(run_ms)
                 high.append((held(t, f.n), held(t, f.n, 20)))
                 m, a = asm.onsets(asm.ms_raster(t - f.t, u, run_ms, f.n), groups)
