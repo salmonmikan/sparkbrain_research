@@ -66,20 +66,21 @@ EDITS = [
 ]
 
 
-def source() -> str:
+def source(edits: list[tuple[str, str]] = EDITS) -> str:
     text = fast.SOURCE.read_text()
-    for old, new in EDITS:
+    for old, new in edits:
         if text.count(old) != 1:
             raise RuntimeError(f"fast.c changed, no single place for: {old!r}")
         text = text.replace(old, new)
     return text
 
 
-def install() -> None:
-    """From here on this process runs ``FastLive`` on the library that knows both caps."""
-    if getattr(fast._lib, "two_caps", False):
+def install(edits: list[tuple[str, str]] = EDITS, mark: str = "two_caps") -> None:
+    """From here on this process runs ``FastLive`` on the library that knows both caps
+    (or whatever else ``edits`` adds to a copy of fast.c)."""
+    if getattr(fast._lib, mark, False):
         return
-    text = source()
+    text = source(edits)
     tag = hashlib.sha256(text.encode()).hexdigest()[:16]
     out = Path(tempfile.gettempdir()) / f"sparkbrain-split-{os.getuid()}-{tag}.so"
     if not out.exists():
@@ -90,7 +91,7 @@ def install() -> None:
         tmp.replace(out)
     lib: Any = ct.CDLL(str(out))
     lib.sim_new.restype = lib.sim_clone.restype = ct.c_void_p
-    lib.two_caps = True
+    setattr(lib, mark, True)
     fast._lib = lib
 
 
