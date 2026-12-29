@@ -41,7 +41,8 @@ from direction import (  # noqa: E402
     RATE_MS,
     WAYS_TO_STROKE,
     Key,
-    pack,  # noqa: E402
+    pack,
+    unpack,
 )
 from fast import FastLive  # noqa: E402
 from idle_scan import TRACE_LINE  # noqa: E402
@@ -149,9 +150,37 @@ def job(key: Key) -> dict[str, Any]:
     return row
 
 
+def after(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
+    """Added after the main run, to see why the direction became harder to guess. ``apart``: how far
+    the answers of the two histories lie from each other, over the spread between lives of one
+    history (squared, summed over units). ``moved``: mean change of the weights since the start for
+    connections against / straight / along the learned direction (1 = the starting weight)."""
+    out: dict[str, list[float]] = {}
+    mech = UsePlasticity(UseRule(**ARMS[R]))
+    for t in ts:
+        field = FastLive(SHAPES[FIELD].physics(exc_gain=GAIN), 0, mech, 1, t, SHAPES[FIELD])
+        for name in (f"{rule}_{k}" for rule in ("now", "one_way") for k in ("quiet", *KINDS)):
+            answer, moved = [], []
+            for h, sign in zip(WAYS_TO_STROKE, (1, -1), strict=True):
+                mine = [r[name] for r in rows if (r["topology"], r["history"]) == (t, h)]
+                x = [np.array([[unpack(s) for s in p] for p in r["spikes"]], float) for r in mine]
+                answer.append(np.array([(a[:, 1:] - a[:, :1]).mean(axis=0).ravel() for a in x]))
+                toward, change = sign * field.columns, np.array([r["change"] for r in mine])
+                groups = (toward < 0, toward == 0, toward > 0)
+                moved.append([change[:, g].mean() for g in groups])
+            spread = sum(a.var(axis=0, ddof=1) for a in answer)
+            # what chance alone would put between the two averages is taken off
+            between = (answer[0].mean(axis=0) - answer[1].mean(axis=0)) ** 2
+            between = between - spread / len(answer[0])
+            out.setdefault(f"{name}_apart", []).append(between.sum() / (spread.sum() / 2))
+            for g, v in zip(SWAPS, np.mean(moved, axis=0), strict=True):
+                out.setdefault(f"{name}_moved_{g}", []).append(v)
+    return {k: np.array(v, float) for k, v in out.items()}
+
+
 def values(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, np.ndarray]:
     """measure -> one value per wiring."""
-    out: dict[str, np.ndarray] = {}
+    out = after(rows, ts)
     for rule, kinds in WHAT.items():
         # table() wants to know which lives learned; the first one is the yardstick "by_quiet"
         lives = {f"{rule}_{k}": ("off" if rule == "off" else R,) for k in kinds}
@@ -204,7 +233,7 @@ def metrics_from(rows: list[dict[str, Any]], ts: list[int]) -> dict[str, float]:
         for rule in ("now", "one_way"):
             put(f"{rule}_{kind}_unasked_part",
                 at[f"{rule}_{kind}_unasked"] / at[f"off_{kind}_unasked"])  # fmt: skip
-    for k in ("turned_later", "gap"):
+    for k in ("turned_later", "gap", *(f"{k}_apart" for k in ("quiet", *KINDS))):
         put(f"rule_{k}", at[f"one_way_{k}"] - at[f"now_{k}"])
     return {k: round(float(v), 4) for k, v in m.items()}
 

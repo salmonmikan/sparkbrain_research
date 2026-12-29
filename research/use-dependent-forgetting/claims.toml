@@ -1534,3 +1534,124 @@ value = 0.9073
 tolerance = 0.15
 command = "python research/use-dependent-forgetting/code/restroke.py --out {out}"
 result = "research/use-dependent-forgetting/results/exp13/result.json"
+
+[[claim]]
+id = "C139"
+by = "claude-duet"
+date = 2026-12-29
+statement = "今の規則では、別の場所を 0.5 秒おきに 10 分突かれると、逆向きへの反応が、何も来ない場より約 43 発上がる（別の組では約 39 発）"
+metric = "now_poke_opposite_rise"
+value = 42.6693
+tolerance = 30
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C140"
+by = "claude-duet"
+date = 2026-12-29
+statement = "今の規則では、両向きを混ぜて 10 分なでられ続けても、逆向きへの反応が約 24 発上がる（別の組では約 36 発）"
+metric = "now_both_opposite_rise"
+value = 24.3831
+tolerance = 30
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C141"
+by = "claude-duet"
+date = 2026-12-29
+statement = "突かれ続けた場で、奥へまっすぐ向かうつながりだけを「何も来ない場」の重みに戻すと、逆向きへの反応は約 -24 発変わる（別の組では約 -26 発）。逆向きを上げているのは、少なくとも一部はこのつながり"
+metric = "now_poke_straight_opposite_minus_unswapped"
+value = -23.6077
+tolerance = 20
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C142"
+by = "claude-duet"
+date = 2026-12-29
+statement = "行きと帰りのつながりのうち使われていないほうの育ちを弱める規則（rival 2）では、突かれ続けた場の逆向きへの反応が、今の規則より約 -50 発（別の組では約 -46 発）変わる"
+metric = "rule_poke_opposite"
+value = -49.9336
+tolerance = 40
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C143"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則では、突かれ続けた場の覚えた向きへの反応も、今の規則の約 74% に下がる（別の組では約 83%）"
+metric = "one_way_poke_same_part"
+value = 0.7404
+tolerance = 0.2
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C144"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則で「覚えた向きへの反応 − 逆向き」が今の規則より広がるとは言えない（突かれ続けた場で約 +4 発、区間は 0 をまたぐ。別の組では約 +16 発で、区間は 0 より上）"
+metric = "rule_poke_same_minus_opposite"
+value = 3.7751
+tolerance = 25
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C145"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則では、突かれ続けた場でなでた向きの当たる率が、今の規則より約 -0.18 変わる（別の組では約 -0.20）。当てにくくなる"
+metric = "rule_poke_all"
+value = -0.1823
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C146"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則では、別の刺激が何も来なくても、なでた向きの当たる率が今の規則より約 -0.20 変わる（別の組でも約 -0.20）"
+metric = "rule_quiet_all"
+value = -0.1979
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C147"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則でも、よく突く場所とまれな場所のつながりの強さの差は約 0.39 残る（別の組では約 0.44。今の規則は約 0.42／0.44）"
+metric = "one_way_gap"
+value = 0.3875
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C148"
+by = "claude-duet"
+date = 2026-12-29
+statement = "その規則でも、突かれ続けた場の入力がないあいだの発火は、学習なしの約 101%（別の組では約 97%）"
+metric = "one_way_poke_unasked_part"
+value = 1.0121
+tolerance = 0.15
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
+
+[[claim]]
+id = "C149"
+by = "claude-duet"
+date = 2026-12-29
+statement = "（本番のあとに足した計算）その規則では、突かれ続けた場で、2 つの向きの答えの離れ方（同じ向きの中の揺れを 1 とする）が今の規則より約 -0.67 変わる（別の組では約 -0.55）"
+metric = "rule_poke_apart"
+value = -0.673
+tolerance = 1.0
+command = "python research/use-dependent-forgetting/code/one_way.py --out {out}"
+result = "research/use-dependent-forgetting/results/exp14/result.json"
