@@ -1,0 +1,39 @@
+{
+ "both_blocks": {
+  "N1_new_learned_add": false,
+  "N1_new_learned_swap": true,
+  "N2_new_stay_add": true,
+  "K1_first_kept": false,
+  "K2_no_more_mixups": true,
+  "C1_few_each_add": true,
+  "C2_follows_swap": false,
+  "C3_no_runaway": true
+ },
+ "yes": {
+  "learned": false,
+  "kept": false,
+  "number": false
+ },
+ "blocks": {
+  "a": {
+   "N1_new_learned_add": false,
+   "N1_new_learned_swap": true,
+   "N2_new_stay_add": true,
+   "K1_first_kept": false,
+   "K2_no_more_mixups": true,
+   "C1_few_each_add": true,
+   "C2_follows_swap": false,
+   "C3_no_runaway": true
+  },
+  "b": {
+   "N1_new_learned_add": false,
+   "N1_new_learned_swap": true,
+   "N2_new_stay_add": true,
+   "K1_first_kept": false,
+   "K2_no_more_mixups": true,
+   "C1_few_each_add": true,
+   "C2_follows_swap": false,
+   "C3_no_runaway": true
+  }
+ }
+}
