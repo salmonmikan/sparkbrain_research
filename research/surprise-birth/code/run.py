@@ -78,11 +78,11 @@ def give(life: Life, pair: Pair, label: str) -> None:
 
 
 def live(seed: int, birth: Birth, rule: UseRule | None = RULE, topology: int = 41,
-         rest_ms: int = 30_000, news: bool = True) -> dict[str, Any]:  # fmt: skip
+         rest_ms: int = 30_000, news: bool = True, make: Any = Life) -> dict[str, Any]:  # fmt: skip
     pairs, a, b = stream(seed)
     waits = np.random.default_rng([seed, 6]).integers(900, 1500, len(a) + len(b)).tolist()
     total = 3000 + sum(waits) + 60 * (len(a) + len(b)) + rest_ms
-    life = Life(seed, birth, rule, total, topology)
+    life = make(seed, birth, rule, total, topology)
 
     def test() -> dict[str, Any]:
         hits = recall(life.g, [p[0] for p in pairs[:6]], TRIES, seed + 10**6)

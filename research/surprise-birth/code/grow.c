@@ -256,6 +256,27 @@ void sim_retune(Sim *s, int u, double threshold, double fade, double much) {
     s->base[u] = threshold; s->fade[u] = fade;
     for (int j = 0; j < s->in[u].n; j++) { s->w[s->in[u].e[j]] *= much; s->w0[s->in[u].e[j]] *= much; }
 }
+/* Unit u keeps its life, its links out and how often they were right, and listens to other
+ * units from now on. ``lag``: how late what it says arrives. */
+int sim_rewire(Sim *s, int u, int ki, const int *from, const double *win, const double *din, double lag) {
+    while (s->in[u].n) {
+        int e = s->in[u].e[0];
+        drop(&s->out[s->src[e]], e); drop(&s->in[u], e);
+        s->src[e] = -1; s->w[e] = 0;
+    }
+    s->budget[u] = 0;
+    int e = s->m0;
+    for (int i = 0; i < ki; i++) {
+        while (e < s->m && s->src[e] >= 0) e++;
+        if (e == s->cap_m) return -1;
+        if (e == s->m) s->m++;
+        s->src[e] = from[i]; s->dst[e] = u; s->w[e] = s->w0[e] = win[i]; s->delay[e] = din[i];
+        s->use[e] = 0; s->born[e] = 1;
+        add(&s->out[from[i]], e); add(&s->in[u], e); s->budget[u] += win[i];
+    }
+    for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = lag;
+    return 0;
+}
 void sim_by_hit(Sim *s, int on) { s->by_hit = on; }
 static void learn_use(Sim *s, double t, int u, double much) {
     int changed = 0; List *l = &s->in[u];

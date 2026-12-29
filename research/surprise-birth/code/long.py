@@ -14,8 +14,9 @@ SHARE_NEW = 0.3
 
 
 def through(
-    seed: int, birth: Birth, rule: UseRule, topology: int = 41, minutes: int = 30
-) -> tuple[Life, list[Pair], list[Pair]]:
+    seed: int, birth: Birth, rule: UseRule, topology: int = 41, minutes: int = 30,
+    make: Any = Life,
+) -> tuple[Any, list[Pair], list[Pair]]:  # fmt: skip
     """The life at its end, the three old pairs and the new ones in order."""
     from run import give
 
@@ -28,7 +29,7 @@ def through(
 
     epochs = minutes * 60_000 // EPOCH_MS
     old, new = [pair() for _ in range(3)], [pair() for _ in range(epochs)]
-    life = Life(seed, birth, rule, 3000 + epochs * EPOCH_MS, topology)
+    life = make(seed, birth, rule, 3000 + epochs * EPOCH_MS, topology)
     life.run(3000)
     for k in range(epochs):
         end = 3000 + (k + 1) * EPOCH_MS
