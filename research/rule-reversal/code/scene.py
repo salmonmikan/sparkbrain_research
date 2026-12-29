@@ -154,13 +154,21 @@ class Scenes(Turning):
             twin.lib.sim_delay(twin.ptr, unit, ct.c_double(delay))
 
 
-def stimuli(seed: int) -> tuple[list[Pair], list[tuple[int, ...]]]:
-    """Three cues, each with a rest for scene 0 (rows 0-2) and one for scene 1 (rows 3-5); and
-    the two scenes. Cues and scenes come from the same eight places and share one at most."""
+def stimuli(
+    seed: int, scenes: int = 2, alike: bool = False
+) -> tuple[list[Pair], list[tuple[int, ...]]]:
+    """Three cues with a rest for every scene (row 3s + i: cue i in scene s), and the scenes. Cues
+    and scenes come from the same eight places and share one at most. There are six rests: scenes
+    0 and 1 have three each of their own; 2 and 3 use those again, each after the next cue, so
+    that every rest has one cue at least that it never follows. ``alike`` (four scenes): a cue has
+    two rests only, and any two scenes agree on one of the three cues."""
     rng = np.random.default_rng([seed, 31])
     halves = rng.permutation(16).reshape(2, 8)
-    first, rests = draw(rng, halves[0], 5), draw(rng, halves[1], 6)
-    return [(first[i % 3], rests[i]) for i in range(6)], first[3:]
+    first, rests = draw(rng, halves[0], 3 + scenes), draw(rng, halves[1], 6)
+    rows = [3 * (s % 2) + (i + s // 2) % 3 for s in range(scenes) for i in range(3)]
+    if alike:
+        rows = [0, 1, 2, 0, 4, 5, 3, 1, 5, 3, 4, 2]
+    return [(first[k % 3], rests[r]) for k, r in enumerate(rows)], first[3:]
 
 
 __all__ = ["GAP", "TAP", "Life", "Placed", "Scenes", "stimuli"]
