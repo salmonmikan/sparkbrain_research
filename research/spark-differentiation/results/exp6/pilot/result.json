@@ -403,6 +403,7 @@
   "field_rate_gone_after_10": 4.601628817617893,
   "field_peak_gone_after_10": 0.550000011920929,
   "line_R1_after_2_connections_grow_in_the_empty_place": 0.0,
+  "line_R1n_after_2_the_empty_place_makes_little_difference": 1.0,
   "line_R2_after_2_connections_grow_when_guarded": 1.0,
   "line_R3_after_2_field_uses_the_young": 0.0,
   "line_R4_after_2_field_leans_on_them_for_the_second": 0.0,
@@ -415,6 +416,7 @@
   "line_R6_after_2_mark_in_second_more_than_beside_the_elder": 0.0,
   "line_R6g_after_2_mark_in_second_more_when_guarded": 0.0,
   "line_R1_after_10_connections_grow_in_the_empty_place": 0.0,
+  "line_R1n_after_10_the_empty_place_makes_little_difference": 1.0,
   "line_R2_after_10_connections_grow_when_guarded": 1.0,
   "line_R3_after_10_field_uses_the_young": 0.0,
   "line_R4_after_10_field_leans_on_them_for_the_second": 0.0,
@@ -3059,5 +3061,6 @@
  },
  "raw": [
   "research/spark-differentiation/results/exp6/pilot/raw.npz"
- ]
+ ],
+ "note": "line_R1n_* was added after this pilot and calculated from the same raw file"
 }
