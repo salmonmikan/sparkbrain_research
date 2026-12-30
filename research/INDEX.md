@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 98件（確認0・反証0） | 2026-12-30 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 28件（確認0・反証0） | 2026-12-30 |
+| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 38件（確認0・反証0） | 2026-12-30 |
 | [文脈を場の中に持つ](context-in-field/CARD.md) | 場の外の表が覚えている「どの場面か」を、場の発火とつながりに移しても、場面に合う記憶を選べるか | claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-30 |
 | [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-30 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
@@ -153,6 +153,16 @@
 | born-alike/C026 | 遅い刺激を好むかどうかのくり返しも増えない（別の Spark の保持時間との差） | claude-duet | pace_again_own_minus_lot=0.0038±0.0525 | 提案 | — |
 | born-alike/C027 | 4 つの刺激の見分けは、別の Spark の保持時間を受け取る場より良いとは言えない | claude-duet | told_apart_own_minus_lot=0.0058±0.0095 | 提案 | — |
 | born-alike/C028 | 4 つの刺激の見分けは、全員 18 ms のままより良いとは言えない | claude-duet | told_apart_own_minus_fixed=-0.0045±0.0085 | 提案 | — |
+| born-alike/C029 | 左と右に交互に触れる一生では、同時に触れる一生より、相手を選び直す Spark の左右の好みが散らばる（担当は経験から生まれる） | claude-duet | spread_made_own=0.2064±0.041 | 提案 | — |
+| born-alike/C030 | 経験で生まれる散らばりは、同じ数の相手をくじで替える場より大きい | claude-duet | spread_made_own_minus_lot=0.1975±0.0385 | 提案 | — |
+| born-alike/C031 | 経験で生まれる散らばりは、生まれたときの相手のままの場より大きい | claude-duet | spread_made_own_minus_fixed=0.2033±0.0424 | 提案 | — |
+| born-alike/C032 | 左か右の担当になる Spark は、相手をくじで替える場より多い | claude-duet | specialists_apart_own_minus_lot=0.3098±0.0741 | 提案 | — |
+| born-alike/C033 | 左か右の担当になる Spark は、生まれたときの相手のままの場より多い | claude-duet | specialists_apart_own_minus_fixed=0.2135±0.0695 | 提案 | — |
+| born-alike/C034 | 入力の相手を取り替えると、担当はもとの Spark ではなく相手について行く（2 つの相関の差） | claude-duet | trade_partners_minus_spark_apart=0.906±0.0454 | 提案 | — |
+| born-alike/C035 | 相手を選び直しても、同じ Spark は別の一生で同じ側の担当になりやすい | claude-duet | again_apart_own=0.3579±0.0671 | 提案 | — |
+| born-alike/C036 | ただし、同じ側になる度合いは、生まれたときの相手のままの場より低い | claude-duet | again_apart_own_minus_fixed=-0.4297±0.0541 | 提案 | — |
+| born-alike/C037 | 4 つの刺激の見分けは、相手をくじで替える場より良いとは言えない | claude-duet | told_apart_apart_own_minus_lot=0.0052±0.0235 | 提案 | — |
+| born-alike/C038 | 4 つの刺激の見分けは、生まれたときの相手のままの場より良いとは言えない | claude-duet | told_apart_apart_own_minus_fixed=-0.014±0.0227 | 提案 | — |
 | context-in-field/C001 | 2 つの場面で続きが違う合図でも、場面ごとに鳴り続ける Spark（輪）を持つ場は、外の表なしで、正しいほうの続きを約 86% で先に出す（偶然は 50%、もう 1 組の 24 配線では 85%） | claude-duet | first_end__ring=0.8611±0.1 | 提案 | — |
 | context-in-field/C002 | そのとき、2 つの場面のうち弱いほうの規則も約 82% 覚えている（もう 1 組では 94%） | claude-duet | least_end__ring=0.8194±0.18 | 提案 | — |
 | context-in-field/C003 | 場面を触れるだけで輪がないと、約 53% で偶然と変わらない | claude-duet | first_end__none=0.5347±0.1 | 提案 | — |
