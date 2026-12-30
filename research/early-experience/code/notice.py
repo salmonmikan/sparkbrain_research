@@ -6,7 +6,8 @@ The life of experiment 5 with a long rest: four experiences of 2 minutes in worl
 apart), 160 seconds of even input after each, 4 minutes of even input at the end. One unit may be
 born every 47 seconds from the end of the first experience on, 18 in all. ``regular`` spends them
 as they come. ``noticed`` saves them until the field's own firing in the 20 ms after a touch,
-averaged over the last 20 touches, is further than usual from its average since the start.
+in a fading average (a new touch counts 1/20), is further than usual from its average since the
+start.
 ``shifted`` has the births of ``noticed``, moved in time by one distance for each wiring.
 Plan and lines: ../notes/exp6_plan_20261231.md.
 """
@@ -88,7 +89,8 @@ def allowed(topology: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 class Notice:
-    """How far the answers to the last touches are from the average answer since the start."""
+    """How far the recent answers are from the average answer since the start. Recent: a fading
+    average, every new answer counts 1 / ``LAST`` (not the plain mean of the last ``LAST``)."""
 
     def __init__(self, units: int) -> None:
         self.now, self.ever = np.zeros(units), np.zeros(units)
