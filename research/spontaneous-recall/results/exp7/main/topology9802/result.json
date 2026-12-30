@@ -1,0 +1,54 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "9821ce0f",
+ "metrics": {
+  "topology": 9802,
+  "assemblies": 35,
+  "clear": 0.1688,
+  "up_start": 0.125,
+  "own_start": 5.875,
+  "clean_start": 0.0,
+  "hz_start": 5.6952,
+  "moved_start": 0.0151,
+  "links_start": 2882.1875,
+  "link_1_start": 0.3622,
+  "link_2_start": 0.3458,
+  "up_long": 0.0312,
+  "own_long": 0.4688,
+  "clean_long": 0.0,
+  "hz_long": 5.7455,
+  "moved_long": 0.0994,
+  "links_long": 2380.8125,
+  "link_1_long": 0.2413,
+  "link_2_long": 0.2524,
+  "runaway": 0
+ },
+ "created": "2026-12-31T04:50:53+09:00",
+ "command": "python research/spontaneous-recall/code/long.py --out research/spontaneous-recall/results/exp7/main/topology9802 --topology 9802 --seeds 2000 2008 --quiet 60000 --wait 600000",
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007
+ ],
+ "config": {
+  "inhibition": 2.0,
+  "width": 48,
+  "cycles": 20,
+  "wait_ms": 600000,
+  "quiet_ms": 60000,
+  "step_ms": 40,
+  "up": 6.0,
+  "level": 0.95,
+  "topology": 9802
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp7/main/topology9802/raw.npz"
+ ]
+}
