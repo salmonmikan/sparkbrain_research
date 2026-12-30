@@ -115,7 +115,9 @@ def measures(raw: Raw, idx: np.ndarray) -> dict[str, np.ndarray]:
             out[f"trace{p + 1}_{rule}"] = (lean * SIGNS[:, p]).mean(1)
         out[f"answer_{rule}"] = x.mean((1, 2))
     for k in [k.removesuffix("_keep") for k in out if k.endswith("_keep")]:
-        out[f"{k}_fade_minus_keep"] = out[f"{k}_fade"] - out[f"{k}_keep"]
+        for rule in RULES:
+            if rule != "keep":
+                out[f"{k}_{rule}_minus_keep"] = out[f"{k}_{rule}"] - out[f"{k}_keep"]
     return out
 
 

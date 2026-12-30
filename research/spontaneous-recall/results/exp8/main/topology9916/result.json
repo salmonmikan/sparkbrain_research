@@ -1,0 +1,54 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "9a171c74",
+ "metrics": {
+  "topology": 9916,
+  "assemblies": 31,
+  "clear": 0.4875,
+  "up_none": 0.3125,
+  "own_none": 12.25,
+  "clean_none": 0.125,
+  "hz_none": 5.7076,
+  "on_path_none": 0.0742,
+  "links_none": 2835.125,
+  "link_1_none": 9.7106,
+  "link_2_none": 0.9822,
+  "up_two": 0.5625,
+  "own_two": 14.4375,
+  "clean_two": 0.25,
+  "hz_two": 5.5941,
+  "on_path_two": 0.1259,
+  "links_two": 456.625,
+  "link_1_two": 4.9308,
+  "link_2_two": 2.2721,
+  "runaway": 0,
+  "both_none": 0.125,
+  "mixed_none": 0.25,
+  "both_two": 0.25,
+  "mixed_two": 0.0625
+ },
+ "created": "2026-12-31T07:16:59+09:00",
+ "command": "python research/spontaneous-recall/code/unmixed.py --out research/spontaneous-recall/results/exp8/main/topology9916 --topology 9916 --seeds 2100 2104 --quiet 60000 --wait 0",
+ "seeds": [
+  2100,
+  2101,
+  2102,
+  2103
+ ],
+ "config": {
+  "inhibition": 2.0,
+  "width": 48,
+  "cycles": 20,
+  "wait_ms": 0,
+  "quiet_ms": 60000,
+  "step_ms": 40,
+  "up": 6.0,
+  "level": 0.975,
+  "topology": 9916
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp8/main/topology9916/raw.npz"
+ ]
+}
