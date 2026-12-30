@@ -2,7 +2,10 @@
 
 own_kept: ``kept`` of the rule that was away, only in its own scene (``back_kept`` is the mean over
 all four scenes touched; a unit that needs its ring is silent in the other three by design).
-missed: how often the unit of the right rest says nothing by the time it is due.
+own_sparks: share of the scene-and-cue pairs (12) with a living unit that was born in that scene.
+``sparks_kept`` counts a rest once per cue, so a unit of one scene can stand in for another's; the
+ring arms need their own. Which ring a unit listens to was not written down: this is by the
+scene that was there at its birth, so it can only be too high (when that scene was misheard).
 
 python research/context-in-field/code/look2.py [--results DIR] [--out OUT]
 """
@@ -29,6 +32,10 @@ def own_kept(row: dict) -> float:
                                   pairs, s)[2][s] for s in (0, 1)]))  # fmt: skip
 
 
+def own_sparks(row: dict) -> float:
+    return len({b[1] for b in row["births"] if b[2] is None and b[1][0] in "XYZW"}) / 12
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
@@ -47,6 +54,8 @@ def main() -> None:
         first[arm] = np.array([x["back_first"] for x in q])
         wrong[arm] = np.array([x["misheard"] for x in q])
         got[arm] = {"own_kept": boot(np.array([own_kept(r) for r in mine])),
+                    **({"own_sparks": boot(np.array([own_sparks(r) for r in mine]))}
+                       if "ring" in arm else {}),
                     "misheard_over_20%": int((wrong[arm] > 0.2).sum()),
                     "misheard_median": float(np.median(wrong[arm]))}  # fmt: skip
     many = wrong["ring"] > 0.2
