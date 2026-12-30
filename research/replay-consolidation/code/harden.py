@@ -11,13 +11,15 @@ minutes leave behind besides them, the "use" that makes a connection hard to for
   fresh    no 20 minutes: silent right after teaching
   kept     20 minutes of replay, which does not count as use (the rule so far)
   hard     the same firing, now counting as use as weakly as it teaches (IDLE_USE)
-  loose    as hard, but each Assembly's spikes moved in time by an amount of its own (keep.jumble)
+  loose    the weights of hard, but the use that the same firing leaves when each Assembly's
+           spikes are moved in time by an amount of its own (keep.jumble): the order is gone
 
-Read as in keep.py. Lines: ../notes/exp2_plan_*.md.
+Read as in keep.py, judged after JUDGED_S of silence. Lines: ../notes/exp2_plan_*.md.
 """
 
 from __future__ import annotations
 
+import ctypes as ct
 import dataclasses
 from typing import Any
 
@@ -28,10 +30,11 @@ from keep import ARMS, TAUGHT, order
 
 FIRST = 9101
 KINDS = ("fresh", "kept", "hard", "loose")
-REPLAY_S, TIMES_S = 1200, (0, 1200, 2400)  # silent for so long when it is read
+REPLAY_S, TIMES_S = 1200, (0, 600, 1200)  # silent for so long when it is read
+JUDGED_S = 600
 IDLE_USE = 0.01  # as weak as learning is then
 PAIRS = {"harder": ("hard", "kept"), "order": ("hard", "loose"), "alone": ("kept", "fresh")}
-LEVEL, FLAT = 1 - 0.05 / len(PAIRS), 0.05
+LEVEL, FLAT, SAME = 1 - 0.05 / len(PAIRS), 0.05, 0.1
 
 
 def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
@@ -64,16 +67,27 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
     t, u = keep.own_spikes(live, REPLAY_S * 1000)
     if "kept" in kinds:
         after("kept", live)
-    rng = np.random.default_rng([7, seed, ARMS.index(arm)])
-    heard = {"hard": (t, u)}
-    if "loose" in kinds:
-        heard["loose"] = keep.jumble(t, u, owner, start, REPLAY_S * 1000, rng)
-    for kind, spikes in heard.items():
+
+    def counted(t: np.ndarray, u: np.ndarray) -> Any:
         live = field()
         live.switch(dataclasses.replace(WIDE, idle_use=IDLE_USE))
-        keep.hear(live, *spikes, REPLAY_S * 1000)
-        after(kind, live)
+        keep.hear(live, t, u, REPLAY_S * 1000)
+        return live
+
+    after("hard", counted(t, u))
+    if "loose" in kinds:
+        rng = np.random.default_rng([7, seed, ARMS.index(arm)])
+        apart = counted(*keep.jumble(t, u, owner, start, REPLAY_S * 1000, rng))
+        live = counted(t, u)
+        put_use(live, apart._get()[1])
+        after("loose", live)
     return np.concatenate(rows), about
+
+
+def put_use(live: Any, use: np.ndarray) -> None:
+    every = np.zeros(live.m)
+    every[live.pick] = use
+    live.lib.sim_put_use(live.ptr, every.ctypes.data_as(ct.c_void_p))
 
 
 def use_of(live: Any, topology: int, physics: Any, owner: np.ndarray, who: list[int]) -> Any:
@@ -97,7 +111,7 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
     if not out["usable"]:
         return out
     boot, got = order.exp1.boot, keep.through(raw, len(KINDS))
-    last = len(raw["times_s"]) - 1
+    at = raw["times_s"].tolist().index(JUDGED_S)
 
     def both(what: str, kind: str, k: int, back: bool = False) -> np.ndarray:
         i = KINDS.index(kind)
@@ -120,22 +134,29 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
         for kind in ("fresh", "hard"):
             out[f"shuffled_{kind}_{s}"] = boot(got["relay"][2, :, KINDS.index(kind), k].mean(1))
     for name, (a, b) in PAIRS.items():
-        out[name] = boot(both("relay", a, last) - both("relay", b, last))
+        out[name] = boot(both("relay", a, at) - both("relay", b, at))
     start = both("relay", "fresh", 0, True)
-    out["back_grew"] = boot(both("relay", "hard", last, True) - start)
+    out["back_grew"] = boot(both("relay", "hard", at, True) - start)
     any_way = got["relay"][2]
-    grew = any_way[:, KINDS.index("hard"), last] - any_way[:, KINDS.index("fresh"), 0]
+    grew = any_way[:, KINDS.index("hard"), at] - any_way[:, KINDS.index("fresh"), 0]
     out["shuffled_grew"] = boot(grew.mean(1))
     return out
 
 
 def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    return keep.means(rows, PAIRS, LEVEL)
+    """The lines of the plan."""
+    out = keep.means(rows, PAIRS, LEVEL)
+    _, low, high = out["alone"]
+    alone = "yes" if low > 0 else "no" if -SAME < low and high < SAME else "open"
+    more = {name: out[name][1] > 0 for name in ("harder", "order")}
+    stay = all(out[k][2] < FLAT for k in ("back_grew", "shuffled_grew"))
+    out["verdict"] = {"alone": alone, **more, "others_stay": stay}
+    return out
 
 
 def main() -> None:
     config = {"times_s": TIMES_S, "level": LEVEL, "kinds": KINDS}
-    config |= {"replay_s": REPLAY_S, "idle_use": IDLE_USE}
+    config |= {"replay_s": REPLAY_S, "idle_use": IDLE_USE, "judged_s": JUDGED_S}
     keep.run("harden.py", __doc__, FIRST, [1804, 1808], config, collect, summarise, over_wirings)
 
 

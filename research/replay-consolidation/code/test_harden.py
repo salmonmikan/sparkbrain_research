@@ -42,3 +42,11 @@ def test_use_of_reads_the_right_connections():
     for s, t, w, _ in new[:20]:  # the order of the new ones is the one of live.new
         k = np.flatnonzero((ends[:, 0] == s) & (ends[:, 1] == t))
         assert len(k) == 1 and weights[k[0]] == w
+
+
+def test_put_use_changes_only_the_use():
+    keep.install()
+    live, *_ = keep.teach(3, "LMR", TOP, PHYSICS, MS)
+    w, use, *_ = live._get()
+    harden.put_use(live, use[::-1])
+    assert np.array_equal(live._get()[0], w) and np.array_equal(live._get()[1], use[::-1])

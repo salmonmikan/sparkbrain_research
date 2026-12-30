@@ -59,6 +59,7 @@ void sim_hear(const double *t, const int *u, int n) {
 }
 /* no random kick arrives any more, and nothing is on its way */
 void sim_hush(Sim *s) { memset(s->nk_ptr, 0, 4 * (size_t)(s->nk_ms + 1)); s->qn = 0; }
+void sim_put_use(Sim *s, const double *use) { memcpy(s->use, use, 8 * (size_t)s->m); }
 """
 SWAP = """        if (heard_n >= 0) {
             s->spn = 0;
