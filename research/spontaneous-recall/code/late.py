@@ -114,6 +114,17 @@ def life(args: tuple[Any, ...]) -> tuple[Any, ...]:
     return free, [*high, waited, len(new)], link
 
 
+def gathered(lives: list[Any], n: int, quiet: int) -> dict[str, Any]:
+    """What ``life`` returned, arm by arm and ``n`` lives in each, as arrays to be saved."""
+    rows = [np.insert(x[0], [0, 0], divmod(i, n), 1) for i, x in enumerate(lives)]
+    return {
+        "free": np.asfortranarray(np.concatenate(rows).astype(np.uint32)),
+        "about": np.array([x[1] for x in lives], np.float32).reshape(-1, n, 4),
+        "link": np.array([x[2] for x in lives], np.float32).reshape(-1, n, 6, 6),
+        "quiet_ms": np.array(quiet),
+    }
+
+
 def collect(
     seeds: list[int],
     topology: int,
@@ -131,12 +142,7 @@ def collect(
             who = [found["place_assembly"][p] for p in two.NAMES]
             job = (topology, raw["owner"], who, found["at"], quiet, wait)
             lives = pool.map(life, [(s, a, *job) for a in arms for s in seeds], chunksize=1)
-            n = len(seeds)
-            rows = [np.insert(x[0], [0, 0], divmod(i, n), 1) for i, x in enumerate(lives)]
-            raw["free"] = np.asfortranarray(np.concatenate(rows).astype(np.uint32))
-            raw["about"] = np.array([x[1] for x in lives], np.float32).reshape(len(arms), n, 4)
-            raw["link"] = np.array([x[2] for x in lives], np.float32).reshape(-1, n, 6, 6)
-            raw["quiet_ms"] = np.array(quiet)
+            raw |= gathered(lives, len(seeds), quiet)
     return raw
 
 
@@ -257,7 +263,8 @@ def main(here: Any = None) -> None:
         command += f" --across {shown(a.across)}"
         raw_files = [f"{shown(d)}/summary.json" for d in dirs]
     else:
-        raw = collect(seeds, a.topology, a.jobs, a.quiet, a.wait, here.life, here.ARMS)
+        gather = getattr(here, "collect", collect)
+        raw = gather(seeds, a.topology, a.jobs, a.quiet, a.wait, here.life, here.ARMS)
         np.savez_compressed(a.out / "raw.npz", **raw)
         summary = summarise(raw, a.topology, here.MODES, here.ABOUT)
         config["topology"] = a.topology
