@@ -9,8 +9,10 @@ units of the next Assembly get next to nothing from the Assembly before. Here co
 by hand, from outside the field, after the learning:
 
   learned    nothing is put in
-  filled     every unit of the next Assembly gets at least ``GOAL`` from the Assembly before; what
-             it gets in all stays the same, since its other inputs are made weaker to make room
+  filled     every unit of the next Assembly is topped up to ``GOAL`` from the Assembly before; then
+             all its inputs, the new ones too, are made weaker by one factor, so that it gets as
+             much in all as it did. What is left from the Assembly before is therefore less than
+             ``GOAL`` (1.6 on average, see ``into_filled``), less than the plan's wording says
   elsewhere  as many into the same units, but from units outside the six places
   backward   as "filled", but every place is given input from the place *after* it
   added      as "filled", with nothing made weaker (for reference)
