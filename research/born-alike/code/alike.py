@@ -14,6 +14,7 @@ LEFT, RIGHT = (1, 2, 3, 4, 5), (10, 11, 12, 13, 14)
 SLOW = 30.0  # ms from one receptor to the next in a slow stroke; in a fast touch all at once
 SETTLE_MS, LIVE_MS, EVERY_MS = 3000, 120_000, 500
 WORLDS = ("X", "Y")  # X: left touched fast, right slowly. Y: the other way round
+MEETINGS = ("apart", "together")  # both fast: left and right in turn; both at once, then a pause
 FROZEN = Rule(wire=False, threshold=False)
 STIMULI: tuple[tuple[tuple[int, ...], float], ...] = (
     ((), 0.0), (LEFT, 0.0), (LEFT, SLOW), (RIGHT, 0.0), (RIGHT, SLOW))  # fmt: skip
@@ -69,7 +70,7 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
     at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
     of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there."""
-    if world not in WORLDS:
+    if world not in WORLDS + MEETINGS:
         raise ValueError(world)
     f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
     f.mute(w.born)  # not there yet
@@ -94,8 +95,13 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             f.set_weights(choose(w, now, f.partners(), choice, rng))
         path.append(now.side[w.born])
         hold_path.append(now.tau[w.born])
-        place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
-        f.poke(place, step_ms=0.0 if fast else SLOW)
+        if world in WORLDS:
+            place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
+            f.poke(place, step_ms=0.0 if fast else SLOW)
+        elif world == "apart":
+            f.poke(LEFT if k % 2 == 0 else RIGHT)
+        elif k % 2 == 0:
+            f.poke(LEFT + RIGHT)
         count += f.run(EVERY_MS)
         peak = max(peak, float(f.trace[-50:].sum() / w.n / 5.0))
     rate = count / (LIVE_MS / 1000)

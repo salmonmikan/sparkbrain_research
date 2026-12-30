@@ -8,13 +8,14 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import pytest
 
 HERE = Path(__file__).resolve().parent
 
 
 def _own(name: str) -> Any:
     """Other themes have modules of the same names: take the ones of this folder."""
-    for other in ("field", "alike", "exp1", "exp2"):
+    for other in ("field", "alike", "exp1", "exp2", "exp3"):
         old = sys.modules.get(other)
         if old is not None and Path(str(old.__file__)).parent != HERE:
             del sys.modules[other]
@@ -35,6 +36,7 @@ def _own(name: str) -> Any:
 field = _own("field")
 alike = _own("alike")
 exp2 = _own("exp2")
+exp3 = _own("exp3")
 sys.path.insert(0, str(HERE.parents[1] / "use-dependent-forgetting" / "code"))
 
 from fast import FastLive  # noqa: E402
@@ -150,3 +152,46 @@ def test_swapping_hold_times_changes_nothing_else() -> None:
     assert np.array_equal(t.w, s.w) and np.array_equal(t.side, s.side)
     x = alike.answers(w, s, (1, 2))
     assert exp2.roles(x, w.born).shape == (2, 48)
+
+
+def test_chosen_partners_stay_as_many_and_as_strong() -> None:
+    w = alike.wiring(41, True, exp3.REACH)
+    born = exp3.inputs(w, w.w)
+    assert ((born > 0).sum(1) == 12).all()
+    assert np.array_equal(born, exp3.inputs(alike.wiring(41, True), alike.wiring(41, True).w))
+    ends = {}
+    for arm in ("own", "lot"):
+        a = alike.live(w, 1, "apart", exp2.FIXED, 0.0, choice=exp3.CHOICES[arm], lot=[1])
+        ends[arm] = exp3.inputs(w, a["state"].w)
+        assert np.allclose(np.sort(ends[arm]), np.sort(born))  # as many, as strong
+        assert ((ends[arm] > 0) & (born > 0)).sum(1).max() < 12  # but others
+    assert not np.array_equal(ends["own"], ends["lot"])
+
+
+def test_trading_inputs_moves_nothing_else() -> None:
+    w = alike.wiring(41, True, exp3.REACH)
+    s = alike.live(w, 1, "apart", exp2.FIXED, 0.0, choice=exp3.OWN, lot=[1])["state"]
+    chosen = exp3.inputs(w, s.w)
+    assert np.array_equal(exp3.listening(w, s, chosen).w, s.w)
+    t = exp3.listening(w, s, chosen[::-1])
+    assert np.allclose(exp3.inputs(w, t.w), chosen[::-1])
+    others = ~np.isin(w.dst, w.born)
+    assert np.array_equal(t.w[others], s.w[others]) and np.array_equal(t.side, s.side)
+
+
+def test_both_worlds_touch_each_place_as_often(monkeypatch: pytest.MonkeyPatch) -> None:
+    w, places = alike.wiring(41, fixed_in=True), []
+    monkeypatch.setattr(alike.Field, "poke", lambda _, place, **how: places.append(tuple(place)))
+    touched = []
+    for world in alike.MEETINGS:
+        places.clear()
+        alike.live(w, 1, world, exp2.FIXED, 0.0)
+        touched.append(np.bincount([u for p in places for u in p]).tolist())
+    assert touched[0] == touched[1] and len(places) == 120
+
+
+def test_preference_is_a_share() -> None:
+    x, born = np.zeros((2, 5, 12, 176)), np.arange(128, 176)
+    x[:, 1, 0, 128], x[:, 3, 0, 129] = 9, 9
+    p, fired = exp3.prefers(x, born)
+    assert p[0] == -0.9 and p[1] == 0.9 and not p[2:].any() and fired[0] == 9
