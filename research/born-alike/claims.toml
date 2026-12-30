@@ -1,0 +1,191 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# 新しい配線 48（topology 4201〜4248）× seed 81000〜81003、16×8 の格子に Spark 48 個。計画と線は本番の前に固定した（notes/exp1_plan_20261230.md）。
+# 許容幅は、配線にわたる 95% 区間の広いほうの片側。再現コマンドは 4 並列で約 21 分。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-30
+statement = "全員 0 から始めた 48 個の Spark のうち、2 分後に押す側（side > 0.5）になる割合"
+metric = "share_pushing"
+value = 0.1573
+tolerance = 0.0160
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じく、抑える側（side < −0.5）になる割合"
+metric = "share_quieting"
+value = 0.6282
+tolerance = 0.0195
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-30
+statement = "別の一生でも同じ Spark は同じ側になる（48 個にわたる side の相関。偶然なら 0）"
+metric = "side_again_own"
+value = 0.5167
+tolerance = 0.0372
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-30
+statement = "その相関は、別の Spark の変化を受け取る場より高い（同じ量の変化、自分の経験とは無関係）"
+metric = "side_again_own_minus_lot"
+value = 0.5164
+tolerance = 0.0402
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-30
+statement = "経験の違い（左右の速さが逆）による side の差は、別の一生でも同じ形で出る（相関）"
+metric = "side_shift_again_own"
+value = 0.2669
+tolerance = 0.0508
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-30
+statement = "その相関は、別の Spark の変化を受け取る場より高い"
+metric = "side_shift_again_own_minus_lot"
+value = 0.2602
+tolerance = 0.0539
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-30
+statement = "答えをいちばん増やす 4 分の 1 は、別の一生でも場の答えに発火を足す（速い刺激のあと 60 ms、1 個あたり）"
+metric = "part_most_own"
+value = 0.2871
+tolerance = 0.1613
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-30
+statement = "答えをいちばん減らす 4 分の 1 は、別の一生でも場の答えを抑える（同じ単位）"
+metric = "part_least_own"
+value = -1.5752
+tolerance = 0.2419
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-30
+statement = "全員が押すままの場では、いちばん足さない 4 分の 1 も答えを抑えない（同じ単位）"
+metric = "part_least_plus"
+value = 0.8187
+tolerance = 0.1832
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-30
+statement = "Spark ごとの答えの中の働きは、経験と無関係な変化の場より、別の一生でよくくり返す（相関の差）"
+metric = "part_again_own_minus_lot"
+value = 0.2016
+tolerance = 0.0401
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-30
+statement = "経験の違いによる働きの差は、別の一生でも同じ形で出るが小さい（相関）"
+metric = "part_shift_again_own"
+value = 0.0890
+tolerance = 0.0341
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-30
+statement = "性質が固定の Spark でも、経験の違いは働きの差として出る（相関。つながりとしきい値の学習による）"
+metric = "part_shift_again_plus"
+value = 0.1483
+tolerance = 0.0657
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-30
+statement = "静かなときには、働きだけで選んだ下の 4 分の 1 は抑える側にならなかった（線 D2 を満たさない）"
+metric = "push_least_own"
+value = 0.3367
+tolerance = 0.2002
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-30
+statement = "分かれても、4 つの刺激の当てやすさは、経験と無関係な変化の場と変わらない（線 G1 を満たさない）"
+metric = "told_apart_own_minus_lot"
+value = 0.0122
+tolerance = 0.0186
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-30
+statement = "全員が押すままの場とも、当てやすさは変わらない（線 G2 を満たさない）"
+metric = "told_apart_own_minus_plus"
+value = 0.0064
+tolerance = 0.0422
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-30
+statement = "つながりを固定して押すと抑えるを逆にすると、場の答えは元の答えの大きさ以上に変わる（元の答え = 1）"
+metric = "lever_flipped_others"
+value = 1.8015
+tolerance = 0.2483
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ条件で保持時間を 18 → 6 ms にしても、場の答えはほとんど変わらない（元の答え = 1）"
+metric = "lever_hold_6_others"
+value = 0.0275
+tolerance = 0.0060
+command = "python research/born-alike/code/exp1.py --out {out}"
+result = "research/born-alike/results/exp1/result.json"

@@ -1,0 +1,34 @@
+{
+ "both_blocks": {
+  "F1_add_below_few": true,
+  "H1_recall_up": false,
+  "H2_no_more_mixing": true,
+  "H3_few_kept": true,
+  "W1_entries_narrower": true,
+  "U1_little_back": false
+ },
+ "yes": {
+  "falls_again": true,
+  "helps": false,
+  "entries_pay": true,
+  "holding_is_not_the_half": false
+ },
+ "blocks": {
+  "a": {
+   "F1_add_below_few": true,
+   "H1_recall_up": false,
+   "H2_no_more_mixing": true,
+   "H3_few_kept": true,
+   "W1_entries_narrower": true,
+   "U1_little_back": false
+  },
+  "b": {
+   "F1_add_below_few": true,
+   "H1_recall_up": false,
+   "H2_no_more_mixing": true,
+   "H3_few_kept": true,
+   "W1_entries_narrower": true,
+   "U1_little_back": false
+  }
+ }
+}
