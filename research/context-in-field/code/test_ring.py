@@ -77,3 +77,18 @@ def test_a_short_life_can_be_read() -> None:
     got = quantities(row)
     assert {"first_2", "first_end", "first_end_100", "first_cut", "first_swap"} <= set(got)
     assert set(ARMS) == {"ring", "table", "none", "blind", "near6", "near14"}
+
+
+def test_heard_twice_one_touch_does_not_turn_the_scene() -> None:
+    life = visits(Ringing(SEED, Shape(twice=True), 60000, SEED), "0110")
+    _, scenes = stimuli(SEED)
+    first, second = life.rings
+    assert len(life.nods) == 2 and life.going() == [first]
+    life.touch(scenes[1], "scene")
+    life.run(1500)
+    assert life.going() == [first]  # its ear fired, but once
+    for _ in range(3):
+        life.touch(scenes[1], "scene")
+        life.run(TAP - 2)
+    life.run(600)
+    assert life.going() == [second]

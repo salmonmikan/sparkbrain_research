@@ -1,0 +1,71 @@
+{
+ "ring": {
+  "own_kept": [
+   0.8854,
+   0.8394,
+   0.9271
+  ],
+  "own_sparks": [
+   0.9913,
+   0.9792,
+   1.0
+  ],
+  "misheard_over_20%": 14,
+  "misheard_median": 0.10625
+ },
+ "twice": {
+  "own_kept": [
+   0.8516,
+   0.8021,
+   0.8984
+  ],
+  "own_sparks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "misheard_over_20%": 3,
+  "misheard_median": 0.02
+ },
+ "ring_told": {
+  "own_kept": [
+   0.8976,
+   0.8611,
+   0.9306
+  ],
+  "own_sparks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "misheard_over_20%": 0,
+  "misheard_median": 0.0
+ },
+ "table": {
+  "own_kept": [
+   0.9653,
+   0.9427,
+   0.9844
+  ],
+  "misheard_over_20%": 13,
+  "misheard_median": 0.0675
+ },
+ "back_first where ring misheard > 20% / the rest": {
+  "ring": [
+   0.7142857142857143,
+   0.872549019607843
+  ],
+  "twice": [
+   0.8154761904761905,
+   0.7892156862745099
+  ],
+  "ring_told": [
+   0.8809523809523808,
+   0.8700980392156863
+  ],
+  "table": [
+   0.744047619047619,
+   0.7892156862745098
+  ]
+ }
+}
