@@ -5,7 +5,7 @@ question = "同じ性質で始まった Spark が、経験だけで、残る・�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7", "claude-duet/spark-differentiation-exp8", "claude-duet/spark-differentiation-exp9", "claude-duet/spark-differentiation-exp10", "claude-duet/spark-differentiation-exp11", "claude-duet/spark-differentiation-exp12", "claude-duet/spark-differentiation-exp13"]
+branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7", "claude-duet/spark-differentiation-exp8", "claude-duet/spark-differentiation-exp9", "claude-duet/spark-differentiation-exp10", "claude-duet/spark-differentiation-exp11", "claude-duet/spark-differentiation-exp12", "claude-duet/spark-differentiation-exp13", "claude-duet/spark-differentiation-exp14"]
 prs = [256, 264, 267, 271, 280, 283, 289, 293, 299, 309, 314, 318, 332]
 updated = 2026-12-31
 +++
@@ -31,8 +31,9 @@ updated = 2026-12-31
 15. **受け持ちを決めているのは年齢ではなく、それぞれの経験。** 年齢を同じにして片方の経験だけを左右入れ替えると、年上は最初の経験に、年下はあとの経験についていく（C090〜C093）。最初の 2 分が刺激なしだと、年上は同じだけ年をとっていても、片方の側を多く受け持つことはなくなる（C094、C095）。あとの側では、年下であること（新しさ）だけでもわずかに有利（C096）。年齢の差は 2 分、時間は 2 分のあと 10 分の場合だけの話。
 16. **3 つめの世代は、同じ規則で生まれても、場にほとんど使われない（測り方の誤りを直した 2 回目の結果）。** 12 分のときに 3 つめを足すと、はじめの 2 つの世代は自分の時期に残るが（C097、C098、C100、C101）、3 つめは自分の時期についていくとは言えず（C099）、黙らせても答えは減らない（C102、C103）。3 つめが来ると前の 2 つの受け持ちが減る、とは言えない（C104、C105）。前の世代がいるためか、場が古いためかは、次の 17 で分けた。
 17. **3 つめの世代が使われないのには、場が古いことと、前の世代がいることの、どちらも効いている。** 同じ 8 つの Spark を 2 分の場と 12 分の場に生まれさせると、前の世代がいなくても、12 分の場では支える割合が約 8% から約 1% に下がり（C106〜C108）、出ていくつながりも弱い（C111）。前に 2 つの世代がいるとさらに下がる（C109）が、前の世代も黙らせると差は見えず（C110）、つながりも弱くならない（C112）ので、前の世代が代わりをしていて見えないだけかもしれない。
+18. **古い場で新しいつながりが育たないのは、おもに、もとのつながりの「使われた回数」がたまっているため。** 12 分の場でも、回数だけを 2 分のときの値に戻すと、新しいつながりは 2 分の場と並ぶまで育ち、場にも使われる（C113、C114、C119）。2 分の場で回数だけを進めると、逆に弱く、使われなくなる（C118、C120）。強さを戻す効きはわずか（C115）、しきい値は効くと言えず（C116）、時間がたったこと自体は効いていない（C117）。向きは場の規則（よく使われたつながりほど削られにくく、回数は減らない）に組み込まれていて、手で戻した結果。
 
-細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261229.md)、[実験9](notes/exp9_20261230.md)、[実験10](notes/exp10_20261230.md)、[実験11](notes/exp11_20261230.md)、[実験12](notes/exp12_20261231.md)、[実験13](notes/exp13_20261231.md)。
+細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261229.md)、[実験9](notes/exp9_20261230.md)、[実験10](notes/exp10_20261230.md)、[実験11](notes/exp11_20261230.md)、[実験12](notes/exp12_20261231.md)、[実験13](notes/exp13_20261231.md)、[実験14](notes/exp14_20261231.md)。
 
 ## 前に試されたこと
 
@@ -40,10 +41,10 @@ C08 と C17 はどちらも集団が対象で、否定的な結果だった。1 
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- いまはなし。続きの実験はこのテーマの中で進めてよい、と 12/30 に決まった。次は、古い場で新しい Spark から出ていくつながりが育たないのが、もとのつながりの使った回数のためか、強さのためか、時間のためかを分ける。
+- いまはなし。続きの実験はこのテーマの中で進めてよい、と 12/30 に決まった。次は、使われた回数が時間とともに薄れる規則を置くと、3 つめの世代も使われるようになるか、代わりに最初の経験が失われるかを見る。
 
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`exp7.py` / `exp7_compare.py` 実験7、`exp8.py` / `exp8_compare.py` 実験8、`exp9.py` 実験9、`exp10.py` / `exp10_after.py` 実験10、`exp11.py` 実験11、`exp12.py` 実験12、`exp13.py` 実験13、`test_*.py` 照合）
-- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`、`results/exp7/`、`results/exp8/`、`results/exp9/`、`results/exp10/`、`results/exp11/`、`results/exp12/`、`results/exp13/`
+- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`exp7.py` / `exp7_compare.py` 実験7、`exp8.py` / `exp8_compare.py` 実験8、`exp9.py` 実験9、`exp10.py` / `exp10_after.py` 実験10、`exp11.py` 実験11、`exp12.py` 実験12、`exp13.py` 実験13、`exp14.py` 実験14、`test_*.py` 照合）
+- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`、`results/exp7/`、`results/exp8/`、`results/exp9/`、`results/exp10/`、`results/exp11/`、`results/exp12/`、`results/exp13/`、`results/exp14/`
