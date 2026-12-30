@@ -40,4 +40,4 @@ def test_each_rule_is_judged_against_no_rule(rules):
     assert struck.LEVEL == pytest.approx(0.9875)
     assert v["less_mixing_direct1"] and v["direct1"]["more"] and v["general_direct1"]
     assert not v["less_mixing_direct2"]  # the own end fell too
-    assert not v["less_mixing_moment"] and v["moment"]["more"] and v["when"]["more"]
+    assert not v["less_mixing_moment"] and v["moment"]["more"] and v["timing"]["more"]

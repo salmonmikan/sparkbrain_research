@@ -30,7 +30,7 @@ RULES: dict[str, Any] = {
     "moment": (grow.Growth(need=1.0), moment.Moment(open_ms=3.0)),
     "late": (grow.Growth(need=1.0), moment.Moment(open_ms=3.0, after_ms=20.0)),
 }
-JUDGED = {k: (k, "none") for k in ("direct1", "direct2", "moment")} | {"when": ("moment", "late")}
+JUDGED = {k: (k, "none") for k in ("direct1", "direct2", "moment")} | {"timing": ("moment", "late")}
 
 
 class Gate:
