@@ -1,0 +1,108 @@
+{
+ "wirings": 24,
+ "read_silent": 441,
+ "both_silent": 0.0408,
+ "only_first_silent": 0.3061,
+ "only_second_silent": 0.1474,
+ "neither_silent": 0.5057,
+ "read_up": 265,
+ "both_up": 0.6302,
+ "only_first_up": 0.234,
+ "only_second_up": 0.0981,
+ "neither_up": 0.0377,
+ "then_own_silent": [
+  0.1068,
+  0.058,
+  0.1556
+ ],
+ "then_other_silent": [
+  0.2511,
+  0.1727,
+  0.3295
+ ],
+ "then_own_up": [
+  0.8093,
+  0.7329,
+  0.8858
+ ],
+ "then_other_up": [
+  0.2842,
+  0.1839,
+  0.3846
+ ],
+ "never_taught": [
+  0.5208,
+  0.4364,
+  0.6052
+ ],
+ "strict_to_middle_taught": [
+  0.3135,
+  0.2028,
+  0.4241
+ ],
+ "strict_to_own_taught": [
+  0.0131,
+  0.0078,
+  0.0183
+ ],
+ "strict_mid_own_taught": [
+  0.2019,
+  0.1383,
+  0.2655
+ ],
+ "strict_mid_other_taught": [
+  0.1979,
+  0.1409,
+  0.255
+ ],
+ "never_shuffled": [
+  0.8177,
+  0.7716,
+  0.8638
+ ],
+ "strict_to_middle_shuffled": [
+  0.1322,
+  0.0772,
+  0.1872
+ ],
+ "strict_to_own_shuffled": [
+  0.0058,
+  0.003,
+  0.0085
+ ],
+ "strict_mid_own_shuffled": [
+  0.189,
+  0.1398,
+  0.2382
+ ],
+ "strict_mid_other_shuffled": [
+  0.1674,
+  0.1256,
+  0.2092
+ ],
+ "never_none": [
+  0.868,
+  0.8312,
+  0.9049
+ ],
+ "strict_to_middle_none": [
+  0.0494,
+  0.0351,
+  0.0636
+ ],
+ "strict_to_own_none": [
+  0.0031,
+  0.0013,
+  0.0049
+ ],
+ "strict_mid_own_none": [
+  0.0697,
+  0.0574,
+  0.0821
+ ],
+ "strict_mid_other_none": [
+  0.0743,
+  0.0612,
+  0.0875
+ ]
+}

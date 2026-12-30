@@ -1,0 +1,56 @@
+{
+ "ring": {
+  "own_kept": [
+   0.8898,
+   0.849,
+   0.9253
+  ],
+  "own_sparks": [
+   0.9948,
+   0.9861,
+   1.0
+  ],
+  "misheard_over_20%": 9,
+  "misheard_median": 0.03125
+ },
+ "ring_told": {
+  "own_kept": [
+   0.8733,
+   0.8229,
+   0.9184
+  ],
+  "own_sparks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "misheard_over_20%": 0,
+  "misheard_median": 0.0
+ },
+ "table": {
+  "own_kept": [
+   0.974,
+   0.9583,
+   0.9878
+  ],
+  "misheard_over_20%": 9,
+  "misheard_median": 0.0525
+ },
+ "table_told": {
+  "own_kept": [
+   0.9783,
+   0.9618,
+   0.9922
+  ],
+  "misheard_over_20%": 0,
+  "misheard_median": 0.0
+ },
+ "ring back_first where misheard > 20% / the rest": [
+  0.8148148148148148,
+  0.8311965811965809
+ ],
+ "corr back_first": {
+  "ring-table": 0.18654746336948974,
+  "ring-ring_told": 0.26430262752271455
+ }
+}
