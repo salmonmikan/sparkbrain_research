@@ -1,6 +1,5 @@
-"""A field woken after a hush gets the noise it would have had, and stays silent until then."""
+"""How strongly the 20 minutes count changes the use they leave, and only from 0 upward."""
 
-import ctypes as ct
 import sys
 from pathlib import Path
 
@@ -11,33 +10,28 @@ import keep
 import over
 from keep import order
 
-TOP, PHYSICS, MS = 34, order.FieldPhysics(inhibition=2.0), 4000
+TOP, PHYSICS = 34, order.FieldPhysics(inhibition=2.0)
 
 
-def test_silence_ends_with_the_same_noise():
+def test_the_stronger_it_counts_the_more_use(monkeypatch):
+    monkeypatch.setattr(over, "WAIT_S", 3)
     keep.install()
-    live, *_ = keep.teach(3, "LMR", TOP, PHYSICS, 2 * MS)
-    size = live.lib.sim_ms(live.ptr) + 1
-    was, now = np.zeros(size, np.int32), np.zeros(size, np.int32)
-    at = [x.ctypes.data_as(ct.c_void_p) for x in (was, now)]
-    live.lib.sim_noise(live.ptr, at[0], 0)
-    w = live._get()[0]
-    keep.hear(live, np.zeros(0), np.zeros(0, np.int32), MS)
-    assert (live._get()[0] <= w).all()
-    live.lib.sim_noise(live.ptr, at[0], 1)
-    live.lib.sim_noise(live.ptr, at[1], 0)
-    assert was[-1] > 0 and np.array_equal(was, now)
-    assert len(keep.own_spikes(live, MS)[0]) > 0
+    use = {k: over.lived(3, "LMR", TOP, PHYSICS, k, 0)._get()[1].sum() for k in over.COUNTS}
+    assert use["c0"] < use["c01"] < use["c03"] < use["c10"]
+    plain, *_ = keep.teach(3, "LMR", TOP, PHYSICS, 3000 + over.WAKE_MS)
+    plain.run(3000 + over.WAKE_MS)
+    assert np.isclose(plain._get()[1].sum(), use["c0"])
 
 
-def test_every_kind_waits_as_long(monkeypatch):
-    monkeypatch.setattr(over, "WAIT_S", 2)
-    keep.install()
-    ends = {}
-    for kind in over.KINDS:
-        live, *_ = keep.teach(3, "LMR", TOP, PHYSICS, 2000 + over.WAKE_MS)
-        start = live.t
-        over.wait(live, kind)
-        ends[kind] = live.t - start
-    assert ends.pop("fresh") == ends.pop("alone") == over.WAKE_MS
-    assert set(ends.values()) == {2000 + over.WAKE_MS}
+def test_the_lines(monkeypatch):
+    def verdict(hold, cost):
+        got = {f"hold_{k}": x for k, x in zip(("c01", "c03", "c10"), hold, strict=True)}
+        got |= {f"cost_{k}": x for k, x in zip(("c01", "c03", "c10"), cost, strict=True)}
+        monkeypatch.setattr(over.keep, "means", lambda rows, pairs, level: dict(got))
+        return over.over_wirings([])["verdict"]["answer"]
+
+    up, down, flat = [0.2, 0.1, 0.3], [-0.2, -0.3, -0.1], [0.0, -0.04, 0.04]
+    assert verdict([up] * 3, [down] * 3) == "trade"
+    assert verdict([up] * 3, [flat, down, down]) == "both"
+    assert verdict([flat, up, up], [flat, down, down]) == "open"
+    assert verdict([up] * 3, [[-0.02, -0.08, 0.04], down, down]) == "open"

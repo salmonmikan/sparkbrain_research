@@ -61,12 +61,6 @@ void sim_hear(const double *t, const int *u, int n) {
 /* no random kick arrives any more, and nothing is on its way */
 void sim_hush(Sim *s) { memset(s->nk_ptr, 0, 4 * (size_t)(s->nk_ms + 1)); s->qn = 0; }
 void sim_put_use(Sim *s, const double *use) { memcpy(s->use, use, 8 * (size_t)s->m); }
-/* which kicks come when: read it before the hush, put it back to wake the field */
-int sim_ms(const Sim *s) { return s->nk_ms; }
-void sim_noise(Sim *s, int *when, int put) {
-    if (put) memcpy(s->nk_ptr, when, 4 * (size_t)(s->nk_ms + 1));
-    else memcpy(when, s->nk_ptr, 4 * (size_t)(s->nk_ms + 1));
-}
 """
 SWAP = """        if (heard_n >= 0) {
             s->spn = 0;
