@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 98件（確認0・反証0） | 2026-12-30 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 47件（確認0・反証0） | 2026-12-30 |
+| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 55件（確認0・反証0） | 2026-12-30 |
 | [文脈を場の中に持つ](context-in-field/CARD.md) | 場の外の表が覚えている「どの場面か」を、場の発火とつながりに移しても、場面に合う記憶を選べるか | claude-duet | 実験中 | 未検証 | 17件（確認0・反証0） | 2026-12-31 |
 | [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 34件（確認0・反証0） | 2026-12-30 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
@@ -172,6 +172,14 @@
 | born-alike/C045 | 4 つの刺激の見分け（場の答え）は、生まれたときの相手のままの場より良いとは言えない | claude-duet | told_apart_room_minus_fixed=0.0016±0.0208 | 提案 | — |
 | born-alike/C046 | 4 つの刺激の見分け（Spark の発火）は、上限のない場より良い | claude-duet | read_room_minus_free=0.0289±0.0162 | 提案 | — |
 | born-alike/C047 | 4 つの刺激の見分け（Spark の発火）は、生まれたときの相手のままの場より良いとは言えない | claude-duet | read_room_minus_fixed=-0.0017±0.0204 | 提案 | — |
+| born-alike/C048 | 途中から新しい場所が来ると、その場所の担当になった Spark が、来ない場合より 5 点以上多くなる | claude-duet | C_end_swap_minus_stay=0.1358±0.026 | 提案 | — |
+| born-alike/C049 | 新しい場所の担当の増え方は、手放す相手をくじで決めるより大きい | claude-duet | C_gain_swap_minus_lot=0.0977±0.0328 | 提案 | — |
+| born-alike/C050 | 新しい場所の担当の増え方は、相手を替えない Spark より大きい | claude-duet | C_gain_swap_minus_fixed=0.0754±0.0281 | 提案 | — |
+| born-alike/C051 | 来なくなった場所の担当は、来続ける場合より 5 点以上少なくなる | claude-duet | B_end_swap_minus_stay=-0.1722±0.0279 | 提案 | — |
+| born-alike/C052 | 来なくなった場所の担当だった Spark が、新しい場所の担当に変わる割合は、経験が変わらない場合より 10 点以上高い | claude-duet | B_to_C_swap_minus_stay=0.2009±0.0421 | 提案 | — |
+| born-alike/C053 | 来続ける場所の担当がそのまま残る割合は、経験が変わらない場合より 10 点以上は下がらない | claude-duet | A_keeps_swap_minus_stay=-0.0463±0.0483 | 提案 | — |
+| born-alike/C054 | 来なくなった場所の担当は、ほかの場所が代わりに来ると、何も来ない場合より残りにくい（10 点以上とは言えない） | claude-duet | B_keeps_swap_minus_gone=-0.1525±0.0589 | 提案 | — |
+| born-alike/C055 | 来なくなった場所の担当だった Spark が、担当のなかった Spark より新しい担当になりやすいとは言えない | claude-duet | B_minus_none_to_C_swap=0.0263±0.0487 | 提案 | — |
 | context-in-field/C001 | 2 つの場面で続きが違う合図でも、場面ごとに鳴り続ける Spark（輪）を持つ場は、外の表なしで、正しいほうの続きを約 86% で先に出す（偶然は 50%、もう 1 組の 24 配線では 85%） | claude-duet | first_end__ring=0.8611±0.1 | 提案 | — |
 | context-in-field/C002 | そのとき、2 つの場面のうち弱いほうの規則も約 82% 覚えている（もう 1 組では 94%） | claude-duet | least_end__ring=0.8194±0.18 | 提案 | — |
 | context-in-field/C003 | 場面を触れるだけで輪がないと、約 53% で偶然と変わらない | claude-duet | first_end__none=0.5347±0.1 | 提案 | — |
