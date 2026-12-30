@@ -34,7 +34,7 @@ REPLAY_S, TIMES_S = 1200, (0, 600, 1200)  # silent for so long when it is read
 JUDGED_S = 600
 IDLE_USE = 0.01  # as weak as learning is then
 PAIRS = {"harder": ("hard", "kept"), "order": ("hard", "loose"), "alone": ("kept", "fresh")}
-LEVEL, FLAT, SAME = 1 - 0.05 / len(PAIRS), 0.05, 0.1
+LEVEL, FLAT, SAME = 1 - 0.05 / len(PAIRS), 0.05, 0.05
 
 
 def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
