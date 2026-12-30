@@ -972,3 +972,113 @@ value = 240.3
 tolerance = 40
 command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
 result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則（刺激が直接起こした発火のときだけ新しいつながりを生やす、2 回。直接の発火の約 4 分の 1 を見落とすコードで動かした）を足すと、もう一方の順番の終わりが点く割合は 10.8 ポイント減る（32% → 21%、97.5% 区間 [−15.4, −6.1]）"
+metric = "rule_other"
+value = -0.1076
+tolerance = 0.047
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-30
+statement = "その規則で自分の終わりが点く割合も 5.7 ポイント減る（97.5% 区間 [−9.5, −1.9]）。5 ポイント以上は失わないという線を満たさず、「混ざりが減った」の線には届かない"
+metric = "rule_own"
+value = -0.057
+tolerance = 0.038
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足すと分かれ方（own − other）が大きくなるとは、わずかに言えない（+5.1 ポイント、97.5% 区間 [−0.2, 10.4]）"
+metric = "rule_lead"
+value = 0.0506
+tolerance = 0.053
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2026-12-30
+statement = "直接の発火を選んで生やすと、どの発火からもくじで少しだけ生やした場より、分かれ方が 16.4 ポイント大きい（97.5% 区間 [11.0, 21.7]）"
+metric = "which_lead"
+value = 0.1636
+tolerance = 0.054
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足した場で、突いた場所ごとに続きが分かれる線を満たす配線は 24 のうち 17 で、合格の線（18）に 1 つ届かない"
+metric = "passes_direct"
+value = 17
+tolerance = 3
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則なしの場では 24 のうち 15"
+metric = "passes_none"
+value = 15
+tolerance = 3
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2026-12-30
+statement = "直接の発火なら 1 回で生やす場では、24 のうち 23 が線を満たす（参考の条件。判定する条件としては決めていなかった）"
+metric = "passes_loose"
+value = 23
+tolerance = 3
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2026-12-30
+statement = "1 回で生やす場は、規則なしより分かれ方が 13.2 ポイント大きい（97.5% 区間 [7.8, 18.7]、参考）"
+metric = "loose_lead"
+value = 0.1322
+tolerance = 0.055
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足した場に残る、もう一方の順番の場所へ渡る新しいつながりは 1 つの場に約 21 本（規則なしでは約 319 本、事後の集計）"
+metric = "links_cross_direct"
+value = 20.8
+tolerance = 8
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足しても、もう一方の終わりは 21% 点く（97.5% 区間 [16, 26]、突かないときは 9%）。混ざりは残る"
+metric = "other_direct"
+value = 0.2088
+tolerance = 0.052
+command = "python research/assembly-chain/code/struck.py --out {out} --across research/assembly-chain/results/exp11"
+result = "research/assembly-chain/results/exp11/across/result.json"

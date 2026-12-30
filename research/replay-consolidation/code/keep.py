@@ -3,6 +3,7 @@
     python research/replay-consolidation/code/keep.py --out DIR --topology 9001
     python research/replay-consolidation/code/keep.py --out DIR --check       # recompute from raw
     python research/replay-consolidation/code/keep.py --out DIR --across ROOT # all wirings in ROOT
+    ... --across ROOT --rerun   # run every wiring of ROOT again (into DIR), then combine those
 
 The growing field of spontaneous-recall is taught one order. Then no input arrives for 20
 minutes, and the same rule goes on learning (at its idle strength) and forgetting. What differs
@@ -442,7 +443,10 @@ def run(
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from raw.npz")
     p.add_argument("--across", type=Path, help="combine every wiring under this directory")
+    p.add_argument("--rerun", action="store_true", help="with --across: from the field up")
     a = p.parse_args()
+    if a.rerun and not a.across:
+        p.error("--rerun needs --across")
     if a.check:
         old = json.loads((a.out / "summary.json").read_text())
         with np.load(a.out / "raw.npz") as z:
@@ -451,30 +455,49 @@ def run(
             raise SystemExit(f"{a.out}/summary.json does not match raw.npz")
         print("summary.json matches raw.npz")
         return
-    a.out.mkdir(parents=True, exist_ok=True)
     shown, seeds = order.exp1.shown, list(range(*a.seeds))
-    command = f"python research/replay-consolidation/code/{name} --out {shown(a.out)}"
-    config = config | {"inhibition": INHIBITION, "cycles": recall.CYCLES, "times_s": a.times}
-    config |= {"arms": ARMS}
-    if a.across:
-        dirs = sorted(d.parent for d in a.across.glob("topology*/summary.json"))
+    config = config | {"inhibition": INHIBITION, "cycles": recall.CYCLES, "arms": ARMS}
+
+    def save(
+        out: Path, summary: dict[str, Any], seeds: list[int], times: list[int], end: str,
+        raw_files: list[str], more: dict[str, Any] | None = None,
+    ) -> None:  # fmt: skip
+        command = f"python research/replay-consolidation/code/{name} --out {shown(out)} {end}"
+        extra = {"theme": "replay-consolidation", "command": command, "seeds": seeds}
+        extra |= {"config": config | {"times_s": times} | (more or {}), "raw": raw_files}
+        out.mkdir(parents=True, exist_ok=True)
+        order.record(out, summary, extra)
+
+    def one(out: Path, topology: int, seeds: list[int], times: list[int]) -> dict[str, Any]:
+        """Run one wiring and keep what it gave."""
+        out.mkdir(parents=True, exist_ok=True)
+        raw = collect(seeds, topology, a.jobs, tuple(times))
+        np.savez_compressed(out / "raw.npz", **raw)
+        summary = summarise(raw, topology)
+        end = f"--topology {topology} --seeds {seeds[0]} {seeds[-1] + 1}"
+        end += f" --times {' '.join(map(str, times))}"
+        save(out, summary, seeds, times, end, [f"{shown(out)}/raw.npz"], {"topology": topology})
+        return summary
+
+    if not a.across:
+        summary = one(a.out, a.topology, seeds, a.times)
+    else:
+        root = a.across
+        if a.rerun:
+            root = a.out
+            for d in sorted(a.across.glob("topology*/result.json")):
+                was = json.loads(d.read_text())
+                again = was["config"]["topology"], was["seeds"], was["config"]["times_s"]
+                one(a.out / d.parent.name, *again)
+        dirs = sorted(d.parent for d in root.glob("topology*/summary.json"))
         rows = [json.loads((d / "summary.json").read_text()) for d in dirs]
         used = [r for r in rows if r["usable"]]
-        summary: dict[str, Any] = {"run": len(rows), "usable": len(used)}
+        summary = {"run": len(rows), "usable": len(used)}
         if len(used) >= NEEDED:  # the plan: fewer, no numbers
             summary |= over_wirings(used)
-        command += f" --across {shown(a.across)}"
         raw_files = [f"{shown(d)}/summary.json" for d in dirs]
-    else:
-        raw = collect(seeds, a.topology, a.jobs, tuple(a.times))
-        np.savez_compressed(a.out / "raw.npz", **raw)
-        summary = summarise(raw, a.topology)
-        config["topology"] = a.topology
-        command += f" --topology {a.topology} --seeds {a.seeds[0]} {a.seeds[1]}"
-        command += f" --times {' '.join(map(str, a.times))}"
-        raw_files = [f"{shown(a.out)}/raw.npz"]
-    extra = {"theme": "replay-consolidation", "command": command, "seeds": seeds}
-    order.record(a.out, summary, extra | {"config": config, "raw": raw_files})
+        end = f"--across {shown(a.across)}" + " --rerun" * a.rerun
+        save(a.out, summary, seeds, a.times, end, raw_files)
     print(json.dumps({"usable": summary["usable"], **summary.get("verdict", {})}))
 
 

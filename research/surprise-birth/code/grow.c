@@ -250,6 +250,17 @@ void sim_hit(Sim *s, int u, int k, const int *target) {
         for (int i = 0; i < k; i++) if (s->dst[e] == target[i]) { s->w[e] = s->w0[e]; s->use[e] += 1; }
     }
 }
+/* The same, but each link becomes harder to forget by 1 + ``flat`` + ``much`` times the share
+ * it had faded by since it was last right. */
+void sim_hit_faded(Sim *s, int u, int k, const int *target, double much, double flat) {
+    for (int j = 0; j < s->out[u].n; j++) {
+        int e = s->out[u].e[j];
+        for (int i = 0; i < k; i++) if (s->dst[e] == target[i]) {
+            double faded = 1.0 - s->w[e] / s->w0[e];
+            s->w[e] = s->w0[e]; s->use[e] += 1.0 + flat + much * (faded > 0 ? faded : 0);
+        }
+    }
+}
 /* Unit u from now on fires on other terms: its threshold, how long a push lasts in it, and
  * its links in times ``much``. */
 void sim_retune(Sim *s, int u, double threshold, double fade, double much) {

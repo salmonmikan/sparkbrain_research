@@ -1,0 +1,468 @@
+{
+ "topology": 9054,
+ "usable": true,
+ "assemblies": 9,
+ "relay_start": [
+  0.925,
+  0.8875,
+  0.9625
+ ],
+ "relay_back_start": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_start": [
+  0.0688,
+  0.05,
+  0.0875
+ ],
+ "rest_back_start": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_start": [
+  76.25,
+  71.5,
+  82.25
+ ],
+ "free_back_start": [
+  0.125,
+  0.0,
+  0.375
+ ],
+ "rate_start": 5.543,
+ "onward_w_start": 37.391,
+ "back_w_start": 0.36,
+ "inside_w_start": 150.528,
+ "all_w_start": 723.958,
+ "shuffled_0": [
+  0.1313,
+  0.0,
+  0.375
+ ],
+ "shuffled_top_0": [
+  0.25,
+  0.0,
+  0.7125
+ ],
+ "relay_replay_600": [
+  0.9062,
+  0.9,
+  0.9187
+ ],
+ "relay_back_replay_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_replay_600": [
+  0.0625,
+  0.05,
+  0.075
+ ],
+ "rest_back_replay_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_replay_600": [
+  90.625,
+  69.75,
+  121.625
+ ],
+ "free_back_replay_600": [
+  0.125,
+  0.0,
+  0.375
+ ],
+ "rate_replay_600": 5.428,
+ "onward_w_replay_600": 38.031,
+ "back_w_replay_600": 0.378,
+ "inside_w_replay_600": 146.084,
+ "all_w_replay_600": 712.287,
+ "relay_silent_600": [
+  0.9312,
+  0.8938,
+  0.9625
+ ],
+ "relay_back_silent_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_silent_600": [
+  0.0688,
+  0.0375,
+  0.1
+ ],
+ "rest_back_silent_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_silent_600": [
+  93.125,
+  86.25,
+  104.25
+ ],
+ "free_back_silent_600": [
+  0.5,
+  0.5,
+  0.5
+ ],
+ "rate_silent_600": 4.516,
+ "onward_w_silent_600": 20.373,
+ "back_w_silent_600": 0.164,
+ "inside_w_silent_600": 93.559,
+ "all_w_silent_600": 404.038,
+ "relay_jumbled_600": [
+  0.6562,
+  0.4625,
+  0.85
+ ],
+ "relay_back_jumbled_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_jumbled_600": [
+  0.0312,
+  0.025,
+  0.0437
+ ],
+ "rest_back_jumbled_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_jumbled_600": [
+  32.0,
+  22.5,
+  38.25
+ ],
+ "free_back_jumbled_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_jumbled_600": 5.235,
+ "onward_w_jumbled_600": 15.056,
+ "back_w_jumbled_600": 0.206,
+ "inside_w_jumbled_600": 225.505,
+ "all_w_jumbled_600": 709.044,
+ "relay_broken_600": [
+  0.8688,
+  0.7562,
+  0.9375
+ ],
+ "relay_back_broken_600": [
+  0.0125,
+  0.0,
+  0.025
+ ],
+ "rest_broken_600": [
+  0.05,
+  0.025,
+  0.0813
+ ],
+ "rest_back_broken_600": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "free_broken_600": [
+  47.75,
+  41.875,
+  52.625
+ ],
+ "free_back_broken_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_broken_600": 5.295,
+ "onward_w_broken_600": 19.334,
+ "back_w_broken_600": 0.276,
+ "inside_w_broken_600": 207.786,
+ "all_w_broken_600": 711.113,
+ "relay_moved_600": [
+  0.8812,
+  0.8375,
+  0.925
+ ],
+ "relay_back_moved_600": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "rest_moved_600": [
+  0.05,
+  0.0312,
+  0.0688
+ ],
+ "rest_back_moved_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_moved_600": [
+  84.125,
+  66.5,
+  103.75
+ ],
+ "free_back_moved_600": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_moved_600": 5.449,
+ "onward_w_moved_600": 37.393,
+ "back_w_moved_600": 0.46,
+ "inside_w_moved_600": 147.065,
+ "all_w_moved_600": 712.531,
+ "shuffled_600": [
+  0.1125,
+  0.0,
+  0.3375
+ ],
+ "shuffled_top_600": [
+  0.225,
+  0.0,
+  0.675
+ ],
+ "relay_replay_1200": [
+  0.9312,
+  0.9,
+  0.9625
+ ],
+ "relay_back_replay_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_replay_1200": [
+  0.0563,
+  0.0312,
+  0.0875
+ ],
+ "rest_back_replay_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_replay_1200": [
+  87.5,
+  72.25,
+  108.75
+ ],
+ "free_back_replay_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_replay_1200": 5.432,
+ "onward_w_replay_1200": 38.37,
+ "back_w_replay_1200": 0.377,
+ "inside_w_replay_1200": 145.727,
+ "all_w_replay_1200": 711.528,
+ "relay_silent_1200": [
+  0.1438,
+  0.025,
+  0.325
+ ],
+ "relay_back_silent_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_silent_1200": [
+  0.0125,
+  0.0,
+  0.0375
+ ],
+ "rest_back_silent_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_silent_1200": [
+  24.375,
+  4.75,
+  53.125
+ ],
+ "free_back_silent_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_silent_1200": 3.593,
+ "onward_w_silent_1200": 11.403,
+ "back_w_silent_1200": 0.081,
+ "inside_w_silent_1200": 59.636,
+ "all_w_silent_1200": 237.798,
+ "relay_jumbled_1200": [
+  0.475,
+  0.35,
+  0.6125
+ ],
+ "relay_back_jumbled_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_jumbled_1200": [
+  0.0125,
+  0.0,
+  0.025
+ ],
+ "rest_back_jumbled_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_jumbled_1200": [
+  19.0,
+  12.75,
+  29.5
+ ],
+ "free_back_jumbled_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_jumbled_1200": 5.117,
+ "onward_w_jumbled_1200": 11.798,
+ "back_w_jumbled_1200": 0.221,
+ "inside_w_jumbled_1200": 235.016,
+ "all_w_jumbled_1200": 707.601,
+ "relay_broken_1200": [
+  0.7625,
+  0.675,
+  0.8375
+ ],
+ "relay_back_broken_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_broken_1200": [
+  0.0312,
+  0.0125,
+  0.05
+ ],
+ "rest_back_broken_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_broken_1200": [
+  34.5,
+  27.5,
+  41.5
+ ],
+ "free_back_broken_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_broken_1200": 5.21,
+ "onward_w_broken_1200": 17.525,
+ "back_w_broken_1200": 0.254,
+ "inside_w_broken_1200": 214.289,
+ "all_w_broken_1200": 709.797,
+ "relay_moved_1200": [
+  0.9375,
+  0.925,
+  0.95
+ ],
+ "relay_back_moved_1200": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "rest_moved_1200": [
+  0.0625,
+  0.05,
+  0.075
+ ],
+ "rest_back_moved_1200": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "free_moved_1200": [
+  78.875,
+  67.5,
+  90.25
+ ],
+ "free_back_moved_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rate_moved_1200": 5.423,
+ "onward_w_moved_1200": 37.575,
+ "back_w_moved_1200": 0.45,
+ "inside_w_moved_1200": 146.951,
+ "all_w_moved_1200": 712.001,
+ "shuffled_1200": [
+  0.1125,
+  0.0,
+  0.3187
+ ],
+ "shuffled_top_1200": [
+  0.225,
+  0.0,
+  0.6375
+ ],
+ "kept": [
+  0.7875,
+  0.6125,
+  0.9125
+ ],
+ "kept_free": [
+  63.125,
+  21.25,
+  92.25
+ ],
+ "order": [
+  0.4562,
+  0.325,
+  0.5875
+ ],
+ "order_free": [
+  68.5,
+  57.5,
+  79.5
+ ],
+ "runs": [
+  0.175,
+  0.0875,
+  0.2687
+ ],
+ "runs_free": [
+  44.375,
+  30.125,
+  54.75
+ ],
+ "replay_minus_start": [
+  0.0062,
+  -0.05,
+  0.0438
+ ],
+ "back_minus_start": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shuffled_minus_start": [
+  -0.0187,
+  -0.0562,
+  0.0
+ ],
+ "runs_per_minute": 80.11,
+ "runs_time": 0.1121,
+ "runs_spikes": 0.766
+}
