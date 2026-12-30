@@ -6,6 +6,7 @@ python -m pytest research/spontaneous-recall/code/test_unmixed.py
 import numpy as np
 import pytest
 import unmixed
+import unmixed_where
 from late import two
 
 KEYS = ("clean", "both", "up", "mixed", "own")
@@ -69,3 +70,14 @@ def test_the_rule_grows_fewer_links():
         links[mode], along = got[1][3], got[1][2]
         assert 0 < along <= 1
     assert 0 < links["two"] < links["none"] / 2
+
+
+def test_where_tells_coming_up_from_mixing():
+    """Under "two" twice as many fields have both orders; the same share of them is mixed."""
+    clean, mixed, silent = ([10, 10], [0, 0]), ([10, 10], [9, 0]), ([0, 10], [0, 0])
+    kinds = {"none": [clean, mixed] + [silent] * 6, "two": [clean, mixed] * 2 + [silent] * 4}
+    one = {m: tuple(np.array([f[i] for f in k], float) for i in (0, 1)) for m, k in kinds.items()}
+    found = unmixed_where.look([one] * 4)
+    assert (found["both_none"], found["both_two"]) == (0.25, 0.5)
+    assert found["clean_among_both_none"] == found["clean_among_both_two"] == 0.5
+    assert found["wirings_clean"] == [4, 0, 0] and found["clean_at_1.0_over_none"][0] == 0.25
