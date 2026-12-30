@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 88件（確認0・反証0） | 2026-12-30 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 主張なし | なし | 2026-12-30 |
+| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 17件（確認0・反証0） | 2026-12-30 |
 | [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-30 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
@@ -113,6 +113,23 @@
 | assembly-chain/C086 | 規則を足しても、もう一方の終わりは 23% 点く（97.5% 区間 [19, 26]、突かないときは 14%）。混ざりは残る | claude-duet | other_miss=0.2264±0.036 | 提案 | — |
 | assembly-chain/C087 | 外れを 10% に強めると、もう一方の終わりは 7.1 ポイント減る（97.5% 区間 [−11.4, −2.7]、参考） | claude-duet | hard_other=-0.0706±0.043 | 提案 | — |
 | assembly-chain/C088 | 規則を足した場に残る、もう一方の順番の場所へ渡る新しいつながりは 1 つの場に約 240 本（規則なしでは約 312 本、くじでは約 269 本、事後の集計） | claude-duet | links_cross_miss=240.3±40 | 提案 | — |
+| born-alike/C001 | 全員 0 から始めた 48 個の Spark のうち、2 分後に押す側（side > 0.5）になる割合 | claude-duet | share_pushing=0.1573±0.016 | 提案 | — |
+| born-alike/C002 | 同じく、抑える側（side < −0.5）になる割合 | claude-duet | share_quieting=0.6282±0.0195 | 提案 | — |
+| born-alike/C003 | 別の一生でも同じ Spark は同じ側になる（48 個にわたる side の相関。偶然なら 0） | claude-duet | side_again_own=0.5167±0.0372 | 提案 | — |
+| born-alike/C004 | その相関は、別の Spark の変化を受け取る場より高い（同じ量の変化、自分の経験とは無関係） | claude-duet | side_again_own_minus_lot=0.5164±0.0402 | 提案 | — |
+| born-alike/C005 | 経験の違い（左右の速さが逆）による side の差は、別の一生でも同じ形で出る（相関） | claude-duet | side_shift_again_own=0.2669±0.0508 | 提案 | — |
+| born-alike/C006 | その相関は、別の Spark の変化を受け取る場より高い | claude-duet | side_shift_again_own_minus_lot=0.2602±0.0539 | 提案 | — |
+| born-alike/C007 | 答えをいちばん増やす 4 分の 1 は、別の一生でも場の答えに発火を足す（速い刺激のあと 60 ms、1 個あたり） | claude-duet | part_most_own=0.2948±0.1813 | 提案 | — |
+| born-alike/C008 | 答えをいちばん減らす 4 分の 1 は、別の一生でも場の答えを抑える（同じ単位） | claude-duet | part_least_own=-2.0474±0.4006 | 提案 | — |
+| born-alike/C009 | 全員が押すままの場では、いちばん足さない 4 分の 1 も答えを抑えない（同じ単位） | claude-duet | part_least_plus=0.877±0.2134 | 提案 | — |
+| born-alike/C010 | Spark ごとの答えの中の働きは、経験と無関係な変化の場より、別の一生でよくくり返す（相関の差） | claude-duet | part_again_own_minus_lot=0.2161±0.0421 | 提案 | — |
+| born-alike/C011 | 経験の違いによる働きの差は、別の一生でも同じ形で出るが小さい（相関） | claude-duet | part_shift_again_own=0.0948±0.0343 | 提案 | — |
+| born-alike/C012 | 性質が固定の Spark でも、経験の違いは働きの差として出る（相関。つながりとしきい値の学習による） | claude-duet | part_shift_again_plus=0.152±0.0557 | 提案 | — |
+| born-alike/C013 | 静かなときには、働きだけで選んだ下の 4 分の 1 は抑える側にならなかった（線 D2 を満たさない） | claude-duet | push_least_own=0.3367±0.2002 | 提案 | — |
+| born-alike/C014 | 分かれても、4 つの刺激の当てやすさは、経験と無関係な変化の場と変わらない（線 G1 を満たさない） | claude-duet | told_apart_own_minus_lot=0.0122±0.0186 | 提案 | — |
+| born-alike/C015 | 全員が押すままの場とも、当てやすさは変わらない（線 G2 を満たさない） | claude-duet | told_apart_own_minus_plus=0.0064±0.0422 | 提案 | — |
+| born-alike/C016 | つながりを固定して押すと抑えるを逆にすると、場の答えは元の答えの大きさ以上に変わる（元の答え = 1） | claude-duet | lever_flipped_others=1.8015±0.2483 | 提案 | — |
+| born-alike/C017 | 同じ条件で保持時間を 18 → 6 ms にしても、場の答えはほとんど変わらない（元の答え = 1） | claude-duet | lever_hold_6_others=0.0275±0.006 | 提案 | — |
 | early-experience/C001 | 刺激なしで 8 分過ごした場では、同じ 2 分の経験がつながりに残す跡（4 分後）が、始めてすぐの場の約 3 分の 1 になる（すぐの場 = 1。16 配線すべてで 1 より下） | claude-duet | links_later_quiet8=0.3452±0.15 | 提案 | — |
 | early-experience/C002 | 刺激なしで 8 分過ごした場の反応の強さを始めの場にそろえても、つながりの跡は約半分にとどまる（すぐの場 = 1） | claude-duet | links_later_quiet8_level=0.5074±0.19 | 提案 | — |
 | early-experience/C003 | 始めてすぐの場でも、反応の強さを 8 分後の場まで下げると、つながりの跡は約 6 割に減る（すぐの場 = 1） | claude-duet | links_later_young_weak=0.6177±0.16 | 提案 | — |
