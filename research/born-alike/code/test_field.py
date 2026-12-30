@@ -1,0 +1,129 @@
+"""With the new parts off, field.c fires like fast.c, which fires like the runtime."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+
+
+def _own(name: str) -> Any:
+    """Other themes have modules of the same names: take the ones of this folder."""
+    for other in ("field", "alike"):
+        old = sys.modules.get(other)
+        if old is not None and Path(str(old.__file__)).parent != HERE:
+            del sys.modules[other]
+    sys.path.insert(0, str(HERE))
+    try:
+        if name in sys.modules:
+            return sys.modules[name]
+        spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        sys.path.remove(str(HERE))
+
+
+field = _own("field")
+alike = _own("alike")
+sys.path.insert(0, str(HERE.parents[1] / "use-dependent-forgetting" / "code"))
+
+from fast import FastLive  # noqa: E402
+from rule import UsePlasticity, UseRule  # noqa: E402
+
+from sparkbrain.runtime import FieldPhysics, poke  # noqa: E402
+
+LEFT = (1, 2, 3, 4, 5)
+
+
+def test_same_as_fast() -> None:
+    names = ("eta", "window_ms", "cap", "tau_ms", "hold", "use_tau_ms", "idle",
+             "input_tail_ms", "idle_use", "refill_ms", "refill_hz")  # fmt: skip
+    for wire in (False, True):
+        rule = UseRule(**dict(zip(names, field.WIRE, strict=True)))
+        a = FastLive(FieldPhysics(exc_gain=3.0), 5000, UsePlasticity(rule) if wire else None,
+                     10_000, 41)  # fmt: skip
+        b = field.Field(field.net(41), 5000, 10_000, field.Rule(wire=wire))
+        for _ in range(10):
+            a.inject(poke(LEFT))
+            b.poke(LEFT)
+            ta = a.run(1000)
+            b.run(1000)
+            assert np.array_equal(ta, b.trace)
+        assert np.array_equal(a._get()[0], b.state().w[a.pick])
+        assert np.array_equal(a._get()[3], b.state().base)
+
+
+def test_born_alike() -> None:
+    w = alike.wiring(41)
+    assert len(w.born) == alike.KINDS
+    assert len(set(w.base[w.born])) == 1
+    for u in w.born:
+        assert (w.dst == u).sum() == 12 and (w.src == u).sum() == 6
+        assert not set(w.src[w.dst == u]) & set(w.dst[w.src == u])
+    into = [*w.src[w.dst >= w.n_grid], *w.dst[w.src >= w.n_grid]]
+    assert max(into) < w.n_grid  # no Spark reaches another directly
+    learned = set(w.in_idx.tolist())
+    assert not learned & set(np.nonzero(w.src >= w.n_grid)[0].tolist())
+
+
+def test_side_follows_order() -> None:
+    """The grid fires after the Spark: up. Before it: down. The other property stays put."""
+    w = alike.wiring(41)
+    u = int(w.born[0])
+    targets = w.dst[w.src == u]
+    for first, up in ((True, True), (False, False)):
+        f = field.Field(w, 1, 1000, field.Rule(wire=False, threshold=False, side=True))
+        s = f.state()
+        s.side[w.born] = 0.0
+        f.load(s)
+        f.poke(())  # opens the time in which an input counts
+        for step in (first, not first):
+            for v in ([u] if step else targets):
+                f.kick(int(v))
+            f.run(6)
+        after = f.state()
+        assert (after.side[u] > 0) == up and after.side[u] != 0
+        assert np.array_equal(after.tau, s.tau) and np.array_equal(after.w, s.w)
+
+
+def test_side_zero_reaches_nobody() -> None:
+    w = alike.wiring(41)
+    runs = []
+    for mute in (False, True):
+        f = field.Field(w, 3, 2000, field.Rule())
+        s = f.state()
+        s.side[w.born] = 0.0
+        f.load(s)
+        f.mute(w.born if mute else ())
+        f.poke(LEFT)
+        runs.append(f.run(2000)[: w.n_grid])
+    assert np.array_equal(*runs)
+
+
+def test_lives_and_lab() -> None:
+    w = alike.wiring(41)
+    a = alike.live(w, 1, "X", field.Rule(side=True), 0.0)
+    b = alike.live(w, 1, "X", field.Rule(side=True), 0.0)
+    assert np.array_equal(a["path"], b["path"]) and not a["path"][0].any()
+    assert (a["state"].side[w.born] != 0).all() and (a["state"].side[: w.n_grid] == 1).all()
+    x = alike.answers(w, a["state"], (1, 2))
+    assert x.shape == (2, 5, 12, w.n)
+    assert alike.moved(x, x, alike.GRID)[0] == 0.0
+
+
+def test_each_touch_is_measured_on_its_own() -> None:
+    w = alike.wiring(41)
+    s = alike.live(w, 1, "X", field.Rule(side=True), 0.0)["state"]
+    both = alike.work(w, s, (1, 2))
+    left, right = (alike.work(w, s, (1, 2), (place,)) for place in (alike.LEFT, alike.RIGHT))
+    assert np.allclose(both, (left + right) / 2)
+    assert np.abs(right[:, 1]).any() and not np.allclose(left[:, 1], right[:, 1])
