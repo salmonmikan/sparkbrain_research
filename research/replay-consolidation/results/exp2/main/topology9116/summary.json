@@ -1,0 +1,323 @@
+{
+ "topology": 9116,
+ "usable": true,
+ "relay_fresh_0": [
+  0.7688,
+  0.5938,
+  0.875
+ ],
+ "relay_back_fresh_0": [
+  0.0813,
+  0.025,
+  0.1313
+ ],
+ "free_fresh_0": [
+  50.375,
+  40.0,
+  66.625
+ ],
+ "rate_fresh_0": 5.084,
+ "onward_w_fresh_0": 25.575,
+ "back_w_fresh_0": 2.911,
+ "inside_w_fresh_0": 108.767,
+ "onward_use_fresh_0": 48.76,
+ "back_use_fresh_0": 47.134,
+ "inside_use_fresh_0": 58.626,
+ "relay_kept_0": [
+  0.6062,
+  0.4625,
+  0.8312
+ ],
+ "relay_back_kept_0": [
+  0.1,
+  0.0625,
+  0.15
+ ],
+ "free_kept_0": [
+  47.125,
+  37.25,
+  65.125
+ ],
+ "rate_kept_0": 5.073,
+ "onward_w_kept_0": 24.66,
+ "back_w_kept_0": 3.015,
+ "inside_w_kept_0": 107.046,
+ "onward_use_kept_0": 48.386,
+ "back_use_kept_0": 45.579,
+ "inside_use_kept_0": 58.488,
+ "relay_hard_0": [
+  0.6312,
+  0.5,
+  0.8563
+ ],
+ "relay_back_hard_0": [
+  0.0938,
+  0.0625,
+  0.1313
+ ],
+ "free_hard_0": [
+  57.125,
+  38.875,
+  90.25
+ ],
+ "rate_hard_0": 5.088,
+ "onward_w_hard_0": 25.5,
+ "back_w_hard_0": 3.071,
+ "inside_w_hard_0": 104.767,
+ "onward_use_hard_0": 97.816,
+ "back_use_hard_0": 89.982,
+ "inside_use_hard_0": 107.997,
+ "relay_loose_0": [
+  0.6312,
+  0.5,
+  0.8563
+ ],
+ "relay_back_loose_0": [
+  0.0938,
+  0.0625,
+  0.1313
+ ],
+ "free_loose_0": [
+  57.125,
+  38.875,
+  90.25
+ ],
+ "rate_loose_0": 5.088,
+ "onward_w_loose_0": 25.5,
+ "back_w_loose_0": 3.071,
+ "inside_w_loose_0": 104.767,
+ "onward_use_loose_0": 53.705,
+ "back_use_loose_0": 50.836,
+ "inside_use_loose_0": 107.997,
+ "shuffled_fresh_0": [
+  0.0688,
+  0.0375,
+  0.1062
+ ],
+ "shuffled_hard_0": [
+  0.2687,
+  0.0938,
+  0.4375
+ ],
+ "relay_fresh_600": [
+  0.275,
+  0.1375,
+  0.4125
+ ],
+ "relay_back_fresh_600": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "free_fresh_600": [
+  41.75,
+  26.875,
+  59.375
+ ],
+ "rate_fresh_600": 4.385,
+ "onward_w_fresh_600": 13.431,
+ "back_w_fresh_600": 1.451,
+ "inside_w_fresh_600": 62.502,
+ "onward_use_fresh_600": 52.74,
+ "back_use_fresh_600": 49.708,
+ "inside_use_fresh_600": 62.464,
+ "relay_kept_600": [
+  0.25,
+  0.1437,
+  0.3688
+ ],
+ "relay_back_kept_600": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "free_kept_600": [
+  33.25,
+  21.75,
+  44.75
+ ],
+ "rate_kept_600": 4.368,
+ "onward_w_kept_600": 12.918,
+ "back_w_kept_600": 1.45,
+ "inside_w_kept_600": 61.853,
+ "onward_use_kept_600": 52.2,
+ "back_use_kept_600": 48.837,
+ "inside_use_kept_600": 61.768,
+ "relay_hard_600": [
+  0.5375,
+  0.4438,
+  0.6813
+ ],
+ "relay_back_hard_600": [
+  0.0375,
+  0.0063,
+  0.0813
+ ],
+ "free_hard_600": [
+  74.5,
+  57.0,
+  105.5
+ ],
+ "rate_hard_600": 4.784,
+ "onward_w_hard_600": 18.566,
+ "back_w_hard_600": 2.166,
+ "inside_w_hard_600": 78.36,
+ "onward_use_hard_600": 100.032,
+ "back_use_hard_600": 91.746,
+ "inside_use_hard_600": 109.853,
+ "relay_loose_600": [
+  0.4062,
+  0.3625,
+  0.45
+ ],
+ "relay_back_loose_600": [
+  0.0312,
+  0.0,
+  0.0938
+ ],
+ "free_loose_600": [
+  52.875,
+  42.5,
+  68.125
+ ],
+ "rate_loose_600": 4.619,
+ "onward_w_loose_600": 14.291,
+ "back_w_loose_600": 1.577,
+ "inside_w_loose_600": 78.36,
+ "onward_use_loose_600": 56.918,
+ "back_use_loose_600": 53.271,
+ "inside_use_loose_600": 109.853,
+ "shuffled_fresh_600": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "shuffled_hard_600": [
+  0.1375,
+  0.0,
+  0.3375
+ ],
+ "relay_fresh_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "relay_back_fresh_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_fresh_1200": [
+  0.375,
+  0.0,
+  0.75
+ ],
+ "rate_fresh_1200": 3.522,
+ "onward_w_fresh_1200": 7.507,
+ "back_w_fresh_1200": 0.785,
+ "inside_w_fresh_1200": 37.884,
+ "onward_use_fresh_1200": 55.204,
+ "back_use_fresh_1200": 51.215,
+ "inside_use_fresh_1200": 64.792,
+ "relay_kept_1200": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "relay_back_kept_1200": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "free_kept_1200": [
+  0.125,
+  0.0,
+  0.375
+ ],
+ "rate_kept_1200": 3.457,
+ "onward_w_kept_1200": 7.192,
+ "back_w_kept_1200": 0.773,
+ "inside_w_kept_1200": 37.345,
+ "onward_use_kept_1200": 54.736,
+ "back_use_kept_1200": 50.619,
+ "inside_use_kept_1200": 64.028,
+ "relay_hard_1200": [
+  0.2625,
+  0.1625,
+  0.3625
+ ],
+ "relay_back_hard_1200": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "free_hard_1200": [
+  35.625,
+  23.75,
+  48.875
+ ],
+ "rate_hard_1200": 4.452,
+ "onward_w_hard_1200": 13.668,
+ "back_w_hard_1200": 1.545,
+ "inside_w_hard_1200": 59.045,
+ "onward_use_hard_1200": 101.804,
+ "back_use_hard_1200": 93.066,
+ "inside_use_hard_1200": 111.416,
+ "relay_loose_1200": [
+  0.025,
+  0.0,
+  0.075
+ ],
+ "relay_back_loose_1200": [
+  0.0125,
+  0.0,
+  0.025
+ ],
+ "free_loose_1200": [
+  3.25,
+  1.5,
+  5.5
+ ],
+ "rate_loose_1200": 4.06,
+ "onward_w_loose_1200": 8.364,
+ "back_w_loose_1200": 0.868,
+ "inside_w_loose_1200": 59.045,
+ "onward_use_loose_1200": 59.191,
+ "back_use_loose_1200": 55.054,
+ "inside_use_loose_1200": 111.415,
+ "shuffled_fresh_1200": [
+  0.0063,
+  0.0,
+  0.0188
+ ],
+ "shuffled_hard_1200": [
+  0.05,
+  0.0,
+  0.1
+ ],
+ "harder": [
+  0.2875,
+  0.1125,
+  0.4625
+ ],
+ "order": [
+  0.1313,
+  0.0125,
+  0.2938
+ ],
+ "alone": [
+  -0.025,
+  -0.0625,
+  0.025
+ ],
+ "back_grew": [
+  -0.0438,
+  -0.075,
+  -0.0
+ ],
+ "shuffled_grew": [
+  0.0688,
+  -0.0375,
+  0.2375
+ ]
+}
