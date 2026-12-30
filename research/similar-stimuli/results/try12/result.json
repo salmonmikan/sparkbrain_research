@@ -1,0 +1,430 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "similar-stimuli",
+ "agent": "claude-duet",
+ "command": "python research/similar-stimuli/code/try12.py --out research/similar-stimuli/results/try12 --part all --seeds 498 514 --wirings 900",
+ "commit": "80100247",
+ "seeds": [
+  498,
+  499,
+  500,
+  501,
+  502,
+  503,
+  504,
+  505,
+  506,
+  507,
+  508,
+  509,
+  510,
+  511,
+  512,
+  513
+ ],
+ "config": {
+  "part": "all",
+  "cells": [
+   [
+    "often",
+    "cap"
+   ],
+   [
+    "often",
+    "shift"
+   ],
+   [
+    "often",
+    "blame"
+   ],
+   [
+    "often",
+    "blame2"
+   ],
+   [
+    "often",
+    "open"
+   ],
+   [
+    "rare",
+    "cap"
+   ],
+   [
+    "rare",
+    "blame"
+   ],
+   [
+    "rare",
+    "blame2"
+   ],
+   [
+    "none",
+    "cap"
+   ],
+   [
+    "none",
+    "blame"
+   ],
+   [
+    "none",
+    "blame2"
+   ]
+  ],
+  "arms": {
+   "cap": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own",
+     "spare": "any",
+     "most": 20.0
+    }
+   },
+   "open": {
+    "narrow": {
+     "down": 0.0,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own",
+     "spare": "any",
+     "most": 20.0
+    }
+   },
+   "shift": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own",
+     "spare": "any",
+     "most": 20.0
+    },
+    "contest": {
+     "move": 0.25
+    }
+   },
+   "blame": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own",
+     "spare": "any",
+     "most": 20.0
+    },
+    "blame": {
+     "keep": 0.9,
+     "half": 0.5
+    }
+   },
+   "blame2": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own",
+     "spare": "any",
+     "most": 20.0
+    },
+    "blame": {
+     "keep": 0.95,
+     "half": 0.25
+    }
+   }
+  },
+  "wirings": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907
+  ],
+  "schedule": {
+   "slots": 1440,
+   "times": 7,
+   "at": [
+    360,
+    720,
+    1080,
+    1440
+   ],
+   "late": [
+    1080,
+    1440
+   ],
+   "sure": 0.9
+  },
+  "every_arm": {
+   "birth": {
+    "when": "surprise",
+    "line": 0.5,
+    "at": [],
+    "wire": "before",
+    "few": 3,
+    "threshold": 0.8,
+    "reach": 1.25,
+    "fade": 4.0,
+    "push": 3.0,
+    "homeo": false,
+    "apart": true,
+    "keep": "hit",
+    "wait": 100,
+    "known": 0.4,
+    "twin": false,
+    "same": "most",
+    "once": false,
+    "owe": false,
+    "die": 0.1
+   },
+   "fan": {
+    "side": 0.5,
+    "echo": 3.0,
+    "rival": 2.0
+   },
+   "gather": {
+    "whose": "near",
+    "regain": true
+   },
+   "second": {
+    "after": 1,
+    "most": 2
+   },
+   "rule": {
+    "eta": 0.1,
+    "window_ms": 20.0,
+    "cap": 3.0,
+    "tau_ms": 5000.0,
+    "hold": 1.0,
+    "use_tau_ms": "never",
+    "idle": 0.03,
+    "input_tail_ms": 50.0,
+    "forget": 0.25,
+    "count": "all",
+    "refill": 0.0,
+    "refill_ms": 1000.0
+   }
+  },
+  "used_seeds": [
+   498,
+   499,
+   500,
+   501,
+   502,
+   503,
+   504,
+   505
+  ]
+ },
+ "metrics": {
+  "rare_clean_right_late__blame2_none": 0.8578,
+  "rare_clean_near_late__blame2_none": 0.1302,
+  "rare_clean_gap_late__blame2_none": 0.7276,
+  "often_clean_right_late__blame2_none": 0.9484,
+  "often_clean_near_late__blame2_none": 0.0854,
+  "rare_sure_right_late__blame2_none": 0.6124,
+  "rare_sure_near_late__blame2_none": 0.1282,
+  "often_kept_shared__blame2_none": 1.2296,
+  "often_kept_alone__blame2_none": 1.4816,
+  "rare_clean_right_late__none: blame2-cap": -0.0031,
+  "rare_clean_near_late__none: blame2-cap": 0.0661,
+  "rare_clean_gap_late__none: blame2-cap": -0.0693,
+  "often_clean_right_late__none: blame2-cap": 0.025,
+  "often_clean_near_late__none: blame2-cap": -0.024,
+  "rare_sure_right_late__none: blame2-cap": -0.0823,
+  "rare_sure_near_late__none: blame2-cap": 0.0163,
+  "often_kept_shared__none: blame2-cap": -0.0194,
+  "often_kept_alone__none: blame2-cap": 0.1866,
+  "rare_clean_right_late__blame2_often": 0.5891,
+  "rare_clean_near_late__blame2_often": 0.4484,
+  "rare_clean_gap_late__blame2_often": 0.1406,
+  "often_clean_right_late__blame2_often": 0.9172,
+  "often_clean_near_late__blame2_often": 0.125,
+  "rare_sure_right_late__blame2_often": 0.4089,
+  "rare_sure_near_late__blame2_often": 0.4184,
+  "often_kept_shared__blame2_often": 1.1555,
+  "often_kept_alone__blame2_often": 1.9709,
+  "rare_clean_right_late__often: blame2-cap": -0.1562,
+  "rare_clean_near_late__often: blame2-cap": -0.1266,
+  "rare_clean_gap_late__often: blame2-cap": -0.0297,
+  "often_clean_right_late__often: blame2-cap": 0.0063,
+  "often_clean_near_late__often: blame2-cap": -0.0641,
+  "rare_sure_right_late__often: blame2-cap": -0.0845,
+  "rare_sure_near_late__often: blame2-cap": 0.0153,
+  "often_kept_shared__often: blame2-cap": -0.0197,
+  "often_kept_alone__often: blame2-cap": 0.3791,
+  "rare_clean_right_late__blame2_rare": 0.7578,
+  "rare_clean_near_late__blame2_rare": 0.2484,
+  "rare_clean_gap_late__blame2_rare": 0.5094,
+  "often_clean_right_late__blame2_rare": 0.9078,
+  "often_clean_near_late__blame2_rare": 0.0844,
+  "rare_sure_right_late__blame2_rare": 0.5939,
+  "rare_sure_near_late__blame2_rare": 0.2189,
+  "often_kept_shared__blame2_rare": 0.8906,
+  "often_kept_alone__blame2_rare": 2.1103,
+  "rare_clean_right_late__rare: blame2-cap": -0.0781,
+  "rare_clean_near_late__rare: blame2-cap": 0.0266,
+  "rare_clean_gap_late__rare: blame2-cap": -0.1047,
+  "often_clean_right_late__rare: blame2-cap": -0.0141,
+  "often_clean_near_late__rare: blame2-cap": -0.0938,
+  "rare_sure_right_late__rare: blame2-cap": -0.0543,
+  "rare_sure_near_late__rare: blame2-cap": -0.028,
+  "often_kept_shared__rare: blame2-cap": 0.0003,
+  "often_kept_alone__rare: blame2-cap": 0.4538,
+  "rare_clean_right_late__blame_none": 0.8422,
+  "rare_clean_near_late__blame_none": 0.112,
+  "rare_clean_gap_late__blame_none": 0.7302,
+  "often_clean_right_late__blame_none": 0.9578,
+  "often_clean_near_late__blame_none": 0.0974,
+  "rare_sure_right_late__blame_none": 0.6441,
+  "rare_sure_near_late__blame_none": 0.1216,
+  "often_kept_shared__blame_none": 1.3646,
+  "often_kept_alone__blame_none": 1.3628,
+  "rare_clean_right_late__none: blame-cap": -0.0187,
+  "rare_clean_near_late__none: blame-cap": 0.0479,
+  "rare_clean_gap_late__none: blame-cap": -0.0667,
+  "often_clean_right_late__none: blame-cap": 0.0344,
+  "often_clean_near_late__none: blame-cap": -0.012,
+  "rare_sure_right_late__none: blame-cap": -0.0506,
+  "rare_sure_near_late__none: blame-cap": 0.0097,
+  "often_kept_shared__none: blame-cap": 0.1156,
+  "often_kept_alone__none: blame-cap": 0.0678,
+  "rare_clean_right_late__blame_often": 0.6047,
+  "rare_clean_near_late__blame_often": 0.5,
+  "rare_clean_gap_late__blame_often": 0.1047,
+  "often_clean_right_late__blame_often": 0.925,
+  "often_clean_near_late__blame_often": 0.1313,
+  "rare_sure_right_late__blame_often": 0.4707,
+  "rare_sure_near_late__blame_often": 0.4241,
+  "often_kept_shared__blame_often": 1.2205,
+  "often_kept_alone__blame_often": 1.7723,
+  "rare_clean_right_late__often: blame-cap": -0.1406,
+  "rare_clean_near_late__often: blame-cap": -0.075,
+  "rare_clean_gap_late__often: blame-cap": -0.0656,
+  "often_clean_right_late__often: blame-cap": 0.0141,
+  "often_clean_near_late__often: blame-cap": -0.0578,
+  "rare_sure_right_late__often: blame-cap": -0.0227,
+  "rare_sure_near_late__often: blame-cap": 0.021,
+  "often_kept_shared__often: blame-cap": 0.0453,
+  "often_kept_alone__often: blame-cap": 0.1805,
+  "rare_clean_right_late__blame_rare": 0.7609,
+  "rare_clean_near_late__blame_rare": 0.2437,
+  "rare_clean_gap_late__blame_rare": 0.5172,
+  "often_clean_right_late__blame_rare": 0.8812,
+  "often_clean_near_late__blame_rare": 0.0891,
+  "rare_sure_right_late__blame_rare": 0.5667,
+  "rare_sure_near_late__blame_rare": 0.2462,
+  "often_kept_shared__blame_rare": 0.8542,
+  "often_kept_alone__blame_rare": 1.9543,
+  "rare_clean_right_late__rare: blame-cap": -0.075,
+  "rare_clean_near_late__rare: blame-cap": 0.0219,
+  "rare_clean_gap_late__rare: blame-cap": -0.0969,
+  "often_clean_right_late__rare: blame-cap": -0.0406,
+  "often_clean_near_late__rare: blame-cap": -0.0891,
+  "rare_sure_right_late__rare: blame-cap": -0.0815,
+  "rare_sure_near_late__rare: blame-cap": -0.0008,
+  "often_kept_shared__rare: blame-cap": -0.0361,
+  "often_kept_alone__rare: blame-cap": 0.2978,
+  "rare_clean_right_late__cap_none": 0.8609,
+  "rare_clean_near_late__cap_none": 0.0641,
+  "rare_clean_gap_late__cap_none": 0.7969,
+  "often_clean_right_late__cap_none": 0.9234,
+  "often_clean_near_late__cap_none": 0.1094,
+  "rare_sure_right_late__cap_none": 0.6947,
+  "rare_sure_near_late__cap_none": 0.112,
+  "often_kept_shared__cap_none": 1.249,
+  "often_kept_alone__cap_none": 1.295,
+  "rare_clean_right_late__cap_often": 0.7453,
+  "rare_clean_near_late__cap_often": 0.575,
+  "rare_clean_gap_late__cap_often": 0.1703,
+  "often_clean_right_late__cap_often": 0.9109,
+  "often_clean_near_late__cap_often": 0.1891,
+  "rare_sure_right_late__cap_often": 0.4934,
+  "rare_sure_near_late__cap_often": 0.4031,
+  "often_kept_shared__cap_often": 1.1751,
+  "often_kept_alone__cap_often": 1.5918,
+  "rare_clean_right_late__cap_rare": 0.8359,
+  "rare_clean_near_late__cap_rare": 0.2219,
+  "rare_clean_gap_late__cap_rare": 0.6141,
+  "often_clean_right_late__cap_rare": 0.9219,
+  "often_clean_near_late__cap_rare": 0.1781,
+  "rare_sure_right_late__cap_rare": 0.6482,
+  "rare_sure_near_late__cap_rare": 0.2469,
+  "often_kept_shared__cap_rare": 0.8903,
+  "often_kept_alone__cap_rare": 1.6566,
+  "rare_clean_right_late__open_often": 0.8172,
+  "rare_clean_near_late__open_often": 0.5281,
+  "rare_clean_gap_late__open_often": 0.2891,
+  "often_clean_right_late__open_often": 0.8734,
+  "often_clean_near_late__open_often": 0.375,
+  "rare_sure_right_late__open_often": 0.7078,
+  "rare_sure_near_late__open_often": 0.4195,
+  "often_kept_shared__open_often": 1.0,
+  "often_kept_alone__open_often": 1.0,
+  "rare_clean_right_late__often: open-cap": 0.0719,
+  "rare_clean_near_late__often: open-cap": -0.0469,
+  "rare_clean_gap_late__often: open-cap": 0.1187,
+  "often_clean_right_late__often: open-cap": -0.0375,
+  "often_clean_near_late__often: open-cap": 0.1859,
+  "rare_sure_right_late__often: open-cap": 0.2144,
+  "rare_sure_near_late__often: open-cap": 0.0164,
+  "often_kept_shared__often: open-cap": -0.1751,
+  "often_kept_alone__often: open-cap": -0.5918,
+  "rare_clean_right_late__shift_often": 0.6297,
+  "rare_clean_near_late__shift_often": 0.2719,
+  "rare_clean_gap_late__shift_often": 0.3578,
+  "often_clean_right_late__shift_often": 0.8594,
+  "often_clean_near_late__shift_often": 0.0859,
+  "rare_sure_right_late__shift_often": 0.4477,
+  "rare_sure_near_late__shift_often": 0.308,
+  "often_kept_shared__shift_often": 0.9056,
+  "often_kept_alone__shift_often": 1.3765,
+  "rare_clean_right_late__often: shift-cap": -0.1156,
+  "rare_clean_near_late__often: shift-cap": -0.3031,
+  "rare_clean_gap_late__often: shift-cap": 0.1875,
+  "often_clean_right_late__often: shift-cap": -0.0516,
+  "often_clean_near_late__often: shift-cap": -0.1031,
+  "rare_sure_right_late__often: shift-cap": -0.0456,
+  "rare_sure_near_late__often: shift-cap": -0.0951,
+  "often_kept_shared__often: shift-cap": -0.2695,
+  "often_kept_alone__often: shift-cap": -0.2152,
+  "wrong__used_shared": 0.6486,
+  "right__used_shared": 0.7812,
+  "entries__used_shared": 98,
+  "wrong__used_alone": 0.4756,
+  "right__used_alone": 0.6189,
+  "entries__used_alone": 63
+ },
+ "raw": [
+  "research/similar-stimuli/results/try12/raw.jsonl.gz"
+ ],
+ "created": "2026-12-31T04:25:16+09:00"
+}
