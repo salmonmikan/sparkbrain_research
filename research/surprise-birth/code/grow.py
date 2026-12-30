@@ -171,6 +171,14 @@ class Growing:
         args = (ct.c_double(much), ct.c_double(flat))
         self.lib.sim_hit_faded(self.ptr, unit, len(targets), _i(targets), *args)
 
+    def used(self, unit: int, use: float) -> None:
+        """Its links out are from now on as hard to forget as after this many hits."""
+        self.lib.sim_used(self.ptr, unit, ct.c_double(use))
+
+    def slower(self, times: float) -> None:
+        """The links out of born units fade this many times slower."""
+        self.lib.sim_slower(self.ptr, ct.c_double(times))
+
     def retune(self, unit: int, threshold: float, fade: float, much: float) -> None:
         """The unit fires on other terms from now on (``much``: its links in, times this)."""
         args = (ct.c_double(threshold), ct.c_double(fade), ct.c_double(much))

@@ -5,8 +5,8 @@ question = "同じ合図の続きが変わり、あとで元に戻るとき、�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/rule-reversal-exp1", "claude-duet/rule-reversal-exp2", "claude-duet/rule-reversal-exp3", "claude-duet/rule-reversal-exp4", "claude-duet/rule-reversal-exp5", "claude-duet/rule-reversal-exp6", "claude-duet/rule-reversal-exp7"]
-prs = [255, 263, 269, 276, 285, 295]
+branches = ["claude-duet/rule-reversal-exp1", "claude-duet/rule-reversal-exp2", "claude-duet/rule-reversal-exp3", "claude-duet/rule-reversal-exp4", "claude-duet/rule-reversal-exp5", "claude-duet/rule-reversal-exp6", "claude-duet/rule-reversal-exp7", "claude-duet/rule-reversal-exp8"]
+prs = [255, 263, 269, 276, 285, 295, 304]
 updated = 2026-12-30
 +++
 
@@ -31,6 +31,8 @@ updated = 2026-12-30
 15. **いちばん大きい損は、規則がほんとうに変わったときの遅さ**。疑わなければ 8 回で切り替わるのに、疑う形は 2 つとも 32 回たっても古いまま（C055）。足し合わせる形には、正しく聞こえた場面を長く打ち消し続ける失敗もある（あとから数えた）。
 16. **はっきり聞こえた場面は疑わないことにすると、変化に 8〜16 回で気づける**（C056〜C058）。16 回後に新しいほうが先に出るのは 85% で、前の形は 9%。戻ったときの成績は 87% で、前の形と変わらない（C060）。上の「長く打ち消し続ける失敗」もほぼなくなった（あとから数えた）。
 17. ただし、**戻ったときに、疑わない形（84%）よりよいとは言えない**（C061）。決めておいた線では「はい」と言えない。疑う得は配線の組によって違い、実験5〜7 の 176 配線を合わせると +0.05（区間 +0.03〜+0.08。あとから数えた）。得はあるが小さい。受け取るまでの数を減らすだけの形は、戻ったときに少し下がる（C059、C062）。
+18. **例外が 2 割混じっても、はっきり聞こえた場面は疑わない形は崩れない**（C063、C065）。規則どおりの続きが 88% で先に出て、ほんとうの変化にも 16 回で気づく（77%。例外がなければ 86%。C066）。**崩れるのは場面を疑う形**: 2 回待つ形は 80 回たっても変化に気づかず（C067）、当たり外れを足す形は入れ替わる中の成績も下がる（C064、C068）。
+19. 例外のある世界では、戻ったときに疑わない形よりよかった（88% と 81%。C069、C070）。ただし、決めておいた線は「悪くない」だけなので、「よい」はあとから気づいたこと。例外に強いのは、度合いが少しずつしか動かないからで、疑わない形も同じように崩れない。
 
 「生まれた Spark で両方残る」ことも「遅らせたほうがあとから出る」も、かなりの部分は作りから期待されること。確かめたのは、動き続ける場でもそれが崩れないこと。どの場面かと、場面ごとの控えは、発火やつながりではなく規則の側の表が持つ。
 
@@ -51,15 +53,14 @@ updated = 2026-12-30
 
 ## 次の候補
 
-- たまに例外が混じる世界で、例外とほんとうの変化を見分けられるか（実験8、次に始める）。
-- 離れているあいだに規則が変わったとき、戻って気づけるか。
+- 離れているあいだに規則が変わったとき、戻って気づけるか（実験9、次に始める）。
 - 場面を規則の側の表ではなく、場に持たせることは、別のテーマ（文脈を場の中に持つ）で扱う。
 - 半分以上の配線で片方の記憶が弱い理由を調べる。
 - 「先に出たほう」を使って何かを選ぶ側を作る。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)
-- コード: `code/`（`turn.py` 書き換え方のちがい、`links.c` 場への足し、`run.py` 実験1と共通の回し方、`exp2.py` 実験2、`scene.py` 場面、`exp3.py` 実験3、`doubt.py` 場面を疑う、`exp4.py` 実験4、`exp5.py` 実験5、`weigh.py` 当たり外れを足して場面を選ぶ、`exp6.py` 実験6、`voice.py` はっきり聞こえた場面は疑わない、`exp7.py` 実験7、`judge.py`・`judge2.py`・`judge3.py`・`judge4.py`・`judge5.py`・`judge6.py`・`judge7.py` 判定、`look.py`・`look2.py`・`look3.py`・`look4.py`・`look5.py`・`look6.py`・`look7.py` あとから数えた値、`exp1.sh`〜`exp7.sh` 全部を回す）。場と生まれる規則は `research/surprise-birth/code` のものを使う。
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)
+- コード: `code/`（`turn.py` 書き換え方のちがい、`links.c` 場への足し、`run.py` 実験1と共通の回し方、`exp2.py` 実験2、`scene.py` 場面、`exp3.py` 実験3、`doubt.py` 場面を疑う、`exp4.py` 実験4、`exp5.py` 実験5、`weigh.py` 当たり外れを足して場面を選ぶ、`exp6.py` 実験6、`voice.py` はっきり聞こえた場面は疑わない、`exp7.py` 実験7、`exp8.py` 実験8、`judge.py`・`judge2.py`・`judge3.py`・`judge4.py`・`judge5.py`・`judge6.py`・`judge7.py`・`judge8.py` 判定、`look.py`・`look2.py`・`look3.py`・`look4.py`・`look5.py`・`look6.py`・`look7.py`・`look8.py` あとから数えた値、`exp1.sh`〜`exp8.sh` 全部を回す）。場と生まれる規則は `research/surprise-birth/code` のものを使う。
 - 結果: `results/`

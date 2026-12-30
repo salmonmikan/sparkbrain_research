@@ -66,7 +66,7 @@ ARMS = {
     "ring": exp1.Arm(),
     "ring_told": exp1.Arm(Told()),  # the same Sparks, but it never mishears
     "table": exp1.Arm(table=WAY),  # their ``plain``: never doubts what it heard
-    "table_told": exp1.Arm(table=replace(WAY, told=True)),  # the program says which scene (a ceiling)
+    "table_told": exp1.Arm(table=replace(WAY, told=True)),  # the program says which scene
 }
 PLANS = {"alike": replace(THEIRS["alike"], arms=tuple(ARMS))}
 

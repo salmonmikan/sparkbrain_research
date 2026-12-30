@@ -5,8 +5,8 @@ question = "場が動き始めて間もないころの経験は、あとから�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2"]
-prs = [291, 300]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3"]
+prs = [291, 300, 310]
 updated = 2026-12-30
 +++
 
@@ -19,12 +19,17 @@ updated = 2026-12-30
 こと」と「左右がもう初めてではないこと」の両方が効いている。急に閉じるのではなく、だんだん減る。
 働きの跡は、左右の刺激で過ごした場では消えるが、いつ消えるかは決められない。脳の感受性期と同じものだとは言わない。
 
+終わったあとでも、新しい細胞を足すと、その細胞が若い場と同じくらい新しい経験を取り込む（実験3）。使った回数による守りを
+ゆるめるだけでは少ししか開かず、つながりを始めへ戻すと前の経験と引き換えになる。前からある細胞まで半分以上開き、前の経験も
+保たれる方法は、まだない。
+
 ## 未決（ゆうきさんに決めてほしいこと）
 
-次に、終わった残りやすさをもう一度開けるか（使った回数による守りをゆるめる・新しい細胞を足すなど）を調べるか。
+なし。次は、新しい細胞を少しずつ足し続けると、経験を重ねても開いたままになるかを試す（実験4）。
 
 ## ファイル
 
-- 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+- 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`。
+  実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`

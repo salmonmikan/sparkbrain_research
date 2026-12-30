@@ -1,0 +1,545 @@
+{
+ "run": 30,
+ "usable": 24,
+ "wirings": 24,
+ "own_none": [
+  0.4325,
+  0.3553,
+  0.5098
+ ],
+ "other_none": [
+  0.2945,
+  0.2174,
+  0.3715
+ ],
+ "rest_none": [
+  0.1247,
+  0.1043,
+  0.1451
+ ],
+ "lead_none": [
+  0.1381,
+  0.0888,
+  0.1873
+ ],
+ "lead_A_none": [
+  0.1327,
+  0.0799,
+  0.1855
+ ],
+ "lead_C_none": [
+  0.1434,
+  0.0686,
+  0.2183
+ ],
+ "gain_none": [
+  0.3078,
+  0.2334,
+  0.3822
+ ],
+ "only_own_none": [
+  0.2612,
+  0.213,
+  0.3094
+ ],
+ "only_other_none": [
+  0.1231,
+  0.0943,
+  0.152
+ ],
+ "chain_own_none": [
+  0.1807,
+  0.1299,
+  0.2316
+ ],
+ "chain_other_none": [
+  0.1127,
+  0.0768,
+  0.1486
+ ],
+ "chain_lead_none": [
+  0.068,
+  0.0276,
+  0.1084
+ ],
+ "chain_null_none": [
+  0.0569,
+  0.0435,
+  0.0703
+ ],
+ "passes_none": 15,
+ "runaway_none": 0,
+ "new_none": 2718.3,
+ "links_own_none": 194.8,
+ "weight_own_none": 0.3001,
+ "spread_own_none": 0.8523,
+ "links_cross_none": 324.5,
+ "weight_cross_none": 0.2756,
+ "spread_cross_none": 0.9278,
+ "links_rest_none": 2199.0,
+ "weight_rest_none": 0.2849,
+ "spread_rest_none": 0.9374,
+ "own_direct1": [
+  0.4711,
+  0.4011,
+  0.5411
+ ],
+ "other_direct1": [
+  0.1898,
+  0.1485,
+  0.2311
+ ],
+ "rest_direct1": [
+  0.1049,
+  0.0876,
+  0.1222
+ ],
+ "lead_direct1": [
+  0.2813,
+  0.2084,
+  0.3542
+ ],
+ "lead_A_direct1": [
+  0.2569,
+  0.1548,
+  0.3589
+ ],
+ "lead_C_direct1": [
+  0.3057,
+  0.23,
+  0.3814
+ ],
+ "gain_direct1": [
+  0.3662,
+  0.301,
+  0.4314
+ ],
+ "only_own_direct1": [
+  0.3631,
+  0.2991,
+  0.4271
+ ],
+ "only_other_direct1": [
+  0.0818,
+  0.0592,
+  0.1044
+ ],
+ "chain_own_direct1": [
+  0.2528,
+  0.18,
+  0.3257
+ ],
+ "chain_other_direct1": [
+  0.0865,
+  0.0551,
+  0.1179
+ ],
+ "chain_lead_direct1": [
+  0.1663,
+  0.1014,
+  0.2312
+ ],
+ "chain_null_direct1": [
+  0.0741,
+  0.0545,
+  0.0937
+ ],
+ "passes_direct1": 22,
+ "runaway_direct1": 0,
+ "new_direct1": 451.1,
+ "links_own_direct1": 87.6,
+ "weight_own_direct1": 0.3426,
+ "spread_own_direct1": 0.0,
+ "links_cross_direct1": 45.8,
+ "weight_cross_direct1": 0.1894,
+ "spread_cross_direct1": 0.0,
+ "links_rest_direct1": 317.7,
+ "weight_rest_direct1": 0.261,
+ "spread_rest_direct1": 0.0,
+ "own_direct2": [
+  0.4333,
+  0.3606,
+  0.506
+ ],
+ "other_direct2": [
+  0.1729,
+  0.1299,
+  0.216
+ ],
+ "rest_direct2": [
+  0.0955,
+  0.0803,
+  0.1107
+ ],
+ "lead_direct2": [
+  0.2604,
+  0.177,
+  0.3437
+ ],
+ "lead_A_direct2": [
+  0.2227,
+  0.1207,
+  0.3246
+ ],
+ "lead_C_direct2": [
+  0.2981,
+  0.1973,
+  0.3989
+ ],
+ "gain_direct2": [
+  0.3378,
+  0.2715,
+  0.4041
+ ],
+ "only_own_direct2": [
+  0.3461,
+  0.2726,
+  0.4195
+ ],
+ "only_other_direct2": [
+  0.0857,
+  0.055,
+  0.1163
+ ],
+ "chain_own_direct2": [
+  0.2152,
+  0.1493,
+  0.281
+ ],
+ "chain_other_direct2": [
+  0.0634,
+  0.0361,
+  0.0906
+ ],
+ "chain_lead_direct2": [
+  0.1518,
+  0.0862,
+  0.2175
+ ],
+ "chain_null_direct2": [
+  0.062,
+  0.0443,
+  0.0797
+ ],
+ "passes_direct2": 19,
+ "runaway_direct2": 0,
+ "new_direct2": 340.3,
+ "links_own_direct2": 82.9,
+ "weight_own_direct2": 0.295,
+ "spread_own_direct2": 0.0,
+ "links_cross_direct2": 30.5,
+ "weight_cross_direct2": 0.1102,
+ "spread_cross_direct2": 0.0,
+ "links_rest_direct2": 226.9,
+ "weight_rest_direct2": 0.2065,
+ "spread_rest_direct2": 0.0,
+ "own_moment": [
+  0.5472,
+  0.4893,
+  0.6052
+ ],
+ "other_moment": [
+  0.3181,
+  0.2543,
+  0.3819
+ ],
+ "rest_moment": [
+  0.1547,
+  0.1289,
+  0.1806
+ ],
+ "lead_moment": [
+  0.2292,
+  0.1662,
+  0.2921
+ ],
+ "lead_A_moment": [
+  0.2301,
+  0.1434,
+  0.3169
+ ],
+ "lead_C_moment": [
+  0.2282,
+  0.1577,
+  0.2987
+ ],
+ "gain_moment": [
+  0.3925,
+  0.3369,
+  0.448
+ ],
+ "only_own_moment": [
+  0.3377,
+  0.2867,
+  0.3886
+ ],
+ "only_other_moment": [
+  0.1085,
+  0.0806,
+  0.1365
+ ],
+ "chain_own_moment": [
+  0.3077,
+  0.2464,
+  0.3691
+ ],
+ "chain_other_moment": [
+  0.1454,
+  0.1082,
+  0.1827
+ ],
+ "chain_lead_moment": [
+  0.1623,
+  0.1007,
+  0.2238
+ ],
+ "chain_null_moment": [
+  0.0954,
+  0.0794,
+  0.1115
+ ],
+ "passes_moment": 20,
+ "runaway_moment": 0,
+ "new_moment": 2725.0,
+ "links_own_moment": 200.1,
+ "weight_own_moment": 0.3466,
+ "spread_own_moment": 0.0,
+ "links_cross_moment": 291.8,
+ "weight_cross_moment": 0.2923,
+ "spread_cross_moment": 0.0,
+ "links_rest_moment": 2233.1,
+ "weight_rest_moment": 0.2997,
+ "spread_rest_moment": 0.0,
+ "own_late": [
+  0.4075,
+  0.329,
+  0.4859
+ ],
+ "other_late": [
+  0.3198,
+  0.2336,
+  0.4059
+ ],
+ "rest_late": [
+  0.1201,
+  0.1013,
+  0.1388
+ ],
+ "lead_late": [
+  0.0877,
+  0.0344,
+  0.141
+ ],
+ "lead_A_late": [
+  0.0869,
+  0.0214,
+  0.1523
+ ],
+ "lead_C_late": [
+  0.0885,
+  0.0275,
+  0.1496
+ ],
+ "gain_late": [
+  0.2874,
+  0.2123,
+  0.3625
+ ],
+ "only_own_late": [
+  0.2335,
+  0.1814,
+  0.2856
+ ],
+ "only_other_late": [
+  0.1458,
+  0.1194,
+  0.1722
+ ],
+ "chain_own_late": [
+  0.1801,
+  0.1285,
+  0.2318
+ ],
+ "chain_other_late": [
+  0.1261,
+  0.0754,
+  0.1768
+ ],
+ "chain_lead_late": [
+  0.054,
+  0.0231,
+  0.085
+ ],
+ "chain_null_late": [
+  0.0586,
+  0.0417,
+  0.0756
+ ],
+ "passes_late": 7,
+ "runaway_late": 0,
+ "new_late": 2864.2,
+ "links_own_late": 171.5,
+ "weight_own_late": 0.3204,
+ "spread_own_late": 0.0,
+ "links_cross_late": 329.0,
+ "weight_cross_late": 0.2908,
+ "spread_cross_late": 0.0,
+ "links_rest_late": 2363.8,
+ "weight_rest_late": 0.3027,
+ "spread_rest_late": 0.0,
+ "direct1_lead": [
+  0.1432,
+  0.0719,
+  0.2146
+ ],
+ "direct1_own": [
+  0.0386,
+  -0.0457,
+  0.1229
+ ],
+ "direct1_other": [
+  -0.1047,
+  -0.1618,
+  -0.0475
+ ],
+ "direct1_rest": [
+  -0.0198,
+  -0.0354,
+  -0.0042
+ ],
+ "direct1_chain_lead": [
+  0.0983,
+  0.0443,
+  0.1522
+ ],
+ "direct2_lead": [
+  0.1223,
+  0.0487,
+  0.1959
+ ],
+ "direct2_own": [
+  0.0008,
+  -0.0812,
+  0.0827
+ ],
+ "direct2_other": [
+  -0.1215,
+  -0.1738,
+  -0.0693
+ ],
+ "direct2_rest": [
+  -0.0292,
+  -0.0388,
+  -0.0196
+ ],
+ "direct2_chain_lead": [
+  0.0838,
+  0.0261,
+  0.1415
+ ],
+ "moment_lead": [
+  0.0911,
+  0.0306,
+  0.1516
+ ],
+ "moment_own": [
+  0.1147,
+  0.0589,
+  0.1705
+ ],
+ "moment_other": [
+  0.0236,
+  -0.0148,
+  0.062
+ ],
+ "moment_rest": [
+  0.0301,
+  0.0147,
+  0.0454
+ ],
+ "moment_chain_lead": [
+  0.0942,
+  0.0481,
+  0.1404
+ ],
+ "timing_lead": [
+  0.1415,
+  0.0813,
+  0.2017
+ ],
+ "timing_own": [
+  0.1398,
+  0.087,
+  0.1926
+ ],
+ "timing_other": [
+  -0.0017,
+  -0.043,
+  0.0397
+ ],
+ "timing_rest": [
+  0.0347,
+  0.019,
+  0.0504
+ ],
+ "timing_chain_lead": [
+  0.1082,
+  0.0533,
+  0.1632
+ ],
+ "where_lead": [
+  0.0521,
+  0.0097,
+  0.0946
+ ],
+ "where_own": [
+  -0.0761,
+  -0.121,
+  -0.0313
+ ],
+ "where_other": [
+  -0.1283,
+  -0.174,
+  -0.0825
+ ],
+ "where_rest": [
+  -0.0498,
+  -0.0673,
+  -0.0324
+ ],
+ "where_chain_lead": [
+  0.004,
+  -0.0332,
+  0.0412
+ ],
+ "verdict": {
+  "general_none": false,
+  "general_direct1": true,
+  "general_direct2": true,
+  "general_moment": true,
+  "general_late": false,
+  "direct1": {
+   "more": true,
+   "less": false,
+   "level": false
+  },
+  "direct2": {
+   "more": true,
+   "less": false,
+   "level": false
+  },
+  "moment": {
+   "more": true,
+   "less": false,
+   "level": false
+  },
+  "timing": {
+   "more": true,
+   "less": false,
+   "level": false
+  },
+  "less_mixing_direct1": true,
+  "less_mixing_direct2": false,
+  "less_mixing_moment": false
+ }
+}
