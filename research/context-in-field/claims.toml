@@ -1,7 +1,7 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。
 # 計画と判定の線は計算の前に固定した（notes/ の各計画）。
-# 許容幅には、別の 24 配線（results/exp1_b、exp2_b）での値も入る。
+# 許容幅には、別の 24 配線（results/exp1_b、exp2_b、exp3_b）での値も入る。
 
 [[claim]]
 id = "C001"
@@ -189,3 +189,58 @@ value = 13.3333
 tolerance = 2.5
 command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
 result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の触れが 2 度聞こえたときだけ信じる仕組み（うなずき）を場の中に持つと、場面を取り違える訪問は約 4%（もう 1 組では 5%）"
+metric = "misheard__twice"
+value = 0.0408
+tolerance = 0.06
+command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
+result = "research/context-in-field/results/exp3_a/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ 24 配線で、1 度で信じる輪の形が場面を取り違える訪問は約 13%（もう 1 組では 23%）"
+metric = "misheard__ring"
+value = 0.1343
+tolerance = 0.13
+command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
+result = "research/context-in-field/results/exp3_a/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 度で信じる形は、約 12 分来なかった場面に戻ったとき、合図の前に正しいほうの続きを約 79% で先に出す（もう 1 組では 81%）。1 度で信じる形（84%・81%）より良くはない"
+metric = "back_first__twice"
+value = 0.7882
+tolerance = 0.1
+command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
+result = "research/context-in-field/results/exp3_a/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 度で信じる形は、4 場面が入れ替わる中で、正しいほうの続きを約 82% で先に出す（もう 1 組では 87%）"
+metric = "mixed_first__twice"
+value = 0.8229
+tolerance = 0.1
+command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
+result = "research/context-in-field/results/exp3_a/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 度で信じる形で、400 回訪問したあと合図と続きをつなぐ Spark は約 14 個で、増え続けない"
+metric = "alive__twice"
+value = 14.2083
+tolerance = 2.5
+command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
+result = "research/context-in-field/results/exp3_a/result.json"

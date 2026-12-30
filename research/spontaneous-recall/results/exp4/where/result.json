@@ -1,0 +1,63 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "f8a3b57",
+ "metrics": {
+  "wirings": 24,
+  "again_same_order": 0.5157,
+  "again_same_middle": 0.4232,
+  "again_same_end": 0.2893,
+  "again_other": 0.2845,
+  "again_same_life": 0.2324,
+  "same_order_over_other": 0.2312,
+  "same_middle_over_other": 0.1387,
+  "same_end_over_other": 0.0047,
+  "same_life_over_other": -0.0522,
+  "always": 0.0729,
+  "never": 0.4271,
+  "by_chance_always": 0.0122,
+  "by_chance_never": 0.2936
+ },
+ "created": "2026-12-31T01:18:27+09:00",
+ "command": "python research/spontaneous-recall/code/mend_where.py --out research/spontaneous-recall/results/exp4/where --root research/spontaneous-recall/results/exp4/main",
+ "seeds": [
+  1700,
+  1701,
+  1702,
+  1703,
+  1704,
+  1705,
+  1706,
+  1707
+ ],
+ "config": {
+  "up": 6.0
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp4/main/topology6700/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6701/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6702/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6704/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6705/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6706/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6708/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6709/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6710/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6712/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6714/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6717/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6718/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6719/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6720/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6721/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6722/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6723/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6724/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6725/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6727/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6728/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6729/raw.npz",
+  "research/spontaneous-recall/results/exp4/main/topology6730/raw.npz"
+ ]
+}

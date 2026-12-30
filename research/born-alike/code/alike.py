@@ -68,24 +68,28 @@ def wiring(topology: int, fixed_in: bool = False, reach: tuple[int, int] = (0, 0
 def live(w: Net, seed: int, world: str, rule: Rule, start: float,
          given: np.ndarray | None = None,
          holds: np.ndarray | None = None,
-         choice: Choice | None = None, lot: Any = 0) -> dict[str, Any]:  # fmt: skip
+         choice: Choice | None = None, lot: Any = 0,
+         touches: Any = None, keep: Any = ()) -> dict[str, Any]:  # fmt: skip
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
     at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
-    of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there."""
-    if world not in WORLDS + MEETINGS:
+    of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there.
+    ``touches``: the places touched, one after the other (empty: a pause), in place of a world.
+    ``keep``: the states before these touches are kept as well."""
+    if touches is None and world not in WORLDS + MEETINGS:
         raise ValueError(world)
-    f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
+    turns = LIVE_MS // EVERY_MS if touches is None else len(touches)
+    f = Field(w, seed, SETTLE_MS + turns * EVERY_MS, rule)
     f.mute(w.born)  # not there yet
     f.run(SETTLE_MS)
     f.mute([])
     side = np.ones(w.n)
     side[w.born] = start
     f.side(side)
-    count, peak, path, hold_path = np.zeros(w.n), 0.0, [], []
+    count, peak, path, hold_path, kept = np.zeros(w.n), 0.0, [], [], []
     if choice:
         f.note_partners(choice.window)
         rng = np.random.default_rng(lot)
-    for k in range(LIVE_MS // EVERY_MS):
+    for k in range(turns):
         if given is not None:
             side[w.born] = given[k]
             f.side(side)
@@ -97,7 +101,12 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             f.set_weights(choose(w, now, f.partners(), choice, rng))
         path.append(now.side[w.born])
         hold_path.append(now.tau[w.born])
-        if world in WORLDS:
+        if k in keep:
+            kept.append(f.state())
+        if touches is not None:
+            if touches[k]:
+                f.poke(touches[k])
+        elif world in WORLDS:
             place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
             f.poke(place, step_ms=0.0 if fast else SLOW)
         elif world == "apart":
@@ -106,8 +115,8 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             f.poke(LEFT + RIGHT)
         count += f.run(EVERY_MS)
         peak = max(peak, float(f.trace[-50:].sum() / w.n / 5.0))
-    rate = count / (LIVE_MS / 1000)
-    return {"state": f.state(), "path": np.array(path), "peak": peak,
+    rate = count / (turns * EVERY_MS / 1000)
+    return {"state": f.state(), "kept": kept, "path": np.array(path), "peak": peak,
             "hold_path": np.array(hold_path),
             "rate_grid": float(rate[:128].mean()),
             "rate_born": float(rate[128:].mean())}  # fmt: skip
@@ -147,13 +156,14 @@ def _labs(w: Net, state: State, seeds: Any) -> Any:
         yield f
 
 
-def answers(w: Net, state: State, seeds: Any, silent: Any = ()) -> np.ndarray:
+def answers(w: Net, state: State, seeds: Any, silent: Any = (),
+            stimuli: Any = STIMULI) -> np.ndarray:  # fmt: skip
     """Seeds x stimuli x 12 bins of 20 ms x units, all states under the same noise."""
     out = []
     for f in _labs(w, state, seeds):
         f.mute(silent)
         rows = []
-        for place, step in STIMULI:
+        for place, step in stimuli:
             c = f.clone()
             if place:
                 c.poke(place, step_ms=step)

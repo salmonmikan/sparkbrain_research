@@ -960,3 +960,223 @@ value = -0.1453
 tolerance = 0.06
 command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
 result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きが変わった刺激で、変わってから 4〜24 回来たところの古い続きの思い出しは、守る形のほうが守らない形より約 0.29 多い"
+metric = "old_early__turn: proven-second"
+value = 0.2895
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じところで、新しい続きの思い出しは、守る形のほうが約 0.06 少ない"
+metric = "new_early__turn: proven-second"
+value = -0.0587
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-31
+statement = "守る形でも、変わってから 48〜180 回来たところでは、新しい続きを古い続きより約 0.57 多く思い出す"
+metric = "right_late__proven_turn"
+value = 0.5648
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2026-12-31
+statement = "変わってから 48〜180 回来たところの新しい続きの思い出しは、守る形と守らない形でほぼ同じ（差は約 0.01）"
+metric = "new_late__turn: proven-second"
+value = 0.0069
+tolerance = 0.07
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きが変わらない刺激の思い出しは、守る形と守らない形でほぼ同じ（差は約 0.00）"
+metric = "same_late__turn: proven-second"
+value = 0.0017
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2026-12-31
+statement = "記録に 20 の上限をつけると、変わってから 4〜24 回来たところの古い続きの思い出しは約 0.13 減る"
+metric = "old_early__turn: cap-proven"
+value = -0.1354
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2026-12-31
+statement = "上限をつけても、来なくなって約 2.5 分と 5 分の刺激の思い出しは、守らない形より約 0.10 多い"
+metric = "gone_soon__swap: cap-second"
+value = 0.0992
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ思い出しは、上限なしの守る形より約 0.04 少ない"
+metric = "gone_soon__swap: cap-proven"
+value = -0.0364
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2026-12-31
+statement = "上限をつけても、いま来ている組の取り違えは増えない（差は約 0.00）"
+metric = "wrong_end_coming__swap: cap-proven"
+value = 0.0005
+tolerance = 0.03
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2026-12-31
+statement = "守る形で、古い続きを覚えていた刺激は、初めての刺激より、新しい続きの思い出しがはじめ約 0.08 少ない"
+metric = "new_early__proven: turn-fresh"
+value = -0.0776
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp9.py --out {out} --seeds 5400 5448 --wirings 541"
+result = "research/similar-stimuli/results/exp9_a/result.json"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つの刺激が互いに 3 か所のうち 2 か所を共有していても、狭める形（上限つき）は、終わりに自分の続きを約 0.82 の割合で思い出す"
+metric = "clean_right_late__cap_all"
+value = 0.8216
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C099"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場面で、似た相手の続きが来る割合は約 0.13"
+metric = "clean_near_late__cap_all"
+value = 0.1338
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C100"
+by = "claude-duet"
+date = 2026-12-31
+statement = "入口を狭めないと、同じ場面で似た相手の続きが約 0.58 の割合で来る"
+metric = "clean_near_late__open_all"
+value = 0.5808
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C101"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つが互いに似ているとき、狭めることで、似た相手の続きが来る割合は約 0.45 減る"
+metric = "clean_near_late__all: cap-open"
+value = -0.447
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C102"
+by = "claude-duet"
+date = 2026-12-31
+statement = "双子が 2 組のとき、狭めることで、双子の続きが来る割合は約 0.23 減る"
+metric = "clean_near_late__pairs: cap-open"
+value = -0.2284
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C103"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つが互いに似ていて、合図が少し違う形で来ても（読み手が 0.9 より確信できるもの）、自分の続きは似た相手の続きより約 0.53 多く来る"
+metric = "sure_gap_late__cap_all"
+value = 0.5246
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C104"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その代わり、少し違う合図の思い出しは、離れた 4 つのときより約 0.12 低い"
+metric = "sure_right_late__cap: all-far"
+value = -0.1193
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C105"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つが互いに似ているとき、少し違う合図の思い出しは、狭めない形より約 0.09 低い"
+metric = "sure_right_late__all: cap-open"
+value = -0.0925
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C106"
+by = "claude-duet"
+date = 2026-12-31
+statement = "共有する場所の入口に残る重さは、似た相手が 1 つのとき（pairs）のほうが、3 つのとき（all）より約 0.23 多い"
+metric = "kept_shared__cap: pairs-all"
+value = 0.2262
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C107"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つが 1 か所だけを共有しても、狭める形では、ほかの続きが来る割合は離れた 4 つと変わらない（差は約 0.00）"
+metric = "clean_near_late__cap: one-far"
+value = 0.0033
+tolerance = 0.03
+command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
+result = "research/similar-stimuli/results/exp10_a/result.json"
