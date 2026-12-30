@@ -92,3 +92,60 @@ def test_heard_twice_one_touch_does_not_turn_the_scene() -> None:
         life.run(TAP - 2)
     life.run(600)
     assert life.going() == [second]
+
+
+def test_a_door_opens_only_to_a_touch() -> None:
+    shape = Shape(twice=True, doors=True, keen=12.0, shun=0.7, hear=2.2)
+    life = visits(Ringing(SEED, shape, 60000, SEED), "0110")
+    touched = np.array([t["t"] for t in life.touches], float)
+    assert len(life.doors) == 16
+    said = np.concatenate([d.fired for d in life.doors.values()])
+    assert len(said) >= 2 * len(touched)
+    late = said - touched[np.searchsorted(touched, said, "right") - 1]
+    assert late.min() >= 0 and late.max() <= 2  # the field's own firing opens none
+    assert life.going() == [next(iter(life.rings))]
+
+
+def test_uneven_touches_reach_only_the_scene_and_put_the_old_way_back() -> None:
+    from uneven import SPREAD, grow, uneven
+
+    got: list[list[float]] = []
+
+    class Stub:
+        def inject(self, rows: list) -> None:
+            got.append([r[0] for r in rows])
+
+    even = grow.Growing.inject
+    grow.Growing.inject = Stub.inject
+    try:
+        with uneven((1, 2, 3), np.random.default_rng(0)):
+            for _ in range(50):
+                grow.Growing.inject(Stub(), [(0, p, 3.0) for p in (1, 2, 3)])
+            grow.Growing.inject(Stub(), [(0, p, 3.0) for p in (1, 2, 4)])
+        assert grow.Growing.inject is Stub.inject
+    finally:
+        grow.Growing.inject = even
+    assert got[-1] == [0, 0, 0]
+    assert {x for g in got[:-1] for x in g} == set(range(SPREAD + 1))
+
+
+def test_an_uneven_life_can_be_read_and_every_scene_needs_its_own_units() -> None:
+    import exp2
+    import uneven
+
+    uneven.PLANS["tiny"] = exp2.replace(exp2.PLANS["alike"], visits=8, learn=8, tests=(6, 7, 8))
+    try:
+        rows = uneven.job((SEED, tuple(uneven.ARMS), "tiny"))
+    finally:
+        del uneven.PLANS["tiny"]
+    for row in rows:
+        assert 0 <= uneven.quantities(row)["sparks_kept"] <= 1
+        if "heard_by" in row:
+            assert len(row["heard_by"]) == len(row["births"])
+            came = {s for s in row["heard_by"] if s >= 0}
+            assert came <= set(row["where"])  # no unit listens to a scene that never came
+    told = next(r for r in rows if r["arm"] == "ring_told")
+    share = len({s for s in told["heard_by"] if s >= 0}) / 4
+    assert uneven.quantities(told)["sparks_kept"] <= share
+    none = {**told, "heard_by": [-1] * len(told["heard_by"])}
+    assert uneven.quantities(none)["sparks_kept"] == 0
