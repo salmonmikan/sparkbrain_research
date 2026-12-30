@@ -5,9 +5,9 @@ question = "動き続ける場で、刺激が直接起こす分を超えて Asse
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9"]
+branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9", "claude-duet/assembly-chain-exp10"]
 prs = [236, 239, 244, 247, 250, 257, 266, 273, 286, 297]
-updated = 2026-12-29
+updated = 2026-12-30
 +++
 
 # Assembly の連なり
@@ -26,6 +26,7 @@ updated = 2026-12-29
 10. その上限を「まとまりの中から」と「外から」で分けても、学んだ順の連なりが増えたとは言えない（満たした配線は 32 のうち 1、C054〜C056）。端まで届く割合は多めだが、でたらめな順で学んだ場でも同じくらい増える（C058）。学んだ順で一つ前の場所からのつながりは、学ぶ前から 2% ほどしかなく、分けても育たない（C059）。取り合いが減りの原因かは、まだ決められない。
 11. **順に発火した所のあいだに新しいつながりが生えるようにすると、学んだ順に端から端まで連なる**（おさえる力 2、満たした配線は 32 のうち 28、線は 24、C061〜C063）。生えたつながりを取り除くと消える（C068）。生やす元をくじ引きにした場より多いので、生えた場所も効いている（C064、C069）。ただし向きは生え方の決まりに作り手が入れたもので、長く学ばせるとでたらめな順の場も広がりやすくなる（C065、C066）。今の強さ 4 でも 16 のうち 13 が満たした（参考）。1 つの場に 1 つの順だけの結果で、2 つの順は要点 12。
 12. 1 つの場に 2 つの順番を学ばせると、平均では突いた場所の続きのほうが多く出る（39% と 28%）。ただし混ざりが大きく、一般に分かれるとは言えない（満たした配線は 24 のうち 14、線は 18、C070、C071、C075）。途中の場所を共有しても分かれ方は変わらない（C073）。混ざりは学んだあとに増えたもので（C076）、学んだ道の外に生えたつながりを取り除くと半分に減る。自分の続きも減る（C077〜C079、事後の確認）。
+13. 続きを外したつながりを 5% ずつ弱める規則を足すと、もう一方の順番の終わりが点く割合は 28% から 23% に減る（C080）。ただし自分の続きを失っていないとは言い切れず、先に決めた線に届かない（C081）。くじで同じだけ弱めた場と分かれ方は変わらず（C083）、一般に分かれるとも言えない（満たした配線は 24 のうち 15、C084）。間違いのつながりの多くは残る（C088、事後の集計）。
 
 ## 決まったこと
 
@@ -38,10 +39,11 @@ updated = 2026-12-29
 - 2026-12-29、ゆうきさん: 上限を分ける実験7を「上限を分けて試す」。結果は[報告](notes/exp7_20261229.md)。
 - 2026-12-29、ゆうきさん: 新しいつながりが生える場の実験8を「つながりを生やして試す」。結果は[報告](notes/exp8_20261229.md)。
 - 2026-12-29、ゆうきさん: 1 つの場に 2 つの順番を学ばせる実験9を「始める」。結果は[報告](notes/exp9_20261229.md)。
+- 2026-12-30、ゆうきさん: 続きを外したつながりを弱める実験10を「始める」。結果は[報告](notes/exp10_20261230.md)。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 次の実験を始めるか: 続きを外したつながりが弱まる規則を足して、2 つの順番の混ざりが減るかを見る（[理由](notes/exp9_20261229.md)）。
+- 次の実験を始めるか: 刺激が直接起こした発火のときだけ新しいつながりが生えるようにして、2 つの順番の混ざりが減るかを見る（[理由](notes/exp10_20261230.md)）。
 
 ## ファイル
 
