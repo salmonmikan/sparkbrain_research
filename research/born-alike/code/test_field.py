@@ -118,3 +118,12 @@ def test_lives_and_lab() -> None:
     x = alike.answers(w, a["state"], (1, 2))
     assert x.shape == (2, 5, 12, w.n)
     assert alike.moved(x, x, alike.GRID)[0] == 0.0
+
+
+def test_each_touch_is_measured_on_its_own() -> None:
+    w = alike.wiring(41)
+    s = alike.live(w, 1, "X", field.Rule(side=True), 0.0)["state"]
+    both = alike.work(w, s, (1, 2))
+    left, right = (alike.work(w, s, (1, 2), (place,)) for place in (alike.LEFT, alike.RIGHT))
+    assert np.allclose(both, (left + right) / 2)
+    assert np.abs(right[:, 1]).any() and not np.allclose(left[:, 1], right[:, 1])

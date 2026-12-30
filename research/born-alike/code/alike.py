@@ -89,7 +89,7 @@ def answers(w: Net, state: State, seeds: Any, silent: Any = ()) -> np.ndarray:
     return np.array(out)
 
 
-def work(w: Net, state: State, seeds: Any) -> np.ndarray:
+def work(w: Net, state: State, seeds: Any, touches: Any = (LEFT, RIGHT)) -> np.ndarray:
     """Sparks x 2, what one Spark does to the grid, in spikes: the change in the next 30 ms by one
     extra spike of it at rest; and what it adds (> 0) to the answer in the 60 ms after a fast
     touch, or holds down (< 0): the same touch with this one Spark silent (left and right)."""
@@ -100,13 +100,14 @@ def work(w: Net, state: State, seeds: Any) -> np.ndarray:
             c = f.clone()
             c.kick(int(u))
             total[i, 0] += c.run(30)[GRID].sum() - rest
-        for place in (LEFT, RIGHT):
-            f.poke(place)
-            full = f.clone().run(60)[GRID].sum()
+        for place in touches:
+            touched = f.clone()  # each touch on its own: a poke waits in the field it was given to
+            touched.poke(place)
+            full = touched.clone().run(60)[GRID].sum()
             for i, u in enumerate(w.born):
-                c = f.clone()
+                c = touched.clone()
                 c.mute([u])
-                total[i, 1] += (full - c.run(60)[GRID].sum()) / 2
+                total[i, 1] += (full - c.run(60)[GRID].sum()) / len(touches)
     return total / len(seeds)
 
 
