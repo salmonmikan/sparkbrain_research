@@ -5,8 +5,8 @@ question = "動き続ける場は、覚えた刺激が少し違う形で来て�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3", "claude-duet/similar-stimuli-exp4", "claude-duet/similar-stimuli-exp5", "claude-duet/similar-stimuli-exp6", "claude-duet/similar-stimuli-exp7", "claude-duet/similar-stimuli-exp8", "claude-duet/similar-stimuli-exp9", "claude-duet/similar-stimuli-exp10"]
-prs = [254, 261, 270, 279, 287, 294, 302, 308, 322]
+branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3", "claude-duet/similar-stimuli-exp4", "claude-duet/similar-stimuli-exp5", "claude-duet/similar-stimuli-exp6", "claude-duet/similar-stimuli-exp7", "claude-duet/similar-stimuli-exp8", "claude-duet/similar-stimuli-exp9", "claude-duet/similar-stimuli-exp10", "claude-duet/similar-stimuli-exp11", "claude-duet/similar-stimuli-exp12"]
+prs = [254, 261, 270, 279, 287, 294, 302, 308, 322, 328, 336, 340]
 updated = 2026-12-31
 +++
 
@@ -25,6 +25,7 @@ updated = 2026-12-31
 9. **抑え合いを似た合図の Spark の間だけにしても、増えたときの思い出しは戻らない**（C079）。全部なくしても同じ（C080）。聞かれたときに抑えられる損は約 0.04 ある（C085）が、一生を通して抑えを減らすと外れが増え（C084）、入口が狭まる（C083）。取り違えも少し増える（C081、C082）。**今の、全部と抑え合う形のままでよい。** 線は 6 本のうち 4 本（実験8）。
 10. **同じ合図の続きが途中で変わっても、守る形は最後には覚え直す**（C090、C091、C092）。ただし古い続きを約 4 分手放さず（C088）、新しい続きの覚えもはじめ少し遅れる（C089）。**当たりの記録に 20 の上限をつける**と約 2 分で手放し（C093）、来なくなった刺激の覚えの得も 7 割ほど残り（C094、C095）、取り違えは増えない（C096）。線は 9 本とも満たした（実験9）。守る形を使うなら、上限をつけた形がよさそう。上限の代わりに弱く守るだけで足りるかは、はっきりしない（探索、証拠ではない）。
 11. **刺激どうしがよく似ていても、続きを言い分けられる。** 4 つが互いに 3 か所のうち 2 か所を共有していても、自分の続きは約 0.82、似た相手の続きは約 0.13 の割合で来る（C098、C099）。取り違えのたびに入口を狭めるからで（C101、C102）、狭めないと相手の続きが約 0.58 来る（C100）。代わりに、少し違う合図の思い出しが約 0.1 下がる（C104、C105）。1 か所の共有だけなら取り違えは増えない（C107）。似た相手が 1 つのほうが 3 つより難しいかは、線にわずかに届かず言えない。線は 12 本のうち 11 本（実験10）。
+12. **よく似た双子の片方だけが 7 倍よく来ると、まれなほうは消えないが、割り込まれる。** まれな刺激が来たとき、自分の続きは約 0.7 来る（C108）が、よく来る双子の続きも約 0.55 来る（C110、C111）。よく来るほうの Spark は、外れてもすぐ当たって、共有する場所の入口を取り戻すから（C114、重さは相関）。狭める仕組みはよく来るほうだけを助け（C112、C113）、まれなほうにはないほうがよかった（C117、先に線を引いていない）。外れたときに使わなかった入口へ重さを移すと、割り込みは約 0.2 減る（C115、C116）が、よく来るほうの思い出しが下がらないとは言えない。線は 11 本のうち 9 本（実験11）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
@@ -32,7 +33,8 @@ updated = 2026-12-31
 
 ## 次の候補
 
-- **次にやる**: よく似た双子の片方だけがよく来るとき、まれなほうが飲み込まれるか（実験11）。
+- いま動かしているものはない。「外れに加わった入口には重さを返さない」形は、[小さな試し](notes/try12_20261231.md)で得が見えず、本番はしないことにした（試しなので主張ではない）。
+- 「外れたとき、ほかの Spark が当てていた」（C115 の譲る形が使う知らせ）を、プログラムではなく場の発火だけで知れるか。
 - 刺激が増えると、場のつながりが思い出しを助けなくなる。これを保てるか（学び方の規則に手を入れる話）。
 - 黙ったまま残る Spark を早く片づけるか。
 - 配線 325 で片方の組だけ狭まりすぎた理由。
@@ -40,7 +42,7 @@ updated = 2026-12-31
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261230.md)、[実験10](notes/exp10_plan_20261231.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261231.md)、[実験10](notes/exp10_20261231.md)
-- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`second.py` 2 つ目を許す仕組み、`exp4.py` 実験4、`judge4.py` 判定、`exp5.py` 実験5、`judge5.py` 判定、`extra5.py` あとから見たもの、`proven.py` よく当たってきたものを守る仕組み、`exp6.py` 実験6、`judge6.py` 判定、`exp7.py` 実験7、`judge7.py` 判定、`extra7.py` あとから見たもの、`kin.py` 抑え合う相手を選ぶ仕組み、`exp8.py` 実験8、`judge8.py` 判定、`exp9.py` 実験9、`judge9.py` 判定、`extra9.py` あとから見たもの、`exp10.py` 実験10、`judge10.py` 判定、`test_*.py` 確認）
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261230.md)、[実験10](notes/exp10_plan_20261231.md)、[実験11](notes/exp11_plan_20261231.md)
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261231.md)、[実験10](notes/exp10_20261231.md)、[実験11](notes/exp11_20261231.md)、[小さな試し（外れに加わった入口）](notes/try12_20261231.md)
+- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`second.py` 2 つ目を許す仕組み、`exp4.py` 実験4、`judge4.py` 判定、`exp5.py` 実験5、`judge5.py` 判定、`extra5.py` あとから見たもの、`proven.py` よく当たってきたものを守る仕組み、`exp6.py` 実験6、`judge6.py` 判定、`exp7.py` 実験7、`judge7.py` 判定、`extra7.py` あとから見たもの、`kin.py` 抑え合う相手を選ぶ仕組み、`exp8.py` 実験8、`judge8.py` 判定、`exp9.py` 実験9、`judge9.py` 判定、`extra9.py` あとから見たもの、`exp10.py` 実験10、`judge10.py` 判定、`contest.py` 外れたら譲る仕組み、`exp11.py` 実験11、`judge11.py` 判定、`blame.py` 外れに加わった入口へ返さない仕組み、`try12.py` その小さな試し、`test_*.py` 確認）
 - 結果: `results/`

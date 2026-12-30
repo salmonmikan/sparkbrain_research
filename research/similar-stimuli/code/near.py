@@ -16,7 +16,8 @@ from typing import Any
 
 import numpy as np
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "surprise-birth" / "code")]
+# last on the path: surprise-birth has an exp2.py, a judge.py and so on, too, and ours come first
+sys.path.append(str(Path(__file__).resolve().parents[2] / "surprise-birth" / "code"))
 
 import grow  # noqa: E402
 

@@ -147,7 +147,8 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                 cue, rest = pairs[i + 3 * rule]
                 now = rule
                 # an exception, or changed: the next scene that has another rest for this cue
-                if odd[v, k] or 0 < plan.turns <= v and s == 0:
+                # (an exception once it has changed: the old rest)
+                if odd[v, k] != (0 < plan.turns <= v and s == 0):
                     now = next(o for o in (*range(rule + 1, plan.scenes), *range(rule))
                                if pairs[i + 3 * o][1] != rest)  # fmt: skip
                     rest = pairs[i + 3 * now][1]

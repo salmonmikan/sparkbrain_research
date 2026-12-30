@@ -5,8 +5,8 @@ question = "入力を完全に止めたあと、教えた順の連なりが場�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5"]
-prs = [296, 305, 313, 324]
+branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5", "claude-duet/spontaneous-recall-exp6"]
+prs = [296, 305, 313, 324, 334]
 updated = 2026-12-31
 +++
 
@@ -23,11 +23,12 @@ updated = 2026-12-31
 7. **足りない後半だけを教え足しても、ほとんど戻らない。** 出てくるようになったのは 4.9%（何も足さないと 1.2%。C027、C029）で、前半だけを足したときと差がなく（C028）、全体を足しても 8.3%（C030）。もとから出ていた順はかえって減る（C031）。前に教えた分が覚え直しを楽にしているとも言えない（C032）。
 8. 出やすさの半分ほどは場所で決まり、効くのは始まりと中のほうで、終わりではない（C033〜C035、事後の確認）。
 9. **教える前に入力なしで 20 秒ひとりで動いていた場には、順が入りにくい。** 出てくる割合は 30% → 11%（C036〜C038）。その間の忘れを止めれば下がらず（C039）、弱まった重みを教える前に戻せば 23% まで戻る（C040）。読むときに強めても 16% までなので、おもに教えるときに入っていない（C041、C042）。実験1〜4 はどれも動きはじめの場に教えたもの。
-10. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
+10. **場が自分の発火を「使った」と数えるだけでは、固まって順が入らない。** 60 秒動いたあと、つながりは 99% 残るのに出てくるのは 2% で、数えない場の 9% より悪い（C044、C046、C050）。忘れにくさにだけ数え、新しいものに場所をゆずるようにすると 26% で、すぐ教えた場の 25% と並ぶ（C047〜C049）。
+11. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
 
-くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)。
+くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)、実験6の[報告](notes/exp6_20261231.md)と[計画](notes/exp6_plan_20261231.md)。
 
-次は実験6: 場が自分の発火を「使った」と数えれば、教えられる場のままでいられるか。
+次は実験7: ゆずる形の場は、10 分ひとりで動いたあとも教えられるか。
 
 ## 決まったこと
 
