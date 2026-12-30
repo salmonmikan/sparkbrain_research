@@ -32,7 +32,7 @@ def wiring(path: Path) -> dict[str, Any]:
     out: dict[str, Any] = {"topology": int(path.name.removeprefix("topology"))}
     own = got["own"][:, 0]
     for name, which in (("silent", own < UP), ("up", own >= UP)):
-        x = {k: got[k][:, 0][which] for k in (*SHARES, "to_other")}
+        x = {k: got[k][:, 0][which] for k in (*SHARES, "to_other", "start_on")}
         read = ~np.isnan(x["to_middle"]) & ~np.isnan(x["mid_own"])
         first, second = (x[k][read] >= cue.ANSWERS for k in ("to_middle", "mid_own"))
         for k, v in {
@@ -40,9 +40,10 @@ def wiring(path: Path) -> dict[str, Any]:
             "only_second": ~first & second, "neither": ~first & ~second,
         }.items():  # fmt: skip
             out[f"{k}_{name}"] = int(v.sum())
-        middle = np.nansum(x["to_middle"])
+        # the shares are of the trials in which the start came on: back to numbers of trials
+        middle = np.nansum(x["to_middle"] * x["start_on"])
         for k in ("own", "other"):
-            v = np.nansum(x[f"to_{k}"]) / middle if middle > 0 else np.nan
+            v = np.nansum(x[f"to_{k}"] * x["start_on"]) / middle if middle > 0 else np.nan
             out[f"then_{k}_{name}"] = round(float(v), 4)
     for kind, y in (("taught", 0), ("shuffled", 1), ("none", 2)):
         never = got["own"][:, y] == 0
