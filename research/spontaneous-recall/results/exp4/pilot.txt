@@ -1,0 +1,133 @@
+試し（使用済みの配線。320 は seed 5200-5203、321・322・324 は seed 5200-5207。入力なし 60 秒）。本番の計算には使わない。
+値は配線ごとの平均。silent: 教え足す前にひとりでに出てこなかった順、up: 出てきた順、new: 何も教えていなかった場に足した順。
+rest: 何も足さない、second: 後半だけ、first: 前半だけ、whole: 全体。link_1 / link_2: 教え足したあとの、始まり→中 / 中→終わりの重さ（320・321・324 の一部は記録していない）。None: 読める順がない。
+
+順ごとに 10 回ずつ教え足したとき。列は配線 320 321 322 324
+clear                          0.512     0.206     0.369     0.525
+silent                         0.438     0.844     0.500     0.562
+first_left                     0.286     0.000     0.438     0.167
+silent_rest                    0.000     0.000     0.062     0.000
+silent_mixed_rest              0.143     0.000     0.062     0.056
+up_rest                        1.000     1.000     1.000     0.857
+up_mixed_rest                  0.444     0.200     0.625     0.286
+silent_left_rest               0.000      None     0.143     0.000
+silent_gone_rest               0.000     0.000     0.000     0.000
+silent_own_rest                1.286     0.333     1.000     0.222
+silent_link_1_rest              None      None     6.187      None
+up_link_1_rest                  None      None     9.953      None
+silent_link_2_rest              None      None     0.303      None
+up_link_2_rest                  None      None     4.363      None
+all_rest                       0.562     0.156     0.531     0.375
+both_rest                      0.375     0.000     0.188     0.062
+links_rest                  2746.875  2583.562  2597.250  2816.062
+silent_second                  0.286     0.000     0.250     0.000
+silent_mixed_second            0.143     0.000     0.312     0.056
+up_second                      1.000     1.000     1.000     0.786
+up_mixed_second                0.556     0.200     0.500     0.214
+silent_left_second             0.500      None     0.429     0.000
+silent_gone_second             0.200     0.000     0.111     0.000
+silent_own_second              6.429     0.259    16.938     0.667
+silent_link_1_second            None      None     5.844      None
+up_link_1_second                None      None     9.110      None
+silent_link_2_second            None      None     0.538      None
+up_link_2_second                None      None     5.365      None
+all_second                     0.688     0.156     0.625     0.344
+both_second                    0.500     0.000     0.375     0.125
+links_second                2899.875  2726.750  2813.188  2886.125
+new_second                     0.000     0.000     0.000     0.000
+silent_first                   0.000     0.000     0.188     0.000
+silent_mixed_first             0.143     0.000     0.312     0.056
+up_first                       0.778     1.000     0.938     0.929
+up_mixed_first                 0.444     0.200     0.625     0.286
+silent_left_first              0.000      None     0.143     0.000
+silent_gone_first              0.000     0.000     0.222     0.000
+silent_own_first               1.714     0.296     2.938     0.500
+silent_link_1_first             None      None     7.471      None
+up_link_1_first                 None      None    11.253      None
+silent_link_2_first             None      None     0.432      None
+up_link_2_first                 None      None     5.244      None
+all_first                      0.438     0.156     0.562     0.406
+both_first                     0.250     0.000     0.312     0.125
+links_first                 2875.500  2719.250  2753.250  2869.250
+silent_whole                   0.143     0.000     0.375     0.111
+silent_mixed_whole             0.143     0.000     0.375     0.056
+up_whole                       0.778     1.000     1.000     0.929
+up_mixed_whole                 0.556     0.200     0.438     0.286
+silent_left_whole              0.500      None     0.429     0.333
+silent_gone_whole              0.000     0.000     0.333     0.067
+silent_own_whole               1.429     0.481    22.062     1.000
+silent_link_1_whole             None      None     7.832      None
+up_link_1_whole                 None      None    11.293      None
+silent_link_2_whole             None      None     0.612      None
+up_link_2_whole                 None      None     5.413      None
+all_whole                      0.500     0.156     0.688     0.469
+both_whole                     0.250     0.000     0.500     0.188
+links_whole                 2933.250  2819.125  2827.625  2901.438
+new_whole                      0.000     0.000     0.000     0.000
+highest                       15.600    15.600    24.000    16.100
+runaway                        0.000     0.000     0.000     0.000
+
+順ごとに 30 回ずつ教え足したとき。列は配線 321 322 324
+clear                          0.206     0.369     0.525
+silent                         0.844     0.500     0.562
+first_left                     0.000     0.438     0.167
+silent_rest                    0.000     0.062     0.000
+silent_mixed_rest              0.000     0.188     0.056
+up_rest                        1.000     1.000     0.857
+up_mixed_rest                  0.200     0.625     0.286
+silent_left_rest                None     0.143     0.000
+silent_gone_rest               0.000     0.000     0.000
+silent_own_rest                0.222     1.125     0.222
+silent_link_1_rest              None     6.288      None
+up_link_1_rest                  None     9.981      None
+silent_link_2_rest              None     0.306      None
+up_link_2_rest                  None     4.406      None
+all_rest                       0.156     0.531     0.375
+both_rest                      0.000     0.188     0.125
+links_rest                  2583.562  2597.250  2816.062
+silent_second                  0.000     0.375     0.000
+silent_mixed_second            0.000     0.312     0.056
+up_second                      0.600     1.000     0.786
+up_mixed_second                0.200     0.500     0.214
+silent_left_second              None     0.571     0.000
+silent_gone_second             0.000     0.222     0.000
+silent_own_second              0.185    59.875     0.167
+silent_link_1_second            None     6.088      None
+up_link_1_second                None     8.990      None
+silent_link_2_second            None     1.229      None
+up_link_2_second                None     6.143      None
+all_second                     0.094     0.688     0.344
+both_second                    0.000     0.438     0.062
+links_second                2879.250  2927.250  2924.125
+new_second                     0.062     0.000     0.000
+silent_first                   0.000     0.500     0.000
+silent_mixed_first             0.000     0.438     0.056
+up_first                       1.000     1.000     1.000
+up_mixed_first                 0.200     0.562     0.286
+silent_left_first               None     0.571     0.000
+silent_gone_first              0.000     0.444     0.000
+silent_own_first               0.518    18.062     0.389
+silent_link_1_first             None     9.121      None
+up_link_1_first                 None    12.285      None
+silent_link_2_first             None     0.828      None
+up_link_2_first                 None     5.638      None
+all_first                      0.156     0.750     0.438
+both_first                     0.000     0.562     0.125
+links_first                 2854.000  2918.062  2937.250
+silent_whole                   0.000     0.500     0.000
+silent_mixed_whole             0.000     0.375     0.056
+up_whole                       1.000     1.000     0.929
+up_mixed_whole                 0.200     0.500     0.429
+silent_left_whole               None     0.714     0.000
+silent_gone_whole              0.000     0.333     0.000
+silent_own_whole               0.593    39.375     0.389
+silent_link_1_whole             None     9.404      None
+up_link_1_whole                 None    12.719      None
+silent_link_2_whole             None     1.080      None
+up_link_2_whole                 None     6.134      None
+all_whole                      0.156     0.750     0.406
+both_whole                     0.000     0.625     0.125
+links_whole                 2921.062  2984.312  2960.562
+new_whole                      0.188     0.062     0.188
+highest                       14.300    21.100    16.900
+runaway                        0.000     0.000     0.000
