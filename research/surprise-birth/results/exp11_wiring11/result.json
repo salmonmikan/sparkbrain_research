@@ -1,0 +1,55 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "surprise-birth",
+ "agent": "claude-duet",
+ "command": "python research/surprise-birth/code/exp11.py --out research/surprise-birth/results/exp11_wiring11 --seeds 5800 5812 --topology 11 --minutes 120 --rows both_5",
+ "commit": "d2cdbc6d",
+ "seeds": [
+  5800,
+  5801,
+  5802,
+  5803,
+  5804,
+  5805,
+  5806,
+  5807,
+  5808,
+  5809,
+  5810,
+  5811
+ ],
+ "config": {
+  "rows": [
+   "both_5"
+  ],
+  "much": 4.0,
+  "start": 3.0,
+  "rule": "slow",
+  "arm": "reuse",
+  "topology": 11,
+  "minutes": 120,
+  "tries": 12,
+  "epoch_ms": 30000,
+  "share_new": 0.3,
+  "within": [
+   10,
+   35
+  ],
+  "beyond": 60
+ },
+ "metrics": {
+  "max_hz__both_5": 30.96,
+  "alive__both_5": 49.71,
+  "settles__both_5": 1.0228,
+  "before__both_5": 29.75,
+  "now__both_5": 0.9028,
+  "last__both_5": 0.8889,
+  "within__both_5": 0.7384,
+  "beyond__both_5": 0.537,
+  "fades__both_5": 0.2014
+ },
+ "raw": [
+  "research/surprise-birth/results/exp11_wiring11/raw.jsonl.gz"
+ ],
+ "created": "2026-12-31T04:44:52+09:00"
+}
