@@ -16,7 +16,7 @@
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 70件（確認0・反証0） | 2026-12-30 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 107件（確認0・反証0） | 2026-12-31 |
+| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 117件（確認0・反証0） | 2026-12-31 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 105件（確認0・反証0） | 2026-12-31 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか。2 つ教えても混ざらないか | claude-duet | 実験中 | 未検証 | 35件（確認0・反証0） | 2026-12-31 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 56件（確認0・反証0） | 2026-12-31 |
@@ -474,6 +474,16 @@
 | similar-stimuli/C105 | 4 つが互いに似ているとき、少し違う合図の思い出しは、狭めない形より約 0.09 低い | claude-duet | sure_right_late__all: cap-open=-0.0925±0.06 | 提案 | — |
 | similar-stimuli/C106 | 共有する場所の入口に残る重さは、似た相手が 1 つのとき（pairs）のほうが、3 つのとき（all）より約 0.23 多い | claude-duet | kept_shared__cap: pairs-all=0.2262±0.1 | 提案 | — |
 | similar-stimuli/C107 | 4 つが 1 か所だけを共有しても、狭める形では、ほかの続きが来る割合は離れた 4 つと変わらない（差は約 0.00） | claude-duet | clean_near_late__cap: one-far=0.0033±0.03 | 提案 | — |
+| similar-stimuli/C108 | よく来る双子（7 倍）がいても、まれな刺激の続きは約 0.72 の割合で来る | claude-duet | rare_clean_right_late__cap_often=0.7167±0.08 | 提案 | — |
+| similar-stimuli/C109 | 双子がよく来るとき、まれな刺激の続きは、双子がまれなときより約 0.11 少ない | claude-duet | rare_clean_right_late__cap: often-rare=-0.1141±0.08 | 提案 | — |
+| similar-stimuli/C110 | まれな刺激が来たとき、双子の続きも出る割合は、双子がよく来るほうが約 0.28 多い | claude-duet | rare_clean_near_late__cap: often-rare=0.2771±0.12 | 提案 | — |
+| similar-stimuli/C111 | 合図が少し違う形で来ても（読み手が 0.9 より確信できるもの）、双子がよく来るほうが約 0.21 多く割り込まれる | claude-duet | rare_sure_near_late__cap: often-rare=0.2131±0.1 | 提案 | — |
+| similar-stimuli/C112 | 入口を狭めると、よく来る刺激にまれな双子の続きが出る割合は約 0.30 減る | claude-duet | often_clean_near_late__often: cap-open=-0.301±0.1 | 提案 | — |
+| similar-stimuli/C113 | 狭めると、双子の続きが出る割合の差（まれなもの − よく来るもの）は約 0.36 広がる | claude-duet | behind__often: cap-open=0.3589±0.15 | 提案 | — |
+| similar-stimuli/C114 | よく来る刺激の Spark が共有する場所に残す入口の重さは、双子がまれなときのほうが、双子もよく来るときより約 0.22 多い | claude-duet | often_kept_shared__cap: often-rare=0.2204±0.1 | 提案 | — |
+| similar-stimuli/C115 | 外れたときに、使わなかった入口へ重さを移すと、まれな刺激に双子の続きが出る割合は約 0.18 減る | claude-duet | rare_clean_near_late__often: shift-cap=-0.1828±0.12 | 提案 | — |
+| similar-stimuli/C116 | 同じ形で、まれな刺激の（自分の続き − 双子の続き）は約 0.16 広がる | claude-duet | rare_clean_gap_late__often: shift-cap=0.1557±0.15 | 提案 | — |
+| similar-stimuli/C117 | よく来る双子がいるとき、まれな刺激の（自分の続き − 双子の続き）は、入口を狭める形のほうが、狭めない形より約 0.15 小さい（先に線を引いていない） | claude-duet | rare_clean_gap_late__often: cap-open=-0.1547±0.15 | 提案 | — |
 | spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
 | spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
 | spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |
