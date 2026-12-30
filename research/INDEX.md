@@ -17,7 +17,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 70件（確認0・反証0） | 2026-12-30 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 97件（確認0・反証0） | 2026-12-31 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 96件（確認0・反証0） | 2026-12-30 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 105件（確認0・反証0） | 2026-12-31 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか。2 つ教えても混ざらないか | claude-duet | 実験中 | 未検証 | 35件（確認0・反証0） | 2026-12-31 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 56件（確認0・反証0） | 2026-12-31 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 休止 | 未検証 | 149件（確認0・反証0） | 2026-12-30 |
@@ -556,6 +556,15 @@
 | spark-differentiation/C094 | 最初の 2 分を刺激なしで過ごすと、あとの経験と反対の側での年上の優位（年上 − 年下）が約 0.15 小さくなる | claude-duet | other_side_elder_minus_young_lived_minus_quiet=0.1469±0.05 | 提案 | — |
 | spark-differentiation/C095 | 最初の 2 分が刺激なしなら、年上は同じだけ年をとっていても、あとの経験と反対の側を年下より多く支えることはない（差は 0.05 未満） | claude-duet | other_side_quiet_elder_minus_young=-0.0045±0.03 | 提案 | — |
 | spark-differentiation/C096 | 最初の 2 分が刺激なしでも、あとに経験した側は年下のほうがわずかに多く支える（差は約 0.01） | claude-duet | later_side_quiet_young_minus_elder=0.0104±0.012 | 提案 | — |
+| spark-differentiation/C097 | 3 つの世代がそろった場でも、1 つめの世代は自分の生まれた時期の経験についていく。ほかの時期をそろえて 1 つめの時期だけを左右入れ替えると、支える割合の左右差が約 0.04 ぶん動く（動きの半分、もとの Spark の答え） | claude-duet | part1_elder_three=0.044±0.04 | 提案 | — |
+| spark-differentiation/C098 | 3 つの世代がそろった場でも、2 つめの世代は自分の生まれた時期の経験についていく（約 0.06、同じ測り方） | claude-duet | part2_young_three=0.0573±0.04 | 提案 | — |
+| spark-differentiation/C099 | 3 つめの世代は、自分の生まれた時期の経験についていくとは言えない（約 −0.01、同じ測り方。合格の線は落ちた） | claude-duet | part3_third_three=-0.0103±0.03 | 提案 | — |
+| spark-differentiation/C100 | 1 つめの時期には、2 つめの世代より 1 つめの世代のほうがついていく（差は約 0.09、3 つの世代がそろった場） | claude-duet | part1_elder_minus_young=0.088±0.04 | 提案 | — |
+| spark-differentiation/C101 | 2 つめの時期には、1 つめの世代より 2 つめの世代のほうがついていく（差は約 0.04、3 つの世代がそろった場） | claude-duet | part2_young_minus_elder=0.0408±0.03 | 提案 | — |
+| spark-differentiation/C102 | 3 つめの世代は、場にほとんど使われない。8 つを黙らせても、もとの Spark の答えは減らない | claude-duet | whole_third_three=-0.0248±0.02 | 提案 | — |
+| spark-differentiation/C103 | 3 つめの世代は 2 つめの世代より使われない（黙らせたときに答えが減る割合の差は約 −0.07） | claude-duet | whole_third_minus_young=-0.0684±0.03 | 提案 | — |
+| spark-differentiation/C104 | 3 つめの世代が来ても、来ないときより、1 つめの世代が自分の時期についていく度合いが減るとは言えない（約 −0.01、区間は 0 をまたぐ） | claude-duet | part1_elder_three_minus_two=-0.0108±0.04 | 提案 | — |
+| spark-differentiation/C105 | 3 つめの世代が来ても、来ないときより、2 つめの世代が自分の時期についていく度合いが減るとは言えない（約 −0.01、区間は 0 をまたぐ） | claude-duet | part2_young_three_minus_two=-0.0134±0.04 | 提案 | — |
 | spontaneous-recall/C001 | 入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均） | claude-duet | taught_held=47.1315±10 | 提案 | — |
 | spontaneous-recall/C002 | つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24） | claude-duet | passes_held=28±3 | 提案 | — |
 | spontaneous-recall/C003 | 教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28 | claude-duet | passes_alive=28±3 | 提案 | — |
