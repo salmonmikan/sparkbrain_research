@@ -28,13 +28,15 @@ class Choice:
     those it could have, at the strength all are born with. It lets those go that had least to do
     with its own firing since the last time: inputs that seldom fired in the 20 ms before it,
     outputs that seldom fired in the 20 ms after it (before it, if it holds down). ``by_lot``: as
-    many, at the same moments, but which ones is drawn by lot."""
+    many, at the same moments, but which ones is drawn by lot. ``room``: how many Sparks one unit
+    can have as listeners; a full one takes no new ones (0: no limit)."""
 
     drop_in: int = 2
     drop_out: int = 0
     every: int = 20
     window: float = 20.0
     by_lot: bool = False
+    room: int = 0
 
 
 @lru_cache(maxsize=4)
@@ -66,24 +68,28 @@ def wiring(topology: int, fixed_in: bool = False, reach: tuple[int, int] = (0, 0
 def live(w: Net, seed: int, world: str, rule: Rule, start: float,
          given: np.ndarray | None = None,
          holds: np.ndarray | None = None,
-         choice: Choice | None = None, lot: Any = 0) -> dict[str, Any]:  # fmt: skip
+         choice: Choice | None = None, lot: Any = 0,
+         touches: Any = None, keep: Any = ()) -> dict[str, Any]:  # fmt: skip
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
     at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
-    of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there."""
-    if world not in WORLDS + MEETINGS:
+    of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there.
+    ``touches``: the places touched, one after the other (empty: a pause), in place of a world.
+    ``keep``: the states before these touches are kept as well."""
+    if touches is None and world not in WORLDS + MEETINGS:
         raise ValueError(world)
-    f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
+    turns = LIVE_MS // EVERY_MS if touches is None else len(touches)
+    f = Field(w, seed, SETTLE_MS + turns * EVERY_MS, rule)
     f.mute(w.born)  # not there yet
     f.run(SETTLE_MS)
     f.mute([])
     side = np.ones(w.n)
     side[w.born] = start
     f.side(side)
-    count, peak, path, hold_path = np.zeros(w.n), 0.0, [], []
+    count, peak, path, hold_path, kept = np.zeros(w.n), 0.0, [], [], []
     if choice:
         f.note_partners(choice.window)
         rng = np.random.default_rng(lot)
-    for k in range(LIVE_MS // EVERY_MS):
+    for k in range(turns):
         if given is not None:
             side[w.born] = given[k]
             f.side(side)
@@ -95,7 +101,12 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             f.set_weights(choose(w, now, f.partners(), choice, rng))
         path.append(now.side[w.born])
         hold_path.append(now.tau[w.born])
-        if world in WORLDS:
+        if k in keep:
+            kept.append(f.state())
+        if touches is not None:
+            if touches[k]:
+                f.poke(touches[k])
+        elif world in WORLDS:
             place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
             f.poke(place, step_ms=0.0 if fast else SLOW)
         elif world == "apart":
@@ -104,8 +115,8 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             f.poke(LEFT + RIGHT)
         count += f.run(EVERY_MS)
         peak = max(peak, float(f.trace[-50:].sum() / w.n / 5.0))
-    rate = count / (LIVE_MS / 1000)
-    return {"state": f.state(), "path": np.array(path), "peak": peak,
+    rate = count / (turns * EVERY_MS / 1000)
+    return {"state": f.state(), "kept": kept, "path": np.array(path), "peak": peak,
             "hold_path": np.array(hold_path),
             "rate_grid": float(rate[:128].mean()),
             "rate_born": float(rate[128:].mean())}  # fmt: skip
@@ -115,7 +126,8 @@ def choose(w: Net, now: State, near: tuple[np.ndarray, np.ndarray], c: Choice,
            rng: np.random.Generator) -> np.ndarray:  # fmt: skip
     """The weights after every Spark let some partners go and took others."""
     out, (before, after) = now.w.copy(), near
-    for u in w.born:
+    into = np.isin(w.dst, w.born)
+    for u in rng.permutation(w.born) if c.room else w.born:
         ins, outs = np.nonzero(w.dst == u)[0], np.nonzero(w.src == u)[0]
         agree = np.sign(now.side[u]) * (before - after)
         for mine, partner, others, score, drop in (
@@ -123,6 +135,9 @@ def choose(w: Net, now: State, near: tuple[np.ndarray, np.ndarray], c: Choice,
             (outs, w.dst, w.src[ins[now.w[ins] != 0]], agree, c.drop_out)):  # fmt: skip
             have = mine[out[mine] != 0]
             free = mine[(out[mine] == 0) & ~np.isin(partner[mine], others)]
+            if c.room and mine is ins:
+                heard = np.bincount(w.src[into & (out != 0)], minlength=w.n)
+                free = free[heard[partner[free]] < c.room]
             drop = min(drop, len(free))
             if not drop:
                 continue
@@ -141,13 +156,14 @@ def _labs(w: Net, state: State, seeds: Any) -> Any:
         yield f
 
 
-def answers(w: Net, state: State, seeds: Any, silent: Any = ()) -> np.ndarray:
+def answers(w: Net, state: State, seeds: Any, silent: Any = (),
+            stimuli: Any = STIMULI) -> np.ndarray:  # fmt: skip
     """Seeds x stimuli x 12 bins of 20 ms x units, all states under the same noise."""
     out = []
     for f in _labs(w, state, seeds):
         f.mute(silent)
         rows = []
-        for place, step in STIMULI:
+        for place, step in stimuli:
             c = f.clone()
             if place:
                 c.poke(place, step_ms=step)
@@ -191,10 +207,10 @@ def moved(a: np.ndarray, b: np.ndarray, units: Any) -> tuple[float, float]:
     return float(((b1 - a1) * (b2 - a2)).mean()), float((a1 * a2).mean())
 
 
-def told_apart(x: np.ndarray) -> float:
-    """How often the four touches are told apart from one answer of the grid (chance 1/4): nearest
+def told_apart(x: np.ndarray, units: Any = GRID) -> float:
+    """How often the four touches are told apart from one answer of the units (chance 1/4): nearest
     mean of the other lab seeds, on square roots of the counts in 0-60, 60-120, 120-240 ms."""
-    v = x[:, 1:][..., GRID]
+    v = x[:, 1:][..., units]
     v = np.sqrt(np.concatenate([v[:, :, a:b].sum(2) for a, b in ((0, 3), (3, 6), (6, 12))], -1))
     hits = 0
     for i in range(len(v)):

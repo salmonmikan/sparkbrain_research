@@ -234,13 +234,15 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     return q
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__,
+def main(doc: str | None = __doc__, arms_of: dict[str, Arm] = ARMS, plans: dict[str, Any] = PLANS,
+         one: Any = job, read: Any = quantities, name: str = "exp1",
+         first: tuple[int, int] = (7000, 7024)) -> None:  # fmt: skip
+    p = argparse.ArgumentParser(description=doc,
                                 formatter_class=argparse.RawTextHelpFormatter)  # fmt: skip
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--part", choices=PLANS, default="mixed")
-    p.add_argument("--seeds", type=int, nargs=2, default=[7000, 7024], help="first, last + 1")
-    p.add_argument("--arms", nargs="*", choices=ARMS)
+    p.add_argument("--part", choices=plans, default=next(iter(plans)))
+    p.add_argument("--seeds", type=int, nargs=2, default=[*first], help="first, last + 1")
+    p.add_argument("--arms", nargs="*", choices=arms_of)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
     a = p.parse_args()
@@ -248,21 +250,21 @@ def main() -> None:
     if a.check:
         with gzip.open(raw_file, "rt") as f:
             rows = [json.loads(x) for x in f]
-        again = json.loads(json.dumps(analyse(rows, quantities)))
+        again = json.loads(json.dumps(analyse(rows, read)))
         if again != json.loads((a.out / "summary.json").read_text()):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")
         return
-    arms, seeds = tuple(a.arms or PLANS[a.part].arms), list(range(*a.seeds))
+    arms, seeds = tuple(a.arms or plans[a.part].arms), list(range(*a.seeds))
     a.out.mkdir(parents=True, exist_ok=True)
     rows = []
     with Pool(a.jobs) as pool:
-        for got in pool.imap(job, [(x, arms, a.part) for x in seeds]):
+        for got in pool.imap(one, [(x, arms, a.part) for x in seeds]):
             rows += got
             print(f"seed {got[0]['seed']} done", flush=True)
     with gzip.open(raw_file, "wt") as f:
         f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), quantities)))
+    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), read)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]
     commit = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -272,12 +274,12 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "context-in-field",
         "agent": "claude-duet",
-        "command": f"python research/context-in-field/code/exp1.py --out {where} --part {a.part} "
+        "command": f"python research/context-in-field/code/{name}.py --out {where} --part {a.part} "
         f"--seeds {a.seeds[0]} {a.seeds[1]} --arms {' '.join(arms)}",
         "commit": commit or "unknown",
         "seeds": seeds,
-        "config": {"part": a.part, **vars(PLANS[a.part]),
-                   "arms": {n: asdict(ARMS[n]) for n in arms}, "topology": "the seed"},
+        "config": {"part": a.part, **vars(plans[a.part]),
+                   "arms": {n: asdict(arms_of[n]) for n in arms}, "topology": "the seed"},
         "metrics": flat(summary),
         "raw": [f"{where}/raw.jsonl.gz"],
         "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat("T", "seconds"),

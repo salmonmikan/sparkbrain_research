@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 def _own(name: str) -> Any:
     """Other themes have modules of the same names: take the ones of this folder."""
-    for other in ("field", "alike", "exp1", "exp2", "exp3"):
+    for other in ("field", "alike", "exp1", "exp2", "exp3", "exp4", "exp5"):
         old = sys.modules.get(other)
         if old is not None and Path(str(old.__file__)).parent != HERE:
             del sys.modules[other]
@@ -37,6 +37,8 @@ field = _own("field")
 alike = _own("alike")
 exp2 = _own("exp2")
 exp3 = _own("exp3")
+exp4 = _own("exp4")
+exp5 = _own("exp5")
 sys.path.insert(0, str(HERE.parents[1] / "use-dependent-forgetting" / "code"))
 
 from fast import FastLive  # noqa: E402
@@ -195,3 +197,63 @@ def test_preference_is_a_share() -> None:
     x[:, 1, 0, 128], x[:, 3, 0, 129] = 9, 9
     p, fired = exp3.prefers(x, born)
     assert p[0] == -0.9 and p[1] == 0.9 and not p[2:].any() and fired[0] == 9
+
+
+def test_a_full_unit_takes_no_new_listener() -> None:
+    w = alike.wiring(41, True, exp3.REACH)
+    at_birth = (exp3.inputs(w, w.w) > 0).sum(0)
+    heard = {}
+    for name, choice in (("free", exp3.OWN), ("room", exp4.ROOM)):
+        ends = exp3.inputs(w, alike.live(w, 1, "apart", exp2.FIXED, 0.0, choice=choice,
+                                         lot=[1])["state"].w)  # fmt: skip
+        assert ((ends > 0).sum(1) == 12).all()
+        heard[name] = (ends > 0).sum(0)
+    assert (heard["room"] <= np.maximum(at_birth, 8)).all()
+    assert (heard["free"] > np.maximum(at_birth, 8)).any()
+
+
+def test_the_smaller_side_is_counted_per_life() -> None:
+    p = np.zeros((2, 48))
+    p[0, :6], p[0, 6:20] = 0.9, -0.9  # 6 right, 14 left
+    p[1, :30] = 0.9  # all of them right
+    r = {f"prefers_{a}": np.stack([p, np.ones_like(p)], 1) for a in exp4.LIVES}
+    r |= {f"apart_{a}": np.zeros((2, 2)) for a in exp4.LIVES}
+    r |= {f"heard_{a}": np.zeros((2, 4)) for a in exp4.LIVES}
+    r |= {f"meta_{a}": np.zeros((2, 3)) for a in exp4.LIVES}
+    m = exp4.per_wiring(r)
+    assert np.isclose(m["fewer_room"], 6 / 48 / 2) and np.isclose(m["more_room"], 44 / 48 / 2)
+    assert m["covered_room"] == 0.5 and m["one_sided_room"] == 0.5
+
+
+def test_the_change_comes_at_half_time(monkeypatch: pytest.MonkeyPatch) -> None:
+    plans = {k: exp5.touched((1,), (2,), (3,), k) for k in ("swap", "stay", "gone")}
+    assert all(len(p) == 480 and p[:240] == plans["stay"][:240] for p in plans.values())
+    assert set(plans["swap"][240:]) == {(1,), (3,)} and set(plans["gone"][240:]) == {(1,), ()}
+    assert set(plans["stay"][240:]) == {(1,), (2,)}
+    w, places = alike.wiring(41, fixed_in=True), []
+    monkeypatch.setattr(alike.Field, "poke", lambda _, place, **how: places.append(tuple(place)))
+    r = alike.live(w, 1, "", exp2.FIXED, 0.0, touches=[(1,), (), (2,)], keep=(1,))
+    assert places == [(1,), (2,)] and len(r["kept"]) == 1 and len(r["path"]) == 3
+
+
+def test_given_touches_are_the_same_life() -> None:
+    w = alike.wiring(41, fixed_in=True)
+    touches = [alike.LEFT, alike.RIGHT] * 60
+    n = alike.LIVE_MS // alike.EVERY_MS
+    a = alike.live(w, 1, "apart", exp2.FIXED, 0.0)["state"]
+    b = alike.live(w, 1, "", exp2.FIXED, 0.0, touches=(touches * 4)[:n])["state"]
+    assert np.array_equal(a.w, b.w) and np.array_equal(a.tau, b.tau)
+
+
+def test_who_changes_jobs() -> None:
+    x, born = np.zeros((1, 4, 12, 176)), np.arange(128, 176)
+    x[0, 1, 0, 128], x[0, 2, 0, 129], x[0, 1:, 0, 130] = 9, 9, 3
+    s = exp5.shares(x, born)
+    assert np.allclose(s.sum(0), 1) and s[0, 0] > 0.5 and s[1, 1] > 0.5 and s[:, 2:].max() < 0.5
+    half, end = np.full((3, 48), 1 / 3), np.full((3, 48), 1 / 3)
+    half[1, :10] = end[2, :4] = end[1, 4:6] = 0.9  # ten work for B; four go to C, two stay
+    r = {f"shares_{a}": np.stack([half, end])[None] for a in exp5.LIVES}
+    r |= {f"meta_{a}": np.zeros((1, 3)) for a in exp5.LIVES}
+    _, m = exp5.numbers({k: np.stack([v, v]) for k, v in r.items()})
+    assert np.isclose(m["B_to_C_swap"], 0.4) and np.isclose(m["B_keeps_swap"], 0.2)
+    assert m["none_to_C_swap"] == 0 and np.isclose(m["B_end_swap"], 2 / 48)
