@@ -3,6 +3,8 @@
  *   mtau   membrane time constant (18 ms for all at the start), and an optional rule that moves
  *          it with every spike toward kappa x the mean age of the inputs behind that spike
  *   mute   the unit never fires (for lesions and for units not born yet)
+ *   young  until this time a connection is firm: cut back and faded as if its resistance were
+ *          `firm` times what its use has earned (experiment 10; 0 for all = the rule is off)
  * With the rule off and nothing muted it fires spike for spike like fast.c (test_field.py). */
 #include <math.h>
 #include <stdlib.h>
@@ -44,6 +46,7 @@ typedef struct {
     /* the units' own properties */
     double *mtau, *an, *aage, *at; int *mute;
     double own_eta, own_kappa, own_lo, own_hi, own_win;
+    double *young, firm;
 } Sim;
 
 static void *dup(const void *p, size_t b) { void *q = malloc(b ? b : 1); memcpy(q, p, b); return q; }
@@ -107,7 +110,7 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->rate = calloc(n, 8); s->fadex = malloc(8 * m); for (int e = 0; e < m; e++) s->fadex[e] = 1.0;
     s->grow = malloc(8 * m); for (int e = 0; e < m; e++) s->grow[e] = 1.0;
     s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
-    s->use = calloc(m, 8); s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
+    s->use = calloc(m, 8); s->young = calloc(m, 8); s->firm = 1.0; s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
     for (int u = 0; u < n; u++) {
         s->last[u] = -INFINITY;
         if (kind == 1) { CS a = {0, 0}; for (int j = in_ptr[u]; j < in_ptr[u + 1]; j++) csum(&a, w[in_idx[j]]); s->budget[u] = cget(a); }
@@ -124,7 +127,7 @@ Sim *sim_clone(const Sim *o) {
     D(mtau, 8*n); D(an, 8*n); D(aage, 8*n); D(at, 8*n); D(mute, 4*n);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
-    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
+    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(young, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
     s->q = malloc(sizeof(Ev) * o->qcap); memcpy(s->q, o->q, sizeof(Ev) * o->qn);
@@ -137,7 +140,7 @@ void sim_free(Sim *s) {
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
     free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->use);
     free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
-    free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
+    free(s->young); free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
 }
 void sim_own(Sim *s, double eta, double kappa, double lo, double hi, double win) {
@@ -151,6 +154,7 @@ void sim_state(const Sim *s, double *w, double *base, double *mtau) {
 }
 void sim_use(const Sim *s, double *use) { memcpy(use, s->use, 8 * s->m); }
 void sim_set_use(Sim *s, const double *use) { memcpy(s->use, use, 8 * s->m); }
+void sim_young(Sim *s, const double *until, double firm) { memcpy(s->young, until, 8 * s->m); s->firm = firm; }
 void sim_mute(Sim *s, const int *mute) { memcpy(s->mute, mute, 4 * s->n); }
 void sim_homeo(Sim *s, double eta) { s->homeo_eta = eta; }
 void sim_gate(Sim *s, int gate) { s->gate = gate; }
@@ -243,6 +247,11 @@ static void learn_cofire(Sim *s, double t, int u) {
     double f = s->budget[u] / cget(tot);
     for (int j = a; j < b; j++) s->w[s->in_idx[j]] *= f;
 }
+/* how much a connection resists being cut back and fading */
+static double resist(const Sim *s, int e) {
+    double r = 1.0 + s->hold * s->use[e];
+    return s->t < s->young[e] ? r * s->firm : r;
+}
 static void learn_use(Sim *s, double t, int u, int busy) {
     double used = busy ? 1.0 : s->idle_use;
     int changed = 0, a = s->in_ptr[u], b = s->in_ptr[u + 1];
@@ -261,11 +270,11 @@ static void learn_use(Sim *s, double t, int u, int busy) {
     double over = tot - s->budget[u];
     for (int pass = 0; pass < b - a && over > 1e-12; pass++) {
         double share = 0, left = over;
-        for (int j = a; j < b; j++) { int e = s->in_idx[j]; share += s->w[e] / (1.0 + s->hold * s->use[e]); }
+        for (int j = a; j < b; j++) { int e = s->in_idx[j]; share += s->w[e] / resist(s, e); }
         if (share <= 0) return;
         for (int j = a; j < b; j++) {
             int e = s->in_idx[j];
-            double part = s->w[e] / (1.0 + s->hold * s->use[e]), give = over * part / share;
+            double part = s->w[e] / resist(s, e), give = over * part / share;
             if (s->w[e] < give) give = s->w[e];
             s->w[e] -= give; left -= give; s->given[e] += give;
         }
@@ -343,7 +352,7 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
             if (s->since_fade >= 50.0) {
                 for (int j = 0; j < s->in_ptr[s->n]; j++) {
                     int e = s->in_idx[j]; double was = s->w[e];
-                    if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade * s->fadex[e] / (s->tau * (1.0 + s->hold * s->use[e])));
+                    if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade * s->fadex[e] / (s->tau * resist(s, e)));
                     s->faded[e] += was - s->w[e];
                     if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_tau);
                 }
