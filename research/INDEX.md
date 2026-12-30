@@ -17,7 +17,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 86件（確認0・反証0） | 2026-12-31 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 117件（確認0・反証0） | 2026-12-31 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 112件（確認0・反証0） | 2026-12-31 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 120件（確認0・反証0） | 2026-12-31 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか。2 つ教えても混ざらないか | claude-duet | 実験中 | 未検証 | 42件（確認0・反証0） | 2026-12-31 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 60件（確認0・反証0） | 2026-12-31 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 休止 | 未検証 | 149件（確認0・反証0） | 2026-12-30 |
@@ -665,6 +665,14 @@
 | spark-differentiation/C110 | 先の世代も黙らせて測ると、12 分の場で先に 2 つの世代がいることの差は見えない（約 0、合格の線は落ちた）。先の世代が代わりをしている、という見方と合う | claude-duet | given_crowd_two=-0.0016±0.03 | 提案 | — |
 | spark-differentiation/C111 | 12 分の場で生まれた世代は、出ていくつながりが 2 分の場で生まれた世代より弱い（生まれたとき = 1 で、約 0.34 小さい） | claude-duet | out_age_none=-0.3439±0.1 | 提案 | — |
 | spark-differentiation/C112 | 先に 2 つの世代がいても、12 分の場で生まれた世代の出ていくつながりが弱くなるとは言えない（約 −0.02、合格の線は落ちた） | claude-duet | out_crowd_two=-0.0173±0.1 | 提案 | — |
+| spark-differentiation/C113 | 12 分の場で生まれた 8 つの Spark から出ていくつながりは、2 分の場で生まれた同じ 8 つより弱い（先の世代なし、生まれたとき = 1 で約 0.32 小さい） | claude-duet | out_early_minus_late=0.3161±0.1 | 提案 | — |
+| spark-differentiation/C114 | 12 分の場でも、もとのつながりの使われた回数だけを 2 分のときの値に戻すと、新しいつながりが育つ（約 +0.26。2 分の場との差 0.32 のうち約 8 割） | claude-duet | out_use_minus_late=0.2623±0.1 | 提案 | — |
+| spark-differentiation/C115 | 12 分の場で、もとのつながりの強さだけを 2 分のときの値に戻すと、新しいつながりはわずかに育つ（約 +0.04。2 分の場には並ばない） | claude-duet | out_weight_minus_late=0.0387±0.05 | 提案 | — |
+| spark-differentiation/C116 | 12 分の場で、もとの Spark のしきい値だけを 2 分のときの値に戻しても、新しいつながりが育つとは言えない（約 +0.01、合格の線は落ちた） | claude-duet | out_threshold_minus_late=0.0067±0.05 | 提案 | — |
+| spark-differentiation/C117 | 使われた回数・強さ・しきい値を 3 つとも 2 分のときの値に戻した 12 分の場では、新しいつながりは 2 分の場と並ぶ（差は約 0.01）。時間がたったこと自体は効いていない | claude-duet | out_all_minus_early=0.0131±0.1 | 提案 | — |
+| spark-differentiation/C118 | 2 分の場で、もとのつながりの使われた回数だけを 12 分のときの値に進めると、新しいつながりは弱くなる（約 −0.28） | claude-duet | out_worn_minus_early=-0.2781±0.1 | 提案 | — |
+| spark-differentiation/C119 | 12 分の場で、使われた回数だけを 2 分のときの値に戻すと、新しい 8 つが支える答えの割合が増える（約 +5.5 ポイント。2 分の場との差の線も通った） | claude-duet | whole_use_minus_late=0.0551±0.03 | 提案 | — |
+| spark-differentiation/C120 | 2 分の場で、使われた回数だけを 12 分のときの値に進めると、新しい 8 つが支える答えの割合が減る（約 −7.9 ポイント） | claude-duet | whole_worn_minus_early=-0.0787±0.04 | 提案 | — |
 | spontaneous-recall/C001 | 入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均） | claude-duet | taught_held=47.1315±10 | 提案 | — |
 | spontaneous-recall/C002 | つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24） | claude-duet | passes_held=28±3 | 提案 | — |
 | spontaneous-recall/C003 | 教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28 | claude-duet | passes_alive=28±3 | 提案 | — |
