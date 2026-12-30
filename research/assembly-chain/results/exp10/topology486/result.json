@@ -1,0 +1,71 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "6bf2fb3",
+ "metrics": {
+  "topology": 486,
+  "assemblies": 28,
+  "clear": 0.11
+ },
+ "created": "2026-12-30T20:24:34+09:00",
+ "command": "python research/assembly-chain/code/unmix.py --out research/assembly-chain/results/exp10/topology486 --topology 486 --seeds 1800 1820",
+ "raw": [
+  "research/assembly-chain/results/exp10/topology486/raw.npz"
+ ],
+ "seeds": [
+  1800,
+  1801,
+  1802,
+  1803,
+  1804,
+  1805,
+  1806,
+  1807,
+  1808,
+  1809,
+  1810,
+  1811,
+  1812,
+  1813,
+  1814,
+  1815,
+  1816,
+  1817,
+  1818,
+  1819
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "level": 0.975,
+  "reach_ms": [
+   10,
+   80
+  ],
+  "watch_ms": 250,
+  "own_fall": 0.05,
+  "rules": {
+   "none": null,
+   "miss": {
+    "loss": 0.05,
+    "lot": false
+   },
+   "lot": {
+    "loss": 0.05,
+    "lot": true
+   },
+   "hard": {
+    "loss": 0.1,
+    "lot": false
+   }
+  },
+  "topology": 486,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}
