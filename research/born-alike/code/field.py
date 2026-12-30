@@ -73,7 +73,8 @@ class Born:
     """Sparks added to the grid. All get the same threshold, hold time, number of inputs and
     outputs and weights; where in the grid they sit, and which of the units around they listen to
     and talk to, is drawn by lot. What a Spark sends is ``weight_out`` x its own ``side`` (-1 to
-    1); ``weight_out`` itself does not learn, nor do the inputs if ``fixed_in``."""
+    1); ``weight_out`` itself does not learn, nor do the inputs if ``fixed_in``. ``more_sources``
+    and ``more_targets``: partners a Spark could have but is born without (weight 0)."""
 
     sources: tuple[tuple[int, ...], ...]
     targets: tuple[tuple[int, ...], ...]
@@ -82,6 +83,8 @@ class Born:
     delay_ms: float = 3.0
     threshold: float = 0.60
     fixed_in: bool = False
+    more_sources: tuple[tuple[int, ...], ...] = ()
+    more_targets: tuple[tuple[int, ...], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -117,12 +120,17 @@ def net(topology: int, gain: float = 3.0, born: Born | None = None) -> Net:
     base = [fld.units[u].base_threshold for u in range(n)]
     excit = [fld.units[u].excitatory for u in range(n)]
     grid, fixed = n, set()
-    for sources, targets in zip(born.sources, born.targets, strict=True) if born else ():
+    for k, (sources, targets) in enumerate(zip(born.sources, born.targets, strict=True)
+                                           if born else ()):  # fmt: skip
         if born.fixed_in:
             fixed |= set(range(len(rows), len(rows) + len(sources)))
         rows += [(s, n, born.weight_in, born.delay_ms) for s in sources]
         fixed |= set(range(len(rows), len(rows) + len(targets)))
         rows += [(n, t, born.weight_out, born.delay_ms) for t in targets]
+        more = [(s, n, 0.0, born.delay_ms) for v in born.more_sources[k : k + 1] for s in v]
+        more += [(n, t, 0.0, born.delay_ms) for v in born.more_targets[k : k + 1] for t in v]
+        fixed |= set(range(len(rows), len(rows) + len(more)))
+        rows += more
         base.append(born.threshold)
         excit.append(True)
         n += 1
@@ -236,6 +244,20 @@ class Field:
 
     def hold(self, tau: np.ndarray) -> None:
         self.lib.sim_mtau(self.ptr, _d(tau))
+
+    def note_partners(self, window_ms: float) -> None:
+        self.lib.sim_near(self.ptr, ct.c_double(window_ms))
+
+    def partners(self) -> tuple[np.ndarray, np.ndarray]:
+        """Per connection, since the last call: how often its source fired shortly before its
+        target, and its target shortly before its source."""
+        before, after = np.zeros(self.m), np.zeros(self.m)
+        self.lib.sim_get_near(self.ptr, _d(before), _d(after))
+        return before, after
+
+    def set_weights(self, w: np.ndarray) -> None:
+        now = self.state()
+        self.lib.sim_set(self.ptr, _d(w), _d(now.base), _d(now.tau))
 
     def run(self, ms: int) -> np.ndarray:
         """Spikes per unit over the run; the field's spikes per ms are left in ``trace``."""
