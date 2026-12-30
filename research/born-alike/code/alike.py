@@ -1,0 +1,135 @@
+"""Sparks born all alike: their birth, their lives, and the lab in which their work is measured."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Any
+
+import numpy as np
+from field import Born, Field, Net, Rule, State, net
+
+KINDS = 48
+LEFT, RIGHT = (1, 2, 3, 4, 5), (10, 11, 12, 13, 14)
+SLOW = 30.0  # ms from one receptor to the next in a slow stroke; in a fast touch all at once
+SETTLE_MS, LIVE_MS, EVERY_MS = 3000, 120_000, 500
+WORLDS = ("X", "Y")  # X: left touched fast, right slowly. Y: the other way round
+FROZEN = Rule(wire=False, threshold=False)
+STIMULI: tuple[tuple[tuple[int, ...], float], ...] = (
+    ((), 0.0), (LEFT, 0.0), (LEFT, SLOW), (RIGHT, 0.0), (RIGHT, SLOW))  # fmt: skip
+GRID = np.arange(16, 128)  # the units whose answer is counted: the grid without receptors
+
+
+@lru_cache(maxsize=4)
+def wiring(topology: int) -> Net:
+    """The grid with 48 Sparks. Each sits at a place drawn by lot, listens to 12 of the 18 nearest
+    exciting units and reaches 6 of the 14 nearest others."""
+    w = net(topology)
+    rng = np.random.default_rng([topology, 3])
+    xy = np.array([(u % 16, u // 16) for u in range(128)], float)
+    sources, targets = [], []
+    for _ in range(KINDS):
+        near = np.argsort(np.hypot(*(xy - rng.uniform((0, 0), (15, 7))).T), kind="stable")
+        s = rng.choice([u for u in near if w.excit[u]][:18], 12, replace=False)
+        t = rng.choice([u for u in near if u >= 16 and u not in s][:14], 6, replace=False)
+        sources.append(tuple(map(int, s)))
+        targets.append(tuple(map(int, t)))
+    total = np.median([w.w[w.in_idx[w.in_ptr[u] : w.in_ptr[u + 1]]].sum() for u in GRID])
+    return net(topology, 3.0, Born(tuple(sources), tuple(targets), float(total / 12), 1.0))
+
+
+def live(w: Net, seed: int, world: str, rule: Rule, start: float,
+         given: np.ndarray | None = None) -> dict[str, Any]:  # fmt: skip
+    """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
+    at birth. ``given``: sides to be put on them before each touch, instead of a rule."""
+    if world not in WORLDS:
+        raise ValueError(world)
+    f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
+    f.mute(w.born)  # not there yet
+    f.run(SETTLE_MS)
+    f.mute([])
+    side = np.ones(w.n)
+    side[w.born] = start
+    f.side(side)
+    count, peak, path = np.zeros(w.n), 0.0, []
+    for k in range(LIVE_MS // EVERY_MS):
+        if given is not None:
+            side[w.born] = given[k]
+            f.side(side)
+        path.append(f.state().side[w.born])
+        place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
+        f.poke(place, step_ms=0.0 if fast else SLOW)
+        count += f.run(EVERY_MS)
+        peak = max(peak, float(f.trace[-50:].sum() / w.n / 5.0))
+    rate = count / (LIVE_MS / 1000)
+    return {"state": f.state(), "path": np.array(path), "peak": peak,
+            "rate_grid": float(rate[:128].mean()),
+            "rate_born": float(rate[128:].mean())}  # fmt: skip
+
+
+def _labs(w: Net, state: State, seeds: Any) -> Any:
+    for seed in seeds:
+        f = Field(w, seed, 600, FROZEN)
+        f.load(state)
+        f.run(200)
+        yield f
+
+
+def answers(w: Net, state: State, seeds: Any, silent: Any = ()) -> np.ndarray:
+    """Seeds x stimuli x 12 bins of 20 ms x units, all states under the same noise."""
+    out = []
+    for f in _labs(w, state, seeds):
+        f.mute(silent)
+        rows = []
+        for place, step in STIMULI:
+            c = f.clone()
+            if place:
+                c.poke(place, step_ms=step)
+            rows.append([c.run(20) for _ in range(12)])
+        out.append(rows)
+    return np.array(out)
+
+
+def work(w: Net, state: State, seeds: Any) -> np.ndarray:
+    """Sparks x 2, what one Spark does to the grid, in spikes: the change in the next 30 ms by one
+    extra spike of it at rest; and what it adds (> 0) to the answer in the 60 ms after a fast
+    touch, or holds down (< 0): the same touch with this one Spark silent (left and right)."""
+    total = np.zeros((len(w.born), 2))
+    for f in _labs(w, state, seeds):
+        rest = f.clone().run(30)[GRID].sum()
+        for i, u in enumerate(w.born):
+            c = f.clone()
+            c.kick(int(u))
+            total[i, 0] += c.run(30)[GRID].sum() - rest
+        for place in (LEFT, RIGHT):
+            f.poke(place)
+            full = f.clone().run(60)[GRID].sum()
+            for i, u in enumerate(w.born):
+                c = f.clone()
+                c.mute([u])
+                total[i, 1] += (full - c.run(60)[GRID].sum()) / 2
+    return total / len(seeds)
+
+
+def moved(a: np.ndarray, b: np.ndarray, units: Any) -> tuple[float, float]:
+    """How far the mean answer moves from state a to state b, and how large it is in a: mean
+    squares over touches, three stretches and units. Each is a product of two halves of the lab
+    seeds, so chance differences do not add up: no real change gives 0 on average."""
+    def halves(x: np.ndarray) -> list[np.ndarray]:
+        y = x[:, 1:] - x[:, :1]
+        y = np.stack([y[:, :, p:q].sum(2) for p, q in ((0, 3), (3, 6), (6, 12))], 2)[..., units]
+        return [y[::2].mean(0), y[1::2].mean(0)]
+
+    (a1, a2), (b1, b2) = halves(a), halves(b)
+    return float(((b1 - a1) * (b2 - a2)).mean()), float((a1 * a2).mean())
+
+
+def told_apart(x: np.ndarray) -> float:
+    """How often the four touches are told apart from one answer of the grid (chance 1/4): nearest
+    mean of the other lab seeds, on square roots of the counts in 0-60, 60-120, 120-240 ms."""
+    v = x[:, 1:][..., GRID]
+    v = np.sqrt(np.concatenate([v[:, :, a:b].sum(2) for a, b in ((0, 3), (3, 6), (6, 12))], -1))
+    hits = 0
+    for i in range(len(v)):
+        means = np.delete(v, i, 0).mean(0)
+        hits += sum(int(np.argmin(((v[i, k] - means) ** 2).sum(1)) == k) for k in range(4))
+    return hits / 4 / len(v)
