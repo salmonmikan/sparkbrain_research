@@ -556,3 +556,47 @@ value = 0.9963
 tolerance = 0.01
 command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
 result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-31
+statement = "動きはじめに 2 つの順を教えた、ゆずる形の場では、教えた順の約 29% がひとりでに出てくる（95% 区間 [22, 37]）"
+metric = "up_start"
+value = 0.2943
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/long.py --out {out} --across research/spontaneous-recall/results/exp7/main"
+result = "research/spontaneous-recall/results/exp7/main/across/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-31
+statement = "ゆずる形の場は、入力なしで 10 分ひとりで動いたあとに教えても、教えた順の約 26% がひとりでに出てくる（95% 区間 [19, 32]）"
+metric = "up_long"
+value = 0.2578
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/long.py --out {out} --across research/spontaneous-recall/results/exp7/main"
+result = "research/spontaneous-recall/results/exp7/main/across/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その 10 分で出てくる割合が落ちるかは決められない（差 3.6 ポイント、95% 区間 [−4, 11]）"
+metric = "up_start_over_long"
+value = 0.0365
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/long.py --out {out} --across research/spontaneous-recall/results/exp7/main"
+result = "research/spontaneous-recall/results/exp7/main/across/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その 10 分のあいだに、はじめからのつながりの重みの約 10% がほかのつながりへ移る"
+metric = "moved_long"
+value = 0.0985
+tolerance = 0.02
+command = "python research/spontaneous-recall/code/long.py --out {out} --across research/spontaneous-recall/results/exp7/main"
+result = "research/spontaneous-recall/results/exp7/main/across/result.json"

@@ -581,3 +581,135 @@ value = 0.0577
 tolerance = 0.05
 command = "python research/early-experience/code/regular.py --out {out}"
 result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場の発火が「いつもと違う」ときに細胞を足すと、休み（160 秒）に生まれる細胞は約 2 割だけになる"
+metric = "in_rest_noticed"
+value = 0.2342
+tolerance = 0.05
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ暮らしで、一定の間隔（約 47 秒に 1 個）で足すと、細胞の約 6 割が休みに生まれる"
+metric = "in_rest_regular"
+value = 0.6042
+tolerance = 0.05
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足しても、2〜4 回目の経験の跡は、一定の間隔で足すより多いとは言えない（差は 0 と区別できない）"
+metric = "links_noticed_minus_regular"
+value = 0.0073
+tolerance = 0.03
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足すと、同じ数の細胞を時期だけずらして足すより、2〜4 回目の経験がわずかに多くつながりに残る"
+metric = "links_noticed_minus_shifted"
+value = 0.0287
+tolerance = 0.03
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足すと、2〜4 回目に残る分は、経験の始まりを外から教えて足すときの約 4 割"
+metric = "links_noticed_over_steady"
+value = 0.3755
+tolerance = 0.08
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "休みを 160 秒に延ばすと、一定の間隔で足すときに残る分は、始まりを外から教えて足すときの約 3 割半"
+metric = "links_regular_over_steady"
+value = 0.3464
+tolerance = 0.07
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足しても、1 回目の経験のつながりは減らない（足さない場 = 1）"
+metric = "links_first_kept_noticed"
+value = 1.1688
+tolerance = 0.15
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいて足す場は、4 回目に初めて違う経験が来ると、同じ経験がまた来たときの約 3 倍の細胞をそのあいだに足す"
+metric = "last_born_new_over_alike"
+value = 3.2526
+tolerance = 0.9
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい経験に細胞を多く使うから、その経験が多く残る（同じ場が、いつもの経験と同じ数だけ使ったときとの差。`steady` の細胞何個分か）"
+metric = "last_held_new_noticed_minus_borrowed"
+value = 4.6026
+tolerance = 1.6
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 回目の新しい経験は、気づいて足すほうが、一定の間隔で足すより多く残る（`steady` の細胞何個分か）"
+metric = "last_held_new_noticed_minus_regular"
+value = 4.2496
+tolerance = 1.6
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 回目の新しい経験について、気づいて足す場は、始まりを外から教えて足す場の半分より多く持つ（同じとも、多いとも言えない）"
+metric = "last_held_new_noticed_over_steady"
+value = 1.1901
+tolerance = 0.4
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-31
+statement = "暮らし全体で持っている量は、気づいて足すほうが一定の間隔の約 1.35 倍だが、決めておいた線（下端 > 1.2）にはわずかに届かない"
+metric = "held_noticed_over_regular"
+value = 1.3481
+tolerance = 0.2
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
