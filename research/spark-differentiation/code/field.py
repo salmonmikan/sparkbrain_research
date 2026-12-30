@@ -198,6 +198,7 @@ class Rule:
     tau_lo: float = 6.0
     tau_hi: float = 54.0
     tau_window: float = 100.0
+    use_fade_ms: float = math.inf  # how fast the count of uses fades; inf: it only grows
 
 
 #        eta window cap tau hold use_tau idle tail idle_use refill_ms refill_hz
@@ -228,7 +229,7 @@ class Field:
                 self.n, self.m, _d(phys), _d(w.base), _i(w.src), _i(w.dst), _d(w.w),
                 _d(w.delay), _i(w.out_ptr), _i(w.out_idx), _i(w.in_ptr), _i(w.in_idx),
                 total_ms, _i(ptr), _i(units), _d(times), 2 if rule.wire else 0,
-                1 if rule.wire else 0, _d(WIRE),
+                1 if rule.wire else 0, _d((*WIRE[:5], rule.use_fade_ms, *WIRE[6:])),
             )
         )  # fmt: skip
         if rule.tau:

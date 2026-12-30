@@ -863,3 +863,91 @@ value = 0.8819
 tolerance = 0.1
 command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
 result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外が 2 割混じり、約 12 分来なかった場面の規則が変わっていても、戻って 16 回の訪問のあとは約 83% で新しい続きが先に出る（もう 1 組は 86%）。場面をまったく疑わない形"
+metric = "new_16__plain"
+value = 0.8333
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じことが、はっきり聞こえた場面だけ疑わない形では約 85%（もう 1 組は 88%）"
+metric = "new_16__voice"
+value = 0.8542
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外がなければ、場面をまったく疑わない形は 16 回の訪問のあとに約 88%（もう 1 組は 91%）。例外による差は −0.05（区間 −0.10〜0.00）"
+metric = "new_16__plain"
+value = 0.875
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part calm --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_calm_a/result.json"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外があるとき、8 回の訪問のあとに新しい続きが先に出るのは、場面をまったく疑わない形で約 81%（もう 1 組は 82%）"
+metric = "new_8__plain"
+value = 0.8073
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外があるとき、8 回の訪問のあとに新しい続きが先に出るのは、はっきり聞こえた場面だけ疑わない形で約 70%（もう 1 組は 71%）。まったく疑わない形より遅い（差 −0.11、区間 −0.16〜−0.06。線は決めていなかった）"
+metric = "new_8__voice"
+value = 0.6979
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外と変化が重なる世界で、いま正しい続きが先に出るのは、場面をまったく疑わない形で約 82%（もう 1 組は 83%）"
+metric = "right__plain"
+value = 0.8206
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外と変化が重なる世界で、いま正しい続きが先に出るのは、はっきり聞こえた場面だけ疑わない形で約 80%（もう 1 組は 81%）。まったく疑わない形との差は −0.023（区間 −0.041〜−0.005）"
+metric = "right__voice"
+value = 0.7959
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外が混じるなかで変化に気づくあいだも、変わっていない 3 つの場面では約 86% で正しい続きが先に出る（もう 1 組は 84%）"
+metric = "others_16__plain"
+value = 0.8576
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
+result = "research/rule-reversal/results/exp10_odd_a/result.json"
