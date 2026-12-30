@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4"]
-prs = [296, 305, 313]
+prs = [296, 305, 313, 324]
 updated = 2026-12-31
 +++
 
