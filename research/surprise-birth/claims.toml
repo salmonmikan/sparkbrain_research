@@ -576,3 +576,47 @@ value = 1.1875
 tolerance = 0.08
 command = "python research/surprise-birth/code/exp8.py --out {out} --seeds 4700 4764"
 result = "research/surprise-birth/results/exp8_a/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-31
+statement = "生まれた Spark のつながりの忘れにくさを、0 でなく 3 から始めると、2.5 分おきに 10 回来た組の、最後に来てから 12 分の当てやすさの平均が上がる（0.50 から 0.75。差は +24 [+19, +29] ポイント、もう 1 組の seed では +21 [+16, +25]）。寿命が 2.5 分より長くなるように 3 を選んでいる"
+metric = "held__start-faded_even"
+value = 0.2409
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp9.py --out {out} --seeds 5000 5064"
+result = "research/surprise-birth/results/exp9_a/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-31
+statement = "生まれたてを忘れにくくしても、生きている Spark は 1.24 [1.22, 1.26] 倍で済む（もう 1 組の seed では 1.23 [1.22, 1.25] 倍）。約 38 分の一生の最後の 10 分"
+metric = "alive__start/faded"
+value = 1.2401
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp9.py --out {out} --seeds 5000 5064"
+result = "research/surprise-birth/results/exp9_a/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-31
+statement = "生まれたてだけを忘れにくくすると、すべての Spark を 4 倍ゆっくり忘れさせる場合（生まれたての寿命は同じ）に比べて、生きている Spark は 0.51 [0.49, 0.52] 倍で済む（もう 1 組の seed では 0.52 [0.51, 0.53] 倍）。ただし 2.5 分おきの組の当てやすさの平均は、ゆっくり忘れさせるほうが 7 / 3 ポイント高い"
+metric = "alive__start/slower"
+value = 0.5051
+tolerance = 0.05
+command = "python research/surprise-birth/code/exp9.py --out {out} --seeds 5000 5064"
+result = "research/surprise-birth/results/exp9_a/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "生まれたてを忘れにくくしないと、2.5 分おきに先に 9 回来ていても、最後の 1 回だけ来た場合と比べて当てやすさの平均はほとんど変わらない（差は +3 [−0, +6] ポイント、もう 1 組の seed では +4 [−0, +8]）。忘れにくくすると、先の 9 回が +22 / +25 ポイントを足す"
+metric = "adds__faded"
+value = 0.0266
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp9.py --out {out} --seeds 5000 5064"
+result = "research/surprise-birth/results/exp9_a/result.json"

@@ -246,3 +246,138 @@ value = 0.5962
 tolerance = 0.51
 command = "python research/early-experience/code/closing.py --out {out}"
 result = "research/early-experience/results/exp2/result.json"
+
+# ここから実験3。新しい配線 24（8201〜8224）× 1 つ目の経験 3 つ（seed 93000・93002・93004）× 3 回。計画と線は本番の前に固定した（notes/exp3_plan_20261230.md）。
+# 許容幅は、配線にわたる 95% 区間の広いほうの片側。再現コマンドは 4 並列で約 70 分。
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左右の経験と刺激を 160 秒受けた場では、2 つ目の経験がつながりに残す跡は、若い場の約 1 割（若い場 = 1）"
+metric = "links_second_closed"
+value = 0.1320
+tolerance = 0.04
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-30
+statement = "使った回数による守りを 0 に戻すと、2 つ目の経験の跡は少し増えるが、半分には届いたと言えない（若い場 = 1。何もしない場は 0.13）"
+metric = "links_second_unused"
+value = 0.2831
+tolerance = 0.08
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-30
+statement = "守りを 0 に戻しても、前の経験のつながりの跡は保たれる（何もしない場 = 1）"
+metric = "links_first_unused"
+value = 0.9444
+tolerance = 0.07
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-30
+statement = "守りを 0 に戻し、重みも始めへ半分もどすと、2 つ目の経験の跡は約 6 割になる（若い場 = 1。半分より大きいとは決められない）"
+metric = "links_second_half"
+value = 0.5706
+tolerance = 0.13
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-30
+statement = "そのとき、前の経験の跡は約 6 割に減る（何もしない場 = 1）"
+metric = "links_first_half"
+value = 0.5797
+tolerance = 0.08
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-30
+statement = "終わった時期のあとに足した新しい細胞は、若い場に足した細胞と同じくらい、新しい経験をつながりに取り込む（若い場に足したとき = 1）"
+metric = "links_taken_born"
+value = 1.2588
+tolerance = 0.18
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい細胞を足すと、前からある細胞への入力に残る 2 つ目の経験の跡は約半分になる（若い場 = 1。半分より大きいとは決められない）"
+metric = "links_second_born"
+value = 0.5065
+tolerance = 0.09
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい細胞を足しても、前の経験のつながりの跡は減らない（何もしない場 = 1）"
+metric = "links_first_born"
+value = 1.0072
+tolerance = 0.04
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい細胞の出るつながりに始めから守りを付けると、2 つ目の経験の跡は若い場と同じくらいになる（若い場 = 1。若い場に細胞を足せば 1.92 なので、若返ったとは言わない）"
+metric = "links_second_born_guarded"
+value = 1.0367
+tolerance = 0.17
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-30
+statement = "そのとき、前の経験のつながりの跡は 1 割半ほど減る（何もしない場 = 1）"
+metric = "links_first_born_guarded"
+value = 0.8480
+tolerance = 0.08
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-30
+statement = "2 つの経験の跡の合計は、重みを半分もどすより、新しい細胞を足すほうが大きい（引き換えより良い）"
+metric = "links_both_born_minus_half"
+value = 0.3634
+tolerance = 0.14
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい細胞を足すと、細胞の働きに出る前の経験の跡は減る（何もしない場 = 1。線のない参考）"
+metric = "roles_first_born"
+value = 0.6906
+tolerance = 0.16
+command = "python research/early-experience/code/reopen.py --out {out}"
+result = "research/early-experience/results/exp3/result.json"
