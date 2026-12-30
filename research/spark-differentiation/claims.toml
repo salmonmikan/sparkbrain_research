@@ -1058,3 +1058,102 @@ value = 0.0104
 tolerance = 0.012
 command = "python research/spark-differentiation/code/exp11.py --out {out}"
 result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つの世代がそろった場でも、1 つめの世代は自分の生まれた時期の経験についていく。ほかの時期をそろえて 1 つめの時期だけを左右入れ替えると、支える割合の左右差が約 0.05 ぶん動く（動きの半分、もとの Spark の答え）"
+metric = "part1_elder_three"
+value = 0.054
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つの世代がそろった場でも、2 つめの世代は自分の生まれた時期の経験についていく（約 0.08、同じ測り方）"
+metric = "part2_young_three"
+value = 0.0779
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C099"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つめの世代は、自分の生まれた時期の経験についていくとは言えない（約 0.00、同じ測り方。合格の線は落ちた）"
+metric = "part3_third_three"
+value = 0.0044
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C100"
+by = "claude-duet"
+date = 2026-12-31
+statement = "1 つめの時期には、2 つめの世代より 1 つめの世代のほうがついていく（差は約 0.09、3 つの世代がそろった場）"
+metric = "part1_elder_minus_young"
+value = 0.089
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C101"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 つめの時期には、1 つめの世代より 2 つめの世代のほうがついていく（差は約 0.05、3 つの世代がそろった場）"
+metric = "part2_young_minus_elder"
+value = 0.0473
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C102"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つめの世代は、場にほとんど使われない。8 つを黙らせても、もとの Spark の答えは減らない"
+metric = "whole_third_three"
+value = -0.0139
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C103"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つめの世代は 2 つめの世代より使われない（黙らせたときに答えが減る割合の差は約 −0.07）"
+metric = "whole_third_minus_young"
+value = -0.0728
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C104"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つめの世代が来ると、来ないときより、1 つめの世代が自分の時期についていく度合いが減る（約 −0.04）"
+metric = "part1_elder_three_minus_two"
+value = -0.0373
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C105"
+by = "claude-duet"
+date = 2026-12-31
+statement = "3 つめの世代が来ると、来ないときより、2 つめの世代が自分の時期についていく度合いが減る（約 −0.03、もとの Spark の答え。黙らせていない全員の答えでは、減るとは言えない）"
+metric = "part2_young_three_minus_two"
+value = -0.0305
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp12.py --out {out}"
+result = "research/spark-differentiation/results/exp12/result.json"
