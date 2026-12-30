@@ -5,8 +5,8 @@ question = "場が動き始めて間もないころの経験は、あとから�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5"]
-prs = [291, 300, 310, 331, 339]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7"]
+prs = [291, 300, 310, 331, 339, 349, 352]
 updated = 2026-12-31
 +++
 
@@ -31,14 +31,24 @@ updated = 2026-12-31
 減らない。残る分は、始まりに合わせるときの約 5 割半で、「半分より多い」とは言い切れない。減る主な理由は、休みに生まれた細胞が、
 次の経験をほとんど取り込まないこと。経験の途中に生まれた細胞は、終わりごろでも取り込む。
 
+休みを 160 秒に延ばすと、一定の間隔で足すときに残る分は約 3 割半に下がる（実験6）。場の発火が「いつもと違う」ときだけ足すと、
+休みに生まれる細胞は 6 割から 2 割に減るが、経験が多く残るとは言えなかった。
+
+気づいて足す場は、新しい経験に細胞を多く使い、そのぶん新しい経験が多く残る（実験7）。ずっと同じ経験をしてきた場に初めて反対側の
+経験が来ると、同じ経験がまた来たときの約 3 倍の細胞を足す。同じ場が、いつもと同じ数しか使わなければ、新しい経験は少ししか残らない。
+ただし暮らし全体では、一定の間隔の約 1.35 倍で、決めておいた線にわずかに届かず、「多く残る」とは言えない。1 回目のすぐあとの休みで
+使ってしまうため。気づく計算は場の外のプログラムがしていて、見たのはつながりだけ。
+
 ## 未決（ゆうきさんに決めてほしいこと）
 
-なし。次は、場が自分の発火から「いつもと違う」と気づいたときに細胞を足すと、無駄が減るかを試す（実験6）。
+なし。次は、足した細胞の席の数を決め、いっぱいになったら古い細胞と入れ替えても、新しい経験を取り込み続けられるか、何回前の
+経験まで残るかを確かめる（実験8）。
 
 ## ファイル
 
 - 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`。
   実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`。実験4: `exp4_plan_20261231.md`、`exp4_20261231.md`。
-  実験5: `exp5_plan_20261231.md`、`exp5_20261231.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+  実験5: `exp5_plan_20261231.md`、`exp5_20261231.md`。実験6: `exp6_plan_20261231.md`、`exp6_20261231.md`。
+  実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`

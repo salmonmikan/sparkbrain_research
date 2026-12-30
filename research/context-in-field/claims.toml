@@ -376,3 +376,124 @@ value = 14.7917
 tolerance = 2.5
 command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
 result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-31
+statement = "耳 3 つに場面 4 つのとき、新しく始まった場面は、最後の 80 回の訪問でほぼ毎回（約 100%）正しく聞き取られる（もう 1 組もほぼ同じ）"
+metric = "new_heard__yields"
+value = 0.9964
+tolerance = 0.05
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-31
+statement = "耳 3 つに場面 4 つのとき、新しい場面の係になるのは、来なくなった場面の係だった耳（24 配線中 24。もう 1 組は 22）"
+metric = "gave_way__yields"
+value = 1.0
+tolerance = 0.2
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面が来なくなっても、新しい場面が来なければ、その場面の係だった耳は係のまま残る（24 配線中 24。もう 1 組は 21）"
+metric = "still_known__unasked"
+value = 1.0
+tolerance = 0.2
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席をゆずられた新しい場面で、正しいほうの続きが先に出る割合は約 65%（もう 1 組では 76%。偶然は 50%。決めておいた線の 70% には 1 組が届かなかった）"
+metric = "new_first__yields"
+value = 0.6458
+tolerance = 0.15
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席をゆずる形では、残りの場面で正しいほうの続きが約 75% で先に出る（もう 1 組では 80%）"
+metric = "kept_first__yields"
+value = 0.75
+tolerance = 0.1
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-31
+statement = "耳 3 つで席をゆずらない形では、残りの場面で正しいほうの続きが先に出る割合は約 56%（もう 1 組では 59%。偶然は 50%）"
+metric = "kept_first__stays"
+value = 0.5556
+tolerance = 0.1
+command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
+result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形では、約 12 分来なかった場面に戻ったとき、正しいほうの続きが約 90% で先に出る（もう 1 組では 84%。偶然は 50%）"
+metric = "back_first__ring_told"
+value = 0.8993
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える外の表の形では、約 12 分来なかった場面に戻ったとき、正しいほうの続きが約 94% で先に出る（もう 1 組では 93%）"
+metric = "back_first__table_told"
+value = 0.941
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形では、約 12 分来なかった場面の Spark のつながりが、生まれたときの約 0.76 倍に薄れる（もう 1 組では 0.77 倍）"
+metric = "back_strength__ring_told"
+value = 0.7641
+tolerance = 0.05
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える外の表の形では、約 12 分来なかった場面の Spark のつながりがほとんど薄れない（もう 1 組でも 1.00 倍）"
+metric = "back_strength__table_told"
+value = 0.9968
+tolerance = 0.05
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形で、Spark のつながりだけを生まれたときの強さに戻して読むと、戻った場面で正しいほうの続きが約 93% で先に出る（もう 1 組では 89%）"
+metric = "back_first_full__ring_told"
+value = 0.934
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
