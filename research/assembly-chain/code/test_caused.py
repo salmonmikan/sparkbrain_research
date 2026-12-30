@@ -73,6 +73,18 @@ def test_only_the_asked_firing_counts(which, shut):
         assert set(new[:, 0].astype(int)) <= reached
 
 
+def test_a_poke_is_remembered_when_the_receptor_fires_again():
+    caused.install()
+    seen = []
+    for kept in (False, True):
+        _, new, live = _taught(caused.Caused("target", kept=kept), grow.Growth(need=1.0))
+        tally = caused.tally(live)
+        assert tally[:, [NEITHER, SOURCE]].sum() == 0
+        assert set(new[:, 1].astype(int)) <= _struck()[1]
+        seen.append(len(new))
+    assert seen[0] < seen[1]
+
+
 def test_nothing_grows_without_a_stimulus():
     caused.install()
     quiet = [[] for _ in CYCLES]

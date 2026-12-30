@@ -11,7 +11,13 @@ after ``grow.use``, tells three kinds of firing apart, by times alone:
 ``which`` says whose firing has to be 1 or 2 for the pair to be counted: "target", "source",
 "both", or "all" (nothing is left out, only the tally is kept). ``share``: instead, a pair is
 counted with this probability, by lot, whatever caused the firing. The rule that changes
-connections that are already there stays as it is. Without ``use`` a life is what grow.py gives
+connections that are already there stays as it is.
+
+``kept``: for 2, remember when each receptor was last fired *by a poke*, even if it fired again on
+its own since. Without it only the receptor's latest firing is looked at, so a poke is forgotten
+once the receptor fires again; experiment 11 ran this way by mistake and missed about a quarter of
+the directly caused firing (../notes/exp11_20261230.md). Kept as an option so that its numbers can
+be made again. Without ``use`` a life is what grow.py gives
 (test_caused.py).
 """
 
@@ -34,9 +40,10 @@ class Caused:
     which: str = "both"
     within_ms: float = 10.0
     share: float | None = None
+    kept: bool = False
 
 
-FIELDS = """    int marks, which, kicks, kickroom; double within, odds, *tally;
+FIELDS = """    int marks, which, kicks, kickroom, kept; double within, odds, *tally, *hit;
     char *mark; Spike *kick; unsigned long long toss;
 """
 CODE = """
@@ -44,8 +51,8 @@ static int cause(const Sim *s, double t, int u) {
     for (int i = 0; i < s->kicks; i++) if (s->kick[i].u == u && s->kick[i].t == t) return 1;
     for (int j = s->in_ptr[u]; j < s->in_ptr[u + 1]; j++) {
         int e = s->in_idx[j], v = s->src[e];
-        if (e >= s->old || s->mark[v] != 1 || s->w[e] <= 0) continue;
-        double at = s->last[v] + s->delay[e];
+        if (e >= s->old || s->w[e] <= 0 || (!s->kept && s->mark[v] != 1)) continue;
+        double at = (s->kept ? s->hit[v] : s->last[v]) + s->delay[e];
         if (t - s->within <= at && at <= t) return 2;
     }
     return 0;
@@ -60,9 +67,12 @@ static int counts_(Sim *s, int v, int by) {
 }
 """
 SET = """
-void sim_causes(Sim *s, int which, double within, double odds, unsigned long long toss) {
+void sim_causes(Sim *s, int which, double within, double odds, unsigned long long toss,
+                int kept) {
     s->marks = 1; s->which = which; s->within = within; s->odds = odds; s->toss = toss;
     s->mark = calloc(s->n, 1); s->tally = calloc((size_t)s->m * 4, 8);
+    s->kept = kept; s->hit = malloc(8 * s->n);
+    for (int i = 0; i < s->n; i++) s->hit[i] = -1e9;
 }
 void sim_tally(const Sim *s, double *out) { memcpy(out, s->tally, 32 * (size_t)s->m); }
 """
@@ -75,7 +85,7 @@ TALLY = """        if (s->marks && !s->spent[on])
 """
 CALL = "sprout(s, t, u, s->t <= s->busy_until ? 1.0 : s->idle);\n"
 LAST = "            s->last[u] = t;\n        }\n"
-MARK = "            if (s->marks) s->mark[u] = by;\n"
+MARK = "            if (s->marks) { s->mark[u] = by; if (by == 1) s->hit[u] = t; }\n"
 SPIKE = "            double t = s->sp[i].t; int u = s->sp[i].u;\n"
 BY = "            int by = s->marks ? cause(s, t, u) : 0;\n"
 PUSH = "    double span = 0;\n"
@@ -91,7 +101,7 @@ KICK = """    if (s->marks) {
         }
     }
 """
-CLEAR = "    free(s->mark); free(s->tally); free(s->kick);\n"
+CLEAR = "    free(s->mark); free(s->hit); free(s->tally); free(s->kick);\n"
 
 
 def _grown() -> list[tuple[str, str]]:
@@ -136,7 +146,7 @@ def use(live: Any, c: Caused, seed: int) -> None:
     odds = -1.0 if c.share is None else c.share
     live.lib.sim_causes(
         live.ptr, WHICH.index(c.which), ct.c_double(c.within_ms), ct.c_double(odds),
-        ct.c_ulonglong((2 * seed + 1) * 1181783497276652981 % 2**64),
+        ct.c_ulonglong((2 * seed + 1) * 1181783497276652981 % 2**64), int(c.kept),
     )  # fmt: skip
 
 
