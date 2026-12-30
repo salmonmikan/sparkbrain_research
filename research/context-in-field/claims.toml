@@ -1,7 +1,7 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。
 # 計画と判定の線は計算の前に固定した（notes/ の各計画）。
-# 許容幅には、別の 24 配線（results/exp1_b、exp2_b、exp3_b）での値も入る。
+# 許容幅には、別の 24 配線（results/exp1_b、exp2_b、exp3_b、exp4_b）での値も入る。
 
 [[claim]]
 id = "C001"
@@ -244,3 +244,69 @@ value = 14.2083
 tolerance = 2.5
 command = "python research/context-in-field/code/heard_twice.py --out {out} --seeds 7400 7424"
 result = "research/context-in-field/results/exp3_a/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の触れが 3 か所ばらばらに 0〜6 ms 遅れて来ても、触れられたときにだけ鳴る「入り口」を耳が聞けば、場面を取り違える訪問は約 0.1%（もう 1 組でも 0.1%）"
+metric = "misheard__doors"
+value = 0.0008
+tolerance = 0.01
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ耳が、入り口ではなく場の場所をじかに聞くと、場面を取り違える訪問は約 29%（もう 1 組では 45%）"
+metric = "misheard__wide"
+value = 0.2891
+tolerance = 0.2
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-31
+statement = "触れがばらつくとき、入り口を持つ形は、約 12 分来なかった場面に戻っても、正しいほうの続きを約 79% で先に出す（もう 1 組では 76%）"
+metric = "back_first__doors"
+value = 0.7882
+tolerance = 0.1
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ条件で、入り口のない形は約 68%（もう 1 組では 61%）"
+metric = "back_first__wide"
+value = 0.6771
+tolerance = 0.12
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-31
+statement = "触れがばらつくとき、入り口を持つ形は、4 場面が入れ替わる中で、正しいほうの続きを約 88% で先に出す（もう 1 組では 90%）"
+metric = "mixed_first__doors"
+value = 0.8767
+tolerance = 0.1
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-31
+statement = "入り口を持つ形で、400 回訪問したあと合図と続きをつなぐ Spark は約 13 個で、増え続けない"
+metric = "alive__doors"
+value = 12.8333
+tolerance = 2.0
+command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
+result = "research/context-in-field/results/exp4_a/result.json"
