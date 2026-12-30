@@ -17,6 +17,7 @@ typedef struct {
     double *pot, *drv, *base, *adapt, *refr, *upd, *hcount, *last, *budget;
     double *fade;                   /* how long a push lasts in a unit, ms (18 in the field) */
     char *alive, *homeo, *apart;    /* apart: its links stand outside the shared budget */
+    double slower;                  /* links out of ``apart`` units fade this many times slower */
     int by_hit;                     /* links of ``apart`` units: kept by sim_hit, not by firing together */
     int *src, *dst; char *born;
     double *w, *w0, *delay, *use;
@@ -101,7 +102,7 @@ Sim *sim_new(int n, int m, int cap_n, int cap_m, const double *phys, const doubl
     s->nk_ptr = nk_ptr; s->nk_unit = nk_unit; s->nk_t = nk_t; /* owned by the caller */
     s->qcap = 1 << 14; s->q = malloc(sizeof(Ev) * s->qcap);
     s->spcap = 1 << 12; s->sp = malloc(sizeof(Spike) * s->spcap);
-    s->learn = learn; s->busy_until = -1.0;
+    s->learn = learn; s->busy_until = -1.0; s->slower = 1.0;
     s->eta = rule[0]; s->window = rule[1]; s->cap = rule[2]; s->tau = rule[3];
     s->hold = rule[4]; s->idle = rule[5]; s->tail = rule[6];
     return s;
@@ -261,6 +262,10 @@ void sim_hit_faded(Sim *s, int u, int k, const int *target, double much, double 
         }
     }
 }
+/* The links out of unit u count as used this often. */
+void sim_used(Sim *s, int u, double use) {
+    for (int j = 0; j < s->out[u].n; j++) s->use[s->out[u].e[j]] = use;
+}
 /* Unit u from now on fires on other terms: its threshold, how long a push lasts in it, and
  * its links in times ``much``. */
 void sim_retune(Sim *s, int u, double threshold, double fade, double much) {
@@ -288,6 +293,7 @@ int sim_rewire(Sim *s, int u, int ki, const int *from, const double *win, const 
     for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = lag;
     return 0;
 }
+void sim_slower(Sim *s, double times) { s->slower = times; }
 void sim_by_hit(Sim *s, int on) { s->by_hit = on; }
 static void learn_use(Sim *s, double t, int u, double much) {
     int changed = 0; List *l = &s->in[u];
@@ -369,7 +375,8 @@ int sim_step(Sim *s, int room, double *st, int *su, double *own) {
                     /* a born unit fades as a whole: by its links out */
                     for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
                         int e = s->in[u].e[j];
-                        s->w[e] *= exp(-s->since_fade / (s->tau * (1.0 + s->hold * s->use[e])));
+                        double tau = s->apart[s->src[e]] ? s->tau * s->slower : s->tau;
+                        s->w[e] *= exp(-s->since_fade / (tau * (1.0 + s->hold * s->use[e])));
                     }
             s->since_fade = 0;
         }
