@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "spontaneous-recall",
  "agent": "claude-duet",
- "commit": "f302c4c",
+ "commit": "3765a1b",
  "metrics": {
   "wirings": 24,
   "on_taught": 76.467,
@@ -18,7 +18,7 @@
   "again": 0.2353,
   "same": 0.9345
  },
- "created": "2026-12-30T22:08:05+09:00",
+ "created": "2026-12-30T22:10:23+09:00",
  "command": "python research/spontaneous-recall/code/two_where.py --out research/spontaneous-recall/results/exp2/where --root research/spontaneous-recall/results/exp2/main",
  "raw": [
   "research/spontaneous-recall/results/exp2/main/topology1000/raw.npz",
@@ -49,5 +49,19 @@
  "config": {
   "step_ms": 40,
   "up": 6.0
- }
+ },
+ "seeds": [
+  1700,
+  1701,
+  1702,
+  1703,
+  1704,
+  1705,
+  1706,
+  1707,
+  1708,
+  1709,
+  1710,
+  1711
+ ]
 }

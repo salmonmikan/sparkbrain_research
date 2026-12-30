@@ -90,6 +90,7 @@ def main() -> None:
         "raw": [f"{shown(d)}/raw.npz" for d in dirs],
         "config": {"step_ms": STEP_MS, "up": UP},
     }
+    extra["seeds"] = list(range(*two_recall.SEEDS))
     order.record(a.out, summary, extra)
     print(json.dumps(summary, indent=1))
 

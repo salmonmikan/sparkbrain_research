@@ -15,7 +15,7 @@
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 78件（確認0・反証0） | 2026-12-30 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 83件（確認0・反証0） | 2026-12-30 |
-| [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか | claude-duet | まとめ中 | 未検証 | 10件（確認0・反証0） | 2026-12-29 |
+| [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか。2 つ教えても混ざらないか | claude-duet | 実験中 | 未検証 | 20件（確認0・反証0） | 2026-12-30 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 48件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 休止 | 未検証 | 149件（確認0・反証0） | 2026-12-30 |
 | [v0.5 の Assembly の書き換え](v05-assembly-revision/CARD.md) | 矛盾した入力で Assembly を分け、最近の入力を重く読むと、覚えたことを保ったまま新しく学べるか | claude, claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-17 |
@@ -399,6 +399,16 @@
 | spontaneous-recall/C008 | 3 か所を通る連なり全体のうち、教えた順は 55%（6 通りあるので偶然は約 17%） | claude-duet | share_held=0.5535±0.075 | 提案 | — |
 | spontaneous-recall/C009 | 最後の 30 秒（入力を止めてから約 100〜130 秒後）でも、教えた順は 1 分に約 47 回で、減っていない | claude-duet | taught_q4_held=47.169±10 | 提案 | — |
 | spontaneous-recall/C010 | 場の小さな雑音も止めると、30 秒後まで発火が続く場は 1024 のうち 0（事後の確認） | claude-duet | still_firing=0±10 | 提案 | — |
+| spontaneous-recall/C011 | 1 つの場に 2 つの順を教えて入力を止めると、両方が混ざらずに出てくる場は約 4%（97.5% 区間 [1, 6]。線は 50%） | claude-duet | both_clean_taught_held=0.0382±0.05 | 提案 | — |
+| spontaneous-recall/C012 | 教えた場をそのまま動かし続けても、両方が混ざらずに出てくる場は約 4%（97.5% 区間 [1, 7]） | claude-duet | both_clean_taught_alive=0.0382±0.05 | 提案 | — |
+| spontaneous-recall/C013 | 2 つ教えても、1 つの順が出てくる場は約 25%（1 分に 6 回以上） | claude-duet | up_taught_held=0.2526±0.08 | 提案 | — |
+| spontaneous-recall/C014 | 教えた順が出てくる場は、ばらばらの順を教えた場より約 19 ポイント多い（97.5% 区間 [13, 25]） | claude-duet | over_shuffled_held=0.1901±0.08 | 提案 | — |
+| spontaneous-recall/C015 | 教えた順が出てくる場は、もう一方の終わりに着く混ざりが出る場より約 9 ポイント多い（97.5% 区間 [4, 14]） | claude-duet | over_mixed_held=0.0877±0.06 | 提案 | — |
+| spontaneous-recall/C016 | 2 つ教えると、片方だけを教えたときより、その順が出てくる場が約 12 ポイント減る（97.5% 区間 [5, 19]） | claude-duet | cost_held=0.1198±0.08 | 提案 | — |
+| spontaneous-recall/C017 | 片方の順が出る場でもう片方が出にくくなる打ち消し合いは見られない（97.5% 区間 [−2.3, 0.6] ポイント、±10 の内） | claude-duet | pull_held=-0.0081±0.04 | 提案 | — |
+| spontaneous-recall/C018 | 教えた順に沿って生えたつながりだけを残すと、混ざりが出る場は約 10 ポイント減る（97.5% 区間 [5, 15]） | claude-duet | mixed_up_path_minus_held=-0.0998±0.06 | 提案 | — |
+| spontaneous-recall/C019 | 同じ本数のつながりをくじ引きで残すと、教えた順が出る場も約 17 ポイント減る（97.5% 区間 [12, 22]） | claude-duet | up_lot_minus_held=-0.1684±0.07 | 提案 | — |
+| spontaneous-recall/C020 | ひとりでに出るかどうかはつながりでほぼ決まる: 別の雑音を与えた同じつながりの場で、出た順の 93% がもう一方でも出る（事後の確認） | claude-duet | same=0.9345±0.05 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
