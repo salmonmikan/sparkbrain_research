@@ -1388,3 +1388,102 @@ value = -0.0223
 tolerance = 0.04
 command = "python research/spark-differentiation/code/exp15.py --out {out}"
 result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C127"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 10 分で薄れる場では、3 分で薄れる場より、最初の 2 分の経験の跡が多く残る（約 +0.067）"
+metric = "trace1_fade10_minus_fade3"
+value = 0.0665
+tolerance = 0.07
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C128"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 10 分で薄れる場では、3 つめの世代が使われるとは言えない（黙らせて減る答えは約 −0.4% で、0 と見分けられない）"
+metric = "whole_third_fade10"
+value = -0.0044
+tolerance = 0.015
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C129"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 10 分で薄れる場では、薄れない場より、3 つめの世代が支える答えの割合が大きい（約 +1.4 ポイント。薄れない場の値が 0 より下なので、じゃまが減った分）"
+metric = "whole_third_fade10_minus_keep"
+value = 0.0141
+tolerance = 0.015
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C130"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 10 分で薄れる場では、3 つめの世代は、自分の時期に多かった側の答えをもう片方より多く支える（約 +0.017。区間の下端は 0 に近い）"
+metric = "part3_third_fade10"
+value = 0.0165
+tolerance = 0.028
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C131"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 3 分で薄れる場では、新しい配線でも 3 つめの世代が場に使われる（黙らせると答えが約 1.4% 減る。C121 のくり返し）"
+metric = "whole_third_fade3"
+value = 0.0139
+tolerance = 0.015
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C132"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 3 分で薄れる場では、新しい配線でも、薄れない場より 3 つめの世代が支える答えの割合が大きい（約 +3.3 ポイント。C122 のくり返し）"
+metric = "whole_third_fade3_minus_keep"
+value = 0.0325
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C133"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 3 分で薄れる場では、新しい配線でも、3 つめの世代は自分の時期の側をより多く支える（約 +0.018。区間の下端は 0 に近い。C124 のくり返し）"
+metric = "part3_third_fade3"
+value = 0.0177
+tolerance = 0.029
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C134"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 3 分で薄れる場では、新しい配線でも、最初の 2 分の経験の跡が薄れない場より薄くなる（約 −0.12。C125 のくり返し）"
+metric = "trace1_fade3_minus_keep"
+value = -0.121
+tolerance = 0.085
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"
+
+[[claim]]
+id = "C135"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が 3 分で薄れる場で、1 つめの世代の受け持ちが薄れない場より小さくなるとは言えない（約 +0.002。C126 はくり返さなかった）"
+metric = "part1_elder_fade3_minus_keep"
+value = 0.0018
+tolerance = 0.039
+command = "python research/spark-differentiation/code/exp16.py --out {out}"
+result = "research/spark-differentiation/results/exp16/result.json"

@@ -148,7 +148,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     early = {t["seen"]: t for t in row["tests"] if t["seen"] >= 0}
     whole = [t for t in row["tests"] if t["seen"] < 0]
     q = {f"at{n}": reading(np.array(t["hits"][0], float) / TRIES, pairs, 0)[0]
-         for n, t in early.items()}  # fmt: skip
+         for n, t in early.items() if n < 24}  # not every life sees scene 0 that often  # fmt: skip
     for name, t in zip(("one", "two", "end"), whole, strict=True):
         for s in range(4):
             q[f"{name}{s}"] = reading(np.array(t["hits"][s], float) / TRIES, pairs, s)[0]

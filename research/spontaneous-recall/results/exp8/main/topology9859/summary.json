@@ -1,0 +1,43 @@
+{
+ "topology": 9859,
+ "assemblies": 35,
+ "usable": true,
+ "at": {
+  "A": 32,
+  "M": 27,
+  "B": 40,
+  "C": 9,
+  "N": 21,
+  "D": 15
+ },
+ "place_assembly": {
+  "A": 10,
+  "M": 25,
+  "B": 19,
+  "C": 24,
+  "N": 12,
+  "D": 17
+ },
+ "clear": 0.5625,
+ "up_none": 0.5,
+ "own_none": 24.75,
+ "clean_none": 0.125,
+ "hz_none": 5.5086,
+ "on_path_none": 0.0715,
+ "links_none": 2801.375,
+ "link_1_none": 2.0726,
+ "link_2_none": 1.4827,
+ "up_two": 0.75,
+ "own_two": 74.625,
+ "clean_two": 0.5,
+ "hz_two": 5.354,
+ "on_path_two": 0.2367,
+ "links_two": 452.5,
+ "link_1_two": 7.2703,
+ "link_2_two": 3.2125,
+ "runaway": 0,
+ "both_none": 0.375,
+ "mixed_none": 0.4375,
+ "both_two": 0.5,
+ "mixed_two": 0.4375
+}
