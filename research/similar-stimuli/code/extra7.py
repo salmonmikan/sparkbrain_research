@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import ctypes as ct
 import json
+import subprocess
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -26,7 +27,7 @@ import exp7
 # isort: split
 import exp6
 import numpy as np
-from exp1 import SMALL, TRIES, boot
+from exp1 import ROOT, SMALL, TRIES, boot
 from exp5 import FIRST, KINDS, world
 from narrow import lib
 from near import alter, came, clone
@@ -87,6 +88,15 @@ def one(args: tuple[int, str, str]) -> dict[str, Any]:
     return {"seed": seed, "arm": arm, "part": part, "topology": r["topology"], "got": got}
 
 
+def made_with() -> dict[str, Any]:
+    git = ["git", "rev-parse", "--short", "HEAD"]
+    commit = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    arms = {x: {"narrow": vars(exp6.ARMS[x][0]), "prove": vars(exp6.ARMS[x][1])} for x in exp7.ARMS}
+    wirings = [900 + i for i in range(WIRINGS)]
+    config = {"parts": PARTS, "arms": arms, "wirings": wirings, "back": BACK, "tries": TRIES}
+    return {"commit": commit or "unknown", "config": config}
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     todo = [(s, arm, part) for s in SEEDS for arm in exp7.ARMS for part in PARTS]
@@ -101,7 +111,8 @@ def main() -> None:
         mean = {w: np.array([np.mean([q[w] for q in by[t]]) for t in sorted(by)]) for w in BACK}
         table[part] = {w: boot(x) for w, x in mean.items()}
         table[f"{part}: gain"] = {w: boot(x - mean["as_is"]) for w, x in mean.items()}
-    text = json.dumps({"seeds": [SEEDS[0], SEEDS[-1] + 1], "summary": table, "rows": rows})
+    seeds = [SEEDS[0], SEEDS[-1] + 1]
+    text = json.dumps({**made_with(), "seeds": seeds, "summary": table, "rows": rows})
     out.write_text(json.dumps(json.loads(text), indent=1) + "\n")
     for k, v in table.items():
         print(k, {w: [round(float(y), 3) for y in x] for w, x in v.items()})
