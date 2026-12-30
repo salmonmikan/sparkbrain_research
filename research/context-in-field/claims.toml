@@ -1,7 +1,7 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。
-# 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261230.md）。
-# 許容幅には、別の 24 配線（results/exp1_b）での値も入る。
+# 計画と判定の線は計算の前に固定した（notes/ の各計画）。
+# 許容幅には、別の 24 配線（results/exp1_b、exp2_b）での値も入る。
 
 [[claim]]
 id = "C001"
@@ -112,3 +112,80 @@ value = 0.5625
 tolerance = 0.12
 command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
 result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面が 4 つで、約 12 分来なかった場面に戻っても、場面ごとの輪を持つ場は外の表なしで、正しいほうの続きを約 83% で先に出す（偶然は 50%、もう 1 組の 24 配線でも 83%）"
+metric = "back_first__ring"
+value = 0.8264
+tolerance = 0.12
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 場面が入れ替わる中では、輪の形は正しいほうの続きを約 85% で先に出す（もう 1 組では 87%）"
+metric = "mixed_first__ring"
+value = 0.8524
+tolerance = 0.1
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ配線・同じ流れで、外の表を使う形は戻ったとき約 81%（もう 1 組では 84%）。輪の形との差は見えない（48 配線で +0.00 [−0.06, +0.06]）"
+metric = "back_first__table"
+value = 0.8056
+tolerance = 0.13
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教えて聞き違いをなくしても、輪の形は戻ったとき約 84% のまま（もう 1 組でも 84%）。聞き違いは戻ったときの成績をほとんど下げていない"
+metric = "back_first__ring_told"
+value = 0.8438
+tolerance = 0.1
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面を教えた外の表の形は戻ったとき約 89%（もう 1 組では 95%）で、教えた輪の形より 48 配線で 8 ポイント [3, 12] 高い"
+metric = "back_first__table_told"
+value = 0.8889
+tolerance = 0.1
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-31
+statement = "輪の形が場面を取り違える訪問は約 9%（もう 1 組では 15%）。外の表の形も 10%・13% で同じくらい"
+metric = "misheard__ring"
+value = 0.0933
+tolerance = 0.13
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 場面で 400 回訪問したあと、輪の形で合図と続きをつなぐ Spark は約 13 個（場面ごとに持つので最小で 12 個）で、増え続けない"
+metric = "alive__ring"
+value = 13.3333
+tolerance = 2.5
+command = "python research/context-in-field/code/exp2.py --out {out} --part alike --seeds 7200 7224 --arms ring ring_told table table_told"
+result = "research/context-in-field/results/exp2_a/result.json"
