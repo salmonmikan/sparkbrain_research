@@ -61,11 +61,15 @@ int sim_logged(void) { int n = log_n; log_n = -1; return n; }
 """
 
 
+def edits() -> list[tuple[str, str]]:
+    x = [(old, BUFFER + new) if old.startswith(HEAD) else (old, new) for old, new in grow.EDITS]
+    return [*x, (TRACE, TRACE + LOG)]
+
+
 def install() -> None:
     """The library whose fields can grow, which can also write down who fired when."""
-    edits = [(old, BUFFER + new) if old.startswith(HEAD) else (old, new) for old, new in grow.EDITS]
     # its own mark: with "grows", a library loaded by grow.install() would be taken for this one
-    split.install([*edits, (TRACE, TRACE + LOG)], "logs_spikes")
+    split.install(edits(), "logs_spikes")
     split.fast._lib.grows = True  # grow.use asks for this
 
 

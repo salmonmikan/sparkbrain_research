@@ -69,11 +69,12 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
          given: np.ndarray | None = None,
          holds: np.ndarray | None = None,
          choice: Choice | None = None, lot: Any = 0,
-         touches: Any = None, keep: Any = ()) -> dict[str, Any]:  # fmt: skip
+         touches: Any = None, steps: Any = None, keep: Any = ()) -> dict[str, Any]:  # fmt: skip
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
     at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
     of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there.
-    ``touches``: the places touched, one after the other (empty: a pause), in place of a world.
+    ``touches``: the places touched, one after the other (empty: a pause), in place of a world,
+    at once or, with ``steps``, with so many ms from one receptor to the next.
     ``keep``: the states before these touches are kept as well."""
     if touches is None and world not in WORLDS + MEETINGS:
         raise ValueError(world)
@@ -105,7 +106,7 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             kept.append(f.state())
         if touches is not None:
             if touches[k]:
-                f.poke(touches[k])
+                f.poke(touches[k], step_ms=steps[k] if steps else 0.0)
         elif world in WORLDS:
             place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
             f.poke(place, step_ms=0.0 if fast else SLOW)
