@@ -5,7 +5,7 @@ question = "場が動き始めて間もないころの経験は、あとから�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7"]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8"]
 prs = [291, 300, 310, 331, 339, 349, 352]
 updated = 2026-12-31
 +++
@@ -39,16 +39,20 @@ updated = 2026-12-31
 ただし暮らし全体では、一定の間隔の約 1.35 倍で、決めておいた線にわずかに届かず、「多く残る」とは言えない。1 回目のすぐあとの休みで
 使ってしまうため。気づく計算は場の外のプログラムがしていて、見たのはつながりだけ。
 
+足した細胞の席を 12 個に決めても、いちばん古い細胞と入れ替えれば、新しい経験を取り込み続けられる（実験8）。席が埋まったあとに初めて
+来た経験は、気づいて入れ替えるほうが、一定の間隔より多く残る。ただし、一度だけの珍しい経験が、いつもの経験が 3 回続いたあとまで長く
+残るとは言えない。
+
 ## 未決（ゆうきさんに決めてほしいこと）
 
-なし。次は、足した細胞の席の数を決め、いっぱいになったら古い細胞と入れ替えても、新しい経験を取り込み続けられるか、何回前の
-経験まで残るかを確かめる（実験8）。
+なし。問いとその続きには答えが出たので、ここで区切る。残っているのは、珍しい経験を残す入れ替え方（使われない細胞から入れ替える
+など）、足した細胞の跡が場の働きに出るか、左右のほかの経験でも同じか。
 
 ## ファイル
 
 - 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`。
   実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`。実験4: `exp4_plan_20261231.md`、`exp4_20261231.md`。
   実験5: `exp5_plan_20261231.md`、`exp5_20261231.md`。実験6: `exp6_plan_20261231.md`、`exp6_20261231.md`。
-  実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+  実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`。実験8: `exp8_plan_20261231.md`、`exp8_20261231.md`）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`、実験8 `seats.py`・`seats_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`
