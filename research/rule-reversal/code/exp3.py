@@ -58,6 +58,7 @@ class Plan:
     scenes: int = 2
     drawn: int = 2  # that many are drawn, the first ``scenes`` of them are used
     alike: bool = False  # scene.py: scenes that agree on some cues
+    odd: float = 0.0  # this share of the cues is followed by the rest it has in another scene
 
 
 PLANS = {
@@ -82,6 +83,7 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
     told = rng.integers(0, 2, plan.visits) if arm.blind else where
     order = [[rng.permutation(3).tolist() for _ in range(plan.rounds)] for _ in where]
     wait = rng.integers(900, 1500, (plan.visits, 1 + 3 * plan.rounds))
+    odd = np.random.default_rng([seed, 33]).random((plan.visits, 3 * plan.rounds)) < plan.odd
     total = 3000 + int(wait.sum()) + plan.visits * (3 * TAP + 3 * plan.rounds * (NEAR + GAP + 2))
     life = kind(seed, arm.way, total, topology)
     cues = [p[0] for p in pairs[:3]]
@@ -134,9 +136,14 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                     life.run(NEAR - 2)
                 stood.append(int(life.stands == unit_of(told[v])))
                 cue, rest = pairs[i + 3 * rule]
-                life.touch(cue, f"{'XYZW'[rule]}{i}:cue")
+                now = rule
+                if odd[v, k]:  # an exception: the next scene that has another rest for this cue
+                    now = next(o for o in (*range(rule + 1, plan.scenes), *range(rule))
+                               if pairs[i + 3 * o][1] != rest)  # fmt: skip
+                    rest = pairs[i + 3 * now][1]
+                life.touch(cue, f"{'XYZW'[now]}{i}:cue")
                 life.run(GAP - 2)
-                life.touch(rest, f"{'XYZW'[rule]}{i}")
+                life.touch(rest, f"{'XYZW'[now]}{i}")
                 if len(getattr(life, "doubts", ())) > len(picked):
                     picked.append(int(life.stands == unit_of(told[v])))
                 k += 1

@@ -1,0 +1,87 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "dbcb993",
+ "metrics": {
+  "topology": 551,
+  "assemblies": 28,
+  "clear": 0.0844
+ },
+ "created": "2026-12-31T00:32:07+09:00",
+ "command": "python research/assembly-chain/code/arrival.py --out research/assembly-chain/results/exp12/topology551 --topology 551 --seeds 1836 1852",
+ "raw": [
+  "research/assembly-chain/results/exp12/topology551/raw.npz"
+ ],
+ "seeds": [
+  1836,
+  1837,
+  1838,
+  1839,
+  1840,
+  1841,
+  1842,
+  1843,
+  1844,
+  1845,
+  1846,
+  1847,
+  1848,
+  1849,
+  1850,
+  1851
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "level": 0.9875,
+  "reach_ms": [
+   10,
+   80
+  ],
+  "watch_ms": 250,
+  "own_fall": 0.05,
+  "rules": {
+   "none": {
+    "need": 10.0,
+    "lot": false,
+    "which": "all",
+    "within_ms": 10.0,
+    "kept": true
+   },
+   "direct1": {
+    "need": 1.0,
+    "lot": false,
+    "which": "target",
+    "within_ms": 10.0,
+    "kept": true
+   },
+   "direct2": {
+    "need": 2.0,
+    "lot": false,
+    "which": "target",
+    "within_ms": 10.0,
+    "kept": true
+   },
+   "moment": {
+    "need": 1.0,
+    "lot": false,
+    "open_ms": 3.0,
+    "after_ms": 0.0
+   },
+   "late": {
+    "need": 1.0,
+    "lot": false,
+    "open_ms": 3.0,
+    "after_ms": 20.0
+   }
+  },
+  "topology": 551,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}

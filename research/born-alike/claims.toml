@@ -310,3 +310,300 @@ value = -0.0045
 tolerance = 0.0085
 command = "python research/born-alike/code/exp2.py --out {out}"
 result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左と右に交互に触れる一生では、同時に触れる一生より、相手を選び直す Spark の左右の好みが散らばる（担当は経験から生まれる）"
+metric = "spread_made_own"
+value = 0.2064
+tolerance = 0.0410
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-30
+statement = "経験で生まれる散らばりは、同じ数の相手をくじで替える場より大きい"
+metric = "spread_made_own_minus_lot"
+value = 0.1975
+tolerance = 0.0385
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-30
+statement = "経験で生まれる散らばりは、生まれたときの相手のままの場より大きい"
+metric = "spread_made_own_minus_fixed"
+value = 0.2033
+tolerance = 0.0424
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左か右の担当になる Spark は、相手をくじで替える場より多い"
+metric = "specialists_apart_own_minus_lot"
+value = 0.3098
+tolerance = 0.0741
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左か右の担当になる Spark は、生まれたときの相手のままの場より多い"
+metric = "specialists_apart_own_minus_fixed"
+value = 0.2135
+tolerance = 0.0695
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-30
+statement = "入力の相手を取り替えると、担当はもとの Spark ではなく相手について行く（2 つの相関の差）"
+metric = "trade_partners_minus_spark_apart"
+value = 0.9060
+tolerance = 0.0454
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-30
+statement = "相手を選び直しても、同じ Spark は別の一生で同じ側の担当になりやすい"
+metric = "again_apart_own"
+value = 0.3579
+tolerance = 0.0671
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-30
+statement = "ただし、同じ側になる度合いは、生まれたときの相手のままの場より低い"
+metric = "again_apart_own_minus_fixed"
+value = -0.4297
+tolerance = 0.0541
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分けは、相手をくじで替える場より良いとは言えない"
+metric = "told_apart_apart_own_minus_lot"
+value = 0.0052
+tolerance = 0.0235
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分けは、生まれたときの相手のままの場より良いとは言えない"
+metric = "told_apart_apart_own_minus_fixed"
+value = -0.0140
+tolerance = 0.0227
+command = "python research/born-alike/code/exp3.py --out {out}"
+result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-30
+statement = "上限があると、1 つの場の中で担当の少ない側が、上限のない場より増える"
+metric = "fewer_room_minus_free"
+value = 0.0295
+tolerance = 0.0208
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、上限があって手放す相手をくじで決める場より多い"
+metric = "fewer_room_minus_room_lot"
+value = 0.1068
+tolerance = 0.0318
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、生まれたときの相手のままの場より多い"
+metric = "fewer_room_minus_fixed"
+value = 0.0643
+tolerance = 0.0276
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、左右を同時に触れる一生より、別々に触れる一生で多い"
+metric = "fewer_room_minus_room_together"
+value = 0.0865
+tolerance = 0.0344
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-30
+statement = "それでも両側に 5 個以上そろう一生は半分に届かない"
+metric = "covered_room"
+value = 0.3715
+tolerance = 0.0972
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（場の答え）は、上限のない場より良いとは言えない"
+metric = "told_apart_room_minus_free"
+value = 0.0037
+tolerance = 0.0165
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（場の答え）は、生まれたときの相手のままの場より良いとは言えない"
+metric = "told_apart_room_minus_fixed"
+value = 0.0016
+tolerance = 0.0208
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（Spark の発火）は、上限のない場より良い"
+metric = "read_room_minus_free"
+value = 0.0289
+tolerance = 0.0162
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（Spark の発火）は、生まれたときの相手のままの場より良いとは言えない"
+metric = "read_room_minus_fixed"
+value = -0.0017
+tolerance = 0.0204
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-30
+statement = "途中から新しい場所が来ると、その場所の担当になった Spark が、来ない場合より 5 点以上多くなる"
+metric = "C_end_swap_minus_stay"
+value = 0.1358
+tolerance = 0.0260
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい場所の担当の増え方は、手放す相手をくじで決めるより大きい"
+metric = "C_gain_swap_minus_lot"
+value = 0.0977
+tolerance = 0.0328
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-30
+statement = "新しい場所の担当の増え方は、相手を替えない Spark より大きい"
+metric = "C_gain_swap_minus_fixed"
+value = 0.0754
+tolerance = 0.0281
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-30
+statement = "来なくなった場所の担当は、来続ける場合より 5 点以上少なくなる"
+metric = "B_end_swap_minus_stay"
+value = -0.1722
+tolerance = 0.0279
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-30
+statement = "来なくなった場所の担当だった Spark が、新しい場所の担当に変わる割合は、経験が変わらない場合より 10 点以上高い"
+metric = "B_to_C_swap_minus_stay"
+value = 0.2009
+tolerance = 0.0421
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-30
+statement = "来続ける場所の担当がそのまま残る割合は、経験が変わらない場合より 10 点以上は下がらない"
+metric = "A_keeps_swap_minus_stay"
+value = -0.0463
+tolerance = 0.0483
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-30
+statement = "来なくなった場所の担当は、ほかの場所が代わりに来ると、何も来ない場合より残りにくい（10 点以上とは言えない）"
+metric = "B_keeps_swap_minus_gone"
+value = -0.1525
+tolerance = 0.0589
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-30
+statement = "来なくなった場所の担当だった Spark が、担当のなかった Spark より新しい担当になりやすいとは言えない"
+metric = "B_minus_none_to_C_swap"
+value = 0.0263
+tolerance = 0.0487
+command = "python research/born-alike/code/exp5.py --out {out}"
+result = "research/born-alike/results/exp5/result.json"
