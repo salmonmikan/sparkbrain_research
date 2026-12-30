@@ -1,0 +1,4038 @@
+{
+ "commit": "83891a09",
+ "config": {
+  "parts": [
+   "few",
+   "add",
+   "thin",
+   "crowd",
+   "fifth"
+  ],
+  "arms": {
+   "proven": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 10.0,
+     "whose": "own"
+    }
+   },
+   "second": {
+    "narrow": {
+     "down": 0.25,
+     "up": 0.5,
+     "whom": "wrong",
+     "what": "all"
+    },
+    "prove": {
+     "by": "ahead",
+     "half": 1000000000000000.0,
+     "whose": "own"
+    }
+   }
+  },
+  "wirings": [
+   900,
+   901,
+   902,
+   903,
+   904,
+   905,
+   906,
+   907
+  ],
+  "back": [
+   "as_is",
+   "entries",
+   "out",
+   "alone",
+   "field",
+   "entries+alone",
+   "entries+field"
+  ],
+  "tries": 10
+ },
+ "seeds": [
+  340,
+  364
+ ],
+ "summary": {
+  "few": {
+   "as_is": [
+    0.7759,
+    0.7292,
+    0.8231
+   ],
+   "entries": [
+    0.7301,
+    0.7016,
+    0.7525
+   ],
+   "out": [
+    0.7759,
+    0.7292,
+    0.8231
+   ],
+   "alone": [
+    0.7651,
+    0.7258,
+    0.8034
+   ],
+   "field": [
+    0.6961,
+    0.6492,
+    0.7522
+   ],
+   "entries+alone": [
+    0.7424,
+    0.7168,
+    0.7624
+   ],
+   "entries+field": [
+    0.6646,
+    0.6038,
+    0.7275
+   ]
+  },
+  "few: gain": {
+   "as_is": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entries": [
+    -0.0458,
+    -0.0845,
+    -0.0048
+   ],
+   "out": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alone": [
+    -0.0108,
+    -0.0521,
+    0.0129
+   ],
+   "field": [
+    -0.0798,
+    -0.1389,
+    -0.0268
+   ],
+   "entries+alone": [
+    -0.0335,
+    -0.0758,
+    0.0115
+   ],
+   "entries+field": [
+    -0.1113,
+    -0.1699,
+    -0.0516
+   ]
+  },
+  "add": {
+   "as_is": [
+    0.613,
+    0.5897,
+    0.6382
+   ],
+   "entries": [
+    0.5935,
+    0.5579,
+    0.6389
+   ],
+   "out": [
+    0.613,
+    0.5897,
+    0.6382
+   ],
+   "alone": [
+    0.6685,
+    0.64,
+    0.6974
+   ],
+   "field": [
+    0.6242,
+    0.5776,
+    0.6686
+   ],
+   "entries+alone": [
+    0.6876,
+    0.6609,
+    0.7236
+   ],
+   "entries+field": [
+    0.5836,
+    0.5226,
+    0.6462
+   ]
+  },
+  "add: gain": {
+   "as_is": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entries": [
+    -0.0195,
+    -0.0602,
+    0.0348
+   ],
+   "out": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alone": [
+    0.0555,
+    0.0246,
+    0.0918
+   ],
+   "field": [
+    0.0112,
+    -0.0404,
+    0.0686
+   ],
+   "entries+alone": [
+    0.0746,
+    0.0368,
+    0.1232
+   ],
+   "entries+field": [
+    -0.0294,
+    -0.0996,
+    0.0438
+   ]
+  },
+  "thin": {
+   "as_is": [
+    0.7357,
+    0.6892,
+    0.7789
+   ],
+   "entries": [
+    0.7043,
+    0.6676,
+    0.7419
+   ],
+   "out": [
+    0.7357,
+    0.6892,
+    0.7789
+   ],
+   "alone": [
+    0.7546,
+    0.7075,
+    0.7954
+   ],
+   "field": [
+    0.679,
+    0.6299,
+    0.7307
+   ],
+   "entries+alone": [
+    0.7411,
+    0.7151,
+    0.7659
+   ],
+   "entries+field": [
+    0.6477,
+    0.597,
+    0.6991
+   ]
+  },
+  "thin: gain": {
+   "as_is": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entries": [
+    -0.0314,
+    -0.0542,
+    -0.0091
+   ],
+   "out": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alone": [
+    0.0189,
+    0.0115,
+    0.025
+   ],
+   "field": [
+    -0.0566,
+    -0.1072,
+    -0.0034
+   ],
+   "entries+alone": [
+    0.0055,
+    -0.0259,
+    0.0387
+   ],
+   "entries+field": [
+    -0.088,
+    -0.1503,
+    -0.021
+   ]
+  },
+  "crowd": {
+   "as_is": [
+    0.6711,
+    0.6193,
+    0.7258
+   ],
+   "entries": [
+    0.6087,
+    0.5434,
+    0.6784
+   ],
+   "out": [
+    0.6711,
+    0.6193,
+    0.7258
+   ],
+   "alone": [
+    0.6999,
+    0.6447,
+    0.7577
+   ],
+   "field": [
+    0.7098,
+    0.6587,
+    0.769
+   ],
+   "entries+alone": [
+    0.6508,
+    0.588,
+    0.7207
+   ],
+   "entries+field": [
+    0.6251,
+    0.5815,
+    0.673
+   ]
+  },
+  "crowd: gain": {
+   "as_is": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entries": [
+    -0.0624,
+    -0.1034,
+    -0.0225
+   ],
+   "out": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alone": [
+    0.0288,
+    0.0096,
+    0.0518
+   ],
+   "field": [
+    0.0387,
+    -0.0332,
+    0.1139
+   ],
+   "entries+alone": [
+    -0.0203,
+    -0.0599,
+    0.018
+   ],
+   "entries+field": [
+    -0.046,
+    -0.1005,
+    0.0134
+   ]
+  },
+  "fifth": {
+   "as_is": [
+    0.6586,
+    0.6247,
+    0.6978
+   ],
+   "entries": [
+    0.6366,
+    0.5918,
+    0.6829
+   ],
+   "out": [
+    0.6586,
+    0.6247,
+    0.6978
+   ],
+   "alone": [
+    0.696,
+    0.6625,
+    0.7339
+   ],
+   "field": [
+    0.666,
+    0.5982,
+    0.7305
+   ],
+   "entries+alone": [
+    0.7299,
+    0.6871,
+    0.7767
+   ],
+   "entries+field": [
+    0.6227,
+    0.538,
+    0.7092
+   ]
+  },
+  "fifth: gain": {
+   "as_is": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entries": [
+    -0.022,
+    -0.0719,
+    0.0266
+   ],
+   "out": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alone": [
+    0.0374,
+    0.0169,
+    0.0565
+   ],
+   "field": [
+    0.0074,
+    -0.0615,
+    0.0869
+   ],
+   "entries+alone": [
+    0.0714,
+    0.0372,
+    0.1105
+   ],
+   "entries+field": [
+    -0.0359,
+    -0.1298,
+    0.0652
+   ]
+  }
+ },
+ "rows": [
+  {
+   "seed": 340,
+   "arm": "proven",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.7125,
+    "entries": 0.66875,
+    "out": 0.7125,
+    "alone": 0.73125,
+    "field": 0.8625,
+    "entries+alone": 0.68125,
+    "entries+field": 0.875
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "proven",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.20625,
+    "entries": 0.675,
+    "out": 0.20625,
+    "alone": 0.86875,
+    "field": 0.6625,
+    "entries+alone": 0.7625,
+    "entries+field": 0.325
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.7,
+    "entries": 0.74375,
+    "out": 0.7,
+    "alone": 0.71875,
+    "field": 0.73125,
+    "entries+alone": 0.8125,
+    "entries+field": 0.8125
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.65,
+    "out": 0.65625,
+    "alone": 0.625,
+    "field": 0.66875,
+    "entries+alone": 0.7125,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.58125,
+    "entries": 0.64375,
+    "out": 0.58125,
+    "alone": 0.55,
+    "field": 0.80625,
+    "entries+alone": 0.73125,
+    "entries+field": 0.88125
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "second",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.46875,
+    "out": 0.93125,
+    "alone": 0.0,
+    "field": 0.1375,
+    "entries+alone": 0.41875,
+    "entries+field": 0.74375
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "second",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.81875,
+    "out": 0.69375,
+    "alone": 0.73125,
+    "field": 0.575,
+    "entries+alone": 0.86875,
+    "entries+field": 0.6
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "second",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.7875,
+    "entries": 0.6875,
+    "out": 0.7875,
+    "alone": 0.84375,
+    "field": 0.725,
+    "entries+alone": 0.70625,
+    "entries+field": 0.7
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.75,
+    "entries": 0.9375,
+    "out": 0.75,
+    "alone": 0.8125,
+    "field": 0.63125,
+    "entries+alone": 0.9,
+    "entries+field": 0.69375
+   }
+  },
+  {
+   "seed": 340,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.74375,
+    "entries": 0.8,
+    "out": 0.74375,
+    "alone": 0.75625,
+    "field": 0.8625,
+    "entries+alone": 0.91875,
+    "entries+field": 0.925
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "proven",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.875,
+    "out": 0.93125,
+    "alone": 0.99375,
+    "field": 0.55,
+    "entries+alone": 0.9375,
+    "entries+field": 0.4875
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "proven",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.84375,
+    "entries": 0.78125,
+    "out": 0.84375,
+    "alone": 0.84375,
+    "field": 0.7,
+    "entries+alone": 0.83125,
+    "entries+field": 0.60625
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.9375,
+    "entries": 0.875,
+    "out": 0.9375,
+    "alone": 1.0,
+    "field": 0.84375,
+    "entries+alone": 0.9375,
+    "entries+field": 0.76875
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.8,
+    "entries": 0.75,
+    "out": 0.8,
+    "alone": 0.9125,
+    "field": 0.80625,
+    "entries+alone": 0.85625,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.70625,
+    "entries": 0.65625,
+    "out": 0.70625,
+    "alone": 0.75,
+    "field": 0.84375,
+    "entries+alone": 0.75,
+    "entries+field": 0.75
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "second",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.55,
+    "entries": 0.55,
+    "out": 0.55,
+    "alone": 0.55,
+    "field": 0.45625,
+    "entries+alone": 0.5875,
+    "entries+field": 0.41875
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "second",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.56875,
+    "entries": 0.675,
+    "out": 0.56875,
+    "alone": 0.71875,
+    "field": 0.5625,
+    "entries+alone": 0.8875,
+    "entries+field": 0.81875
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "second",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.61875,
+    "entries": 0.64375,
+    "out": 0.61875,
+    "alone": 0.66875,
+    "field": 0.55,
+    "entries+alone": 0.6875,
+    "entries+field": 0.58125
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.325,
+    "entries": 0.3875,
+    "out": 0.325,
+    "alone": 0.325,
+    "field": 0.58125,
+    "entries+alone": 0.4125,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 341,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.625,
+    "entries": 0.76875,
+    "out": 0.625,
+    "alone": 0.63125,
+    "field": 0.63125,
+    "entries+alone": 0.76875,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "proven",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.825,
+    "entries": 0.73125,
+    "out": 0.825,
+    "alone": 0.825,
+    "field": 0.91875,
+    "entries+alone": 0.73125,
+    "entries+field": 0.7125
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "proven",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.6375,
+    "entries": 0.60625,
+    "out": 0.6375,
+    "alone": 0.6875,
+    "field": 0.7125,
+    "entries+alone": 0.7125,
+    "entries+field": 0.625
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.925,
+    "entries": 0.79375,
+    "out": 0.925,
+    "alone": 0.9375,
+    "field": 0.84375,
+    "entries+alone": 0.8125,
+    "entries+field": 0.63125
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.625,
+    "entries": 0.54375,
+    "out": 0.625,
+    "alone": 0.625,
+    "field": 0.79375,
+    "entries+alone": 0.5,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.6125,
+    "entries": 0.69375,
+    "out": 0.6125,
+    "alone": 0.74375,
+    "field": 0.75,
+    "entries+alone": 0.76875,
+    "entries+field": 0.70625
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "second",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.9875,
+    "entries": 0.85625,
+    "out": 0.9875,
+    "alone": 0.9875,
+    "field": 0.86875,
+    "entries+alone": 0.85625,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "second",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.70625,
+    "out": 0.725,
+    "alone": 0.84375,
+    "field": 0.44375,
+    "entries+alone": 0.825,
+    "entries+field": 0.3875
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "second",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.89375,
+    "entries": 0.86875,
+    "out": 0.89375,
+    "alone": 0.9375,
+    "field": 0.8875,
+    "entries+alone": 0.89375,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.71875,
+    "entries": 0.5125,
+    "out": 0.71875,
+    "alone": 0.73125,
+    "field": 0.85,
+    "entries+alone": 0.6,
+    "entries+field": 0.69375
+   }
+  },
+  {
+   "seed": 342,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.575,
+    "entries": 0.65,
+    "out": 0.575,
+    "alone": 0.61875,
+    "field": 0.575,
+    "entries+alone": 0.725,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "proven",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.84375,
+    "entries": 0.68125,
+    "out": 0.84375,
+    "alone": 0.84375,
+    "field": 0.86875,
+    "entries+alone": 0.69375,
+    "entries+field": 0.71875
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "proven",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.5375,
+    "entries": 0.81875,
+    "out": 0.5375,
+    "alone": 0.6625,
+    "field": 0.775,
+    "entries+alone": 0.81875,
+    "entries+field": 0.75
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.775,
+    "entries": 0.78125,
+    "out": 0.775,
+    "alone": 0.7875,
+    "field": 0.83125,
+    "entries+alone": 0.78125,
+    "entries+field": 0.75625
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.575,
+    "entries": 0.75625,
+    "out": 0.575,
+    "alone": 0.6125,
+    "field": 0.6625,
+    "entries+alone": 0.75625,
+    "entries+field": 0.5
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.73125,
+    "entries": 0.71875,
+    "out": 0.73125,
+    "alone": 0.775,
+    "field": 0.8375,
+    "entries+alone": 0.73125,
+    "entries+field": 0.8125
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "second",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.66875,
+    "entries": 0.6875,
+    "out": 0.66875,
+    "alone": 0.66875,
+    "field": 0.68125,
+    "entries+alone": 0.76875,
+    "entries+field": 0.675
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "second",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.4,
+    "entries": 0.4,
+    "out": 0.4,
+    "alone": 0.6,
+    "field": 0.64375,
+    "entries+alone": 0.575,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "second",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.4625,
+    "entries": 0.725,
+    "out": 0.4625,
+    "alone": 0.4625,
+    "field": 0.38125,
+    "entries+alone": 0.75625,
+    "entries+field": 0.6
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.55625,
+    "entries": 0.675,
+    "out": 0.55625,
+    "alone": 0.55625,
+    "field": 0.4375,
+    "entries+alone": 0.69375,
+    "entries+field": 0.5375
+   }
+  },
+  {
+   "seed": 343,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.73125,
+    "out": 0.69375,
+    "alone": 0.7,
+    "field": 0.6125,
+    "entries+alone": 0.80625,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "proven",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.79375,
+    "entries": 0.5875,
+    "out": 0.79375,
+    "alone": 0.80625,
+    "field": 0.64375,
+    "entries+alone": 0.60625,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "proven",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.50625,
+    "entries": 0.45,
+    "out": 0.50625,
+    "alone": 0.54375,
+    "field": 0.73125,
+    "entries+alone": 0.6,
+    "entries+field": 0.50625
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.80625,
+    "entries": 0.75,
+    "out": 0.80625,
+    "alone": 0.83125,
+    "field": 0.83125,
+    "entries+alone": 0.8125,
+    "entries+field": 0.8125
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.7625,
+    "entries": 0.65,
+    "out": 0.7625,
+    "alone": 0.88125,
+    "field": 0.88125,
+    "entries+alone": 0.75,
+    "entries+field": 0.69375
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.63125,
+    "entries": 0.34375,
+    "out": 0.63125,
+    "alone": 0.73125,
+    "field": 0.4125,
+    "entries+alone": 0.6875,
+    "entries+field": 0.3375
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "second",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.55625,
+    "entries": 0.525,
+    "out": 0.55625,
+    "alone": 0.575,
+    "field": 0.675,
+    "entries+alone": 0.5625,
+    "entries+field": 0.5625
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "second",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.59375,
+    "entries": 0.38125,
+    "out": 0.59375,
+    "alone": 0.41875,
+    "field": 0.6625,
+    "entries+alone": 0.4625,
+    "entries+field": 0.35625
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "second",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.625,
+    "entries": 0.68125,
+    "out": 0.625,
+    "alone": 0.675,
+    "field": 0.56875,
+    "entries+alone": 0.69375,
+    "entries+field": 0.525
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.65,
+    "entries": 0.71875,
+    "out": 0.65,
+    "alone": 0.70625,
+    "field": 0.61875,
+    "entries+alone": 0.775,
+    "entries+field": 0.4875
+   }
+  },
+  {
+   "seed": 344,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.88125,
+    "entries": 0.68125,
+    "out": 0.88125,
+    "alone": 0.94375,
+    "field": 0.55,
+    "entries+alone": 0.9125,
+    "entries+field": 0.375
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "proven",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.83125,
+    "entries": 0.75,
+    "out": 0.83125,
+    "alone": 0.8375,
+    "field": 0.5,
+    "entries+alone": 0.75,
+    "entries+field": 0.3625
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "proven",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.61875,
+    "entries": 0.6875,
+    "out": 0.61875,
+    "alone": 0.66875,
+    "field": 0.64375,
+    "entries+alone": 0.8,
+    "entries+field": 0.58125
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.58125,
+    "out": 0.725,
+    "alone": 0.7375,
+    "field": 0.4625,
+    "entries+alone": 0.58125,
+    "entries+field": 0.35
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.66875,
+    "entries": 0.525,
+    "out": 0.66875,
+    "alone": 0.65625,
+    "field": 0.49375,
+    "entries+alone": 0.7125,
+    "entries+field": 0.3625
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.9,
+    "entries": 0.71875,
+    "out": 0.9,
+    "alone": 0.9,
+    "field": 0.41875,
+    "entries+alone": 0.76875,
+    "entries+field": 0.34375
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "second",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.6625,
+    "entries": 0.65,
+    "out": 0.6625,
+    "alone": 0.6625,
+    "field": 0.46875,
+    "entries+alone": 0.65,
+    "entries+field": 0.38125
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "second",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.5,
+    "entries": 0.63125,
+    "out": 0.5,
+    "alone": 0.48125,
+    "field": 0.375,
+    "entries+alone": 0.6,
+    "entries+field": 0.4875
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "second",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.525,
+    "entries": 0.58125,
+    "out": 0.525,
+    "alone": 0.525,
+    "field": 0.4125,
+    "entries+alone": 0.625,
+    "entries+field": 0.38125
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.70625,
+    "entries": 0.6375,
+    "out": 0.70625,
+    "alone": 0.65625,
+    "field": 0.5875,
+    "entries+alone": 0.625,
+    "entries+field": 0.5875
+   }
+  },
+  {
+   "seed": 345,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.46875,
+    "entries": 0.725,
+    "out": 0.46875,
+    "alone": 0.50625,
+    "field": 0.74375,
+    "entries+alone": 0.7625,
+    "entries+field": 0.625
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "proven",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.80625,
+    "entries": 0.86875,
+    "out": 0.80625,
+    "alone": 0.80625,
+    "field": 0.7,
+    "entries+alone": 0.86875,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "proven",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.64375,
+    "entries": 0.38125,
+    "out": 0.64375,
+    "alone": 0.66875,
+    "field": 0.78125,
+    "entries+alone": 0.64375,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.7,
+    "out": 0.65625,
+    "alone": 0.66875,
+    "field": 0.80625,
+    "entries+alone": 0.7125,
+    "entries+field": 0.6625
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.4,
+    "entries": 0.30625,
+    "out": 0.4,
+    "alone": 0.46875,
+    "field": 0.68125,
+    "entries+alone": 0.35,
+    "entries+field": 0.5125
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.66875,
+    "entries": 0.55,
+    "out": 0.66875,
+    "alone": 0.70625,
+    "field": 0.675,
+    "entries+alone": 0.6375,
+    "entries+field": 0.60625
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "second",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.7,
+    "entries": 0.59375,
+    "out": 0.7,
+    "alone": 0.7,
+    "field": 0.9125,
+    "entries+alone": 0.64375,
+    "entries+field": 0.7375
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "second",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.55,
+    "entries": 0.41875,
+    "out": 0.55,
+    "alone": 0.475,
+    "field": 0.58125,
+    "entries+alone": 0.51875,
+    "entries+field": 0.4125
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "second",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.60625,
+    "entries": 0.525,
+    "out": 0.60625,
+    "alone": 0.6375,
+    "field": 0.625,
+    "entries+alone": 0.63125,
+    "entries+field": 0.6
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.61875,
+    "entries": 0.45,
+    "out": 0.61875,
+    "alone": 0.625,
+    "field": 0.54375,
+    "entries+alone": 0.44375,
+    "entries+field": 0.3875
+   }
+  },
+  {
+   "seed": 346,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.5125,
+    "entries": 0.55625,
+    "out": 0.5125,
+    "alone": 0.5375,
+    "field": 0.70625,
+    "entries+alone": 0.59375,
+    "entries+field": 0.78125
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "proven",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.94375,
+    "entries": 0.8625,
+    "out": 0.94375,
+    "alone": 0.94375,
+    "field": 0.9875,
+    "entries+alone": 0.8625,
+    "entries+field": 0.9625
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "proven",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.53125,
+    "entries": 0.74375,
+    "out": 0.53125,
+    "alone": 0.6375,
+    "field": 0.7625,
+    "entries+alone": 0.8,
+    "entries+field": 0.96875
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.6875,
+    "out": 0.725,
+    "alone": 0.79375,
+    "field": 0.53125,
+    "entries+alone": 0.75,
+    "entries+field": 0.61875
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.7625,
+    "entries": 0.7625,
+    "out": 0.7625,
+    "alone": 0.78125,
+    "field": 0.975,
+    "entries+alone": 0.8125,
+    "entries+field": 0.9875
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.55625,
+    "entries": 0.575,
+    "out": 0.55625,
+    "alone": 0.69375,
+    "field": 0.85,
+    "entries+alone": 0.73125,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "second",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.6375,
+    "entries": 0.70625,
+    "out": 0.6375,
+    "alone": 0.65625,
+    "field": 0.78125,
+    "entries+alone": 0.76875,
+    "entries+field": 0.9
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "second",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.46875,
+    "entries": 0.6375,
+    "out": 0.46875,
+    "alone": 0.5125,
+    "field": 0.6875,
+    "entries+alone": 0.83125,
+    "entries+field": 0.9375
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "second",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.575,
+    "entries": 0.675,
+    "out": 0.575,
+    "alone": 0.53125,
+    "field": 0.63125,
+    "entries+alone": 0.65,
+    "entries+field": 0.81875
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.3875,
+    "entries": 0.2875,
+    "out": 0.3875,
+    "alone": 0.43125,
+    "field": 0.78125,
+    "entries+alone": 0.31875,
+    "entries+field": 0.8625
+   }
+  },
+  {
+   "seed": 347,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.275,
+    "entries": 0.2875,
+    "out": 0.275,
+    "alone": 0.30625,
+    "field": 0.68125,
+    "entries+alone": 0.3625,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "proven",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.75625,
+    "out": 0.93125,
+    "alone": 0.93125,
+    "field": 0.84375,
+    "entries+alone": 0.75625,
+    "entries+field": 0.74375
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "proven",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.7125,
+    "entries": 0.725,
+    "out": 0.7125,
+    "alone": 0.7625,
+    "field": 0.525,
+    "entries+alone": 0.7625,
+    "entries+field": 0.40625
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.80625,
+    "entries": 0.8625,
+    "out": 0.80625,
+    "alone": 0.80625,
+    "field": 0.6,
+    "entries+alone": 0.83125,
+    "entries+field": 0.55625
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.88125,
+    "entries": 0.7375,
+    "out": 0.88125,
+    "alone": 0.975,
+    "field": 0.55,
+    "entries+alone": 0.74375,
+    "entries+field": 0.425
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.84375,
+    "entries": 0.84375,
+    "out": 0.84375,
+    "alone": 0.91875,
+    "field": 0.375,
+    "entries+alone": 0.9,
+    "entries+field": 0.31875
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "second",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.9375,
+    "entries": 0.76875,
+    "out": 0.9375,
+    "alone": 0.9375,
+    "field": 0.54375,
+    "entries+alone": 0.76875,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "second",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.6,
+    "entries": 0.7,
+    "out": 0.6,
+    "alone": 0.59375,
+    "field": 0.775,
+    "entries+alone": 0.7,
+    "entries+field": 0.78125
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "second",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.75,
+    "entries": 0.75,
+    "out": 0.75,
+    "alone": 0.7625,
+    "field": 0.6125,
+    "entries+alone": 0.76875,
+    "entries+field": 0.525
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.83125,
+    "entries": 0.8625,
+    "out": 0.83125,
+    "alone": 0.8125,
+    "field": 0.6,
+    "entries+alone": 0.93125,
+    "entries+field": 0.575
+   }
+  },
+  {
+   "seed": 348,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.875,
+    "entries": 0.875,
+    "out": 0.875,
+    "alone": 0.9375,
+    "field": 0.76875,
+    "entries+alone": 0.9375,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "proven",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.86875,
+    "entries": 0.66875,
+    "out": 0.86875,
+    "alone": 0.8875,
+    "field": 0.725,
+    "entries+alone": 0.7125,
+    "entries+field": 0.61875
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "proven",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.51875,
+    "entries": 0.59375,
+    "out": 0.51875,
+    "alone": 0.60625,
+    "field": 0.26875,
+    "entries+alone": 0.24375,
+    "entries+field": 0.3625
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.94375,
+    "entries": 0.79375,
+    "out": 0.94375,
+    "alone": 0.93125,
+    "field": 0.78125,
+    "entries+alone": 0.80625,
+    "entries+field": 0.59375
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.7625,
+    "entries": 0.6875,
+    "out": 0.7625,
+    "alone": 0.7625,
+    "field": 0.56875,
+    "entries+alone": 0.6375,
+    "entries+field": 0.41875
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.71875,
+    "entries": 0.5125,
+    "out": 0.71875,
+    "alone": 0.53125,
+    "field": 0.69375,
+    "entries+alone": 0.56875,
+    "entries+field": 0.46875
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "second",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.83125,
+    "entries": 0.68125,
+    "out": 0.83125,
+    "alone": 0.83125,
+    "field": 0.8375,
+    "entries+alone": 0.575,
+    "entries+field": 0.68125
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "second",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.675,
+    "entries": 0.0,
+    "out": 0.675,
+    "alone": 0.5875,
+    "field": 0.54375,
+    "entries+alone": 0.55625,
+    "entries+field": 0.54375
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "second",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.60625,
+    "entries": 0.75625,
+    "out": 0.60625,
+    "alone": 0.60625,
+    "field": 0.66875,
+    "entries+alone": 0.775,
+    "entries+field": 0.66875
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.675,
+    "entries": 0.60625,
+    "out": 0.675,
+    "alone": 0.725,
+    "field": 0.88125,
+    "entries+alone": 0.60625,
+    "entries+field": 0.8
+   }
+  },
+  {
+   "seed": 349,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.60625,
+    "entries": 0.275,
+    "out": 0.60625,
+    "alone": 0.675,
+    "field": 0.65625,
+    "entries+alone": 0.55625,
+    "entries+field": 0.48125
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "proven",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.625,
+    "out": 0.725,
+    "alone": 0.725,
+    "field": 0.81875,
+    "entries+alone": 0.61875,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "proven",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.4875,
+    "entries": 0.425,
+    "out": 0.4875,
+    "alone": 0.5375,
+    "field": 0.61875,
+    "entries+alone": 0.4875,
+    "entries+field": 0.6
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.73125,
+    "entries": 0.66875,
+    "out": 0.73125,
+    "alone": 0.63125,
+    "field": 0.64375,
+    "entries+alone": 0.675,
+    "entries+field": 0.54375
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.60625,
+    "out": 0.725,
+    "alone": 0.7,
+    "field": 0.75625,
+    "entries+alone": 0.6375,
+    "entries+field": 0.675
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.60625,
+    "entries": 0.56875,
+    "out": 0.60625,
+    "alone": 0.6125,
+    "field": 0.8,
+    "entries+alone": 0.63125,
+    "entries+field": 0.7375
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "second",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.875,
+    "entries": 0.95625,
+    "out": 0.875,
+    "alone": 0.875,
+    "field": 0.85,
+    "entries+alone": 0.95625,
+    "entries+field": 0.74375
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "second",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.425,
+    "entries": 0.5375,
+    "out": 0.425,
+    "alone": 0.63125,
+    "field": 0.66875,
+    "entries+alone": 0.5375,
+    "entries+field": 0.6375
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "second",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.95625,
+    "out": 0.93125,
+    "alone": 0.9375,
+    "field": 0.7875,
+    "entries+alone": 0.95625,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.7,
+    "entries": 0.725,
+    "out": 0.7,
+    "alone": 0.75625,
+    "field": 0.8125,
+    "entries+alone": 0.725,
+    "entries+field": 0.725
+   }
+  },
+  {
+   "seed": 350,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.81875,
+    "entries": 0.89375,
+    "out": 0.81875,
+    "alone": 0.8375,
+    "field": 0.7125,
+    "entries+alone": 0.9625,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "proven",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.83125,
+    "entries": 0.825,
+    "out": 0.83125,
+    "alone": 0.83125,
+    "field": 0.45,
+    "entries+alone": 0.825,
+    "entries+field": 0.35
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "proven",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.5875,
+    "out": 0.725,
+    "alone": 0.80625,
+    "field": 0.4,
+    "entries+alone": 0.5375,
+    "entries+field": 0.375
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.9,
+    "entries": 0.38125,
+    "out": 0.9,
+    "alone": 0.9625,
+    "field": 0.69375,
+    "entries+alone": 0.63125,
+    "entries+field": 0.58125
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.8125,
+    "entries": 0.56875,
+    "out": 0.8125,
+    "alone": 0.76875,
+    "field": 0.6625,
+    "entries+alone": 0.625,
+    "entries+field": 0.45
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.78125,
+    "entries": 0.80625,
+    "out": 0.78125,
+    "alone": 0.725,
+    "field": 0.38125,
+    "entries+alone": 0.85,
+    "entries+field": 0.45
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "second",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.61875,
+    "out": 0.65625,
+    "alone": 0.65625,
+    "field": 0.46875,
+    "entries+alone": 0.625,
+    "entries+field": 0.4125
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "second",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.69375,
+    "out": 0.65625,
+    "alone": 0.625,
+    "field": 0.48125,
+    "entries+alone": 0.725,
+    "entries+field": 0.51875
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "second",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.7625,
+    "entries": 0.775,
+    "out": 0.7625,
+    "alone": 0.81875,
+    "field": 0.6875,
+    "entries+alone": 0.84375,
+    "entries+field": 0.61875
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.55625,
+    "entries": 0.4,
+    "out": 0.55625,
+    "alone": 0.51875,
+    "field": 0.4,
+    "entries+alone": 0.49375,
+    "entries+field": 0.31875
+   }
+  },
+  {
+   "seed": 351,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.4125,
+    "entries": 0.6375,
+    "out": 0.4125,
+    "alone": 0.5375,
+    "field": 0.39375,
+    "entries+alone": 0.625,
+    "entries+field": 0.48125
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "proven",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.6375,
+    "out": 0.69375,
+    "alone": 0.69375,
+    "field": 0.75625,
+    "entries+alone": 0.65625,
+    "entries+field": 0.7125
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "proven",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.65,
+    "entries": 0.35,
+    "out": 0.65,
+    "alone": 0.675,
+    "field": 0.70625,
+    "entries+alone": 0.4375,
+    "entries+field": 0.3625
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.6125,
+    "entries": 0.56875,
+    "out": 0.6125,
+    "alone": 0.5875,
+    "field": 0.6375,
+    "entries+alone": 0.66875,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.89375,
+    "entries": 0.83125,
+    "out": 0.89375,
+    "alone": 0.93125,
+    "field": 0.83125,
+    "entries+alone": 0.925,
+    "entries+field": 0.54375
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.45,
+    "entries": 0.38125,
+    "out": 0.45,
+    "alone": 0.4875,
+    "field": 0.4875,
+    "entries+alone": 0.44375,
+    "entries+field": 0.4
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "second",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.6,
+    "entries": 0.6625,
+    "out": 0.6,
+    "alone": 0.6,
+    "field": 0.61875,
+    "entries+alone": 0.68125,
+    "entries+field": 0.5875
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "second",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.4625,
+    "entries": 0.55,
+    "out": 0.4625,
+    "alone": 0.475,
+    "field": 0.375,
+    "entries+alone": 0.56875,
+    "entries+field": 0.33125
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "second",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.46875,
+    "entries": 0.55,
+    "out": 0.46875,
+    "alone": 0.46875,
+    "field": 0.475,
+    "entries+alone": 0.5625,
+    "entries+field": 0.41875
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.8,
+    "entries": 0.74375,
+    "out": 0.8,
+    "alone": 0.8,
+    "field": 0.775,
+    "entries+alone": 0.74375,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 352,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.43125,
+    "entries": 0.475,
+    "out": 0.43125,
+    "alone": 0.39375,
+    "field": 0.56875,
+    "entries+alone": 0.46875,
+    "entries+field": 0.425
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "proven",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.825,
+    "entries": 0.84375,
+    "out": 0.825,
+    "alone": 0.81875,
+    "field": 0.78125,
+    "entries+alone": 0.84375,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "proven",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.54375,
+    "entries": 0.43125,
+    "out": 0.54375,
+    "alone": 0.61875,
+    "field": 0.49375,
+    "entries+alone": 0.46875,
+    "entries+field": 0.5
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.6375,
+    "entries": 0.55625,
+    "out": 0.6375,
+    "alone": 0.7125,
+    "field": 0.65625,
+    "entries+alone": 0.66875,
+    "entries+field": 0.59375
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.875,
+    "entries": 0.80625,
+    "out": 0.875,
+    "alone": 0.875,
+    "field": 0.65625,
+    "entries+alone": 0.80625,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.80625,
+    "entries": 0.21875,
+    "out": 0.80625,
+    "alone": 0.85625,
+    "field": 0.575,
+    "entries+alone": 0.8625,
+    "entries+field": 0.26875
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "second",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.88125,
+    "entries": 0.7625,
+    "out": 0.88125,
+    "alone": 0.88125,
+    "field": 0.725,
+    "entries+alone": 0.7625,
+    "entries+field": 0.74375
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "second",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.9,
+    "entries": 0.61875,
+    "out": 0.9,
+    "alone": 0.9125,
+    "field": 0.74375,
+    "entries+alone": 0.78125,
+    "entries+field": 0.68125
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "second",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.925,
+    "entries": 0.825,
+    "out": 0.925,
+    "alone": 0.925,
+    "field": 0.7,
+    "entries+alone": 0.83125,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.80625,
+    "entries": 0.73125,
+    "out": 0.80625,
+    "alone": 0.80625,
+    "field": 0.7,
+    "entries+alone": 0.79375,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 353,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.84375,
+    "out": 0.725,
+    "alone": 0.79375,
+    "field": 0.6625,
+    "entries+alone": 0.84375,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "proven",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.775,
+    "entries": 0.75625,
+    "out": 0.775,
+    "alone": 0.80625,
+    "field": 0.76875,
+    "entries+alone": 0.8,
+    "entries+field": 0.8375
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "proven",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.5375,
+    "entries": 0.51875,
+    "out": 0.5375,
+    "alone": 0.625,
+    "field": 0.66875,
+    "entries+alone": 0.7,
+    "entries+field": 0.675
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.56875,
+    "entries": 0.6,
+    "out": 0.56875,
+    "alone": 0.58125,
+    "field": 0.90625,
+    "entries+alone": 0.8125,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.71875,
+    "entries": 0.725,
+    "out": 0.71875,
+    "alone": 0.74375,
+    "field": 0.80625,
+    "entries+alone": 0.69375,
+    "entries+field": 0.7875
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.91875,
+    "entries": 0.70625,
+    "out": 0.91875,
+    "alone": 0.725,
+    "field": 0.68125,
+    "entries+alone": 0.825,
+    "entries+field": 0.55
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "second",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.6875,
+    "entries": 0.78125,
+    "out": 0.6875,
+    "alone": 0.6875,
+    "field": 0.71875,
+    "entries+alone": 0.78125,
+    "entries+field": 0.86875
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "second",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.44375,
+    "entries": 0.575,
+    "out": 0.44375,
+    "alone": 0.43125,
+    "field": 0.81875,
+    "entries+alone": 0.58125,
+    "entries+field": 0.8375
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "second",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.55,
+    "entries": 0.55,
+    "out": 0.55,
+    "alone": 0.56875,
+    "field": 0.73125,
+    "entries+alone": 0.69375,
+    "entries+field": 0.78125
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.54375,
+    "out": 0.65625,
+    "alone": 0.60625,
+    "field": 0.55625,
+    "entries+alone": 0.5625,
+    "entries+field": 0.54375
+   }
+  },
+  {
+   "seed": 354,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.49375,
+    "entries": 0.5625,
+    "out": 0.49375,
+    "alone": 0.4375,
+    "field": 0.64375,
+    "entries+alone": 0.775,
+    "entries+field": 0.7125
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "proven",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.8125,
+    "entries": 0.73125,
+    "out": 0.8125,
+    "alone": 0.84375,
+    "field": 0.55625,
+    "entries+alone": 0.79375,
+    "entries+field": 0.58125
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "proven",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.63125,
+    "entries": 0.4,
+    "out": 0.63125,
+    "alone": 0.74375,
+    "field": 0.64375,
+    "entries+alone": 0.5875,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.85,
+    "entries": 0.8,
+    "out": 0.85,
+    "alone": 0.86875,
+    "field": 0.84375,
+    "entries+alone": 0.81875,
+    "entries+field": 0.7375
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.4375,
+    "entries": 0.31875,
+    "out": 0.4375,
+    "alone": 0.45,
+    "field": 0.7875,
+    "entries+alone": 0.3,
+    "entries+field": 0.625
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.59375,
+    "entries": 0.60625,
+    "out": 0.59375,
+    "alone": 0.66875,
+    "field": 0.90625,
+    "entries+alone": 0.63125,
+    "entries+field": 0.975
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "second",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.76875,
+    "out": 0.69375,
+    "alone": 0.69375,
+    "field": 0.7875,
+    "entries+alone": 0.69375,
+    "entries+field": 0.71875
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "second",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.50625,
+    "entries": 0.4,
+    "out": 0.50625,
+    "alone": 0.50625,
+    "field": 0.675,
+    "entries+alone": 0.49375,
+    "entries+field": 0.55
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "second",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.71875,
+    "entries": 0.73125,
+    "out": 0.71875,
+    "alone": 0.71875,
+    "field": 0.69375,
+    "entries+alone": 0.675,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.59375,
+    "entries": 0.45,
+    "out": 0.59375,
+    "alone": 0.59375,
+    "field": 0.89375,
+    "entries+alone": 0.5625,
+    "entries+field": 0.68125
+   }
+  },
+  {
+   "seed": 355,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.8625,
+    "out": 0.725,
+    "alone": 0.80625,
+    "field": 0.75625,
+    "entries+alone": 0.78125,
+    "entries+field": 0.8125
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "proven",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.94375,
+    "entries": 0.85,
+    "out": 0.94375,
+    "alone": 0.9125,
+    "field": 0.66875,
+    "entries+alone": 0.925,
+    "entries+field": 0.66875
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "proven",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.7375,
+    "entries": 0.6125,
+    "out": 0.7375,
+    "alone": 0.7375,
+    "field": 0.3875,
+    "entries+alone": 0.7,
+    "entries+field": 0.39375
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.81875,
+    "entries": 0.825,
+    "out": 0.81875,
+    "alone": 0.86875,
+    "field": 0.3375,
+    "entries+alone": 0.75,
+    "entries+field": 0.53125
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.9125,
+    "out": 0.93125,
+    "alone": 0.94375,
+    "field": 0.8,
+    "entries+alone": 0.9375,
+    "entries+field": 0.825
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.375,
+    "entries": 0.7125,
+    "out": 0.375,
+    "alone": 0.4125,
+    "field": 0.425,
+    "entries+alone": 0.7875,
+    "entries+field": 0.475
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "second",
+   "part": "few",
+   "topology": 904,
+   "got": {
+    "as_is": 0.88125,
+    "entries": 0.98125,
+    "out": 0.88125,
+    "alone": 0.93125,
+    "field": 0.91875,
+    "entries+alone": 0.98125,
+    "entries+field": 0.9875
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "second",
+   "part": "add",
+   "topology": 904,
+   "got": {
+    "as_is": 0.51875,
+    "entries": 0.8125,
+    "out": 0.51875,
+    "alone": 0.75,
+    "field": 0.15,
+    "entries+alone": 1.0,
+    "entries+field": 0.21875
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "second",
+   "part": "thin",
+   "topology": 904,
+   "got": {
+    "as_is": 0.71875,
+    "entries": 0.55,
+    "out": 0.71875,
+    "alone": 0.71875,
+    "field": 0.68125,
+    "entries+alone": 0.55,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 904,
+   "got": {
+    "as_is": 0.6125,
+    "entries": 0.59375,
+    "out": 0.6125,
+    "alone": 0.63125,
+    "field": 0.8,
+    "entries+alone": 0.5875,
+    "entries+field": 0.8375
+   }
+  },
+  {
+   "seed": 356,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 904,
+   "got": {
+    "as_is": 0.6625,
+    "entries": 0.7125,
+    "out": 0.6625,
+    "alone": 0.7625,
+    "field": 0.7125,
+    "entries+alone": 0.875,
+    "entries+field": 0.68125
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "proven",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.925,
+    "entries": 0.7875,
+    "out": 0.925,
+    "alone": 0.91875,
+    "field": 0.61875,
+    "entries+alone": 0.7875,
+    "entries+field": 0.38125
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "proven",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.50625,
+    "entries": 0.675,
+    "out": 0.50625,
+    "alone": 0.53125,
+    "field": 0.56875,
+    "entries+alone": 0.7875,
+    "entries+field": 0.46875
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.7375,
+    "entries": 0.80625,
+    "out": 0.7375,
+    "alone": 0.74375,
+    "field": 0.6875,
+    "entries+alone": 0.80625,
+    "entries+field": 0.85
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.15625,
+    "entries": 0.1125,
+    "out": 0.15625,
+    "alone": 0.1875,
+    "field": 0.325,
+    "entries+alone": 0.23125,
+    "entries+field": 0.2875
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.55,
+    "out": 0.69375,
+    "alone": 0.73125,
+    "field": 0.5375,
+    "entries+alone": 0.775,
+    "entries+field": 0.48125
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "second",
+   "part": "few",
+   "topology": 905,
+   "got": {
+    "as_is": 0.6125,
+    "entries": 0.65625,
+    "out": 0.6125,
+    "alone": 0.6625,
+    "field": 0.4625,
+    "entries+alone": 0.6875,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "second",
+   "part": "add",
+   "topology": 905,
+   "got": {
+    "as_is": 0.56875,
+    "entries": 0.64375,
+    "out": 0.56875,
+    "alone": 0.5875,
+    "field": 0.69375,
+    "entries+alone": 0.7,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "second",
+   "part": "thin",
+   "topology": 905,
+   "got": {
+    "as_is": 0.86875,
+    "entries": 0.91875,
+    "out": 0.86875,
+    "alone": 0.86875,
+    "field": 0.80625,
+    "entries+alone": 0.8375,
+    "entries+field": 0.83125
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 905,
+   "got": {
+    "as_is": 0.7375,
+    "entries": 0.56875,
+    "out": 0.7375,
+    "alone": 0.7375,
+    "field": 0.53125,
+    "entries+alone": 0.65,
+    "entries+field": 0.60625
+   }
+  },
+  {
+   "seed": 357,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 905,
+   "got": {
+    "as_is": 0.85625,
+    "entries": 0.8875,
+    "out": 0.85625,
+    "alone": 0.84375,
+    "field": 0.71875,
+    "entries+alone": 0.93125,
+    "entries+field": 0.59375
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "proven",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.81875,
+    "entries": 0.66875,
+    "out": 0.81875,
+    "alone": 0.8375,
+    "field": 0.7625,
+    "entries+alone": 0.66875,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "proven",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.625,
+    "entries": 0.68125,
+    "out": 0.625,
+    "alone": 0.64375,
+    "field": 0.725,
+    "entries+alone": 0.7625,
+    "entries+field": 0.5625
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.8125,
+    "entries": 0.6,
+    "out": 0.8125,
+    "alone": 0.8125,
+    "field": 0.8125,
+    "entries+alone": 0.6125,
+    "entries+field": 0.71875
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.775,
+    "entries": 0.66875,
+    "out": 0.775,
+    "alone": 0.8375,
+    "field": 0.8375,
+    "entries+alone": 0.75625,
+    "entries+field": 0.75625
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.58125,
+    "entries": 0.625,
+    "out": 0.58125,
+    "alone": 0.6125,
+    "field": 0.8,
+    "entries+alone": 0.64375,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "second",
+   "part": "few",
+   "topology": 906,
+   "got": {
+    "as_is": 0.85625,
+    "entries": 0.68125,
+    "out": 0.85625,
+    "alone": 0.9125,
+    "field": 0.86875,
+    "entries+alone": 0.6875,
+    "entries+field": 0.61875
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "second",
+   "part": "add",
+   "topology": 906,
+   "got": {
+    "as_is": 0.6375,
+    "entries": 0.60625,
+    "out": 0.6375,
+    "alone": 0.65,
+    "field": 0.9375,
+    "entries+alone": 0.6375,
+    "entries+field": 0.80625
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "second",
+   "part": "thin",
+   "topology": 906,
+   "got": {
+    "as_is": 0.73125,
+    "entries": 0.60625,
+    "out": 0.73125,
+    "alone": 0.74375,
+    "field": 0.8625,
+    "entries+alone": 0.65625,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 906,
+   "got": {
+    "as_is": 0.38125,
+    "entries": 0.6,
+    "out": 0.38125,
+    "alone": 0.8375,
+    "field": 0.64375,
+    "entries+alone": 0.5625,
+    "entries+field": 0.1375
+   }
+  },
+  {
+   "seed": 358,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 906,
+   "got": {
+    "as_is": 0.575,
+    "entries": 0.59375,
+    "out": 0.575,
+    "alone": 0.64375,
+    "field": 0.89375,
+    "entries+alone": 0.6125,
+    "entries+field": 0.7625
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "proven",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.675,
+    "entries": 0.90625,
+    "out": 0.675,
+    "alone": 0.6875,
+    "field": 0.575,
+    "entries+alone": 0.90625,
+    "entries+field": 0.60625
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "proven",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.725,
+    "entries": 0.55,
+    "out": 0.725,
+    "alone": 0.725,
+    "field": 0.5,
+    "entries+alone": 0.66875,
+    "entries+field": 0.35625
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.675,
+    "entries": 0.7,
+    "out": 0.675,
+    "alone": 0.675,
+    "field": 0.7625,
+    "entries+alone": 0.7,
+    "entries+field": 0.48125
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.48125,
+    "entries": 0.64375,
+    "out": 0.48125,
+    "alone": 0.5875,
+    "field": 0.88125,
+    "entries+alone": 0.66875,
+    "entries+field": 0.7375
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.45,
+    "entries": 0.5,
+    "out": 0.45,
+    "alone": 0.775,
+    "field": 0.58125,
+    "entries+alone": 0.69375,
+    "entries+field": 0.275
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "second",
+   "part": "few",
+   "topology": 907,
+   "got": {
+    "as_is": 0.4875,
+    "entries": 0.80625,
+    "out": 0.4875,
+    "alone": 0.56875,
+    "field": 0.71875,
+    "entries+alone": 0.8125,
+    "entries+field": 0.55625
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "second",
+   "part": "add",
+   "topology": 907,
+   "got": {
+    "as_is": 0.65625,
+    "entries": 0.60625,
+    "out": 0.65625,
+    "alone": 0.6125,
+    "field": 0.79375,
+    "entries+alone": 0.6875,
+    "entries+field": 0.71875
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "second",
+   "part": "thin",
+   "topology": 907,
+   "got": {
+    "as_is": 0.875,
+    "entries": 0.775,
+    "out": 0.875,
+    "alone": 0.875,
+    "field": 0.55625,
+    "entries+alone": 0.78125,
+    "entries+field": 0.33125
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 907,
+   "got": {
+    "as_is": 0.46875,
+    "entries": 0.60625,
+    "out": 0.46875,
+    "alone": 0.53125,
+    "field": 0.6375,
+    "entries+alone": 0.61875,
+    "entries+field": 0.59375
+   }
+  },
+  {
+   "seed": 359,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 907,
+   "got": {
+    "as_is": 0.7875,
+    "entries": 0.70625,
+    "out": 0.7875,
+    "alone": 0.84375,
+    "field": 0.8125,
+    "entries+alone": 0.84375,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "proven",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.6125,
+    "entries": 0.63125,
+    "out": 0.6125,
+    "alone": 0.60625,
+    "field": 0.625,
+    "entries+alone": 0.65,
+    "entries+field": 0.6
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "proven",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.9,
+    "entries": 0.78125,
+    "out": 0.9,
+    "alone": 0.9,
+    "field": 0.68125,
+    "entries+alone": 0.84375,
+    "entries+field": 0.65625
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.5625,
+    "entries": 0.55625,
+    "out": 0.5625,
+    "alone": 0.5875,
+    "field": 0.58125,
+    "entries+alone": 0.5875,
+    "entries+field": 0.68125
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.84375,
+    "entries": 0.7625,
+    "out": 0.84375,
+    "alone": 0.84375,
+    "field": 0.56875,
+    "entries+alone": 0.8,
+    "entries+field": 0.58125
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.5375,
+    "entries": 0.525,
+    "out": 0.5375,
+    "alone": 0.5375,
+    "field": 0.4625,
+    "entries+alone": 0.525,
+    "entries+field": 0.46875
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "second",
+   "part": "few",
+   "topology": 900,
+   "got": {
+    "as_is": 0.7625,
+    "entries": 0.8125,
+    "out": 0.7625,
+    "alone": 0.71875,
+    "field": 0.5875,
+    "entries+alone": 0.8125,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "second",
+   "part": "add",
+   "topology": 900,
+   "got": {
+    "as_is": 0.8625,
+    "entries": 0.8625,
+    "out": 0.8625,
+    "alone": 0.8125,
+    "field": 0.5875,
+    "entries+alone": 0.9875,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "second",
+   "part": "thin",
+   "topology": 900,
+   "got": {
+    "as_is": 0.70625,
+    "entries": 0.64375,
+    "out": 0.70625,
+    "alone": 0.7625,
+    "field": 0.50625,
+    "entries+alone": 0.68125,
+    "entries+field": 0.5125
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 900,
+   "got": {
+    "as_is": 0.675,
+    "entries": 0.6125,
+    "out": 0.675,
+    "alone": 0.7875,
+    "field": 0.625,
+    "entries+alone": 0.79375,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 360,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 900,
+   "got": {
+    "as_is": 0.66875,
+    "entries": 0.725,
+    "out": 0.66875,
+    "alone": 0.73125,
+    "field": 0.3625,
+    "entries+alone": 0.825,
+    "entries+field": 0.33125
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "proven",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.875,
+    "entries": 0.825,
+    "out": 0.875,
+    "alone": 0.875,
+    "field": 0.8,
+    "entries+alone": 0.825,
+    "entries+field": 0.80625
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "proven",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.75625,
+    "entries": 0.675,
+    "out": 0.75625,
+    "alone": 0.79375,
+    "field": 0.60625,
+    "entries+alone": 0.73125,
+    "entries+field": 0.51875
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.89375,
+    "entries": 0.8125,
+    "out": 0.89375,
+    "alone": 0.98125,
+    "field": 0.5125,
+    "entries+alone": 0.99375,
+    "entries+field": 0.50625
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.6375,
+    "entries": 0.4875,
+    "out": 0.6375,
+    "alone": 0.59375,
+    "field": 0.81875,
+    "entries+alone": 0.3875,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.925,
+    "entries": 0.6875,
+    "out": 0.925,
+    "alone": 0.925,
+    "field": 0.75625,
+    "entries+alone": 0.74375,
+    "entries+field": 0.7
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "second",
+   "part": "few",
+   "topology": 901,
+   "got": {
+    "as_is": 0.7125,
+    "entries": 0.75625,
+    "out": 0.7125,
+    "alone": 0.7125,
+    "field": 0.725,
+    "entries+alone": 0.75625,
+    "entries+field": 0.70625
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "second",
+   "part": "add",
+   "topology": 901,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.73125,
+    "out": 0.69375,
+    "alone": 0.75625,
+    "field": 0.74375,
+    "entries+alone": 0.8,
+    "entries+field": 0.7375
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "second",
+   "part": "thin",
+   "topology": 901,
+   "got": {
+    "as_is": 0.775,
+    "entries": 0.75,
+    "out": 0.775,
+    "alone": 0.775,
+    "field": 0.7375,
+    "entries+alone": 0.75625,
+    "entries+field": 0.7
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 901,
+   "got": {
+    "as_is": 0.8125,
+    "entries": 0.6875,
+    "out": 0.8125,
+    "alone": 0.80625,
+    "field": 0.74375,
+    "entries+alone": 0.69375,
+    "entries+field": 0.76875
+   }
+  },
+  {
+   "seed": 361,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 901,
+   "got": {
+    "as_is": 0.8125,
+    "entries": 0.6125,
+    "out": 0.8125,
+    "alone": 0.8375,
+    "field": 0.81875,
+    "entries+alone": 0.69375,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "proven",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.8375,
+    "entries": 0.79375,
+    "out": 0.8375,
+    "alone": 0.85,
+    "field": 0.6125,
+    "entries+alone": 0.8,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "proven",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.58125,
+    "entries": 0.61875,
+    "out": 0.58125,
+    "alone": 0.7125,
+    "field": 0.79375,
+    "entries+alone": 0.75625,
+    "entries+field": 0.83125
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.68125,
+    "entries": 0.8375,
+    "out": 0.68125,
+    "alone": 0.68125,
+    "field": 0.65,
+    "entries+alone": 0.88125,
+    "entries+field": 0.73125
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.76875,
+    "entries": 0.63125,
+    "out": 0.76875,
+    "alone": 0.76875,
+    "field": 0.9375,
+    "entries+alone": 0.63125,
+    "entries+field": 0.9375
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.58125,
+    "entries": 0.61875,
+    "out": 0.58125,
+    "alone": 0.65,
+    "field": 0.6,
+    "entries+alone": 0.675,
+    "entries+field": 0.65
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "second",
+   "part": "few",
+   "topology": 902,
+   "got": {
+    "as_is": 0.75,
+    "entries": 0.73125,
+    "out": 0.75,
+    "alone": 0.7375,
+    "field": 0.76875,
+    "entries+alone": 0.73125,
+    "entries+field": 0.8875
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "second",
+   "part": "add",
+   "topology": 902,
+   "got": {
+    "as_is": 0.59375,
+    "entries": 0.64375,
+    "out": 0.59375,
+    "alone": 0.65625,
+    "field": 0.66875,
+    "entries+alone": 0.7,
+    "entries+field": 0.79375
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "second",
+   "part": "thin",
+   "topology": 902,
+   "got": {
+    "as_is": 0.73125,
+    "entries": 0.61875,
+    "out": 0.73125,
+    "alone": 0.73125,
+    "field": 0.66875,
+    "entries+alone": 0.6625,
+    "entries+field": 0.63125
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 902,
+   "got": {
+    "as_is": 0.6,
+    "entries": 0.31875,
+    "out": 0.6,
+    "alone": 0.6,
+    "field": 0.94375,
+    "entries+alone": 0.38125,
+    "entries+field": 0.71875
+   }
+  },
+  {
+   "seed": 362,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 902,
+   "got": {
+    "as_is": 0.6,
+    "entries": 0.56875,
+    "out": 0.6,
+    "alone": 0.69375,
+    "field": 0.75625,
+    "entries+alone": 0.69375,
+    "entries+field": 0.64375
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "proven",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.79375,
+    "entries": 0.69375,
+    "out": 0.79375,
+    "alone": 0.8,
+    "field": 0.76875,
+    "entries+alone": 0.69375,
+    "entries+field": 0.7125
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "proven",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.81875,
+    "entries": 0.53125,
+    "out": 0.81875,
+    "alone": 0.90625,
+    "field": 0.81875,
+    "entries+alone": 0.78125,
+    "entries+field": 0.6375
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "proven",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.75625,
+    "entries": 0.69375,
+    "out": 0.75625,
+    "alone": 0.875,
+    "field": 0.88125,
+    "entries+alone": 0.6625,
+    "entries+field": 0.88125
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "proven",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.825,
+    "entries": 0.65625,
+    "out": 0.825,
+    "alone": 0.79375,
+    "field": 0.79375,
+    "entries+alone": 0.75625,
+    "entries+field": 0.6875
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "proven",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.93125,
+    "entries": 0.7375,
+    "out": 0.93125,
+    "alone": 0.9625,
+    "field": 0.83125,
+    "entries+alone": 0.73125,
+    "entries+field": 0.83125
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "second",
+   "part": "few",
+   "topology": 903,
+   "got": {
+    "as_is": 0.69375,
+    "entries": 0.55625,
+    "out": 0.69375,
+    "alone": 0.70625,
+    "field": 0.66875,
+    "entries+alone": 0.675,
+    "entries+field": 0.53125
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "second",
+   "part": "add",
+   "topology": 903,
+   "got": {
+    "as_is": 0.74375,
+    "entries": 0.5375,
+    "out": 0.74375,
+    "alone": 0.8125,
+    "field": 0.6,
+    "entries+alone": 0.75625,
+    "entries+field": 0.6125
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "second",
+   "part": "thin",
+   "topology": 903,
+   "got": {
+    "as_is": 0.8625,
+    "entries": 0.6875,
+    "out": 0.8625,
+    "alone": 0.875,
+    "field": 0.76875,
+    "entries+alone": 0.79375,
+    "entries+field": 0.8
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "second",
+   "part": "crowd",
+   "topology": 903,
+   "got": {
+    "as_is": 0.81875,
+    "entries": 0.4625,
+    "out": 0.81875,
+    "alone": 0.875,
+    "field": 0.95,
+    "entries+alone": 0.775,
+    "entries+field": 0.625
+   }
+  },
+  {
+   "seed": 363,
+   "arm": "second",
+   "part": "fifth",
+   "topology": 903,
+   "got": {
+    "as_is": 0.60625,
+    "entries": 0.625,
+    "out": 0.60625,
+    "alone": 0.65,
+    "field": 0.88125,
+    "entries+alone": 0.66875,
+    "entries+field": 0.91875
+   }
+  }
+ ]
+}
