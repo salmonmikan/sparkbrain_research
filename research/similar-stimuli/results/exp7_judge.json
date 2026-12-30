@@ -1,0 +1,32 @@
+{
+ "both_blocks": {
+  "F1_add_below_few": true,
+  "G1_rarer_lowers": true,
+  "M1_others_lower": true,
+  "K1_filled_below_empty": true,
+  "K2_one_kind_like_eight": false
+ },
+ "yes": {
+  "falls_again": true,
+  "rarer": true,
+  "others": true,
+  "not_empty_time": true,
+  "not_kinds": false
+ },
+ "blocks": {
+  "a": {
+   "F1_add_below_few": true,
+   "G1_rarer_lowers": true,
+   "M1_others_lower": true,
+   "K1_filled_below_empty": true,
+   "K2_one_kind_like_eight": false
+  },
+  "b": {
+   "F1_add_below_few": true,
+   "G1_rarer_lowers": true,
+   "M1_others_lower": true,
+   "K1_filled_below_empty": true,
+   "K2_one_kind_like_eight": false
+  }
+ }
+}
