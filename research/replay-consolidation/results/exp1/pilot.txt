@@ -1,0 +1,163 @@
+# 本番の前の試し。配線 320-329（使用済み）、seed 5300-5303。使えたのは 7 通り（321, 323, 327 は使えない）
+# keep.py --topology W --seeds 5300 5304 を over_wirings でまとめたもの
+
+wirings 7
+assemblies 12.1429
+relay_start [0.4786, 0.1208, 0.8364]
+relay_back_start [0.0063, -0.0072, 0.0197]
+rest_start [0.0411, 0.0081, 0.074]
+rest_back_start [0.0009, -0.0021, 0.0039]
+free_start [44.2679, 13.3046, 75.2311]
+free_back_start [0.8393, -0.2543, 1.9328]
+rate_start 5.2659
+onward_w_start 15.399
+back_w_start 0.7276
+inside_w_start 105.6396
+all_w_start 649.9624
+shuffled_0 [0.1152, -0.0296, 0.26]
+shuffled_top_0 [0.2232, -0.0659, 0.5123]
+relay_replay_600 [0.483, 0.1161, 0.8499]
+relay_back_replay_600 [0.0063, -0.0038, 0.0163]
+rest_replay_600 [0.0482, 0.0089, 0.0875]
+rest_back_replay_600 [0.0009, -0.0021, 0.0039]
+free_replay_600 [47.9643, 15.0387, 80.8899]
+free_back_replay_600 [0.9107, -0.3565, 2.178]
+rate_replay_600 5.0653
+onward_w_replay_600 15.5447
+back_w_replay_600 0.9089
+inside_w_replay_600 100.1609
+all_w_replay_600 619.6039
+relay_silent_600 [0.2696, -0.0563, 0.5956]
+relay_back_silent_600 [0.0027, -0.0015, 0.0069]
+rest_silent_600 [0.0277, -0.0073, 0.0627]
+rest_back_silent_600 [0.0, 0.0, 0.0]
+free_silent_600 [30.875, -6.7075, 68.4575]
+free_back_silent_600 [1.4821, -0.2875, 3.2517]
+rate_silent_600 4.1003
+onward_w_silent_600 7.9407
+back_w_silent_600 0.2713
+inside_w_silent_600 60.5476
+all_w_silent_600 312.7337
+relay_jumbled_600 [0.3366, 0.0173, 0.6559]
+relay_back_jumbled_600 [0.0036, -0.0052, 0.0124]
+rest_jumbled_600 [0.0286, 0.0107, 0.0464]
+rest_back_jumbled_600 [0.0, 0.0, 0.0]
+free_jumbled_600 [21.3393, 6.2179, 36.4607]
+free_back_jumbled_600 [0.4107, -0.808, 1.6295]
+rate_jumbled_600 4.9133
+onward_w_jumbled_600 6.8369
+back_w_jumbled_600 0.4237
+inside_w_jumbled_600 141.0043
+all_w_jumbled_600 609.1124
+relay_broken_600 [0.4, 0.0947, 0.7053]
+relay_back_broken_600 [0.0089, -0.011, 0.0289]
+rest_broken_600 [0.0312, 0.008, 0.0545]
+rest_back_broken_600 [0.0, 0.0, 0.0]
+free_broken_600 [28.8393, 8.3826, 49.296]
+free_back_broken_600 [0.7321, -0.2959, 1.7602]
+rate_broken_600 5.017
+onward_w_broken_600 9.1443
+back_w_broken_600 0.7507
+inside_w_broken_600 122.1749
+all_w_broken_600 618.4733
+relay_moved_600 [0.4795, 0.1241, 0.8348]
+relay_back_moved_600 [0.0054, -0.0041, 0.0148]
+rest_moved_600 [0.0438, 0.0134, 0.0742]
+rest_back_moved_600 [0.0, 0.0, 0.0]
+free_moved_600 [47.0893, 15.1409, 79.0377]
+free_back_moved_600 [0.9643, -0.4753, 2.4038]
+rate_moved_600 5.0514
+onward_w_moved_600 15.3947
+back_w_moved_600 0.9297
+inside_w_moved_600 100.4943
+all_w_moved_600 619.8694
+shuffled_600 [0.0821, -0.0263, 0.1906]
+shuffled_top_600 [0.1643, -0.0527, 0.3813]
+relay_replay_1200 [0.4688, 0.1048, 0.8327]
+relay_back_replay_1200 [0.0098, -0.0069, 0.0265]
+rest_replay_1200 [0.0411, 0.0055, 0.0767]
+rest_back_replay_1200 [0.0009, -0.0021, 0.0039]
+free_replay_1200 [49.9821, 14.9856, 84.9787]
+free_back_replay_1200 [0.9643, -0.5193, 2.4479]
+rate_replay_1200 5.0469
+onward_w_replay_1200 15.4496
+back_w_replay_1200 0.8944
+inside_w_replay_1200 99.5614
+all_w_replay_1200 617.5901
+relay_silent_1200 [0.0866, -0.0699, 0.2431]
+relay_back_silent_1200 [0.0, 0.0, 0.0]
+rest_silent_1200 [0.0107, -0.0106, 0.0321]
+rest_back_silent_1200 [0.0, 0.0, 0.0]
+free_silent_1200 [12.25, -9.5351, 34.0351]
+free_back_silent_1200 [0.0893, -0.0585, 0.237]
+rate_silent_1200 2.9911
+onward_w_silent_1200 4.3719
+back_w_silent_1200 0.1189
+inside_w_silent_1200 37.066
+all_w_silent_1200 171.4111
+relay_jumbled_1200 [0.2304, 0.0051, 0.4556]
+relay_back_jumbled_1200 [0.0009, -0.0021, 0.0039]
+rest_jumbled_1200 [0.0223, 0.0063, 0.0384]
+rest_back_jumbled_1200 [0.0, 0.0, 0.0]
+free_jumbled_1200 [13.4107, 3.5342, 23.2872]
+free_back_jumbled_1200 [0.4107, -0.8047, 1.6261]
+rate_jumbled_1200 4.8426
+onward_w_jumbled_1200 5.7171
+back_w_jumbled_1200 0.4026
+inside_w_jumbled_1200 145.3334
+all_w_jumbled_1200 605.7727
+relay_broken_1200 [0.3473, 0.074, 0.6207]
+relay_back_broken_1200 [0.0063, -0.0047, 0.0173]
+rest_broken_1200 [0.0277, 0.0012, 0.0542]
+rest_back_broken_1200 [0.0018, -0.002, 0.0056]
+free_broken_1200 [23.4643, 6.3945, 40.5341]
+free_back_broken_1200 [0.6964, -0.3526, 1.7455]
+rate_broken_1200 4.9764
+onward_w_broken_1200 8.2269
+back_w_broken_1200 0.7389
+inside_w_broken_1200 124.024
+all_w_broken_1200 616.2524
+relay_moved_1200 [0.4732, 0.1088, 0.8376]
+relay_back_moved_1200 [0.0054, -0.0029, 0.0137]
+rest_moved_1200 [0.0402, 0.0149, 0.0655]
+rest_back_moved_1200 [0.0009, -0.0021, 0.0039]
+free_moved_1200 [47.3393, 14.412, 80.2666]
+free_back_moved_1200 [0.9464, -0.3952, 2.2881]
+rate_moved_1200 5.0474
+onward_w_moved_1200 15.2396
+back_w_moved_1200 0.9193
+inside_w_moved_1200 99.99
+all_w_moved_1200 618.0559
+shuffled_1200 [0.0848, -0.0189, 0.1885]
+shuffled_top_1200 [0.1696, -0.0377, 0.377]
+kept [0.3821, 0.0612, 0.7031]
+kept_free [37.7321, 3.2991, 72.1652]
+order [0.2384, 0.072, 0.4049]
+order_free [36.5714, 10.0963, 63.0466]
+runs [0.1259, 0.0075, 0.2443]
+runs_free [23.875, 0.7897, 46.9603]
+replay_minus_start [-0.0098, -0.0595, 0.0399]
+back_minus_start [0.0036, -0.0053, 0.0124]
+shuffled_minus_start [-0.0304, -0.0857, 0.025]
+runs_per_minute 49.4486
+runs_time 0.0726
+runs_spikes 0.4028
+up_kept 7
+down_kept 0
+sign_p_kept 0.0156
+up_order 7
+down_order 0
+sign_p_order 0.0156
+up_runs 6
+down_runs 1
+sign_p_runs 0.125
+verdict {'kept': True, 'order': True, 'runs': True, 'others_stay': True, 'others_rise': False, 'answer': 'yes'}
+
+# 配線ごと
+320 relay_start=0.225 relay_replay_1200=0.2375 relay_silent_1200=0.0 relay_jumbled_1200=0.1063 relay_broken_1200=0.2062 relay_moved_1200=0.225 kept=0.2375 order=0.1313 runs=0.0188
+322 relay_start=0.2938 relay_replay_1200=0.225 relay_silent_1200=0.0 relay_jumbled_1200=0.1 relay_broken_1200=0.175 relay_moved_1200=0.25 kept=0.225 order=0.125 runs=0.075
+324 relay_start=0.625 relay_replay_1200=0.6625 relay_silent_1200=0.0063 relay_jumbled_1200=0.4188 relay_broken_1200=0.45 relay_moved_1200=0.6687 kept=0.6562 order=0.2438 runs=0.2188
+325 relay_start=0.1 relay_replay_1200=0.0938 relay_silent_1200=0.0063 relay_jumbled_1200=0.0 relay_broken_1200=0.1063 relay_moved_1200=0.1 kept=0.0875 order=0.0938 runs=-0.0063
+326 relay_start=0.8562 relay_replay_1200=0.8 relay_silent_1200=0.0562 relay_jumbled_1200=0.3312 relay_broken_1200=0.6625 relay_moved_1200=0.825 kept=0.7438 order=0.4688 runs=0.1625
+328 relay_start=0.7812 relay_replay_1200=0.8062 relay_silent_1200=0.2687 relay_jumbled_1200=0.4812 relay_broken_1200=0.5938 relay_moved_1200=0.7937 kept=0.5375 order=0.325 runs=0.2
+329 relay_start=0.4688 relay_replay_1200=0.4563 relay_silent_1200=0.2687 relay_jumbled_1200=0.175 relay_broken_1200=0.2375 relay_moved_1200=0.45 kept=0.1875 order=0.2812 runs=0.2125
