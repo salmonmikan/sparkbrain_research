@@ -58,6 +58,10 @@ class Plan:
     scenes: int = 2
     drawn: int = 2  # that many are drawn, the first ``scenes`` of them are used
     alike: bool = False  # scene.py: scenes that agree on some cues
+    odd: float = 0.0  # this share of the cues is followed by the rest it has in another scene
+    turns: int = 0  # from this visit, one to scene 0, on it has the other rest of every cue
+    after: tuple[int, ...] = ()  # read again after so many visits to scene 0 from ``turns`` on
+    gone: int = 0  # scene 0 stays away for so many visits before ``turns``
 
 
 PLANS = {
@@ -79,9 +83,16 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
     for away, start in enumerate(range(plan.learn, plan.visits, AWAY) if plan.learn else ()):
         others = [s for s in range(plan.scenes) if s != away]
         where[start : start + AWAY] = rng.choice(others, len(where[start : start + AWAY]))
+    if plan.turns:
+        where[plan.turns] = 0
+        gone = np.random.default_rng([seed, 34]).integers(1, plan.scenes, plan.gone)
+        where[plan.turns - plan.gone : plan.turns] = gone
+    again = plan.turns + np.flatnonzero(where[plan.turns :] == 0) if plan.after else np.zeros(0)
+    reads = {*plan.tests, *(int(again[n]) for n in plan.after)}  # before the visit after the n-th
     told = rng.integers(0, 2, plan.visits) if arm.blind else where
     order = [[rng.permutation(3).tolist() for _ in range(plan.rounds)] for _ in where]
     wait = rng.integers(900, 1500, (plan.visits, 1 + 3 * plan.rounds))
+    odd = np.random.default_rng([seed, 33]).random((plan.visits, 3 * plan.rounds)) < plan.odd
     total = 3000 + int(wait.sum()) + plan.visits * (3 * TAP + 3 * plan.rounds * (NEAR + GAP + 2))
     life = kind(seed, arm.way, total, topology)
     cues = [p[0] for p in pairs[:3]]
@@ -117,7 +128,7 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
     normal = (NEAR,) if arm.near else plan.gaps
     life.run(3000)
     for v, s in enumerate(where.tolist()):
-        if v in plan.tests:
+        if v in reads:
             test(v, normal)
         if not arm.near:
             for tap in range(arm.taps):
@@ -134,9 +145,15 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                     life.run(NEAR - 2)
                 stood.append(int(life.stands == unit_of(told[v])))
                 cue, rest = pairs[i + 3 * rule]
-                life.touch(cue, f"{'XYZW'[rule]}{i}:cue")
+                now = rule
+                # an exception, or changed: the next scene that has another rest for this cue
+                if odd[v, k] or 0 < plan.turns <= v and s == 0:
+                    now = next(o for o in (*range(rule + 1, plan.scenes), *range(rule))
+                               if pairs[i + 3 * o][1] != rest)  # fmt: skip
+                    rest = pairs[i + 3 * now][1]
+                life.touch(cue, f"{'XYZW'[now]}{i}:cue")
                 life.run(GAP - 2)
-                life.touch(rest, f"{'XYZW'[rule]}{i}")
+                life.touch(rest, f"{'XYZW'[now]}{i}")
                 if len(getattr(life, "doubts", ())) > len(picked):
                     picked.append(int(life.stands == unit_of(told[v])))
                 k += 1

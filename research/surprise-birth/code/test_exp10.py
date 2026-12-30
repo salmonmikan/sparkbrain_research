@@ -63,3 +63,8 @@ def test_count_by_hand() -> None:
     assert s["ago20"]["both_turn"][0] == 0.75 and s["ago40"]["both_turn"][0] == 0.5
     assert s["ago"]["both_turn"][0] == 0.625
     assert [s[f"sparks_{k}"]["both_turn"][0] for k in exp10.KINDS] == [1, 1, 1]
+
+
+def test_a_last_turn_cut_short() -> None:
+    assert len(exp10.through(5, Stay(), 2, 41, 3)[1]) == 2
+    assert len(exp10.through(5, Stay(), 2, 41, 4)[1]) == 2

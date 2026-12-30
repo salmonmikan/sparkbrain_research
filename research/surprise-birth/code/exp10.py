@@ -70,7 +70,8 @@ def through(
     epochs = minutes * 60_000 // EPOCH_MS
     sets, new = [[pair(rng) for _ in range(3)]], [pair(rng) for _ in range(epochs)]
     more = np.random.default_rng([seed, 10])
-    sets += [[pair(more) for _ in range(3)] for _ in range(minutes // turn - 1 if turn else 0)]
+    turns = -(-minutes // turn) if turn else 1  # a last one cut short counts too
+    sets += [[pair(more) for _ in range(3)] for _ in range(turns - 1)]
     birth, reuse = ARMS["reuse"]
     life = Spaced(seed, birth, reuse, RULES["slow"], 3000 + epochs * EPOCH_MS, topology, stay)
     life.run(3000)
