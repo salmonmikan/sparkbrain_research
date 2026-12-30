@@ -1322,3 +1322,69 @@ value = -0.0787
 tolerance = 0.04
 command = "python research/spark-differentiation/code/exp14.py --out {out}"
 result = "research/spark-differentiation/results/exp14/result.json"
+
+[[claim]]
+id = "C121"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が時定数 3 分で薄れる場では、12 分のときに生まれた 3 つめの世代も場に使われる（黙らせると答えが約 2.1% 減る）"
+metric = "whole_third_fade"
+value = 0.0212
+tolerance = 0.02
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C122"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が薄れる場では、薄れない場より、3 つめの世代が支える答えの割合が大きい（約 +5.2 ポイント。薄れない場の値が 0 より下なので、その分も入っている）"
+metric = "whole_third_fade_minus_keep"
+value = 0.0516
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C123"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が薄れる場では、3 つめの世代から出ていくつながりがより強く残る（生まれたとき = 1 で約 +0.55）"
+metric = "out_third_fade_minus_keep"
+value = 0.5451
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C124"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が薄れる場では、3 つめの世代は、自分の時期に多かった側の答えをもう片方より多く支える（約 +0.021。区間の下端は 0 に近い）"
+metric = "part3_third_fade"
+value = 0.0207
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C125"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が薄れる場では、最初の 2 分の経験の跡が、薄れない場より薄くなる（約 −0.11、約 25%）"
+metric = "trace1_fade_minus_keep"
+value = -0.1059
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
+
+[[claim]]
+id = "C126"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使われた回数が薄れる場では、1 つめの世代が最初の時期の側を受け持つ度合いが、薄れない場より小さい（約 −0.022。区間の上端は 0 に近い）"
+metric = "part1_elder_fade_minus_keep"
+value = -0.0223
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp15.py --out {out}"
+result = "research/spark-differentiation/results/exp15/result.json"
