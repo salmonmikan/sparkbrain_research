@@ -63,11 +63,14 @@ WATCHED = ("grow", "even", "early")  # asked on the way, too
 SLOT = 26  # ms a stimulus takes
 
 
-def layout(seed: int, plan: str) -> tuple[np.ndarray, dict[int, int], int]:
+def layout(
+    seed: int, plan: str, after: float | None = None
+) -> tuple[np.ndarray, dict[int, int], int]:
     """When each slot starts, which slots the pairs take, and the first slot of the last round.
     Each coming is a round: the three pairs, one after another."""
+    after = max(ASK) if after is None else after  # minutes to live on after the last coming
     rng = np.random.default_rng([seed, 20])
-    waits = rng.integers(900, 1500, int((SPAN + 2 + max(ASK) + 1) * MINUTE / 926))
+    waits = rng.integers(900, 1500, int((SPAN + 2 + after + 1) * MINUTE / 926))
     at = 3000 + np.concatenate([[0], np.cumsum(waits + SLOT)])
     last = int(np.searchsorted(at, 3000 + (SPAN + 2) * MINUTE))
     rounds = [rng.permutation(3).tolist() for _ in range(TIMES)]
