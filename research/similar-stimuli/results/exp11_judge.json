@@ -1,0 +1,53 @@
+{
+ "both_blocks": {
+  "S1_own_stays": true,
+  "S2_own_less": true,
+  "I1_twin_clean": true,
+  "I2_twin_sure": true,
+  "P1_often_fewer": true,
+  "P2_rare_behind": true,
+  "W1_shared_kept": true,
+  "F1_twin_less": true,
+  "F2_gap_more": true,
+  "F3_often_keeps": false,
+  "K1_rare_recall_less": false
+ },
+ "yes": {
+  "own_stays": true,
+  "own_suffers": true,
+  "twin_comes_along": true,
+  "narrowing_helps_the_often_one_more": true,
+  "shared_entries_stay_strong": true,
+  "making_way_helps": true,
+  "often_one_hardly_pays": false,
+  "rare_twins_pay": false
+ },
+ "blocks": {
+  "a": {
+   "S1_own_stays": true,
+   "S2_own_less": true,
+   "I1_twin_clean": true,
+   "I2_twin_sure": true,
+   "P1_often_fewer": true,
+   "P2_rare_behind": true,
+   "W1_shared_kept": true,
+   "F1_twin_less": true,
+   "F2_gap_more": true,
+   "F3_often_keeps": true,
+   "K1_rare_recall_less": false
+  },
+  "b": {
+   "S1_own_stays": true,
+   "S2_own_less": true,
+   "I1_twin_clean": true,
+   "I2_twin_sure": true,
+   "P1_often_fewer": true,
+   "P2_rare_behind": true,
+   "W1_shared_kept": true,
+   "F1_twin_less": true,
+   "F2_gap_more": true,
+   "F3_often_keeps": false,
+   "K1_rare_recall_less": false
+  }
+ }
+}

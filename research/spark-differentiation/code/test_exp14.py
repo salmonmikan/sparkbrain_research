@@ -46,6 +46,13 @@ def test_only_the_use_brings_the_links_back():
     assert m["whole_early"] == pytest.approx(0.1)
 
 
+def test_without_the_gap_nothing_is_brought_back():
+    out = dict.fromkeys(CELLS, 1.0) | {"use": 1.1, "all": 1.1}
+    m = numbers(made_up(out))[1]
+    assert m["out_use_minus_late_low"] > 0
+    assert not any(m[k] for k in m if k.startswith(("line_A_out", "line_B_out", "line_F_out")))
+
+
 def live(f: Field) -> None:
     for place in events(2, "L", 5, 1)[:20]:  # connections count as used only right after a poke
         f.poke(place)

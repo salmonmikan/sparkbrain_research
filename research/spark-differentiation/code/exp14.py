@@ -145,15 +145,16 @@ def measures(raw: Raw, idx: np.ndarray) -> dict[str, np.ndarray]:
 
 
 def lines(m: dict[str, float]) -> dict[str, bool]:
-    """The lines of the plan, fixed before the run."""
+    """The lines of the plan, fixed before the run. Without A, B and F say nothing: not met."""
     out: dict[str, bool] = {}
     for k in KINDS:
-        out[f"A_{k}_old_field_takes"] = m[f"{k}_early_minus_late_low"] > 0
+        gap = out[f"A_{k}_old_field_takes"] = m[f"{k}_early_minus_late_low"] > 0
         out[f"W_{k}_worn_takes"] = m[f"{k}_worn_minus_early_high"] < 0
         for cell in BACK:
             if cell != "late":
-                out[f"B_{k}_{cell}_brings_back"] = m[f"{k}_{cell}_minus_late_low"] > 0
-                out[f"F_{k}_{cell}_all_the_way"] = m[f"{k}_{cell}_minus_early_low"] > -NEAR[k]
+                out[f"B_{k}_{cell}_brings_back"] = gap and m[f"{k}_{cell}_minus_late_low"] > 0
+                near = m[f"{k}_{cell}_minus_early_low"] > -NEAR[k]
+                out[f"F_{k}_{cell}_all_the_way"] = gap and near
     return out
 
 

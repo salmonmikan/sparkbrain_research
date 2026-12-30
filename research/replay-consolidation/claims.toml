@@ -136,3 +136,47 @@ value = 0.4352
 tolerance = 0.1
 command = "python research/replay-consolidation/code/harden.py --out {out} --across research/replay-consolidation/results/exp2/main --rerun"
 result = "research/replay-consolidation/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "再生の発火を 0.01 倍で「使った」と数えながら 20 分生きた場は、静かにして 10 分後に、はじめの順が端まで通る割合が約 19 ポイント高い（99.2% 区間 [14, 25]。数えない場は 13%）"
+metric = "hold_c01"
+value = 0.1945
+tolerance = 0.06
+command = "python research/replay-consolidation/code/over.py --out {out} --across research/replay-consolidation/results/exp3/main --rerun"
+result = "research/replay-consolidation/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "0.01 倍で数えたとき、あとから教えた反対の順の入りにくさは決まらない（80 回教えて約 −5 ポイント、99.2% 区間 [−10, 1]）"
+metric = "cost_c01"
+value = -0.0463
+tolerance = 0.05
+command = "python research/replay-consolidation/code/over.py --out {out} --across research/replay-consolidation/results/exp3/main --rerun"
+result = "research/replay-consolidation/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "0.03 倍で数えると、あとから同じ場所に教えた反対の順が端まで通る割合が約 13 ポイント低い（99.2% 区間 [−21, −6]）"
+metric = "cost_c03"
+value = -0.1344
+tolerance = 0.07
+command = "python research/replay-consolidation/code/over.py --out {out} --across research/replay-consolidation/results/exp3/main --rerun"
+result = "research/replay-consolidation/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-31
+statement = "0.1 倍で数えると、あとから同じ場所に教えた反対の順が端まで通る割合が約 20 ポイント低い（99.2% 区間 [−28, −12]）"
+metric = "cost_c10"
+value = -0.1986
+tolerance = 0.08
+command = "python research/replay-consolidation/code/over.py --out {out} --across research/replay-consolidation/results/exp3/main --rerun"
+result = "research/replay-consolidation/results/exp3/main/across/result.json"
