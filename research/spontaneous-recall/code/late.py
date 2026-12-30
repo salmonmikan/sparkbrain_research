@@ -236,12 +236,11 @@ def main(here: Any = None) -> None:
     p.add_argument("--check", action="store_true", help="recompute summary.json from raw.npz")
     p.add_argument("--across", type=Path, help="combine every wiring under this directory")
     a = p.parse_args()
+    summed = getattr(here, "summarise", summarise)
     if a.check:
         old = json.loads((a.out / "summary.json").read_text())
         with np.load(a.out / "raw.npz") as z:
-            again = json.loads(
-                json.dumps(summarise(dict(z), old["topology"], here.MODES, here.ABOUT))
-            )
+            again = json.loads(json.dumps(summed(dict(z), old["topology"], here.MODES, here.ABOUT)))
         if again != old:
             raise SystemExit(f"{a.out}/summary.json does not match raw.npz")
         print("summary.json matches raw.npz")
@@ -266,7 +265,7 @@ def main(here: Any = None) -> None:
         gather = getattr(here, "collect", collect)
         raw = gather(seeds, a.topology, a.jobs, a.quiet, a.wait, here.life, here.ARMS)
         np.savez_compressed(a.out / "raw.npz", **raw)
-        summary = summarise(raw, a.topology, here.MODES, here.ABOUT)
+        summary = summed(raw, a.topology, here.MODES, here.ABOUT)
         config["topology"] = a.topology
         command += f" --topology {a.topology} --seeds {a.seeds[0]} {a.seeds[1]}"
         command += f" --quiet {a.quiet} --wait {a.wait}"

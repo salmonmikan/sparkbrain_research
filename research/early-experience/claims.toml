@@ -713,3 +713,47 @@ value = 1.3481
 tolerance = 0.2
 command = "python research/early-experience/code/familiar.py --out {out}"
 result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足した細胞の席が 12 個に決まっていても、いちばん古い細胞と入れ替えれば、席が埋まったあとに初めて来た経験を取り込む（教えたときの細胞何個分か）"
+metric = "late_held_noticed"
+value = 5.5757
+tolerance = 2.0
+command = "python research/early-experience/code/seats.py --out {out}"
+result = "research/early-experience/results/exp8/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使い回した席の場は、初めて使う席の場の 7 割より多く、新しい経験を取り込む（1 個ずつがよく取り込むのではなく、休みに生まれる数が違うためと見える）"
+metric = "late_over_fresh_noticed"
+value = 2.5589
+tolerance = 1.6
+command = "python research/early-experience/code/seats.py --out {out}"
+result = "research/early-experience/results/exp8/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席が埋まったあとの新しい経験は、気づいて入れ替えるほうが、一定の間隔で入れ替えるより多く取り込む（教えたときの細胞何個分か）"
+metric = "late_noticed_minus_regular"
+value = 3.8871
+tolerance = 1.3
+command = "python research/early-experience/code/seats.py --out {out}"
+result = "research/early-experience/results/exp8/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一度だけの珍しい経験は、いつもの経験が 3 回続いたあと、気づいて入れ替える場に約 1.2 個分残るが、決めておいた線（下端 > 1）には届かず、長く残るとは言えない"
+metric = "rare_noticed_minus_regular"
+value = 1.2238
+tolerance = 1.4
+command = "python research/early-experience/code/seats.py --out {out}"
+result = "research/early-experience/results/exp8/result.json"
