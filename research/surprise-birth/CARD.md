@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5", "claude-duet/surprise-birth-exp6", "claude-duet/surprise-birth-exp7", "claude-duet/surprise-birth-exp8", "claude-duet/surprise-birth-exp9", "claude-duet/surprise-birth-exp10"]
-prs = [245, 251, 252, 259, 262, 274, 278, 282, 288, 292, 303, 320]
+prs = [245, 251, 252, 259, 262, 274, 278, 282, 288, 292, 303, 320, 338]
 updated = 2026-12-31
 +++
 
