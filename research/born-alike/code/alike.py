@@ -20,9 +20,10 @@ GRID = np.arange(16, 128)  # the units whose answer is counted: the grid without
 
 
 @lru_cache(maxsize=4)
-def wiring(topology: int) -> Net:
+def wiring(topology: int, fixed_in: bool = False) -> Net:
     """The grid with 48 Sparks. Each sits at a place drawn by lot, listens to 12 of the 18 nearest
-    exciting units and reaches 6 of the 14 nearest others."""
+    exciting units and reaches 6 of the 14 nearest others. ``fixed_in``: the inputs keep the
+    strength they are born with."""
     w = net(topology)
     rng = np.random.default_rng([topology, 3])
     xy = np.array([(u % 16, u // 16) for u in range(128)], float)
@@ -34,13 +35,16 @@ def wiring(topology: int) -> Net:
         sources.append(tuple(map(int, s)))
         targets.append(tuple(map(int, t)))
     total = np.median([w.w[w.in_idx[w.in_ptr[u] : w.in_ptr[u + 1]]].sum() for u in GRID])
-    return net(topology, 3.0, Born(tuple(sources), tuple(targets), float(total / 12), 1.0))
+    return net(topology, 3.0, Born(tuple(sources), tuple(targets), float(total / 12), 1.0,
+                                   fixed_in=fixed_in))  # fmt: skip
 
 
 def live(w: Net, seed: int, world: str, rule: Rule, start: float,
-         given: np.ndarray | None = None) -> dict[str, Any]:  # fmt: skip
+         given: np.ndarray | None = None,
+         holds: np.ndarray | None = None) -> dict[str, Any]:  # fmt: skip
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
-    at birth. ``given``: sides to be put on them before each touch, instead of a rule."""
+    at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
+    of a rule."""
     if world not in WORLDS:
         raise ValueError(world)
     f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
@@ -50,18 +54,24 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
     side = np.ones(w.n)
     side[w.born] = start
     f.side(side)
-    count, peak, path = np.zeros(w.n), 0.0, []
+    count, peak, path, hold_path = np.zeros(w.n), 0.0, [], []
     for k in range(LIVE_MS // EVERY_MS):
         if given is not None:
             side[w.born] = given[k]
             f.side(side)
-        path.append(f.state().side[w.born])
+        now = f.state()
+        if holds is not None:
+            now.tau[w.born] = holds[k]
+            f.hold(now.tau)
+        path.append(now.side[w.born])
+        hold_path.append(now.tau[w.born])
         place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
         f.poke(place, step_ms=0.0 if fast else SLOW)
         count += f.run(EVERY_MS)
         peak = max(peak, float(f.trace[-50:].sum() / w.n / 5.0))
     rate = count / (LIVE_MS / 1000)
     return {"state": f.state(), "path": np.array(path), "peak": peak,
+            "hold_path": np.array(hold_path),
             "rate_grid": float(rate[:128].mean()),
             "rate_born": float(rate[128:].mean())}  # fmt: skip
 

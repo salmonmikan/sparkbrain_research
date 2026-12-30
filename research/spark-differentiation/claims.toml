@@ -981,3 +981,80 @@ value = -0.1843
 tolerance = 0.08
 command = "python research/spark-differentiation/code/exp10.py --out {out}"
 result = "research/spark-differentiation/results/exp10/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-30
+statement = "年上は最初の経験についていく。あとの経験と年齢をそろえて最初の経験だけを左右入れ替えると、年上が支える割合の左右差が約 0.07 ぶん動く（減る割合の左右差の動きの半分、もとの Spark の答え）"
+metric = "first_elder"
+value = 0.0695
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2026-12-30
+statement = "年下はあとの経験についていく。最初の経験と年齢をそろえてあとの経験だけを左右入れ替えると、年下が支える割合の左右差が約 0.10 ぶん動く（同じ測り方）"
+metric = "later_young"
+value = 0.0969
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2026-12-30
+statement = "最初の経験には、年下より年上のほうがついていく（差は約 0.10、同じ測り方）"
+metric = "first_elder_minus_young"
+value = 0.1038
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2026-12-30
+statement = "あとの経験には、年上より年下のほうがついていく（差は約 0.09、同じ測り方）"
+metric = "later_young_minus_elder"
+value = 0.0848
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2026-12-30
+statement = "最初の 2 分を刺激なしで過ごすと、あとの経験と反対の側での年上の優位（年上 − 年下）が約 0.15 小さくなる"
+metric = "other_side_elder_minus_young_lived_minus_quiet"
+value = 0.1469
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2026-12-30
+statement = "最初の 2 分が刺激なしなら、年上は同じだけ年をとっていても、あとの経験と反対の側を年下より多く支えることはない（差は 0.05 未満）"
+metric = "other_side_quiet_elder_minus_young"
+value = -0.0045
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2026-12-30
+statement = "最初の 2 分が刺激なしでも、あとに経験した側は年下のほうがわずかに多く支える（差は約 0.01）"
+metric = "later_side_quiet_young_minus_elder"
+value = 0.0104
+tolerance = 0.012
+command = "python research/spark-differentiation/code/exp11.py --out {out}"
+result = "research/spark-differentiation/results/exp11/result.json"
