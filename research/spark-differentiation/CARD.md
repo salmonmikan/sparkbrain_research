@@ -5,9 +5,9 @@ question = "同じ性質で始まった Spark が、経験だけで、残る・�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7", "claude-duet/spark-differentiation-exp8"]
-prs = [256, 264, 267, 271, 280, 283, 289, 293]
-updated = 2026-12-29
+branches = ["claude-duet/spark-differentiation-exp1", "claude-duet/spark-differentiation-exp2", "claude-duet/spark-differentiation-exp3", "claude-duet/spark-differentiation-exp4", "claude-duet/spark-differentiation-exp5", "claude-duet/spark-differentiation-exp6", "claude-duet/spark-differentiation-exp7", "claude-duet/spark-differentiation-exp8", "claude-duet/spark-differentiation-exp9"]
+prs = [256, 264, 267, 271, 280, 283, 289, 293, 299]
+updated = 2026-12-30
 +++
 
 # 経験で分かれる Spark
@@ -26,8 +26,9 @@ updated = 2026-12-29
 10. 年上を取り除いて場所を空けても、年下から出るつながりは育たず（C046）、場が使うのは少しだけ（C048、C051）。弱いままなのは、生まれたてのつながりが先に削られるため（C047）。そこを守ると、場は年下を使い、あとの経験のぶんを年下に頼る（C049、C050）。守りは原因を見るための操作で、規則としてすすめるものではない。
 11. 年上を残したまま年下のつながりだけを守ると、場は年下も少し使う（C055）。ただし受け持ちは分かれない。年上は最初の経験で頼られるが、年下があとの経験で頼られているとは言えず（C058、C059）、守っても差は広がらない（C060）。代わりに、もとの Spark の最初の経験の跡が 1 割ほど減る（C061、C062）。**実験8の新しい配線では、年下もあとの経験に少し寄った（C076）。「分かれない」はくり返さなかった。**
 12. 年上と年下の組どうしを抑え合わせると、双子の性質ははっきり離れ（C071、C072）、受け持ちの差も広がる（C066〜C069）。ただし、場が年下を使っているとは、決めておいた線では言えない（C065。わずかに届かない）ので、受け持ちが分かれたとは言わない。差が広がるのは、相手が双子でなくてもほぼ同じ（C070）。最初の経験の跡が減るとは言えない（C073）が、答えのかたよりは約 12% 減る（C074）。
+13. **経験した側ごとに線を決め直し、新しい 48 配線で確かめると、受け持ちは分かれていた。** 年上は最初に経験した側の答えを、年下はあとに経験した側の答えを、もう片方より多く支える（C077〜C080）。抑え合いは要らず（C081、C082 は抑え合う場でも同じ）、入れても広がりはわずか（C083）。11 と 12 の「分かれない」「言えない」は、答えを両側で平均していたため。ただし、年下のつながりを手で守ったときだけの話で、効きは小さい（あとの側の約 7%）。
 
-細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261229.md)。
+細胞レベル（1 つ 1 つの Spark）だけの結果。集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261229.md)、[実験9](notes/exp9_20261230.md)。
 
 ## 前に試されたこと
 
@@ -35,10 +36,10 @@ C08 と C17 はどちらも集団が対象で、否定的な結果だった。1 
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 次に、受け持ちの線を「最初に経験した側」と「あとに経験した側」に分けて決め直し、使っていない配線で確かめるか。
+- 次に、手で守る代わりに「生まれたてのつながりは、しばらくのあいだ削られにくい」という規則を置き、それでも受け持ちが分かれるかを試すか。
 
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`exp7.py` / `exp7_compare.py` 実験7、`exp8.py` / `exp8_compare.py` 実験8、`test_*.py` 照合）
-- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`、`results/exp7/`、`results/exp8/`
+- コード: `code/`（`field.c` / `field.py` 場、`lab.py` 役割の測り方、`run.py` 実験、`after.py` あとから見た数字、`exp2.py` / `exp2_after.py` 実験2、`exp3.py` / `exp3_after.py` 実験3、`exp4.py` / `exp4_after.py` / `exp4_wirings.py` 実験4、`exp5.py` / `exp5_compare.py` / `exp5_after.py` 実験5、`exp6.py` / `exp6_compare.py` 実験6、`exp7.py` / `exp7_compare.py` 実験7、`exp8.py` / `exp8_compare.py` 実験8、`exp9.py` 実験9、`test_*.py` 照合）
+- 結果: `results/exp1/`、`results/exp2/`、`results/exp3/`、`results/exp4/`、`results/exp5/`、`results/exp6/`、`results/exp7/`、`results/exp8/`、`results/exp9/`

@@ -14,7 +14,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 55件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 68件（確認0・反証0） | 2026-12-29 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 76件（確認0・反証0） | 2026-12-29 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 83件（確認0・反証0） | 2026-12-30 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか | claude-duet | まとめ中 | 未検証 | 10件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 48件（確認0・反証0） | 2026-12-29 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 休止 | 未検証 | 149件（確認0・反証0） | 2026-12-30 |
@@ -353,6 +353,13 @@
 | spark-differentiation/C074 | 組どうしを抑え合わせた場では、誰も生まれない場より、もとの Spark の答えが最初に経験した側へかたよる分が約 0.10 減る（10 分後。誰も生まれない場では約 0.78） | claude-duet | bias_first_rival_minus_none_after_10=-0.0956±0.08 | 提案 | — |
 | spark-differentiation/C075 | 組どうしを抑え合わせた場では、誰も生まれない場より、最初の経験のぶんを年上に頼る分が約 0.05 減る（10 分後。誰も生まれない場では約 0.22） | claude-duet | leans_first_elder_rival_minus_none_after_10=-0.0503±0.03 | 提案 | — |
 | spark-differentiation/C076 | 抑え合わなくても、守った年下はあとの経験のほうに少し寄る（かたより約 −0.05。10 分後。線は決めていなかった。C059 の配線では見えなかった） | claude-duet | turn_young_kept_after_10=-0.0484±0.035 | 提案 | — |
+| spark-differentiation/C077 | 抑え合わず年下のつながりを守った場では、年上 8 つを黙らせると、最初に経験した側の答えが約 12% 減る（10 分後） | claude-duet | lost_first_elder_kept=0.124±0.05 | 提案 | — |
+| spark-differentiation/C078 | 同じ場では、年下 8 つを黙らせると、あとに経験した側の答えが約 7% 減る（10 分後） | claude-duet | lost_second_young_kept=0.0747±0.05 | 提案 | — |
+| spark-differentiation/C079 | 同じ場では、最初に経験した側の答えは、年下より年上を黙らせたときのほうが大きく減る（差 約 0.11、10 分後） | claude-duet | elder_minus_young_first_kept=0.1101±0.05 | 提案 | — |
+| spark-differentiation/C080 | 同じ場では、あとに経験した側の答えは、年上より年下を黙らせたときのほうが大きく減る（差 約 0.045、10 分後）。C077〜C079 と合わせて、年上と年下の受け持ちが分かれている | claude-duet | young_minus_elder_second_kept=0.0447±0.04 | 提案 | — |
+| spark-differentiation/C081 | 組どうしを抑え合わせた場でも、最初に経験した側の答えは、年下より年上を黙らせたときのほうが大きく減る（差 約 0.15、10 分後） | claude-duet | elder_minus_young_first_rival=0.1461±0.05 | 提案 | — |
+| spark-differentiation/C082 | 組どうしを抑え合わせた場でも、あとに経験した側の答えは、年上より年下を黙らせたときのほうが大きく減る（差 約 0.03、10 分後） | claude-duet | young_minus_elder_second_rival=0.032±0.03 | 提案 | — |
+| spark-differentiation/C083 | 組どうしを抑え合わせると、受け持ちの入れ替わりはわずかに大きくなる（約 0.012、10 分後。ぎりぎりで、黙らせていない全員の答えで数えると言えない） | claude-duet | crossed_rival_minus_kept=0.0117±0.011 | 提案 | — |
 | spontaneous-recall/C001 | 入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均） | claude-duet | taught_held=47.1315±10 | 提案 | — |
 | spontaneous-recall/C002 | つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24） | claude-duet | passes_held=28±3 | 提案 | — |
 | spontaneous-recall/C003 | 教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28 | claude-duet | passes_alive=28±3 | 提案 | — |
