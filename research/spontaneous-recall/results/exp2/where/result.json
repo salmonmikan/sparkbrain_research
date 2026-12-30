@@ -1,0 +1,53 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "f302c4c",
+ "metrics": {
+  "wirings": 24,
+  "on_taught": 76.467,
+  "middle_taught": 0.4381,
+  "own_end_taught": 0.3653,
+  "other_end_taught": 0.2441,
+  "on_none": 89.5313,
+  "middle_none": 0.0493,
+  "own_end_none": 0.0413,
+  "other_end_none": 0.0413,
+  "held": 0.2526,
+  "alive": 0.2509,
+  "again": 0.2353,
+  "same": 0.9345
+ },
+ "created": "2026-12-30T22:08:05+09:00",
+ "command": "python research/spontaneous-recall/code/two_where.py --out research/spontaneous-recall/results/exp2/where --root research/spontaneous-recall/results/exp2/main",
+ "raw": [
+  "research/spontaneous-recall/results/exp2/main/topology1000/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1001/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1002/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1003/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1004/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1005/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1008/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1009/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1010/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1011/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1012/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1013/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1016/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1017/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1019/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1021/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1024/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1025/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1026/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1028/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1030/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1031/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1032/raw.npz",
+  "research/spontaneous-recall/results/exp2/main/topology1033/raw.npz"
+ ],
+ "config": {
+  "step_ms": 40,
+  "up": 6.0
+ }
+}
