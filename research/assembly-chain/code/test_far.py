@@ -1,6 +1,7 @@
 """Experiment 14: how far a chain runs, and how it is judged."""
 
 import sys
+from multiprocessing import get_context
 from pathlib import Path
 
 import numpy as np
@@ -84,3 +85,9 @@ def test_running_further_is_not_running_to_the_end():
     assert v["general_further_two"] and not v["general_end_two"]
     assert v["rule"]["more"] and v["trace_shuffled"]["more"]
     assert v["trace_before"] == {"more": False, "less": False, "level": True}
+
+
+def test_workers_get_the_same_setup_when_they_start_from_nothing(six):
+    with get_context("spawn").Pool(1, initializer=far.set_up) as pool:
+        assert pool.apply(eval, ("__import__('two').RUN_MS",)) == far.RUN_MS
+        assert pool.apply(eval, ("__import__('two').NAMES",)) == far.NAMES

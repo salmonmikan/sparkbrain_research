@@ -98,7 +98,8 @@ def pack(got: list[Any], n: int) -> dict[str, np.ndarray]:
 
 def collect(seeds: list[int], topology: int, jobs: int, physics: Any) -> dict[str, Any]:
     """Teaches only if fresh seeds, before learning, confirm that the chosen places differ."""
-    with Pool(jobs) as pool:
+    # the workers need the six places and the longer watch too, however Python starts them
+    with Pool(jobs, initializer=set_up) as pool:
         raw = order.exp1.find_assemblies(pool, topology, physics)
         owner = raw["owner"]
         todo = [(s, topology, owner, physics) for s in two.SCREEN]
