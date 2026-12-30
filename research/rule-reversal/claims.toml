@@ -687,3 +687,179 @@ value = 0.8359
 tolerance = 0.1
 command = "python research/rule-reversal/code/exp7.py --out {out} --part alike --seeds 6000 6032"
 result = "research/rule-reversal/results/exp7_alike_a/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-30
+statement = "例外が 2 割混じっても、似た場面 4 つが入れ替わるあいだ、はっきり聞こえた場面は疑わない形では、規則どおりの続きが先に出るのは約 86%（もう 1 組は 90%）。疑わない形との差は −0.01（区間 −0.05〜+0.02）"
+metric = "mixed_first__voice"
+value = 0.8594
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part alike20 --seeds 6400 6424"
+result = "research/rule-reversal/results/exp8_alike20_a/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ世界で、当たり外れを足して場面を選ぶ形は約 79%（もう 1 組は 86%）に下がる。はっきり聞こえた場面は疑わない形のほうが +0.06（区間 +0.02〜+0.10）よい"
+metric = "mixed_first__weigh"
+value = 0.7917
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part alike20 --seeds 6400 6424"
+result = "research/rule-reversal/results/exp8_alike20_a/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-30
+statement = "例外が 2 割混じる世界で規則がほんとうに変わる直前、もとの規則の続きが先に出るのは約 93%（もう 1 組は 89%）"
+metric = "first_80__voice"
+value = 0.9271
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part changed20 --seeds 6400 6416"
+result = "research/rule-reversal/results/exp8_changed20_a/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-30
+statement = "例外が 2 割混じっても、規則がほんとうに変わって 16 回の訪問のあと、はっきり聞こえた場面は疑わない形で、古いほうが先に出るのは約 22%（もう 1 組は 24%）"
+metric = "first_96__voice"
+value = 0.2188
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part changed20 --seeds 6400 6416"
+result = "research/rule-reversal/results/exp8_changed20_a/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-30
+statement = "2 回続けて外れたら場面を疑う形は、例外が 2 割混じると、変わって 80 回の訪問のあとも約 95% で古いほうが先に出る（もう 1 組は 93%）。最後まで変化に気づかない"
+metric = "first_end__doubt"
+value = 0.9479
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part changed20 --seeds 6400 6416"
+result = "research/rule-reversal/results/exp8_changed20_a/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-30
+statement = "当たり外れを足して 16 回待つ形も、例外が 2 割混じると、変わって 16 回の訪問のあとは約 91% で古いほうが先に出る（もう 1 組は 90%）"
+metric = "first_96__weigh"
+value = 0.9115
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part changed20 --seeds 6400 6416"
+result = "research/rule-reversal/results/exp8_changed20_a/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-30
+statement = "例外が 2 割混じる世界で 10 分ほど離れて戻ったとき、はっきり聞こえた場面は疑わない形で約 85%（もう 1 組は 91%）"
+metric = "back_first__voice"
+value = 0.8542
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part alike20 --seeds 6400 6424"
+result = "research/rule-reversal/results/exp8_alike20_a/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ配線で、場面をまったく疑わない形は約 78%（もう 1 組は 84%）。はっきり聞こえた場面だけ疑わない形との差は +0.07（区間 +0.03〜+0.11）"
+metric = "back_first__plain"
+value = 0.7847
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp8.py --out {out} --part alike20 --seeds 6400 6424"
+result = "research/rule-reversal/results/exp8_alike20_a/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-31
+statement = "約 12 分来なかった場面の規則が変わっていても、戻って 8 回の訪問のあとは約 90% で新しい続きが先に出る（もう 1 組は 88%）。はっきり聞こえた場面は疑わない形"
+metric = "new_8__voice"
+value = 0.9028
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ配線で離れずに通い続けた場合は約 91%（もう 1 組は 79%）。離れていたことの差は +0.04（区間 −0.01〜+0.10）で、離れていたせいで遅れるとは見えない"
+metric = "new_8__voice"
+value = 0.9097
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part here --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_here_a/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-31
+statement = "戻った直後、合図が来る前は、新しい続きが先に出るのは約 15% だけ（もう 1 組は 12%）。もとの規則が先に出る"
+metric = "new_0__voice"
+value = 0.1458
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2026-12-31
+statement = "戻って 4 回の訪問のあとは約 83%（もう 1 組は 67%）。2 回目と 4 回目のあいだで切り替わる"
+metric = "new_4__voice"
+value = 0.8333
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をまったく疑わない形は、戻って 4 回の訪問のあとに約 87%（もう 1 組は 89%）。はっきり聞こえた場面だけ疑わない形より早い（差 −0.13、区間 −0.22〜−0.05。あとから数えた）"
+metric = "new_4__plain"
+value = 0.8681
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をまったく疑わない形は、戻って 8 回の訪問のあとに約 90%（もう 1 組も 90%）。はっきり聞こえた場面だけ疑わない形との差は −0.01（区間 −0.07〜+0.05）で、遅くないとは言い切れない"
+metric = "new_8__plain"
+value = 0.9028
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2026-12-31
+statement = "当たり外れを足して場面を選ぶ形は、戻って 8 回の訪問のあとも、新しい続きが先に出るのは約 22%（もう 1 組も 22%）"
+metric = "new_8__weigh"
+value = 0.2153
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2026-12-31
+statement = "変化に気づくあいだも、変わっていない 3 つの場面では約 88% で正しい続きが先に出る（もう 1 組も 88%）"
+metric = "others_8__voice"
+value = 0.8819
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp9.py --out {out} --part away --seeds 7000 7024"
+result = "research/rule-reversal/results/exp9_away_a/result.json"

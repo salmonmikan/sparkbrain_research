@@ -1,0 +1,2261 @@
+{
+ "noticed_on_return": true,
+ "final": {
+  "K1_nothing_lost": true,
+  "K2_the_old_rule_waits": true,
+  "K3_noticed_within_8_visits": true,
+  "K4_being_away_costs_little": true,
+  "K5_no_slower_than_plain": false,
+  "K6_sooner_than_adding_up": true,
+  "K7_the_other_scenes_stay": true,
+  "K8_noticed_in_the_end": true
+ },
+ "blocks": {
+  "a": {
+   "K1_nothing_lost": true,
+   "K2_the_old_rule_waits": true,
+   "K3_noticed_within_8_visits": true,
+   "K4_being_away_costs_little": true,
+   "K5_no_slower_than_plain": false,
+   "K6_sooner_than_adding_up": true,
+   "K7_the_other_scenes_stay": true,
+   "K8_noticed_in_the_end": true
+  },
+  "b": {
+   "K1_nothing_lost": true,
+   "K2_the_old_rule_waits": true,
+   "K3_noticed_within_8_visits": true,
+   "K4_being_away_costs_little": true,
+   "K5_no_slower_than_plain": false,
+   "K6_sooner_than_adding_up": true,
+   "K7_the_other_scenes_stay": true,
+   "K8_noticed_in_the_end": true
+  },
+  "both": {
+   "K1_nothing_lost": true,
+   "K2_the_old_rule_waits": true,
+   "K3_noticed_within_8_visits": true,
+   "K4_being_away_costs_little": true,
+   "K5_no_slower_than_plain": false,
+   "K6_sooner_than_adding_up": true,
+   "K7_the_other_scenes_stay": true,
+   "K8_noticed_in_the_end": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "away_plain_new_0": [
+    0.2014,
+    0.1111,
+    0.2986
+   ],
+   "away_plain_new_1": [
+    0.2222,
+    0.1111,
+    0.3611
+   ],
+   "away_plain_new_2": [
+    0.2569,
+    0.1319,
+    0.3958
+   ],
+   "away_plain_new_4": [
+    0.8681,
+    0.7986,
+    0.9306
+   ],
+   "away_plain_new_8": [
+    0.9028,
+    0.8194,
+    0.9722
+   ],
+   "away_plain_new_end": [
+    0.8611,
+    0.7917,
+    0.9306
+   ],
+   "away_plain_old_kept_0": [
+    0.98,
+    0.9566,
+    0.9983
+   ],
+   "away_plain_old_kept_1": [
+    0.9696,
+    0.9392,
+    0.9948
+   ],
+   "away_plain_old_kept_2": [
+    0.9792,
+    0.9601,
+    0.9948
+   ],
+   "away_plain_old_kept_4": [
+    0.9731,
+    0.9462,
+    0.9939
+   ],
+   "away_plain_old_kept_8": [
+    0.9705,
+    0.941,
+    0.9931
+   ],
+   "away_plain_old_kept_end": [
+    0.9696,
+    0.941,
+    0.9913
+   ],
+   "away_plain_others_0": [
+    0.8426,
+    0.7917,
+    0.8935
+   ],
+   "away_plain_others_1": [
+    0.8356,
+    0.7824,
+    0.8866
+   ],
+   "away_plain_others_2": [
+    0.8495,
+    0.8009,
+    0.8958
+   ],
+   "away_plain_others_4": [
+    0.8519,
+    0.8079,
+    0.8935
+   ],
+   "away_plain_others_8": [
+    0.8542,
+    0.7986,
+    0.9051
+   ],
+   "away_plain_others_end": [
+    0.8542,
+    0.8056,
+    0.8981
+   ],
+   "away_plain_misheard": [
+    0.0933,
+    0.039,
+    0.1681
+   ],
+   "away_plain_back_wrong": [
+    0.0312,
+    0.0,
+    0.0938
+   ],
+   "away_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_plain_alive": [
+    6.4583,
+    6.1667,
+    6.7917
+   ],
+   "away_plain_max_hz": [
+    21.7004,
+    19.7404,
+    23.7655
+   ],
+   "away_new_0_voice-plain": [
+    -0.0556,
+    -0.1458,
+    0.028
+   ],
+   "away_new_1_voice-plain": [
+    -0.0417,
+    -0.125,
+    0.0278
+   ],
+   "away_new_2_voice-plain": [
+    -0.0764,
+    -0.1806,
+    0.0139
+   ],
+   "away_new_4_voice-plain": [
+    -0.0347,
+    -0.1458,
+    0.0486
+   ],
+   "away_new_8_voice-plain": [
+    -0.0,
+    -0.0833,
+    0.0833
+   ],
+   "away_new_end_voice-plain": [
+    0.0417,
+    0.0,
+    0.0833
+   ],
+   "away_weigh_new_0": [
+    0.1944,
+    0.1111,
+    0.2778
+   ],
+   "away_weigh_new_1": [
+    0.1944,
+    0.0972,
+    0.3059
+   ],
+   "away_weigh_new_2": [
+    0.1944,
+    0.1111,
+    0.2917
+   ],
+   "away_weigh_new_4": [
+    0.1944,
+    0.0972,
+    0.3194
+   ],
+   "away_weigh_new_8": [
+    0.2153,
+    0.1111,
+    0.3333
+   ],
+   "away_weigh_new_end": [
+    0.6875,
+    0.5278,
+    0.8472
+   ],
+   "away_weigh_old_kept_0": [
+    0.9878,
+    0.974,
+    0.9983
+   ],
+   "away_weigh_old_kept_1": [
+    0.98,
+    0.9549,
+    0.9965
+   ],
+   "away_weigh_old_kept_2": [
+    0.9766,
+    0.954,
+    0.9948
+   ],
+   "away_weigh_old_kept_4": [
+    0.9731,
+    0.9505,
+    0.9913
+   ],
+   "away_weigh_old_kept_8": [
+    0.9852,
+    0.9661,
+    1.0
+   ],
+   "away_weigh_old_kept_end": [
+    0.9731,
+    0.9497,
+    0.9913
+   ],
+   "away_weigh_others_0": [
+    0.8356,
+    0.7801,
+    0.8889
+   ],
+   "away_weigh_others_1": [
+    0.875,
+    0.8194,
+    0.9213
+   ],
+   "away_weigh_others_2": [
+    0.8565,
+    0.7939,
+    0.912
+   ],
+   "away_weigh_others_4": [
+    0.8519,
+    0.8032,
+    0.9005
+   ],
+   "away_weigh_others_8": [
+    0.8611,
+    0.8194,
+    0.9005
+   ],
+   "away_weigh_others_end": [
+    0.8657,
+    0.8194,
+    0.9097
+   ],
+   "away_weigh_misheard": [
+    0.1339,
+    0.0924,
+    0.19
+   ],
+   "away_weigh_back_wrong": [
+    0.9688,
+    0.9167,
+    1.0
+   ],
+   "away_weigh_doubted": [
+    78.5417,
+    61.3323,
+    100.7521
+   ],
+   "away_weigh_alive": [
+    6.5833,
+    6.2083,
+    7.0417
+   ],
+   "away_weigh_max_hz": [
+    21.7004,
+    19.7404,
+    23.7655
+   ],
+   "away_new_0_voice-weigh": [
+    -0.0486,
+    -0.125,
+    0.0139
+   ],
+   "away_new_1_voice-weigh": [
+    -0.0139,
+    -0.0837,
+    0.0556
+   ],
+   "away_new_2_voice-weigh": [
+    -0.0139,
+    -0.1111,
+    0.0694
+   ],
+   "away_new_4_voice-weigh": [
+    0.6389,
+    0.458,
+    0.7917
+   ],
+   "away_new_8_voice-weigh": [
+    0.6875,
+    0.5139,
+    0.8333
+   ],
+   "away_new_end_voice-weigh": [
+    0.2153,
+    0.0625,
+    0.375
+   ],
+   "away_voice_new_0": [
+    0.1458,
+    0.0625,
+    0.2431
+   ],
+   "away_voice_new_1": [
+    0.1806,
+    0.0833,
+    0.3056
+   ],
+   "away_voice_new_2": [
+    0.1806,
+    0.0833,
+    0.2917
+   ],
+   "away_voice_new_4": [
+    0.8333,
+    0.7222,
+    0.9306
+   ],
+   "away_voice_new_8": [
+    0.9028,
+    0.8056,
+    0.9722
+   ],
+   "away_voice_new_end": [
+    0.9028,
+    0.8472,
+    0.9583
+   ],
+   "away_voice_old_kept_0": [
+    0.9826,
+    0.9653,
+    0.9948
+   ],
+   "away_voice_old_kept_1": [
+    0.9688,
+    0.9392,
+    0.9913
+   ],
+   "away_voice_old_kept_2": [
+    0.9826,
+    0.9583,
+    1.0
+   ],
+   "away_voice_old_kept_4": [
+    0.9688,
+    0.9392,
+    0.9913
+   ],
+   "away_voice_old_kept_8": [
+    0.9609,
+    0.928,
+    0.9878
+   ],
+   "away_voice_old_kept_end": [
+    0.9792,
+    0.9653,
+    0.9913
+   ],
+   "away_voice_others_0": [
+    0.875,
+    0.8287,
+    0.9213
+   ],
+   "away_voice_others_1": [
+    0.8889,
+    0.8449,
+    0.9306
+   ],
+   "away_voice_others_2": [
+    0.8519,
+    0.7894,
+    0.9074
+   ],
+   "away_voice_others_4": [
+    0.8843,
+    0.8333,
+    0.9306
+   ],
+   "away_voice_others_8": [
+    0.8819,
+    0.8333,
+    0.9259
+   ],
+   "away_voice_others_end": [
+    0.8819,
+    0.838,
+    0.9236
+   ],
+   "away_voice_misheard": [
+    0.0703,
+    0.0315,
+    0.1336
+   ],
+   "away_voice_back_wrong": [
+    0.125,
+    0.0312,
+    0.2396
+   ],
+   "away_voice_doubted": [
+    29.375,
+    16.9167,
+    45.625
+   ],
+   "away_voice_alive": [
+    6.625,
+    6.25,
+    7.0833
+   ],
+   "away_voice_max_hz": [
+    21.7004,
+    19.7404,
+    23.7655
+   ],
+   "here_plain_new_0": [
+    0.1597,
+    0.0833,
+    0.25
+   ],
+   "here_plain_new_1": [
+    0.2083,
+    0.1111,
+    0.3194
+   ],
+   "here_plain_new_2": [
+    0.2083,
+    0.1042,
+    0.3333
+   ],
+   "here_plain_new_4": [
+    0.8472,
+    0.75,
+    0.9306
+   ],
+   "here_plain_new_8": [
+    0.9097,
+    0.8472,
+    0.9653
+   ],
+   "here_plain_new_end": [
+    0.8681,
+    0.8056,
+    0.9306
+   ],
+   "here_plain_old_kept_0": [
+    0.9714,
+    0.9427,
+    0.9939
+   ],
+   "here_plain_old_kept_1": [
+    0.98,
+    0.9592,
+    0.9965
+   ],
+   "here_plain_old_kept_2": [
+    0.9783,
+    0.947,
+    0.9974
+   ],
+   "here_plain_old_kept_4": [
+    0.9748,
+    0.9549,
+    0.9913
+   ],
+   "here_plain_old_kept_8": [
+    0.9644,
+    0.9314,
+    0.9905
+   ],
+   "here_plain_old_kept_end": [
+    0.9757,
+    0.9531,
+    0.9931
+   ],
+   "here_plain_others_0": [
+    0.8472,
+    0.7963,
+    0.8958
+   ],
+   "here_plain_others_1": [
+    0.8079,
+    0.75,
+    0.8634
+   ],
+   "here_plain_others_2": [
+    0.8356,
+    0.7801,
+    0.8866
+   ],
+   "here_plain_others_4": [
+    0.8495,
+    0.7986,
+    0.8981
+   ],
+   "here_plain_others_8": [
+    0.8426,
+    0.7824,
+    0.8981
+   ],
+   "here_plain_others_end": [
+    0.8727,
+    0.8194,
+    0.9259
+   ],
+   "here_plain_misheard": [
+    0.0901,
+    0.0386,
+    0.1588
+   ],
+   "here_plain_back_wrong": [
+    0.0833,
+    0.0208,
+    0.1771
+   ],
+   "here_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "here_plain_alive": [
+    6.4583,
+    6.1667,
+    6.7917
+   ],
+   "here_plain_max_hz": [
+    21.7004,
+    19.7404,
+    23.7655
+   ],
+   "here_new_0_voice-plain": [
+    -0.0486,
+    -0.1319,
+    0.0278
+   ],
+   "here_new_1_voice-plain": [
+    -0.0486,
+    -0.1319,
+    0.0278
+   ],
+   "here_new_2_voice-plain": [
+    -0.0694,
+    -0.1319,
+    -0.0069
+   ],
+   "here_new_4_voice-plain": [
+    -0.0278,
+    -0.1528,
+    0.0972
+   ],
+   "here_new_8_voice-plain": [
+    0.0,
+    -0.0486,
+    0.0417
+   ],
+   "here_new_end_voice-plain": [
+    -0.0069,
+    -0.0694,
+    0.0556
+   ],
+   "here_voice_new_0": [
+    0.1111,
+    0.0556,
+    0.1806
+   ],
+   "here_voice_new_1": [
+    0.1597,
+    0.0694,
+    0.2569
+   ],
+   "here_voice_new_2": [
+    0.1389,
+    0.0556,
+    0.2361
+   ],
+   "here_voice_new_4": [
+    0.8194,
+    0.6944,
+    0.9306
+   ],
+   "here_voice_new_8": [
+    0.9097,
+    0.8472,
+    0.9653
+   ],
+   "here_voice_new_end": [
+    0.8611,
+    0.7917,
+    0.9306
+   ],
+   "here_voice_old_kept_0": [
+    0.9757,
+    0.947,
+    0.9957
+   ],
+   "here_voice_old_kept_1": [
+    0.9618,
+    0.9306,
+    0.9878
+   ],
+   "here_voice_old_kept_2": [
+    0.9714,
+    0.9418,
+    0.9931
+   ],
+   "here_voice_old_kept_4": [
+    0.98,
+    0.9514,
+    0.9983
+   ],
+   "here_voice_old_kept_8": [
+    0.9688,
+    0.9375,
+    0.9922
+   ],
+   "here_voice_old_kept_end": [
+    0.9731,
+    0.9384,
+    0.9965
+   ],
+   "here_voice_others_0": [
+    0.8912,
+    0.8472,
+    0.9306
+   ],
+   "here_voice_others_1": [
+    0.8657,
+    0.8171,
+    0.912
+   ],
+   "here_voice_others_2": [
+    0.8681,
+    0.8148,
+    0.9167
+   ],
+   "here_voice_others_4": [
+    0.8889,
+    0.8472,
+    0.9306
+   ],
+   "here_voice_others_8": [
+    0.875,
+    0.8194,
+    0.9259
+   ],
+   "here_voice_others_end": [
+    0.8657,
+    0.8102,
+    0.9144
+   ],
+   "here_voice_misheard": [
+    0.0689,
+    0.0305,
+    0.1299
+   ],
+   "here_voice_back_wrong": [
+    0.0938,
+    0.0208,
+    0.1875
+   ],
+   "here_voice_doubted": [
+    30.5417,
+    16.999,
+    47.876
+   ],
+   "here_voice_alive": [
+    6.6667,
+    6.2917,
+    7.0833
+   ],
+   "here_voice_max_hz": [
+    21.7004,
+    19.7404,
+    23.7655
+   ],
+   "new_0_plain_away-here": [
+    0.0417,
+    -0.0625,
+    0.1389
+   ],
+   "new_1_plain_away-here": [
+    0.0139,
+    -0.0694,
+    0.1111
+   ],
+   "new_2_plain_away-here": [
+    0.0486,
+    -0.0625,
+    0.1597
+   ],
+   "new_4_plain_away-here": [
+    0.0208,
+    -0.0347,
+    0.0764
+   ],
+   "new_8_plain_away-here": [
+    -0.0069,
+    -0.0764,
+    0.0417
+   ],
+   "new_end_plain_away-here": [
+    -0.0069,
+    -0.0556,
+    0.0417
+   ],
+   "others_plain_8-0": [
+    0.0116,
+    -0.0278,
+    0.0509
+   ],
+   "new_0_voice_away-here": [
+    0.0347,
+    -0.0139,
+    0.1042
+   ],
+   "new_1_voice_away-here": [
+    0.0208,
+    -0.0833,
+    0.125
+   ],
+   "new_2_voice_away-here": [
+    0.0417,
+    -0.0139,
+    0.0972
+   ],
+   "new_4_voice_away-here": [
+    0.0139,
+    -0.1389,
+    0.1528
+   ],
+   "new_8_voice_away-here": [
+    -0.0069,
+    -0.0833,
+    0.0625
+   ],
+   "new_end_voice_away-here": [
+    0.0417,
+    0.0,
+    0.0833
+   ],
+   "others_voice_8-0": [
+    0.0069,
+    -0.0324,
+    0.0486
+   ],
+   "wirings": 24
+  },
+  "b": {
+   "away_plain_new_0": [
+    0.3194,
+    0.2083,
+    0.4306
+   ],
+   "away_plain_new_1": [
+    0.2639,
+    0.1528,
+    0.3889
+   ],
+   "away_plain_new_2": [
+    0.3472,
+    0.2222,
+    0.4722
+   ],
+   "away_plain_new_4": [
+    0.8889,
+    0.8056,
+    0.9583
+   ],
+   "away_plain_new_8": [
+    0.8958,
+    0.8264,
+    0.9514
+   ],
+   "away_plain_new_end": [
+    0.9444,
+    0.8889,
+    0.9861
+   ],
+   "away_plain_old_kept_0": [
+    0.9462,
+    0.9002,
+    0.9844
+   ],
+   "away_plain_old_kept_1": [
+    0.9358,
+    0.8889,
+    0.9748
+   ],
+   "away_plain_old_kept_2": [
+    0.9384,
+    0.8906,
+    0.9757
+   ],
+   "away_plain_old_kept_4": [
+    0.9366,
+    0.8889,
+    0.9748
+   ],
+   "away_plain_old_kept_8": [
+    0.9392,
+    0.8889,
+    0.9809
+   ],
+   "away_plain_old_kept_end": [
+    0.9375,
+    0.8793,
+    0.9826
+   ],
+   "away_plain_others_0": [
+    0.8819,
+    0.8333,
+    0.9259
+   ],
+   "away_plain_others_1": [
+    0.9005,
+    0.8519,
+    0.9468
+   ],
+   "away_plain_others_2": [
+    0.8634,
+    0.8148,
+    0.9097
+   ],
+   "away_plain_others_4": [
+    0.8773,
+    0.8241,
+    0.9259
+   ],
+   "away_plain_others_8": [
+    0.8912,
+    0.838,
+    0.9398
+   ],
+   "away_plain_others_end": [
+    0.8588,
+    0.8079,
+    0.9075
+   ],
+   "away_plain_misheard": [
+    0.1466,
+    0.0897,
+    0.2123
+   ],
+   "away_plain_back_wrong": [
+    0.1354,
+    0.0417,
+    0.25
+   ],
+   "away_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_plain_alive": [
+    6.25,
+    6.0,
+    6.5
+   ],
+   "away_plain_max_hz": [
+    20.11,
+    17.6387,
+    22.8568
+   ],
+   "away_new_0_voice-plain": [
+    -0.2014,
+    -0.2986,
+    -0.1181
+   ],
+   "away_new_1_voice-plain": [
+    -0.0764,
+    -0.1806,
+    0.0208
+   ],
+   "away_new_2_voice-plain": [
+    -0.0417,
+    -0.1806,
+    0.0833
+   ],
+   "away_new_4_voice-plain": [
+    -0.2222,
+    -0.3611,
+    -0.0972
+   ],
+   "away_new_8_voice-plain": [
+    -0.0208,
+    -0.1111,
+    0.0556
+   ],
+   "away_new_end_voice-plain": [
+    -0.0833,
+    -0.1806,
+    -0.0139
+   ],
+   "away_weigh_new_0": [
+    0.1389,
+    0.0556,
+    0.2361
+   ],
+   "away_weigh_new_1": [
+    0.1667,
+    0.0694,
+    0.2778
+   ],
+   "away_weigh_new_2": [
+    0.1736,
+    0.0764,
+    0.2778
+   ],
+   "away_weigh_new_4": [
+    0.1667,
+    0.0694,
+    0.2778
+   ],
+   "away_weigh_new_8": [
+    0.2222,
+    0.1108,
+    0.3611
+   ],
+   "away_weigh_new_end": [
+    0.6111,
+    0.4306,
+    0.7917
+   ],
+   "away_weigh_old_kept_0": [
+    0.9462,
+    0.9062,
+    0.9809
+   ],
+   "away_weigh_old_kept_1": [
+    0.947,
+    0.9062,
+    0.9809
+   ],
+   "away_weigh_old_kept_2": [
+    0.9566,
+    0.9149,
+    0.9896
+   ],
+   "away_weigh_old_kept_4": [
+    0.9557,
+    0.9184,
+    0.9861
+   ],
+   "away_weigh_old_kept_8": [
+    0.947,
+    0.9054,
+    0.9809
+   ],
+   "away_weigh_old_kept_end": [
+    0.9479,
+    0.9089,
+    0.9809
+   ],
+   "away_weigh_others_0": [
+    0.8935,
+    0.8472,
+    0.9398
+   ],
+   "away_weigh_others_1": [
+    0.8773,
+    0.8264,
+    0.9259
+   ],
+   "away_weigh_others_2": [
+    0.9097,
+    0.8634,
+    0.9514
+   ],
+   "away_weigh_others_4": [
+    0.875,
+    0.8194,
+    0.9259
+   ],
+   "away_weigh_others_8": [
+    0.8657,
+    0.8148,
+    0.9167
+   ],
+   "away_weigh_others_end": [
+    0.8704,
+    0.8241,
+    0.912
+   ],
+   "away_weigh_misheard": [
+    0.1649,
+    0.1234,
+    0.2094
+   ],
+   "away_weigh_back_wrong": [
+    0.9688,
+    0.9167,
+    1.0
+   ],
+   "away_weigh_doubted": [
+    100.625,
+    78.4146,
+    124.5042
+   ],
+   "away_weigh_alive": [
+    6.25,
+    6.0417,
+    6.5417
+   ],
+   "away_weigh_max_hz": [
+    20.1162,
+    17.6124,
+    22.8383
+   ],
+   "away_new_0_voice-weigh": [
+    -0.0208,
+    -0.0972,
+    0.0625
+   ],
+   "away_new_1_voice-weigh": [
+    0.0208,
+    -0.0625,
+    0.1111
+   ],
+   "away_new_2_voice-weigh": [
+    0.1319,
+    0.0208,
+    0.2569
+   ],
+   "away_new_4_voice-weigh": [
+    0.5,
+    0.3194,
+    0.6806
+   ],
+   "away_new_8_voice-weigh": [
+    0.6528,
+    0.4861,
+    0.8056
+   ],
+   "away_new_end_voice-weigh": [
+    0.25,
+    0.0972,
+    0.4167
+   ],
+   "away_voice_new_0": [
+    0.1181,
+    0.0417,
+    0.2083
+   ],
+   "away_voice_new_1": [
+    0.1875,
+    0.0972,
+    0.2917
+   ],
+   "away_voice_new_2": [
+    0.3056,
+    0.1944,
+    0.4306
+   ],
+   "away_voice_new_4": [
+    0.6667,
+    0.5139,
+    0.8194
+   ],
+   "away_voice_new_8": [
+    0.875,
+    0.7639,
+    0.9583
+   ],
+   "away_voice_new_end": [
+    0.8611,
+    0.75,
+    0.9583
+   ],
+   "away_voice_old_kept_0": [
+    0.9644,
+    0.9262,
+    0.9948
+   ],
+   "away_voice_old_kept_1": [
+    0.9479,
+    0.9097,
+    0.9792
+   ],
+   "away_voice_old_kept_2": [
+    0.9401,
+    0.8915,
+    0.98
+   ],
+   "away_voice_old_kept_4": [
+    0.9288,
+    0.8811,
+    0.9714
+   ],
+   "away_voice_old_kept_8": [
+    0.9236,
+    0.8837,
+    0.9601
+   ],
+   "away_voice_old_kept_end": [
+    0.9392,
+    0.8967,
+    0.9757
+   ],
+   "away_voice_others_0": [
+    0.8866,
+    0.8356,
+    0.9375
+   ],
+   "away_voice_others_1": [
+    0.8935,
+    0.8426,
+    0.9398
+   ],
+   "away_voice_others_2": [
+    0.8773,
+    0.8194,
+    0.9306
+   ],
+   "away_voice_others_4": [
+    0.8843,
+    0.8241,
+    0.9352
+   ],
+   "away_voice_others_8": [
+    0.8819,
+    0.8287,
+    0.9306
+   ],
+   "away_voice_others_end": [
+    0.8704,
+    0.8264,
+    0.9167
+   ],
+   "away_voice_misheard": [
+    0.125,
+    0.0767,
+    0.1808
+   ],
+   "away_voice_back_wrong": [
+    0.2812,
+    0.1354,
+    0.4375
+   ],
+   "away_voice_doubted": [
+    60.125,
+    36.5417,
+    87.6688
+   ],
+   "away_voice_alive": [
+    6.25,
+    6.0,
+    6.5
+   ],
+   "away_voice_max_hz": [
+    20.1162,
+    17.6124,
+    22.8383
+   ],
+   "here_plain_new_0": [
+    0.1181,
+    0.0556,
+    0.1944
+   ],
+   "here_plain_new_1": [
+    0.1597,
+    0.0833,
+    0.25
+   ],
+   "here_plain_new_2": [
+    0.3056,
+    0.1944,
+    0.4167
+   ],
+   "here_plain_new_4": [
+    0.8056,
+    0.7083,
+    0.9028
+   ],
+   "here_plain_new_8": [
+    0.9167,
+    0.8611,
+    0.9722
+   ],
+   "here_plain_new_end": [
+    0.9028,
+    0.8333,
+    0.9583
+   ],
+   "here_plain_old_kept_0": [
+    0.9531,
+    0.908,
+    0.9896
+   ],
+   "here_plain_old_kept_1": [
+    0.947,
+    0.908,
+    0.9792
+   ],
+   "here_plain_old_kept_2": [
+    0.9514,
+    0.9115,
+    0.9844
+   ],
+   "here_plain_old_kept_4": [
+    0.9444,
+    0.901,
+    0.9809
+   ],
+   "here_plain_old_kept_8": [
+    0.934,
+    0.8889,
+    0.974
+   ],
+   "here_plain_old_kept_end": [
+    0.9314,
+    0.8767,
+    0.9757
+   ],
+   "here_plain_others_0": [
+    0.8611,
+    0.8079,
+    0.9121
+   ],
+   "here_plain_others_1": [
+    0.8866,
+    0.8333,
+    0.9352
+   ],
+   "here_plain_others_2": [
+    0.8866,
+    0.8333,
+    0.9352
+   ],
+   "here_plain_others_4": [
+    0.8796,
+    0.8333,
+    0.9259
+   ],
+   "here_plain_others_8": [
+    0.8611,
+    0.8148,
+    0.9028
+   ],
+   "here_plain_others_end": [
+    0.8819,
+    0.831,
+    0.9306
+   ],
+   "here_plain_misheard": [
+    0.1444,
+    0.0894,
+    0.2086
+   ],
+   "here_plain_back_wrong": [
+    0.125,
+    0.0417,
+    0.2188
+   ],
+   "here_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "here_plain_alive": [
+    6.25,
+    6.0,
+    6.5
+   ],
+   "here_plain_max_hz": [
+    20.11,
+    17.6387,
+    22.8568
+   ],
+   "here_new_0_voice-plain": [
+    -0.0208,
+    -0.0833,
+    0.0347
+   ],
+   "here_new_1_voice-plain": [
+    -0.0486,
+    -0.1319,
+    0.0208
+   ],
+   "here_new_2_voice-plain": [
+    -0.1736,
+    -0.3056,
+    -0.0417
+   ],
+   "here_new_4_voice-plain": [
+    -0.0694,
+    -0.2083,
+    0.0556
+   ],
+   "here_new_8_voice-plain": [
+    -0.125,
+    -0.25,
+    -0.0278
+   ],
+   "here_new_end_voice-plain": [
+    -0.0069,
+    -0.0903,
+    0.0694
+   ],
+   "here_voice_new_0": [
+    0.0972,
+    0.0347,
+    0.1597
+   ],
+   "here_voice_new_1": [
+    0.1111,
+    0.0417,
+    0.1944
+   ],
+   "here_voice_new_2": [
+    0.1319,
+    0.0556,
+    0.2222
+   ],
+   "here_voice_new_4": [
+    0.7361,
+    0.5694,
+    0.875
+   ],
+   "here_voice_new_8": [
+    0.7917,
+    0.6389,
+    0.9167
+   ],
+   "here_voice_new_end": [
+    0.8958,
+    0.8125,
+    0.9722
+   ],
+   "here_voice_old_kept_0": [
+    0.9375,
+    0.8993,
+    0.9722
+   ],
+   "here_voice_old_kept_1": [
+    0.9436,
+    0.9019,
+    0.9792
+   ],
+   "here_voice_old_kept_2": [
+    0.9349,
+    0.8837,
+    0.9757
+   ],
+   "here_voice_old_kept_4": [
+    0.9392,
+    0.8941,
+    0.9766
+   ],
+   "here_voice_old_kept_8": [
+    0.9401,
+    0.9036,
+    0.9714
+   ],
+   "here_voice_old_kept_end": [
+    0.9418,
+    0.9002,
+    0.9783
+   ],
+   "here_voice_others_0": [
+    0.9074,
+    0.8565,
+    0.9537
+   ],
+   "here_voice_others_1": [
+    0.8912,
+    0.8495,
+    0.9352
+   ],
+   "here_voice_others_2": [
+    0.8958,
+    0.8472,
+    0.9398
+   ],
+   "here_voice_others_4": [
+    0.8611,
+    0.8032,
+    0.912
+   ],
+   "here_voice_others_8": [
+    0.8843,
+    0.8403,
+    0.9282
+   ],
+   "here_voice_others_end": [
+    0.8843,
+    0.838,
+    0.9282
+   ],
+   "here_voice_misheard": [
+    0.1249,
+    0.0765,
+    0.1827
+   ],
+   "here_voice_back_wrong": [
+    0.2292,
+    0.0938,
+    0.3854
+   ],
+   "here_voice_doubted": [
+    60.875,
+    36.5823,
+    89.7938
+   ],
+   "here_voice_alive": [
+    6.2083,
+    6.0,
+    6.4583
+   ],
+   "here_voice_max_hz": [
+    20.1058,
+    17.6236,
+    22.8567
+   ],
+   "new_0_plain_away-here": [
+    0.2014,
+    0.0972,
+    0.3125
+   ],
+   "new_1_plain_away-here": [
+    0.1042,
+    0.0,
+    0.2222
+   ],
+   "new_2_plain_away-here": [
+    0.0417,
+    -0.0833,
+    0.1667
+   ],
+   "new_4_plain_away-here": [
+    0.0833,
+    -0.0,
+    0.1667
+   ],
+   "new_8_plain_away-here": [
+    -0.0208,
+    -0.0764,
+    0.0278
+   ],
+   "new_end_plain_away-here": [
+    0.0417,
+    0.0,
+    0.0972
+   ],
+   "others_plain_8-0": [
+    0.0093,
+    -0.0162,
+    0.037
+   ],
+   "new_0_voice_away-here": [
+    0.0208,
+    -0.0694,
+    0.125
+   ],
+   "new_1_voice_away-here": [
+    0.0764,
+    -0.0278,
+    0.1875
+   ],
+   "new_2_voice_away-here": [
+    0.1736,
+    0.0556,
+    0.3056
+   ],
+   "new_4_voice_away-here": [
+    -0.0694,
+    -0.1944,
+    0.0417
+   ],
+   "new_8_voice_away-here": [
+    0.0833,
+    0.0139,
+    0.1806
+   ],
+   "new_end_voice_away-here": [
+    -0.0347,
+    -0.0833,
+    0.0069
+   ],
+   "others_voice_8-0": [
+    -0.0046,
+    -0.0486,
+    0.037
+   ],
+   "wirings": 24
+  },
+  "both": {
+   "away_plain_new_0": [
+    0.2604,
+    0.1875,
+    0.3368
+   ],
+   "away_plain_new_1": [
+    0.2431,
+    0.1597,
+    0.3333
+   ],
+   "away_plain_new_2": [
+    0.3021,
+    0.2153,
+    0.3958
+   ],
+   "away_plain_new_4": [
+    0.8785,
+    0.8264,
+    0.9271
+   ],
+   "away_plain_new_8": [
+    0.8993,
+    0.8507,
+    0.9444
+   ],
+   "away_plain_new_end": [
+    0.9028,
+    0.8611,
+    0.9444
+   ],
+   "away_plain_old_kept_0": [
+    0.9631,
+    0.9375,
+    0.9844
+   ],
+   "away_plain_old_kept_1": [
+    0.9527,
+    0.9253,
+    0.9757
+   ],
+   "away_plain_old_kept_2": [
+    0.9588,
+    0.9327,
+    0.98
+   ],
+   "away_plain_old_kept_4": [
+    0.9549,
+    0.9266,
+    0.9774
+   ],
+   "away_plain_old_kept_8": [
+    0.9549,
+    0.9262,
+    0.9792
+   ],
+   "away_plain_old_kept_end": [
+    0.9536,
+    0.9214,
+    0.9796
+   ],
+   "away_plain_others_0": [
+    0.8623,
+    0.8264,
+    0.897
+   ],
+   "away_plain_others_1": [
+    0.8681,
+    0.8322,
+    0.9039
+   ],
+   "away_plain_others_2": [
+    0.8565,
+    0.8218,
+    0.89
+   ],
+   "away_plain_others_4": [
+    0.8646,
+    0.831,
+    0.8981
+   ],
+   "away_plain_others_8": [
+    0.8727,
+    0.8345,
+    0.9074
+   ],
+   "away_plain_others_end": [
+    0.8565,
+    0.8229,
+    0.89
+   ],
+   "away_plain_misheard": [
+    0.1199,
+    0.0779,
+    0.1681
+   ],
+   "away_plain_back_wrong": [
+    0.0833,
+    0.0312,
+    0.1458
+   ],
+   "away_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_plain_alive": [
+    6.3542,
+    6.1667,
+    6.5833
+   ],
+   "away_plain_max_hz": [
+    20.9052,
+    19.2401,
+    22.7046
+   ],
+   "away_new_0_voice-plain": [
+    -0.1285,
+    -0.1979,
+    -0.0625
+   ],
+   "away_new_1_voice-plain": [
+    -0.059,
+    -0.125,
+    0.0
+   ],
+   "away_new_2_voice-plain": [
+    -0.059,
+    -0.1424,
+    0.0209
+   ],
+   "away_new_4_voice-plain": [
+    -0.1285,
+    -0.2222,
+    -0.0486
+   ],
+   "away_new_8_voice-plain": [
+    -0.0104,
+    -0.0694,
+    0.0486
+   ],
+   "away_new_end_voice-plain": [
+    -0.0208,
+    -0.0764,
+    0.0278
+   ],
+   "away_weigh_new_0": [
+    0.1667,
+    0.1111,
+    0.2292
+   ],
+   "away_weigh_new_1": [
+    0.1806,
+    0.1111,
+    0.2569
+   ],
+   "away_weigh_new_2": [
+    0.184,
+    0.1146,
+    0.2569
+   ],
+   "away_weigh_new_4": [
+    0.1806,
+    0.1111,
+    0.2639
+   ],
+   "away_weigh_new_8": [
+    0.2188,
+    0.1354,
+    0.3056
+   ],
+   "away_weigh_new_end": [
+    0.6493,
+    0.5243,
+    0.7674
+   ],
+   "away_weigh_old_kept_0": [
+    0.967,
+    0.944,
+    0.9857
+   ],
+   "away_weigh_old_kept_1": [
+    0.9635,
+    0.9397,
+    0.9835
+   ],
+   "away_weigh_old_kept_2": [
+    0.9666,
+    0.9436,
+    0.9852
+   ],
+   "away_weigh_old_kept_4": [
+    0.9644,
+    0.9423,
+    0.9826
+   ],
+   "away_weigh_old_kept_8": [
+    0.9661,
+    0.9418,
+    0.9852
+   ],
+   "away_weigh_old_kept_end": [
+    0.9605,
+    0.9384,
+    0.9796
+   ],
+   "away_weigh_others_0": [
+    0.8646,
+    0.8275,
+    0.8993
+   ],
+   "away_weigh_others_1": [
+    0.8762,
+    0.8391,
+    0.9109
+   ],
+   "away_weigh_others_2": [
+    0.8831,
+    0.8426,
+    0.919
+   ],
+   "away_weigh_others_4": [
+    0.8634,
+    0.8252,
+    0.8993
+   ],
+   "away_weigh_others_8": [
+    0.8634,
+    0.8299,
+    0.8958
+   ],
+   "away_weigh_others_end": [
+    0.8681,
+    0.8356,
+    0.8993
+   ],
+   "away_weigh_misheard": [
+    0.1494,
+    0.1179,
+    0.1846
+   ],
+   "away_weigh_back_wrong": [
+    0.9688,
+    0.9374,
+    0.9948
+   ],
+   "away_weigh_doubted": [
+    89.5833,
+    74.3953,
+    105.876
+   ],
+   "away_weigh_alive": [
+    6.4167,
+    6.1875,
+    6.6875
+   ],
+   "away_weigh_max_hz": [
+    20.9083,
+    19.259,
+    22.6972
+   ],
+   "away_new_0_voice-weigh": [
+    -0.0347,
+    -0.0868,
+    0.0208
+   ],
+   "away_new_1_voice-weigh": [
+    0.0035,
+    -0.0486,
+    0.0625
+   ],
+   "away_new_2_voice-weigh": [
+    0.059,
+    -0.0174,
+    0.1389
+   ],
+   "away_new_4_voice-weigh": [
+    0.5694,
+    0.4444,
+    0.6946
+   ],
+   "away_new_8_voice-weigh": [
+    0.6701,
+    0.559,
+    0.7778
+   ],
+   "away_new_end_voice-weigh": [
+    0.2326,
+    0.125,
+    0.3472
+   ],
+   "away_voice_new_0": [
+    0.1319,
+    0.0729,
+    0.1979
+   ],
+   "away_voice_new_1": [
+    0.184,
+    0.1111,
+    0.2674
+   ],
+   "away_voice_new_2": [
+    0.2431,
+    0.1667,
+    0.3264
+   ],
+   "away_voice_new_4": [
+    0.75,
+    0.6528,
+    0.8472
+   ],
+   "away_voice_new_8": [
+    0.8889,
+    0.8194,
+    0.9514
+   ],
+   "away_voice_new_end": [
+    0.8819,
+    0.8194,
+    0.9375
+   ],
+   "away_voice_old_kept_0": [
+    0.9735,
+    0.9523,
+    0.9896
+   ],
+   "away_voice_old_kept_1": [
+    0.9583,
+    0.9349,
+    0.9783
+   ],
+   "away_voice_old_kept_2": [
+    0.9614,
+    0.934,
+    0.9835
+   ],
+   "away_voice_old_kept_4": [
+    0.9488,
+    0.9201,
+    0.9735
+   ],
+   "away_voice_old_kept_8": [
+    0.9423,
+    0.9154,
+    0.9653
+   ],
+   "away_voice_old_kept_end": [
+    0.9592,
+    0.9366,
+    0.9779
+   ],
+   "away_voice_others_0": [
+    0.8808,
+    0.8461,
+    0.9144
+   ],
+   "away_voice_others_1": [
+    0.8912,
+    0.8588,
+    0.9225
+   ],
+   "away_voice_others_2": [
+    0.8646,
+    0.8218,
+    0.9039
+   ],
+   "away_voice_others_4": [
+    0.8843,
+    0.8472,
+    0.919
+   ],
+   "away_voice_others_8": [
+    0.8819,
+    0.8461,
+    0.9144
+   ],
+   "away_voice_others_end": [
+    0.8762,
+    0.8438,
+    0.9074
+   ],
+   "away_voice_misheard": [
+    0.0977,
+    0.0632,
+    0.1377
+   ],
+   "away_voice_back_wrong": [
+    0.2031,
+    0.1145,
+    0.2969
+   ],
+   "away_voice_doubted": [
+    44.75,
+    30.4375,
+    60.3547
+   ],
+   "away_voice_alive": [
+    6.4375,
+    6.2083,
+    6.7083
+   ],
+   "away_voice_max_hz": [
+    20.9083,
+    19.259,
+    22.6972
+   ],
+   "here_plain_new_0": [
+    0.1389,
+    0.0833,
+    0.1979
+   ],
+   "here_plain_new_1": [
+    0.184,
+    0.1181,
+    0.2569
+   ],
+   "here_plain_new_2": [
+    0.2569,
+    0.1736,
+    0.3404
+   ],
+   "here_plain_new_4": [
+    0.8264,
+    0.7569,
+    0.8889
+   ],
+   "here_plain_new_8": [
+    0.9132,
+    0.8715,
+    0.9514
+   ],
+   "here_plain_new_end": [
+    0.8854,
+    0.8403,
+    0.9271
+   ],
+   "here_plain_old_kept_0": [
+    0.9622,
+    0.9362,
+    0.9835
+   ],
+   "here_plain_old_kept_1": [
+    0.9635,
+    0.941,
+    0.9818
+   ],
+   "here_plain_old_kept_2": [
+    0.9648,
+    0.9401,
+    0.9852
+   ],
+   "here_plain_old_kept_4": [
+    0.9596,
+    0.9358,
+    0.9796
+   ],
+   "here_plain_old_kept_8": [
+    0.9492,
+    0.9214,
+    0.9731
+   ],
+   "here_plain_old_kept_end": [
+    0.9536,
+    0.9253,
+    0.9783
+   ],
+   "here_plain_others_0": [
+    0.8542,
+    0.8171,
+    0.89
+   ],
+   "here_plain_others_1": [
+    0.8472,
+    0.8067,
+    0.8866
+   ],
+   "here_plain_others_2": [
+    0.8611,
+    0.8229,
+    0.897
+   ],
+   "here_plain_others_4": [
+    0.8646,
+    0.8299,
+    0.8981
+   ],
+   "here_plain_others_8": [
+    0.8519,
+    0.8137,
+    0.8889
+   ],
+   "here_plain_others_end": [
+    0.8773,
+    0.8414,
+    0.9132
+   ],
+   "here_plain_misheard": [
+    0.1172,
+    0.077,
+    0.1627
+   ],
+   "here_plain_back_wrong": [
+    0.1042,
+    0.0469,
+    0.1719
+   ],
+   "here_plain_doubted": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "here_plain_alive": [
+    6.3542,
+    6.1667,
+    6.5833
+   ],
+   "here_plain_max_hz": [
+    20.9052,
+    19.2401,
+    22.7046
+   ],
+   "here_new_0_voice-plain": [
+    -0.0347,
+    -0.0833,
+    0.0139
+   ],
+   "here_new_1_voice-plain": [
+    -0.0486,
+    -0.1076,
+    0.0035
+   ],
+   "here_new_2_voice-plain": [
+    -0.1215,
+    -0.1979,
+    -0.0451
+   ],
+   "here_new_4_voice-plain": [
+    -0.0486,
+    -0.1458,
+    0.0347
+   ],
+   "here_new_8_voice-plain": [
+    -0.0625,
+    -0.1286,
+    -0.0035
+   ],
+   "here_new_end_voice-plain": [
+    -0.0069,
+    -0.059,
+    0.0417
+   ],
+   "here_voice_new_0": [
+    0.1042,
+    0.0624,
+    0.1493
+   ],
+   "here_voice_new_1": [
+    0.1354,
+    0.0799,
+    0.1979
+   ],
+   "here_voice_new_2": [
+    0.1354,
+    0.0764,
+    0.2014
+   ],
+   "here_voice_new_4": [
+    0.7778,
+    0.6736,
+    0.875
+   ],
+   "here_voice_new_8": [
+    0.8507,
+    0.7674,
+    0.9236
+   ],
+   "here_voice_new_end": [
+    0.8785,
+    0.8229,
+    0.9306
+   ],
+   "here_voice_old_kept_0": [
+    0.9566,
+    0.9327,
+    0.9774
+   ],
+   "here_voice_old_kept_1": [
+    0.9527,
+    0.9258,
+    0.9757
+   ],
+   "here_voice_old_kept_2": [
+    0.9531,
+    0.9236,
+    0.977
+   ],
+   "here_voice_old_kept_4": [
+    0.9596,
+    0.9336,
+    0.9813
+   ],
+   "here_voice_old_kept_8": [
+    0.9544,
+    0.9314,
+    0.974
+   ],
+   "here_voice_old_kept_end": [
+    0.9575,
+    0.931,
+    0.9805
+   ],
+   "here_voice_others_0": [
+    0.8993,
+    0.8634,
+    0.9306
+   ],
+   "here_voice_others_1": [
+    0.8785,
+    0.8461,
+    0.9109
+   ],
+   "here_voice_others_2": [
+    0.8819,
+    0.8449,
+    0.9167
+   ],
+   "here_voice_others_4": [
+    0.875,
+    0.8403,
+    0.9074
+   ],
+   "here_voice_others_8": [
+    0.8796,
+    0.8438,
+    0.9132
+   ],
+   "here_voice_others_end": [
+    0.875,
+    0.8391,
+    0.9086
+   ],
+   "here_voice_misheard": [
+    0.0969,
+    0.0629,
+    0.1357
+   ],
+   "here_voice_back_wrong": [
+    0.1615,
+    0.0781,
+    0.25
+   ],
+   "here_voice_doubted": [
+    45.7083,
+    30.9161,
+    62.0839
+   ],
+   "here_voice_alive": [
+    6.4375,
+    6.2083,
+    6.6875
+   ],
+   "here_voice_max_hz": [
+    20.9031,
+    19.2396,
+    22.6972
+   ],
+   "new_0_plain_away-here": [
+    0.1215,
+    0.0485,
+    0.1979
+   ],
+   "new_1_plain_away-here": [
+    0.059,
+    -0.0069,
+    0.1319
+   ],
+   "new_2_plain_away-here": [
+    0.0451,
+    -0.0382,
+    0.1354
+   ],
+   "new_4_plain_away-here": [
+    0.0521,
+    0.0,
+    0.1042
+   ],
+   "new_8_plain_away-here": [
+    -0.0139,
+    -0.0556,
+    0.0243
+   ],
+   "new_end_plain_away-here": [
+    0.0174,
+    -0.0139,
+    0.0521
+   ],
+   "others_plain_8-0": [
+    0.0104,
+    -0.0127,
+    0.0347
+   ],
+   "new_0_voice_away-here": [
+    0.0278,
+    -0.0278,
+    0.0868
+   ],
+   "new_1_voice_away-here": [
+    0.0486,
+    -0.0243,
+    0.1285
+   ],
+   "new_2_voice_away-here": [
+    0.1076,
+    0.0382,
+    0.184
+   ],
+   "new_4_voice_away-here": [
+    -0.0278,
+    -0.125,
+    0.0694
+   ],
+   "new_8_voice_away-here": [
+    0.0382,
+    -0.0139,
+    0.0972
+   ],
+   "new_end_voice_away-here": [
+    0.0035,
+    -0.0312,
+    0.0382
+   ],
+   "others_voice_8-0": [
+    0.0012,
+    -0.0289,
+    0.0313
+   ],
+   "wirings": 48
+  }
+ }
+}

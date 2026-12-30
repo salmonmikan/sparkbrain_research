@@ -1,0 +1,54 @@
+{
+ "both_blocks": {
+  "A_one_clean": true,
+  "A_one_sure": true,
+  "A_pairs_clean": true,
+  "A_pairs_sure": true,
+  "A_all_clean": true,
+  "A_all_sure": true,
+  "N1_all_fewer": true,
+  "N2_pairs_fewer": true,
+  "K1_all_recall_less": true,
+  "K2_all_less_than_open": true,
+  "W1_mixed_more": false,
+  "W2_shared_kept_more": true
+ },
+ "yes": {
+  "keeps_apart_one": true,
+  "keeps_apart_pairs": true,
+  "keeps_apart_all": true,
+  "because_it_narrows": true,
+  "at_a_price": true,
+  "one_twin_is_harder_than_three": false
+ },
+ "blocks": {
+  "a": {
+   "A_one_clean": true,
+   "A_one_sure": true,
+   "A_pairs_clean": true,
+   "A_pairs_sure": true,
+   "A_all_clean": true,
+   "A_all_sure": true,
+   "N1_all_fewer": true,
+   "N2_pairs_fewer": true,
+   "K1_all_recall_less": true,
+   "K2_all_less_than_open": true,
+   "W1_mixed_more": true,
+   "W2_shared_kept_more": true
+  },
+  "b": {
+   "A_one_clean": true,
+   "A_one_sure": true,
+   "A_pairs_clean": true,
+   "A_pairs_sure": true,
+   "A_all_clean": true,
+   "A_all_sure": true,
+   "N1_all_fewer": true,
+   "N2_pairs_fewer": true,
+   "K1_all_recall_less": true,
+   "K2_all_less_than_open": true,
+   "W1_mixed_more": false,
+   "W2_shared_kept_more": true
+  }
+ }
+}

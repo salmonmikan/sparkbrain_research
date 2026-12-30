@@ -1,0 +1,138 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# 計画と判定の線は本番の前に固定した（notes/exp1_plan_20261230.md）。
+# 本番は配線 9001–9061 の 61 通り（使えたのは 32）、seed 1800–1803、おさえる力 2。
+# コマンドは 61 通りの配線を場から動かし直して（4 コアで約 75 分）、そのあとまとめる。
+# --rerun を外すと、保存した配線ごとの summary.json をまとめるだけになる（追試には数えない）。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-30
+statement = "入力を止めて 20 分たっても、場が自分の発火から学び続けると、教えた順は最初の場所を突いたときの約 49% で端まで通る（止めた直後は約 51%）"
+metric = "relay_replay_1200"
+value = 0.4918
+tolerance = 0.12
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ 20 分を何も発火しない静かな場ですごすと、端まで通るのは約 3% まで減る"
+metric = "relay_silent_1200"
+value = 0.0334
+tolerance = 0.05
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-30
+statement = "20 分後、自分の発火から学ぶ場は、静かな場より約 46 ポイント多く端まで通る（98.3% 区間 [35, 57]）"
+metric = "kept"
+value = 0.4584
+tolerance = 0.12
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-30
+statement = "発火の量が同じでも、まとまりどうしの順を崩したものから学ぶと、そのままより約 27 ポイント少ない（98.3% 区間 [21, 34]）"
+metric = "order"
+value = 0.273
+tolerance = 0.09
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-30
+statement = "端まで通る再生だけをばらばらにすると、同じ再生を崩さずに動かしたときより約 14 ポイント少ない（98.3% 区間 [9, 19]）"
+metric = "runs"
+value = 0.1375
+tolerance = 0.07
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-30
+statement = "再生のある場では、20 分での変化は約 −2 ポイントで、減ったとは言えない（98.3% 区間 [−5, 2]）"
+metric = "replay_minus_start"
+value = -0.0172
+tolerance = 0.05
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-30
+statement = "教えた順の逆の順は、20 分の再生で強まらない（0 ポイント、98.3% 区間 [−0.4, 0.7]）"
+metric = "back_minus_start"
+value = 0.0016
+tolerance = 0.02
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-30
+statement = "ばらばらの順を教えた場では、20 分の再生で、どの向きも通りやすくならない（約 −2 ポイント、98.3% 区間 [−5, 1]）"
+metric = "shuffled_minus_start"
+value = -0.0178
+tolerance = 0.05
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
+result = "research/replay-consolidation/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-31
+statement = "今の決まり（入力がないあいだの発火を「使った」と数えない）では、20 分再生した場を静かにして 10 分後の割合は、再生していない場よりよくならない（約 −4 ポイント、98.3% 区間 [−6.5, −1.2]）"
+metric = "alone"
+value = -0.0385
+tolerance = 0.05
+command = "python research/replay-consolidation/code/harden.py --out {out} --across research/replay-consolidation/results/exp2/main --rerun"
+result = "research/replay-consolidation/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ再生の発火を 0.01 倍で「使った」と数えると、静かにして 10 分後に端まで通る割合が約 17 ポイント高い（98.3% 区間 [10, 24]）"
+metric = "harder"
+value = 0.1744
+tolerance = 0.07
+command = "python research/replay-consolidation/code/harden.py --out {out} --across research/replay-consolidation/results/exp2/main --rerun"
+result = "research/replay-consolidation/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-31
+statement = "そのうち約 11 ポイントは順による。強さは同じまま、回数だけを、順を崩した同じ量の発火で数えたものに置きかえると、そのぶん下がる（98.3% 区間 [5, 16]）"
+metric = "order"
+value = 0.1055
+tolerance = 0.06
+command = "python research/replay-consolidation/code/harden.py --out {out} --across research/replay-consolidation/results/exp2/main --rerun"
+result = "research/replay-consolidation/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい 32 配線で、再生を 20 分続けた直後の割合は約 44%（実験1の配線では 49%。教えた直後は 50% と 51%）"
+metric = "relay_kept_0"
+value = 0.4352
+tolerance = 0.1
+command = "python research/replay-consolidation/code/harden.py --out {out} --across research/replay-consolidation/results/exp2/main --rerun"
+result = "research/replay-consolidation/results/exp2/main/across/result.json"
