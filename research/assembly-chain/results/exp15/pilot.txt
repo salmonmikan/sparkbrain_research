@@ -1,0 +1,12 @@
+# pilot of experiment 15: wirings already used by experiment 14 (625-634), seeds 5500-5503; not evidence
+8 run 8 usable
+learned    len 1.72 other 0.14 rest 0.15 end 0.024 rest 0.004 put 0 both ways 0 runaway 0
+filled     len 3.17 other 0.23 rest 0.24 end 0.245 rest 0.020 put 207 both ways 7 runaway 0
+elsewhere  len 1.61 other 0.13 rest 0.13 end 0.027 rest 0.002 put 207 both ways 0 runaway 0
+backward   len 1.24 other 0.13 rest 0.14 end 0.019 rest 0.000 put 219 both ways 0 runaway 0
+added      len 3.33 other 0.23 rest 0.23 end 0.323 rest 0.023 put 207 both ways 8 runaway 0
+bare       len 3.39 other 0.25 rest 0.25 end 0.454 rest 0.030 put 224 both ways 7 runaway 0
+source     len 1.94 other 0.14 rest 0.15 end 0.064 rest 0.004 put 0 both ways 1 runaway 0
+{'learned': np.float64(0.22), 'elsewhere': np.float64(0.218), 'backward': np.float64(0.226)} cause 7 end 7
+steps learned [0.81 0.75 0.81 0.59 0.72 0.56 0.64 0.55] filled 0.35
+follows 0.41 0.81 into 0.26 1.57

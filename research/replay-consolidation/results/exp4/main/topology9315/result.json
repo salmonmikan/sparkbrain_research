@@ -1,0 +1,57 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "replay-consolidation",
+ "agent": "claude-duet",
+ "commit": "b71de06",
+ "metrics": {
+  "topology": 9315
+ },
+ "created": "2026-12-31T04:15:49+09:00",
+ "command": "python research/replay-consolidation/code/give.py --out research/replay-consolidation/results/exp4/main/topology9315 --topology 9315 --seeds 1812 1816 --times 0 1 2 3",
+ "seeds": [
+  1812,
+  1813,
+  1814,
+  1815
+ ],
+ "config": {
+  "times_s": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "stages": [
+   0,
+   20,
+   80,
+   "silent"
+  ],
+  "kinds": [
+   "c0",
+   "c10",
+   "f10"
+  ],
+  "counts": {
+   "c0": 0.0,
+   "c10": 0.1,
+   "f03": 0.03,
+   "f10": 0.1,
+   "f100": 1.0
+  },
+  "level": 0.9875,
+  "wait_s": 1200,
+  "silent_s": 600,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "arms": [
+   "LMR",
+   "RML",
+   "shuffled"
+  ],
+  "topology": 9315
+ },
+ "raw": [
+  "research/replay-consolidation/results/exp4/main/topology9315/raw.npz"
+ ]
+}
