@@ -1,0 +1,1144 @@
+{
+ "four_scenes_and_back": true,
+ "final": {
+  "H1_all_kept": true,
+  "H2_right_one_first_when_back": true,
+  "H3_right_one_first_when_mixed": true,
+  "H4_no_more_units": true,
+  "H5_mishears_less": true,
+  "H6_better_when_back": false,
+  "H7_no_worse_than_the_table": true
+ },
+ "blocks": {
+  "a": {
+   "H1_all_kept": true,
+   "H2_right_one_first_when_back": true,
+   "H3_right_one_first_when_mixed": true,
+   "H4_no_more_units": true,
+   "H5_mishears_less": true,
+   "H6_better_when_back": false,
+   "H7_no_worse_than_the_table": true
+  },
+  "b": {
+   "H1_all_kept": true,
+   "H2_right_one_first_when_back": true,
+   "H3_right_one_first_when_mixed": true,
+   "H4_no_more_units": true,
+   "H5_mishears_less": true,
+   "H6_better_when_back": false,
+   "H7_no_worse_than_the_table": false
+  },
+  "both": {
+   "H1_all_kept": true,
+   "H2_right_one_first_when_back": true,
+   "H3_right_one_first_when_mixed": true,
+   "H4_no_more_units": true,
+   "H5_mishears_less": true,
+   "H6_better_when_back": false,
+   "H7_no_worse_than_the_table": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "ring_mixed_first": [
+    0.8299,
+    0.7778,
+    0.8767
+   ],
+   "ring_back0_first": [
+    0.8542,
+    0.7639,
+    0.9306
+   ],
+   "ring_back1_first": [
+    0.8333,
+    0.7361,
+    0.9167
+   ],
+   "ring_back_first": [
+    0.8438,
+    0.7778,
+    0.9028
+   ],
+   "ring_back_turned": [
+    0.9132,
+    0.8333,
+    0.9722
+   ],
+   "ring_mixed_turned": [
+    0.9688,
+    0.9375,
+    0.9931
+   ],
+   "ring_mixed_kept": [
+    0.8194,
+    0.7422,
+    0.8876
+   ],
+   "ring_back_kept": [
+    0.8151,
+    0.7452,
+    0.8772
+   ],
+   "ring_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_back_right": [
+    0.9826,
+    0.9583,
+    1.0
+   ],
+   "ring_misheard": [
+    0.1343,
+    0.0615,
+    0.2234
+   ],
+   "ring_late_right": [
+    0.3524,
+    0.228,
+    0.4925
+   ],
+   "ring_stood": [
+    0.9058,
+    0.8323,
+    0.9625
+   ],
+   "ring_alive_240": [
+    13.5833,
+    12.75,
+    14.5417
+   ],
+   "ring_alive": [
+    13.6667,
+    12.6667,
+    14.8333
+   ],
+   "twice_mixed_first": [
+    0.8229,
+    0.7795,
+    0.8663
+   ],
+   "twice_back0_first": [
+    0.7986,
+    0.6875,
+    0.8958
+   ],
+   "twice_back1_first": [
+    0.7778,
+    0.6806,
+    0.8611
+   ],
+   "twice_back_first": [
+    0.7882,
+    0.7083,
+    0.8646
+   ],
+   "twice_back_turned": [
+    0.9236,
+    0.875,
+    0.9653
+   ],
+   "twice_mixed_turned": [
+    0.9826,
+    0.9653,
+    0.9965
+   ],
+   "twice_mixed_kept": [
+    0.8273,
+    0.7552,
+    0.8898
+   ],
+   "twice_back_kept": [
+    0.7943,
+    0.7187,
+    0.8607
+   ],
+   "twice_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_back_right": [
+    0.9792,
+    0.9635,
+    0.9913
+   ],
+   "twice_misheard": [
+    0.0408,
+    0.0181,
+    0.0772
+   ],
+   "twice_late_right": [
+    0.0768,
+    0.0137,
+    0.1752
+   ],
+   "twice_stood": [
+    0.9672,
+    0.94,
+    0.9853
+   ],
+   "twice_alive_240": [
+    13.5833,
+    12.8333,
+    14.4167
+   ],
+   "twice_alive": [
+    14.2083,
+    13.3333,
+    15.2083
+   ],
+   "ring_told_mixed_first": [
+    0.8767,
+    0.8385,
+    0.9115
+   ],
+   "ring_told_back0_first": [
+    0.8611,
+    0.7917,
+    0.9306
+   ],
+   "ring_told_back1_first": [
+    0.8542,
+    0.7778,
+    0.9236
+   ],
+   "ring_told_back_first": [
+    0.8576,
+    0.7986,
+    0.9132
+   ],
+   "ring_told_back_turned": [
+    0.9722,
+    0.9444,
+    0.9931
+   ],
+   "ring_told_mixed_turned": [
+    0.9931,
+    0.9792,
+    1.0
+   ],
+   "ring_told_mixed_kept": [
+    0.8082,
+    0.7496,
+    0.8628
+   ],
+   "ring_told_back_kept": [
+    0.8047,
+    0.7444,
+    0.8598
+   ],
+   "ring_told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_back_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_misheard": [
+    0.001,
+    0.0,
+    0.0031
+   ],
+   "ring_told_late_right": [
+    0.976,
+    0.9281,
+    1.0
+   ],
+   "ring_told_stood": [
+    0.9993,
+    0.9978,
+    1.0
+   ],
+   "ring_told_alive_240": [
+    12.2917,
+    12.0417,
+    12.6667
+   ],
+   "ring_told_alive": [
+    12.375,
+    12.0833,
+    12.7917
+   ],
+   "table_mixed_first": [
+    0.8576,
+    0.8108,
+    0.9028
+   ],
+   "table_back0_first": [
+    0.7431,
+    0.6181,
+    0.8611
+   ],
+   "table_back1_first": [
+    0.7639,
+    0.6667,
+    0.8472
+   ],
+   "table_back_first": [
+    0.7535,
+    0.6632,
+    0.8333
+   ],
+   "table_back_turned": [
+    0.8646,
+    0.7847,
+    0.934
+   ],
+   "table_mixed_turned": [
+    0.9462,
+    0.908,
+    0.9775
+   ],
+   "table_mixed_kept": [
+    0.9501,
+    0.9084,
+    0.9822
+   ],
+   "table_back_kept": [
+    0.9466,
+    0.8989,
+    0.9835
+   ],
+   "table_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "table_back_right": [
+    0.8681,
+    0.783,
+    0.9375
+   ],
+   "table_misheard": [
+    0.1406,
+    0.0735,
+    0.2265
+   ],
+   "table_late_right": [
+    0.0521,
+    0.0281,
+    0.0788
+   ],
+   "table_stood": [
+    0.8748,
+    0.8062,
+    0.9293
+   ],
+   "table_alive_240": [
+    6.375,
+    6.125,
+    6.6667
+   ],
+   "table_alive": [
+    6.375,
+    6.125,
+    6.6667
+   ],
+   "back_first_twice-ring": [
+    -0.0556,
+    -0.1528,
+    0.0383
+   ],
+   "mixed_first_twice-ring": [
+    -0.0069,
+    -0.0451,
+    0.033
+   ],
+   "misheard_twice-ring": [
+    -0.0934,
+    -0.1603,
+    -0.0377
+   ],
+   "back_first_twice-table": [
+    0.0347,
+    -0.0729,
+    0.1562
+   ],
+   "mixed_first_twice-table": [
+    -0.0347,
+    -0.0938,
+    0.0208
+   ],
+   "misheard_twice-table": [
+    -0.0998,
+    -0.1597,
+    -0.0491
+   ],
+   "back_first_twice-ring_told": [
+    -0.0694,
+    -0.1389,
+    0.0
+   ],
+   "mixed_first_twice-ring_told": [
+    -0.0538,
+    -0.0903,
+    -0.0191
+   ],
+   "misheard_twice-ring_told": [
+    0.0398,
+    0.0174,
+    0.0757
+   ],
+   "back_first_ring-table": [
+    0.0903,
+    -0.0001,
+    0.1875
+   ],
+   "mixed_first_ring-table": [
+    -0.0278,
+    -0.0764,
+    0.0243
+   ],
+   "misheard_ring-table": [
+    -0.0064,
+    -0.0666,
+    0.0641
+   ],
+   "twice_alive_grows": [
+    0.625,
+    0.2917,
+    1.0
+   ]
+  },
+  "b": {
+   "ring_mixed_first": [
+    0.8177,
+    0.7778,
+    0.8576
+   ],
+   "ring_back0_first": [
+    0.8542,
+    0.7847,
+    0.9167
+   ],
+   "ring_back1_first": [
+    0.7639,
+    0.6528,
+    0.8611
+   ],
+   "ring_back_first": [
+    0.809,
+    0.7396,
+    0.875
+   ],
+   "ring_back_turned": [
+    0.9132,
+    0.8542,
+    0.9618
+   ],
+   "ring_mixed_turned": [
+    0.9462,
+    0.9132,
+    0.9757
+   ],
+   "ring_mixed_kept": [
+    0.8359,
+    0.7847,
+    0.8841
+   ],
+   "ring_back_kept": [
+    0.8299,
+    0.7756,
+    0.8824
+   ],
+   "ring_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_back_right": [
+    0.9792,
+    0.9601,
+    0.9948
+   ],
+   "ring_misheard": [
+    0.2325,
+    0.1463,
+    0.3271
+   ],
+   "ring_late_right": [
+    0.2363,
+    0.1798,
+    0.3184
+   ],
+   "ring_stood": [
+    0.8449,
+    0.7802,
+    0.9032
+   ],
+   "ring_alive_240": [
+    14.9167,
+    14.0833,
+    15.7917
+   ],
+   "ring_alive": [
+    14.7917,
+    13.9583,
+    15.625
+   ],
+   "twice_mixed_first": [
+    0.8733,
+    0.8264,
+    0.9202
+   ],
+   "twice_back0_first": [
+    0.8194,
+    0.7361,
+    0.9028
+   ],
+   "twice_back1_first": [
+    0.7917,
+    0.6944,
+    0.8889
+   ],
+   "twice_back_first": [
+    0.8056,
+    0.7361,
+    0.8613
+   ],
+   "twice_back_turned": [
+    0.9583,
+    0.9236,
+    0.9861
+   ],
+   "twice_mixed_turned": [
+    0.9896,
+    0.9792,
+    1.0
+   ],
+   "twice_mixed_kept": [
+    0.7999,
+    0.7344,
+    0.8559
+   ],
+   "twice_back_kept": [
+    0.7609,
+    0.6984,
+    0.8164
+   ],
+   "twice_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_back_right": [
+    0.9792,
+    0.9566,
+    0.9948
+   ],
+   "twice_misheard": [
+    0.0501,
+    0.0193,
+    0.0929
+   ],
+   "twice_late_right": [
+    0.055,
+    0.0207,
+    0.095
+   ],
+   "twice_stood": [
+    0.9632,
+    0.9373,
+    0.983
+   ],
+   "twice_alive_240": [
+    13.4583,
+    12.625,
+    14.375
+   ],
+   "twice_alive": [
+    14.2083,
+    13.2083,
+    15.2083
+   ],
+   "ring_told_mixed_first": [
+    0.8993,
+    0.8559,
+    0.9392
+   ],
+   "ring_told_back0_first": [
+    0.9028,
+    0.8194,
+    0.9722
+   ],
+   "ring_told_back1_first": [
+    0.875,
+    0.8056,
+    0.9306
+   ],
+   "ring_told_back_first": [
+    0.8889,
+    0.8401,
+    0.9375
+   ],
+   "ring_told_back_turned": [
+    0.9792,
+    0.9444,
+    1.0
+   ],
+   "ring_told_mixed_turned": [
+    0.9948,
+    0.9844,
+    1.0
+   ],
+   "ring_told_mixed_kept": [
+    0.763,
+    0.6966,
+    0.8216
+   ],
+   "ring_told_back_kept": [
+    0.793,
+    0.7461,
+    0.8394
+   ],
+   "ring_told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_back_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_misheard": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ring_told_late_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_stood": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_alive_240": [
+    12.3333,
+    12.125,
+    12.5833
+   ],
+   "ring_told_alive": [
+    12.5417,
+    12.2083,
+    12.9167
+   ],
+   "table_mixed_first": [
+    0.8872,
+    0.8438,
+    0.9253
+   ],
+   "table_back0_first": [
+    0.7847,
+    0.6667,
+    0.8889
+   ],
+   "table_back1_first": [
+    0.8125,
+    0.6944,
+    0.9167
+   ],
+   "table_back_first": [
+    0.7986,
+    0.7049,
+    0.8854
+   ],
+   "table_back_turned": [
+    0.9062,
+    0.8403,
+    0.9653
+   ],
+   "table_mixed_turned": [
+    0.9757,
+    0.9549,
+    0.9931
+   ],
+   "table_mixed_kept": [
+    0.9683,
+    0.9262,
+    0.9944
+   ],
+   "table_back_kept": [
+    0.9779,
+    0.9592,
+    0.9922
+   ],
+   "table_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "table_back_right": [
+    0.8785,
+    0.8142,
+    0.9306
+   ],
+   "table_misheard": [
+    0.1749,
+    0.1044,
+    0.2504
+   ],
+   "table_late_right": [
+    0.058,
+    0.0331,
+    0.0843
+   ],
+   "table_stood": [
+    0.8695,
+    0.8159,
+    0.9178
+   ],
+   "table_alive_240": [
+    6.0833,
+    6.0,
+    6.25
+   ],
+   "table_alive": [
+    6.125,
+    6.0,
+    6.3333
+   ],
+   "back_first_twice-ring": [
+    -0.0035,
+    -0.0729,
+    0.0694
+   ],
+   "mixed_first_twice-ring": [
+    0.0556,
+    -0.0122,
+    0.1215
+   ],
+   "misheard_twice-ring": [
+    -0.1824,
+    -0.2571,
+    -0.1153
+   ],
+   "back_first_twice-table": [
+    0.0069,
+    -0.1147,
+    0.1354
+   ],
+   "mixed_first_twice-table": [
+    -0.0139,
+    -0.0781,
+    0.0469
+   ],
+   "misheard_twice-table": [
+    -0.1248,
+    -0.21,
+    -0.0429
+   ],
+   "back_first_twice-ring_told": [
+    -0.0833,
+    -0.1528,
+    -0.0139
+   ],
+   "mixed_first_twice-ring_told": [
+    -0.026,
+    -0.092,
+    0.0417
+   ],
+   "misheard_twice-ring_told": [
+    0.0501,
+    0.0193,
+    0.0929
+   ],
+   "back_first_ring-table": [
+    0.0104,
+    -0.1111,
+    0.1286
+   ],
+   "mixed_first_ring-table": [
+    -0.0694,
+    -0.1128,
+    -0.0243
+   ],
+   "misheard_ring-table": [
+    0.0576,
+    -0.058,
+    0.1767
+   ],
+   "twice_alive_grows": [
+    0.75,
+    0.25,
+    1.2917
+   ]
+  },
+  "both": {
+   "ring_mixed_first": [
+    0.8238,
+    0.7917,
+    0.8568
+   ],
+   "ring_back0_first": [
+    0.8542,
+    0.7986,
+    0.9097
+   ],
+   "ring_back1_first": [
+    0.7986,
+    0.7222,
+    0.8681
+   ],
+   "ring_back_first": [
+    0.8264,
+    0.776,
+    0.8715
+   ],
+   "ring_back_turned": [
+    0.9132,
+    0.8646,
+    0.9531
+   ],
+   "ring_mixed_turned": [
+    0.9575,
+    0.934,
+    0.9774
+   ],
+   "ring_mixed_kept": [
+    0.8277,
+    0.7786,
+    0.8707
+   ],
+   "ring_back_kept": [
+    0.8225,
+    0.7789,
+    0.8639
+   ],
+   "ring_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_back_right": [
+    0.9809,
+    0.9661,
+    0.9931
+   ],
+   "ring_misheard": [
+    0.1834,
+    0.1246,
+    0.2506
+   ],
+   "ring_late_right": [
+    0.2944,
+    0.2192,
+    0.3785
+   ],
+   "ring_stood": [
+    0.8753,
+    0.8248,
+    0.9182
+   ],
+   "ring_alive_240": [
+    14.25,
+    13.6042,
+    14.9375
+   ],
+   "ring_alive": [
+    14.2292,
+    13.5417,
+    14.9792
+   ],
+   "twice_mixed_first": [
+    0.8481,
+    0.8151,
+    0.8819
+   ],
+   "twice_back0_first": [
+    0.809,
+    0.7396,
+    0.875
+   ],
+   "twice_back1_first": [
+    0.7847,
+    0.7153,
+    0.8472
+   ],
+   "twice_back_first": [
+    0.7969,
+    0.7465,
+    0.8472
+   ],
+   "twice_back_turned": [
+    0.941,
+    0.9097,
+    0.9688
+   ],
+   "twice_mixed_turned": [
+    0.9861,
+    0.9757,
+    0.9948
+   ],
+   "twice_mixed_kept": [
+    0.8136,
+    0.7643,
+    0.8561
+   ],
+   "twice_back_kept": [
+    0.7776,
+    0.7268,
+    0.8244
+   ],
+   "twice_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_back_right": [
+    0.9792,
+    0.9661,
+    0.9905
+   ],
+   "twice_misheard": [
+    0.0455,
+    0.0234,
+    0.0742
+   ],
+   "twice_late_right": [
+    0.0659,
+    0.0278,
+    0.1182
+   ],
+   "twice_stood": [
+    0.9652,
+    0.946,
+    0.98
+   ],
+   "twice_alive_240": [
+    13.5208,
+    12.9583,
+    14.125
+   ],
+   "twice_alive": [
+    14.2083,
+    13.5208,
+    14.9375
+   ],
+   "ring_told_mixed_first": [
+    0.888,
+    0.8594,
+    0.9158
+   ],
+   "ring_told_back0_first": [
+    0.8819,
+    0.8333,
+    0.9306
+   ],
+   "ring_told_back1_first": [
+    0.8646,
+    0.8125,
+    0.9132
+   ],
+   "ring_told_back_first": [
+    0.8733,
+    0.8351,
+    0.9097
+   ],
+   "ring_told_back_turned": [
+    0.9757,
+    0.9549,
+    0.9931
+   ],
+   "ring_told_mixed_turned": [
+    0.9939,
+    0.9844,
+    1.0
+   ],
+   "ring_told_mixed_kept": [
+    0.7856,
+    0.7428,
+    0.8273
+   ],
+   "ring_told_back_kept": [
+    0.7988,
+    0.7602,
+    0.8342
+   ],
+   "ring_told_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_back_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ring_told_misheard": [
+    0.0005,
+    0.0,
+    0.0016
+   ],
+   "ring_told_late_right": [
+    0.988,
+    0.9641,
+    1.0
+   ],
+   "ring_told_stood": [
+    0.9996,
+    0.9989,
+    1.0
+   ],
+   "ring_told_alive_240": [
+    12.3125,
+    12.125,
+    12.5417
+   ],
+   "ring_told_alive": [
+    12.4583,
+    12.2292,
+    12.7292
+   ],
+   "table_mixed_first": [
+    0.8724,
+    0.8403,
+    0.9036
+   ],
+   "table_back0_first": [
+    0.7639,
+    0.6771,
+    0.8438
+   ],
+   "table_back1_first": [
+    0.7882,
+    0.7153,
+    0.8576
+   ],
+   "table_back_first": [
+    0.776,
+    0.7118,
+    0.8351
+   ],
+   "table_back_turned": [
+    0.8854,
+    0.8316,
+    0.9306
+   ],
+   "table_mixed_turned": [
+    0.9609,
+    0.9384,
+    0.98
+   ],
+   "table_mixed_kept": [
+    0.9592,
+    0.9288,
+    0.9822
+   ],
+   "table_back_kept": [
+    0.9622,
+    0.9355,
+    0.9822
+   ],
+   "table_sparks_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "table_back_right": [
+    0.8733,
+    0.8186,
+    0.9175
+   ],
+   "table_misheard": [
+    0.1578,
+    0.1074,
+    0.2146
+   ],
+   "table_late_right": [
+    0.0551,
+    0.0369,
+    0.0738
+   ],
+   "table_stood": [
+    0.8721,
+    0.8276,
+    0.9094
+   ],
+   "table_alive_240": [
+    6.2292,
+    6.0833,
+    6.4167
+   ],
+   "table_alive": [
+    6.25,
+    6.1042,
+    6.4375
+   ],
+   "back_first_twice-ring": [
+    -0.0295,
+    -0.0885,
+    0.033
+   ],
+   "mixed_first_twice-ring": [
+    0.0243,
+    -0.0139,
+    0.0634
+   ],
+   "misheard_twice-ring": [
+    -0.1379,
+    -0.1877,
+    -0.0924
+   ],
+   "back_first_twice-table": [
+    0.0208,
+    -0.0608,
+    0.1076
+   ],
+   "mixed_first_twice-table": [
+    -0.0243,
+    -0.0668,
+    0.0191
+   ],
+   "misheard_twice-table": [
+    -0.1123,
+    -0.1635,
+    -0.0656
+   ],
+   "back_first_twice-ring_told": [
+    -0.0764,
+    -0.125,
+    -0.0278
+   ],
+   "mixed_first_twice-ring_told": [
+    -0.0399,
+    -0.0773,
+    -0.0017
+   ],
+   "misheard_twice-ring_told": [
+    0.0449,
+    0.0229,
+    0.0739
+   ],
+   "back_first_ring-table": [
+    0.0503,
+    -0.0278,
+    0.1285
+   ],
+   "mixed_first_ring-table": [
+    -0.0486,
+    -0.0842,
+    -0.0122
+   ],
+   "misheard_ring-table": [
+    0.0256,
+    -0.04,
+    0.0955
+   ],
+   "twice_alive_grows": [
+    0.6875,
+    0.375,
+    1.0417
+   ]
+  }
+ }
+}
