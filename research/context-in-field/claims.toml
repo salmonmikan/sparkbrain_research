@@ -442,3 +442,58 @@ value = 0.5556
 tolerance = 0.1
 command = "python research/context-in-field/code/seats.py --out {out} --seeds 8000 8024"
 result = "research/context-in-field/results/exp6_a/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形では、約 12 分来なかった場面に戻ったとき、正しいほうの続きが約 90% で先に出る（もう 1 組では 84%。偶然は 50%）"
+metric = "back_first__ring_told"
+value = 0.8993
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える外の表の形では、約 12 分来なかった場面に戻ったとき、正しいほうの続きが約 94% で先に出る（もう 1 組では 93%）"
+metric = "back_first__table_told"
+value = 0.941
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形では、約 12 分来なかった場面の Spark のつながりが、生まれたときの約 0.76 倍に薄れる（もう 1 組では 0.77 倍）"
+metric = "back_strength__ring_told"
+value = 0.7641
+tolerance = 0.05
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える外の表の形では、約 12 分来なかった場面の Spark のつながりがほとんど薄れない（もう 1 組でも 1.00 倍）"
+metric = "back_strength__table_told"
+value = 0.9968
+tolerance = 0.05
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面をプログラムが教える輪の形で、Spark のつながりだけを生まれたときの強さに戻して読むと、戻った場面で正しいほうの続きが約 93% で先に出る（もう 1 組では 89%）"
+metric = "back_first_full__ring_told"
+value = 0.934
+tolerance = 0.1
+command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
+result = "research/context-in-field/results/exp7_a/result.json"

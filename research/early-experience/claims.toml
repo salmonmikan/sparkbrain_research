@@ -658,3 +658,58 @@ value = 1.1688
 tolerance = 0.15
 command = "python research/early-experience/code/notice.py --out {out}"
 result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいて足す場は、4 回目に初めて違う経験が来ると、同じ経験がまた来たときの約 3 倍の細胞をそのあいだに足す"
+metric = "last_born_new_over_alike"
+value = 3.2526
+tolerance = 0.9
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい経験に細胞を多く使うから、その経験が多く残る（同じ場が、いつもの経験と同じ数だけ使ったときとの差。`steady` の細胞何個分か）"
+metric = "last_held_new_noticed_minus_borrowed"
+value = 4.6026
+tolerance = 1.6
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 回目の新しい経験は、気づいて足すほうが、一定の間隔で足すより多く残る（`steady` の細胞何個分か）"
+metric = "last_held_new_noticed_minus_regular"
+value = 4.2496
+tolerance = 1.6
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 回目の新しい経験について、気づいて足す場は、始まりを外から教えて足す場の半分より多く持つ（同じとも、多いとも言えない）"
+metric = "last_held_new_noticed_over_steady"
+value = 1.1901
+tolerance = 0.4
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-31
+statement = "暮らし全体で持っている量は、気づいて足すほうが一定の間隔の約 1.35 倍だが、決めておいた線（下端 > 1.2）にはわずかに届かない"
+metric = "held_noticed_over_regular"
+value = 1.3481
+tolerance = 0.2
+command = "python research/early-experience/code/familiar.py --out {out}"
+result = "research/early-experience/results/exp7/result.json"
