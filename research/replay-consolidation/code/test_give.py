@@ -1,5 +1,7 @@
 """Kept apart, the field's own firing slows the fading of a link and leaves its giving way alone."""
 
+import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -46,3 +48,17 @@ def test_the_lines(monkeypatch):
     assert answer(up, up, flat) == "both"
     assert answer(up, up, wide) == "eased"
     assert answer(up, flat, flat) == answer(flat, up, flat) == "open"
+
+
+def test_no_verdict_from_too_few_wirings(monkeypatch, tmp_path):
+    main = Path(give.__file__).parents[1] / "results" / "exp4" / "main"
+    dirs = [d for d in sorted(main.glob("topology*"))]
+    usable = [d for d in dirs if json.loads((d / "summary.json").read_text())["usable"]]
+    for d in usable[:-1]:
+        (tmp_path / d.name).mkdir()
+        shutil.copy(d / "summary.json", tmp_path / d.name)
+    argv = ["give.py", "--out", str(tmp_path / "across"), "--across", str(tmp_path)]
+    monkeypatch.setattr(sys, "argv", argv)
+    give.main()
+    got = json.loads((tmp_path / "across" / "summary.json").read_text())
+    assert got == {"run": 63, "usable": 63}

@@ -435,7 +435,7 @@ def main() -> None:
 
 def run(
     name: str, doc: str | None, first: int, seeds_: list[int], config: dict[str, Any],
-    collect: Any, summarise: Any, over_wirings: Any,
+    collect: Any, summarise: Any, over_wirings: Any, needed: int = NEEDED,
 ) -> None:  # fmt: skip
     p = argparse.ArgumentParser(description=doc)
     p.add_argument("--out", type=Path, required=True)
@@ -497,7 +497,7 @@ def run(
         rows = [json.loads((d / "summary.json").read_text()) for d in dirs]
         used = [r for r in rows if r["usable"]]
         summary = {"run": len(rows), "usable": len(used)}
-        if len(used) >= NEEDED:  # the plan: fewer, no numbers
+        if len(used) >= needed:  # the plan: fewer, no numbers
             summary |= over_wirings(used)
         raw_files = [f"{shown(d)}/summary.json" for d in dirs]
         end = f"--across {shown(a.across)}" + " --rerun" * a.rerun

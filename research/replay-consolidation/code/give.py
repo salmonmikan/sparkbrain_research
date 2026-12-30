@@ -24,7 +24,7 @@ from grown import WIDE
 from keep import grow, split
 from over import STAGES
 
-FIRST = 9301
+FIRST, NEEDED = 9301, 64
 COUNTS = {"c0": 0.0, "c10": 0.1, "f03": 0.03, "f10": 0.1, "f100": 1.0}
 KINDS = ("c0", "c10", "f10")  # the small try had all of COUNTS
 LEVEL = 1 - 0.05 / 4
@@ -102,7 +102,8 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def main() -> None:
     config = {"times_s": range(len(STAGES)), "stages": STAGES, "kinds": KINDS, "counts": COUNTS}
     config |= {"level": LEVEL, "wait_s": over.WAIT_S, "silent_s": over.SILENT_S}
-    keep.run("give.py", __doc__, FIRST, [1812, 1816], config, collect, summarise, over_wirings)
+    told = collect, summarise, over_wirings, NEEDED
+    keep.run("give.py", __doc__, FIRST, [1812, 1816], config, *told)
 
 
 if __name__ == "__main__":
