@@ -208,7 +208,8 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
             out[f"up_link_{half}_{extra}"] = mean(link[was])
         out[f"all_{extra}"] = mean(now)
         both = now.all(-1)
-        out[f"both_{extra}"], out[f"clean_{extra}"] = mean(both), mean(both & ~wrong.any(-1))
+        apart = (mixed[x, 1] <= two_recall.CLEAN * own[x, 1]).all(-1)  # as in experiment 2
+        out[f"both_{extra}"], out[f"clean_{extra}"] = mean(both), mean(both & apart)
         out[f"links_{extra}"] = mean(raw["about"][x, :, 1, 2])
         out[f"hz_{extra}"] = mean(raw["about"][x, :, 1, 0])
         if extra in ("second", "whole"):

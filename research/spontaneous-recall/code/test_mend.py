@@ -76,3 +76,23 @@ def test_orders_are_counted_before_and_after_and_the_right_links_are_read():
     assert own.sum() == 11 and mixed.sum() == 0
     got = mend.half_link(raw | {"link_after": link}, [at], 2)[0, 0]
     assert got.tolist() == [link[at, 0, a["M"], a["D"]], link[at, 0, a["N"], a["B"]]]
+
+
+def test_a_field_is_clean_by_the_measure_of_experiment_2(monkeypatch):
+    n = len(mend.ARMS)
+    own, mixed = np.zeros((2, n, 2, 2, 2))
+    own[:, 1] = [[56, 160], [8, 160]]
+    mixed[:, 1] = [2, 6]  # six a minute, but few beside 160; not few beside 8 when it is 5
+    mixed[:, 1, 1] = [5, 6]
+    monkeypatch.setattr(mend, "per_minute", lambda raw: (own, mixed))
+    monkeypatch.setattr(mend, "left", lambda raw: {"to_middle": np.zeros((2, 2, 2))})
+    monkeypatch.setattr(mend.two, "held_out", lambda raw: {"usable": True})
+    raw = {
+        "owner": np.zeros(3),
+        "about": np.zeros((n, 2, 2, 3)),
+        "poked": np.zeros((2, 2, 4)),
+        "link_after": np.zeros((n, 2, 6, 6)),
+        "seeds": np.arange(2),
+    }
+    got = mend.summarise(raw, 0)
+    assert got["both_rest"] == 1.0 and got["clean_rest"] == 0.5
