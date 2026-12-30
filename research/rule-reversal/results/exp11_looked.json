@@ -1,0 +1,372 @@
+{
+ "calm": {
+  "plain": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     416,
+     56,
+     31,
+     26,
+     20,
+     27
+    ],
+    "share_of_failures_in_4_or_5_times": 0.5231143552311436,
+    "gain_4_or_5_times": 0.1364657210401891,
+    "gain_others": 0.42668557025834913,
+    "fails_scene_heard": 0.11846846846846847,
+    "fails_scene_not_heard": 0.22424242424242424
+   },
+   "stuck_of_those_stuck_in_plain": [
+    47,
+    47
+   ],
+   "newly_stuck": 0,
+   "fails_where_the_field_is_against": 0.2536082474226804,
+   "fails_elsewhere": 0.08638743455497382,
+   "ahead_behind_plain": {
+    "stuck": [
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0
+    ],
+    "misheard": [
+     0,
+     0
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.0,
+     7531
+    ],
+    [
+     0.0,
+     7530
+    ],
+    [
+     0.0,
+     7529
+    ],
+    [
+     0.0,
+     7528
+    ],
+    [
+     0.0,
+     7527
+    ]
+   ]
+  },
+  "hush": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     471,
+     46,
+     21,
+     15,
+     14,
+     9
+    ],
+    "share_of_failures_in_4_or_5_times": 0.43162393162393164,
+    "gain_4_or_5_times": 0.09347826086956523,
+    "gain_others": 0.5360910186859553,
+    "fails_scene_heard": 0.04599271402550091,
+    "fails_scene_not_heard": 0.19444444444444445
+   },
+   "stuck_of_those_stuck_in_plain": [
+    15,
+    47
+   ],
+   "newly_stuck": 8,
+   "fails_where_the_field_is_against": 0.08556701030927835,
+   "fails_elsewhere": 0.07905759162303666,
+   "ahead_behind_plain": {
+    "stuck": [
+     5,
+     22
+    ],
+    "right": [
+     45,
+     12
+    ],
+    "misheard": [
+     29,
+     32
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.198,
+     7403
+    ],
+    [
+     0.15,
+     7501
+    ],
+    [
+     0.146,
+     7510
+    ],
+    [
+     0.141,
+     7402
+    ],
+    [
+     0.124,
+     7409
+    ]
+   ]
+  },
+  "lot": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     447,
+     59,
+     29,
+     19,
+     11,
+     11
+    ],
+    "share_of_failures_in_4_or_5_times": 0.3626373626373626,
+    "gain_4_or_5_times": 0.2578282828282829,
+    "gain_others": 0.506407942238267,
+    "fails_scene_heard": 0.0660377358490566,
+    "fails_scene_not_heard": 0.1926605504587156
+   },
+   "stuck_of_those_stuck_in_plain": [
+    13,
+    47
+   ],
+   "newly_stuck": 9,
+   "fails_where_the_field_is_against": 0.10927835051546392,
+   "fails_elsewhere": 0.087434554973822,
+   "ahead_behind_plain": {
+    "stuck": [
+     5,
+     21
+    ],
+    "right": [
+     42,
+     15
+    ],
+    "misheard": [
+     27,
+     35
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.157,
+     7501
+    ],
+    [
+     0.139,
+     7510
+    ],
+    [
+     0.137,
+     7419
+    ],
+    [
+     0.104,
+     7402
+    ],
+    [
+     0.078,
+     7531
+    ]
+   ]
+  },
+  "push": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     430,
+     57,
+     30,
+     18,
+     21,
+     20
+    ],
+    "share_of_failures_in_4_or_5_times": 0.5183098591549296,
+    "gain_4_or_5_times": 0.17560975609756097,
+    "gain_others": 0.4709034267912773,
+    "fails_scene_heard": 0.09549071618037135,
+    "fails_scene_not_heard": 0.22491909385113268
+   },
+   "stuck_of_those_stuck_in_plain": [
+    26,
+    47
+   ],
+   "newly_stuck": 15,
+   "fails_where_the_field_is_against": 0.17731958762886596,
+   "fails_elsewhere": 0.09581151832460734,
+   "ahead_behind_plain": {
+    "stuck": [
+     11,
+     16
+    ],
+    "right": [
+     33,
+     18
+    ],
+    "misheard": [
+     21,
+     39
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.191,
+     7426
+    ],
+    [
+     0.093,
+     7526
+    ],
+    [
+     0.059,
+     7527
+    ],
+    [
+     0.054,
+     7402
+    ],
+    [
+     0.041,
+     7414
+    ]
+   ]
+  }
+ },
+ "odd": {
+  "plain": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     419,
+     50,
+     41,
+     21,
+     25,
+     20
+    ],
+    "share_of_failures_in_4_or_5_times": 0.5063291139240507,
+    "gain_4_or_5_times": 0.09074074074074076,
+    "gain_others": 0.41448524795982417,
+    "fails_scene_heard": 0.11438784629133154,
+    "fails_scene_not_heard": 0.21651090342679127
+   },
+   "stuck_of_those_stuck_in_plain": [
+    45,
+    45
+   ],
+   "newly_stuck": 0,
+   "fails_where_the_field_is_against": 0.255958549222798,
+   "fails_elsewhere": 0.0772845953002611,
+   "ahead_behind_plain": {
+    "stuck": [
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0
+    ],
+    "misheard": [
+     0,
+     0
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.0,
+     7531
+    ],
+    [
+     0.0,
+     7530
+    ],
+    [
+     0.0,
+     7529
+    ],
+    [
+     0.0,
+     7528
+    ],
+    [
+     0.0,
+     7527
+    ]
+   ]
+  },
+  "hush": {
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     461,
+     58,
+     22,
+     17,
+     13,
+     5
+    ],
+    "share_of_failures_in_4_or_5_times": 0.3347826086956522,
+    "gain_4_or_5_times": 0.08626543209876543,
+    "gain_others": 0.5185185185185185,
+    "fails_scene_heard": 0.05249343832020997,
+    "fails_scene_not_heard": 0.18518518518518517
+   },
+   "stuck_of_those_stuck_in_plain": [
+    8,
+    45
+   ],
+   "newly_stuck": 10,
+   "fails_where_the_field_is_against": 0.09844559585492228,
+   "fails_elsewhere": 0.07049608355091384,
+   "ahead_behind_plain": {
+    "stuck": [
+     4,
+     21
+    ],
+    "right": [
+     40,
+     15
+    ],
+    "misheard": [
+     34,
+     25
+    ]
+   },
+   "misheard_most_more": [
+    [
+     0.163,
+     7419
+    ],
+    [
+     0.143,
+     7427
+    ],
+    [
+     0.135,
+     7501
+    ],
+    [
+     0.122,
+     7424
+    ],
+    [
+     0.096,
+     7510
+    ]
+   ]
+  }
+ }
+}

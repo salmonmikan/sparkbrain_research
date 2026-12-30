@@ -25,3 +25,15 @@ int sim_link(Sim *s, int u, int to, double full, double w, double delay, int use
 void sim_delay(Sim *s, int u, double delay) {
     for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = delay;
 }
+
+/* Unit u quiets unit ``to`` this much from now on: a link that takes away (``much`` = 0: not
+ * now). It does not fade by itself and goes when u goes. */
+int sim_hush(Sim *s, int u, int to, double much, double delay) {
+    int got = sim_link(s, u, to, -much, -much, delay, 0);
+    if (got < 0) return got;
+    for (int j = 0; j < s->out[u].n; j++) {
+        int e = s->out[u].e[j];
+        if (s->dst[e] == to) { s->delay[e] = delay; s->use[e] = 1e9; }
+    }
+    return got;
+}
