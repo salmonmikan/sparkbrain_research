@@ -73,7 +73,7 @@ class Born:
     """Sparks added to the grid. All get the same threshold, hold time, number of inputs and
     outputs and weights; where in the grid they sit, and which of the units around they listen to
     and talk to, is drawn by lot. What a Spark sends is ``weight_out`` x its own ``side`` (-1 to
-    1); ``weight_out`` itself does not learn."""
+    1); ``weight_out`` itself does not learn, nor do the inputs if ``fixed_in``."""
 
     sources: tuple[tuple[int, ...], ...]
     targets: tuple[tuple[int, ...], ...]
@@ -81,6 +81,7 @@ class Born:
     weight_out: float
     delay_ms: float = 3.0
     threshold: float = 0.60
+    fixed_in: bool = False
 
 
 @dataclass(frozen=True)
@@ -117,6 +118,8 @@ def net(topology: int, gain: float = 3.0, born: Born | None = None) -> Net:
     excit = [fld.units[u].excitatory for u in range(n)]
     grid, fixed = n, set()
     for sources, targets in zip(born.sources, born.targets, strict=True) if born else ():
+        if born.fixed_in:
+            fixed |= set(range(len(rows), len(rows) + len(sources)))
         rows += [(s, n, born.weight_in, born.delay_ms) for s in sources]
         fixed |= set(range(len(rows), len(rows) + len(targets)))
         rows += [(n, t, born.weight_out, born.delay_ms) for t in targets]
