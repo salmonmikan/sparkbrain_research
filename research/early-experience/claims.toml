@@ -381,3 +381,115 @@ value = 0.6906
 tolerance = 0.16
 command = "python research/early-experience/code/reopen.py --out {out}"
 result = "research/early-experience/results/exp3/result.json"
+
+# C035〜C044（実験4）: 新しい配線 24（topology 8301〜8324）× 乱数 4 つ（seed 94001〜94004）× 経験の組 8 通り。計画と線は本番の前に固定した（notes/exp4_plan_20261231.md）。4 並列で約 85 分。
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい細胞を足さない場では、2〜4 回目の経験の跡がつながりにほとんど残らない（始めの経験だけの場 = 1。3 回の平均）"
+metric = "links_later_none"
+value = 0.0062
+tolerance = 0.01
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2026-12-31
+statement = "経験のたびに、その前に細胞を 6 個足すと、2 回目の経験の跡が残る（始めの経験だけの場 = 1）"
+metric = "links_steady_2"
+value = 0.3327
+tolerance = 0.16
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、3 回目の経験の跡も残る"
+metric = "links_steady_3"
+value = 0.2952
+tolerance = 0.14
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、4 回目の経験の跡も残る"
+metric = "links_steady_4"
+value = 0.3092
+tolerance = 0.13
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ 18 個でも、2 回目の前にまとめて足した場より、経験のたびに 6 個ずつ足した場のほうが、3 回目の跡が大きい"
+metric = "links_steady_3_minus_once"
+value = 0.2848
+tolerance = 0.14
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 回目の跡でも同じ（効くのは数ではなく、経験のすぐ前に生まれたこと）"
+metric = "links_steady_4_minus_once"
+value = 0.2986
+tolerance = 0.14
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足し続けると、4 回目の経験は、2 回目で終わった場の 2 回目と同じくらい残る（半分より上。細るとは言えない）"
+metric = "links_last_over_short"
+value = 0.9070
+tolerance = 0.23
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足し続けても、1 回目の経験のつながりの跡は減らない（足さない場 = 1）"
+metric = "links_first_kept_steady"
+value = 1.1005
+tolerance = 0.09
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足す細胞の出るつながりに始めから守りを付けると、1 回目のつながりの跡は約 2 割減る（足さない場 = 1）"
+metric = "links_first_kept_steady_guarded"
+value = 0.8149
+tolerance = 0.09
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足し続けると、2〜4 回目の経験は細胞の働きにも、小さいが出る（足さない場との差）"
+metric = "roles_later_steady_minus_none"
+value = 0.0973
+tolerance = 0.07
+command = "python research/early-experience/code/supply.py --out {out}"
+result = "research/early-experience/results/exp4/result.json"

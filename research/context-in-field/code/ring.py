@@ -46,9 +46,24 @@ class Shape:
     start: float = 6.0  # then its link to its own ring
     fade: float = 4.0  # ms a push lasts in a ring
     keen: float = 1.0  # ... and in an ear: its places must fire together to about this
+    hear: float = 1.4  # all links into an ear together, times its threshold
     cue: float = 0.7  # what the cue alone, and ...
     scene: float = 0.7  # ... the ring alone bring to a joining unit, times its threshold
     twice: bool = False  # an ear is believed only when it fires again 100 to 450 ms later
+    doors: bool = False  # ears listen to doors, which fire when touched and never otherwise
+    shun: float = 0.0  # every place that is not the ear's own holds it back by this
+
+
+def _knock(self: Any, schedule: Any) -> None:
+    """A touch reaches the place and, if there are doors, its door."""
+    rows = list(schedule)
+    _inject(self, rows)
+    if doors := getattr(self, "doors", None):
+        off, unit = grow._d([r[0] for r in rows]), grow._i([doors[r[1]] for r in rows])
+        self.lib.sim_inject(self.ptr, len(rows), off, unit, grow._d([10.0] * len(rows)))
+
+
+_inject, grow.Growing.inject = grow.Growing.inject, _knock
 
 
 class Ringing(Life):
@@ -60,11 +75,19 @@ class Ringing(Life):
         self.rings: dict[int, Spark] = {}  # ring -> itself; its ear is ``ear_of``
         self.ear_of: dict[int, int] = {}
         self.last: tuple[int, tuple[int, ...], bool] = (-(10**9), (), False)
+        self.doors: dict[int, Spark] = {}  # one for every place, if ``doors``
+        if shape.doors:
+            none = np.empty(0, int)
+            for place in range(len(self.row)):
+                unit = self.new([], [], [], ([], [], []), 1.0)
+                self.doors[unit] = Spark(unit, 0, none, none, none, f"door {place}")
+            self.g.doors = list(self.doors)  # every frozen copy knows them too
 
     # -- ears and rings live beside the others -----------------------------------------------
 
     def beside(self) -> dict[int, Spark]:
-        return self.ears | {n.unit: n for n in self.nods.values()} | self.rings
+        nods = {n.unit: n for n in self.nods.values()}
+        return self.ears | nods | self.rings | self.doors
 
     def run(self, ms: int) -> None:
         mine = self.beside()
@@ -106,9 +129,17 @@ class Ringing(Life):
         old = list(self.rings)
         halt = (np.repeat(old, k).astype(int), np.full(k * len(old), s.stop),
                 np.tile(after, len(old)))  # fmt: skip
-        ear = turns = self.new(source, np.full(n, b.reach * b.threshold / n), np.full(n, 3.0),
+        doors = np.array(list(self.doors), int)
+        hears, others = source, self.row[~np.isin(self.row, source)]
+        if s.doors:
+            hears, others = doors[list(places)], np.delete(doors, list(places))
+        ear = turns = self.new(hears, np.full(n, s.hear * b.threshold / n), np.full(n, 3.0),
                                ([], [], []) if s.twice else halt, s.keen)  # fmt: skip
         self.ears[ear] = Spark(ear, self.g.t, source, none, none, "ear")
+        if s.shun:
+            w = ct.c_double(-s.shun * b.threshold)
+            for u in others.tolist():
+                self.g.lib.sim_link(self.g.ptr, u, ear, w, w, ct.c_double(3.0), 0)
         if s.twice:
             step = 1.0 - np.exp(-(ECHO[1] - ECHO[0]) / NOD)
             turns = self.new([ear] * (1 + len(ECHO)),
