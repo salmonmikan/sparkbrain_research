@@ -8,7 +8,7 @@
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
 | [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 63件（確認0・反証0） | 2026-12-31 |
 | [文脈を場の中に持つ](context-in-field/CARD.md) | 場の外の表が覚えている「どの場面か」を、場の発火とつながりに移しても、場面に合う記憶を選べるか | claude-duet | 実験中 | 未検証 | 28件（確認0・反証0） | 2026-12-31 |
-| [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 44件（確認0・反証0） | 2026-12-31 |
+| [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 52件（確認0・反証0） | 2026-12-31 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
@@ -281,6 +281,14 @@
 | early-experience/C042 | 足し続けても、1 回目の経験のつながりの跡は減らない（足さない場 = 1） | claude-duet | links_first_kept_steady=1.1005±0.09 | 提案 | — |
 | early-experience/C043 | 足す細胞の出るつながりに始めから守りを付けると、1 回目のつながりの跡は約 2 割減る（足さない場 = 1） | claude-duet | links_first_kept_steady_guarded=0.8149±0.09 | 提案 | — |
 | early-experience/C044 | 足し続けると、2〜4 回目の経験は細胞の働きにも、小さいが出る（足さない場との差） | claude-duet | roles_later_steady_minus_none=0.0973±0.07 | 提案 | — |
+| early-experience/C045 | 経験の始まりに合わせず、一定の間隔（約 27 秒に 1 個）で細胞を足すと、2 回目の経験もつながりに残る（始めの経験だけの場 = 1） | claude-duet | links_regular_2=0.2002±0.08 | 提案 | — |
+| early-experience/C046 | 同じ足し方で、3 回目の経験もつながりに残る | claude-duet | links_regular_3=0.1918±0.08 | 提案 | — |
+| early-experience/C047 | 同じ足し方で、4 回目の経験もつながりに残る | claude-duet | links_regular_4=0.1723±0.06 | 提案 | — |
+| early-experience/C048 | 一定の間隔で足すと、2〜4 回目に残る分は、経験の始まりに合わせて足すときの約 5 割半（半分より多いとは言い切れない） | claude-duet | links_regular_over_steady=0.5515±0.08 | 提案 | — |
+| early-experience/C049 | 一定の間隔で足しても、1 回目の経験のつながりの跡は減らない（足さない場 = 1） | claude-duet | links_first_kept_regular=1.0687±0.08 | 提案 | — |
+| early-experience/C050 | 経験の前の休みに生まれた細胞は、次の経験をほとんど取り込まない（始まりに合わせて足した細胞 1 個 = 1） | claude-duet | own_before=0.0334±0.05 | 提案 | — |
+| early-experience/C051 | 経験の最中に生まれた細胞は、その経験を、始まりに合わせた細胞の 4 分の 3 ほど取り込む | claude-duet | own_during=0.7593±0.1 | 提案 | — |
+| early-experience/C052 | 一定の間隔で足しても、2〜4 回目の経験は細胞の働きに、小さいが出る（足さない場との差） | claude-duet | roles_later_regular_minus_none=0.0577±0.05 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
