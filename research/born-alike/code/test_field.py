@@ -101,6 +101,28 @@ def test_side_follows_order() -> None:
         assert np.array_equal(after.tau, s.tau) and np.array_equal(after.w, s.w)
 
 
+def test_only_partners_it_has_move_the_side() -> None:
+    """A partner a Spark only could have (weight 0) leaves its side alone; once taken, it counts."""
+    w = alike.wiring(41, True, exp6.REACH)
+    u = int(w.born[0])
+    e = np.nonzero((w.src == u) & (w.w == 0))[0][:20]
+    for taken in (False, True):
+        for first, up in ((True, True), (False, False)):
+            f = field.Field(w, 1, 1000, field.Rule(wire=False, threshold=False, side=True))
+            s = f.state()
+            s.side[w.born] = 0.0
+            s.w[w.src == u] = 0.0
+            s.w[e] = float(taken)
+            f.load(s)
+            f.poke(())  # opens the time in which an input counts
+            for step in (first, not first):
+                for v in [u] if step else w.dst[e]:
+                    f.kick(int(v))
+                f.run(6)
+            side = f.state().side[u]
+            assert (side != 0 and (side > 0) == up) if taken else side == 0
+
+
 def test_side_zero_reaches_nobody() -> None:
     w = alike.wiring(41)
     runs = []

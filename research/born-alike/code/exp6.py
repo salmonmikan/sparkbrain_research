@@ -290,8 +290,8 @@ def lines(m: dict[str, float]) -> dict[str, bool]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--wirings", type=int, nargs="+", default=list(range(6401, 6449)))
-    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(86_000, 86_004)))
+    ap.add_argument("--wirings", type=int, nargs="+", default=list(range(6451, 6499)))
+    ap.add_argument("--seeds", type=int, nargs="+", default=list(range(87_000, 87_004)))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--check", action="store_true", help="recalculate from the raw file")
     args = ap.parse_args()

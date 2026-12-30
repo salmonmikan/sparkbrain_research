@@ -28,6 +28,7 @@ typedef struct {
     double *w, *w0, *delay;
     int *out_ptr, *out_idx;   /* outgoing, sorted by (delay, target) */
     int *in_ptr, *in_idx;     /* incoming excitatory, order given by the caller */
+    int *to_ptr, *to_idx;     /* all incoming, in insertion order */
     Ev *q; int qn, qcap; long counter;
     double t, since_homeo;
     /* learning */
@@ -105,6 +106,10 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->delay = dup(delay, 8 * m);
     s->out_ptr = dup(out_ptr, 4 * (n + 1)); s->out_idx = dup(out_idx, 4 * m);
     s->in_ptr = dup(in_ptr, 4 * (n + 1)); s->in_idx = dup(in_idx, 4 * in_ptr[n]);
+    s->to_ptr = calloc(n + 2, 4); s->to_idx = malloc(4 * (m ? m : 1));
+    for (int e = 0; e < m; e++) s->to_ptr[dst[e] + 2]++;
+    for (int u = 0; u < n; u++) s->to_ptr[u + 2] += s->to_ptr[u + 1];
+    for (int e = 0; e < m; e++) s->to_idx[s->to_ptr[dst[e] + 1]++] = e;
     s->nk_ms = nk_ms; s->nk_ptr = dup(nk_ptr, 4 * (nk_ms + 1));
     s->nk_unit = dup(nk_unit, 4 * nk_ptr[nk_ms]); s->nk_t = dup(nk_t, 8 * nk_ptr[nk_ms]);
     s->qcap = 1 << 14; s->q = malloc(sizeof(Ev) * s->qcap);
@@ -134,7 +139,7 @@ Sim *sim_clone(const Sim *o) {
     D(mtau, 8*n); D(an, 8*n); D(aage, 8*n); D(at, 8*n); D(mute, 4*n); D(own_on, 4*n); D(side_on, 4*n); D(side, 8*n);
     D(before, 8*m); D(after, 8*m);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
-    D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
+    D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]); D(to_ptr, 4*(n+2)); D(to_idx, 4*m);
     D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
@@ -147,7 +152,7 @@ void sim_free(Sim *s) {
     free(s->mtau); free(s->an); free(s->aage); free(s->at); free(s->mute); free(s->own_on); free(s->side_on); free(s->side);
     free(s->pot); free(s->base); free(s->adapt); free(s->refr); free(s->upd); free(s->hcount);
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
-    free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->use);
+    free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->to_ptr); free(s->to_idx); free(s->use);
     free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
     free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
@@ -264,22 +269,32 @@ static void move_side(Sim *s, int u, double by) {
     s->side[u] = x < -1.0 ? -1.0 : x > 1.0 ? 1.0 : x;
 }
 /* unit u fired at t. The push of a chosen Spark goes up when a unit it reaches fires after it,
- * down when that unit fired before it: one rule, the same for all, with no side preferred */
+ * down when that unit fired before it: one rule, the same for all, with no side preferred. A
+ * partner it only could have (weight 0) does not count */
 static void learn_side(Sim *s, double t, int u, double much) {
     if (s->side_on[u]) for (int j = s->out_ptr[u]; j < s->out_ptr[u + 1]; j++) {
+        if (s->w[s->out_idx[j]] == 0.0) continue;
         double l = s->last[s->dst[s->out_idx[j]]];
         if (l < t && t - l < 5 * s->side_win) move_side(s, u, -much * exp((l - t) / s->side_win));
     }
-    for (int e = s->born_from; e < s->m; e++) if (s->dst[e] == u && s->side_on[s->src[e]]) {
+    for (int j = s->to_ptr[u]; j < s->to_ptr[u + 1]; j++) {
+        int e = s->to_idx[j];
+        if (e < s->born_from || !s->side_on[s->src[e]] || s->w[e] == 0.0) continue;
         double l = s->last[s->src[e]];
         if (l < t && t - l < 5 * s->side_win) move_side(s, s->src[e], much * exp((l - t) / s->side_win));
     }
 }
 
 static void note_near(Sim *s, double t, int u, double much) {
-    for (int e = s->born_from; e < s->m; e++) {
-        if (s->dst[e] == u) { double l = s->last[s->src[e]]; if (l < t && t - l <= s->near_win) s->before[e] += much; }
-        else if (s->src[e] == u) { double l = s->last[s->dst[e]]; if (l < t && t - l <= s->near_win) s->after[e] += much; }
+    for (int j = s->to_ptr[u]; j < s->to_ptr[u + 1]; j++) {
+        int e = s->to_idx[j];
+        double l = s->last[s->src[e]];
+        if (e >= s->born_from && l < t && t - l <= s->near_win) s->before[e] += much;
+    }
+    for (int j = s->out_ptr[u]; j < s->out_ptr[u + 1]; j++) {
+        int e = s->out_idx[j];
+        double l = s->last[s->dst[e]];
+        if (e >= s->born_from && l < t && t - l <= s->near_win) s->after[e] += much;
     }
 }
 
