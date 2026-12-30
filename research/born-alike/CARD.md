@@ -5,9 +5,9 @@ question = "全員まったく同じ性質で生まれ、役目も渡されな�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/born-alike-exp1", "claude-duet/born-alike-exp2", "claude-duet/born-alike-exp3", "claude-duet/born-alike-exp4", "claude-duet/born-alike-exp5"]
-prs = [307, 312, 316, 319]
-updated = 2026-12-30
+branches = ["claude-duet/born-alike-exp1", "claude-duet/born-alike-exp2", "claude-duet/born-alike-exp3", "claude-duet/born-alike-exp4", "claude-duet/born-alike-exp5", "claude-duet/born-alike-exp6"]
+prs = [307, 312, 316, 319, 323]
+updated = 2026-12-31
 +++
 
 # 役目を決めずに生まれた Spark
@@ -22,8 +22,9 @@ updated = 2026-12-30
 6. つなぐ相手を自分の経験で選び直せるようにすると、「左の担当」「右の担当」が経験から生まれる。左右に交互に触れる一生では 46%、同時に触れる一生では 12%（C029〜C033）。担当は Spark ではなく相手について行く（C034）。ただし刺激の見分けは良くならず（C037、C038）、担当は 1 つの場の中で片側にかたよりやすい（あとから見た数字）。
 7. 1 個のユニットを聴ける Spark を 8 個までにして相手を取り合わせると、担当の少ない側は 9.6% → 12.6% に増える（C039〜C042）。それでも両側がそろう一生は 37% で、半分に届かない（C043）。見分けの役に立つとも言えない（C044、C045、C047）。
 8. 途中で経験が変わると、担当は作り直される。来なくなった場所の担当は 31% → 12%、新しく来た場所の担当は 4% → 17%（C048〜C051）。来なくなった場所の担当の 22% が新しい場所の担当に変わり（C052）、来続ける場所の担当は 71% が残る（変わらない一生で 76%、C053）。担当のなかった Spark より変わりやすいとは言えない（C055）。
+9. 押す・抑える、保持時間、しきい値、つなぐ相手を全部いっぺんに経験で変えても、はっきりした種類に分かれるとは言えない。働きはなだらかに散らばる（C058、C059。人がわざと混ぜた 2 種類は同じ測り方で見つかる、C056）。いつ発火するかはおもに入力の相手（C060、C061）、場に何をするかはおもに押すか抑えるか（C062）で決まり、保つ長さは長く発火する役を作らない（C063）。
 
-1 つ 1 つの Spark の話で、集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261230.md)、[実験2](notes/exp2_20261230.md)、[実験3](notes/exp3_20261230.md)、[実験4](notes/exp4_20261230.md)、[実験5](notes/exp5_20261230.md)。
+1 つ 1 つの Spark の話で、集団（組織・器官）は扱っていない。くわしくは [実験1](notes/exp1_20261230.md)、[実験2](notes/exp2_20261230.md)、[実験3](notes/exp3_20261230.md)、[実験4](notes/exp4_20261230.md)、[実験5](notes/exp5_20261230.md)、[実験6](notes/exp6_20261231.md)。
 
 ## 前に試されたこと
 
@@ -37,5 +38,5 @@ updated = 2026-12-30
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c`・`field.py` = 場、`alike.py` = 生まれ方と測り方、`exp1.py`〜`exp5.py` = 実験）
+- コード: `code/`（`field.c`・`field.py` = 場、`alike.py` = 生まれ方と測り方、`exp1.py`〜`exp6.py` = 実験）
 - 結果: `results/`

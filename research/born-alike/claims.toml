@@ -607,3 +607,91 @@ value = 0.0263
 tolerance = 0.0487
 command = "python research/born-alike/code/exp5.py --out {out}"
 result = "research/born-alike/results/exp5/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "人がわざと半分ずつ混ぜた 2 種類（押す・抑える）は、場への働きの谷として見つかる（谷の深さ、小さいほど分かれている）"
+metric = "valley_at_rest_two_2"
+value = 0.1402
+tolerance = 0.05
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "性質を全部いっぺんに経験で変えると、7 つの働きの散らばりは、同じ変化を別の Spark に配った場より広い（広がったのはおもに発火する量と長さ）"
+metric = "wider_than_lot"
+value = 1.1664
+tolerance = 0.0941
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場で、Spark の場への働きがはっきり 2 種類に分かれるとは言えない（区間の上端が 0.5 を超える）"
+metric = "valley_at_rest_all_2"
+value = 0.534
+tolerance = 0.2514
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "働き 7 つをまとめて見ても、2 種類に分かれるとは言えない"
+metric = "valley_works_all_2"
+value = 1.1444
+tolerance = 1.9317
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "いつ・どれだけ発火するかは、おもに入力の相手で決まる（発火する量のうち、入力と一緒に移る割合）"
+metric = "inputs_part_fired"
+value = 0.5837
+tolerance = 0.0658
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "入力の相手は、場への働きを決めない"
+metric = "inputs_part_at_rest"
+value = 0.0044
+tolerance = 0.0321
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場への働きは、おもに押すか抑えるかで決まる（一緒に移る割合）"
+metric = "side_part_at_rest"
+value = 0.6198
+tolerance = 0.081
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-31
+statement = "信号を保つ長さは、長く発火する役を作らない（発火の長さが、保つ長さと一緒に移る割合）"
+metric = "hold_part_width"
+value = -0.0098
+tolerance = 0.0359
+command = "python research/born-alike/code/exp6.py --out {out}"
+result = "research/born-alike/results/exp6/result.json"
