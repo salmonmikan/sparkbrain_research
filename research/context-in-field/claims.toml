@@ -310,3 +310,69 @@ value = 12.8333
 tolerance = 2.0
 command = "python research/context-in-field/code/uneven.py --out {out} --seeds 7600 7624"
 result = "research/context-in-field/results/exp4_a/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-31
+statement = "はじめは同じ耳 8 つのうち、どれがどの場面の係になるかは経験で決まる。後半に場面が聞き取られた回の約 99.9% を、その場面のいつもの耳が聞く"
+metric = "settled__pool"
+value = 0.9994
+tolerance = 0.03
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の係を渡さず経験で決まる形は、約 12 分来なかった場面に戻っても、正しいほうの続きを約 79% で先に出す（もう 1 組では 78%）"
+metric = "back_first__pool"
+value = 0.7917
+tolerance = 0.1
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ耳 8 つでも、つながりが経験で変わらないと、戻ったとき正しいほうが先に出る割合は約 48%（もう 1 組では 49%。偶然は 50%）"
+metric = "back_first__pool_fixed"
+value = 0.4826
+tolerance = 0.1
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の係を渡さず経験で決まる形は、4 場面が入れ替わる中で、正しいほうの続きを約 83% で先に出す（もう 1 組でも 83%）"
+metric = "mixed_first__pool"
+value = 0.8333
+tolerance = 0.1
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の係を渡さず経験で決まる形で、場面を取り違える訪問は約 4.4%（もう 1 組もほぼ同じ）"
+metric = "misheard__pool"
+value = 0.044
+tolerance = 0.05
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面の係を渡さず経験で決まる形で、400 回訪問したあと合図と続きをつなぐ Spark は約 15 個で、増え続けない"
+metric = "alive__pool"
+value = 14.7917
+tolerance = 2.5
+command = "python research/context-in-field/code/handed.py --out {out} --seeds 7800 7824"
+result = "research/context-in-field/results/exp5_a/result.json"

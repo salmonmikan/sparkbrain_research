@@ -1180,3 +1180,113 @@ value = 0.0033
 tolerance = 0.03
 command = "python research/similar-stimuli/code/exp10.py --out {out} --seeds 5600 5648 --wirings 581"
 result = "research/similar-stimuli/results/exp10_a/result.json"
+
+[[claim]]
+id = "C108"
+by = "claude-duet"
+date = 2026-12-31
+statement = "よく来る双子（7 倍）がいても、まれな刺激の続きは約 0.72 の割合で来る"
+metric = "rare_clean_right_late__cap_often"
+value = 0.7167
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C109"
+by = "claude-duet"
+date = 2026-12-31
+statement = "双子がよく来るとき、まれな刺激の続きは、双子がまれなときより約 0.11 少ない"
+metric = "rare_clean_right_late__cap: often-rare"
+value = -0.1141
+tolerance = 0.08
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C110"
+by = "claude-duet"
+date = 2026-12-31
+statement = "まれな刺激が来たとき、双子の続きも出る割合は、双子がよく来るほうが約 0.28 多い"
+metric = "rare_clean_near_late__cap: often-rare"
+value = 0.2771
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C111"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図が少し違う形で来ても（読み手が 0.9 より確信できるもの）、双子がよく来るほうが約 0.21 多く割り込まれる"
+metric = "rare_sure_near_late__cap: often-rare"
+value = 0.2131
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C112"
+by = "claude-duet"
+date = 2026-12-31
+statement = "入口を狭めると、よく来る刺激にまれな双子の続きが出る割合は約 0.30 減る"
+metric = "often_clean_near_late__often: cap-open"
+value = -0.301
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C113"
+by = "claude-duet"
+date = 2026-12-31
+statement = "狭めると、双子の続きが出る割合の差（まれなもの − よく来るもの）は約 0.36 広がる"
+metric = "behind__often: cap-open"
+value = 0.3589
+tolerance = 0.15
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C114"
+by = "claude-duet"
+date = 2026-12-31
+statement = "よく来る刺激の Spark が共有する場所に残す入口の重さは、双子がまれなときのほうが、双子もよく来るときより約 0.22 多い"
+metric = "often_kept_shared__cap: often-rare"
+value = 0.2204
+tolerance = 0.10
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C115"
+by = "claude-duet"
+date = 2026-12-31
+statement = "外れたときに、使わなかった入口へ重さを移すと、まれな刺激に双子の続きが出る割合は約 0.18 減る"
+metric = "rare_clean_near_late__often: shift-cap"
+value = -0.1828
+tolerance = 0.12
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C116"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ形で、まれな刺激の（自分の続き − 双子の続き）は約 0.16 広がる"
+metric = "rare_clean_gap_late__often: shift-cap"
+value = 0.1557
+tolerance = 0.15
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"
+
+[[claim]]
+id = "C117"
+by = "claude-duet"
+date = 2026-12-31
+statement = "よく来る双子がいるとき、まれな刺激の（自分の続き − 双子の続き）は、入口を狭める形のほうが、狭めない形より約 0.15 小さい（先に線を引いていない）"
+metric = "rare_clean_gap_late__often: cap-open"
+value = -0.1547
+tolerance = 0.15
+command = "python research/similar-stimuli/code/exp11.py --out {out} --seeds 5800 5848 --wirings 621"
+result = "research/similar-stimuli/results/exp11_a/result.json"

@@ -1,0 +1,107 @@
+{
+ "pool": {
+  "own_kept": [
+   0.875,
+   0.816,
+   0.9253
+  ],
+  "own_sparks": [
+   0.9983,
+   0.9948,
+   1.0
+  ],
+  "misheard_median": 0.03875,
+  "misheard_max": 0.1575,
+  "apart": 0.5416666666666666,
+  "settled_min": 0.9941860465116279,
+  "taken": [
+   4.5,
+   4.3333,
+   4.6667
+  ],
+  "alive_max": 20.0,
+  "changed": [
+   0.0016,
+   0.0009,
+   0.0024
+  ]
+ },
+ "pool_fixed": {
+  "own_kept": [
+   0.8941,
+   0.849,
+   0.934
+  ],
+  "own_sparks": [
+   0.559,
+   0.5365,
+   0.5833
+  ],
+  "misheard_median": 1.0,
+  "misheard_max": 1.0
+ },
+ "doors": {
+  "own_kept": [
+   0.8776,
+   0.8238,
+   0.9236
+  ],
+  "own_sparks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "misheard_median": 0.0,
+  "misheard_max": 0.0275
+ },
+ "ring_told": {
+  "own_kept": [
+   0.875,
+   0.8273,
+   0.9167
+  ],
+  "own_sparks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "misheard_median": 0.0,
+  "misheard_max": 0.0225
+ },
+ "table_told": {
+  "own_kept": [
+   0.967,
+   0.9462,
+   0.9861
+  ],
+  "misheard_median": 0.0,
+  "misheard_max": 0.0
+ },
+ "back_first where every scene has one ear / the rest": {
+  "pool": [
+   0.7467948717948718,
+   0.8333333333333335
+  ],
+  "pool_fixed": [
+   0.48717948717948717,
+   0.481060606060606
+  ],
+  "doors": [
+   0.8301282051282052,
+   0.8446969696969698
+  ],
+  "ring_told": [
+   0.810897435897436,
+   0.8257575757575758
+  ],
+  "table_told": [
+   0.8782051282051282,
+   0.9393939393939393
+  ]
+ },
+ "back_first ring_told-table_told": [
+  -0.0885,
+  -0.125,
+  -0.0521
+ ]
+}

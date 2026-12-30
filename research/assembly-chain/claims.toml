@@ -1192,3 +1192,124 @@ value = 0.1898
 tolerance = 0.041
 command = "python research/assembly-chain/code/arrival.py --out {out} --across research/assembly-chain/results/exp12"
 result = "research/assembly-chain/results/exp12/across/result.json"
+
+[[claim]]
+id = "C109"
+by = "claude-duet"
+date = 2026-12-31
+statement = "「いま何か来た」の合図と、受容の細胞 2 つ以上からの入力がそろったときだけ生やす規則は、どこが突かれたかを教えなくても、規則なしより、もう一方の順番の終わりが点く割合を 7.1 ポイント減らす（98.33% 区間 [−10.4, −3.9]）"
+metric = "two_other"
+value = -0.0715
+tolerance = 0.033
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C110"
+by = "claude-duet"
+date = 2026-12-31
+statement = "そのとき自分の続きは減ったと見えない（+2.0 ポイント、98.33% 区間 [−2.0, 6.0]）。先に決めた「混ざりが減った」の線（下の端が −5 より上）を満たす"
+metric = "two_own"
+value = 0.0203
+tolerance = 0.04
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C111"
+by = "claude-duet"
+date = 2026-12-31
+statement = "受容の細胞 1 つからの入力で足りるとした規則でも、もう一方の終わりは 4.0 ポイント減る（98.33% 区間 [−7.5, −0.5]）。線は満たすが、上の端は 0 に近い"
+metric = "one_other"
+value = -0.04
+tolerance = 0.035
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C112"
+by = "claude-duet"
+date = 2026-12-31
+statement = "受容の細胞 1 つの規則では、自分の続きが規則なしより 5.9 ポイント増える（98.33% 区間 [2.2, 9.6]）"
+metric = "one_own"
+value = 0.0591
+tolerance = 0.037
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C113"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図は要る。受容の細胞 2 つの規則から合図を抜くと、分かれ方（own − other）が 10.9 ポイント小さくなる（98.33% 区間 [6.2, 15.6]）"
+metric = "signal_lead"
+value = 0.1087
+tolerance = 0.047
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C114"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図を抜いた規則の分かれ方は、規則なしと変わったと言えない（−1.7 ポイント、98.33% 区間 [−5.2, 1.8]）"
+metric = "alone_lead"
+value = -0.0169
+tolerance = 0.035
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C115"
+by = "claude-duet"
+date = 2026-12-31
+statement = "受容の細胞 2 つの規則の場では、使えた配線 32 のうち 29 で 2 つの順番が分かれる線を満たす（合格の線は 24）"
+metric = "passes_two"
+value = 29
+tolerance = 3
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C116"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ配線で、規則なしの場では 32 のうち 18"
+metric = "passes_none"
+value = 18
+tolerance = 4
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C117"
+by = "claude-duet"
+date = 2026-12-31
+statement = "受容の細胞 2 つの規則と、突かれた細胞を外から教える規則とで、もう一方の終わりが点く割合の差は見えない（+0.5 ポイント、98.33% 区間 [−2.0, 3.1]）"
+metric = "told_other"
+value = 0.0055
+tolerance = 0.026
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C118"
+by = "claude-duet"
+date = 2026-12-31
+statement = "突かれた細胞を外から教える規則は、新しい 32 配線でも混ざりを減らす（もう一方の終わり −7.7 ポイント、98.33% 区間 [−11.1, −4.3]）。実験12 の C099 と同じ向き"
+metric = "direct_other"
+value = -0.077
+tolerance = 0.034
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"
+
+[[claim]]
+id = "C119"
+by = "claude-duet"
+date = 2026-12-31
+statement = "混ざりは残る。受容の細胞 2 つの規則でも、もう一方の終わりは 21% 点く（98.33% 区間 [17, 26]、突かないときは 10.7%）"
+metric = "other_two"
+value = 0.2147
+tolerance = 0.042
+command = "python research/assembly-chain/code/felt.py --out {out} --across research/assembly-chain/results/exp13"
+result = "research/assembly-chain/results/exp13/across/result.json"

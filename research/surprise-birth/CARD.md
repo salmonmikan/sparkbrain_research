@@ -5,8 +5,8 @@ question = "予測が外れたときに新しい Spark が生まれると、前�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5", "claude-duet/surprise-birth-exp6", "claude-duet/surprise-birth-exp7", "claude-duet/surprise-birth-exp8", "claude-duet/surprise-birth-exp9"]
-prs = [245, 251, 252, 259, 262, 274, 278, 282, 288, 292, 303, 320]
+branches = ["claude-duet/surprise-birth-exp1", "claude-duet/surprise-birth-exp2", "claude-duet/surprise-birth-runtime", "claude-duet/surprise-birth-exp3", "claude-duet/surprise-birth-exp4", "claude-duet/surprise-birth-reuse-runtime", "claude-duet/surprise-birth-exp5", "claude-duet/surprise-birth-exp6", "claude-duet/surprise-birth-exp7", "claude-duet/surprise-birth-exp8", "claude-duet/surprise-birth-exp9", "claude-duet/surprise-birth-exp10"]
+prs = [245, 251, 252, 259, 262, 274, 278, 282, 288, 292, 303, 320, 338]
 updated = 2026-12-31
 +++
 
@@ -25,6 +25,7 @@ updated = 2026-12-31
 9. **間をあけて来ても、続けて来ても、同じ回数なら最後からの覚えている長さはほぼ同じ**（10 回で約 2 分。C046）。Spark が消える前にまた来るなら、そのたびに戻って覚え続ける（22.5 分のあいだ平均 0.73 と 0.75。C047）。間が Spark の寿命より長いと、来るたびにはじめからになり、10 回見ても 1 回見たのとほとんど変わらない（C048）。どれも作りどおりで、「間をあけると長く残る」はこの作りには入っていない。
 10. **当たったときに、つながりが弱っていたぶんだけ忘れにくくする**規則を足すと、間をあけて来た刺激のほうが長く残るようになる（同じ 10 回で、当てやすさの平均の差が今の +1〜2 ポイントから +10〜12 ポイントへ。C049、C050）。ただし「差は 7 ポイントより大きい」という先に決めた線には、2 組のうち 1 組がわずかに届かなかった。間に関係なく忘れにくくしただけでは、この得は出ず、Spark が約 1.8 倍に増える（C051、C052）。別の配線 3 つでも同じ向き。間をあけたほうが残る向きは、規則にそう書いたもの。実験のコードの中だけで、runtime には入れていない。
 11. **生まれたての Spark を少し忘れにくくしておくと**（忘れにくさを 3 から始める）、2.5 分おきにしか来ない刺激でも覚えていけるようになる（当てやすさの平均が、ほぼ偶然の 0.50 / 0.58 から 0.75 / 0.79 へ。C053、C056）。先に決めた 3 つの線を 2 組とも満たした。Spark は約 1.2 倍で済み（C054）、1 回しか来なかった刺激は長く覚えない。すべての Spark を 4 倍ゆっくり忘れさせても同じことができ、もっと長く覚えているが、Spark は約 2.4 倍になる（C055）。別の配線 3 つでも同じ向き。2.5 分を生きのびること自体は、そうなる値を選んだから。実験のコードの中だけで、runtime には入れていない。
+12. **この 2 つの規則を足したまま 2 時間動かしても、いつもの刺激が同じなら Spark の数は約 20 個で落ち着く**（C057）。先に決めた 4 つの線を 2 組とも満たした。いつもの刺激が 20 分ごとに入れ替わる場では、数は 2 時間のあいだ増え続ける（C058）。増えるのは前のいつもの刺激の Spark で、1 つの刺激に約 1 個（C059）。その刺激は、来なくなって 20〜100 分たっても覚えている（C060）。ここは今の形でもほぼ同じ。別の配線 3 つでも数の動きは同じだが、覚え方の線は 1 つ（配線 23）で届かなかった。
 
 ## おすすめ（runtime に切り替え式で入れた。既定は変えていない）
 
@@ -47,7 +48,7 @@ updated = 2026-12-31
 - 2026-12-29 ゆうきさん「確かめる」: 間をあけて何度も来ると記憶がどこまで延びるかを、続けて同じ回数だけ見せた場合と比べる → 実験7。
 
 - 2026-12-30 ゆうきさん「試す」: 久しぶりに当たった Spark ほど忘れにくくする規則を、今の形と比べる → 実験8。
-- 2026-12-30 ゆうきさん「『試す』、や『同一スレッドでの追加研究』は確認なくてOKです。報告はしてください」: 覚えたての刺激が 1〜2 分来ないだけで消えることを防ぐ → 実験9。
+- 2026-12-30 ゆうきさん「『試す』、や『同一スレッドでの追加研究』は確認なくてOKです。報告はしてください」: 覚えたての刺激が 1〜2 分来ないだけで消えることを防ぐ → 実験9。同じ言葉で、2 つの規則を足したまま 2 時間動かす → 実験10。
 
 ## runtime で動かして見えたこと（主張ではない。`results/runtime_switch/`、16 seed）
 
@@ -62,13 +63,13 @@ updated = 2026-12-31
 
 ## 次の候補
 
-- 実験8と9の規則を足したまま長く動かしても、Spark の数が増え続けず、来続けている組を覚えているか。
+- いつもの刺激が入れ替わり続ける場でも、式の予想どおり Spark の数が止まるか（速く入れ替えて確かめる）。
 - 忘れる速さや、寿命の延び方を変えると、どれだけ長く残るか。
 - 合図が欠けたり、時刻がばらついたりしても思い出せるか。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261229.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261230.md)
-- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261230.md)
-- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`exp5.py` 実験5、`exp6.py` 実験6、`exp7.py` 実験7、`spaced.py` 弱っていたぶんだけ忘れにくくする規則と、生まれたてを忘れにくくする規則、`exp8.py` 実験8、`exp9.py` 実験9、`judge.py` 判定、`runtime_switch.py` と `runtime_reuse.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
+- 計画: [実験1](notes/exp1_plan_20261228.md)、[1b](notes/exp1b_plan_20261228.md)、[実験2](notes/exp2_plan_20261228.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261229.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261230.md)、[実験10](notes/exp10_plan_20261231.md)
+- 報告: [実験1と1b](notes/exp1_20261228.md)、[実験2](notes/exp2_20261228.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261229.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261230.md)、[実験10](notes/exp10_20261231.md)
+- コード: `code/`（`grow.c` 場、`life.py` 生まれる規則、`run.py` 実験1、`exp2.py` 実験2、`reuse.py` 使い回す規則、`exp3.py` 実験3、`why3.py` 古い組が下がった理由、`exp4.py` 実験4、`exp5.py` 実験5、`exp6.py` 実験6、`exp7.py` 実験7、`spaced.py` 弱っていたぶんだけ忘れにくくする規則と、生まれたてを忘れにくくする規則、`exp8.py` 実験8、`exp9.py` 実験9、`exp10.py` 実験10、`judge.py` 判定、`runtime_switch.py` と `runtime_reuse.py` runtime の切り替えの観察、`test_grow.py` runtime と同じかの確認）
 - 結果: `results/`
