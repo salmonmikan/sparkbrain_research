@@ -464,8 +464,8 @@
 | spontaneous-recall/C022 | ひとりでに出てくる順では、始まりを突くと 68% の回で最後まで続く（98.3% 区間 [57, 79]） | claude-duet | to_own_up_taught=0.679±0.12 | 提案 | — |
 | spontaneous-recall/C023 | 出てこない順でも前半（始まり → 中）は残っている: 中まで続く割合は、ばらばらの順を教えた場より約 20 ポイント多い（98.3% 区間 [12, 29]） | claude-duet | first_over_shuffled=0.2023±0.1 | 提案 | — |
 | spontaneous-recall/C024 | 出てこない順の後半（中 → 自分の終わり）が残っているかは決まらない: ばらばらの順を教えた場との差は約 4 ポイント（98.3% 区間 [−3, 11]） | claude-duet | second_over_shuffled=0.0424±0.07 | 提案 | — |
-| spontaneous-recall/C025 | 出てこない順で始まりから中まで続いた回のうち、自分の終わりに着いたのは 11%（事後の確認） | claude-duet | then_own_silent=0.1067±0.07 | 提案 | — |
-| spontaneous-recall/C026 | 同じ回のうち、もう一方の順の終わりに着いたのは 25%（事後の確認） | claude-duet | then_other_silent=0.2505±0.1 | 提案 | — |
+| spontaneous-recall/C025 | 出てこない順で始まりから中まで続いた回のうち、自分の終わりに着いたのは 11%（事後の確認） | claude-duet | then_own_silent=0.1068±0.07 | 提案 | — |
+| spontaneous-recall/C026 | 同じ回のうち、もう一方の順の終わりに着いたのは 25%（事後の確認） | claude-duet | then_other_silent=0.2511±0.1 | 提案 | — |
 | surprise-birth/C001 | 予告されていなかった触れに Spark が生まれる場では、3 回しか見ていない新しい組を、直後に約 86% 当てられる（偶然 50%） | claude-duet | new_B__surprise=0.8576±0.1 | 提案 | — |
 | surprise-birth/C002 | その当てやすさは、Spark が生まれない場合より約 40 ポイント高い（ただし、この場では生まれないと覚えられないことが、ほとんど作りの上で決まっている） | claude-duet | new_B__surprise-never=0.4028±0.12 | 提案 | — |
 | surprise-birth/C003 | 新しい組を学んでも、古い組の当てやすさは、新しい組を見せなかった場合と変わらない（差はほぼ 0） | claude-duet | old_B__surprise-quiet=0±0.05 | 提案 | — |
