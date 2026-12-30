@@ -36,12 +36,12 @@ sys.path.insert(0, str(HERE))
 import exp5  # noqa: E402
 from exp2 import PLACE  # noqa: E402
 from exp3 import BLOCK, events  # noqa: E402
-from exp5 import born  # noqa: E402
+from exp5 import born, without  # noqa: E402
 from exp6 import strength  # noqa: E402
 from exp8 import loss  # noqa: E402
 from exp9 import COUNTS  # noqa: E402
 from exp10 import FIRM, MINUTES, firm  # noqa: E402
-from field import Field, Net, Newborns, net  # noqa: E402
+from field import Field, Net, Newborns, State, net  # noqa: E402
 from run import ARMS, EVERY_MS, ROOT, SETTLE_MS, shown  # noqa: E402
 
 PARTS = (1, 5, 5)  # blocks of 2 minutes
@@ -68,6 +68,13 @@ def wiring(topology: int) -> tuple[Net, dict[str, np.ndarray]]:
                "young": of[0, :, 1], "third": of[1, :, 0], "never": of[1, :, 1]}  # fmt: skip
 
 
+def there(s: State, g: dict[str, np.ndarray], generations: tuple[str, ...]) -> State:
+    """The state to look at: a state holds no word of who is not born yet, so in the lab those
+    who are not among ``generations`` have to be kept silent again."""
+    absent = [g[k] for k in (*GENERATIONS, "never") if k not in generations]
+    return without(s, np.concatenate(absent))
+
+
 def one_seed(job: tuple[int, int]) -> Raw:
     """All lives of one wiring under one draw of noise."""
     topology, seed = job
@@ -86,7 +93,7 @@ def one_seed(job: tuple[int, int]) -> Raw:
         return [count / w.n / (PARTS[part] * BLOCK * EVERY_MS / 1000), peak]
 
     def look(name: str, f: Field, meta: list[float]) -> None:
-        s = f.state()
+        s = there(f.state(), g, GENERATIONS[: LOOKS[name][1]])
         for k in GENERATIONS[: LOOKS[name][1]]:
             for c, v in zip(COUNTS, loss(w, s, g[k], g["old"]), strict=True):
                 got.setdefault(f"cut_{c}{k}_{name}", []).append(v)

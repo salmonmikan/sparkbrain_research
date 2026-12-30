@@ -11,7 +11,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import exp5  # noqa: E402
-from exp12 import GENERATIONS, LOOKS, Raw, numbers, wiring  # noqa: E402
+import lab  # noqa: E402
+from exp12 import GENERATIONS, LOOKS, Raw, numbers, there, wiring  # noqa: E402
+from field import Field  # noqa: E402
+from run import ARMS, SETTLE_MS  # noqa: E402
 
 
 def made_up(own: float, loss_by_third: float = 0.0, last: float = 0.0) -> Raw:
@@ -50,6 +53,16 @@ def test_the_third_generation_has_the_connections_of_the_first_two():
     for k in (*GENERATIONS, "never"):
         for i, u in enumerate(g[k]):
             assert of(w, u) == of(old, old.n_grid + 2 * i)
+
+
+def test_those_who_are_not_born_are_silent_in_the_lab():
+    w, g = wiring(2301)
+    f = Field(w, 1, SETTLE_MS, ARMS["both"])
+    f.run(200)
+    for born in (("elder", "young"), GENERATIONS):
+        fired = lab._answer(lab._lab(w, there(f.state(), g, born), 5), "left")[0]
+        for k in (*GENERATIONS, "never"):
+            assert (fired[g[k]].sum() > 0) == (k in born)
 
 
 def test_each_generation_with_its_own_part_passes():
