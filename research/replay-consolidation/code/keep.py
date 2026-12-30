@@ -276,7 +276,9 @@ def teach(seed: int, arm: str, topology: int, physics: Any, quiet: int) -> tuple
         recall.install = was
 
 
-def collect(seeds: list[int], topology: int, jobs: int, times: tuple[int, ...]) -> dict[str, Any]:
+def collect(
+    seeds: list[int], topology: int, jobs: int, times: tuple[int, ...], one: Any = life
+) -> dict[str, Any]:
     """Goes on only if the field before learning shows a clear Assembly for each place."""
     physics = order.FieldPhysics(inhibition=INHIBITION)
     with Pool(jobs) as pool:
@@ -293,24 +295,25 @@ def collect(seeds: list[int], topology: int, jobs: int, times: tuple[int, ...]) 
         if found["usable"]:
             rest = (topology, raw["owner"], physics, raw["who"].tolist(), times)
             todo = [(s, a, *rest) for a in ARMS for s in seeds]
-            lives = pool.map(life, todo, chunksize=1)
+            lives = pool.map(one, todo, chunksize=1)
             n = len(seeds)
             # arm, life, kind, time, poke, branch, place, ms
             rows = [np.insert(x[0], [0, 0], divmod(i, n), 1) for i, x in enumerate(lives)]
             raw["rows"] = np.asfortranarray(np.concatenate(rows).astype(np.uint16))
             raw["about"] = np.array([x[1] for x in lives]).reshape(len(ARMS), n, *lives[0][1].shape)
-            raw["heard"] = np.array([x[2] for x in lives]).reshape(len(ARMS), n, -1)
+            if len(lives[0]) > 2:
+                raw["heard"] = np.array([x[2] for x in lives]).reshape(len(ARMS), n, -1)
     return raw
 
 
 # ---------------------------------------------------------------- reading the result
 
 
-def through(raw: dict[str, Any]) -> dict[str, np.ndarray]:
+def through(raw: dict[str, Any], kinds: int = len(KINDS)) -> dict[str, np.ndarray]:
     """(arm, life, kind, time, way) for the two ways left to right and right to left.
     relay: share of pokes on the first place that run through; rest: the same with no poke;
     free: runs per minute with no poke."""
-    shape = (len(ARMS), len(raw["seeds"]), len(KINDS), len(raw["times_s"]), 2)
+    shape = (len(ARMS), len(raw["seeds"]), kinds, len(raw["times_s"]), 2)
     out = {k: np.zeros(shape) for k in ("relay", "rest", "free")}
     rows = raw["rows"].astype(np.int64)
     size = (*shape[:4], 5)
@@ -381,8 +384,8 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
     return out
 
 
-def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """The lines of the plan. Mean over wirings with a t interval."""
+def means(rows: list[dict[str, Any]], pairs: Any, level: float) -> dict[str, Any]:
+    """Mean over wirings, with a t interval, and for each pair how many wirings go which way."""
     out: dict[str, Any] = {"wirings": len(rows)}
 
     def col(k: str) -> np.ndarray:
@@ -392,11 +395,17 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
         if k not in ("topology", "usable"):
             x = col(k)
             is_mean = isinstance(rows[0][k], list)
-            out[k] = amount.interval(x, LEVEL) if is_mean else round(float(x.mean()), 4)
-    for name in PAIRS:
+            out[k] = amount.interval(x, level) if is_mean else round(float(x.mean()), 4)
+    for name in pairs:
         x = col(name)
         out[f"up_{name}"], out[f"down_{name}"] = int((x > 0).sum()), int((x < 0).sum())
         out[f"sign_p_{name}"] = amount.sign_p(out[f"up_{name}"], out[f"down_{name}"])
+    return out
+
+
+def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """The lines of the plan."""
+    out = means(rows, PAIRS, LEVEL)
     more = {name: out[name][1] > 0 for name in PAIRS}
     others = [out[k] for k in ("back_minus_start", "shuffled_minus_start")]
     stay, rise = all(x[2] < FLAT for x in others), any(x[1] > 0 for x in others)
@@ -414,11 +423,21 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
+    config = {"times_s": TIMES_S, "level": LEVEL, "kinds": KINDS}
+    run("keep.py", __doc__, FIRST, [1800, 1804], config, collect, summarise, over_wirings)
+
+
+def run(
+    name: str, doc: str | None, first: int, seeds_: list[int], config: dict[str, Any],
+    collect: Any, summarise: Any, over_wirings: Any,
+) -> None:  # fmt: skip
+    p = argparse.ArgumentParser(description=doc)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--topology", type=int, default=FIRST)
-    p.add_argument("--seeds", type=int, nargs=2, default=[1800, 1804], help="first, last + 1")
-    p.add_argument("--times", type=int, nargs="+", default=list(TIMES_S), help="s, 0 first")
+    p.add_argument("--topology", type=int, default=first)
+    p.add_argument("--seeds", type=int, nargs=2, default=seeds_, help="first, last + 1")
+    p.add_argument(
+        "--times", type=int, nargs="+", default=list(config["times_s"]), help="s, 0 first"
+    )
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from raw.npz")
     p.add_argument("--across", type=Path, help="combine every wiring under this directory")
@@ -433,9 +452,9 @@ def main() -> None:
         return
     a.out.mkdir(parents=True, exist_ok=True)
     shown, seeds = order.exp1.shown, list(range(*a.seeds))
-    command = f"python research/replay-consolidation/code/keep.py --out {shown(a.out)}"
-    config = {"inhibition": INHIBITION, "cycles": recall.CYCLES, "times_s": a.times}
-    config |= {"level": LEVEL, "kinds": KINDS, "arms": ARMS}
+    command = f"python research/replay-consolidation/code/{name} --out {shown(a.out)}"
+    config = config | {"inhibition": INHIBITION, "cycles": recall.CYCLES, "times_s": a.times}
+    config |= {"arms": ARMS}
     if a.across:
         dirs = sorted(d.parent for d in a.across.glob("topology*/summary.json"))
         rows = [json.loads((d / "summary.json").read_text()) for d in dirs]
