@@ -157,7 +157,8 @@ RUNS += [(a, m, e) for a in "AC" for m in "MN" for e in "BD" if (a, m, e) not in
 
 def per_minute(raw: dict[str, Any], step: int = STEP_MS) -> dict[str, np.ndarray]:
     """(arm, mode, life, one of RUNS) runs per minute; chance: the same for each of SHIFTS times
-    that every Assembly's onsets were moved round by their own random amount (last axis); on: (arm, mode, life, place) onsets per minute."""
+    that every Assembly's onsets were moved round by their own random amount (last axis);
+    on: (arm, mode, life, place) onsets per minute."""
     n, quiet = len(raw["seeds"]), int(raw["quiet_ms"])
     ev = raw["onsets"].astype(np.int64)
     out = {"run": np.zeros((len(ARMS), len(MODES), n, len(RUNS)))}
