@@ -420,3 +420,102 @@ value = -0.0140
 tolerance = 0.0227
 command = "python research/born-alike/code/exp3.py --out {out}"
 result = "research/born-alike/results/exp3/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2026-12-30
+statement = "上限があると、1 つの場の中で担当の少ない側が、上限のない場より増える"
+metric = "fewer_room_minus_free"
+value = 0.0295
+tolerance = 0.0208
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、上限があって手放す相手をくじで決める場より多い"
+metric = "fewer_room_minus_room_lot"
+value = 0.1068
+tolerance = 0.0318
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、生まれたときの相手のままの場より多い"
+metric = "fewer_room_minus_fixed"
+value = 0.0643
+tolerance = 0.0276
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2026-12-30
+statement = "少ない側は、左右を同時に触れる一生より、別々に触れる一生で多い"
+metric = "fewer_room_minus_room_together"
+value = 0.0865
+tolerance = 0.0344
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-30
+statement = "それでも両側に 5 個以上そろう一生は半分に届かない"
+metric = "covered_room"
+value = 0.3715
+tolerance = 0.0972
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（場の答え）は、上限のない場より良いとは言えない"
+metric = "told_apart_room_minus_free"
+value = 0.0037
+tolerance = 0.0165
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（場の答え）は、生まれたときの相手のままの場より良いとは言えない"
+metric = "told_apart_room_minus_fixed"
+value = 0.0016
+tolerance = 0.0208
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（Spark の発火）は、上限のない場より良い"
+metric = "read_room_minus_free"
+value = 0.0289
+tolerance = 0.0162
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分け（Spark の発火）は、生まれたときの相手のままの場より良いとは言えない"
+metric = "read_room_minus_fixed"
+value = -0.0017
+tolerance = 0.0204
+command = "python research/born-alike/code/exp4.py --out {out}"
+result = "research/born-alike/results/exp4/result.json"

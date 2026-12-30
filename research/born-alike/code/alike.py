@@ -28,13 +28,15 @@ class Choice:
     those it could have, at the strength all are born with. It lets those go that had least to do
     with its own firing since the last time: inputs that seldom fired in the 20 ms before it,
     outputs that seldom fired in the 20 ms after it (before it, if it holds down). ``by_lot``: as
-    many, at the same moments, but which ones is drawn by lot."""
+    many, at the same moments, but which ones is drawn by lot. ``room``: how many Sparks one unit
+    can have as listeners; a full one takes no new ones (0: no limit)."""
 
     drop_in: int = 2
     drop_out: int = 0
     every: int = 20
     window: float = 20.0
     by_lot: bool = False
+    room: int = 0
 
 
 @lru_cache(maxsize=4)
@@ -115,7 +117,8 @@ def choose(w: Net, now: State, near: tuple[np.ndarray, np.ndarray], c: Choice,
            rng: np.random.Generator) -> np.ndarray:  # fmt: skip
     """The weights after every Spark let some partners go and took others."""
     out, (before, after) = now.w.copy(), near
-    for u in w.born:
+    into = np.isin(w.dst, w.born)
+    for u in rng.permutation(w.born) if c.room else w.born:
         ins, outs = np.nonzero(w.dst == u)[0], np.nonzero(w.src == u)[0]
         agree = np.sign(now.side[u]) * (before - after)
         for mine, partner, others, score, drop in (
@@ -123,6 +126,9 @@ def choose(w: Net, now: State, near: tuple[np.ndarray, np.ndarray], c: Choice,
             (outs, w.dst, w.src[ins[now.w[ins] != 0]], agree, c.drop_out)):  # fmt: skip
             have = mine[out[mine] != 0]
             free = mine[(out[mine] == 0) & ~np.isin(partner[mine], others)]
+            if c.room and mine is ins:
+                heard = np.bincount(w.src[into & (out != 0)], minlength=w.n)
+                free = free[heard[partner[free]] < c.room]
             drop = min(drop, len(free))
             if not drop:
                 continue
@@ -191,10 +197,10 @@ def moved(a: np.ndarray, b: np.ndarray, units: Any) -> tuple[float, float]:
     return float(((b1 - a1) * (b2 - a2)).mean()), float((a1 * a2).mean())
 
 
-def told_apart(x: np.ndarray) -> float:
-    """How often the four touches are told apart from one answer of the grid (chance 1/4): nearest
+def told_apart(x: np.ndarray, units: Any = GRID) -> float:
+    """How often the four touches are told apart from one answer of the units (chance 1/4): nearest
     mean of the other lab seeds, on square roots of the counts in 0-60, 60-120, 120-240 ms."""
-    v = x[:, 1:][..., GRID]
+    v = x[:, 1:][..., units]
     v = np.sqrt(np.concatenate([v[:, :, a:b].sum(2) for a, b in ((0, 3), (3, 6), (6, 12))], -1))
     hits = 0
     for i in range(len(v)):
