@@ -65,6 +65,21 @@ def test_moments_count_every_birth_once() -> None:
     assert moments(at).tolist() == [5, 2, 0, 1, 1, 1, 0]
 
 
+def test_nothing_is_born_after_the_last_experience(monkeypatch: Any) -> None:
+    """Even when all are left and the field finds everything unusual."""
+    monkeypatch.setattr(notice, "LATER", 0)
+    monkeypatch.setattr(notice, "LONG", 4)
+    monkeypatch.setattr(notice, "TURN", 6)
+    monkeypatch.setattr(notice, "SPAN", 6)
+    monkeypatch.setattr(notice, "pokes", lambda noise, k, right: pokes(noise, k, right)[:6])
+    one = notice.Life(wiring(41), 3, 2, None, 41)
+    one.since[:], one.unusual = 0, True
+    one.notice = lambda answer: (1.0, True)  # type: ignore[assignment]
+    one.turn(0, 0)
+    one.turn(1, 1)
+    assert sorted(one.when[one.when >= 0]) == list(range(10))
+
+
 def test_noticed_births_replayed_are_the_same_life(monkeypatch: Any) -> None:
     """A life with its own births given from outside is that life; none comes too early."""
     monkeypatch.setattr(notice, "LATER", 0)

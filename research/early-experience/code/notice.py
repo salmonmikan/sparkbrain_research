@@ -137,7 +137,7 @@ class Life:
             if self.at is not None:
                 new = np.flatnonzero(self.at == now)
             else:
-                may = self.unusual and n < BORN and self.since[n] <= now
+                may = self.unusual and n < BORN and self.since[n] <= now < LONG + SPAN
                 new = self.order[n : n + may]
             if len(new):
                 born(self.f, self.w.n_grid + new, self.there, False)
