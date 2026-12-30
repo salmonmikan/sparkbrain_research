@@ -67,6 +67,8 @@ class Entry:
     side: np.ndarray
     right: int = 0  # how often the unit was right, and wrong, so far
     wrong: int = 0
+    lead: float = 0.0  # for proven.py: right ahead of wrong, up to a limit,
+    seen: tuple[int, int] = (0, 0)  # and the right and wrong already counted in it
 
 
 class Narrowed(Fanned):
