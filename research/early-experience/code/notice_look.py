@@ -1,5 +1,6 @@
 """Experiment 6, looked at after the run (no line was set for these): when the field notices, what
-a unit keeps by the time of its birth, in how many wirings, and without the largest wirings.
+a unit keeps by the time of its birth, whether births depend on what the experience is, in how many
+wirings, and without the largest wirings.
 
     python research/early-experience/code/notice_look.py research/early-experience/results/exp6
 """
@@ -34,7 +35,7 @@ WHEN = ("rest", "first 40 s", "middle 40 s", "last 40 s")
 
 def kept(w: Any, steady: np.ndarray, links: np.ndarray, at: np.ndarray) -> np.ndarray:
     """What one unit keeps of the experience it was born in (or of the next one, when born in a
-    rest), by the time of its birth: units and the sum over them. ``links``: seeds x lives x
+    rest), by experience and time of birth: units and the sum over them. ``links``: seeds x lives x
     links, ``at``: seeds x lives x units. How a unit leans is read from ``steady`` with other
     noise, as in ``cells``; a unit of ``steady`` = 1 after division by ``one``."""
     unit = w.dst[w.in_idx] - w.n_grid
@@ -43,14 +44,26 @@ def kept(w: Any, steady: np.ndarray, links: np.ndarray, at: np.ndarray) -> np.nd
     way = np.array([left_minus_right(LIVES, x[:, new].astype(float)) for x in steady])
     lean = way[:, 1 + unit // PER_BIRTH, np.arange(len(unit))]
     other = (lean.sum(0) - lean) / (len(lean) - 1)
-    out = np.zeros((len(WHEN), 2))
+    out = np.zeros((len(LIVES[0]), len(WHEN), 2))
     for s in range(len(links)):
         for n in range(len(LIVES)):
             along = np.bincount(unit, links[s, n][new] * other[s], BORN)
             for u in np.flatnonzero(at[s, n] >= 0):
                 turn, into = divmod(int(at[s, n, u]) - LONG, TURN)
                 part = 0 if into < PAUSE else 1 + (into - PAUSE) // (LONG // 3)
-                out[part] += 1, 2 * along[u] * (1 if LIVES[n, turn + 1] == 0 else -1)
+                out[turn + 1, part] += 1, 2 * along[u] * (1 if LIVES[n, turn + 1] == 0 else -1)
+    return out
+
+
+def by_likeness(at: np.ndarray) -> np.ndarray:
+    """``at``: seeds x lives x units. Births inside experiences 2 to 4 for each life, when the
+    experience differs from the first one and when it is the same."""
+    out = np.zeros((3, 2))
+    turn, into = (at - LONG) // TURN, (at - LONG) % TURN
+    for k in range(3):
+        n = ((at >= 0) & (turn == k) & (into >= PAUSE)).sum(2).mean(0)  # lives
+        same = LIVES[:, k + 1] == LIVES[:, 0]
+        out[k] = n[~same].mean(), n[same].mean()
     return out
 
 
@@ -76,23 +89,39 @@ def main() -> None:
 
     keep: dict[str, list[np.ndarray]] = {a: [] for a in ARM_NAMES[1:]}
     marks_on: list[np.ndarray] = []
+    like: list[np.ndarray] = []
     for t in raw["wirings"]:
         w = wiring(t)
         x = {a: np.array([raw["lives"][t, s, a][0] for s in raw["seeds"]]) for a in keep}
         for a, v in keep.items():
             at = np.array([raw["lives"][t, s, a][2] for s in raw["seeds"]])
             v.append(kept(w, x["steady"], x[a], at))
+            if a == "noticed":
+                like.append(by_likeness(at))
         far = np.array([raw["lives"][t, s, "noticed"][3] for s in raw["seeds"]]).astype(float)
         usual = np.cumsum(far, -1) / np.arange(1, far.shape[-1] + 1)
         marks_on.append((far > UNUSUAL * usual).mean((0, 1)))
     print("what a unit keeps (a unit of steady = 1), by the time of its birth:")
-    one = np.array(keep["steady"]).sum(1)[idx].sum(1)
+    one = np.array(keep["steady"]).sum((1, 2))[idx].sum(1)
+    held = {}
     for a, v in keep.items():
-        x = np.array(v)[idx].sum(1)
+        x = np.array(v).sum(1)[idx].sum(1)
+        every = np.array(v)[..., 1].sum(2)[idx].mean(1) / (len(raw["seeds"]) * len(LIVES))
+        held[a] = every / (one[:, 1] / one[:, 0])[:, None]
         for k, name in enumerate(WHEN):
             if x[0, k, 0]:
                 share = x[:, k, 1] / x[:, k, 0] / (one[:, 1] / one[:, 0])
                 print(f"  {a:8s} {name:12s} {int(x[0, k, 0]):5d} units ", shown(share))
+
+    print("units' worth held in one life, each unit counted in the experience it was born for:")
+    for a, x in held.items():
+        print(f"  {a:8s}", *(shown(x[:, k]) for k in (1, 2, 3)), " all:", shown(x.sum(1)))
+    for b in ("regular", "shifted", "steady"):
+        print(f"  noticed over {b}:", shown(held["noticed"].sum(1) / held[b].sum(1)))
+    x = np.array(like)[idx].mean(1)
+    print("births inside experiences 2 to 4, unlike the first one / like the first one:")
+    for k in range(3):
+        print(f"  experience {k + 2}:", shown(x[:, k, 0]), "/", shown(x[:, k, 1]))
 
     on = np.array(marks_on)
     print("share of touches at which the field finds things unusual:")
