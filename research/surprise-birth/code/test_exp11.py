@@ -16,7 +16,8 @@ def row(seed: int, last: float) -> dict[str, Any]:
     births = [[0, "set0_1", 9], [0, "set3_0", None], [1, "set3_2", None], [5, "new3", None]]
     births += [[6, "set4_0", None], [7, "set4_1", None], [8, "set4_2", None]]
     return {
-        "seed": seed, "rule": "both", "turn": 25, "told": [1.0, 0.75, 0.5, 0.25, 0.0], "last": 1.0,
+        "seed": seed, "rule": "both", "turn": 25, "minutes": 120,
+        "told": [1.0, 0.75, 0.5, 0.25, 0.0], "last": 1.0,
         "alive": [4.0] * 60 + [10.0] * 30 + [last] * 30, "births": births, "max_hz": 20.0,
     }  # fmt: skip
 
@@ -26,7 +27,12 @@ def test_count_by_hand() -> None:
     name = "both_25"
     assert s["settles"][name] == [1.5] * 3 and s["alive"][name] == [15.0] * 3
     assert s["before"][name] == [2.0] * 3
-    assert s["within"][name] == [0.75] * 3  # only the set that stopped 25 minutes ago
-    assert s["beyond"][name] == [0.125] * 3  # 75 and 100 minutes ago
+    assert s["within"][name] == [0.75] * 3  # only the set that stopped 20 minutes ago
+    assert s["beyond"][name] == [0.125] * 3  # 70 and 95 minutes ago
     assert s["fades"][name] == [0.625] * 3
     assert s["stayed"][name] == [1.0, 0.667, 0.0, 0.0, 0.0]
+
+
+def test_a_last_set_cut_short() -> None:
+    assert exp11.since(125, 20, 7).tolist() == [0, 5, 25, 45, 65, 85, 105]
+    assert exp11.since(120, 5, 24).tolist() == list(range(0, 120, 5))

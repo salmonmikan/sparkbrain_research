@@ -63,6 +63,11 @@ def lived(args: tuple[int, str, int, int]) -> dict[str, Any]:
     }  # fmt: skip
 
 
+def since(minutes: int, turn: int, n: int) -> np.ndarray:
+    """Minutes since each of the n sets stopped, the set of now first (it may be cut short)."""
+    return np.array([0, *(minutes - turn * (n - k) for k in range(1, n))])
+
+
 def stayed(row: dict[str, Any]) -> list[float]:
     """Share of the three stimuli of each set that still have a Spark, the set of now first."""
     n = len(row["told"])
@@ -80,7 +85,7 @@ def count(rows: list[dict[str, Any]]) -> dict[str, Any]:
         turn = of[0]["turn"]
         alive = np.array([r["alive"] for r in of], float)
         told, kept = (np.array([f(r) for r in of], float) for f in (lambda r: r["told"], stayed))
-        ago = turn * np.arange(told.shape[1])  # minutes since each set stopped
+        ago = since(of[0]["minutes"], turn, told.shape[1])
         before = [
             sum(d is None and x.startswith("set") and not x.startswith(f"set{len(r['told']) - 1}_")
                 for _, x, d in r["births"]) for r in of
