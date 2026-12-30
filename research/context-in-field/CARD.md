@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/context-in-field-exp2"]
-prs = [306]
+prs = [306, 317]
 updated = 2026-12-31
 +++
 
