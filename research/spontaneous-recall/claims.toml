@@ -4,6 +4,8 @@
 # 本番は配線 600–656 の 57 通り（使えたのは 32）、seed 1700–1723、おさえる力 2。
 # C001–C009 は保存した配線ごとの summary.json をまとめるだけで、場は動かし直さない。
 # C010 は事後の確認で、場を動かし直す。
+# C011–C019 は実験2（notes/exp2_plan_20261230.md）。本番は配線 1000–1033 の 34 通り（使えたのは 24）、seed 1700–1711。
+# 保存した記録をまとめるだけ。C020 は事後の確認で、同じ記録を読み直す。割合は 0〜1 で書く。
 
 [[claim]]
 id = "C001"
@@ -114,3 +116,113 @@ value = 0
 tolerance = 10
 command = "python research/spontaneous-recall/code/no_noise.py --out {out} --root research/spontaneous-recall/results/exp1/main"
 result = "research/spontaneous-recall/results/exp1/no_noise/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-30
+statement = "1 つの場に 2 つの順を教えて入力を止めると、両方が混ざらずに出てくる場は約 4%（97.5% 区間 [1, 6]。線は 50%）"
+metric = "both_clean_taught_held"
+value = 0.0382
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-30
+statement = "教えた場をそのまま動かし続けても、両方が混ざらずに出てくる場は約 4%（97.5% 区間 [1, 7]）"
+metric = "both_clean_taught_alive"
+value = 0.0382
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-30
+statement = "2 つ教えても、1 つの順が出てくる場は約 25%（1 分に 6 回以上）"
+metric = "up_taught_held"
+value = 0.2526
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-30
+statement = "教えた順が出てくる場は、ばらばらの順を教えた場より約 19 ポイント多い（97.5% 区間 [13, 25]）"
+metric = "over_shuffled_held"
+value = 0.1901
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-30
+statement = "教えた順が出てくる場は、もう一方の終わりに着く混ざりが出る場より約 9 ポイント多い（97.5% 区間 [4, 14]）"
+metric = "over_mixed_held"
+value = 0.0877
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-30
+statement = "2 つ教えると、片方だけを教えたときより、その順が出てくる場が約 12 ポイント減る（97.5% 区間 [5, 19]）"
+metric = "cost_held"
+value = 0.1198
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-30
+statement = "片方の順が出る場でもう片方が出にくくなる打ち消し合いは見られない（97.5% 区間 [−2.3, 0.6] ポイント、±10 の内）"
+metric = "pull_held"
+value = -0.0081
+tolerance = 0.04
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-30
+statement = "教えた順に沿って生えたつながりだけを残すと、混ざりが出る場は約 10 ポイント減る（97.5% 区間 [5, 15]）"
+metric = "mixed_up_path_minus_held"
+value = -0.0998
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ本数のつながりをくじ引きで残すと、教えた順が出る場も約 17 ポイント減る（97.5% 区間 [12, 22]）"
+metric = "up_lot_minus_held"
+value = -0.1684
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/two_recall.py --out {out} --across research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/main/across/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-30
+statement = "ひとりでに出るかどうかはつながりでほぼ決まる: 別の雑音を与えた同じつながりの場で、出た順の 93% がもう一方でも出る（事後の確認）"
+metric = "same"
+value = 0.9345
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/two_where.py --out {out} --root research/spontaneous-recall/results/exp2/main"
+result = "research/spontaneous-recall/results/exp2/where/result.json"

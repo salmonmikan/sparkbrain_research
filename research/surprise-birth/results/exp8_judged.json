@@ -1,0 +1,22 @@
+{
+ "both_blocks": {
+  "G1": false,
+  "G2": true,
+  "G3": true,
+  "G4": true
+ },
+ "blocks": {
+  "a": {
+   "G1": false,
+   "G2": true,
+   "G3": true,
+   "G4": true
+  },
+  "b": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G4": true
+  }
+ }
+}
