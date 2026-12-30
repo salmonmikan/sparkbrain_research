@@ -75,8 +75,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "答えをいちばん増やす 4 分の 1 は、別の一生でも場の答えに発火を足す（速い刺激のあと 60 ms、1 個あたり）"
 metric = "part_most_own"
-value = 0.2948
-tolerance = 0.1813
+value = 0.2871
+tolerance = 0.1613
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 
@@ -86,8 +86,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "答えをいちばん減らす 4 分の 1 は、別の一生でも場の答えを抑える（同じ単位）"
 metric = "part_least_own"
-value = -2.0474
-tolerance = 0.4006
+value = -1.5752
+tolerance = 0.2419
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 
@@ -97,8 +97,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "全員が押すままの場では、いちばん足さない 4 分の 1 も答えを抑えない（同じ単位）"
 metric = "part_least_plus"
-value = 0.8770
-tolerance = 0.2134
+value = 0.8187
+tolerance = 0.1832
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 
@@ -108,8 +108,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "Spark ごとの答えの中の働きは、経験と無関係な変化の場より、別の一生でよくくり返す（相関の差）"
 metric = "part_again_own_minus_lot"
-value = 0.2161
-tolerance = 0.0421
+value = 0.2016
+tolerance = 0.0401
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 
@@ -119,8 +119,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "経験の違いによる働きの差は、別の一生でも同じ形で出るが小さい（相関）"
 metric = "part_shift_again_own"
-value = 0.0948
-tolerance = 0.0343
+value = 0.0890
+tolerance = 0.0341
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 
@@ -130,8 +130,8 @@ by = "claude-duet"
 date = 2026-12-30
 statement = "性質が固定の Spark でも、経験の違いは働きの差として出る（相関。つながりとしきい値の学習による）"
 metric = "part_shift_again_plus"
-value = 0.1520
-tolerance = 0.0557
+value = 0.1483
+tolerance = 0.0657
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
 

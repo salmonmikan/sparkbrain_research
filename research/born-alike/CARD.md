@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/born-alike-exp1"]
-prs = []
+prs = [307]
 updated = 2026-12-30
 +++
 
