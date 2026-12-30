@@ -861,3 +861,102 @@ value = 0.6210
 tolerance = 0.07
 command = "python research/similar-stimuli/code/exp7.py --out {out} --seeds 5000 5048 --wirings 461"
 result = "research/similar-stimuli/results/exp7_a/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを似た合図の Spark の間だけにしても、刺激が 12 組に増えたときの思い出しは戻らない（差は約 −0.02）"
+metric = "small_settled__add: alike-all"
+value = -0.0216
+tolerance = 0.05
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを全部なくしても、12 組に増えたときの思い出しは変わらない（差は約 −0.01）"
+metric = "small_settled__add: none-all"
+value = -0.0079
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを似た合図の間だけにすると、12 組に増えたときの取り違えは約 0.02 増える"
+metric = "wrong_settled__add: alike-all"
+value = 0.0227
+tolerance = 0.03
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを似た合図の間だけにすると、4 組だけのときの取り違えは約 0.035 増える"
+metric = "wrong_settled__few: alike-all"
+value = 0.0350
+tolerance = 0.03
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを似た合図の間だけにすると、入口の残り（刺激ごとに一番広いもの）は約 0.05 減る"
+metric = "left_widest__add: alike-all"
+value = -0.0531
+tolerance = 0.04
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合いを似た合図の間だけにすると、Spark の外れは 1 回の一生で約 320 回増える"
+metric = "was_wrong__add: alike-all"
+value = 324.8125
+tolerance = 120
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2026-12-30
+statement = "全部と抑え合う場で、聞くときだけほかの刺激の Spark からの抑えを切ると、思い出しは約 0.04 戻る"
+metric = "cut_unheld__all: cut"
+value = 0.0419
+tolerance = 0.04
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ場で、ほかの刺激の Spark が場を押すのだけを切っても、思い出しは戻らない（差は約 −0.01）"
+metric = "cut_quiet__all: cut"
+value = -0.0091
+tolerance = 0.04
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2026-12-30
+statement = "守る形で全部と抑え合うとき、4 組から 12 組に増えると最初の 4 組の思い出しは約 0.15 下がる"
+metric = "small_settled__all: add-few"
+value = -0.1453
+tolerance = 0.06
+command = "python research/similar-stimuli/code/exp8.py --out {out} --seeds 5200 5248 --wirings 501"
+result = "research/similar-stimuli/results/exp8_a/result.json"
