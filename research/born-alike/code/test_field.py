@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 
 def _own(name: str) -> Any:
     """Other themes have modules of the same names: take the ones of this folder."""
-    for other in ("field", "alike", "exp1", "exp2", "exp3", "exp4", "exp5"):
+    for other in ("field", "alike", "exp1", "exp2", "exp3", "exp4", "exp5", "exp6"):
         old = sys.modules.get(other)
         if old is not None and Path(str(old.__file__)).parent != HERE:
             del sys.modules[other]
@@ -39,6 +39,7 @@ exp2 = _own("exp2")
 exp3 = _own("exp3")
 exp4 = _own("exp4")
 exp5 = _own("exp5")
+exp6 = _own("exp6")
 sys.path.insert(0, str(HERE.parents[1] / "use-dependent-forgetting" / "code"))
 
 from fast import FastLive  # noqa: E402
@@ -98,6 +99,28 @@ def test_side_follows_order() -> None:
         after = f.state()
         assert (after.side[u] > 0) == up and after.side[u] != 0
         assert np.array_equal(after.tau, s.tau) and np.array_equal(after.w, s.w)
+
+
+def test_only_partners_it_has_move_the_side() -> None:
+    """A partner a Spark only could have (weight 0) leaves its side alone; once taken, it counts."""
+    w = alike.wiring(41, True, exp6.REACH)
+    u = int(w.born[0])
+    e = np.nonzero((w.src == u) & (w.w == 0))[0][:20]
+    for taken in (False, True):
+        for first, up in ((True, True), (False, False)):
+            f = field.Field(w, 1, 1000, field.Rule(wire=False, threshold=False, side=True))
+            s = f.state()
+            s.side[w.born] = 0.0
+            s.w[w.src == u] = 0.0
+            s.w[e] = float(taken)
+            f.load(s)
+            f.poke(())  # opens the time in which an input counts
+            for step in (first, not first):
+                for v in [u] if step else w.dst[e]:
+                    f.kick(int(v))
+                f.run(6)
+            side = f.state().side[u]
+            assert (side != 0 and (side > 0) == up) if taken else side == 0
 
 
 def test_side_zero_reaches_nobody() -> None:
@@ -257,3 +280,35 @@ def test_who_changes_jobs() -> None:
     _, m = exp5.numbers({k: np.stack([v, v]) for k, v in r.items()})
     assert np.isclose(m["B_to_C_swap"], 0.4) and np.isclose(m["B_keeps_swap"], 0.2)
     assert m["none_to_C_swap"] == 0 and np.isclose(m["B_end_swap"], 2 / 48)
+
+
+def test_kinds_are_hills_with_a_valley_between() -> None:
+    rng = np.random.default_rng(1)
+    one = rng.normal(size=(12, 96, 1))
+    two = one * 0.3 + np.where(rng.random(one.shape) < 0.3, 2.0, -1.0)
+    assert exp6.kinds(two, (2,), 50)["2_high"] < exp6.GAP < 1 < exp6.kinds(one, (2,), 50)["2"]
+    assert exp6.kinds(two, (3,), 50)["3"] > 1  # one of the two is cut: no third kind
+
+
+def test_one_property_is_dealt_and_the_others_stay() -> None:
+    w = alike.wiring(41, True, exp6.REACH)
+    how = {"touches": [exp6.PLACES[k % 3] for k in range(60)], "steps": [alike.SLOW, 0.0] * 30}
+    s = alike.live(w, 1, "", exp6.OWN, 0.0, choice=exp6.CHOICE, lot=[1], **how)["state"]
+    turn = np.roll(np.arange(48), 5)
+    ends = exp3.inputs(w, s.w)
+    for what in exp6.CARRIERS:
+        d = exp6.dealt(w, s, what, turn)
+        for name, there in (("side", d.side), ("hold", d.tau), ("threshold", d.base)):
+            here = {"side": s.side, "hold": s.tau, "threshold": s.base}[name]
+            assert np.array_equal(there[w.born], here[w.born[turn] if name == what else w.born])
+        same = exp3.inputs(w, d.w)
+        assert np.allclose(same, ends[turn] if what == "inputs" else ends)
+        assert (what in ("inputs", "outputs")) == (not np.array_equal(d.w, s.w))
+
+
+def test_a_slow_touch_is_another_life() -> None:
+    w = alike.wiring(41, True)
+    lives = [alike.live(w, 1, "", exp2.FIXED, 1.0, touches=[(1, 2, 3, 4)] * 20, steps=steps)
+             for steps in (None, [0.0] * 20, [alike.SLOW] * 20)]  # fmt: skip
+    a, b, c = (r["state"].w for r in lives)
+    assert np.array_equal(a, b) and not np.array_equal(a, c)

@@ -134,7 +134,9 @@ def collect(seeds: list[int], topology: int, jobs: int, quiet: int, count: int) 
 # ---------------------------------------------------------------- reading the result
 
 
-def per_minute(raw: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
+def per_minute(
+    raw: dict[str, Any], arms: list[tuple[str, str]] = ARMS
+) -> tuple[np.ndarray, np.ndarray]:
     """(arm, before / after, life, order) runs a minute in the own order, and mixed ones."""
     n, minutes = len(raw["seeds"]), int(raw["quiet_ms"]) / 60_000
     ev = raw["free"].astype(np.int64)
@@ -142,9 +144,9 @@ def per_minute(raw: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
         tuple(k.tolist()): np.sort(ev[(ev[:, :4] == k).all(1), 4])
         for k in np.unique(ev[:, :4], axis=0)
     }
-    own, mixed = np.zeros((2, len(ARMS), 2, n, 2))
+    own, mixed = np.zeros((2, len(arms), 2, n, 2))
     for x, w, i, j in np.ndindex(own.shape):
-        names = two.orders("separate", pair_of(ARMS[x][0], int(raw["seeds"][i])))[j]
+        names = two.orders("separate", pair_of(arms[x][0], int(raw["seeds"][i])))[j]
         other = "D" if names[2] == "B" else "B"
         a, m, b, d = (at.get((x, i, w, two.NAMES.index(p)), np.empty(0)) for p in (*names, other))
         own[x, w, i, j] = runs(a, m, b, STEP_MS) / minutes
