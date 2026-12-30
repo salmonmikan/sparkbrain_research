@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 
 def _own(name: str) -> Any:
     """Other themes have modules of the same names: take the ones of this folder."""
-    for other in ("field", "alike"):
+    for other in ("field", "alike", "exp1", "exp2"):
         old = sys.modules.get(other)
         if old is not None and Path(str(old.__file__)).parent != HERE:
             del sys.modules[other]
@@ -34,6 +34,7 @@ def _own(name: str) -> Any:
 
 field = _own("field")
 alike = _own("alike")
+exp2 = _own("exp2")
 sys.path.insert(0, str(HERE.parents[1] / "use-dependent-forgetting" / "code"))
 
 from fast import FastLive  # noqa: E402
@@ -127,3 +128,25 @@ def test_each_touch_is_measured_on_its_own() -> None:
     left, right = (alike.work(w, s, (1, 2), (place,)) for place in (alike.LEFT, alike.RIGHT))
     assert np.allclose(both, (left + right) / 2)
     assert np.abs(right[:, 1]).any() and not np.allclose(left[:, 1], right[:, 1])
+
+
+def test_hold_times_follow_experience_and_can_be_dealt_out() -> None:
+    w = alike.wiring(41, fixed_in=True)
+    inputs = np.isin(w.dst, w.born)
+    a = alike.live(w, 1, "X", exp2.OWN, 0.0)
+    tau = a["state"].tau
+    assert (a["hold_path"][0] == 18).all() and tau[w.born].std() > 1
+    assert (tau[: w.n_grid] == 18).all()
+    assert np.array_equal(a["state"].w[inputs], w.w[inputs])
+    b = alike.live(w, 1, "X", exp2.FIXED, 0.0, holds=a["hold_path"][:, ::-1])
+    assert np.array_equal(b["hold_path"], a["hold_path"][:, ::-1])
+
+
+def test_swapping_hold_times_changes_nothing_else() -> None:
+    w = alike.wiring(41, fixed_in=True)
+    s = alike.live(w, 1, "X", exp2.OWN, 0.0)["state"]
+    t = exp2.changed(s, w.born, "swapped", np.random.default_rng(1))
+    assert np.array_equal(np.sort(t.tau), np.sort(s.tau)) and not np.array_equal(t.tau, s.tau)
+    assert np.array_equal(t.w, s.w) and np.array_equal(t.side, s.side)
+    x = alike.answers(w, s, (1, 2))
+    assert exp2.roles(x, w.born).shape == (2, 48)
