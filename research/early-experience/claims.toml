@@ -134,3 +134,115 @@ value = 0.0487
 tolerance = 0.19
 command = "python research/early-experience/code/early.py --out {out}"
 result = "research/early-experience/results/exp1/result.json"
+
+# C013〜C022（実験2）: 新しい配線 24（topology 8101〜8124）× 待った場 2 つ（seed 92000・92002）× 3 回。計画と線は本番の前に固定した（notes/exp2_plan_20261230.md）。4 並列で約 70 分。
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左右半々の刺激を受けて過ごすと、そのあとの同じ 2 分の経験がつながりに残す跡は、約 18 秒で始めてすぐの場の半分になる（4 分後の跡。単位は秒）"
+metric = "links_later_closing_even"
+value = 17.9747
+tolerance = 10.0
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左右半々の刺激を 160 秒受けた場では、同じ経験のつながりの跡がほとんど残らない（すぐの場 = 1。24 配線すべてで半分より下）"
+metric = "links_later_even160"
+value = 0.0602
+tolerance = 0.04
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左右に触れない真ん中だけの刺激で過ごしても、つながりの跡は半分になる。ただし約 52 秒かかる（単位は秒）"
+metric = "links_later_closing_mid"
+value = 52.4886
+tolerance = 28.0
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-30
+statement = "真ん中だけの刺激を 160 秒受けた場では、つながりの跡が約 4 分の 1 になる（すぐの場 = 1）"
+metric = "links_later_mid160"
+value = 0.2517
+tolerance = 0.1
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-30
+statement = "待った時間が同じなら、左右の刺激を先に受けた場のほうが、真ん中だけの刺激で過ごした場よりつながりの跡が小さい（20・40・80・160 秒の平均の差）"
+metric = "links_later_late_mid_minus_even"
+value = 0.2594
+tolerance = 0.15
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-30
+statement = "刺激を 5 秒受けただけで、つながりの跡がもう減っているかは決められない（すぐの場 = 1。区間が 1 をまたぐ）"
+metric = "links_later_even5"
+value = 0.8793
+tolerance = 0.21
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-30
+statement = "1 回ごとに受け口を引き直すばらばらの刺激を 160 秒受けた場でも、つながりの跡はほとんど残らない（すぐの場 = 1）"
+metric = "links_later_mix160"
+value = 0.1189
+tolerance = 0.04
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-30
+statement = "160 秒を真ん中だけの刺激で過ごした場は、刺激なしで過ごした場よりつながりの跡が小さい（すぐの場 = 1 とした差）"
+metric = "links_later_mid160_minus_quiet160"
+value = -0.3137
+tolerance = 0.13
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-30
+statement = "左右半々の刺激を 160 秒受けた場では、ユニットの働きの跡も見えない（すぐの場 = 1）"
+metric = "roles_later_even160"
+value = -0.0181
+tolerance = 0.19
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-30
+statement = "真ん中だけの刺激を 160 秒受けた場で、ユニットの働きの跡が小さくなるかは決められない（すぐの場 = 1。区間が 1 をまたぐ）"
+metric = "roles_later_mid160"
+value = 0.5962
+tolerance = 0.51
+command = "python research/early-experience/code/closing.py --out {out}"
+result = "research/early-experience/results/exp2/result.json"
