@@ -35,13 +35,17 @@ STAGES = (*CYCLES, "silent")
 JUDGED = CYCLES[-1]
 FREE = 0.05  # a strength costs nothing if the second order loses less than this
 LEVEL = 1 - 0.05 / 6
-PAIRS = [f"{what}_{kind}" for what in ("hold", "cost") for kind in ("c01", "c03", "c10")]
+JUDGE = {"hold": ("first", "silent"), "cost": ("second", JUDGED)}
+# name -> what is read, when, and the difference between which two
+PAIRS = {f"{x}_{k}": (*at, k, "c0") for x, at in JUDGE.items() for k in ("c01", "c03", "c10")}
 
 
-def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
+def life(
+    args: tuple[Any, ...], kinds: tuple[str, ...] = KINDS, field: Any = None
+) -> tuple[np.ndarray, np.ndarray]:
     """rows (kind, stage, poke, branch, place, ms) and about (kind, stage, 5 of keep.read)."""
     seed, arm, topology, owner, physics, who, _ = args
-    about = np.zeros((len(KINDS), len(STAGES), 5), np.float32)
+    about = np.zeros((len(kinds), len(STAGES), 5), np.float32)
     rows = [np.zeros((0, 6), np.int64)]
     if arm not in TAUGHT:
         return rows[0], about
@@ -54,8 +58,9 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
         got, about[i, k] = keep.read(seed, topology, physics, owner, who, *seen)
         rows.append(np.insert(got, [0, 0], [i, k], 1))
 
-    for i, kind in enumerate(KINDS):
-        live = lived(seed, arm, topology, physics, kind, rest)
+    field = field or lived
+    for i, kind in enumerate(kinds):
+        live = field(seed, arm, topology, physics, kind, rest)
         for k, done in enumerate(CYCLES):
             if k:
                 for pokes in relay.cycles(second, seed, done - CYCLES[k - 1]):
@@ -63,8 +68,8 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
                     live.run(order.EVERY_MS)
                 live.run(order.REST_MS)
             look(i, k, live)
-        if kind in COUNTS:
-            live = lived(seed, arm, topology, physics, kind, SILENT_S * 1000)
+        if kind != "alone":
+            live = field(seed, arm, topology, physics, kind, SILENT_S * 1000)
             keep.hear(live, np.zeros(0), np.zeros(0, np.int32), SILENT_S * 1000)
             look(i, len(CYCLES), live)
     return np.concatenate(rows), about
@@ -88,14 +93,16 @@ def collect(seeds: list[int], topology: int, jobs: int, times: tuple[int, ...]) 
     return keep.collect(seeds, topology, jobs, times, life)
 
 
-def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
+def summarise(
+    raw: dict[str, Any], topology: int, kinds: tuple[str, ...] = KINDS, pairs: Any = None
+) -> dict[str, Any]:
     """first: the way taught first; second: the opposite one, taught second."""
     out: dict[str, Any] = {"topology": topology, "usable": bool(raw["usable"])}
     if not out["usable"]:
         return out
-    boot, got = order.exp1.boot, keep.through(raw, len(KINDS))
+    boot, got = order.exp1.boot, keep.through(raw, len(kinds))
     all_ran = {}
-    for i, kind in enumerate(KINDS):
+    for i, kind in enumerate(kinds):
         for k, when in enumerate(STAGES):
             for w, way in enumerate(("first", "second")):
                 ran = sum(got["relay"][a, :, i, k, a ^ w] for a in range(2)) / 2
@@ -105,10 +112,8 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
                 out[f"{way}_w_{kind}_{when}"] = round(float(np.mean(x)), 3)
             inside = raw["about"][:2, :, i, k, 3].mean()
             out[f"inside_w_{kind}_{when}"] = round(float(inside), 3)
-    for name in PAIRS:
-        what, kind = name.split("_")
-        way, when = ("first", "silent") if what == "hold" else ("second", JUDGED)
-        out[name] = boot(all_ran[way, kind, when] - all_ran[way, "c0", when])
+    for name, (way, when, more, less) in (pairs or PAIRS).items():
+        out[name] = boot(all_ran[way, more, when] - all_ran[way, less, when])
     return out
 
 

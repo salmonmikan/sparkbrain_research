@@ -78,7 +78,8 @@ SKIP = "                    if (was == 0 && !isfinite(s->use_tau)) continue;\n"
 COUNTS = "s->count[e] *= exp(-s->since_fade / s->tau);"
 
 
-def install() -> None:
+def edits() -> list[tuple[str, str]]:
+    """What the field needs besides fast.c: links that grow, and spikes given to learn from."""
     edits = [(o, recall.BUFFER + n) if o.startswith(recall.HEAD) else (o, n) for o, n in grow.EDITS]
     edits = [(o, n.replace(RUN, HEAR + RUN)) if o == RUN else (o, n) for o, n in edits]
     once = "{ double by = exp(-s->since_fade / s->tau); "
@@ -87,8 +88,11 @@ def install() -> None:
     if not any(once in n for _, n in edits):
         raise RuntimeError("grow.py changed")
     edits += [(FADE, FADE + SKIP)]
-    edits += [(recall.TRACE, recall.TRACE + recall.LOG), (SORT, SWAP + SORT)]
-    split.install(edits, "hears")
+    return [*edits, (recall.TRACE, recall.TRACE + recall.LOG), (SORT, SWAP + SORT)]
+
+
+def install() -> None:
+    split.install(edits(), "hears")
     split.fast._lib.grows = split.fast._lib.logs_spikes = True
 
 
