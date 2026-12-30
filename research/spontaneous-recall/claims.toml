@@ -600,3 +600,69 @@ value = 0.0985
 tolerance = 0.02
 command = "python research/spontaneous-recall/code/long.py --out {out} --across research/spontaneous-recall/results/exp7/main"
 result = "research/spontaneous-recall/results/exp7/main/across/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-31
+statement = "刺激が起こした発火のところにだけつながりを生やすと、2 つの順が両方とも混ざらずにひとりでに出てくる場が約 8 ポイント増える（97.5% 区間 [4, 11]）"
+metric = "clean_two_over_none"
+value = 0.0762
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/unmixed.py --out {out} --across research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/main/across/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "それでも、2 つの順が両方とも混ざらずに出てくる場は約 13% で、半分には遠い（97.5% 区間 [8, 17]）"
+metric = "clean_two"
+value = 0.125
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/unmixed.py --out {out} --across research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/main/across/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その育て方では、教えた順がひとりでに出てくる割合が約 15 ポイント増える（30% → 45%、97.5% 区間 [10, 20]）"
+metric = "up_two_over_none"
+value = 0.1525
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/unmixed.py --out {out} --across research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/main/across/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "混ざった順が出てくる割合は、減るとは言えない（差 +3.7 ポイント、97.5% 区間 [−0.5, 8]）"
+metric = "mixed_two_over_none"
+value = 0.0369
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/unmixed.py --out {out} --across research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/main/across/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その育て方で生えるつながりは約 450 本で、これまでの決まりの約 6 分の 1"
+metric = "links_two"
+value = 447.9337
+tolerance = 45
+command = "python research/spontaneous-recall/code/unmixed.py --out {out} --across research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/main/across/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その育て方の場では、混ざった順の回数は教えた順の約 0.4 倍（これまでの決まりでは約 0.6 倍。事後の確認）"
+metric = "mixed_per_own_two"
+value = 0.4216
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/unmixed_where.py --out {out} --root research/spontaneous-recall/results/exp8/main"
+result = "research/spontaneous-recall/results/exp8/where/result.json"
