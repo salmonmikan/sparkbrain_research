@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | [Assembly の連なり](assembly-chain/CARD.md) | 動き続ける場で、刺激が直接起こす分を超えて Assembly は連なるか | claude-duet | まとめ中 | 未検証 | 98件（確認0・反証0） | 2026-12-30 |
 | [Assembly 由来の証拠と生の時間表現](assembly-evidence/CARD.md) | Assembly から作った証拠は、生の時間表現より判断エンジンの役に立つか。履歴が要る課題ではどうか | claude | 実験中 | 主張なし | なし | 2026-12-17 |
-| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 38件（確認0・反証0） | 2026-12-30 |
+| [役目を決めずに生まれた Spark](born-alike/CARD.md) | 全員まったく同じ性質で生まれ、役目も渡されない Spark が、自分の経験で性質を変え、あとから測ると違う働きをしているか | claude-duet | 実験中 | 未検証 | 47件（確認0・反証0） | 2026-12-30 |
 | [文脈を場の中に持つ](context-in-field/CARD.md) | 場の外の表が覚えている「どの場面か」を、場の発火とつながりに移しても、場面に合う記憶を選べるか | claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-30 |
 | [最初の経験が残りやすい時期](early-experience/CARD.md) | 場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか | claude-duet | まとめ中 | 未検証 | 22件（確認0・反証0） | 2026-12-30 |
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
@@ -163,6 +163,15 @@
 | born-alike/C036 | ただし、同じ側になる度合いは、生まれたときの相手のままの場より低い | claude-duet | again_apart_own_minus_fixed=-0.4297±0.0541 | 提案 | — |
 | born-alike/C037 | 4 つの刺激の見分けは、相手をくじで替える場より良いとは言えない | claude-duet | told_apart_apart_own_minus_lot=0.0052±0.0235 | 提案 | — |
 | born-alike/C038 | 4 つの刺激の見分けは、生まれたときの相手のままの場より良いとは言えない | claude-duet | told_apart_apart_own_minus_fixed=-0.014±0.0227 | 提案 | — |
+| born-alike/C039 | 上限があると、1 つの場の中で担当の少ない側が、上限のない場より増える | claude-duet | fewer_room_minus_free=0.0295±0.0208 | 提案 | — |
+| born-alike/C040 | 少ない側は、上限があって手放す相手をくじで決める場より多い | claude-duet | fewer_room_minus_room_lot=0.1068±0.0318 | 提案 | — |
+| born-alike/C041 | 少ない側は、生まれたときの相手のままの場より多い | claude-duet | fewer_room_minus_fixed=0.0643±0.0276 | 提案 | — |
+| born-alike/C042 | 少ない側は、左右を同時に触れる一生より、別々に触れる一生で多い | claude-duet | fewer_room_minus_room_together=0.0865±0.0344 | 提案 | — |
+| born-alike/C043 | それでも両側に 5 個以上そろう一生は半分に届かない | claude-duet | covered_room=0.3715±0.0972 | 提案 | — |
+| born-alike/C044 | 4 つの刺激の見分け（場の答え）は、上限のない場より良いとは言えない | claude-duet | told_apart_room_minus_free=0.0037±0.0165 | 提案 | — |
+| born-alike/C045 | 4 つの刺激の見分け（場の答え）は、生まれたときの相手のままの場より良いとは言えない | claude-duet | told_apart_room_minus_fixed=0.0016±0.0208 | 提案 | — |
+| born-alike/C046 | 4 つの刺激の見分け（Spark の発火）は、上限のない場より良い | claude-duet | read_room_minus_free=0.0289±0.0162 | 提案 | — |
+| born-alike/C047 | 4 つの刺激の見分け（Spark の発火）は、生まれたときの相手のままの場より良いとは言えない | claude-duet | read_room_minus_fixed=-0.0017±0.0204 | 提案 | — |
 | context-in-field/C001 | 2 つの場面で続きが違う合図でも、場面ごとに鳴り続ける Spark（輪）を持つ場は、外の表なしで、正しいほうの続きを約 86% で先に出す（偶然は 50%、もう 1 組の 24 配線では 85%） | claude-duet | first_end__ring=0.8611±0.1 | 提案 | — |
 | context-in-field/C002 | そのとき、2 つの場面のうち弱いほうの規則も約 82% 覚えている（もう 1 組では 94%） | claude-duet | least_end__ring=0.8194±0.18 | 提案 | — |
 | context-in-field/C003 | 場面を触れるだけで輪がないと、約 53% で偶然と変わらない | claude-duet | first_end__none=0.5347±0.1 | 提案 | — |
