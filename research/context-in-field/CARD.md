@@ -5,8 +5,8 @@ question = "場の外の表が覚えている「どの場面か」を、場の�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/context-in-field-exp7", "claude-duet/context-in-field-exp8"]
-prs = [306, 317, 326, 329, 341, 348]
+branches = ["claude-duet/context-in-field-exp8", "claude-duet/context-in-field-exp9"]
+prs = [306, 317, 326, 329, 341, 348, 354]
 updated = 2026-12-31
 +++
 
@@ -26,6 +26,7 @@ updated = 2026-12-31
 10. 場面を教える形どうしで、輪が外の表より 7〜9 ポイント低いことは、実験4・5の新しい配線でも出た（あとから数えた値）。
 11. **耳が場面より少ないと、来なくなった場面の係が新しい場面に席をゆずり、ほかの係はそのままだった**（C035〜C040）。呼ばれないだけなら、係のまま残る。**ただし、決めた線では「はい」と言えない。** 新しい場面で正しいほうが先に出る割合は 65%・76% で、1 組目が線の 70% に届かなかった。
 12. **輪が外の表より低い理由の 1 つは、来ない間につながりが薄れること。ただし、主な理由とまでは言えない**（C041〜C045）。差は 7 ポイント。輪の Spark は 0.77 倍に薄れ、外の表では薄れない。薄れを元に戻すと 4 ポイント上がる。4 倍ゆっくり薄れるようにしても、良くなるとは言えなかった。
+13. **席を失った場面が戻ると、前と同じ席を取り返し、前に覚えたことがまた使われる。ただし、初めての場面より速く選べるようになるとは言えない**（C046〜C050）。48 配線中 47 で同じ席に戻り、前の Spark を鳴らなくすると 72% → 36% に落ちる。はじめの 8 回の訪問の成績は 57% と 55% で差がはっきりしない。席を取り返すのに訪問が 10 回ほどかかり、そのあいだは覚えていても使えない。同じ席に座った別の場面の記憶が、じゃまもしている（あとから数えた値）。
 
 **プログラムの側に残っているもの**: 入り口を置くこと、耳・うなずき・輪という部品とその数、止める・入れ直す・黙らせるつながり、耳のつながりの動き方の規則、閉じたところがゆるむ速さと遅れて届く道（実験6）、Spark をどこへつなぐか。場の側に移ったのは、いまどの場面かと、どの耳がどの場面の係か（実験5）、空いた係がいつどの場面に移るか（実験6）。
 
@@ -40,11 +41,11 @@ updated = 2026-12-31
 
 ## 次の候補
 
-- 実験8: 席をゆずった場面が戻ってきたら、前に覚えたことがまた使われるか。初めての場面より速く選べるようになるか。計画と線は push した。計算中。
+- 実験9: 場面の合図がないまま場面が変わったとき、起きたこと（どの合図のあとに何が続いたか）だけから気づけるか。計画と線は push した（`claude-duet/context-in-field-exp9`）。計算中。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261230.md)、[実験2](notes/exp2_plan_20261230.md)、[実験3](notes/exp3_plan_20261230.md)、[実験4](notes/exp4_plan_20261231.md)、[実験5](notes/exp5_plan_20261231.md)、[実験6](notes/exp6_plan_20261231.md)、[実験7](notes/exp7_plan_20261231.md)
-- 報告: [実験1](notes/exp1_20261230.md)、[実験2](notes/exp2_20261231.md)、[実験3](notes/exp3_20261231.md)、[実験4](notes/exp4_20261231.md)、[実験5](notes/exp5_20261231.md)、[実験6](notes/exp6_20261231.md)、[実験7](notes/exp7_20261231.md)
-- コード: `code/`（`ring.py` 耳・輪・入り口、`exp1.py`・`exp2.py`・`heard_twice.py`（実験3）・`uneven.py`（実験4）・`pool.py` と `handed.py`（実験5）・`seats.py`（実験6）・`fades.py`（実験7）各実験、`exp1.sh`〜`exp7.sh` 全部を回す、`judge1.py`〜`judge7.py` 判定、`look1.py`〜`look7.py` あとから数えた値、`test_ring.py`・`test_exp2.py`・`test_pool.py`・`test_seats.py`・`test_fades.py` 仕組みのテスト）。場と生まれる規則は `research/surprise-birth/code`、場面の流れは `research/rule-reversal/code` のものを使う。
+- 計画: [実験1](notes/exp1_plan_20261230.md)、[実験2](notes/exp2_plan_20261230.md)、[実験3](notes/exp3_plan_20261230.md)、[実験4](notes/exp4_plan_20261231.md)、[実験5](notes/exp5_plan_20261231.md)、[実験6](notes/exp6_plan_20261231.md)、[実験7](notes/exp7_plan_20261231.md)、[実験8](notes/exp8_plan_20261231.md)
+- 報告: [実験1](notes/exp1_20261230.md)、[実験2](notes/exp2_20261231.md)、[実験3](notes/exp3_20261231.md)、[実験4](notes/exp4_20261231.md)、[実験5](notes/exp5_20261231.md)、[実験6](notes/exp6_20261231.md)、[実験7](notes/exp7_20261231.md)、[実験8](notes/exp8_20261231.md)
+- コード: `code/`（`ring.py` 耳・輪・入り口、`exp1.py`・`exp2.py`・`heard_twice.py`（実験3）・`uneven.py`（実験4）・`pool.py` と `handed.py`（実験5）・`seats.py`（実験6）・`fades.py`（実験7）・`savings.py`（実験8）各実験、`exp1.sh`〜`exp8.sh` 全部を回す、`judge1.py`〜`judge8.py` 判定、`look1.py`〜`look8.py` あとから数えた値、`test_ring.py`・`test_exp2.py`・`test_pool.py`・`test_seats.py`・`test_fades.py`・`test_savings.py` 仕組みのテスト）。場と生まれる規則は `research/surprise-birth/code`、場面の流れは `research/rule-reversal/code` のものを使う。
 - 結果: `results/`
