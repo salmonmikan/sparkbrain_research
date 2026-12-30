@@ -280,6 +280,10 @@ class Field:
         self.lib.sim_use(self.ptr, _d(out))
         return out
 
+    def young(self, until: np.ndarray, firm: float) -> None:
+        """Until when (ms of the field) each connection is ``firm`` times as hard to cut back."""
+        self.lib.sim_young(self.ptr, _d(until), ct.c_double(firm))
+
     def mute(self, units: Any) -> None:
         flags = np.zeros(self.n, dtype=np.int32)
         flags[list(units)] = 1
