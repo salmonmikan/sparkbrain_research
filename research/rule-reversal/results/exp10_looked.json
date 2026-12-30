@@ -1,0 +1,219 @@
+{
+ "first_visits": 8,
+ "odd": {
+  "plain": {
+   "wirings": 64,
+   "misheard_at_first": 0.076171875,
+   "let_go": 0.025390625,
+   "new_4_heard_well": [
+    0.576,
+    0.5117,
+    0.6404
+   ],
+   "new_4_not": [
+    0.5714,
+    0.4762,
+    0.6667
+   ],
+   "new_8_heard_well": [
+    0.8304,
+    0.7719,
+    0.883
+   ],
+   "new_8_not": [
+    0.6905,
+    0.5476,
+    0.8333
+   ],
+   "new_16_heard_well": [
+    0.8626,
+    0.8129,
+    0.9094
+   ],
+   "new_16_not": [
+    0.7143,
+    0.5714,
+    0.8571
+   ],
+   "heard_well_in": 57,
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     402,
+     57,
+     31,
+     26,
+     29,
+     31
+    ],
+    "share_of_failures_in_4_or_5_times": 0.5790598290598291,
+    "gain_4_or_5_times": 0.14962962962962964,
+    "gain_others": 0.4131029285099052,
+    "fails_scene_heard": 0.1386392811296534,
+    "fails_scene_not_heard": 0.26519337016574585
+   }
+  },
+  "voice": {
+   "wirings": 64,
+   "misheard_at_first": 0.08203125,
+   "let_go": 0.10546875,
+   "new_4_heard_well": [
+    0.456,
+    0.3742,
+    0.5378
+   ],
+   "new_4_not": [
+    0.4545,
+    0.303,
+    0.6061
+   ],
+   "new_8_heard_well": [
+    0.7453,
+    0.6667,
+    0.8208
+   ],
+   "new_8_not": [
+    0.5,
+    0.3333,
+    0.6667
+   ],
+   "new_16_heard_well": [
+    0.8868,
+    0.8365,
+    0.9308
+   ],
+   "new_16_not": [
+    0.7576,
+    0.5455,
+    0.9394
+   ],
+   "heard_well_in": 53,
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     408,
+     44,
+     35,
+     17,
+     29,
+     43
+    ],
+    "share_of_failures_in_4_or_5_times": 0.6673387096774194,
+    "gain_4_or_5_times": 0.11103395061728394,
+    "gain_others": 0.42307098765432094,
+    "fails_scene_heard": 0.13350900307422048,
+    "fails_scene_not_heard": 0.31840796019900497
+   }
+  },
+  "right_voice_ahead_in": 23,
+  "right_plain_ahead_in": 32
+ },
+ "calm": {
+  "plain": {
+   "wirings": 64,
+   "misheard_at_first": 0.07421875,
+   "let_go": 0.013671875,
+   "new_4_heard_well": [
+    0.886,
+    0.8363,
+    0.9298
+   ],
+   "new_4_not": [
+    0.5476,
+    0.2619,
+    0.8571
+   ],
+   "new_8_heard_well": [
+    0.886,
+    0.8421,
+    0.9298
+   ],
+   "new_8_not": [
+    0.8571,
+    0.6667,
+    1.0
+   ],
+   "new_16_heard_well": [
+    0.9035,
+    0.8596,
+    0.9444
+   ],
+   "new_16_not": [
+    0.8095,
+    0.619,
+    0.9524
+   ],
+   "heard_well_in": 57,
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     420,
+     48,
+     22,
+     22,
+     23,
+     41
+    ],
+    "share_of_failures_in_4_or_5_times": 0.6527472527472528,
+    "gain_4_or_5_times": 0.12256944444444443,
+    "gain_others": 0.4276204427083333,
+    "fails_scene_heard": 0.13247863247863248,
+    "fails_scene_not_heard": 0.26851851851851855
+   }
+  },
+  "voice": {
+   "wirings": 64,
+   "misheard_at_first": 0.080078125,
+   "let_go": 0.06640625,
+   "new_4_heard_well": [
+    0.821,
+    0.7531,
+    0.8827
+   ],
+   "new_4_not": [
+    0.3333,
+    0.1333,
+    0.5667
+   ],
+   "new_8_heard_well": [
+    0.8642,
+    0.8148,
+    0.9136
+   ],
+   "new_8_not": [
+    0.75,
+    0.5333,
+    0.9333
+   ],
+   "new_16_heard_well": [
+    0.8642,
+    0.8086,
+    0.9198
+   ],
+   "new_16_not": [
+    0.75,
+    0.55,
+    0.9167
+   ],
+   "heard_well_in": 54,
+   "unchanged_scenes": {
+    "rests": 576,
+    "failed_n_times": [
+     400,
+     55,
+     28,
+     26,
+     19,
+     48
+    ],
+    "share_of_failures_in_4_or_5_times": 0.6257425742574257,
+    "gain_4_or_5_times": 0.10518242122719737,
+    "gain_others": 0.4203558175070945,
+    "fails_scene_heard": 0.13530927835051546,
+    "fails_scene_not_heard": 0.3442028985507246
+   }
+  },
+  "right_voice_ahead_in": 19,
+  "right_plain_ahead_in": 35
+ }
+}

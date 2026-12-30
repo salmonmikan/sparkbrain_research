@@ -255,17 +255,59 @@ def judge9(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def tenth(s: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 10: two hours, with the regulars staying the same or replaced."""
+    worlds = ("same", "turn")
+    return {
+        "T1": s["grows"]["both_same"][2] < 1.15,
+        "T2": s["ago"]["both_turn"][1] > 0.70,
+        "T3": s["sparks_before"]["both_turn"][2] < 18
+        and s["sparks_newcomer"]["both_turn"][2] < s["sparks_newcomer"]["both_same"][0] + 3,
+        "T4": all(s["alive"][f"both/today_{w}"][2] < 1.5 for w in worlds)
+        and max(v for k, v in s["max_hz"].items() if k.startswith("both")) < 50,
+    }
+
+
+def judge10(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: tenth(read(b)) for b in "ab"}
+    return {
+        "both_blocks": {g: blocks["a"][g] and blocks["b"][g] for g in blocks["a"]},
+        "blocks": blocks,
+    }
+
+
+def eleventh(s: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 11: regulars replaced every five minutes for two hours."""
+    name = "both_5"
+    return {
+        "U1": s["settles"][name][2] < 1.10,
+        "U2": s["before"][name][1] > 20 and s["before"][name][2] < 36,
+        "U3": s["within"][name][1] > 0.60,
+        "U4": s["fades"][name][1] > 0,
+        "U5": s["max_hz"][name] < 50,
+    }
+
+
+def judge11(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: eleventh(read(b)) for b in "ab"}
+    return {
+        "both_blocks": {g: blocks["a"][g] and blocks["b"][g] for g in blocks["a"]},
+        "blocks": blocks,
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
-    p.add_argument("--exp", type=int, choices=range(1, 10), default=1)
+    p.add_argument("--exp", type=int, choices=range(1, 12), default=1)
     a = p.parse_args()
 
     def read(name: str) -> dict[str, Any]:
         return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
 
-    judges = (judge1, judge2, judge3, judge4, judge5, judge6, judge7, judge8, judge9)
+    judges = (judge1, judge2, judge3, judge4, judge5, judge6, judge7, judge8, judge9, judge10)
+    judges += (judge11,)
     out = judges[a.exp - 1](read)
     text = json.dumps(out, indent=1)
     print(text)

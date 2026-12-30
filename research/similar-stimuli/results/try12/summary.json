@@ -1,0 +1,905 @@
+{
+ "blame2_none": {
+  "rare_clean_right_late": [
+   0.8578,
+   0.07,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.1302,
+   0.0437,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.7276,
+   0.097,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9484,
+   0.0339,
+   16
+  ],
+  "often_clean_near_late": [
+   0.0854,
+   0.0352,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.6124,
+   0.0989,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.1282,
+   0.0273,
+   16
+  ],
+  "often_kept_shared": [
+   1.2296,
+   0.1563,
+   13
+  ],
+  "often_kept_alone": [
+   1.4816,
+   0.1667,
+   16
+  ]
+ },
+ "none: blame2-cap": {
+  "rare_clean_right_late": [
+   -0.0031,
+   0.0844,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.0661,
+   0.0436,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.0693,
+   0.1033,
+   16
+  ],
+  "often_clean_right_late": [
+   0.025,
+   0.0562,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.024,
+   0.039,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0823,
+   0.0966,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.0163,
+   0.0272,
+   16
+  ],
+  "often_kept_shared": [
+   -0.0194,
+   0.1826,
+   13
+  ],
+  "often_kept_alone": [
+   0.1866,
+   0.1964,
+   16
+  ]
+ },
+ "blame2_often": {
+  "rare_clean_right_late": [
+   0.5891,
+   0.1074,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.4484,
+   0.1094,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.1406,
+   0.1603,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9172,
+   0.0504,
+   16
+  ],
+  "often_clean_near_late": [
+   0.125,
+   0.0593,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.4089,
+   0.0812,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.4184,
+   0.1045,
+   16
+  ],
+  "often_kept_shared": [
+   1.1555,
+   0.1115,
+   16
+  ],
+  "often_kept_alone": [
+   1.9709,
+   0.2439,
+   16
+  ]
+ },
+ "often: blame2-cap": {
+  "rare_clean_right_late": [
+   -0.1562,
+   0.1272,
+   16
+  ],
+  "rare_clean_near_late": [
+   -0.1266,
+   0.1349,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.0297,
+   0.1973,
+   16
+  ],
+  "often_clean_right_late": [
+   0.0063,
+   0.0485,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.0641,
+   0.0909,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0845,
+   0.1026,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.0153,
+   0.0986,
+   16
+  ],
+  "often_kept_shared": [
+   -0.0197,
+   0.12,
+   16
+  ],
+  "often_kept_alone": [
+   0.3791,
+   0.2822,
+   16
+  ]
+ },
+ "blame2_rare": {
+  "rare_clean_right_late": [
+   0.7578,
+   0.0884,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.2484,
+   0.0895,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.5094,
+   0.1148,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9078,
+   0.0511,
+   16
+  ],
+  "often_clean_near_late": [
+   0.0844,
+   0.046,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.5939,
+   0.0774,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.2189,
+   0.0514,
+   16
+  ],
+  "often_kept_shared": [
+   0.8906,
+   0.0896,
+   16
+  ],
+  "often_kept_alone": [
+   2.1103,
+   0.3526,
+   16
+  ]
+ },
+ "rare: blame2-cap": {
+  "rare_clean_right_late": [
+   -0.0781,
+   0.1044,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.0266,
+   0.0914,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.1047,
+   0.1432,
+   16
+  ],
+  "often_clean_right_late": [
+   -0.0141,
+   0.0555,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.0938,
+   0.101,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0543,
+   0.0531,
+   16
+  ],
+  "rare_sure_near_late": [
+   -0.028,
+   0.0481,
+   16
+  ],
+  "often_kept_shared": [
+   0.0003,
+   0.1004,
+   16
+  ],
+  "often_kept_alone": [
+   0.4538,
+   0.3999,
+   16
+  ]
+ },
+ "blame_none": {
+  "rare_clean_right_late": [
+   0.8422,
+   0.0838,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.112,
+   0.0457,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.7302,
+   0.1075,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9578,
+   0.0199,
+   16
+  ],
+  "often_clean_near_late": [
+   0.0974,
+   0.0409,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.6441,
+   0.0795,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.1216,
+   0.028,
+   16
+  ],
+  "often_kept_shared": [
+   1.3646,
+   0.2024,
+   13
+  ],
+  "often_kept_alone": [
+   1.3628,
+   0.1011,
+   16
+  ]
+ },
+ "none: blame-cap": {
+  "rare_clean_right_late": [
+   -0.0187,
+   0.063,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.0479,
+   0.0276,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.0667,
+   0.0708,
+   16
+  ],
+  "often_clean_right_late": [
+   0.0344,
+   0.0492,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.012,
+   0.047,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0506,
+   0.0663,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.0097,
+   0.0281,
+   16
+  ],
+  "often_kept_shared": [
+   0.1156,
+   0.1913,
+   13
+  ],
+  "often_kept_alone": [
+   0.0678,
+   0.1229,
+   16
+  ]
+ },
+ "blame_often": {
+  "rare_clean_right_late": [
+   0.6047,
+   0.1361,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.5,
+   0.1166,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.1047,
+   0.2023,
+   16
+  ],
+  "often_clean_right_late": [
+   0.925,
+   0.0553,
+   16
+  ],
+  "often_clean_near_late": [
+   0.1313,
+   0.0421,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.4707,
+   0.115,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.4241,
+   0.0884,
+   16
+  ],
+  "often_kept_shared": [
+   1.2205,
+   0.1172,
+   16
+  ],
+  "often_kept_alone": [
+   1.7723,
+   0.2423,
+   16
+  ]
+ },
+ "often: blame-cap": {
+  "rare_clean_right_late": [
+   -0.1406,
+   0.1392,
+   16
+  ],
+  "rare_clean_near_late": [
+   -0.075,
+   0.1543,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.0656,
+   0.2454,
+   16
+  ],
+  "often_clean_right_late": [
+   0.0141,
+   0.0319,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.0578,
+   0.1051,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0227,
+   0.0776,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.021,
+   0.1144,
+   16
+  ],
+  "often_kept_shared": [
+   0.0453,
+   0.123,
+   16
+  ],
+  "often_kept_alone": [
+   0.1805,
+   0.1728,
+   16
+  ]
+ },
+ "blame_rare": {
+  "rare_clean_right_late": [
+   0.7609,
+   0.1086,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.2437,
+   0.0914,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.5172,
+   0.1576,
+   16
+  ],
+  "often_clean_right_late": [
+   0.8812,
+   0.0503,
+   16
+  ],
+  "often_clean_near_late": [
+   0.0891,
+   0.0564,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.5667,
+   0.0639,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.2462,
+   0.0549,
+   16
+  ],
+  "often_kept_shared": [
+   0.8542,
+   0.0897,
+   16
+  ],
+  "often_kept_alone": [
+   1.9543,
+   0.4079,
+   16
+  ]
+ },
+ "rare: blame-cap": {
+  "rare_clean_right_late": [
+   -0.075,
+   0.1019,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.0219,
+   0.1081,
+   16
+  ],
+  "rare_clean_gap_late": [
+   -0.0969,
+   0.164,
+   16
+  ],
+  "often_clean_right_late": [
+   -0.0406,
+   0.0602,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.0891,
+   0.0906,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0815,
+   0.0687,
+   16
+  ],
+  "rare_sure_near_late": [
+   -0.0008,
+   0.0576,
+   16
+  ],
+  "often_kept_shared": [
+   -0.0361,
+   0.0891,
+   16
+  ],
+  "often_kept_alone": [
+   0.2978,
+   0.334,
+   16
+  ]
+ },
+ "cap_none": {
+  "rare_clean_right_late": [
+   0.8609,
+   0.0612,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.0641,
+   0.0273,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.7969,
+   0.0756,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9234,
+   0.0453,
+   16
+  ],
+  "often_clean_near_late": [
+   0.1094,
+   0.0432,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.6947,
+   0.0671,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.112,
+   0.0343,
+   16
+  ],
+  "often_kept_shared": [
+   1.249,
+   0.1754,
+   13
+  ],
+  "often_kept_alone": [
+   1.295,
+   0.1018,
+   16
+  ]
+ },
+ "cap_often": {
+  "rare_clean_right_late": [
+   0.7453,
+   0.099,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.575,
+   0.1024,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.1703,
+   0.18,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9109,
+   0.0628,
+   16
+  ],
+  "often_clean_near_late": [
+   0.1891,
+   0.0945,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.4934,
+   0.0873,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.4031,
+   0.1017,
+   16
+  ],
+  "often_kept_shared": [
+   1.1751,
+   0.0752,
+   16
+  ],
+  "often_kept_alone": [
+   1.5918,
+   0.1787,
+   16
+  ]
+ },
+ "cap_rare": {
+  "rare_clean_right_late": [
+   0.8359,
+   0.0559,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.2219,
+   0.1043,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.6141,
+   0.1195,
+   16
+  ],
+  "often_clean_right_late": [
+   0.9219,
+   0.0402,
+   16
+  ],
+  "often_clean_near_late": [
+   0.1781,
+   0.0849,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.6482,
+   0.0745,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.2469,
+   0.0499,
+   16
+  ],
+  "often_kept_shared": [
+   0.8903,
+   0.0517,
+   16
+  ],
+  "often_kept_alone": [
+   1.6566,
+   0.2474,
+   16
+  ]
+ },
+ "open_often": {
+  "rare_clean_right_late": [
+   0.8172,
+   0.0895,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.5281,
+   0.1554,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.2891,
+   0.1414,
+   16
+  ],
+  "often_clean_right_late": [
+   0.8734,
+   0.0733,
+   16
+  ],
+  "often_clean_near_late": [
+   0.375,
+   0.1258,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.7078,
+   0.0727,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.4195,
+   0.0769,
+   16
+  ],
+  "often_kept_shared": [
+   1.0,
+   0.0,
+   16
+  ],
+  "often_kept_alone": [
+   1.0,
+   0.0,
+   16
+  ]
+ },
+ "often: open-cap": {
+  "rare_clean_right_late": [
+   0.0719,
+   0.1346,
+   16
+  ],
+  "rare_clean_near_late": [
+   -0.0469,
+   0.1315,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.1187,
+   0.1469,
+   16
+  ],
+  "often_clean_right_late": [
+   -0.0375,
+   0.071,
+   16
+  ],
+  "often_clean_near_late": [
+   0.1859,
+   0.1403,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.2144,
+   0.0872,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.0164,
+   0.1034,
+   16
+  ],
+  "often_kept_shared": [
+   -0.1751,
+   0.0752,
+   16
+  ],
+  "often_kept_alone": [
+   -0.5918,
+   0.1787,
+   16
+  ]
+ },
+ "shift_often": {
+  "rare_clean_right_late": [
+   0.6297,
+   0.0951,
+   16
+  ],
+  "rare_clean_near_late": [
+   0.2719,
+   0.0926,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.3578,
+   0.1521,
+   16
+  ],
+  "often_clean_right_late": [
+   0.8594,
+   0.0518,
+   16
+  ],
+  "often_clean_near_late": [
+   0.0859,
+   0.0445,
+   16
+  ],
+  "rare_sure_right_late": [
+   0.4477,
+   0.0949,
+   16
+  ],
+  "rare_sure_near_late": [
+   0.308,
+   0.0609,
+   16
+  ],
+  "often_kept_shared": [
+   0.9056,
+   0.1142,
+   16
+  ],
+  "often_kept_alone": [
+   1.3765,
+   0.2067,
+   16
+  ]
+ },
+ "often: shift-cap": {
+  "rare_clean_right_late": [
+   -0.1156,
+   0.1323,
+   16
+  ],
+  "rare_clean_near_late": [
+   -0.3031,
+   0.1234,
+   16
+  ],
+  "rare_clean_gap_late": [
+   0.1875,
+   0.2195,
+   16
+  ],
+  "often_clean_right_late": [
+   -0.0516,
+   0.0603,
+   16
+  ],
+  "often_clean_near_late": [
+   -0.1031,
+   0.0853,
+   16
+  ],
+  "rare_sure_right_late": [
+   -0.0456,
+   0.1166,
+   16
+  ],
+  "rare_sure_near_late": [
+   -0.0951,
+   0.0958,
+   16
+  ],
+  "often_kept_shared": [
+   -0.2695,
+   0.0903,
+   16
+  ],
+  "often_kept_alone": [
+   -0.2152,
+   0.2719,
+   16
+  ]
+ },
+ "used_shared": {
+  "wrong": 0.6486,
+  "right": 0.7812,
+  "entries": 98
+ },
+ "used_alone": {
+  "wrong": 0.4756,
+  "right": 0.6189,
+  "entries": 63
+ }
+}

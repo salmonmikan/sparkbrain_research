@@ -493,3 +493,168 @@ value = 0.0973
 tolerance = 0.07
 command = "python research/early-experience/code/supply.py --out {out}"
 result = "research/early-experience/results/exp4/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-31
+statement = "経験の始まりに合わせず、一定の間隔（約 27 秒に 1 個）で細胞を足すと、2 回目の経験もつながりに残る（始めの経験だけの場 = 1）"
+metric = "links_regular_2"
+value = 0.2002
+tolerance = 0.08
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ足し方で、3 回目の経験もつながりに残る"
+metric = "links_regular_3"
+value = 0.1918
+tolerance = 0.08
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ足し方で、4 回目の経験もつながりに残る"
+metric = "links_regular_4"
+value = 0.1723
+tolerance = 0.06
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一定の間隔で足すと、2〜4 回目に残る分は、経験の始まりに合わせて足すときの約 5 割半（半分より多いとは言い切れない）"
+metric = "links_regular_over_steady"
+value = 0.5515
+tolerance = 0.08
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一定の間隔で足しても、1 回目の経験のつながりの跡は減らない（足さない場 = 1）"
+metric = "links_first_kept_regular"
+value = 1.0687
+tolerance = 0.08
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-31
+statement = "経験の前の休みに生まれた細胞は、次の経験をほとんど取り込まない（始まりに合わせて足した細胞 1 個 = 1）"
+metric = "own_before"
+value = 0.0334
+tolerance = 0.05
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-31
+statement = "経験の最中に生まれた細胞は、その経験を、始まりに合わせた細胞の 4 分の 3 ほど取り込む"
+metric = "own_during"
+value = 0.7593
+tolerance = 0.1
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一定の間隔で足しても、2〜4 回目の経験は細胞の働きに、小さいが出る（足さない場との差）"
+metric = "roles_later_regular_minus_none"
+value = 0.0577
+tolerance = 0.05
+command = "python research/early-experience/code/regular.py --out {out}"
+result = "research/early-experience/results/exp5/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場の発火が「いつもと違う」ときに細胞を足すと、休み（160 秒）に生まれる細胞は約 2 割だけになる"
+metric = "in_rest_noticed"
+value = 0.2342
+tolerance = 0.05
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ暮らしで、一定の間隔（約 47 秒に 1 個）で足すと、細胞の約 6 割が休みに生まれる"
+metric = "in_rest_regular"
+value = 0.6042
+tolerance = 0.05
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足しても、2〜4 回目の経験の跡は、一定の間隔で足すより多いとは言えない（差は 0 と区別できない）"
+metric = "links_noticed_minus_regular"
+value = 0.0073
+tolerance = 0.03
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足すと、同じ数の細胞を時期だけずらして足すより、2〜4 回目の経験がわずかに多くつながりに残る"
+metric = "links_noticed_minus_shifted"
+value = 0.0287
+tolerance = 0.03
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足すと、2〜4 回目に残る分は、経験の始まりを外から教えて足すときの約 4 割"
+metric = "links_noticed_over_steady"
+value = 0.3755
+tolerance = 0.08
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "休みを 160 秒に延ばすと、一定の間隔で足すときに残る分は、始まりを外から教えて足すときの約 3 割半"
+metric = "links_regular_over_steady"
+value = 0.3464
+tolerance = 0.07
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "気づいたときに足しても、1 回目の経験のつながりは減らない（足さない場 = 1）"
+metric = "links_first_kept_noticed"
+value = 1.1688
+tolerance = 0.15
+command = "python research/early-experience/code/notice.py --out {out}"
+result = "research/early-experience/results/exp6/result.json"

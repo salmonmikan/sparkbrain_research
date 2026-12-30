@@ -620,3 +620,91 @@ value = 0.0266
 tolerance = 0.06
 command = "python research/surprise-birth/code/exp9.py --out {out} --seeds 5000 5064"
 result = "research/surprise-birth/results/exp9_a/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "弱っていたぶんだけ忘れにくくする規則と、生まれたてを忘れにくくする規則を足して 2 時間動かしても、いつもの刺激が同じなら Spark の数は落ち着く。最後の 30 分の数は、30〜60 分の数の 1.00 [0.98, 1.03] 倍（もう 1 組の seed では 1.02 [0.99, 1.04] 倍）。約 20 個"
+metric = "grows__both_same"
+value = 1.0047
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp10.py --out {out} --seeds 5300 5324"
+result = "research/surprise-birth/results/exp10_a/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "いつもの刺激が 20 分ごとに入れ替わる場では、Spark の数は 2 時間のうちには落ち着かない。最後の 30 分の数は、30〜60 分の数の 1.32 [1.30, 1.35] 倍（もう 1 組の seed では 1.33 [1.31, 1.36] 倍）。規則を足さない今の形でも 1.43 / 1.42 倍"
+metric = "grows__both_turn"
+value = 1.323
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp10.py --out {out} --seeds 5300 5324"
+result = "research/surprise-birth/results/exp10_a/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "そこで積み上がるのは、前のいつもの刺激の Spark で、1 つの刺激に約 1 個（15 個の刺激で 14.96 [14.88, 15.00] 個、もう 1 組の seed では 14.88 [14.75, 15.00] 個）。よく来た刺激の Spark が 2 時間では消えないことは、寿命の式から決まっている"
+metric = "sparks_before__both_turn"
+value = 14.9583
+tolerance = 1.0
+command = "python research/surprise-birth/code/exp10.py --out {out} --seeds 5300 5324"
+result = "research/surprise-birth/results/exp10_a/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "20 分のあいだよく来ていた刺激は、来なくなって 20〜100 分たっても覚えている。当てやすさの平均は 0.79 [0.76, 0.83]（もう 1 組の seed では 0.78 [0.73, 0.83]、偶然は 0.5）。規則を足さない今の形でもほぼ同じ（0.79 / 0.81）"
+metric = "ago__both_turn"
+value = 0.7944
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp10.py --out {out} --seeds 5300 5324"
+result = "research/surprise-birth/results/exp10_a/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "いつもの刺激が 5 分ごとに入れ替わり続ける場でも、2 つの規則を足した形の Spark の数は 2 時間のうちに止まる。最後の 30 分の数は、その前の 30 分の数の 1.03 [1.01, 1.05] 倍（もう 1 組の seed では 1.00 [0.98, 1.02] 倍）。約 50 個。寿命の式から予想していたとおり"
+metric = "settles__both_5"
+value = 1.0287
+tolerance = 0.06
+command = "python research/surprise-birth/code/exp11.py --out {out} --seeds 5600 5624"
+result = "research/surprise-birth/results/exp11_a/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "そこで残っている「前のいつもの刺激」の Spark は 31.8 [30.3, 33.3] 個（もう 1 組の seed では 30.9 [30.1, 31.8] 個）。72 個の刺激が来たうちの半分より少なく、寿命の式の予想（約 27 個）に近い"
+metric = "before__both_5"
+value = 31.8333
+tolerance = 3.0
+command = "python research/surprise-birth/code/exp11.py --out {out} --seeds 5600 5624"
+result = "research/surprise-birth/results/exp11_a/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-31
+statement = "5 分のあいだよく来ていた刺激は、来なくなって 10〜35 分たっても覚えている。当てやすさの平均は 0.70 [0.65, 0.74]（もう 1 組の seed では 0.68 [0.63, 0.72]、偶然は 0.5）"
+metric = "within__both_5"
+value = 0.6968
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp11.py --out {out} --seeds 5600 5624"
+result = "research/surprise-birth/results/exp11_a/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-31
+statement = "60 分より前に来なくなった刺激は、それより忘れている。10〜35 分前の刺激との当てやすさの差は 0.22 [0.15, 0.28]（もう 1 組の seed では 0.17 [0.11, 0.23]）で、60 分より前の刺激は偶然と区別できない（0.48 / 0.50）"
+metric = "fades__both_5"
+value = 0.217
+tolerance = 0.1
+command = "python research/surprise-birth/code/exp11.py --out {out} --seeds 5600 5624"
+result = "research/surprise-birth/results/exp11_a/result.json"

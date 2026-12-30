@@ -1,0 +1,507 @@
+{
+ "topology": 642,
+ "assemblies": 31,
+ "usable": true,
+ "at": {
+  "1": 31,
+  "2": 37,
+  "3": 43,
+  "4": 25,
+  "5": 12,
+  "6": 5
+ },
+ "place_assembly": {
+  "1": 9,
+  "2": 15,
+  "3": 25,
+  "4": 27,
+  "5": 2,
+  "6": 0
+ },
+ "clear": 0.2656,
+ "late_before": [
+  0.7078,
+  0.6687,
+  0.7422
+ ],
+ "when_before": [
+  0.8141,
+  0.7703,
+  0.7625,
+  0.6422,
+  0.6203,
+  0.6344
+ ],
+ "length_taught_none": [
+  1.2641,
+  0.9266,
+  1.6502
+ ],
+ "reach1_taught_none": [
+  0.7969,
+  0.7156,
+  0.8625
+ ],
+ "reach2_taught_none": [
+  0.2562,
+  0.1156,
+  0.4
+ ],
+ "reach3_taught_none": [
+  0.0875,
+  0.0125,
+  0.1704
+ ],
+ "reach4_taught_none": [
+  0.0672,
+  0.0063,
+  0.1422
+ ],
+ "reach5_taught_none": [
+  0.0563,
+  0.0,
+  0.1344
+ ],
+ "reach6_taught_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_reverse_none": [
+  0.4062,
+  0.3016,
+  0.5109
+ ],
+ "reach1_reverse_none": [
+  0.3672,
+  0.2766,
+  0.45
+ ],
+ "reach2_reverse_none": [
+  0.0344,
+  0.0047,
+  0.0891
+ ],
+ "reach3_reverse_none": [
+  0.0031,
+  0.0,
+  0.0078
+ ],
+ "reach4_reverse_none": [
+  0.0016,
+  0.0,
+  0.0047
+ ],
+ "reach5_reverse_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach6_reverse_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_shuffled_none": [
+  0.8375,
+  0.6562,
+  1.0375
+ ],
+ "reach1_shuffled_none": [
+  0.6937,
+  0.5828,
+  0.7954
+ ],
+ "reach2_shuffled_none": [
+  0.0922,
+  0.0281,
+  0.1625
+ ],
+ "reach3_shuffled_none": [
+  0.0328,
+  0.0016,
+  0.0859
+ ],
+ "reach4_shuffled_none": [
+  0.0156,
+  0.0,
+  0.0453
+ ],
+ "reach5_shuffled_none": [
+  0.0031,
+  0.0,
+  0.0094
+ ],
+ "reach6_shuffled_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_swapped_none": [
+  0.725,
+  0.6297,
+  0.8423
+ ],
+ "reach1_swapped_none": [
+  0.5422,
+  0.4953,
+  0.5922
+ ],
+ "reach2_swapped_none": [
+  0.1297,
+  0.0969,
+  0.1688
+ ],
+ "reach3_swapped_none": [
+  0.0281,
+  0.0125,
+  0.0484
+ ],
+ "reach4_swapped_none": [
+  0.0172,
+  0.0047,
+  0.0344
+ ],
+ "reach5_swapped_none": [
+  0.0063,
+  0.0,
+  0.0172
+ ],
+ "reach6_swapped_none": [
+  0.0016,
+  0.0,
+  0.0047
+ ],
+ "length_rest_none": [
+  0.1234,
+  0.0656,
+  0.1954
+ ],
+ "reach1_rest_none": [
+  0.0734,
+  0.0516,
+  0.0953
+ ],
+ "reach2_rest_none": [
+  0.0203,
+  0.0047,
+  0.0406
+ ],
+ "reach3_rest_none": [
+  0.0109,
+  0.0,
+  0.0235
+ ],
+ "reach4_rest_none": [
+  0.0094,
+  0.0,
+  0.0234
+ ],
+ "reach5_rest_none": [
+  0.0094,
+  0.0,
+  0.0234
+ ],
+ "reach6_rest_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "further_reverse_none": [
+  0.8578,
+  0.5328,
+  1.2266
+ ],
+ "end_reverse_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "further_shuffled_none": [
+  0.4266,
+  0.064,
+  0.8313
+ ],
+ "end_shuffled_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "further_swapped_none": [
+  0.5391,
+  0.2219,
+  0.9
+ ],
+ "end_swapped_none": [
+  -0.0016,
+  -0.0047,
+  0.0
+ ],
+ "ways_none": 0,
+ "passes_further_none": true,
+ "passes_end_none": false,
+ "late_taught_none": [
+  0.6344,
+  0.5727,
+  0.7016
+ ],
+ "when_taught_none": [
+  0.8578,
+  0.7984,
+  0.6422,
+  0.4859,
+  0.5586,
+  0.5703
+ ],
+ "late_shuffled_none": [
+  0.6531,
+  0.5984,
+  0.7109
+ ],
+ "when_shuffled_none": [
+  0.8,
+  0.5344,
+  0.6375,
+  0.55,
+  0.5172,
+  0.5187
+ ],
+ "new_none": 2830.8,
+ "runaway_none": 0,
+ "length_taught_two": [
+  1.3266,
+  1.1219,
+  1.5735
+ ],
+ "reach1_taught_two": [
+  0.6625,
+  0.5906,
+  0.7359
+ ],
+ "reach2_taught_two": [
+  0.4844,
+  0.425,
+  0.5594
+ ],
+ "reach3_taught_two": [
+  0.1078,
+  0.0312,
+  0.2078
+ ],
+ "reach4_taught_two": [
+  0.0594,
+  0.0063,
+  0.1266
+ ],
+ "reach5_taught_two": [
+  0.0094,
+  0.0,
+  0.0266
+ ],
+ "reach6_taught_two": [
+  0.0031,
+  0.0,
+  0.0094
+ ],
+ "length_reverse_two": [
+  0.2859,
+  0.1937,
+  0.3906
+ ],
+ "reach1_reverse_two": [
+  0.2687,
+  0.1734,
+  0.3734
+ ],
+ "reach2_reverse_two": [
+  0.0141,
+  0.0063,
+  0.0234
+ ],
+ "reach3_reverse_two": [
+  0.0016,
+  0.0,
+  0.0047
+ ],
+ "reach4_reverse_two": [
+  0.0016,
+  0.0,
+  0.0047
+ ],
+ "reach5_reverse_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach6_reverse_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_shuffled_two": [
+  0.6719,
+  0.5343,
+  0.8016
+ ],
+ "reach1_shuffled_two": [
+  0.4875,
+  0.4062,
+  0.5688
+ ],
+ "reach2_shuffled_two": [
+  0.1516,
+  0.0688,
+  0.2406
+ ],
+ "reach3_shuffled_two": [
+  0.0188,
+  0.0016,
+  0.0453
+ ],
+ "reach4_shuffled_two": [
+  0.0141,
+  0.0,
+  0.0375
+ ],
+ "reach5_shuffled_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach6_shuffled_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_swapped_two": [
+  0.7437,
+  0.6656,
+  0.8188
+ ],
+ "reach1_swapped_two": [
+  0.4766,
+  0.4359,
+  0.5172
+ ],
+ "reach2_swapped_two": [
+  0.2031,
+  0.1672,
+  0.2438
+ ],
+ "reach3_swapped_two": [
+  0.0406,
+  0.025,
+  0.0594
+ ],
+ "reach4_swapped_two": [
+  0.0219,
+  0.0125,
+  0.0312
+ ],
+ "reach5_swapped_two": [
+  0.0016,
+  0.0,
+  0.0047
+ ],
+ "reach6_swapped_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "length_rest_two": [
+  0.1078,
+  0.0719,
+  0.1516
+ ],
+ "reach1_rest_two": [
+  0.0734,
+  0.0516,
+  0.0969
+ ],
+ "reach2_rest_two": [
+  0.0312,
+  0.0141,
+  0.0562
+ ],
+ "reach3_rest_two": [
+  0.0031,
+  0.0,
+  0.0078
+ ],
+ "reach4_rest_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach5_rest_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "reach6_rest_two": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "further_reverse_two": [
+  1.0406,
+  0.8359,
+  1.2812
+ ],
+ "end_reverse_two": [
+  0.0031,
+  0.0,
+  0.0094
+ ],
+ "further_shuffled_two": [
+  0.6547,
+  0.3858,
+  0.9485
+ ],
+ "end_shuffled_two": [
+  0.0031,
+  0.0,
+  0.0094
+ ],
+ "further_swapped_two": [
+  0.5828,
+  0.4,
+  0.811
+ ],
+ "end_swapped_two": [
+  0.0031,
+  0.0,
+  0.0094
+ ],
+ "ways_two": 0,
+ "passes_further_two": true,
+ "passes_end_two": false,
+ "late_taught_two": [
+  0.7383,
+  0.7054,
+  0.7711
+ ],
+ "when_taught_two": [
+  0.8242,
+  0.8031,
+  0.7594,
+  0.6625,
+  0.5648,
+  0.5195
+ ],
+ "late_shuffled_two": [
+  0.6953,
+  0.6266,
+  0.7547
+ ],
+ "when_shuffled_two": [
+  0.8,
+  0.7391,
+  0.7172,
+  0.6156,
+  0.5766,
+  0.5234
+ ],
+ "new_two": 413.9,
+ "runaway_two": 0
+}
