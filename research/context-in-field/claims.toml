@@ -497,3 +497,58 @@ value = 0.934
 tolerance = 0.1
 command = "python research/context-in-field/code/fades.py --out {out} --seeds 8200 8224"
 result = "research/context-in-field/results/exp7_a/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-31
+statement = "耳が 3 つの場で、席をほかの場面にゆずった場面が戻ると、前に持っていたのと同じ耳をまた自分の係にする（24 配線中 24。もう 1 組では 23）"
+metric = "same_seat__back"
+value = 1.0
+tolerance = 0.2
+command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
+result = "research/context-in-field/results/exp8_a/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席をゆずってから約 25 分のあいだに来なくても、その場面で生まれた Spark は、3 組の続きのうち約 97% でまだ生きている（もう 1 組では 100%）"
+metric = "left__back"
+value = 0.9722
+tolerance = 0.1
+command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
+result = "research/context-in-field/results/exp8_a/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席を失って戻った場面では、最後に正しいほうの続きが約 77% で先に出る（もう 1 組では 67%）"
+metric = "end0__back"
+value = 0.7708
+tolerance = 0.15
+command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
+result = "research/context-in-field/results/exp8_a/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場の写しで、席を失う前に生まれたその場面の Spark を鳴らなくすると、正しいほうの続きが先に出る割合は約 34% に落ちる（もう 1 組では 38%）"
+metric = "end0_no_old__back"
+value = 0.3403
+tolerance = 0.15
+command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
+result = "research/context-in-field/results/exp8_a/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席を失って戻った場面で、1・2・4・8 回目の訪問のあとに正しいほうの続きが先に出る割合は平均約 61%（もう 1 組では 53%）。同じ場にとって初めての場面では 57%・53% で、差があるとは言えない"
+metric = "early__back"
+value = 0.6094
+tolerance = 0.12
+command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
+result = "research/context-in-field/results/exp8_a/result.json"
