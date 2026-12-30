@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -42,6 +42,9 @@ JUDGED = {"rule": ("direct", "none"), "which": ("direct", "few")}
 AGAINST = JUDGED | {"source": ("direct", "lot"), "loose": ("loose", "none")}
 LEVEL = 1 - 0.05 / len(JUDGED)
 OWN_FALL = 0.05
+LESS = {"less_mixing": "rule"}  # verdicts: does this comparison lower the other end only?
+# arrival.py sets these and the names above to run its own rules through this file
+SCRIPT, GATE = "struck.py", caused
 
 # two.py reads these when it runs, in the worker processes too (they are forked from this one)
 two.RUN_MS = 250
@@ -55,12 +58,12 @@ def life(args: tuple[Any, ...]) -> tuple[Any, ...]:
     places = {p: range(s, s + two.SIZE) for p, s in at.items()}
     task, pair, kind = condition
     (g, c), lives = RULES[kind], []
-    caused.install()
+    GATE.install()
     ref = order.Field(physics, 0, 1, topology)
 
     def prepare(live: Any) -> None:
         grow.use(live, ref.src, ref.dst, ref.w, g, seed, physics.width)
-        caused.use(live, c, seed)
+        GATE.use(live, c, seed)
         lives.append(live)
 
     taught = two.cycles(task, pair, seed, places)
@@ -146,7 +149,9 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
             level = x[1] > -amount.FLAT and x[2] < amount.FLAT
             verdict[what] = {"more": x[1] > 0, "less": x[2] < 0, "level": level}
     # less mixing: the other end comes on less often, and the own end hardly suffers
-    verdict["less_mixing"] = bool(out["rule_other"][2] < 0 and out["rule_own"][1] > -OWN_FALL)
+    for name, what in LESS.items():
+        kept = out[f"{what}_own"][1] > -OWN_FALL
+        verdict[name] = bool(out[f"{what}_other"][2] < 0 and kept)
     return out | {"verdict": verdict}
 
 
@@ -169,13 +174,12 @@ def main() -> None:
         return
     a.out.mkdir(parents=True, exist_ok=True)
     shown = order.exp1.shown
-    command = f"python research/assembly-chain/code/struck.py --out {shown(a.out)}"
+    command = f"python research/assembly-chain/code/{SCRIPT} --out {shown(a.out)}"
     config: dict[str, Any] = {"width": two.WIDTH, "inhibition": two.INHIBITION}
     config |= {"cycles": two.CYCLES, "level": LEVEL, "reach_ms": two.REACH_MS}
     config |= {"watch_ms": two.RUN_MS, "own_fall": OWN_FALL}
     config["rules"] = {
-        k: {"need": g.need, "lot": g.lot, "which": c.which, "share": c.share}
-        | {"within_ms": c.within_ms}
+        k: {"need": g.need, "lot": g.lot} | {x: y for x, y in asdict(c).items() if y is not None}
         for k, (g, c) in RULES.items()
     }
     seeds = list(range(*a.seeds))
