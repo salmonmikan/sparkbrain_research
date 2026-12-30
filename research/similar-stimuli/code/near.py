@@ -61,14 +61,17 @@ class Fanned(Growing):
             delay = np.concatenate([delay, delay + f.echo])
         to, push, late = (np.asarray(x) for x in out)
         if f.rival:
-            s = self.state()
-            others = np.nonzero(s["alive"][SPLIT:])[0] + SPLIT
+            others = self.held(np.asarray(inp[0]))
             hold = np.full(len(others), -f.rival * how["threshold"])
             unit, to = np.concatenate([unit, others]), np.concatenate([to, others])
             weight, push = np.concatenate([weight, hold]), np.concatenate([push, hold])
             delay = np.concatenate([delay, np.ones(len(others))])
             late = np.concatenate([late, np.ones(len(others))])
         return super().birth((unit, weight, delay), (to, push, late), **how)
+
+    def held(self, cue: np.ndarray) -> np.ndarray:
+        """Which born units and the new one, whose cue this is, hold each other back: all."""
+        return np.nonzero(self.state()["alive"][SPLIT:])[0] + SPLIT
 
 
 @dataclass(frozen=True)

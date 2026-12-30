@@ -5,7 +5,7 @@ question = "動き続ける場は、覚えた刺激が少し違う形で来て�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3", "claude-duet/similar-stimuli-exp4", "claude-duet/similar-stimuli-exp5", "claude-duet/similar-stimuli-exp6", "claude-duet/similar-stimuli-exp7"]
+branches = ["claude-duet/similar-stimuli-exp1", "claude-duet/similar-stimuli-exp2", "claude-duet/similar-stimuli-exp3", "claude-duet/similar-stimuli-exp4", "claude-duet/similar-stimuli-exp5", "claude-duet/similar-stimuli-exp6", "claude-duet/similar-stimuli-exp7", "claude-duet/similar-stimuli-exp8"]
 prs = [254, 261, 270, 279, 287, 294, 302]
 updated = 2026-12-30
 +++
@@ -22,15 +22,16 @@ updated = 2026-12-30
 6. **刺激があとから増えていくと、新しい刺激も覚える（C048）が、増えるほど思い出しは全体に下がる**（C049、C051）。いつも 4 組だけが入れ替わるなら下がりは小さい（C050）。来なくなった刺激は数分で忘れる（C056、C057）のに、その Spark は残り、数は 4 組に約 22 個まで増える（C054、C055）。**線の上での答えは、覚える・保つ・数が見合うの 3 つとも「いいえ」**（8 本のうち 5 本）。それでも、2 つまで許す形は使い回しなしより思い出す（C052）。
 7. **よく当たってきた Spark ほど、取り違えても入口が狭まりにくくする**と、来なくなった刺激を長く覚える。約 2.5 分で 0.31 → 0.49（C058、C059）、約 5 分で 0.21 → 0.35（C060、C061）。取り違えは増えず（C067）、守る相手をくじで決めるより効く（C062、C063）。入口が狭まることが、忘れる大きな原因だった（C064）。ただし**組が増えたときの思い出しは上がらず**（C065、C066）、新しい刺激の覚えは 0.03〜0.05 下がった（C068）。線は 10 本のうち 9 本（実験6）。
 8. **刺激が増えると下がるのは、ほかの刺激が来ることと、間があくことの両方が原因**（C069）。大きいのは、ほかの刺激が来ること（約 0.08、C071）で、間は約 0.05 と 0.03（C070、C072）。1 種類が来るだけでも下がり（C073）、種類が増えるとさらに下がる（C074）。線は 5 本のうち 4 本。あとから見ると、ほかの刺激の Spark をなくせば下がりの 3 分の 1 ほどが戻る（実験7、証拠ではない）。
+9. **抑え合いを似た合図の Spark の間だけにしても、増えたときの思い出しは戻らない**（C079）。全部なくしても同じ（C080）。聞かれたときに抑えられる損は約 0.04 ある（C085）が、一生を通して抑えを減らすと外れが増え（C084）、入口が狭まる（C083）。取り違えも少し増える（C081、C082）。**今の、全部と抑え合う形のままでよい。** 線は 6 本のうち 4 本（実験8）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- Spark どうしの抑え合いを、似た合図で鳴るものの間だけにするか。
+- いまはなし。このテーマの続きの実験は、聞かずに進めて報告する（ゆうきさんの言葉、2026-12-30）。既定にするかどうかは、これまでどおり聞く。
 
 ## 次の候補
 
+- **次にやる**: 守る形で、同じ合図の続きが途中で変わったときに覚え直せるか（実験9）。
 - 刺激が増えると、場のつながりが思い出しを助けなくなる。これを保てるか（学び方の規則に手を入れる話）。
-- 守る形で、同じ合図の続きが変わったときに覚え直せるか。
 - 黙ったまま残る Spark を早く片づけるか。
 - 配線 325 で片方の組だけ狭まりすぎた理由。
 - 似た合図がたくさんあるとき、どこまで分けられるか。
@@ -38,7 +39,7 @@ updated = 2026-12-30
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)
-- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`second.py` 2 つ目を許す仕組み、`exp4.py` 実験4、`judge4.py` 判定、`exp5.py` 実験5、`judge5.py` 判定、`extra5.py` あとから見たもの、`proven.py` よく当たってきたものを守る仕組み、`exp6.py` 実験6、`judge6.py` 判定、`exp7.py` 実験7、`judge7.py` 判定、`extra7.py` あとから見たもの、`test_*.py` 確認）
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)
+- コード: `code/`（`near.py` 刺激の変え方と Spark のつなぎ方、`exp1.py` 実験1、`judge.py` 判定、`narrow.py` 入口を狭める仕組み、`exp2.py` 実験2、`judge2.py` 判定、`gather.py` 使い回し、`exp3.py` 実験3、`judge3.py` 判定、`second.py` 2 つ目を許す仕組み、`exp4.py` 実験4、`judge4.py` 判定、`exp5.py` 実験5、`judge5.py` 判定、`extra5.py` あとから見たもの、`proven.py` よく当たってきたものを守る仕組み、`exp6.py` 実験6、`judge6.py` 判定、`exp7.py` 実験7、`judge7.py` 判定、`extra7.py` あとから見たもの、`kin.py` 抑え合う相手を選ぶ仕組み、`exp8.py` 実験8、`judge8.py` 判定、`test_*.py` 確認）
 - 結果: `results/`
