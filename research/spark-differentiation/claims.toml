@@ -1157,3 +1157,80 @@ value = -0.0134
 tolerance = 0.04
 command = "python research/spark-differentiation/code/exp12.py --out {out}"
 result = "research/spark-differentiation/results/exp12/result.json"
+
+[[claim]]
+id = "C106"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 分の場に、先の世代なしで生まれた 8 つの Spark は、10 分後に場に使われている。黙らせると、もとの Spark の答えが約 8% 減る"
+metric = "whole_early_none"
+value = 0.0836
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C107"
+by = "claude-duet"
+date = 2026-12-31
+statement = "12 分の場でも、先の世代がいなければ、生まれた 8 つの Spark は 10 分後にわずかに使われている。黙らせると答えが約 1.4% 減る（合格の線はぎりぎり、下端 0.001）"
+metric = "whole_late_none"
+value = 0.0138
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C108"
+by = "claude-duet"
+date = 2026-12-31
+statement = "先の世代がいなくても、12 分の場で生まれた世代は、2 分の場で生まれた世代より使われない（答えの割合で約 7 ポイント小さい）"
+metric = "whole_age_none"
+value = -0.0698
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C109"
+by = "claude-duet"
+date = 2026-12-31
+statement = "12 分の場では、先に 2 つの世代がいると、いないときより、新しい世代は使われない（約 3 ポイント小さい）"
+metric = "whole_crowd_two"
+value = -0.0336
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C110"
+by = "claude-duet"
+date = 2026-12-31
+statement = "先の世代も黙らせて測ると、12 分の場で先に 2 つの世代がいることの差は見えない（約 0、合格の線は落ちた）。先の世代が代わりをしている、という見方と合う"
+metric = "given_crowd_two"
+value = -0.0016
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C111"
+by = "claude-duet"
+date = 2026-12-31
+statement = "12 分の場で生まれた世代は、出ていくつながりが 2 分の場で生まれた世代より弱い（生まれたとき = 1 で、約 0.34 小さい）"
+metric = "out_age_none"
+value = -0.3439
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
+
+[[claim]]
+id = "C112"
+by = "claude-duet"
+date = 2026-12-31
+statement = "先に 2 つの世代がいても、12 分の場で生まれた世代の出ていくつながりが弱くなるとは言えない（約 −0.02、合格の線は落ちた）"
+metric = "out_crowd_two"
+value = -0.0173
+tolerance = 0.1
+command = "python research/spark-differentiation/code/exp13.py --out {out}"
+result = "research/spark-differentiation/results/exp13/result.json"
