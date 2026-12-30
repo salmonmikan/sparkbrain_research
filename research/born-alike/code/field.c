@@ -4,6 +4,9 @@
  *   mtau   how long a unit holds a signal (18 ms for all at the start), and an optional rule for
  *          chosen units (own_on) that moves it with every spike toward kappa x the mean age of the
  *          inputs still held at that spike; while no input is given it moves x own_idle
+ *   before / after  ledger of each connection (off by default): how often its source fired shortly
+ *          before its target, and its target shortly before its source; an outside choice of
+ *          partners (alike.py) reads it
  *   mute   the unit never fires (for lesions and for units not born yet)
  * With the rule off and nothing muted it fires spike for spike like fast.c (test_field.py). */
 #include <math.h>
@@ -17,6 +20,7 @@ typedef struct { double t; int u; } Spike;
 
 typedef struct {
     int n, m, field;          /* units, connections, units that are not born Sparks */
+    int born_from;            /* the first connection of a born Spark; all later ones are too */
     double inh, homeo_eta, homeo_target, homeo_period, homeo_min, homeo_max;
     double fat_inc, fat_tau;
     double *pot, *base, *adapt, *refr, *upd, *hcount;
@@ -47,6 +51,7 @@ typedef struct {
     double *mtau, *an, *aage, *at; int *mute;
     double own_eta, own_kappa, own_lo, own_hi, own_idle, own_win; int *own_on;
     double *side, side_eta, side_win; int *side_on;
+    double *before, *after, near_win; /* near_win 0: no ledger */
 } Sim;
 
 static void *dup(const void *p, size_t b) { void *q = malloc(b ? b : 1); memcpy(q, p, b); return q; }
@@ -110,6 +115,7 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->refill = rule[9]; s->refill_hz = rule[10];
     s->rate = calloc(n, 8); s->fadex = malloc(8 * m); for (int e = 0; e < m; e++) s->fadex[e] = 1.0;
     s->grow = malloc(8 * m); for (int e = 0; e < m; e++) s->grow[e] = 1.0;
+    s->before = calloc(m, 8); s->after = calloc(m, 8);
     s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
     s->use = calloc(m, 8); s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
     for (int u = 0; u < n; u++) {
@@ -126,6 +132,7 @@ Sim *sim_clone(const Sim *o) {
 #define D(f, b) s->f = dup(o->f, b)
     D(pot, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n); D(hcount, 8*n);
     D(mtau, 8*n); D(an, 8*n); D(aage, 8*n); D(at, 8*n); D(mute, 4*n); D(own_on, 4*n); D(side_on, 4*n); D(side, 8*n);
+    D(before, 8*m); D(after, 8*m);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]);
     D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
@@ -136,6 +143,7 @@ Sim *sim_clone(const Sim *o) {
     return s;
 }
 void sim_free(Sim *s) {
+    free(s->before); free(s->after);
     free(s->mtau); free(s->an); free(s->aage); free(s->at); free(s->mute); free(s->own_on); free(s->side_on); free(s->side);
     free(s->pot); free(s->base); free(s->adapt); free(s->refr); free(s->upd); free(s->hcount);
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
@@ -152,9 +160,17 @@ void sim_own(Sim *s, double eta, double kappa, double lo, double hi, double idle
 void sim_side_rule(Sim *s, double eta, double win, const int *on) {
     s->side_eta = eta; s->side_win = win; memcpy(s->side_on, on, 4 * s->n);
 }
+void sim_near(Sim *s, double win) { s->near_win = win; }
+void sim_get_near(Sim *s, double *before, double *after) { /* and start the ledger anew */
+    memcpy(before, s->before, 8 * s->m); memcpy(after, s->after, 8 * s->m);
+    memset(s->before, 0, 8 * s->m); memset(s->after, 0, 8 * s->m);
+}
 void sim_set_side(Sim *s, const double *side) { memcpy(s->side, side, 8 * s->n); }
 void sim_get_side(const Sim *s, double *side) { memcpy(side, s->side, 8 * s->n); }
-void sim_field(Sim *s, int units) { s->field = units; }
+void sim_field(Sim *s, int units) {
+    s->field = units; s->born_from = 0;
+    while (s->born_from < s->m && s->src[s->born_from] < units && s->dst[s->born_from] < units) s->born_from++;
+}
 void sim_mtau(Sim *s, const double *mtau) { memcpy(s->mtau, mtau, 8 * s->n); }
 void sim_set(Sim *s, const double *w, const double *base, const double *mtau) {
     memcpy(s->w, w, 8 * s->m); memcpy(s->base, base, 8 * s->n); memcpy(s->mtau, mtau, 8 * s->n);
@@ -254,9 +270,16 @@ static void learn_side(Sim *s, double t, int u, double much) {
         double l = s->last[s->dst[s->out_idx[j]]];
         if (l < t && t - l < 5 * s->side_win) move_side(s, u, -much * exp((l - t) / s->side_win));
     }
-    for (int e = 0; e < s->m; e++) if (s->dst[e] == u && s->side_on[s->src[e]]) {
+    for (int e = s->born_from; e < s->m; e++) if (s->dst[e] == u && s->side_on[s->src[e]]) {
         double l = s->last[s->src[e]];
         if (l < t && t - l < 5 * s->side_win) move_side(s, s->src[e], much * exp((l - t) / s->side_win));
+    }
+}
+
+static void note_near(Sim *s, double t, int u, double much) {
+    for (int e = s->born_from; e < s->m; e++) {
+        if (s->dst[e] == u) { double l = s->last[s->src[e]]; if (l < t && t - l <= s->near_win) s->before[e] += much; }
+        else if (s->src[e] == u) { double l = s->last[s->dst[e]]; if (l < t && t - l <= s->near_win) s->after[e] += much; }
     }
 }
 
@@ -370,6 +393,7 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
             if (learn && s->kind == 2) learn_use(s, t, u, s->t <= s->busy_until);
             if (learn && s->kind == 2) s->rate[u] += 1000.0 / RATE_TAU_MS;
             if (s->side_eta > 0) learn_side(s, t, u, s->side_eta * (s->t <= s->busy_until ? 1.0 : s->idle));
+            if (s->near_win > 0) note_near(s, t, u, s->t <= s->busy_until ? 1.0 : s->idle);
             s->last[u] = t;
         }
         if (s->kind == 2 && s->gate == 1) {
