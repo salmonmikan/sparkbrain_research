@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -125,3 +126,12 @@ def test_measure_counts_by_hand() -> None:
     other = row | {"kept": [[2, 0.2, 1.0, 1, 1]], "topology": 2}
     s = exp11.summed([row, other])["cap_often"]  # one wiring without such a unit: left out
     assert "rare_kept_shared" not in s and s["rare_clean_near_late"][0] == pytest.approx(0.5)
+
+
+def test_what_was_run_can_be_written_down() -> None:
+    todo = [(5, arm, 621, mates) for mates, arm in exp11.CELLS]
+    config = json.loads(json.dumps(exp11.configured("all", todo)))
+    assert config["wirings"] == [621]
+    assert config["arms"]["shift"]["narrow"] == config["arms"]["cap"]["narrow"]
+    assert config["arms"]["shift"]["contest"] == {"move": 0.25}
+    assert "contest" not in config["arms"]["cap"]

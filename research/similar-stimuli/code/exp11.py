@@ -187,6 +187,21 @@ def summed(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return json.loads(json.dumps(s))
 
 
+def configured(part: str, todo: list[tuple[Any, ...]]) -> dict[str, Any]:
+    like = {x: exp9.ARMS["cap" if x == "shift" else x] for x in ARMS}
+    arms: dict[str, Any] = {
+        x: {"narrow": vars(narrow), "prove": vars(prove)} for x, (narrow, prove) in like.items()
+    }
+    arms["shift"]["contest"] = vars(Contest())
+    return {
+        "part": part,
+        "cells": [list(x) for x in CELLS],
+        "arms": arms,
+        "wirings": sorted({t for _, _, t, _ in todo}),
+        "schedule": {"slots": SLOTS, "times": TIMES, "at": AT, "late": LATE, "sure": SURE},
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--out", type=Path, required=True)
@@ -210,16 +225,7 @@ def main() -> None:
         f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
     summary = summed(rows)
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
-    config = {
-        "part": a.part,
-        "cells": [list(x) for x in CELLS],
-        "arms": {
-            x: {"narrow": vars(exp9.ARMS[x][0]), "prove": vars(exp9.ARMS[x][1])} for x in ARMS
-        },
-        "wirings": sorted({t for _, _, t, _ in todo}),
-        "schedule": {"slots": SLOTS, "times": TIMES, "at": AT, "late": LATE, "sure": SURE},
-    }
-    write_result("exp11.py", a, seeds, config, summary)
+    write_result("exp11.py", a, seeds, configured(a.part, todo), summary)
 
 
 if __name__ == "__main__":
