@@ -951,3 +951,102 @@ value = 0.8576
 tolerance = 0.1
 command = "python research/rule-reversal/code/exp10.py --out {out} --part odd --seeds 7200 7232"
 result = "research/rule-reversal/results/exp10_odd_a/result.json"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2026-12-31
+statement = "変わっていない場面の続きのうち、5 回読んで 4 回以上失敗するもの（固まった失敗）は、これまでの形で約 9%（もう 1 組は 7%）"
+metric = "stuck__plain"
+value = 0.0938
+tolerance = 0.04
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2026-12-31
+statement = "当たった Spark が、合図のあとに鳴った「続きではない場所」を静かにするよう学ぶと、固まった失敗は約 6%（もう 1 組は 2%）。これまでの形との差は −0.042、区間 −0.064〜−0.019（2 組合わせて）"
+metric = "stuck__hush"
+value = 0.059
+tolerance = 0.04
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その形では、いま正しい続きが先に出るのは約 92%（もう 1 組は 94%）。これまでの形との差は +0.064、区間 +0.040〜+0.089"
+metric = "right__hush"
+value = 0.917
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ世界で、いま正しい続きが先に出るのは、これまでの形で約 87%（もう 1 組は 86%）"
+metric = "right__plain"
+value = 0.8669
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2026-12-31
+statement = "静かにすることを学ぶ形でも、約 12 分来なかった場面の規則の変化に気づく。戻って 16 回の訪問のあとは約 95%（もう 1 組は 100%）で新しい続きが先に出る"
+metric = "new_16__hush"
+value = 0.9479
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2026-12-31
+statement = "静かにする場所をくじ引きで入れ替えても、固まった失敗は約 5%（もう 1 組は 3%）に減る。鳴った場所を選ぶ形との差は +0.002、区間 −0.014〜+0.017で、選ぶ得は見えない"
+metric = "stuck__lot"
+value = 0.0486
+tolerance = 0.04
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きを告げる力を 2 倍にしても、固まった失敗は約 9%（もう 1 組は 5%）で、はっきりとは減らない"
+metric = "stuck__push"
+value = 0.0938
+tolerance = 0.04
+command = "python research/rule-reversal/code/exp11.py --out {out} --part calm --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_calm_a/result.json"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外が 2 割あるとき、静かにすることを学ぶ形でいま正しい続きが先に出るのは約 89%（もう 1 組は 92%）。これまでの形との差は +0.053、区間 +0.030〜+0.078"
+metric = "right__hush"
+value = 0.8906
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp11.py --out {out} --part odd --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_odd_a/result.json"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2026-12-31
+statement = "例外が 2 割あるとき、静かにすることを学ぶ形の固まった失敗は約 5%（もう 1 組は 2%）。これまでの形との差は −0.047、区間 −0.075〜−0.021"
+metric = "stuck__hush"
+value = 0.0451
+tolerance = 0.04
+command = "python research/rule-reversal/code/exp11.py --out {out} --part odd --seeds 7400 7432"
+result = "research/rule-reversal/results/exp11_odd_a/result.json"
