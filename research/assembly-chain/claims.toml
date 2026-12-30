@@ -873,3 +873,102 @@ value = 0.137
 tolerance = 0.035
 command = "python research/assembly-chain/code/two_cut.py --out {out} --root research/assembly-chain/results/exp9 --seeds 1700 1704"
 result = "research/assembly-chain/results/exp9/cut/result.json"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則（外れるたびに 5% 弱める）を足すと、もう一方の順番の終わりが点く割合は 5.2 ポイント減る（97.5% 区間 [−8.4, −1.9]、28% → 23%、新しい 24 配線、途中は別々）"
+metric = "rule_other"
+value = -0.0517
+tolerance = 0.033
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2026-12-30
+statement = "そのとき自分の終わりが点く割合の減りは 2.0 ポイント（97.5% 区間 [−6.3, 2.2]）。5 ポイント以上失っていないとは言えず、先に決めた「混ざりが減った」の線には届かない"
+metric = "rule_own"
+value = -0.0204
+tolerance = 0.043
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足すと分かれ方（own − other）が大きくなるとは言えない（+3.1 ポイント、97.5% 区間 [−0.4, 6.6]）"
+metric = "rule_lead"
+value = 0.0312
+tolerance = 0.035
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2026-12-30
+statement = "外れたつながりを選んで弱めても、同じだけくじで弱めた場と分かれ方は変わらない（差 1.4 ポイント、97.5% 区間 [−1.4, 4.2] は先に決めた ±5 に収まる）"
+metric = "which_lead"
+value = 0.0141
+tolerance = 0.028
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足した場で、突いた場所ごとに続きが分かれる線を満たす配線は 24 のうち 15 で、合格の線（18）に届かない"
+metric = "passes_miss"
+value = 15
+tolerance = 3
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則なしの場では 24 のうち 17（実験9の別の 24 配線では 14）"
+metric = "passes_none"
+value = 17
+tolerance = 3
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足しても、もう一方の終わりは 23% 点く（97.5% 区間 [19, 26]、突かないときは 14%）。混ざりは残る"
+metric = "other_miss"
+value = 0.2264
+tolerance = 0.036
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2026-12-30
+statement = "外れを 10% に強めると、もう一方の終わりは 7.1 ポイント減る（97.5% 区間 [−11.4, −2.7]、参考）"
+metric = "hard_other"
+value = -0.0706
+tolerance = 0.043
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2026-12-30
+statement = "規則を足した場に残る、もう一方の順番の場所へ渡る新しいつながりは 1 つの場に約 240 本（規則なしでは約 312 本、くじでは約 269 本、事後の集計）"
+metric = "links_cross_miss"
+value = 240.3
+tolerance = 40
+command = "python research/assembly-chain/code/unmix.py --out {out} --across research/assembly-chain/results/exp10"
+result = "research/assembly-chain/results/exp10/across/result.json"
