@@ -26,10 +26,11 @@ class Blaming(Proving):
     def __init__(self, *args: Any, blame: Blame) -> None:
         super().__init__(*args)
         self.blame = blame
-        self.of: dict[int, np.ndarray] = {}
+        # with the entry itself, so that no later one can come to have its id
+        self.of: dict[int, tuple[Entry, np.ndarray]] = {}
 
     def trace(self, e: Entry) -> np.ndarray:
-        return self.of.setdefault(id(e), np.zeros(len(e.now)))
+        return self.of.setdefault(id(e), (e, np.zeros(len(e.now))))[1]
 
     def lose(self, e: Entry, used: np.ndarray) -> None:
         self.trace(e)[used] += 1.0

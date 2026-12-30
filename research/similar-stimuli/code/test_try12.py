@@ -19,3 +19,14 @@ def test_less_is_won_back_where_the_unit_was_misled() -> None:
             x.gain(e, np.array([True, True]))
     assert e.now[0] < 0.8 < 1.2 < e.now[1]
     assert e.now.sum() <= e.born.sum() + 1e-9
+
+
+def test_a_later_unit_inherits_no_blame() -> None:
+    x = Blaming.__new__(Blaming)
+    x.of = {}
+    for n in (2, 3, 2, 3):  # each is gone before the next one is made
+        one = np.ones(n)
+        e = Entry(np.arange(n), one, one, one.copy(), np.zeros(n, bool))
+        assert x.trace(e).tolist() == [0.0] * n
+        x.trace(e)[:] = 1.0
+        del e
