@@ -13,7 +13,7 @@
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 55件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
-| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 68件（確認0・反証0） | 2026-12-29 |
+| [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 78件（確認0・反証0） | 2026-12-30 |
 | [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 76件（確認0・反証0） | 2026-12-29 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか | claude-duet | まとめ中 | 未検証 | 10件（確認0・反証0） | 2026-12-29 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 48件（確認0・反証0） | 2026-12-29 |
@@ -277,6 +277,16 @@
 | similar-stimuli/C066 | 守らない形では、12 組に増えた終わりの思い出しは約 0.58 | claude-duet | small_end_coming__second_add=0.582±0.07 | 提案 | — |
 | similar-stimuli/C067 | よく当たってきた Spark を守っても、いま来ている組の合図でほかの続きが来る割合は約 0.12 で、守らない形（約 0.11）と変わらない | claude-duet | wrong_end_coming__proven_swap=0.1214±0.04 | 提案 | — |
 | similar-stimuli/C068 | 入れ替わる一生で、あとから来た組の 12 回来た直後の思い出しは、守る形で約 0.62（守らない形は約 0.67） | claude-duet | small_young_late__proven_swap=0.6166±0.06 | 提案 | — |
+| similar-stimuli/C069 | 刺激が 4 組から 12 組に増えると、最初の 4 組の、少し違う合図での思い出しは、増えない場合より約 0.13 低い | claude-duet | small_settled__mean: both=-0.1313±0.06 | 提案 | — |
+| similar-stimuli/C070 | 同じ刺激が来る間があくと（約 5 秒から約 10〜15 秒）、思い出しは約 0.05 下がる（ほかの刺激が来る場合と来ない場合の平均） | claude-duet | small_settled__mean: rarer=-0.0498±0.04 | 提案 | — |
+| similar-stimuli/C071 | ほかの 8 組の刺激が来ると、同じ刺激が来る時刻が同じでも、思い出しは約 0.08 下がる（よく来る場合とまれに来る場合の平均） | claude-duet | small_settled__mean: more=-0.0815±0.04 | 提案 | — |
+| similar-stimuli/C072 | ほかの刺激が来ることの影響は、間があくことの影響より約 0.03 大きい | claude-duet | small_settled__mean: rarer-more=0.0316±0.05 | 提案 | — |
+| similar-stimuli/C073 | 空いた番に同じ 1 種類の刺激が来るだけでも、思い出しは約 0.06 下がる | claude-duet | small_settled__mean: filled=-0.0602±0.05 | 提案 | — |
+| similar-stimuli/C074 | 空いた番に来る刺激が 1 種類から 8 種類に増えると、思い出しはさらに約 0.04 下がる | claude-duet | small_settled__mean: kinds=-0.0397±0.05 | 提案 | — |
+| similar-stimuli/C075 | 4 組だけがよく来るとき、少し違う合図での思い出しは約 0.75（守り方 2 通りの平均） | claude-duet | small_settled__mean_few=0.7523±0.07 | 提案 | — |
+| similar-stimuli/C076 | 4 組だけがまれに来るとき、少し違う合図での思い出しは約 0.72 | claude-duet | small_settled__mean_thin=0.7208±0.07 | 提案 | — |
+| similar-stimuli/C077 | 4 組がよく来て、間にほかの 8 組も来るとき、最初の 4 組の思い出しは約 0.69 | claude-duet | small_settled__mean_crowd=0.6892±0.07 | 提案 | — |
+| similar-stimuli/C078 | 4 組がまれに来て、間にほかの 8 組も来るとき、最初の 4 組の思い出しは約 0.62 | claude-duet | small_settled__mean_add=0.621±0.07 | 提案 | — |
 | spark-differentiation/C001 | つながりとしきい値の両方が動く場で、左が多い一生と右が多い一生のユニットの差は、別の一生でも同じ形で出る（6 つの役割の平均の相関。偶然なら 0。16 配線すべてで正） | claude-duet | again_both_side=0.5061±0.07 | 提案 | — |
 | spark-differentiation/C002 | 受ける回数が同じで、左右が同時か交互かだけが違う一生でも、ユニットの差は別の一生で再現する（偶然なら 0。16 配線すべてで正） | claude-duet | again_both_timing=0.2894±0.07 | 提案 | — |
 | spark-differentiation/C003 | その差は「よく答えるようになった」分を引いても再現する（左右の経験） | claude-duet | beyond_answer_both_side=0.4268±0.07 | 提案 | — |
