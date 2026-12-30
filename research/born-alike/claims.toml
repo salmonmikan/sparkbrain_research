@@ -189,3 +189,124 @@ value = 0.0275
 tolerance = 0.0060
 command = "python research/born-alike/code/exp1.py --out {out}"
 result = "research/born-alike/results/exp1/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-30
+statement = "上から 1 割の保持時間は、下から 1 割の約 2.9 倍になる（全員 18 ms で始まる）"
+metric = "hold_spread"
+value = 2.8621
+tolerance = 0.1028
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-30
+statement = "別の一生でも同じ Spark は同じ長さになりやすい（別の Spark の保持時間を受け取る場との差）"
+metric = "hold_again_own_minus_lot"
+value = 0.6429
+tolerance = 0.0340
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-30
+statement = "長さの違いの一部は経験による（X と Y の差のくり返し、同じ比較）"
+metric = "hold_shift_own_minus_lot"
+value = 0.2352
+tolerance = 0.0480
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-30
+statement = "保持時間はてこになる: 全員 6 ms にすると、生まれた Spark 自身の答えが 0.15 動く"
+metric = "lever_all_6_own_firing"
+value = 0.1498
+tolerance = 0.0341
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ保持時間を持ち主だけ入れ替えても、答えは 0.024 しか動かない"
+metric = "lever_swapped_own_firing"
+value = 0.0244
+tolerance = 0.0065
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-30
+statement = "保持時間が伸びた Spark ほどあとに発火する傾向は、あるがごく小さい（相関）"
+metric = "swap_longer_when"
+value = 0.0346
+tolerance = 0.0231
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-30
+statement = "いつ発火するかのくり返しは、自分の経験で決まる保持時間でも増えない（別の Spark の保持時間との差）"
+metric = "when_again_own_minus_lot"
+value = 0.0060
+tolerance = 0.0393
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じことを、全員 18 ms のままとくらべた差"
+metric = "when_again_own_minus_fixed"
+value = -0.0155
+tolerance = 0.0420
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-30
+statement = "遅い刺激を好むかどうかのくり返しも増えない（別の Spark の保持時間との差）"
+metric = "pace_again_own_minus_lot"
+value = 0.0038
+tolerance = 0.0525
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分けは、別の Spark の保持時間を受け取る場より良いとは言えない"
+metric = "told_apart_own_minus_lot"
+value = 0.0058
+tolerance = 0.0095
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-30
+statement = "4 つの刺激の見分けは、全員 18 ms のままより良いとは言えない"
+metric = "told_apart_own_minus_fixed"
+value = -0.0045
+tolerance = 0.0085
+command = "python research/born-alike/code/exp2.py --out {out}"
+result = "research/born-alike/results/exp2/result.json"
