@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
 
@@ -19,32 +20,55 @@ STIMULI: tuple[tuple[tuple[int, ...], float], ...] = (
 GRID = np.arange(16, 128)  # the units whose answer is counted: the grid without receptors
 
 
+@dataclass(frozen=True)
+class Choice:
+    """Partners chosen anew after birth. After every ``every`` touches each Spark lets ``drop_in``
+    of its inputs and ``drop_out`` of its outputs go and tries as many others, drawn by lot from
+    those it could have, at the strength all are born with. It lets those go that had least to do
+    with its own firing since the last time: inputs that seldom fired in the 20 ms before it,
+    outputs that seldom fired in the 20 ms after it (before it, if it holds down). ``by_lot``: as
+    many, at the same moments, but which ones is drawn by lot."""
+
+    drop_in: int = 2
+    drop_out: int = 0
+    every: int = 20
+    window: float = 20.0
+    by_lot: bool = False
+
+
 @lru_cache(maxsize=4)
-def wiring(topology: int, fixed_in: bool = False) -> Net:
+def wiring(topology: int, fixed_in: bool = False, reach: tuple[int, int] = (0, 0)) -> Net:
     """The grid with 48 Sparks. Each sits at a place drawn by lot, listens to 12 of the 18 nearest
     exciting units and reaches 6 of the 14 nearest others. ``fixed_in``: the inputs keep the
-    strength they are born with."""
+    strength they are born with. ``reach``: how many of the nearest units a Spark could have as
+    inputs and as outputs; those it is not born with start at weight 0."""
     w = net(topology)
     rng = np.random.default_rng([topology, 3])
     xy = np.array([(u % 16, u // 16) for u in range(128)], float)
-    sources, targets = [], []
+    sources, targets, more_s, more_t = [], [], [], []
     for _ in range(KINDS):
         near = np.argsort(np.hypot(*(xy - rng.uniform((0, 0), (15, 7))).T), kind="stable")
         s = rng.choice([u for u in near if w.excit[u]][:18], 12, replace=False)
         t = rng.choice([u for u in near if u >= 16 and u not in s][:14], 6, replace=False)
         sources.append(tuple(map(int, s)))
         targets.append(tuple(map(int, t)))
+        could_s = [int(u) for u in near if w.excit[u]][: reach[0]]
+        could_t = [int(u) for u in near if u >= 16][: reach[1]]
+        more_s.append(tuple(u for u in could_s if u not in s))
+        more_t.append(tuple(u for u in could_t if u not in t))
     total = np.median([w.w[w.in_idx[w.in_ptr[u] : w.in_ptr[u + 1]]].sum() for u in GRID])
     return net(topology, 3.0, Born(tuple(sources), tuple(targets), float(total / 12), 1.0,
-                                   fixed_in=fixed_in))  # fmt: skip
+                                   fixed_in=fixed_in, more_sources=tuple(more_s),
+                                   more_targets=tuple(more_t)))  # fmt: skip
 
 
 def live(w: Net, seed: int, world: str, rule: Rule, start: float,
          given: np.ndarray | None = None,
-         holds: np.ndarray | None = None) -> dict[str, Any]:  # fmt: skip
+         holds: np.ndarray | None = None,
+         choice: Choice | None = None, lot: Any = 0) -> dict[str, Any]:  # fmt: skip
     """120 s with a touch every 500 ms, left and right in turn. ``start``: the side of all Sparks
     at birth. ``given`` / ``holds``: sides / hold times to be put on them before each touch, instead
-    of a rule."""
+    of a rule. ``choice``: partners are chosen anew; ``lot`` seeds what is drawn there."""
     if world not in WORLDS:
         raise ValueError(world)
     f = Field(w, seed, SETTLE_MS + LIVE_MS, rule)
@@ -55,6 +79,9 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
     side[w.born] = start
     f.side(side)
     count, peak, path, hold_path = np.zeros(w.n), 0.0, [], []
+    if choice:
+        f.note_partners(choice.window)
+        rng = np.random.default_rng(lot)
     for k in range(LIVE_MS // EVERY_MS):
         if given is not None:
             side[w.born] = given[k]
@@ -63,6 +90,8 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
         if holds is not None:
             now.tau[w.born] = holds[k]
             f.hold(now.tau)
+        if choice and k and k % choice.every == 0:
+            f.set_weights(choose(w, now, f.partners(), choice, rng))
         path.append(now.side[w.born])
         hold_path.append(now.tau[w.born])
         place, fast = (LEFT, world == "X") if k % 2 == 0 else (RIGHT, world == "Y")
@@ -74,6 +103,28 @@ def live(w: Net, seed: int, world: str, rule: Rule, start: float,
             "hold_path": np.array(hold_path),
             "rate_grid": float(rate[:128].mean()),
             "rate_born": float(rate[128:].mean())}  # fmt: skip
+
+
+def choose(w: Net, now: State, near: tuple[np.ndarray, np.ndarray], c: Choice,
+           rng: np.random.Generator) -> np.ndarray:  # fmt: skip
+    """The weights after every Spark let some partners go and took others."""
+    out, (before, after) = now.w.copy(), near
+    for u in w.born:
+        ins, outs = np.nonzero(w.dst == u)[0], np.nonzero(w.src == u)[0]
+        agree = np.sign(now.side[u]) * (before - after)
+        for mine, partner, others, score, drop in (
+            (ins, w.src, w.dst[outs[now.w[outs] != 0]], before, c.drop_in),
+            (outs, w.dst, w.src[ins[now.w[ins] != 0]], agree, c.drop_out)):  # fmt: skip
+            have = mine[out[mine] != 0]
+            free = mine[(out[mine] == 0) & ~np.isin(partner[mine], others)]
+            drop = min(drop, len(free))
+            if not drop:
+                continue
+            lots = rng.random(len(have))
+            order = np.lexsort((lots, np.zeros(len(have)) if c.by_lot else score[have]))
+            gone, new = have[order[:drop]], rng.choice(free, drop, replace=False)
+            out[new], out[gone] = out[gone], 0.0
+    return out
 
 
 def _labs(w: Net, state: State, seeds: Any) -> Any:
