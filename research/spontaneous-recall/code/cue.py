@@ -33,32 +33,27 @@ LONG_MS, EVERY = 400, 4  # every 4th trial is followed this long, to see a poke 
 KINDS = ("taught", "shuffled", "none")
 
 
-def life(args: tuple[Any, ...]) -> tuple[np.ndarray, ...]:
-    """Rows of (place, ms) without input, of (cue, trial, place, ms) with cues, the rates, and
-    the summed weight from each place's Assembly to each other one's."""
-    seed, arm, topology, owner, who, at, quiet = args
-    places = {p: range(s, s + two.SIZE) for p, s in at.items()}
-    groups = [np.flatnonzero(owner == j) for j in who]
-    _, old, new = two_recall.teach(seed, arm, topology, places, 0)
+def held(topology: int, noise: int, ms: int, old: dict[Any, float], new: np.ndarray) -> Any:
+    """A fresh field with these connections: "held" in two_recall.py."""
+    f = order.Field(PHYSICS, noise, ms, topology, new)
+    ends = zip(f.src, f.dst, f.w, strict=True)
+    f.w = np.array([old.get((int(s), int(t)), x) for s, t, x in ends])
+    order.lib().sim_weights(f.ptr, order._d(f.w))
+    return f
 
-    def field(noise: int, ms: int) -> Any:
-        f = order.Field(PHYSICS, noise + seed, ms, topology, new)
-        ends = zip(f.src, f.dst, f.w, strict=True)
-        f.w = np.array([old.get((int(s), int(t)), x) for s, t, x in ends])
-        order.lib().sim_weights(f.ptr, order._d(f.w))
-        return f
 
-    f = field(3_000_000, SETTLE_MS + quiet)  # as "held" in two_recall.py
+def free(f: Any, groups: list[np.ndarray], quiet: int) -> tuple[np.ndarray, list[float]]:
+    """Rows of (place, ms) without input; the rate and the highest rate held for 200 ms."""
     f.run(SETTLE_MS)
     t, u = f.run(quiet)
     t = t - SETTLE_MS
     ms, a = asm.onsets(asm.ms_raster(t, u, quiet, f.n), groups)
-    free, about = np.stack([a, ms], 1), [len(t) / f.n / (quiet / 1000), order.held(t, f.n, 20)]
-    f = field(6_000_000, order.WARM_MS + TRIALS * order.BETWEEN_MS + LONG_MS)
+    return np.stack([a, ms], 1), [len(t) / f.n / (quiet / 1000), order.held(t, f.n, 20)]
+
+
+def cued(f: Any, groups: list[np.ndarray], places: Any) -> tuple[np.ndarray, list[float]]:
+    """Rows of (cue, trial, place, ms); the highest rates held for 200 and for 50 ms."""
     f.run(order.WARM_MS)
-    link = np.array(
-        [[f.w[np.isin(f.src, g) & np.isin(f.dst, h)].sum() for h in groups] for g in groups]
-    )
     rows, burst, high = [], 0.0, 0.0
     for k in range(TRIALS):
         for c, names in enumerate(CUES):
@@ -78,7 +73,34 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, ...]:
                 later, _ = b.run(LONG_MS - RUN_MS)
                 high = max(high, order.held(np.concatenate([t, later]), f.n, 20))
         f.run(order.BETWEEN_MS)
-    return free, np.concatenate(rows), np.array([*about, high, burst]), link
+    return np.concatenate(rows), [high, burst]
+
+
+def links(f: Any, groups: list[np.ndarray]) -> np.ndarray:
+    return np.array(
+        [[f.w[np.isin(f.src, g) & np.isin(f.dst, h)].sum() for h in groups] for g in groups]
+    )
+
+
+def read(
+    seed: int, topology: int, old: Any, new: Any, groups: Any, places: Any, quiet: int
+) -> tuple[np.ndarray, ...]:
+    """The same connections without input, then with cues; the rates, and the summed weight from
+    each place's Assembly to each other one's."""
+    rows, about = free(held(topology, 3_000_000 + seed, SETTLE_MS + quiet, old, new), groups, quiet)
+    ms = order.WARM_MS + TRIALS * order.BETWEEN_MS + LONG_MS
+    f = held(topology, 6_000_000 + seed, ms, old, new)
+    link = links(f, groups)
+    pokes, high = cued(f, groups, places)
+    return rows, pokes, np.array(about + high), link
+
+
+def life(args: tuple[Any, ...]) -> tuple[np.ndarray, ...]:
+    seed, arm, topology, owner, who, at, quiet = args
+    places = {p: range(s, s + two.SIZE) for p, s in at.items()}
+    groups = [np.flatnonzero(owner == j) for j in who]
+    _, old, new = two_recall.teach(seed, arm, topology, places, 0)
+    return read(seed, topology, old, new, groups, places, quiet)
 
 
 def collect(seeds: list[int], topology: int, jobs: int, quiet: int) -> dict[str, Any]:
