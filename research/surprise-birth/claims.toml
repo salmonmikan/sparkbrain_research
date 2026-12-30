@@ -532,3 +532,47 @@ value = -0.1369
 tolerance = 0.07
 command = "python research/surprise-birth/code/exp7.py --out {out} --seeds 4400 4464"
 result = "research/surprise-birth/results/exp7_a/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-30
+statement = "当たったときに、つながりが弱っていた割合の 4 倍を忘れにくさに足すと、同じ 10 回でも、間を 0.5 分から 4.5 分へ延ばしながら見せた組のほうが、続けて見せた組より、最後に来てから 12 分の当てやすさの平均が高い（差は +10 [+6, +14] ポイント、もう 1 組の seed では +12 [+9, +16]）。先に決めた「7 ポイントより大きい」の線には、1 組目が届かない"
+metric = "gain__faded_grow"
+value = 0.1015
+tolerance = 0.07
+command = "python research/surprise-birth/code/exp8.py --out {out} --seeds 4700 4764"
+result = "research/surprise-birth/results/exp8_a/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-30
+statement = "弱っていたぶんだけ忘れにくさを足す規則では、間をあけた得が今の形（いつ当たっても 1 増える）より大きい（差は +8 [+3, +13] ポイント、もう 1 組の seed では +12 [+7, +16]）"
+metric = "gain__faded-today_grow"
+value = 0.079
+tolerance = 0.09
+command = "python research/surprise-birth/code/exp8.py --out {out} --seeds 4700 4764"
+result = "research/surprise-birth/results/exp8_a/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-30
+statement = "間に関係なく同じくらい忘れにくさを足しただけでは、間をあけた得は出ない。弱っていたぶんだけ足す規則のほうが得が大きい（差は +8 [+2, +13] ポイント、もう 1 組の seed では +11 [+6, +16]）"
+metric = "gain__faded-flat_grow"
+value = 0.0785
+tolerance = 0.09
+command = "python research/surprise-birth/code/exp8.py --out {out} --seeds 4700 4764"
+result = "research/surprise-birth/results/exp8_a/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-30
+statement = "弱っていたぶんだけ忘れにくさを足しても、生きている Spark は今の形の 1.19 [1.17, 1.20] 倍で済む（もう 1 組の seed では 1.19 [1.18, 1.21] 倍）。間に関係なく足した場合は 1.77 倍になる"
+metric = "alive__faded/today"
+value = 1.1875
+tolerance = 0.08
+command = "python research/surprise-birth/code/exp8.py --out {out} --seeds 4700 4764"
+result = "research/surprise-birth/results/exp8_a/result.json"

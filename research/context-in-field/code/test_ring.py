@@ -1,0 +1,79 @@
+"""Hand-run checks: python -m pytest research/context-in-field/code/test_ring.py"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from exp1 import ARMS, Plan, live, quantities  # noqa: E402
+from ring import GAP, OWN, RULE, Life, Ringing, Shape  # noqa: E402
+from scene import TAP, stimuli  # noqa: E402
+
+SEED = 5
+
+
+def visits(life: Life, wheres: str) -> Life:
+    pairs, scenes = stimuli(SEED)
+    life.run(500)
+    for s in map(int, wheres):
+        for _ in range(3):
+            life.touch(scenes[s], "scene")
+            life.run(TAP - 2)
+        life.run(600)
+        for i in range(3):
+            cue, rest = pairs[i + 3 * s]
+            life.touch(cue, "cue")
+            life.run(GAP - 2)
+            life.touch(rest, "XY"[s])
+            life.run(900)
+    return life
+
+
+def test_without_rings_it_is_life() -> None:
+    one = visits(Ringing(SEED, Shape(rings=False), 40000, SEED), "00110")
+    two = visits(Life(SEED, OWN, RULE, 40000, SEED), "00110")
+    assert one.rate == two.rate and np.array_equal(one.g.state()["w"], two.g.state()["w"])
+
+
+def test_a_scene_keeps_one_ring_going() -> None:
+    life = visits(Ringing(SEED, Shape(), 60000, SEED), "0110")
+    scenes = [set(life.row[list(s)].tolist()) for s in stimuli(SEED)[1]]
+    assert [set(e.source.tolist()) for e in life.ears.values()] == scenes
+    first, second = life.rings
+    assert life.going() == [first]  # the last visit was to scene 0
+    before = len(life.rings[first].fired)
+    life.run(5000)  # nothing comes
+    assert 245 <= len(life.rings[first].fired) - before <= 251  # one spike every 20 ms
+    assert life.going() == [first]
+
+
+def test_a_joining_unit_needs_the_cue_and_its_ring() -> None:
+    life = visits(Ringing(SEED, Shape(), 90000, SEED), "00110011")
+    pairs, _ = stimuli(SEED)
+    first, second = life.rings
+    for ring, rows in ((first, (0, 1, 2)), (second, (3, 4, 5))):
+        for i in rows:
+            places = set(life.row[list(pairs[i][1])].tolist())
+            assert any(ring in s.source and set(s.target.tolist()) == places
+                       for s in life.at.values())  # fmt: skip
+    # scene 1 is going: only units that listen to its ring fire after a cue
+    twin = life.g.frozen(1, 200)
+    twin.inject([(0, r, 3.0) for r in pairs[0][0]])
+    _, u, _ = twin.run(12)
+    said = {int(x) for x in u if int(x) in life.at}
+    assert said and all(second in life.at[x].source for x in said)
+    # and without the cue none does
+    _, u, _ = life.g.frozen(2, 200).run(150)
+    assert not set(u.tolist()) & set(life.at)
+
+
+def test_a_short_life_can_be_read() -> None:
+    plan = Plan(4, 1, (2,), ("ring",), (100, 1000))
+    row = {"arm": "ring", "seed": SEED, **live(SEED, "ring", plan, SEED)}
+    got = quantities(row)
+    assert {"first_2", "first_end", "first_end_100", "first_cut", "first_swap"} <= set(got)
+    assert set(ARMS) == {"ring", "table", "none", "blind", "near6", "near14"}
