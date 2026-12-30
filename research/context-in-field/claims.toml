@@ -1,0 +1,114 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 学習と Spark の作りは surprise-birth 実験2の own と同じ。配線は seed ごとに別のもの。
+# 計画と判定の線は計算の前に固定した（notes/exp1_plan_20261230.md）。
+# 許容幅には、別の 24 配線（results/exp1_b）での値も入る。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-30
+statement = "2 つの場面で続きが違う合図でも、場面ごとに鳴り続ける Spark（輪）を持つ場は、外の表なしで、正しいほうの続きを約 86% で先に出す（偶然は 50%、もう 1 組の 24 配線では 85%）"
+metric = "first_end__ring"
+value = 0.8611
+tolerance = 0.1
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-30
+statement = "そのとき、2 つの場面のうち弱いほうの規則も約 82% 覚えている（もう 1 組では 94%）"
+metric = "least_end__ring"
+value = 0.8194
+tolerance = 0.18
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-30
+statement = "場面を触れるだけで輪がないと、約 53% で偶然と変わらない"
+metric = "first_end__none"
+value = 0.5347
+tolerance = 0.1
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-30
+statement = "どの場面かを外の表に覚えさせる形では約 82%（もう 1 組では 85%）。輪の形はこれと同じくらい"
+metric = "first_end__table"
+value = 0.8229
+tolerance = 0.1
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-30
+statement = "合図の直前に、鳴っている輪を黙らせると 50% に落ちる"
+metric = "first_cut__ring"
+value = 0.5
+tolerance = 0.1
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-30
+statement = "鳴っている輪を黙らせ、もう片方の場面の輪を鳴らすと 16% になる。触れた場面ではなく、鳴っている輪の場面の続きを選ぶ"
+metric = "first_swap__ring"
+value = 0.1632
+tolerance = 0.1
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-30
+statement = "場面を知らせてから 60 秒なにも来なくても、約 80% で正しいほうが先に出る（もう 1 組では 75%）"
+metric = "first_end_60000__ring"
+value = 0.8021
+tolerance = 0.12
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-30
+statement = "160 回の訪問のあと、合図と続きをつなぐ Spark は約 7 個（最小で 6 個）で、増え続けない"
+metric = "alive_end__ring"
+value = 6.9583
+tolerance = 1.5
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-30
+statement = "輪なしで、場面を毎回の合図の 6 ms 前に触れるだけでも約 67%（もう 1 組では 78%）。輪の形がこれよりよいとは、決めておいた線では言えなかった"
+metric = "first_end__near6"
+value = 0.6736
+tolerance = 0.15
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-30
+statement = "場面を合図の 14 ms 前に触れる形は約 56% で、偶然近くまで崩れる"
+metric = "first_end__near14"
+value = 0.5625
+tolerance = 0.12
+command = "python research/context-in-field/code/exp1.py --out {out} --part mixed --seeds 7000 7024 --arms ring table none blind near6 near14"
+result = "research/context-in-field/results/exp1_a/result.json"
