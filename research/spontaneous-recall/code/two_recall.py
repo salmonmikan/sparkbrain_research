@@ -156,11 +156,12 @@ RUNS += [(a, m, e) for a in "AC" for m in "MN" for e in "BD" if (a, m, e) not in
 
 
 def per_minute(raw: dict[str, Any], step: int = STEP_MS) -> dict[str, np.ndarray]:
-    """(arm, mode, life, one of RUNS) runs per minute; chance: with each Assembly's onsets moved
-    round by its own random amount; on: (arm, mode, life, place) onsets per minute."""
+    """(arm, mode, life, one of RUNS) runs per minute; chance: the same for each of SHIFTS times
+    that every Assembly's onsets were moved round by their own random amount (last axis); on: (arm, mode, life, place) onsets per minute."""
     n, quiet = len(raw["seeds"]), int(raw["quiet_ms"])
     ev = raw["onsets"].astype(np.int64)
-    out = {k: np.zeros((len(ARMS), len(MODES), n, len(RUNS))) for k in ("run", "chance")}
+    out = {"run": np.zeros((len(ARMS), len(MODES), n, len(RUNS)))}
+    out["chance"] = np.zeros((*out["run"].shape, SHIFTS))
     out["on"] = np.zeros((len(ARMS), len(MODES), n, len(two.NAMES)))
     rng = np.random.default_rng(1)
     shape = (len(ARMS), n, len(MODES), len(two.NAMES))
@@ -173,10 +174,10 @@ def per_minute(raw: dict[str, Any], step: int = STEP_MS) -> dict[str, np.ndarray
         out["on"][a, m, i] = [len(x) for x in at.values()]
         out["run"][a, m, i] = [recall.runs(*(at[p] for p in r), step) for r in RUNS]
         if ARMS[a] in two.PAIRS and MODES[m] in JUDGED:
-            for _ in range(SHIFTS):
+            for s in range(SHIFTS):
                 moved = {p: np.sort((x + rng.integers(quiet)) % quiet) for p, x in at.items()}
                 got = [recall.runs(*(moved[p] for p in r), step) for r in RUNS[:4]]
-                out["chance"][a, m, i, :4] += np.array(got) / SHIFTS
+                out["chance"][a, m, i, :4, s] = got
     return {k: v / (quiet / 60_000) for k, v in out.items()}
 
 
@@ -220,7 +221,10 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
                 read["none"] = lambda p, x=run: x[ARM["none"]]
                 read["chance"] = lambda p, x=got["chance"][:, m]: x[ARM[p]]
             for name, f in read.items():
-                both = [fields(f(p), p) for p in two.PAIRS]
+                if name == "chance":  # first judge every shift like a field, then take the mean
+                    both = [fields(x, p) for p in two.PAIRS for x in np.moveaxis(f(p), -1, 0)]
+                else:
+                    both = [fields(f(p), p) for p in two.PAIRS]
                 for k in both[0]:
                     x = float(np.mean([b[k] for b in both]))
                     out[f"{k}_{name}_{mode}{tail}"] = round(x, 4)
@@ -284,6 +288,7 @@ def main() -> None:
     p.add_argument("--quiet", type=int, default=QUIET_MS, help="ms without input that are read")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from raw.npz")
+    p.add_argument("--again", action="store_true", help="rewrite the summary from raw.npz")
     p.add_argument("--across", type=Path, help="combine every wiring under this directory")
     a = p.parse_args()
     if a.check:
@@ -310,8 +315,12 @@ def main() -> None:
         command += f" --across {shown(a.across)}"
         raw_files = [f"{shown(d)}/summary.json" for d in dirs]
     else:
-        raw = collect(seeds, a.topology, a.jobs, a.quiet)
-        np.savez_compressed(a.out / "raw.npz", **raw)
+        if a.again:
+            with np.load(a.out / "raw.npz") as z:
+                raw = dict(z)
+        else:
+            raw = collect(seeds, a.topology, a.jobs, a.quiet)
+            np.savez_compressed(a.out / "raw.npz", **raw)
         summary = summarise(raw, a.topology)
         config["topology"] = a.topology
         command += f" --topology {a.topology} --seeds {a.seeds[0]} {a.seeds[1]} --quiet {a.quiet}"

@@ -80,3 +80,13 @@ def test_many_mixed_runs_are_not_clean():
     run = np.array([[10, 10, 5, 6, 0, 0, 0, 0]])
     got = two_recall.fields(run, "X")
     assert got["both"][0] and got["clean"][0] == 0.5 and not got["both_clean"][0]
+
+
+def test_chance_is_judged_shift_by_shift():
+    """Runs that a shift makes often in one of many shifts must not vanish in the mean."""
+    names, n = two.NAMES, 1
+    rng = np.random.default_rng(0)
+    x = [(0, 0, 0, names.index(p), t) for p in "AMB" for t in rng.choice(60_000, 900, False)]
+    raw = {"seeds": np.arange(n), "quiet_ms": np.array(60_000), "onsets": np.array(x)}
+    chance = two_recall.per_minute(raw)["chance"][0, 0, 0, 0]
+    assert chance.shape == (two_recall.SHIFTS,) and chance.std() > 0 and chance.min() > 6

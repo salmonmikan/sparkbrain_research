@@ -2,13 +2,13 @@
  "schema": "sparkbrain-result/1",
  "theme": "spontaneous-recall",
  "agent": "claude-duet",
- "commit": "f302c4c",
+ "commit": "8ab74a0",
  "metrics": {
   "topology": 1006,
   "assemblies": 27,
   "clear": 0.1292
  },
- "created": "2026-12-30T20:42:00+09:00",
+ "created": "2026-12-30T22:16:03+09:00",
  "command": "python research/spontaneous-recall/code/two_recall.py --out research/spontaneous-recall/results/exp2/main/topology1006 --topology 1006 --seeds 1700 1712 --quiet 60000",
  "seeds": [
   1700,
