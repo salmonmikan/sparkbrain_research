@@ -226,3 +226,168 @@ value = 0.9345
 tolerance = 0.05
 command = "python research/spontaneous-recall/code/two_where.py --out {out} --root research/spontaneous-recall/results/exp2/main"
 result = "research/spontaneous-recall/results/exp2/where/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-30
+statement = "ひとりでに出てこない順は、始まりを 1 回突いても最後まで続かない: 続いたのは 2.5%（98.3% 区間 [1.5, 3.4]）"
+metric = "to_own_silent_taught"
+value = 0.0247
+tolerance = 0.02
+command = "python research/spontaneous-recall/code/cue.py --out {out} --across research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-30
+statement = "ひとりでに出てくる順では、始まりを突くと 68% の回で最後まで続く（98.3% 区間 [57, 79]）"
+metric = "to_own_up_taught"
+value = 0.679
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/cue.py --out {out} --across research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-30
+statement = "出てこない順でも前半（始まり → 中）は残っている: 中まで続く割合は、ばらばらの順を教えた場より約 20 ポイント多い（98.3% 区間 [12, 29]）"
+metric = "first_over_shuffled"
+value = 0.2023
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/cue.py --out {out} --across research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-30
+statement = "出てこない順の後半（中 → 自分の終わり）が残っているかは決まらない: ばらばらの順を教えた場との差は約 4 ポイント（98.3% 区間 [−3, 11]）"
+metric = "second_over_shuffled"
+value = 0.0424
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/cue.py --out {out} --across research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-30
+statement = "出てこない順で始まりから中まで続いた回のうち、自分の終わりに着いたのは 11%（事後の確認）"
+metric = "then_own_silent"
+value = 0.1068
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/cue_where.py --out {out} --root research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/where/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ回のうち、もう一方の順の終わりに着いたのは 25%（事後の確認）"
+metric = "then_other_silent"
+value = 0.2511
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/cue_where.py --out {out} --root research/spontaneous-recall/results/exp3/main"
+result = "research/spontaneous-recall/results/exp3/where/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-31
+statement = "後半（中 → 終わり）だけを 10 回教え足すと、出てこない順が出てくる割合は、何も足さないより約 4 ポイントだけ増える（98.3% 区間 [0.5, 6.8]）"
+metric = "silent_second_over_rest"
+value = 0.0362
+tolerance = 0.03
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教え足しが効くのは、足りない後半だからとは言えない: 前半だけを足したときとの差は約 −2 ポイント（98.3% 区間 [−6, 2]）"
+metric = "silent_second_over_first"
+value = -0.019
+tolerance = 0.04
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-31
+statement = "後半だけを 10 回教え足しても、出てこない順の 95% は出てこないまま: 出てきたのは 4.9%（98.3% 区間 [1.9, 7.8]）"
+metric = "silent_second"
+value = 0.0486
+tolerance = 0.04
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2026-12-31
+statement = "全体を 10 回教え足しても、出てくるようになるのは 8.3%（98.3% 区間 [4.5, 12.0]）"
+metric = "silent_whole"
+value = 0.0828
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2026-12-31
+statement = "後半だけを教え足すと、もとから出ていた順が出続ける割合は、何も足さないより約 17 ポイント減る（98.3% 区間 [5, 30]）"
+metric = "up_second_over_rest"
+value = -0.175
+tolerance = 0.13
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一度教えて出てこなかった順に全体を 10 回足しても、何も教えていなかった場に足したときとはっきりした差はない: 約 4 ポイント（98.3% 区間 [−2, 9]）"
+metric = "silent_whole_over_new"
+value = 0.0359
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/mend.py --out {out} --across research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2026-12-31
+statement = "出てくる順は、同じ配線の別の場でもまた出やすい: 場所の重ならない順より約 23 ポイント多い（事後の確認、95% 区間 [15, 31]）"
+metric = "same_order_over_other"
+value = 0.2312
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/mend_where.py --out {out} --root research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/where/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2026-12-31
+statement = "始まりと中が同じなら、終わりがちがう順でも出やすい: 場所の重ならない順より約 14 ポイント多い（事後の確認、95% 区間 [5, 22]）"
+metric = "same_middle_over_other"
+value = 0.1387
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/mend_where.py --out {out} --root research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/where/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2026-12-31
+statement = "終わりだけが同じでも、出やすさは変わらない: 場所の重ならない順との差は約 0 ポイント（事後の確認、95% 区間 [−4, 7]）"
+metric = "same_end_over_other"
+value = 0.0047
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/mend_where.py --out {out} --root research/spontaneous-recall/results/exp4/main"
+result = "research/spontaneous-recall/results/exp4/where/result.json"

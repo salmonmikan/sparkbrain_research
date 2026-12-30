@@ -5,9 +5,9 @@ question = "場が動き始めて間もないころの経験は、あとから�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3"]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4"]
 prs = [291, 300, 310]
-updated = 2026-12-30
+updated = 2026-12-31
 +++
 
 # 最初の経験が残りやすい時期
@@ -23,13 +23,17 @@ updated = 2026-12-30
 ゆるめるだけでは少ししか開かず、つながりを始めへ戻すと前の経験と引き換えになる。前からある細胞まで半分以上開き、前の経験も
 保たれる方法は、まだない。
 
+経験のたびに新しい細胞を足し続けると、2・3・4 回目の経験も、それぞれ同じくらいつながりに残り、1 回目のつながりも減らない（実験4）。
+同じ数を一度に足しても、残るのはその次の経験だけ。効くのは数ではなく、経験のすぐ前に生まれたこと。前からある細胞は閉じたままで、
+あとの経験はほぼ、そのとき生まれた細胞が持つ。ただし 1 回目の経験は、働きには出にくくなる。
+
 ## 未決（ゆうきさんに決めてほしいこと）
 
-なし。次は、新しい細胞を少しずつ足し続けると、経験を重ねても開いたままになるかを試す（実験4）。
+なし。次は、経験の始まりを知らずに一定の間隔で細胞を足しても、経験が残り続けるかを試す（実験5）。
 
 ## ファイル
 
 - 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`。
-  実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+  実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`。実験4: `exp4_plan_20261231.md`、`exp4_20261231.md`）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`

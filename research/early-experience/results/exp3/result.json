@@ -3,7 +3,7 @@
  "theme": "early-experience",
  "agent": "claude-duet",
  "command": "python research/early-experience/code/reopen.py --out results/exp3",
- "commit": "a5cc1412fa0983a9bc78cfd23d3c55f74d2c29a1",
+ "commit": "c25f6d5b5d173d697c907024b3b6fa7eba302981",
  "seeds": [
   93000,
   93002,
@@ -47,7 +47,7 @@
   "newborns": 16
  },
  "date": "2026-12-30",
- "seconds": 4114,
+ "seconds": 5137,
  "metrics": {
   "links_second_closed": 0.1320001969243822,
   "links_second_closed_low": 0.10047758905457012,
@@ -8119,6 +8119,7 @@
   }
  },
  "raw": [
-  "research/early-experience/results/exp3/raw.npz"
+  "research/early-experience/results/exp3/raw.npz",
+  "research/early-experience/results/exp3/lives.npz"
  ]
 }
