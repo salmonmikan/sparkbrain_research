@@ -17,6 +17,7 @@ from reopen import (  # noqa: E402
     WITH_BORN,
     N,
     changed,
+    differences,
     load,
     marks,
     numbers,
@@ -112,4 +113,8 @@ def test_one_field_keeps_both_experiences() -> None:
     new = part_of(w) > 0
     assert np.abs(got["young"]["links", "second"][..., new]).max() == 0
     assert np.abs(got["born"]["links", "second"][..., new]).max() > 0
+    for arm in ("born", "young"):  # and the single lives give the same differences again
+        lives = [got[arm][k].astype(float) for k in ("links", "roles")]
+        for k, v in differences(w, arm, *lives).items():
+            assert np.allclose(v, got[arm][k], atol=1e-3)
     assert set(WITH_BORN) == {"born", "born_guarded", "young_born"}

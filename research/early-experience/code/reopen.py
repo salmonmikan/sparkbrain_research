@@ -183,13 +183,22 @@ def one_field(job: tuple[int, int, int, tuple[str, ...]]) -> Any:
             "start": np.mean(start, 0),
             "spread": y[..., :old].mean((1, 2, 3)).var(-1),
             "answer": y[0, ..., :old].mean(),
-        }
-        parts = [("links", x[None]), ("roles", y[..., :old])]
-        for name, v in parts + [("roles_born", y[..., old:])] * (arm in WITH_BORN):
-            got[arm][name, "second"] = v[:, :, :, 0] - v[:, :, :, 1]
-            if len(firsts) == 2:
-                got[arm][name, "first"] = (v[:, 0] - v[:, 1]).mean(2)
+            "links": x.astype(np.float16),
+            "roles": y.astype(np.float16),
+        } | differences(w, arm, x, y)
     return topology, seed, got
+
+
+def differences(w: Net, arm: str, x: np.ndarray, y: np.ndarray) -> dict[tuple[str, str], Any]:
+    """``x``: links of single lives (first experience x repeats x L and R x links), ``y``: roles
+    (kinds x the same x units)."""
+    old, got = w.n_grid - len(w.receptors), {}
+    parts = [("links", x[None]), ("roles", y[..., :old])]
+    for name, v in parts + [("roles_born", y[..., old:])] * (arm in WITH_BORN):
+        got[name, "second"] = v[:, :, :, 0] - v[:, :, :, 1]
+        if arm in LIVED:
+            got[name, "first"] = (v[:, 0] - v[:, 1]).mean(2)
+    return got
 
 
 # --- numbers -------------------------------------------------------------------------------
@@ -222,7 +231,7 @@ def marks(w: Net, fields: list[Any], arm: str) -> dict[str, np.ndarray]:
 def experiment(tops: list[int], seeds: list[int], repeats: int, arms: tuple[str, ...],
                workers: int) -> dict[str, Any]:  # fmt: skip
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "repeats": repeats, "arms": list(arms),
-                           "marks": {}}  # fmt: skip
+                           "marks": {}, "lives": {}}  # fmt: skip
     here: dict[int, dict[int, Any]] = {t: {} for t in tops}
     with Pool(workers) as pool:
         jobs = [(t, s, repeats, arms) for t in tops for s in seeds]
@@ -236,6 +245,8 @@ def experiment(tops: list[int], seeds: list[int], repeats: int, arms: tuple[str,
                     raw["marks"][t, arm, k] = v
                 for k in ("start", "spread", "answer"):
                     raw["marks"][t, arm, k] = np.mean([f[arm][k] for f in fields], 0)
+                for k in ("links", "roles"):
+                    raw["lives"][t, arm, k] = np.array([f[arm][k] for f in fields])
             here[t] = dict.fromkeys(seeds)
             print(t, "done", flush=True)
     return raw
@@ -321,6 +332,23 @@ def save(path: Path, raw: dict[str, Any]) -> None:
     plain = {k: raw[k] for k in ("wirings", "seeds", "repeats", "arms")}
     flat = {"|".join(map(str, k)): np.asarray(v) for k, v in raw["marks"].items()}
     np.savez_compressed(path, plain=json.dumps(plain), **flat)
+    lives = {"|".join(map(str, k)): v for k, v in raw.get("lives", {}).items()}
+    np.savez_compressed(path.with_name("lives.npz"), **lives)
+
+
+def lives_differ(path: Path, raw: dict[str, Any]) -> float:
+    """How far the numbers counted again from single lives (kept in half precision) are from
+    those counted from the marks, at most."""
+    z, again = np.load(path.with_name("lives.npz")), raw | {"marks": dict(raw["marks"])}
+    for t in raw["wirings"]:
+        w = wiring(t)
+        for arm in raw["arms"]:
+            x, y = (z[f"{t}|{arm}|{k}"].astype(float) for k in ("links", "roles"))
+            fields = [{arm: differences(w, arm, a, b)} for a, b in zip(x, y, strict=True)]
+            for k, v in marks(w, fields, arm).items():
+                again["marks"][t, arm, k] = v
+    (_, a), (_, b) = numbers(raw), numbers(again)
+    return max(abs(a[k] - b[k]) for k in a if not k.endswith(("_low", "_high")))
 
 
 def load(path: Path) -> dict[str, Any]:
@@ -348,6 +376,7 @@ def main() -> None:
         old = json.loads((args.out / "result.json").read_text())["metrics"]
         bad = [k for k in m if not np.isclose(m[k], old[k], atol=1e-6, equal_nan=True)]
         print(f"{len(m)} numbers, {len(bad)} differ", bad[:5])
+        print("from single lives: off by at most", round(lives_differ(path, load(path)), 5))
         raise SystemExit(bool(bad))
     start = time.time()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -364,7 +393,7 @@ def main() -> None:
                    "seconds_after_first": AFTER_FIRST, "newborns": 2 * KINDS},
         "date": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d"),
         "seconds": round(time.time() - start), "metrics": m,
-        "per_wiring": values, "raw": [shown(path)],
+        "per_wiring": values, "raw": [shown(path), shown(path.with_name("lives.npz"))],
     }  # fmt: skip
     (args.out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
 
