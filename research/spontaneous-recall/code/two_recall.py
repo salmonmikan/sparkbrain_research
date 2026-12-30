@@ -121,23 +121,31 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate(rows), about
 
 
+def places_of(pool: Any, seeds: list[int], topology: int) -> dict[str, Any]:
+    """Assemblies and places, both from the field before learning; two.held_out says if it is
+    usable."""
+    raw = order.exp1.find_assemblies(pool, topology, PHYSICS)
+    todo = [(s, topology, raw["owner"], PHYSICS) for s in two.SCREEN]
+    at = two.choose(np.mean(pool.map(two.screen, todo, chunksize=1), 0), topology)
+    raw |= {"at": np.array(list(at.values()), int), "seeds": np.array(seeds)}
+    if at:
+        todo = [(s, None, topology, raw["owner"], PHYSICS, at) for s in seeds]
+        raw |= {
+            f"before_{k}": v for k, v in two.pack(pool.map(two.life, todo, 1), len(seeds)).items()
+        }
+    return raw
+
+
 def collect(seeds: list[int], topology: int, jobs: int, quiet: int) -> dict[str, Any]:
     """The places are chosen, and the wiring kept or dropped, before anything is taught."""
     with Pool(jobs) as pool:
-        raw = order.exp1.find_assemblies(pool, topology, PHYSICS)
-        owner = raw["owner"]
-        todo = [(s, topology, owner, PHYSICS) for s in two.SCREEN]
-        at = two.choose(np.mean(pool.map(two.screen, todo, chunksize=1), 0), topology)
-        raw |= {"at": np.array(list(at.values()), int), "seeds": np.array(seeds)}
+        raw = places_of(pool, seeds, topology)
         raw["quiet_ms"] = np.array(quiet)
-        if not at:
-            return raw
-        got = pool.map(two.life, [(s, None, topology, owner, PHYSICS, at) for s in seeds], 1)
-        raw |= {f"before_{k}": v for k, v in two.pack(got, len(seeds)).items()}
+        owner = raw["owner"]
         found = two.held_out(raw)
         if found["usable"]:
             who = [found["place_assembly"][p] for p in two.NAMES]
-            todo = [(s, a, topology, owner, who, at, quiet) for a in ARMS for s in seeds]
+            todo = [(s, a, topology, owner, who, found["at"], quiet) for a in ARMS for s in seeds]
             lives = pool.map(life, todo, chunksize=1)
             n = len(seeds)
             # arm, life, mode, place, ms
