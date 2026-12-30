@@ -1,0 +1,32 @@
+{
+ "wirings": 24,
+ "again_same_order": 0.5157,
+ "again_same_middle": 0.4232,
+ "again_same_end": 0.2893,
+ "again_other": 0.2845,
+ "again_same_life": 0.2324,
+ "same_order_over_other": [
+  0.2312,
+  0.1506,
+  0.3093
+ ],
+ "same_middle_over_other": [
+  0.1387,
+  0.0525,
+  0.2198
+ ],
+ "same_end_over_other": [
+  0.0047,
+  -0.0444,
+  0.0678
+ ],
+ "same_life_over_other": [
+  -0.0522,
+  -0.0986,
+  0.0034
+ ],
+ "always": 0.0729,
+ "never": 0.4271,
+ "by_chance_always": 0.0122,
+ "by_chance_never": 0.2936
+}
