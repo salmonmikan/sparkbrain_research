@@ -215,17 +215,38 @@ def judge7(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def eighth(s: dict[str, Any]) -> dict[str, bool]:
+    """Experiment 8: the longer ago, the longer it stays."""
+    gain = s["gain"]
+    return {
+        "G1": gain["faded_grow"][1] > 0.07,
+        "G2": gain["faded-today_grow"][1] > 0,
+        "G3": gain["faded-flat_grow"][1] > 0,
+        "G4": all(s[k]["faded-today"][1] > -0.10 for k in ("stay", "new"))
+        and s["alive"]["faded/today"][2] < 1.5
+        and max(v for k, v in s["max_hz"].items() if k.startswith("faded")) < 50,
+    }
+
+
+def judge8(read: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
+    blocks = {b: eighth(read(b)) for b in "ab"}
+    return {
+        "both_blocks": {g: blocks["a"][g] and blocks["b"][g] for g in blocks["a"]},
+        "blocks": blocks,
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--results", type=Path, default=HERE / "results")
     p.add_argument("--out", type=Path)
-    p.add_argument("--exp", type=int, choices=(1, 2, 3, 4, 5, 6, 7), default=1)
+    p.add_argument("--exp", type=int, choices=range(1, 9), default=1)
     a = p.parse_args()
 
     def read(name: str) -> dict[str, Any]:
         return json.loads((a.results / f"exp{a.exp}_{name}" / "summary.json").read_text())
 
-    judges = (judge1, judge2, judge3, judge4, judge5, judge6, judge7)
+    judges = (judge1, judge2, judge3, judge4, judge5, judge6, judge7, judge8)
     out = judges[a.exp - 1](read)
     text = json.dumps(out, indent=1)
     print(text)
