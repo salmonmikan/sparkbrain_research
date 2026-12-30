@@ -156,17 +156,17 @@ def collect(
 # ---------------------------------------------------------------- reading the result
 
 
-def runs(first: np.ndarray, second: np.ndarray, third: np.ndarray) -> int:
-    """How often second comes on 1-80 ms after first and third 1-80 ms after that. A run is
-    counted once: the next one may only start after this one has ended."""
+def runs(first: np.ndarray, second: np.ndarray, third: np.ndarray, step: int = STEP_MS) -> int:
+    """How often second comes on 1-80 ms (``step``) after first and third 1-80 ms after that. A
+    run is counted once: the next one may only start after this one has ended."""
     count, free = 0, -1
-    lo, hi = (np.searchsorted(second, first + x, "right") for x in (0, STEP_MS))
+    lo, hi = (np.searchsorted(second, first + x, "right") for x in (0, step))
     for x, i, j in zip(first, lo, hi, strict=True):
         if x < free or i == j:
             continue
         for y in second[i:j]:
             k = np.searchsorted(third, y, "right")
-            if k < len(third) and third[k] <= y + STEP_MS:
+            if k < len(third) and third[k] <= y + step:
                 count, free = count + 1, third[k] + 1
                 break
     return count

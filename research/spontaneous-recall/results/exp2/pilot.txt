@@ -1,0 +1,125 @@
+試し（使用済みの配線、seed 5200-5207、held と alive、読む時間 60 秒、数える幅 40 ms）。本番の計算には使わない。
+
+全部の場を動かした 2 配線（320, 321）。列は配線と平均:
+[320, 321]
+assemblies                     32.00   38.00   mean 35.000
+clear                           0.46    0.21   mean 0.334
+up_taught_held                  0.38    0.16   mean 0.266
+clean_taught_held               0.28    0.12   mean 0.203
+mixed_up_taught_held            0.19    0.03   mean 0.109
+any_taught_held                 0.56    0.31   mean 0.438
+both_taught_held                0.19    0.00   mean 0.094
+both_clean_taught_held          0.19    0.00   mean 0.094
+if_apart_taught_held            0.12    0.00   mean 0.062
+own_taught_held                29.50    9.72   mean 19.609
+mixed_taught_held               9.88    2.03   mean 5.953
+up_shuffled_held                0.12    0.03   mean 0.078
+clean_shuffled_held             0.12    0.03   mean 0.078
+mixed_up_shuffled_held          0.06    0.00   mean 0.031
+any_shuffled_held               0.25    0.06   mean 0.156
+both_shuffled_held              0.00    0.00   mean 0.000
+both_clean_shuffled_held        0.00    0.00   mean 0.000
+if_apart_shuffled_held          0.00    0.00   mean 0.000
+own_shuffled_held               6.19    0.53   mean 3.359
+mixed_shuffled_held             1.19    0.44   mean 0.812
+up_none_held                    0.00    0.00   mean 0.000
+clean_none_held                 0.00    0.00   mean 0.000
+mixed_up_none_held              0.00    0.00   mean 0.000
+any_none_held                   0.00    0.00   mean 0.000
+both_none_held                  0.00    0.00   mean 0.000
+both_clean_none_held            0.00    0.00   mean 0.000
+if_apart_none_held              0.00    0.00   mean 0.000
+own_none_held                   0.12    0.12   mean 0.125
+mixed_none_held                 0.12    0.12   mean 0.125
+up_chance_held                  0.03    0.00   mean 0.016
+clean_chance_held               0.00    0.00   mean 0.000
+mixed_up_chance_held            0.03    0.00   mean 0.016
+any_chance_held                 0.06    0.00   mean 0.031
+both_chance_held                0.00    0.00   mean 0.000
+both_clean_chance_held          0.00    0.00   mean 0.000
+if_apart_chance_held            0.00    0.00   mean 0.000
+own_chance_held                 1.28    0.38   mean 0.827
+mixed_chance_held               1.33    0.42   mean 0.873
+alone_held                      0.50    0.06   mean 0.281
+together_held                   0.50    0.19   mean 0.344
+up_taught_alive                 0.31    0.16   mean 0.234
+clean_taught_alive              0.22    0.12   mean 0.172
+mixed_up_taught_alive           0.22    0.03   mean 0.125
+any_taught_alive                0.44    0.31   mean 0.375
+both_taught_alive               0.19    0.00   mean 0.094
+both_clean_taught_alive         0.19    0.00   mean 0.094
+if_apart_taught_alive           0.09    0.00   mean 0.047
+own_taught_alive               34.56   10.06   mean 22.312
+mixed_taught_alive              9.56    2.03   mean 5.797
+up_shuffled_alive               0.12    0.00   mean 0.062
+clean_shuffled_alive            0.12    0.00   mean 0.062
+mixed_up_shuffled_alive         0.03    0.00   mean 0.016
+any_shuffled_alive              0.25    0.00   mean 0.125
+both_shuffled_alive             0.00    0.00   mean 0.000
+both_clean_shuffled_alive       0.00    0.00   mean 0.000
+if_apart_shuffled_alive         0.00    0.00   mean 0.000
+own_shuffled_alive              8.03    0.31   mean 4.172
+mixed_shuffled_alive            1.12    0.47   mean 0.797
+up_none_alive                   0.00    0.00   mean 0.000
+clean_none_alive                0.00    0.00   mean 0.000
+mixed_up_none_alive             0.00    0.00   mean 0.000
+any_none_alive                  0.00    0.00   mean 0.000
+both_none_alive                 0.00    0.00   mean 0.000
+both_clean_none_alive           0.00    0.00   mean 0.000
+if_apart_none_alive             0.00    0.00   mean 0.000
+own_none_alive                  0.00    0.00   mean 0.000
+mixed_none_alive                0.00    0.00   mean 0.000
+up_chance_alive                 0.09    0.00   mean 0.047
+clean_chance_alive              0.00    0.00   mean 0.000
+mixed_up_chance_alive           0.06    0.00   mean 0.031
+any_chance_alive                0.12    0.00   mean 0.062
+both_chance_alive               0.06    0.00   mean 0.031
+both_clean_chance_alive         0.00    0.00   mean 0.000
+if_apart_chance_alive           0.02    0.00   mean 0.008
+own_chance_alive                1.84    0.42   mean 1.131
+mixed_chance_alive              1.58    0.36   mean 0.968
+alone_alive                     0.50    0.06   mean 0.281
+together_alive                  0.44    0.19   mean 0.312
+up_taught_path                  0.28    0.09   mean 0.188
+clean_taught_path               0.28    0.09   mean 0.188
+mixed_up_taught_path            0.09    0.00   mean 0.047
+any_taught_path                 0.44    0.19   mean 0.312
+both_taught_path                0.12    0.00   mean 0.062
+both_clean_taught_path          0.12    0.00   mean 0.062
+if_apart_taught_path            0.08    0.00   mean 0.039
+own_taught_path                24.75    5.69   mean 15.219
+mixed_taught_path               1.12    0.03   mean 0.578
+up_taught_lot                   0.12    0.00   mean 0.062
+clean_taught_lot                0.12    0.00   mean 0.062
+mixed_up_taught_lot             0.03    0.00   mean 0.016
+any_taught_lot                  0.19    0.00   mean 0.094
+both_taught_lot                 0.06    0.00   mean 0.031
+both_clean_taught_lot           0.06    0.00   mean 0.031
+if_apart_taught_lot             0.03    0.00   mean 0.016
+own_taught_lot                  4.03    0.03   mean 2.031
+mixed_taught_lot                0.81    0.06   mean 0.438
+hz_held                         5.49    5.57   mean 5.530
+links_held                   2689.50 2583.60   mean 2636.550
+hz_alive                        5.06    5.04   mean 5.048
+links_alive                  2689.50 2583.60   mean 2636.550
+hz_path                         5.01    4.92   mean 4.967
+links_path                    168.60  135.90   mean 152.250
+hz_lot                          5.01    4.92   mean 4.966
+links_lot                     168.60  135.90   mean 152.250
+runaway                         0.00    0.00   mean 0.000
+
+held だけ（X, Y, only_A, only_C）。323 は 6 か所を見分けられず使えない:
+322 c0.44 up 0.50 clean 0.38 mixed_up 0.38 any 0.88 both 0.12 both_clean 0.00 own 44.66 mixed 20.16 alone 0.44 together 0.44
+323 20 unclear 0.12
+324 c0.54 up 0.44 clean 0.34 mixed_up 0.12 any 0.75 both 0.12 both_clean 0.06 own 33.56 mixed 8.34 alone 0.44 together 0.50
+325 c0.51 up 0.22 clean 0.16 mixed_up 0.12 any 0.44 both 0.00 both_clean 0.00 own 8.94 mixed 2.50 alone 0.31 together 0.25
+
+教える回数 20 と 60、始まりを A にした場だけ（far は 1 段の距離の上限）:
+320 20 20 c0.50 | up 0.50 clean 0.38 both 0.25 bothclean 0.25 own 50 mixed 10 | aloneA 0.75 withA 0.75
+320 20 60 c0.50 | up 0.44 clean 0.38 both 0.00 bothclean 0.00 own 33 mixed 9 | aloneA 0.62 withA 0.75
+320 12 no set
+320 8 no set
+321 20 20 c0.25 | up 0.19 clean 0.19 both 0.00 bothclean 0.00 own 14 mixed 0 | aloneA 0.12 withA 0.38
+321 20 60 c0.25 | up 0.12 clean 0.06 both 0.00 bothclean 0.00 own 10 mixed 5 | aloneA 0.38 withA 0.25
+321 12 no set
+321 8 no set

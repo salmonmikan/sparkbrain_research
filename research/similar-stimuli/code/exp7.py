@@ -63,7 +63,7 @@ def turns(part: str, seed: int) -> list[tuple[int | None, int | None]]:
     return [(i if i < FIRST else other(i), None) for i in add]
 
 
-def job(args: tuple[Any, ...]) -> dict[str, Any]:
+def job(args: tuple[Any, ...], build: Any = None) -> dict[str, Any]:
     seed, arm, topology, part = args
     rng = np.random.default_rng([seed, 51])
     cues, rests, foils = world(rng)
@@ -73,7 +73,7 @@ def job(args: tuple[Any, ...]) -> dict[str, Any]:
     given = [[alter(str(r.choice(VARIED)), c, r) for _ in range(SLOTS)]
              for r, c in zip(own, cues, strict=True)]  # fmt: skip
     order = turns(part, seed)
-    life = exp6.build(seed, arm, ALONE_MS + SLOTS * (GAP_MS + 40) + 1000, topology)
+    life = (build or exp6.build)(seed, arm, ALONE_MS + SLOTS * (GAP_MS + 40) + 1000, topology)
     life.run(ALONE_MS)
     here = sorted({i for pair in order for i in pair if i is not None})
     # in few: when the first four have come as often as they will have by the end of the others
