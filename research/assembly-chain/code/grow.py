@@ -78,6 +78,7 @@ void sim_growth(Sim *s, int k, const int *src, const int *dst, const double *del
                 double need, int most, double newborn, unsigned long long lot) {
     int m = s->m, all = m + k, n = s->n, was = s->in_ptr[n];
     s->src = realloc(s->src, 4 * all); s->dst = realloc(s->dst, 4 * all);
+    s->back = realloc(s->back, 4 * all); memset(s->back + m, -1, 4 * (size_t)k);
     memcpy(s->src + m, src, 4 * k); memcpy(s->dst + m, dst, 4 * k);
     double **part[] = {&s->w, &s->w0, &s->delay, &s->grow, &s->fadex, &s->grown, &s->faded,
                        &s->given, &s->use, &s->cofire};

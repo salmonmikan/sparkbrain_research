@@ -1,0 +1,102 @@
+# 試し: 前に使った配線、別々の途中、seed 5200〜5207、X と Y。本番には使わない
+# a = 全部のつながりが対象、n = 新しいつながりだけ、数字 = 1 回で失う割合（%）、l = くじ
+447 separate grow 0.417 0.161 0.144 lead +0.256 new 2532 w 683 old 1348 taken 0 rate 7.89
+447 separate a02 0.398 0.130 0.136 lead +0.269 new 2304 w 576 old 1370 taken 215 rate 7.33
+447 separate a05 0.470 0.222 0.177 lead +0.248 new 2142 w 570 old 1252 taken 489 rate 6.80
+447 separate a10 0.359 0.128 0.136 lead +0.231 new 1953 w 450 old 1282 taken 745 rate 5.80
+447 separate n05 0.438 0.119 0.139 lead +0.319 new 2574 w 669 old 1391 taken 72 rate 7.94
+447 separate n10 0.320 0.141 0.127 lead +0.180 new 2628 w 637 old 1439 taken 141 rate 8.20
+447 separate n20 0.298 0.147 0.141 lead +0.152 new 2589 w 614 old 1428 taken 247 rate 7.85
+447 separate n40 0.220 0.092 0.114 lead +0.128 new 2552 w 549 old 1487 taken 370 rate 8.21
+447 separate n10l 0.381 0.077 0.117 lead +0.305 new 2596 w 647 old 1421 taken 123 rate 8.23
+447 separate a05l 0.447 0.119 0.131 lead +0.328 new 2339 w 612 old 1325 taken 543 rate 7.73
+135s
+450 separate grow 0.383 0.345 0.055 lead +0.038 new 2780 w 820 old 1206 taken 0 rate 6.51
+450 separate a02 0.275 0.258 0.052 lead +0.017 new 2344 w 696 old 1132 taken 265 rate 5.25
+450 separate a05 0.233 0.284 0.059 lead -0.052 new 2138 w 608 old 1121 taken 530 rate 5.43
+450 separate a10 0.238 0.239 0.042 lead -0.002 new 1641 w 435 old 1072 taken 756 rate 4.46
+450 separate n05 0.305 0.378 0.069 lead -0.073 new 2725 w 773 old 1225 taken 110 rate 6.71
+450 separate n10 0.397 0.381 0.061 lead +0.016 new 2714 w 762 old 1215 taken 207 rate 6.63
+450 separate n20 0.387 0.398 0.055 lead -0.011 new 2719 w 732 old 1243 taken 378 rate 6.19
+450 separate n40 0.286 0.441 0.047 lead -0.155 new 2777 w 736 old 1254 taken 584 rate 6.04
+450 separate n10l 0.306 0.414 0.091 lead -0.108 new 2701 w 769 old 1215 taken 195 rate 6.72
+450 separate a05l 0.256 0.303 0.061 lead -0.047 new 2471 w 715 old 1145 taken 677 rate 6.36
+134s
+454 separate grow 0.411 0.428 0.091 lead -0.017 new 2704 w 818 old 1298 taken 0 rate 7.12
+454 separate a02 0.511 0.331 0.075 lead +0.180 new 2201 w 682 old 1204 taken 245 rate 5.65
+454 separate a05 0.559 0.381 0.097 lead +0.178 new 1928 w 605 old 1095 taken 509 rate 4.89
+454 separate a10 0.281 0.311 0.086 lead -0.030 new 1722 w 456 old 1216 taken 752 rate 5.90
+454 separate n05 0.364 0.500 0.081 lead -0.136 new 2693 w 805 old 1320 taken 83 rate 6.94
+454 separate n10 0.414 0.428 0.084 lead -0.014 new 2670 w 793 old 1322 taken 145 rate 6.69
+454 separate n20 0.358 0.528 0.092 lead -0.170 new 2599 w 729 old 1362 taken 261 rate 6.64
+454 separate n40 0.395 0.320 0.081 lead +0.075 new 2647 w 713 old 1373 taken 428 rate 6.94
+454 separate n10l 0.445 0.431 0.091 lead +0.014 new 2700 w 792 old 1321 taken 173 rate 7.24
+454 separate a05l 0.464 0.455 0.088 lead +0.009 new 2298 w 707 old 1188 taken 639 rate 5.92
+138s
+457 separate grow 0.478 0.416 0.128 lead +0.062 new 2766 w 863 old 1183 taken 0 rate 6.75
+457 separate a02 0.517 0.402 0.127 lead +0.116 new 2452 w 763 old 1124 taken 250 rate 6.73
+457 separate a05 0.467 0.409 0.158 lead +0.058 new 2282 w 724 old 1053 taken 562 rate 5.60
+457 separate a10 0.494 0.413 0.248 lead +0.081 new 1829 w 552 old 1029 taken 779 rate 5.51
+457 separate n05 0.478 0.320 0.130 lead +0.158 new 2736 w 842 old 1189 taken 60 rate 6.31
+457 separate n10 0.503 0.388 0.137 lead +0.116 new 2705 w 820 old 1200 taken 125 rate 6.94
+457 separate n20 0.458 0.395 0.103 lead +0.063 new 2706 w 812 old 1193 taken 223 rate 6.06
+457 separate n40 0.458 0.383 0.122 lead +0.075 new 2757 w 793 old 1228 taken 366 rate 6.15
+457 separate n10l 0.481 0.411 0.127 lead +0.070 new 2741 w 840 old 1203 taken 122 rate 6.66
+457 separate a05l 0.470 0.463 0.152 lead +0.008 new 2427 w 751 old 1132 taken 608 rate 6.15
+123s
+465 separate grow 0.422 0.381 0.175 lead +0.041 new 2756 w 868 old 1216 taken 0 rate 7.14
+465 separate a02 0.270 0.202 0.137 lead +0.069 new 2401 w 650 old 1334 taken 242 rate 7.88
+465 separate a05 0.373 0.325 0.195 lead +0.048 new 2374 w 729 old 1178 taken 555 rate 7.44
+465 separate a10 0.316 0.136 0.155 lead +0.180 new 1977 w 555 old 1166 taken 809 rate 6.40
+465 separate n05 0.459 0.297 0.162 lead +0.163 new 2749 w 843 old 1236 taken 69 rate 7.36
+465 separate n10 0.388 0.331 0.145 lead +0.056 new 2620 w 770 old 1280 taken 131 rate 7.06
+465 separate n20 0.397 0.305 0.170 lead +0.092 new 2800 w 787 old 1289 taken 258 rate 7.44
+465 separate n40 0.353 0.345 0.173 lead +0.008 new 2743 w 735 old 1306 taken 363 rate 8.07
+465 separate n10l 0.436 0.362 0.194 lead +0.073 new 2745 w 813 old 1285 taken 120 rate 7.16
+465 separate a05l 0.333 0.300 0.144 lead +0.033 new 2488 w 765 old 1200 taken 621 rate 6.81
+156s
+469 separate grow 0.213 0.144 0.036 lead +0.069 new 2225 w 653 old 1470 taken 0 rate 5.78
+469 separate a02 0.183 0.080 0.028 lead +0.103 new 1953 w 534 old 1515 taken 184 rate 5.77
+469 separate a05 0.228 0.038 0.038 lead +0.191 new 1779 w 459 old 1405 taken 348 rate 5.17
+469 separate a10 0.030 0.038 0.034 lead -0.008 new 1681 w 397 old 1483 taken 623 rate 5.21
+469 separate n05 0.223 0.086 0.042 lead +0.137 new 2269 w 650 old 1515 taken 36 rate 5.84
+469 separate n10 0.247 0.087 0.044 lead +0.159 new 2200 w 628 old 1504 taken 66 rate 6.26
+469 separate n20 0.216 0.141 0.044 lead +0.075 new 2294 w 644 old 1522 taken 114 rate 6.46
+469 separate n40 0.219 0.138 0.041 lead +0.081 new 2290 w 629 old 1505 taken 220 rate 6.09
+469 separate n10l 0.253 0.117 0.039 lead +0.136 new 2245 w 627 old 1515 taken 68 rate 6.39
+469 separate a05l 0.213 0.075 0.045 lead +0.138 new 1933 w 566 old 1393 taken 476 rate 5.17
+178s
+479 separate grow 0.533 0.359 0.145 lead +0.173 new 2887 w 971 old 1164 taken 0 rate 7.55
+479 separate a02 0.411 0.269 0.116 lead +0.142 new 2516 w 818 old 1095 taken 305 rate 6.87
+479 separate a05 0.417 0.200 0.109 lead +0.217 new 2278 w 755 old 1052 taken 625 rate 6.63
+479 separate a10 0.578 0.091 0.116 lead +0.488 new 1875 w 614 old 953 taken 943 rate 5.42
+479 separate n05 0.513 0.384 0.103 lead +0.128 new 2873 w 943 old 1189 taken 91 rate 7.80
+479 separate n10 0.511 0.341 0.119 lead +0.170 new 2910 w 937 old 1203 taken 170 rate 7.99
+479 separate n20 0.433 0.322 0.105 lead +0.111 new 2878 w 919 old 1210 taken 312 rate 7.50
+479 separate n40 0.487 0.323 0.108 lead +0.164 new 2894 w 921 old 1201 taken 481 rate 7.66
+479 separate n10l 0.436 0.392 0.117 lead +0.044 new 2898 w 927 old 1206 taken 170 rate 7.82
+479 separate a05l 0.566 0.273 0.097 lead +0.292 new 2691 w 905 old 1093 taken 752 rate 6.71
+132s
+480 separate grow 0.491 0.286 0.120 lead +0.205 new 2808 w 851 old 1203 taken 0 rate 7.14
+480 separate a02 0.363 0.173 0.105 lead +0.189 new 2400 w 682 old 1202 taken 253 rate 6.56
+480 separate a05 0.542 0.263 0.145 lead +0.280 new 2312 w 736 old 1074 taken 548 rate 6.13
+480 separate a10 0.456 0.256 0.152 lead +0.200 new 2098 w 673 old 1037 taken 932 rate 5.80
+480 separate n05 0.439 0.197 0.122 lead +0.242 new 2773 w 809 old 1231 taken 88 rate 7.28
+480 separate n10 0.484 0.308 0.108 lead +0.177 new 2762 w 803 old 1231 taken 145 rate 7.25
+480 separate n20 0.461 0.241 0.108 lead +0.220 new 2765 w 786 old 1230 taken 245 rate 6.96
+480 separate n40 0.489 0.223 0.109 lead +0.266 new 2826 w 773 old 1239 taken 380 rate 7.28
+480 separate n10l 0.591 0.261 0.142 lead +0.330 new 2761 w 841 old 1186 taken 141 rate 7.16
+480 separate a05l 0.450 0.267 0.106 lead +0.183 new 2587 w 777 old 1164 taken 618 rate 6.32
+120s
+
+separate grow  n  8 own 0.418 other 0.315 rest 0.112 lead +0.103 dlead +0.000±0.000 >0 0 new 2683 w 816 old 1261 rate 7.0 hi 57
+separate a02   n  8 own 0.366 other 0.230 rest 0.097 lead +0.136 dlead +0.032±0.026 >0 5 new 2322 w 675 old 1247 rate 6.5 hi 50
+separate a05   n  8 own 0.411 other 0.265 rest 0.122 lead +0.146 dlead +0.043±0.031 >0 5 new 2154 w 648 old 1154 rate 6.0 hi 45
+separate a10   n  8 own 0.344 other 0.201 rest 0.121 lead +0.143 dlead +0.039±0.045 >0 3 new 1848 w 517 old 1155 rate 5.6 hi 39
+separate n05   n  8 own 0.402 other 0.285 rest 0.106 lead +0.117 dlead +0.014±0.033 >0 5 new 2675 w 792 old 1287 rate 7.0 hi 57
+separate n10   n  8 own 0.408 other 0.301 rest 0.103 lead +0.107 dlead +0.004±0.018 >0 4 new 2652 w 769 old 1299 rate 7.1 hi 56
+separate n20   n  8 own 0.376 other 0.310 rest 0.102 lead +0.066 dlead -0.037±0.024 >0 4 new 2669 w 753 old 1310 rate 6.9 hi 56
+separate n40   n  8 own 0.363 other 0.283 rest 0.099 lead +0.080 dlead -0.023±0.033 >0 4 new 2686 w 731 old 1324 rate 7.1 hi 56
+separate n10l  n  8 own 0.416 other 0.308 rest 0.115 lead +0.108 dlead +0.005±0.033 >0 6 new 2674 w 782 old 1294 rate 7.2 hi 57
+separate a05l  n  8 own 0.400 other 0.282 rest 0.103 lead +0.118 dlead +0.015±0.025 >0 4 new 2405 w 725 old 1205 rate 6.4 hi 53
+
