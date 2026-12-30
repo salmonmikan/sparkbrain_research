@@ -110,13 +110,14 @@ def kept_lives(arms: Any) -> list[tuple[str, str]]:
     return [(a, "later") for a in arms] + [("young", "end")] * ("young" in arms)
 
 
-def one_field(job: tuple[int, int, int, tuple[str, ...]]) -> Any:
-    """One field, waited in every way of ``arms``, each ``repeats`` times through both worlds.
+def one_field(job: tuple[int, int, int, tuple[str, ...]], wait: Any = waited) -> Any:
+    """One field, waited (by ``wait``) in every way of ``arms``, each ``repeats`` times through
+    both worlds.
     Kept: what L and R leave different, per repeat, in links and roles."""
     topology, seed, repeats, arms = job
     w, got = net(topology), {}
     own = owner(w)
-    for arm, (state, use) in waited(w, seed, arms).items():
+    for arm, (state, use) in wait(w, seed, arms).items():
         a = answers(w, state, (), False, LAB_SEEDS)
         start = [(a["left"] + a["right"]) / 2, float(state.w[w.in_idx].sum()),
                  float(use[w.in_idx].mean())]  # fmt: skip
@@ -268,13 +269,13 @@ def lines(m: dict[str, float]) -> dict[str, bool]:
 
 
 def experiment(tops: list[int], seeds: list[int], repeats: int, arms: tuple[str, ...],
-               workers: int) -> dict[str, Any]:  # fmt: skip
+               workers: int, field: Any = one_field) -> dict[str, Any]:  # fmt: skip
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "repeats": repeats, "arms": list(arms),
                            "gram": {}, "spread": {}, "start": {}, "lives": {}}  # fmt: skip
     here: dict[int, dict[int, Any]] = {t: {} for t in tops}
     with Pool(workers) as pool:
         jobs = [(t, s, repeats, arms) for t in tops for s in seeds]
-        for t, s, got in pool.imap_unordered(one_field, jobs):
+        for t, s, got in pool.imap_unordered(field, jobs):
             here[t][s] = got
             if len(here[t]) < len(seeds):
                 continue
