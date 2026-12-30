@@ -838,3 +838,80 @@ value = -0.0484
 tolerance = 0.035
 command = "python research/spark-differentiation/code/exp8.py --out {out}"
 result = "research/spark-differentiation/results/exp8/result.json"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2026-12-30
+statement = "抑え合わず年下のつながりを守った場では、年上 8 つを黙らせると、最初に経験した側の答えが約 12% 減る（10 分後）"
+metric = "lost_first_elder_kept"
+value = 0.124
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ場では、年下 8 つを黙らせると、あとに経験した側の答えが約 7% 減る（10 分後）"
+metric = "lost_second_young_kept"
+value = 0.0747
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ場では、最初に経験した側の答えは、年下より年上を黙らせたときのほうが大きく減る（差 約 0.11、10 分後）"
+metric = "elder_minus_young_first_kept"
+value = 0.1101
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2026-12-30
+statement = "同じ場では、あとに経験した側の答えは、年上より年下を黙らせたときのほうが大きく減る（差 約 0.045、10 分後）。C077〜C079 と合わせて、年上と年下の受け持ちが分かれている"
+metric = "young_minus_elder_second_kept"
+value = 0.0447
+tolerance = 0.04
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2026-12-30
+statement = "組どうしを抑え合わせた場でも、最初に経験した側の答えは、年下より年上を黙らせたときのほうが大きく減る（差 約 0.15、10 分後）"
+metric = "elder_minus_young_first_rival"
+value = 0.1461
+tolerance = 0.05
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2026-12-30
+statement = "組どうしを抑え合わせた場でも、あとに経験した側の答えは、年上より年下を黙らせたときのほうが大きく減る（差 約 0.03、10 分後）"
+metric = "young_minus_elder_second_rival"
+value = 0.032
+tolerance = 0.03
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2026-12-30
+statement = "組どうしを抑え合わせると、受け持ちの入れ替わりはわずかに大きくなる（約 0.012、10 分後。ぎりぎりで、黙らせていない全員の答えで数えると言えない）"
+metric = "crossed_rival_minus_kept"
+value = 0.0117
+tolerance = 0.011
+command = "python research/spark-differentiation/code/exp9.py --out {out}"
+result = "research/spark-differentiation/results/exp9/result.json"
