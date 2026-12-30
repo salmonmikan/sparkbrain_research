@@ -2,8 +2,8 @@
 # 追試は replications.toml に追記されます（このファイルは書き換えない）。
 # 計画と判定の線は本番の前に固定した（notes/exp1_plan_20261230.md）。
 # 本番は配線 9001–9061 の 61 通り（使えたのは 32）、seed 1800–1803、おさえる力 2。
-# 保存した配線ごとの summary.json をまとめるだけで、場は動かし直さない。
-# 場から動かし直すときは keep.py --topology（配線 1 つで約 2 分）。
+# コマンドは 61 通りの配線を場から動かし直して（4 コアで約 75 分）、そのあとまとめる。
+# --rerun を外すと、保存した配線ごとの summary.json をまとめるだけになる（追試には数えない）。
 
 [[claim]]
 id = "C001"
@@ -13,7 +13,7 @@ statement = "入力を止めて 20 分たっても、場が自分の発火から
 metric = "relay_replay_1200"
 value = 0.4918
 tolerance = 0.12
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -24,7 +24,7 @@ statement = "同じ 20 分を何も発火しない静かな場ですごすと、
 metric = "relay_silent_1200"
 value = 0.0334
 tolerance = 0.05
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -35,7 +35,7 @@ statement = "20 分後、自分の発火から学ぶ場は、静かな場より�
 metric = "kept"
 value = 0.4584
 tolerance = 0.12
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -46,7 +46,7 @@ statement = "発火の量が同じでも、まとまりどうしの順を崩し�
 metric = "order"
 value = 0.273
 tolerance = 0.09
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -57,7 +57,7 @@ statement = "端まで通る再生だけをばらばらにすると、同じ再�
 metric = "runs"
 value = 0.1375
 tolerance = 0.07
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -68,7 +68,7 @@ statement = "再生のある場では、20 分での変化は約 −2 ポイン�
 metric = "replay_minus_start"
 value = -0.0172
 tolerance = 0.05
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -79,7 +79,7 @@ statement = "教えた順の逆の順は、20 分の再生で強まらない（0
 metric = "back_minus_start"
 value = 0.0016
 tolerance = 0.02
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
 
 [[claim]]
@@ -90,5 +90,5 @@ statement = "ばらばらの順を教えた場では、20 分の再生で、ど�
 metric = "shuffled_minus_start"
 value = -0.0178
 tolerance = 0.05
-command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main"
+command = "python research/replay-consolidation/code/keep.py --out {out} --across research/replay-consolidation/results/exp1/main --rerun"
 result = "research/replay-consolidation/results/exp1/main/across/result.json"
