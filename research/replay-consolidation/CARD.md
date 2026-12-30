@@ -11,8 +11,9 @@ branches = [
     "claude-duet/replay-consolidation-exp3",
     "claude-duet/replay-consolidation-exp4",
     "claude-duet/replay-consolidation-exp5",
+    "claude-duet/replay-consolidation-exp6",
 ]
-prs = [315, 327, 337, 351]
+prs = [315, 327, 337, 351, 360]
 updated = 2026-12-31
 +++
 
@@ -29,7 +30,7 @@ updated = 2026-12-31
 7. **2 つの順を覚えた場をまた 20 分ひとりにしても、片方が勝ってもう片方を消すことはなかった。** はじめの順は 43% のまま。あとの順は教えた直後の 28% から約 20% に減って残る。数えない今までの決まりでは 13%（C021〜C025）。2 つの開きは広がる向きなので、もっと長いとどうなるかは分からない。
 8. 静かな場で消えることと、「先→後」が強まること、回数が多いほど忘れにくく、新しいつながりに場所をゆずりにくいことは、決まりの作りどおり。「思考」や脳の固定化が見つかったとは言っていない。
 
-くわしくは、実験1の[報告](notes/exp1_20261230.md)と[計画](notes/exp1_plan_20261230.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)。実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)。実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)。実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)。次は実験6（もっと長くひとりにすると、あとの順は沈み続けるか）。
+くわしくは、実験1の[報告](notes/exp1_20261230.md)と[計画](notes/exp1_plan_20261230.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)。実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)。実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)。実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)。いまは実験6の本番中（もっと長くひとりにすると、あとの順は沈み続けるか。[計画](notes/exp6_plan_20261231.md)）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
