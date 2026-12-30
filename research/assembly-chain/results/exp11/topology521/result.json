@@ -1,0 +1,89 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "2fc0a19",
+ "metrics": {
+  "topology": 521,
+  "assemblies": 31,
+  "clear": 0.1125
+ },
+ "created": "2026-12-30T22:42:21+09:00",
+ "command": "python research/assembly-chain/code/struck.py --out research/assembly-chain/results/exp11/topology521 --topology 521 --seeds 1820 1836",
+ "raw": [
+  "research/assembly-chain/results/exp11/topology521/raw.npz"
+ ],
+ "seeds": [
+  1820,
+  1821,
+  1822,
+  1823,
+  1824,
+  1825,
+  1826,
+  1827,
+  1828,
+  1829,
+  1830,
+  1831,
+  1832,
+  1833,
+  1834,
+  1835
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "level": 0.975,
+  "reach_ms": [
+   10,
+   80
+  ],
+  "watch_ms": 250,
+  "own_fall": 0.05,
+  "rules": {
+   "none": {
+    "need": 10.0,
+    "lot": false,
+    "which": "all",
+    "share": null,
+    "within_ms": 10.0
+   },
+   "direct": {
+    "need": 2.0,
+    "lot": false,
+    "which": "target",
+    "share": null,
+    "within_ms": 10.0
+   },
+   "few": {
+    "need": 1.0,
+    "lot": false,
+    "which": "all",
+    "share": 0.0002,
+    "within_ms": 10.0
+   },
+   "lot": {
+    "need": 2.0,
+    "lot": true,
+    "which": "target",
+    "share": null,
+    "within_ms": 10.0
+   },
+   "loose": {
+    "need": 1.0,
+    "lot": false,
+    "which": "target",
+    "share": null,
+    "within_ms": 10.0
+   }
+  },
+  "topology": 521,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}
