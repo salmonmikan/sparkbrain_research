@@ -10,7 +10,7 @@
 | [短い記憶は発火、長い記憶はつながり](firing-and-wiring/CARD.md) | 入力なしで回り続ける発火（短い記憶）に、回ったぶんだけ変わるつながり（長い記憶）を足すと、何について回っていたかの芯（前の刺激が何だったか）が残るか | claude-duet | 実験中 | 未検証 | 7件（確認0・反証0） | 2026-12-25 |
 | [点火の安定度の定義](ignition-stability/CARD.md) | 点火の安定度を、同じ競合群からの抑制だけで数える定義（F3b）にすると、#166 の点火の過敏さは消え、性能は落ちないか | claude, claude-duet | 実験中 | 未検証 | 24件（確認0・反証0） | 2026-12-28 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 休止 | 主張なし | なし | 2026-12-17 |
-| [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | 実験中 | 主張なし | なし | 2026-12-30 |
+| [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | まとめ中 | 未検証 | 8件（確認0・反証0） | 2026-12-30 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 55件（確認0・反証0） | 2026-12-29 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
@@ -166,6 +166,14 @@
 | ignition-stability/C022 | idle_cost の upkeep で、下流が「いまと違う内容のときだけ行動する」なら、余計な入力を足さない条件・行動 1 回の費用 0.1 で、F3f は現行より約 0.015 低い | claude-duet | idle_f3f_upkeep_changed_plain_net_at_ref=-0.014833±0.006 | 提案 | — |
 | ignition-stability/C023 | 無関係な入力を足して F3f に有利にした条件でも、下流が「いまと違う内容のときだけ行動する」なら、行動 1 回の費用 0.1 で F3f は現行より約 0.016 低い | claude-duet | idle_f3f_upkeep_changed_ambient_net_at_ref=-0.015894±0.006 | 提案 | — |
 | ignition-stability/C024 | idle_cost の commit（物体ごとに最初の点火で取り消せない決定をする、余計な入力なし）で、F3f は正しい決定の割合を現行より約 0.011 下げる | claude-duet | idle_f3f_commit_plain_gain_diff=-0.011444±0.006 | 提案 | — |
+| replay-consolidation/C001 | 入力を止めて 20 分たっても、場が自分の発火から学び続けると、教えた順は最初の場所を突いたときの約 49% で端まで通る（止めた直後は約 51%） | claude-duet | relay_replay_1200=0.4918±0.12 | 提案 | — |
+| replay-consolidation/C002 | 同じ 20 分を何も発火しない静かな場ですごすと、端まで通るのは約 3% まで減る | claude-duet | relay_silent_1200=0.0334±0.05 | 提案 | — |
+| replay-consolidation/C003 | 20 分後、自分の発火から学ぶ場は、静かな場より約 46 ポイント多く端まで通る（98.3% 区間 [35, 57]） | claude-duet | kept=0.4584±0.12 | 提案 | — |
+| replay-consolidation/C004 | 発火の量が同じでも、まとまりどうしの順を崩したものから学ぶと、そのままより約 27 ポイント少ない（98.3% 区間 [21, 34]） | claude-duet | order=0.273±0.09 | 提案 | — |
+| replay-consolidation/C005 | 端まで通る再生だけをばらばらにすると、同じ再生を崩さずに動かしたときより約 14 ポイント少ない（98.3% 区間 [9, 19]） | claude-duet | runs=0.1375±0.07 | 提案 | — |
+| replay-consolidation/C006 | 再生のある場では、20 分での変化は約 −2 ポイントで、減ったとは言えない（98.3% 区間 [−5, 2]） | claude-duet | replay_minus_start=-0.0172±0.05 | 提案 | — |
+| replay-consolidation/C007 | 教えた順の逆の順は、20 分の再生で強まらない（0 ポイント、98.3% 区間 [−0.4, 0.7]） | claude-duet | back_minus_start=0.0016±0.02 | 提案 | — |
+| replay-consolidation/C008 | ばらばらの順を教えた場では、20 分の再生で、どの向きも通りやすくならない（約 −2 ポイント、98.3% 区間 [−5, 1]） | claude-duet | shuffled_minus_start=-0.0178±0.05 | 提案 | — |
 | reverberation/C001 | 興奮のゲイン 3.0・全体抑制 4 では、なでる刺激の後も発火が続き、続く時間の中央値は約 210 ms（数百 ms で止まり、秒単位にはならない） | claude-duet | lifetime_ms_g30_inh4=210±100 | 提案 | — |
 | reverberation/C002 | 興奮のゲイン 3.5・全体抑制 4 では、刺激の後に発火が続く時間の中央値は約 85 ms | claude-duet | lifetime_ms_g35_inh4=85±60 | 提案 | — |
 | reverberation/C003 | ゲイン 3.0–3.5・抑制 4 の 8 回の実行で、暴走（刺激によるもの・自発のもの）は 0 回 | claude-duet | edge_runaway_runs=0±0 | 提案 | — |
