@@ -1,0 +1,98 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "ce34d24",
+ "metrics": {
+  "topology": 604,
+  "assemblies": 26,
+  "clear": 0.0531
+ },
+ "created": "2026-12-31T03:00:42+09:00",
+ "command": "python research/assembly-chain/code/felt.py --out research/assembly-chain/results/exp13/topology604 --topology 604 --seeds 1852 1868",
+ "raw": [
+  "research/assembly-chain/results/exp13/topology604/raw.npz"
+ ],
+ "seeds": [
+  1852,
+  1853,
+  1854,
+  1855,
+  1856,
+  1857,
+  1858,
+  1859,
+  1860,
+  1861,
+  1862,
+  1863,
+  1864,
+  1865,
+  1866,
+  1867
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "level": 0.9833333333333333,
+  "reach_ms": [
+   10,
+   80
+  ],
+  "watch_ms": 250,
+  "own_fall": 0.05,
+  "rules": {
+   "none": {
+    "need": 10.0,
+    "lot": false,
+    "which": "all",
+    "within_ms": 10.0,
+    "kept": true
+   },
+   "direct": {
+    "need": 1.0,
+    "lot": false,
+    "which": "target",
+    "within_ms": 10.0,
+    "kept": true
+   },
+   "one": {
+    "need": 1.0,
+    "lot": false,
+    "receptors": 48,
+    "signal": true,
+    "open_ms": 1.0,
+    "after_ms": 0.0,
+    "lines": 1,
+    "within_ms": 10.0
+   },
+   "two": {
+    "need": 1.0,
+    "lot": false,
+    "receptors": 48,
+    "signal": true,
+    "open_ms": 1.0,
+    "after_ms": 0.0,
+    "lines": 2,
+    "within_ms": 10.0
+   },
+   "alone": {
+    "need": 1.0,
+    "lot": false,
+    "receptors": 48,
+    "signal": false,
+    "open_ms": 1.0,
+    "after_ms": 0.0,
+    "lines": 2,
+    "within_ms": 10.0
+   }
+  },
+  "topology": 604,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}
