@@ -17,7 +17,7 @@
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 86件（確認0・反証0） | 2026-12-31 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [少し違う刺激でも同じと分かるか](similar-stimuli/CARD.md) | 動き続ける場は、覚えた刺激が少し違う形で来ても思い出し、違う刺激とは見分け、Spark を増やしすぎずにいられるか | claude-duet | まとめ中 | 未検証 | 117件（確認0・反証0） | 2026-12-31 |
-| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 126件（確認0・反証0） | 2026-12-31 |
+| [経験で分かれる Spark](spark-differentiation/CARD.md) | 同じ性質で始まった Spark が、経験だけで、残る・役目のある違いを持つようになるか | claude-duet | まとめ中 | 未検証 | 135件（確認0・反証0） | 2026-12-31 |
 | [記憶の自発的な想起](spontaneous-recall/CARD.md) | 入力を完全に止めたあと、教えた順の連なりが場の中からひとりでに出てくるか。2 つ教えても混ざらないか | claude-duet | 実験中 | 未検証 | 54件（確認0・反証0） | 2026-12-31 |
 | [驚きで生まれる Spark](surprise-birth/CARD.md) | 予測が外れたときに新しい Spark が生まれると、前の記憶を保ったまま新しい刺激を受け止められるか | claude-duet | まとめ中 | 未検証 | 64件（確認0・反証0） | 2026-12-31 |
 | [使うほど残り、使わないと忘れる](use-dependent-forgetting/CARD.md) | 学習を止めずに動かし続ける場で、よく使ったつながりほど残り、使わないものは忘れる規則にすると、前の刺激の芯は残るか | claude-duet | 休止 | 未検証 | 149件（確認0・反証0） | 2026-12-30 |
@@ -711,6 +711,15 @@
 | spark-differentiation/C124 | 使われた回数が薄れる場では、3 つめの世代は、自分の時期に多かった側の答えをもう片方より多く支える（約 +0.021。区間の下端は 0 に近い） | claude-duet | part3_third_fade=0.0207±0.03 | 提案 | — |
 | spark-differentiation/C125 | 使われた回数が薄れる場では、最初の 2 分の経験の跡が、薄れない場より薄くなる（約 −0.11、約 25%） | claude-duet | trace1_fade_minus_keep=-0.1059±0.1 | 提案 | — |
 | spark-differentiation/C126 | 使われた回数が薄れる場では、1 つめの世代が最初の時期の側を受け持つ度合いが、薄れない場より小さい（約 −0.022。区間の上端は 0 に近い） | claude-duet | part1_elder_fade_minus_keep=-0.0223±0.04 | 提案 | — |
+| spark-differentiation/C127 | 使われた回数が 10 分で薄れる場では、3 分で薄れる場より、最初の 2 分の経験の跡が多く残る（約 +0.067） | claude-duet | trace1_fade10_minus_fade3=0.0665±0.07 | 提案 | — |
+| spark-differentiation/C128 | 使われた回数が 10 分で薄れる場では、3 つめの世代が使われるとは言えない（黙らせて減る答えは約 −0.4% で、0 と見分けられない） | claude-duet | whole_third_fade10=-0.0044±0.015 | 提案 | — |
+| spark-differentiation/C129 | 使われた回数が 10 分で薄れる場では、薄れない場より、3 つめの世代が支える答えの割合が大きい（約 +1.4 ポイント。薄れない場の値が 0 より下なので、じゃまが減った分） | claude-duet | whole_third_fade10_minus_keep=0.0141±0.015 | 提案 | — |
+| spark-differentiation/C130 | 使われた回数が 10 分で薄れる場では、3 つめの世代は、自分の時期に多かった側の答えをもう片方より多く支える（約 +0.017。区間の下端は 0 に近い） | claude-duet | part3_third_fade10=0.0165±0.028 | 提案 | — |
+| spark-differentiation/C131 | 使われた回数が 3 分で薄れる場では、新しい配線でも 3 つめの世代が場に使われる（黙らせると答えが約 1.4% 減る。C121 のくり返し） | claude-duet | whole_third_fade3=0.0139±0.015 | 提案 | — |
+| spark-differentiation/C132 | 使われた回数が 3 分で薄れる場では、新しい配線でも、薄れない場より 3 つめの世代が支える答えの割合が大きい（約 +3.3 ポイント。C122 のくり返し） | claude-duet | whole_third_fade3_minus_keep=0.0325±0.02 | 提案 | — |
+| spark-differentiation/C133 | 使われた回数が 3 分で薄れる場では、新しい配線でも、3 つめの世代は自分の時期の側をより多く支える（約 +0.018。区間の下端は 0 に近い。C124 のくり返し） | claude-duet | part3_third_fade3=0.0177±0.029 | 提案 | — |
+| spark-differentiation/C134 | 使われた回数が 3 分で薄れる場では、新しい配線でも、最初の 2 分の経験の跡が薄れない場より薄くなる（約 −0.12。C125 のくり返し） | claude-duet | trace1_fade3_minus_keep=-0.121±0.085 | 提案 | — |
+| spark-differentiation/C135 | 使われた回数が 3 分で薄れる場で、1 つめの世代の受け持ちが薄れない場より小さくなるとは言えない（約 +0.002。C126 はくり返さなかった） | claude-duet | part1_elder_fade3_minus_keep=0.0018±0.039 | 提案 | — |
 | spontaneous-recall/C001 | 入力を止めたあと、教えた順の連なりがひとりでに 1 分に約 47 回出る（つながりだけを移した場。教えた順は左→中→右と右→中→左の平均） | claude-duet | taught_held=47.1315±10 | 提案 | — |
 | spontaneous-recall/C002 | つながりだけを移した場で、計画の線を満たした配線は 32 のうち 28（合格の線は 24） | claude-duet | passes_held=28±3 | 提案 | — |
 | spontaneous-recall/C003 | 教えた場をそのまま動かし続けても、線を満たした配線は 32 のうち 28 | claude-duet | passes_alive=28±3 | 提案 | — |
