@@ -468,3 +468,91 @@ value = 0.1424
 tolerance = 0.1
 command = "python research/spontaneous-recall/code/late.py --out {out} --across research/spontaneous-recall/results/exp5/main"
 result = "research/spontaneous-recall/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2026-12-31
+statement = "動きはじめにすぐ 2 つの順を教えると、入力を止めたあとに教えた順の約 25% がひとりでに出てくる（1 分に 6 回以上。98.75% 区間 [18, 32]）。実験5とは別の配線"
+metric = "up_early"
+value = 0.2535
+tolerance = 0.09
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教える前に入力なしで 60 秒動いていた場では、教えた順の約 9% しか出てこない（98.75% 区間 [4, 14]）"
+metric = "up_late"
+value = 0.0903
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教える前の 60 秒で、教えた順が出てくる割合は約 16 ポイント下がる（98.75% 区間 [9, 24]）"
+metric = "early_over_late"
+value = 0.1632
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その 60 秒の自分の発火を、入力のあるときと同じだけ「使った」と数えると、つながりは残るのに、数えない場より約 7 ポイント少なくなる（98.75% 区間 [−12, −1]）"
+metric = "used_over_late"
+value = -0.0660
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2026-12-31
+statement = "忘れにくさにだけ数え、場所のゆずりにくさには数えないと、数えない場より約 17 ポイント多く出てくる（98.75% 区間 [7, 27]）"
+metric = "yields_over_late"
+value = 0.1684
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2026-12-31
+statement = "忘れにくさにだけ数えた場は、両方に数えた場より約 23 ポイント多い（98.75% 区間 [15, 31]）。固まるのは、残ったつながりが場所をゆずらないから"
+metric = "yields_over_used"
+value = 0.2344
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2026-12-31
+statement = "忘れにくさにだけ数えた場は、60 秒動いたあとでも、すぐ教えた場とほぼ同じだけ出てくる（差 −0.5 ポイント、98.75% 区間 [−8, 7]）"
+metric = "early_over_yields"
+value = -0.0052
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2026-12-31
+statement = "自分の発火を「使った」と数えた場では、60 秒後にも、はじめからのつながりの重みが 99% 以上残っている。それでも順は入らない"
+metric = "left_used"
+value = 0.9963
+tolerance = 0.01
+command = "python research/spontaneous-recall/code/stay.py --out {out} --across research/spontaneous-recall/results/exp6/main"
+result = "research/spontaneous-recall/results/exp6/main/across/result.json"
