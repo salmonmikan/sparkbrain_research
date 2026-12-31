@@ -79,3 +79,12 @@ def test_silence_reads_as_chance() -> None:
     y = np.repeat([0, 1], 30)
     x = np.zeros((60, 112))
     assert pilot.readout(x[::2], y[::2], x[1::2], y[1::2]) == 0.5
+
+
+def test_raw_paths_follow_the_output_folder() -> None:
+    top = Path(pilot.__file__).resolve().parents[3]
+    inside = top / "research/outer-worlds/results/replications/run1/raw/seed_1.npz"
+    assert pilot.kept([str(inside)]) == [
+        "research/outer-worlds/results/replications/run1/raw/seed_1.npz"
+    ]
+    assert pilot.kept(["/tmp/elsewhere/raw/seed_1.npz"]) == ["/tmp/elsewhere/raw/seed_1.npz"]
