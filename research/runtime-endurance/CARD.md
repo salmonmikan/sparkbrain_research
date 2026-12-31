@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/runtime-endurance-plan"]
-prs = []
+prs = [382]
 updated = 2026-12-31
 +++
 
