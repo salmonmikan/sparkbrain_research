@@ -242,3 +242,225 @@ tolerance = 0.07
 command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp2/result.json"
 explore = true
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則は、6 ms 間隔のなで方の向きをほとんど見ていない。なでている間に「出どころが先、行き先があと」と数えた回数の右向き − 左向きは、R の世界と L の世界で変わらない"
+metric = "seen_lean__today__step6__R_minus_L"
+value = 0.0036
+tolerance = 0.02
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.today.step6.S_the_rule_sees_direction"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則でも、25 ms 間隔ではつながりに弱い差が残る（新しい 32 配線）。実験2 の 16 配線（C013）では線を満たさなかった量で、合わせて読むと「あっても弱い」"
+metric = "links_right_minus_left__today__step25__R_minus_L"
+value = 0.0598
+tolerance = 0.06
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.today.step25.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で 25 ms 間隔の世界に育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がるとは言えない"
+metric = "spread_right__today__step25__R_minus_L"
+value = 0.0595
+tolerance = 0.08
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.today.step25.K2_direction_shows_in_the_answer"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2027-01-01
+statement = "行き先が 30 ms 以上静かだったあとの最初の発火のときだけつながりを強める変種（first30）では、6 ms 間隔の世界の向きがつながりに残る"
+metric = "links_right_minus_left__first30__step6__R_minus_L"
+value = 0.5819
+tolerance = 0.17
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.first30.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 で育てた場を 1 か所だけ突くと、発火は経験した向きの先へ多く広がる（6 ms 間隔）"
+metric = "spread_right__first30__step6__R_minus_L"
+value = 0.2015
+tolerance = 0.1
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.first30.step6.K2_direction_shows_in_the_answer"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 では、25 ms 間隔の世界の向きもつながりに残る"
+metric = "links_right_minus_left__first30__step25__R_minus_L"
+value = 0.3061
+tolerance = 0.16
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.first30.step25.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 で育てた場は、25 ms 間隔でも、1 か所を突いたあとの発火が経験した向きの先へ多く広がる"
+metric = "spread_right__first30__step25__R_minus_L"
+value = 0.1153
+tolerance = 0.09
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.first30.step25.K2_direction_shows_in_the_answer"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 でつながりに残る向きは、同じ配線の今の規則より多い（6 ms 間隔。変種の R − L から今の規則の R − L を引いた量）"
+metric = "links_right_minus_left__first30__step6__R_minus_L__minus_today"
+value = 0.6152
+tolerance = 0.16
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.first30.step6.D_more_is_left_than_under_todays_rule"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2027-01-01
+statement = "逆の順番（行き先が先、出どころがあと）のつながりを弱める変種（anti）では、6 ms 間隔の世界の向きがつながりに残る"
+metric = "links_right_minus_left__anti__step6__R_minus_L"
+value = 0.7775
+tolerance = 0.2
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.anti.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2027-01-01
+statement = "anti で育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がるとは言えない（6 ms 間隔）"
+metric = "spread_right__anti__step6__R_minus_L"
+value = 0.0404
+tolerance = 0.1
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.anti.step6.K2_direction_shows_in_the_answer"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2027-01-01
+statement = "anti は、25 ms 間隔の世界の向きをつながりに残すとは言えない"
+metric = "links_right_minus_left__anti__step25__R_minus_L"
+value = 0.1626
+tolerance = 0.25
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.anti.step25.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2027-01-01
+statement = "規則の窓を 20 ms から 5 ms に縮めても（win5）、6 ms 間隔の世界の向きはつながりに残らない"
+metric = "links_right_minus_left__win5__step6__R_minus_L"
+value = -0.0093
+tolerance = 0.05
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.win5.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2027-01-01
+statement = "場の全体の抑えを 4 から 8 に強めると（inh8）、6 ms 間隔の世界の向きがつながりに小さく残る。first30 の 9 分の 1 の大きさ"
+metric = "links_right_minus_left__inh8__step6__R_minus_L"
+value = 0.0647
+tolerance = 0.045
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.inh8.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2027-01-01
+statement = "inh8 は、25 ms 間隔の世界の向きをつながりに残さない"
+metric = "links_right_minus_left__inh8__step25__R_minus_L"
+value = 0.0254
+tolerance = 0.045
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.inh8.step25.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 と anti を両方入れた変種（anti_first）でも、6 ms 間隔の世界の向きがつながりに残る"
+metric = "links_right_minus_left__anti_first__step6__R_minus_L"
+value = 0.7477
+tolerance = 0.23
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+plan = "research/outer-worlds/notes/exp3_plan_20270101.md"
+judged = "research/outer-worlds/results/exp3/judged.json"
+line = "lines.anti_first.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則では、960 回なでる一生の間に、つながり 1 本あたり生まれたときの強さの約 43 倍が足され、ほぼ同じだけ引かれる（6 ms 間隔、R の世界）。線を決めずに見た数字"
+metric = "turnover__today__step6__R"
+value = 43.108
+tolerance = 6.0
+command = "python research/outer-worlds/code/cause.py --out {out} --seeds 17200 17232"
+result = "research/outer-worlds/results/exp3/result.json"
+explore = true

@@ -4,8 +4,8 @@
 
 3つの軸は別々に読みます。どれか1つから他を推し量りません（読み方は [README.md](README.md)）。
 
-- **実験の結論**（主張 1295 件）: 基準達成 19・未達 16・保留 2・探索 7・未分類 1251
-- **記録と再計算**（主張 1295 件）: 記録あり 1293・未実行 2
+- **実験の結論**（主張 1311 件）: 基準達成 28・未達 22・保留 2・探索 8・未分類 1251
+- **記録と再計算**（主張 1311 件）: 記録あり 1309・未実行 2
 - **製品コードへの反映**: テーマごとの欄。カードに根拠つきで書いていなければ「不明」
 
 | テーマ | 問い | 担当 | 進み具合 | 実験の結論 | 記録と再計算 | 製品コードへの反映 | 主張 | 最終更新 |
@@ -21,7 +21,7 @@
 | [統合：1つの場で、覚え続けて覚え直す](integration/CARD.md) | 別々の場で確かめた仕組みは、1つの場で同時に働くか。まず、再生が記憶を保つことと、変わった規則を覚え直すことの2つから | claude-duet | 実験中 | 基準達成 6・未達 1・保留 1・未分類 34 | 記録あり 42 | 研究限定 | 42件 | 2027-01-01 |
 | [G0 / M1 / 保持の正式検証（2026年9〜10月）](legacy-g0-m1/CARD.md) | Assembly の M1 経路と G0 の適格性、可塑性の保持を、事前登録した一回限りの手順で確かめられるか | chatgpt, codex, chatgpt-dots | 終了 | — | — | 不明 | なし | 2027-01-01 |
 | [つながりを生やす席](link-seats/CARD.md) | 新しい順を教え続けても、場はつながりを生やして覚え続けられるか。席を返せばよいか | claude-duet | 実験中 | 未分類 20 | 記録あり 20 | 不明 | 20件 | 2027-01-01 |
-| [外の世界の違いから働きの分担が育つか](outer-worlds/CARD.md) | 同じ生まれの場を、違う外の世界で育てると、違う働きの分担が育つか。その前に、今の場の発火は方向とリズムをそもそも運んでいるか | claude-duet | 実験中 | 基準達成 2・未達 11・探索 4 | 記録あり 17 | 不明 | 17件 | 2027-01-01 |
+| [外の世界の違いから働きの分担が育つか](outer-worlds/CARD.md) | 同じ生まれの場を、違う外の世界で育てると、違う働きの分担が育つか。その前に、今の場の発火は方向とリズムをそもそも運んでいるか | claude-duet | 実験中 | 基準達成 11・未達 17・探索 5 | 記録あり 33 | 不明 | 33件 | 2027-01-01 |
 | [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | まとめ中 | 未分類 28 | 記録あり 28 | 不明 | 28件 | 2026-12-31 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未分類 6 | 記録あり 6 | 不明 | 6件 | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未分類 108 | 記録あり 108 | 不明 | 108件 | 2026-12-31 |
@@ -531,6 +531,22 @@
 | outer-worlds/C015 | 60 ms 間隔の世界で育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がることはない（広がりの R − L） | claude-duet | spread_right__step60__R_minus_L=-0.0157±0.12 | 未達 | 記録あり | — |  |
 | outer-worlds/C016 | なでていない場でも「広がり」はわずかに右へ寄る（25 ms の世界と同じ長さだけ動かした N の場）。物差しの確かめを満たさず、この間隔の K2 は読まない | claude-duet | spread_right__step25__N=0.0377±0.04 | 未達 | 記録あり | — |  |
 | outer-worlds/C017 | 25 ms 間隔のなで方への好みの傾きは、R の場が L の場よりわずかに右寄り。線を決めずに見た数字の 1 つで、60 ms では逆向き。跡があるとは言わない | claude-duet | order_lean__step25__R_minus_L=0.066±0.07 | 探索 | 記録あり | — |  |
+| outer-worlds/C018 | 今の規則は、6 ms 間隔のなで方の向きをほとんど見ていない。なでている間に「出どころが先、行き先があと」と数えた回数の右向き − 左向きは、R の世界と L の世界で変わらない | claude-duet | seen_lean__today__step6__R_minus_L=0.0036±0.02 | 未達 | 記録あり | — |  |
+| outer-worlds/C019 | 今の規則でも、25 ms 間隔ではつながりに弱い差が残る（新しい 32 配線）。実験2 の 16 配線（C013）では線を満たさなかった量で、合わせて読むと「あっても弱い」 | claude-duet | links_right_minus_left__today__step25__R_minus_L=0.0598±0.06 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C020 | 今の規則で 25 ms 間隔の世界に育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がるとは言えない | claude-duet | spread_right__today__step25__R_minus_L=0.0595±0.08 | 未達 | 記録あり | — |  |
+| outer-worlds/C021 | 行き先が 30 ms 以上静かだったあとの最初の発火のときだけつながりを強める変種（first30）では、6 ms 間隔の世界の向きがつながりに残る | claude-duet | links_right_minus_left__first30__step6__R_minus_L=0.5819±0.17 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C022 | first30 で育てた場を 1 か所だけ突くと、発火は経験した向きの先へ多く広がる（6 ms 間隔） | claude-duet | spread_right__first30__step6__R_minus_L=0.2015±0.1 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C023 | first30 では、25 ms 間隔の世界の向きもつながりに残る | claude-duet | links_right_minus_left__first30__step25__R_minus_L=0.3061±0.16 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C024 | first30 で育てた場は、25 ms 間隔でも、1 か所を突いたあとの発火が経験した向きの先へ多く広がる | claude-duet | spread_right__first30__step25__R_minus_L=0.1153±0.09 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C025 | first30 でつながりに残る向きは、同じ配線の今の規則より多い（6 ms 間隔。変種の R − L から今の規則の R − L を引いた量） | claude-duet | links_right_minus_left__first30__step6__R_minus_L__minus_today=0.6152±0.16 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C026 | 逆の順番（行き先が先、出どころがあと）のつながりを弱める変種（anti）では、6 ms 間隔の世界の向きがつながりに残る | claude-duet | links_right_minus_left__anti__step6__R_minus_L=0.7775±0.2 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C027 | anti で育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がるとは言えない（6 ms 間隔） | claude-duet | spread_right__anti__step6__R_minus_L=0.0404±0.1 | 未達 | 記録あり | — |  |
+| outer-worlds/C028 | anti は、25 ms 間隔の世界の向きをつながりに残すとは言えない | claude-duet | links_right_minus_left__anti__step25__R_minus_L=0.1626±0.25 | 未達 | 記録あり | — |  |
+| outer-worlds/C029 | 規則の窓を 20 ms から 5 ms に縮めても（win5）、6 ms 間隔の世界の向きはつながりに残らない | claude-duet | links_right_minus_left__win5__step6__R_minus_L=-0.0093±0.05 | 未達 | 記録あり | — |  |
+| outer-worlds/C030 | 場の全体の抑えを 4 から 8 に強めると（inh8）、6 ms 間隔の世界の向きがつながりに小さく残る。first30 の 9 分の 1 の大きさ | claude-duet | links_right_minus_left__inh8__step6__R_minus_L=0.0647±0.045 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C031 | inh8 は、25 ms 間隔の世界の向きをつながりに残さない | claude-duet | links_right_minus_left__inh8__step25__R_minus_L=0.0254±0.045 | 未達 | 記録あり | — |  |
+| outer-worlds/C032 | first30 と anti を両方入れた変種（anti_first）でも、6 ms 間隔の世界の向きがつながりに残る | claude-duet | links_right_minus_left__anti_first__step6__R_minus_L=0.7477±0.23 | 基準達成 | 記録あり | — |  |
+| outer-worlds/C033 | 今の規則では、960 回なでる一生の間に、つながり 1 本あたり生まれたときの強さの約 43 倍が足され、ほぼ同じだけ引かれる（6 ms 間隔、R の世界）。線を決めずに見た数字 | claude-duet | turnover__today__step6__R=43.108±6 | 探索 | 記録あり | — |  |
 | replay-consolidation/C001 | 入力を止めて 20 分たっても、場が自分の発火から学び続けると、教えた順は最初の場所を突いたときの約 49% で端まで通る（止めた直後は約 51%） | claude-duet | relay_replay_1200=0.4918±0.12 | 未分類 | 記録あり | — |  |
 | replay-consolidation/C002 | 同じ 20 分を何も発火しない静かな場ですごすと、端まで通るのは約 3% まで減る | claude-duet | relay_silent_1200=0.0334±0.05 | 未分類 | 記録あり | — |  |
 | replay-consolidation/C003 | 20 分後、自分の発火から学ぶ場は、静かな場より約 46 ポイント多く端まで通る（98.3% 区間 [35, 57]） | claude-duet | kept=0.4584±0.12 | 未分類 | 記録あり | — |  |

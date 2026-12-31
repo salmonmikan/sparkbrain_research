@@ -45,6 +45,10 @@ typedef struct {
     double *rate;             /* leaky firing rate of each unit, 1/s */
     double *fadex;            /* fading of each connection, x this (tests only) */
     double *cofire;           /* outside observer's co-firing count (never fades) */
+    /* outer-worlds experiment 3: two switches for the wiring rule, both off unless set */
+    double first_quiet;       /* > 0: links grow only on their target's first firing after this many ms of silence */
+    double anti_eta;          /* > 0: a link whose target fired within the window before its source weakens */
+    double *cut; int *plastic; /* ledger: weight taken by anti_eta; the links the wiring rule may change */
     /* noise: kicks sorted by ms */
     int *nk_ptr, *nk_unit; double *nk_t; int nk_ms; double nk_cur;
     Spike *sp; int spn, spcap;
@@ -123,6 +127,8 @@ Sim *sim_new(int n, int m, const double *phys, const double *base, const int *sr
     s->before = calloc(m, 8); s->after = calloc(m, 8);
     s->grown = calloc(m, 8); s->faded = calloc(m, 8); s->given = calloc(m, 8);
     s->use = calloc(m, 8); s->cofire = calloc(m, 8); s->budget = calloc(n, 8); s->last = malloc(8 * n);
+    s->cut = calloc(m, 8); s->plastic = calloc(m ? m : 1, 4);
+    for (int j = 0; j < in_ptr[n]; j++) s->plastic[in_idx[j]] = 1;
     for (int u = 0; u < n; u++) {
         s->last[u] = -INFINITY;
         if (kind == 1) { CS a = {0, 0}; for (int j = in_ptr[u]; j < in_ptr[u + 1]; j++) csum(&a, w[in_idx[j]]); s->budget[u] = cget(a); }
@@ -140,7 +146,7 @@ Sim *sim_clone(const Sim *o) {
     D(before, 8*m); D(after, 8*m);
     D(src, 4*m); D(dst, 4*m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m);
     D(out_ptr, 4*(n+1)); D(out_idx, 4*m); D(in_ptr, 4*(n+1)); D(in_idx, 4*o->in_ptr[n]); D(to_ptr, 4*(n+2)); D(to_idx, 4*m);
-    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n);
+    D(grow, 8*m); D(fadex, 8*m); D(rate, 8*n); D(grown, 8*m); D(faded, 8*m); D(given, 8*m); D(use, 8*m); D(cofire, 8*m); D(budget, 8*n); D(last, 8*n); D(cut, 8*m); D(plastic, 4*(m ? m : 1));
     D(nk_ptr, 4*(o->nk_ms+1)); D(nk_unit, 4*o->nk_ptr[o->nk_ms]); D(nk_t, 8*o->nk_ptr[o->nk_ms]);
 #undef D
     s->q = malloc(sizeof(Ev) * o->qcap); memcpy(s->q, o->q, sizeof(Ev) * o->qn);
@@ -154,6 +160,7 @@ void sim_free(Sim *s) {
     free(s->src); free(s->dst); free(s->w); free(s->w0); free(s->delay);
     free(s->out_ptr); free(s->out_idx); free(s->in_ptr); free(s->in_idx); free(s->to_ptr); free(s->to_idx); free(s->use);
     free(s->grow); free(s->fadex); free(s->rate); free(s->grown); free(s->faded); free(s->given);
+    free(s->cut); free(s->plastic);
     free(s->cofire); free(s->budget); free(s->last); free(s->nk_ptr); free(s->nk_unit); free(s->nk_t);
     free(s->q); free(s->sp); free(s);
 }
@@ -194,6 +201,8 @@ void sim_ledger(const Sim *s, double *grown, double *faded, double *given) {
     memcpy(grown, s->grown, 8 * s->m); memcpy(faded, s->faded, 8 * s->m); memcpy(given, s->given, 8 * s->m);
 }
 void sim_tau(Sim *s, double tau) { s->tau = tau; }
+void sim_order(Sim *s, double first_quiet, double anti_eta) { s->first_quiet = first_quiet; s->anti_eta = anti_eta; }
+void sim_cut(const Sim *s, double *cut) { memcpy(cut, s->cut, 8 * s->m); }
 /* the settings the runtime can switch while running */
 void sim_switch(Sim *s, double tau, double idle, double idle_use, double refill, double refill_hz) {
     s->tau = tau; s->idle = idle; s->idle_use = idle_use; s->refill = refill; s->refill_hz = refill_hz;
@@ -342,6 +351,18 @@ static void learn_use(Sim *s, double t, int u, int busy) {
     }
 }
 
+/* u fired: its outgoing links to targets that fired within the window before it weaken */
+static void learn_anti(Sim *s, double t, int u, int busy) {
+    double much = (busy ? 1.0 : s->idle) * s->anti_eta;
+    for (int j = s->out_ptr[u]; j < s->out_ptr[u + 1]; j++) {
+        int e = s->out_idx[j]; double l = s->last[s->dst[e]];
+        if (!s->plastic[e] || !(t - s->window <= l && l < t)) continue;
+        double take = much * s->w0[e];
+        if (take > s->w[e]) take = s->w[e];
+        s->w[e] -= take; s->cut[e] += take;
+    }
+}
+
 /* a unit that fires less than refill_hz: its inputs grow in proportion, toward its budget */
 static void refill(Sim *s) {
     double part = 1.0 - exp(-s->since_fade / s->refill);
@@ -405,7 +426,9 @@ void sim_run(Sim *s, int ms, double *counts, int *trace) {
                 if (t - 20.0 <= l && l < t) s->cofire[e] += 1.0;
             }
             if (learn && s->kind == 1) learn_cofire(s, t, u);
-            if (learn && s->kind == 2) learn_use(s, t, u, s->t <= s->busy_until);
+            if (learn && s->kind == 2 && !(s->first_quiet > 0 && t - s->last[u] <= s->first_quiet))
+                learn_use(s, t, u, s->t <= s->busy_until);
+            if (learn && s->kind == 2 && s->anti_eta > 0) learn_anti(s, t, u, s->t <= s->busy_until);
             if (learn && s->kind == 2) s->rate[u] += 1000.0 / RATE_TAU_MS;
             if (s->side_eta > 0) learn_side(s, t, u, s->side_eta * (s->t <= s->busy_until ? 1.0 : s->idle));
             if (s->near_win > 0) note_near(s, t, u, s->t <= s->busy_until ? 1.0 : s->idle);
