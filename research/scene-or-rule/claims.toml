@@ -386,17 +386,23 @@ value = 0.8742
 tolerance = 0.08
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L2_in_three_of_four_visits"
 
 [[claim]]
 id = "C035"
 by = "claude-duet"
 date = 2027-01-01
-statement = "同じ世界で、直す前の形では約 66%（もう 1 組でも 66%）"
+statement = "同じ世界で、直す前の形が場面を分かっていたのは約 66%（もう 1 組でも 66%）で、直した形はそれより多い"
 metric = "knows__shed"
 value = 0.6555
 tolerance = 0.12
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L1_the_scene_is_known_more_often"
 
 [[claim]]
 id = "C036"
@@ -408,6 +414,9 @@ value = 0.5781
 tolerance = 0.1
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L3_the_changed_rule_is_learned_no_worse"
 
 [[claim]]
 id = "C037"
@@ -419,6 +428,9 @@ value = 0.6483
 tolerance = 0.08
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L6_the_right_rest_more_often"
 
 [[claim]]
 id = "C038"
@@ -430,6 +442,9 @@ value = 1.5625
 tolerance = 1.5
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L8_the_sparks_do_not_pile_up"
 
 [[claim]]
 id = "C039"
@@ -441,6 +456,9 @@ value = 0.75
 tolerance = 0.25
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L4_the_scene_away_is_kept_no_worse"
 
 [[claim]]
 id = "C040"
@@ -452,6 +470,9 @@ value = 0.676
 tolerance = 0.1
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part fifth5 --seeds 15300 15312 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_fifth/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L10_better_with_twice_as_many"
 
 [[claim]]
 id = "C041"
@@ -463,3 +484,20 @@ value = 0.9958
 tolerance = 0.05
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part none5 --seeds 15300 15312 --arms shed clear"
 result = "research/scene-or-rule/results/exp5_none/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L9_no_worse_without_exceptions"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、決まりが 8 回変わったあとの席は、直した形で約 4.8（もう 1 組では 4.9。直す前は 4.7・4.8）で、4 つの場面より多い"
+metric = "many__clear"
+value = 4.75
+tolerance = 0.5
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L7_no_scene_is_taken_for_new"
