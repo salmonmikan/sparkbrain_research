@@ -1,0 +1,4554 @@
+{
+ "scenes_are_found_kept_and_used": true,
+ "and_with_slips_too": true,
+ "final": {
+  "S1_every_scene_gets_a_seat": true,
+  "S2_it_finds_the_scene": true,
+  "S3_and_keeps_it": true,
+  "S4_and_then_chooses_better": true,
+  "S5_mending_keeps_scenes": false,
+  "S6_every_scene_gets_a_seat_with_slips": true,
+  "S7_it_finds_the_scene_with_slips": true,
+  "S8_giving_back_helps_with_slips": true
+ },
+ "blocks": {
+  "a": {
+   "S1_every_scene_gets_a_seat": true,
+   "S2_it_finds_the_scene": true,
+   "S3_and_keeps_it": true,
+   "S4_and_then_chooses_better": true,
+   "S5_mending_keeps_scenes": false,
+   "S6_every_scene_gets_a_seat_with_slips": true,
+   "S7_it_finds_the_scene_with_slips": true,
+   "S8_giving_back_helps_with_slips": true
+  },
+  "b": {
+   "S1_every_scene_gets_a_seat": true,
+   "S2_it_finds_the_scene": true,
+   "S3_and_keeps_it": true,
+   "S4_and_then_chooses_better": true,
+   "S5_mending_keeps_scenes": false,
+   "S6_every_scene_gets_a_seat_with_slips": true,
+   "S7_it_finds_the_scene_with_slips": true,
+   "S8_giving_back_helps_with_slips": true
+  },
+  "both": {
+   "S1_every_scene_gets_a_seat": true,
+   "S2_it_finds_the_scene": true,
+   "S3_and_keeps_it": true,
+   "S4_and_then_chooses_better": true,
+   "S5_mending_keeps_scenes": false,
+   "S6_every_scene_gets_a_seat_with_slips": true,
+   "S7_it_finds_the_scene_with_slips": true,
+   "S8_giving_back_helps_with_slips": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "give_scenes": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "give_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "give_alive": [
+    18.3333,
+    18.0,
+    18.6667
+   ],
+   "give_ears": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "give_max_hz": [
+    19.7138,
+    17.5027,
+    21.9418
+   ],
+   "give_seats": [
+    4.1667,
+    4.0417,
+    4.3333
+   ],
+   "give_short": [
+    0.2083,
+    0.0417,
+    0.375
+   ],
+   "give_mixed": [
+    0.1667,
+    0.0417,
+    0.3333
+   ],
+   "give_doubts": [
+    4172.3333,
+    3196.2344,
+    5416.6115
+   ],
+   "give_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_turn_1": [
+    0.1165,
+    0.1017,
+    0.1316
+   ],
+   "give_turn_2": [
+    0.6845,
+    0.6478,
+    0.7182
+   ],
+   "give_turn_3": [
+    0.9477,
+    0.9202,
+    0.9663
+   ],
+   "give_turn_4": [
+    0.9637,
+    0.9357,
+    0.9814
+   ],
+   "give_turn_5": [
+    0.9762,
+    0.9476,
+    0.9931
+   ],
+   "give_turn_first_0": [
+    0.4089,
+    0.392,
+    0.4279
+   ],
+   "give_turn_first_3": [
+    0.7992,
+    0.7618,
+    0.8355
+   ],
+   "give_turn_first_5": [
+    0.7894,
+    0.7541,
+    0.8242
+   ],
+   "give_stay_0": [
+    0.983,
+    0.9491,
+    1.0
+   ],
+   "give_stay_1": [
+    0.9729,
+    0.9351,
+    0.9964
+   ],
+   "give_stay_2": [
+    0.9729,
+    0.9351,
+    0.9964
+   ],
+   "give_stay_3": [
+    0.983,
+    0.9491,
+    1.0
+   ],
+   "give_stay_4": [
+    0.9768,
+    0.9395,
+    0.9983
+   ],
+   "give_stay_5": [
+    0.9768,
+    0.9395,
+    0.9983
+   ],
+   "give_stay_first_0": [
+    0.7897,
+    0.7518,
+    0.8249
+   ],
+   "give_stay_first_3": [
+    0.8055,
+    0.7664,
+    0.8452
+   ],
+   "give_stay_first_5": [
+    0.8089,
+    0.7694,
+    0.8469
+   ],
+   "give_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_lost": [
+    0.0417,
+    0.0,
+    0.125
+   ],
+   "give_gone": [
+    0.1667,
+    0.0417,
+    0.3333
+   ],
+   "mended_scenes": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "mended_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "mended_alive": [
+    18.6667,
+    18.2083,
+    19.125
+   ],
+   "mended_ears": [
+    4.125,
+    3.9583,
+    4.2917
+   ],
+   "mended_max_hz": [
+    19.7138,
+    17.5027,
+    21.9418
+   ],
+   "mended_seats": [
+    4.1667,
+    4.0417,
+    4.3333
+   ],
+   "mended_short": [
+    0.2083,
+    0.0417,
+    0.375
+   ],
+   "mended_mixed": [
+    0.1667,
+    0.0417,
+    0.3333
+   ],
+   "mended_doubts": [
+    4088.5833,
+    3167.275,
+    5283.5594
+   ],
+   "mended_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mended_turn_1": [
+    0.1073,
+    0.0919,
+    0.1233
+   ],
+   "mended_turn_2": [
+    0.646,
+    0.5935,
+    0.6928
+   ],
+   "mended_turn_3": [
+    0.8882,
+    0.8255,
+    0.9423
+   ],
+   "mended_turn_4": [
+    0.9068,
+    0.8443,
+    0.9602
+   ],
+   "mended_turn_5": [
+    0.9167,
+    0.8545,
+    0.9725
+   ],
+   "mended_turn_first_0": [
+    0.4155,
+    0.3985,
+    0.4336
+   ],
+   "mended_turn_first_3": [
+    0.7817,
+    0.7426,
+    0.8203
+   ],
+   "mended_turn_first_5": [
+    0.7717,
+    0.7359,
+    0.8076
+   ],
+   "mended_stay_0": [
+    0.9188,
+    0.8468,
+    0.9818
+   ],
+   "mended_stay_1": [
+    0.916,
+    0.8383,
+    0.9751
+   ],
+   "mended_stay_2": [
+    0.9291,
+    0.8695,
+    0.9767
+   ],
+   "mended_stay_3": [
+    0.9265,
+    0.8639,
+    0.9844
+   ],
+   "mended_stay_4": [
+    0.9206,
+    0.8569,
+    0.9775
+   ],
+   "mended_stay_5": [
+    0.9256,
+    0.8653,
+    0.9778
+   ],
+   "mended_stay_first_0": [
+    0.7687,
+    0.7254,
+    0.8089
+   ],
+   "mended_stay_first_3": [
+    0.7911,
+    0.7503,
+    0.832
+   ],
+   "mended_stay_first_5": [
+    0.777,
+    0.7304,
+    0.8207
+   ],
+   "mended_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_lost": [
+    0.2083,
+    0.0417,
+    0.375
+   ],
+   "mended_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "found_scenes": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "found_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "found_alive": [
+    18.2917,
+    17.8333,
+    18.7917
+   ],
+   "found_ears": [
+    4.125,
+    3.9583,
+    4.2917
+   ],
+   "found_max_hz": [
+    19.7625,
+    17.6066,
+    21.9625
+   ],
+   "found_seats": [
+    4.5417,
+    4.25,
+    4.9167
+   ],
+   "found_short": [
+    0.75,
+    0.375,
+    1.25
+   ],
+   "found_mixed": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "found_doubts": [
+    3594.2083,
+    2959.6188,
+    4367.6479
+   ],
+   "found_turn_0": [
+    0.0022,
+    0.0,
+    0.0066
+   ],
+   "found_turn_1": [
+    0.1116,
+    0.0968,
+    0.1265
+   ],
+   "found_turn_2": [
+    0.6647,
+    0.6268,
+    0.701
+   ],
+   "found_turn_3": [
+    0.9255,
+    0.8799,
+    0.9627
+   ],
+   "found_turn_4": [
+    0.942,
+    0.8982,
+    0.9767
+   ],
+   "found_turn_5": [
+    0.9455,
+    0.8971,
+    0.9849
+   ],
+   "found_turn_first_0": [
+    0.4075,
+    0.3913,
+    0.4243
+   ],
+   "found_turn_first_3": [
+    0.7807,
+    0.7417,
+    0.8169
+   ],
+   "found_turn_first_5": [
+    0.7772,
+    0.7404,
+    0.8111
+   ],
+   "found_stay_0": [
+    0.9631,
+    0.9208,
+    0.9932
+   ],
+   "found_stay_1": [
+    0.954,
+    0.9186,
+    0.9821
+   ],
+   "found_stay_2": [
+    0.9532,
+    0.9172,
+    0.9832
+   ],
+   "found_stay_3": [
+    0.9631,
+    0.918,
+    0.9982
+   ],
+   "found_stay_4": [
+    0.9585,
+    0.9121,
+    0.9948
+   ],
+   "found_stay_5": [
+    0.9541,
+    0.9058,
+    0.9948
+   ],
+   "found_stay_first_0": [
+    0.7735,
+    0.729,
+    0.818
+   ],
+   "found_stay_first_3": [
+    0.7867,
+    0.7456,
+    0.8253
+   ],
+   "found_stay_first_5": [
+    0.8062,
+    0.7632,
+    0.8439
+   ],
+   "found_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_lost": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "found_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_scenes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_all_four": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_alive": [
+    6.5417,
+    6.25,
+    6.875
+   ],
+   "blind_ears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_max_hz": [
+    19.4742,
+    17.1637,
+    21.7863
+   ],
+   "blind_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_first_0": [
+    0.4935,
+    0.4788,
+    0.5077
+   ],
+   "blind_turn_first_3": [
+    0.4986,
+    0.4881,
+    0.5086
+   ],
+   "blind_turn_first_5": [
+    0.5043,
+    0.4915,
+    0.5172
+   ],
+   "blind_stay_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_first_0": [
+    0.5035,
+    0.4855,
+    0.5219
+   ],
+   "blind_stay_first_3": [
+    0.4951,
+    0.4761,
+    0.5141
+   ],
+   "blind_stay_first_5": [
+    0.489,
+    0.4686,
+    0.5086
+   ],
+   "blind_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_slip_scenes": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "give_slip_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "give_slip_alive": [
+    19.625,
+    18.9167,
+    20.4167
+   ],
+   "give_slip_ears": [
+    4.2917,
+    4.0833,
+    4.5
+   ],
+   "give_slip_max_hz": [
+    19.765,
+    17.6087,
+    21.9617
+   ],
+   "give_slip_seats": [
+    4.9583,
+    4.6667,
+    5.25
+   ],
+   "give_slip_short": [
+    1.25,
+    0.875,
+    1.625
+   ],
+   "give_slip_mixed": [
+    1.0417,
+    0.7083,
+    1.3333
+   ],
+   "give_slip_doubts": [
+    5454.125,
+    3939.1531,
+    7724.2188
+   ],
+   "give_slip_turn_0": [
+    0.0362,
+    0.0262,
+    0.0461
+   ],
+   "give_slip_turn_1": [
+    0.1443,
+    0.1279,
+    0.1603
+   ],
+   "give_slip_turn_2": [
+    0.5644,
+    0.5195,
+    0.6026
+   ],
+   "give_slip_turn_3": [
+    0.7006,
+    0.6633,
+    0.73
+   ],
+   "give_slip_turn_4": [
+    0.7057,
+    0.6694,
+    0.7327
+   ],
+   "give_slip_turn_5": [
+    0.744,
+    0.6956,
+    0.7817
+   ],
+   "give_slip_turn_first_0": [
+    0.432,
+    0.418,
+    0.4456
+   ],
+   "give_slip_turn_first_3": [
+    0.6985,
+    0.6673,
+    0.7271
+   ],
+   "give_slip_turn_first_5": [
+    0.7031,
+    0.6732,
+    0.7299
+   ],
+   "give_slip_stay_0": [
+    0.7244,
+    0.6717,
+    0.7711
+   ],
+   "give_slip_stay_1": [
+    0.729,
+    0.674,
+    0.7811
+   ],
+   "give_slip_stay_2": [
+    0.7482,
+    0.6827,
+    0.8041
+   ],
+   "give_slip_stay_3": [
+    0.7482,
+    0.6855,
+    0.8029
+   ],
+   "give_slip_stay_4": [
+    0.7292,
+    0.6717,
+    0.7787
+   ],
+   "give_slip_stay_5": [
+    0.721,
+    0.6698,
+    0.77
+   ],
+   "give_slip_stay_first_0": [
+    0.7027,
+    0.6716,
+    0.7314
+   ],
+   "give_slip_stay_first_3": [
+    0.731,
+    0.6986,
+    0.76
+   ],
+   "give_slip_stay_first_5": [
+    0.711,
+    0.6772,
+    0.7432
+   ],
+   "give_slip_best_turn_4": [
+    0.7939,
+    0.7789,
+    0.8084
+   ],
+   "give_slip_best_stay_5": [
+    0.9212,
+    0.9004,
+    0.9418
+   ],
+   "give_slip_lost": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "give_slip_gone": [
+    0.9583,
+    0.6667,
+    1.25
+   ],
+   "mended_slip_scenes": [
+    3.9167,
+    3.7917,
+    4.0
+   ],
+   "mended_slip_all_four": [
+    0.9167,
+    0.7917,
+    1.0
+   ],
+   "mended_slip_alive": [
+    21.0,
+    20.0833,
+    21.9167
+   ],
+   "mended_slip_ears": [
+    4.9167,
+    4.625,
+    5.2083
+   ],
+   "mended_slip_max_hz": [
+    19.7133,
+    17.5545,
+    21.9305
+   ],
+   "mended_slip_seats": [
+    4.9583,
+    4.6667,
+    5.25
+   ],
+   "mended_slip_short": [
+    1.25,
+    0.875,
+    1.625
+   ],
+   "mended_slip_mixed": [
+    1.0417,
+    0.7083,
+    1.3333
+   ],
+   "mended_slip_doubts": [
+    5585.625,
+    3995.4427,
+    7754.5844
+   ],
+   "mended_slip_turn_0": [
+    0.0383,
+    0.0292,
+    0.0478
+   ],
+   "mended_slip_turn_1": [
+    0.1063,
+    0.0922,
+    0.1214
+   ],
+   "mended_slip_turn_2": [
+    0.3744,
+    0.3075,
+    0.444
+   ],
+   "mended_slip_turn_3": [
+    0.4597,
+    0.3853,
+    0.5378
+   ],
+   "mended_slip_turn_4": [
+    0.4766,
+    0.4038,
+    0.5514
+   ],
+   "mended_slip_turn_5": [
+    0.5121,
+    0.4382,
+    0.5898
+   ],
+   "mended_slip_turn_first_0": [
+    0.4573,
+    0.4436,
+    0.4721
+   ],
+   "mended_slip_turn_first_3": [
+    0.6349,
+    0.6082,
+    0.6628
+   ],
+   "mended_slip_turn_first_5": [
+    0.6421,
+    0.6166,
+    0.6676
+   ],
+   "mended_slip_stay_0": [
+    0.4868,
+    0.3977,
+    0.577
+   ],
+   "mended_slip_stay_1": [
+    0.4972,
+    0.4013,
+    0.5964
+   ],
+   "mended_slip_stay_2": [
+    0.5457,
+    0.4521,
+    0.6416
+   ],
+   "mended_slip_stay_3": [
+    0.5067,
+    0.4039,
+    0.611
+   ],
+   "mended_slip_stay_4": [
+    0.4879,
+    0.3918,
+    0.5833
+   ],
+   "mended_slip_stay_5": [
+    0.4893,
+    0.4008,
+    0.5804
+   ],
+   "mended_slip_stay_first_0": [
+    0.6444,
+    0.6119,
+    0.676
+   ],
+   "mended_slip_stay_first_3": [
+    0.6679,
+    0.6379,
+    0.6983
+   ],
+   "mended_slip_stay_first_5": [
+    0.6519,
+    0.6207,
+    0.6855
+   ],
+   "mended_slip_best_turn_4": [
+    0.7939,
+    0.7789,
+    0.8084
+   ],
+   "mended_slip_best_stay_5": [
+    0.9212,
+    0.9004,
+    0.9418
+   ],
+   "mended_slip_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_slip_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give-blind": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "all_four_give-blind": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "alive_give-blind": [
+    11.7917,
+    11.2917,
+    12.2917
+   ],
+   "ears_give-blind": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "max_hz_give-blind": [
+    0.2396,
+    -0.0329,
+    0.6433
+   ],
+   "turn_0_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn_1_give-blind": [
+    0.1165,
+    0.1017,
+    0.1316
+   ],
+   "turn_2_give-blind": [
+    0.6845,
+    0.6478,
+    0.7182
+   ],
+   "turn_3_give-blind": [
+    0.9477,
+    0.9202,
+    0.9663
+   ],
+   "turn_4_give-blind": [
+    0.9637,
+    0.9357,
+    0.9814
+   ],
+   "turn_5_give-blind": [
+    0.9762,
+    0.9476,
+    0.9931
+   ],
+   "turn_first_0_give-blind": [
+    -0.0846,
+    -0.1025,
+    -0.0681
+   ],
+   "turn_first_3_give-blind": [
+    0.3006,
+    0.2617,
+    0.3382
+   ],
+   "turn_first_5_give-blind": [
+    0.285,
+    0.2495,
+    0.3192
+   ],
+   "stay_0_give-blind": [
+    0.983,
+    0.9491,
+    1.0
+   ],
+   "stay_1_give-blind": [
+    0.9729,
+    0.9351,
+    0.9964
+   ],
+   "stay_2_give-blind": [
+    0.9729,
+    0.9351,
+    0.9964
+   ],
+   "stay_3_give-blind": [
+    0.983,
+    0.9491,
+    1.0
+   ],
+   "stay_4_give-blind": [
+    0.9768,
+    0.9395,
+    0.9983
+   ],
+   "stay_5_give-blind": [
+    0.9768,
+    0.9395,
+    0.9983
+   ],
+   "stay_first_0_give-blind": [
+    0.2861,
+    0.2396,
+    0.3283
+   ],
+   "stay_first_3_give-blind": [
+    0.3104,
+    0.2688,
+    0.3498
+   ],
+   "stay_first_5_give-blind": [
+    0.3199,
+    0.2757,
+    0.3603
+   ],
+   "best_turn_4_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-blind": [
+    -0.9583,
+    -1.0,
+    -0.875
+   ],
+   "scenes_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "all_four_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_give-mended": [
+    -0.3333,
+    -0.7083,
+    -0.0417
+   ],
+   "ears_give-mended": [
+    -0.1667,
+    -0.3333,
+    -0.0417
+   ],
+   "max_hz_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seats_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "short_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixed_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "doubts_give-mended": [
+    83.75,
+    -2.75,
+    247.2083
+   ],
+   "turn_0_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn_1_give-mended": [
+    0.0092,
+    0.0013,
+    0.0184
+   ],
+   "turn_2_give-mended": [
+    0.0385,
+    0.0053,
+    0.0788
+   ],
+   "turn_3_give-mended": [
+    0.0595,
+    0.013,
+    0.119
+   ],
+   "turn_4_give-mended": [
+    0.0569,
+    0.013,
+    0.1132
+   ],
+   "turn_5_give-mended": [
+    0.0595,
+    0.013,
+    0.1181
+   ],
+   "turn_first_0_give-mended": [
+    -0.0065,
+    -0.014,
+    -0.0005
+   ],
+   "turn_first_3_give-mended": [
+    0.0175,
+    0.0023,
+    0.036
+   ],
+   "turn_first_5_give-mended": [
+    0.0176,
+    0.002,
+    0.0396
+   ],
+   "stay_0_give-mended": [
+    0.0642,
+    0.0104,
+    0.1319
+   ],
+   "stay_1_give-mended": [
+    0.0568,
+    0.0052,
+    0.1319
+   ],
+   "stay_2_give-mended": [
+    0.0438,
+    0.0052,
+    0.098
+   ],
+   "stay_3_give-mended": [
+    0.0565,
+    0.0123,
+    0.1131
+   ],
+   "stay_4_give-mended": [
+    0.0562,
+    0.0104,
+    0.1114
+   ],
+   "stay_5_give-mended": [
+    0.0512,
+    0.0104,
+    0.1024
+   ],
+   "stay_first_0_give-mended": [
+    0.021,
+    0.0009,
+    0.0467
+   ],
+   "stay_first_3_give-mended": [
+    0.0144,
+    0.0004,
+    0.0319
+   ],
+   "stay_first_5_give-mended": [
+    0.0319,
+    0.0033,
+    0.0669
+   ],
+   "best_turn_4_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-mended": [
+    -0.1667,
+    -0.3333,
+    -0.0417
+   ],
+   "gone_give-mended": [
+    0.1667,
+    0.0417,
+    0.3333
+   ],
+   "scenes_mended-found": [
+    0.0,
+    -0.125,
+    0.125
+   ],
+   "all_four_mended-found": [
+    0.0,
+    -0.125,
+    0.125
+   ],
+   "alive_mended-found": [
+    0.375,
+    -0.1667,
+    0.9583
+   ],
+   "ears_mended-found": [
+    0.0,
+    -0.25,
+    0.2917
+   ],
+   "max_hz_mended-found": [
+    -0.0487,
+    -0.2054,
+    0.0775
+   ],
+   "seats_mended-found": [
+    -0.375,
+    -0.7094,
+    -0.0833
+   ],
+   "short_mended-found": [
+    -0.5417,
+    -1.0417,
+    -0.1667
+   ],
+   "mixed_mended-found": [
+    0.0417,
+    -0.125,
+    0.25
+   ],
+   "doubts_mended-found": [
+    494.375,
+    -150.3625,
+    1245.6875
+   ],
+   "turn_0_mended-found": [
+    -0.0022,
+    -0.0066,
+    0.0
+   ],
+   "turn_1_mended-found": [
+    -0.0043,
+    -0.017,
+    0.0091
+   ],
+   "turn_2_mended-found": [
+    -0.0186,
+    -0.0538,
+    0.0152
+   ],
+   "turn_3_mended-found": [
+    -0.0373,
+    -0.0918,
+    0.0103
+   ],
+   "turn_4_mended-found": [
+    -0.0352,
+    -0.0938,
+    0.0154
+   ],
+   "turn_5_mended-found": [
+    -0.0288,
+    -0.0891,
+    0.0242
+   ],
+   "turn_first_0_mended-found": [
+    0.008,
+    -0.002,
+    0.0186
+   ],
+   "turn_first_3_mended-found": [
+    0.001,
+    -0.0276,
+    0.0317
+   ],
+   "turn_first_5_mended-found": [
+    -0.0055,
+    -0.0302,
+    0.0196
+   ],
+   "stay_0_mended-found": [
+    -0.0443,
+    -0.1162,
+    0.0255
+   ],
+   "stay_1_mended-found": [
+    -0.038,
+    -0.1177,
+    0.027
+   ],
+   "stay_2_mended-found": [
+    -0.0241,
+    -0.0875,
+    0.0261
+   ],
+   "stay_3_mended-found": [
+    -0.0366,
+    -0.0937,
+    0.0147
+   ],
+   "stay_4_mended-found": [
+    -0.038,
+    -0.0984,
+    0.0164
+   ],
+   "stay_5_mended-found": [
+    -0.0285,
+    -0.0911,
+    0.0286
+   ],
+   "stay_first_0_mended-found": [
+    -0.0048,
+    -0.0532,
+    0.0411
+   ],
+   "stay_first_3_mended-found": [
+    0.0044,
+    -0.0306,
+    0.0399
+   ],
+   "stay_first_5_mended-found": [
+    -0.0292,
+    -0.0629,
+    0.0038
+   ],
+   "best_turn_4_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_mended-found": [
+    0.0833,
+    -0.0833,
+    0.25
+   ],
+   "gone_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give_slip-mended_slip": [
+    0.0417,
+    0.0,
+    0.125
+   ],
+   "all_four_give_slip-mended_slip": [
+    0.0417,
+    0.0,
+    0.125
+   ],
+   "alive_give_slip-mended_slip": [
+    -1.375,
+    -2.0417,
+    -0.75
+   ],
+   "ears_give_slip-mended_slip": [
+    -0.625,
+    -0.875,
+    -0.375
+   ],
+   "max_hz_give_slip-mended_slip": [
+    0.0517,
+    0.0,
+    0.155
+   ],
+   "seats_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "short_give_slip-mended_slip": [
+    0.0,
+    -0.125,
+    0.125
+   ],
+   "mixed_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "doubts_give_slip-mended_slip": [
+    -131.5,
+    -475.5615,
+    169.4375
+   ],
+   "turn_0_give_slip-mended_slip": [
+    -0.0021,
+    -0.0118,
+    0.0074
+   ],
+   "turn_1_give_slip-mended_slip": [
+    0.038,
+    0.021,
+    0.0563
+   ],
+   "turn_2_give_slip-mended_slip": [
+    0.19,
+    0.1284,
+    0.2547
+   ],
+   "turn_3_give_slip-mended_slip": [
+    0.2409,
+    0.1653,
+    0.3176
+   ],
+   "turn_4_give_slip-mended_slip": [
+    0.229,
+    0.1569,
+    0.3053
+   ],
+   "turn_5_give_slip-mended_slip": [
+    0.2319,
+    0.1613,
+    0.3056
+   ],
+   "turn_first_0_give_slip-mended_slip": [
+    -0.0254,
+    -0.0395,
+    -0.0117
+   ],
+   "turn_first_3_give_slip-mended_slip": [
+    0.0637,
+    0.0387,
+    0.0902
+   ],
+   "turn_first_5_give_slip-mended_slip": [
+    0.061,
+    0.0377,
+    0.0856
+   ],
+   "stay_0_give_slip-mended_slip": [
+    0.2377,
+    0.162,
+    0.3129
+   ],
+   "stay_1_give_slip-mended_slip": [
+    0.2318,
+    0.1508,
+    0.3171
+   ],
+   "stay_2_give_slip-mended_slip": [
+    0.2024,
+    0.1319,
+    0.2752
+   ],
+   "stay_3_give_slip-mended_slip": [
+    0.2415,
+    0.1617,
+    0.3247
+   ],
+   "stay_4_give_slip-mended_slip": [
+    0.2412,
+    0.1654,
+    0.32
+   ],
+   "stay_5_give_slip-mended_slip": [
+    0.2318,
+    0.1524,
+    0.3161
+   ],
+   "stay_first_0_give_slip-mended_slip": [
+    0.0583,
+    0.0271,
+    0.0899
+   ],
+   "stay_first_3_give_slip-mended_slip": [
+    0.0631,
+    0.0321,
+    0.0967
+   ],
+   "stay_first_5_give_slip-mended_slip": [
+    0.0591,
+    0.0347,
+    0.0848
+   ],
+   "best_turn_4_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give_slip-mended_slip": [
+    -0.0417,
+    -0.125,
+    0.0
+   ],
+   "gone_give_slip-mended_slip": [
+    0.9583,
+    0.6667,
+    1.25
+   ]
+  },
+  "b": {
+   "give_scenes": [
+    3.8333,
+    3.5,
+    4.0
+   ],
+   "give_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "give_alive": [
+    17.9167,
+    16.875,
+    18.7083
+   ],
+   "give_ears": [
+    3.875,
+    3.5,
+    4.125
+   ],
+   "give_max_hz": [
+    20.1792,
+    17.8789,
+    22.4488
+   ],
+   "give_seats": [
+    4.0,
+    3.5833,
+    4.2917
+   ],
+   "give_short": [
+    0.25,
+    0.0833,
+    0.4167
+   ],
+   "give_mixed": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "give_doubts": [
+    3679.2917,
+    2904.95,
+    4552.7406
+   ],
+   "give_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_turn_1": [
+    0.0984,
+    0.0815,
+    0.1156
+   ],
+   "give_turn_2": [
+    0.6152,
+    0.5465,
+    0.6703
+   ],
+   "give_turn_3": [
+    0.8849,
+    0.7912,
+    0.9525
+   ],
+   "give_turn_4": [
+    0.8992,
+    0.8076,
+    0.9617
+   ],
+   "give_turn_5": [
+    0.9213,
+    0.8336,
+    0.9766
+   ],
+   "give_turn_first_0": [
+    0.4116,
+    0.3983,
+    0.4265
+   ],
+   "give_turn_first_3": [
+    0.7746,
+    0.7394,
+    0.8077
+   ],
+   "give_turn_first_5": [
+    0.7865,
+    0.7515,
+    0.8169
+   ],
+   "give_stay_0": [
+    0.9386,
+    0.8496,
+    0.9939
+   ],
+   "give_stay_1": [
+    0.9286,
+    0.8356,
+    0.9894
+   ],
+   "give_stay_2": [
+    0.9209,
+    0.8245,
+    0.9896
+   ],
+   "give_stay_3": [
+    0.9328,
+    0.8372,
+    1.0
+   ],
+   "give_stay_4": [
+    0.9293,
+    0.8376,
+    0.9892
+   ],
+   "give_stay_5": [
+    0.9349,
+    0.8432,
+    0.9911
+   ],
+   "give_stay_first_0": [
+    0.793,
+    0.7612,
+    0.8241
+   ],
+   "give_stay_first_3": [
+    0.7791,
+    0.7353,
+    0.8182
+   ],
+   "give_stay_first_5": [
+    0.7861,
+    0.7443,
+    0.8229
+   ],
+   "give_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_lost": [
+    0.0833,
+    0.0,
+    0.2083
+   ],
+   "give_gone": [
+    0.0833,
+    0.0,
+    0.2083
+   ],
+   "mended_scenes": [
+    3.8333,
+    3.5,
+    4.0
+   ],
+   "mended_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "mended_alive": [
+    18.0833,
+    17.0,
+    18.9167
+   ],
+   "mended_ears": [
+    3.9583,
+    3.5833,
+    4.25
+   ],
+   "mended_max_hz": [
+    20.1792,
+    17.8789,
+    22.4488
+   ],
+   "mended_seats": [
+    4.0,
+    3.5833,
+    4.2917
+   ],
+   "mended_short": [
+    0.25,
+    0.0833,
+    0.4167
+   ],
+   "mended_mixed": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "mended_doubts": [
+    3679.7083,
+    2906.5719,
+    4548.5688
+   ],
+   "mended_turn_0": [
+    0.0015,
+    0.0,
+    0.0045
+   ],
+   "mended_turn_1": [
+    0.0992,
+    0.0815,
+    0.1176
+   ],
+   "mended_turn_2": [
+    0.5998,
+    0.5281,
+    0.659
+   ],
+   "mended_turn_3": [
+    0.8557,
+    0.7581,
+    0.9306
+   ],
+   "mended_turn_4": [
+    0.8692,
+    0.7682,
+    0.9454
+   ],
+   "mended_turn_5": [
+    0.8946,
+    0.7936,
+    0.9659
+   ],
+   "mended_turn_first_0": [
+    0.4159,
+    0.4014,
+    0.4324
+   ],
+   "mended_turn_first_3": [
+    0.7698,
+    0.7323,
+    0.8049
+   ],
+   "mended_turn_first_5": [
+    0.7758,
+    0.7366,
+    0.81
+   ],
+   "mended_stay_0": [
+    0.9141,
+    0.8153,
+    0.9827
+   ],
+   "mended_stay_1": [
+    0.9067,
+    0.8091,
+    0.9752
+   ],
+   "mended_stay_2": [
+    0.8957,
+    0.7979,
+    0.9692
+   ],
+   "mended_stay_3": [
+    0.9056,
+    0.8077,
+    0.9745
+   ],
+   "mended_stay_4": [
+    0.9001,
+    0.7998,
+    0.9728
+   ],
+   "mended_stay_5": [
+    0.9111,
+    0.8133,
+    0.9786
+   ],
+   "mended_stay_first_0": [
+    0.7847,
+    0.7478,
+    0.8186
+   ],
+   "mended_stay_first_3": [
+    0.7775,
+    0.7326,
+    0.8174
+   ],
+   "mended_stay_first_5": [
+    0.7784,
+    0.7358,
+    0.817
+   ],
+   "mended_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_lost": [
+    0.1667,
+    0.0417,
+    0.3333
+   ],
+   "mended_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "found_scenes": [
+    3.9583,
+    3.875,
+    4.0
+   ],
+   "found_all_four": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "found_alive": [
+    19.1667,
+    18.4583,
+    19.9583
+   ],
+   "found_ears": [
+    4.5,
+    4.2083,
+    4.7917
+   ],
+   "found_max_hz": [
+    20.03,
+    17.6433,
+    22.3871
+   ],
+   "found_seats": [
+    4.7083,
+    4.375,
+    5.0417
+   ],
+   "found_short": [
+    1.125,
+    0.75,
+    1.5417
+   ],
+   "found_mixed": [
+    0.25,
+    0.0833,
+    0.4167
+   ],
+   "found_doubts": [
+    3723.6667,
+    2813.1219,
+    4807.9417
+   ],
+   "found_turn_0": [
+    0.0078,
+    0.0014,
+    0.0169
+   ],
+   "found_turn_1": [
+    0.0979,
+    0.0846,
+    0.1113
+   ],
+   "found_turn_2": [
+    0.5785,
+    0.5224,
+    0.637
+   ],
+   "found_turn_3": [
+    0.8203,
+    0.7438,
+    0.8896
+   ],
+   "found_turn_4": [
+    0.8334,
+    0.7574,
+    0.9042
+   ],
+   "found_turn_5": [
+    0.8665,
+    0.7953,
+    0.9323
+   ],
+   "found_turn_first_0": [
+    0.4122,
+    0.4021,
+    0.4227
+   ],
+   "found_turn_first_3": [
+    0.7603,
+    0.7259,
+    0.7941
+   ],
+   "found_turn_first_5": [
+    0.7754,
+    0.7445,
+    0.8049
+   ],
+   "found_stay_0": [
+    0.8721,
+    0.7944,
+    0.9437
+   ],
+   "found_stay_1": [
+    0.8804,
+    0.8135,
+    0.9426
+   ],
+   "found_stay_2": [
+    0.8794,
+    0.8099,
+    0.9432
+   ],
+   "found_stay_3": [
+    0.8841,
+    0.809,
+    0.9516
+   ],
+   "found_stay_4": [
+    0.8734,
+    0.7997,
+    0.9413
+   ],
+   "found_stay_5": [
+    0.8675,
+    0.7933,
+    0.9367
+   ],
+   "found_stay_first_0": [
+    0.7638,
+    0.7235,
+    0.8017
+   ],
+   "found_stay_first_3": [
+    0.7986,
+    0.759,
+    0.8376
+   ],
+   "found_stay_first_5": [
+    0.7649,
+    0.727,
+    0.8014
+   ],
+   "found_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_lost": [
+    0.3333,
+    0.1667,
+    0.5417
+   ],
+   "found_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_scenes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_all_four": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_alive": [
+    6.375,
+    6.0833,
+    6.7083
+   ],
+   "blind_ears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_max_hz": [
+    20.1008,
+    17.7604,
+    22.4576
+   ],
+   "blind_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_first_0": [
+    0.5007,
+    0.4913,
+    0.5105
+   ],
+   "blind_turn_first_3": [
+    0.5036,
+    0.4917,
+    0.5153
+   ],
+   "blind_turn_first_5": [
+    0.5024,
+    0.4904,
+    0.5143
+   ],
+   "blind_stay_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_first_0": [
+    0.5149,
+    0.4902,
+    0.5409
+   ],
+   "blind_stay_first_3": [
+    0.4972,
+    0.4656,
+    0.5276
+   ],
+   "blind_stay_first_5": [
+    0.502,
+    0.479,
+    0.5242
+   ],
+   "blind_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_slip_scenes": [
+    3.7083,
+    3.25,
+    4.0
+   ],
+   "give_slip_all_four": [
+    0.9167,
+    0.7917,
+    1.0
+   ],
+   "give_slip_alive": [
+    19.7917,
+    17.9583,
+    21.4583
+   ],
+   "give_slip_ears": [
+    4.2917,
+    3.7083,
+    4.7917
+   ],
+   "give_slip_max_hz": [
+    20.1363,
+    17.7962,
+    22.4629
+   ],
+   "give_slip_seats": [
+    5.0,
+    4.1667,
+    5.7917
+   ],
+   "give_slip_short": [
+    1.4583,
+    0.9167,
+    2.0833
+   ],
+   "give_slip_mixed": [
+    1.1667,
+    0.6667,
+    1.7083
+   ],
+   "give_slip_doubts": [
+    5892.5,
+    4598.799,
+    7262.2375
+   ],
+   "give_slip_turn_0": [
+    0.0308,
+    0.0213,
+    0.0407
+   ],
+   "give_slip_turn_1": [
+    0.1212,
+    0.0986,
+    0.1427
+   ],
+   "give_slip_turn_2": [
+    0.4858,
+    0.4057,
+    0.5547
+   ],
+   "give_slip_turn_3": [
+    0.6386,
+    0.551,
+    0.7094
+   ],
+   "give_slip_turn_4": [
+    0.6428,
+    0.5496,
+    0.719
+   ],
+   "give_slip_turn_5": [
+    0.6649,
+    0.5674,
+    0.7465
+   ],
+   "give_slip_turn_first_0": [
+    0.4394,
+    0.4252,
+    0.4531
+   ],
+   "give_slip_turn_first_3": [
+    0.6906,
+    0.6566,
+    0.7203
+   ],
+   "give_slip_turn_first_5": [
+    0.711,
+    0.6759,
+    0.7442
+   ],
+   "give_slip_stay_0": [
+    0.6417,
+    0.5453,
+    0.7239
+   ],
+   "give_slip_stay_1": [
+    0.6108,
+    0.5255,
+    0.6842
+   ],
+   "give_slip_stay_2": [
+    0.634,
+    0.5479,
+    0.7113
+   ],
+   "give_slip_stay_3": [
+    0.643,
+    0.5641,
+    0.7118
+   ],
+   "give_slip_stay_4": [
+    0.6335,
+    0.5544,
+    0.7009
+   ],
+   "give_slip_stay_5": [
+    0.6726,
+    0.583,
+    0.7487
+   ],
+   "give_slip_stay_first_0": [
+    0.6988,
+    0.6557,
+    0.7376
+   ],
+   "give_slip_stay_first_3": [
+    0.6889,
+    0.6476,
+    0.7257
+   ],
+   "give_slip_stay_first_5": [
+    0.692,
+    0.6524,
+    0.7267
+   ],
+   "give_slip_best_turn_4": [
+    0.8101,
+    0.7896,
+    0.8314
+   ],
+   "give_slip_best_stay_5": [
+    0.9358,
+    0.9122,
+    0.9579
+   ],
+   "give_slip_lost": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "give_slip_gone": [
+    1.2083,
+    0.6667,
+    1.8333
+   ],
+   "mended_slip_scenes": [
+    3.625,
+    3.1667,
+    3.9583
+   ],
+   "mended_slip_all_four": [
+    0.8333,
+    0.6667,
+    0.9583
+   ],
+   "mended_slip_alive": [
+    20.3333,
+    18.4583,
+    22.0417
+   ],
+   "mended_slip_ears": [
+    4.5833,
+    3.9167,
+    5.1667
+   ],
+   "mended_slip_max_hz": [
+    20.1363,
+    17.7962,
+    22.4629
+   ],
+   "mended_slip_seats": [
+    4.75,
+    4.0417,
+    5.4167
+   ],
+   "mended_slip_short": [
+    1.375,
+    0.875,
+    1.9167
+   ],
+   "mended_slip_mixed": [
+    1.0833,
+    0.625,
+    1.5833
+   ],
+   "mended_slip_doubts": [
+    5610.7083,
+    4366.7885,
+    6936.4396
+   ],
+   "mended_slip_turn_0": [
+    0.0279,
+    0.0195,
+    0.0371
+   ],
+   "mended_slip_turn_1": [
+    0.0871,
+    0.0646,
+    0.1113
+   ],
+   "mended_slip_turn_2": [
+    0.3197,
+    0.2441,
+    0.3993
+   ],
+   "mended_slip_turn_3": [
+    0.4325,
+    0.3311,
+    0.5368
+   ],
+   "mended_slip_turn_4": [
+    0.4453,
+    0.3427,
+    0.5526
+   ],
+   "mended_slip_turn_5": [
+    0.4743,
+    0.3741,
+    0.579
+   ],
+   "mended_slip_turn_first_0": [
+    0.4606,
+    0.4443,
+    0.4768
+   ],
+   "mended_slip_turn_first_3": [
+    0.6306,
+    0.5996,
+    0.6622
+   ],
+   "mended_slip_turn_first_5": [
+    0.6537,
+    0.6227,
+    0.6851
+   ],
+   "mended_slip_stay_0": [
+    0.4475,
+    0.3507,
+    0.5481
+   ],
+   "mended_slip_stay_1": [
+    0.4498,
+    0.3574,
+    0.5471
+   ],
+   "mended_slip_stay_2": [
+    0.4622,
+    0.3652,
+    0.5652
+   ],
+   "mended_slip_stay_3": [
+    0.4675,
+    0.371,
+    0.5662
+   ],
+   "mended_slip_stay_4": [
+    0.45,
+    0.3579,
+    0.5447
+   ],
+   "mended_slip_stay_5": [
+    0.4653,
+    0.3721,
+    0.5599
+   ],
+   "mended_slip_stay_first_0": [
+    0.642,
+    0.6043,
+    0.6815
+   ],
+   "mended_slip_stay_first_3": [
+    0.6342,
+    0.5904,
+    0.6779
+   ],
+   "mended_slip_stay_first_5": [
+    0.6432,
+    0.6088,
+    0.6778
+   ],
+   "mended_slip_best_turn_4": [
+    0.8101,
+    0.7896,
+    0.8314
+   ],
+   "mended_slip_best_stay_5": [
+    0.9358,
+    0.9122,
+    0.9579
+   ],
+   "mended_slip_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_slip_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give-blind": [
+    3.8333,
+    3.5,
+    4.0
+   ],
+   "all_four_give-blind": [
+    0.9583,
+    0.875,
+    1.0
+   ],
+   "alive_give-blind": [
+    11.5417,
+    10.2917,
+    12.4583
+   ],
+   "ears_give-blind": [
+    3.875,
+    3.5,
+    4.125
+   ],
+   "max_hz_give-blind": [
+    0.0783,
+    -0.2025,
+    0.3862
+   ],
+   "turn_0_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn_1_give-blind": [
+    0.0984,
+    0.0815,
+    0.1156
+   ],
+   "turn_2_give-blind": [
+    0.6152,
+    0.5465,
+    0.6703
+   ],
+   "turn_3_give-blind": [
+    0.8849,
+    0.7912,
+    0.9525
+   ],
+   "turn_4_give-blind": [
+    0.8992,
+    0.8076,
+    0.9617
+   ],
+   "turn_5_give-blind": [
+    0.9213,
+    0.8336,
+    0.9766
+   ],
+   "turn_first_0_give-blind": [
+    -0.089,
+    -0.1067,
+    -0.0695
+   ],
+   "turn_first_3_give-blind": [
+    0.2709,
+    0.2354,
+    0.3065
+   ],
+   "turn_first_5_give-blind": [
+    0.2841,
+    0.2504,
+    0.3128
+   ],
+   "stay_0_give-blind": [
+    0.9386,
+    0.8496,
+    0.9939
+   ],
+   "stay_1_give-blind": [
+    0.9286,
+    0.8356,
+    0.9894
+   ],
+   "stay_2_give-blind": [
+    0.9209,
+    0.8245,
+    0.9896
+   ],
+   "stay_3_give-blind": [
+    0.9328,
+    0.8372,
+    1.0
+   ],
+   "stay_4_give-blind": [
+    0.9293,
+    0.8376,
+    0.9892
+   ],
+   "stay_5_give-blind": [
+    0.9349,
+    0.8432,
+    0.9911
+   ],
+   "stay_first_0_give-blind": [
+    0.2781,
+    0.2422,
+    0.3128
+   ],
+   "stay_first_3_give-blind": [
+    0.2819,
+    0.2345,
+    0.3288
+   ],
+   "stay_first_5_give-blind": [
+    0.2841,
+    0.2426,
+    0.3246
+   ],
+   "best_turn_4_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-blind": [
+    -0.9167,
+    -1.0,
+    -0.7917
+   ],
+   "scenes_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "all_four_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_give-mended": [
+    -0.1667,
+    -0.4583,
+    0.0
+   ],
+   "ears_give-mended": [
+    -0.0833,
+    -0.2083,
+    0.0
+   ],
+   "max_hz_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seats_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "short_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixed_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "doubts_give-mended": [
+    -0.4167,
+    -10.75,
+    9.5
+   ],
+   "turn_0_give-mended": [
+    -0.0015,
+    -0.0045,
+    0.0
+   ],
+   "turn_1_give-mended": [
+    -0.0008,
+    -0.0045,
+    0.0021
+   ],
+   "turn_2_give-mended": [
+    0.0153,
+    0.0,
+    0.0385
+   ],
+   "turn_3_give-mended": [
+    0.0293,
+    0.0,
+    0.0737
+   ],
+   "turn_4_give-mended": [
+    0.0299,
+    0.0,
+    0.0754
+   ],
+   "turn_5_give-mended": [
+    0.0266,
+    0.0,
+    0.0724
+   ],
+   "turn_first_0_give-mended": [
+    -0.0042,
+    -0.0127,
+    0.0
+   ],
+   "turn_first_3_give-mended": [
+    0.0048,
+    0.0,
+    0.0122
+   ],
+   "turn_first_5_give-mended": [
+    0.0108,
+    0.0,
+    0.0279
+   ],
+   "stay_0_give-mended": [
+    0.0245,
+    0.0,
+    0.0669
+   ],
+   "stay_1_give-mended": [
+    0.0219,
+    0.0,
+    0.0557
+   ],
+   "stay_2_give-mended": [
+    0.0252,
+    0.0,
+    0.0638
+   ],
+   "stay_3_give-mended": [
+    0.0272,
+    0.0,
+    0.0683
+   ],
+   "stay_4_give-mended": [
+    0.0292,
+    0.0,
+    0.0743
+   ],
+   "stay_5_give-mended": [
+    0.0239,
+    0.0,
+    0.0617
+   ],
+   "stay_first_0_give-mended": [
+    0.0083,
+    0.0,
+    0.0216
+   ],
+   "stay_first_3_give-mended": [
+    0.0016,
+    -0.001,
+    0.0058
+   ],
+   "stay_first_5_give-mended": [
+    0.0078,
+    0.0,
+    0.0199
+   ],
+   "best_turn_4_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-mended": [
+    -0.0833,
+    -0.2083,
+    0.0
+   ],
+   "gone_give-mended": [
+    0.0833,
+    0.0,
+    0.2083
+   ],
+   "scenes_mended-found": [
+    -0.125,
+    -0.375,
+    0.0
+   ],
+   "all_four_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_mended-found": [
+    -1.0833,
+    -2.125,
+    -0.0833
+   ],
+   "ears_mended-found": [
+    -0.5417,
+    -0.875,
+    -0.2083
+   ],
+   "max_hz_mended-found": [
+    0.1492,
+    0.0,
+    0.4104
+   ],
+   "seats_mended-found": [
+    -0.7083,
+    -1.125,
+    -0.3333
+   ],
+   "short_mended-found": [
+    -0.875,
+    -1.3333,
+    -0.4167
+   ],
+   "mixed_mended-found": [
+    -0.125,
+    -0.3333,
+    0.0833
+   ],
+   "doubts_mended-found": [
+    -43.9583,
+    -1000.6719,
+    834.5021
+   ],
+   "turn_0_mended-found": [
+    -0.0063,
+    -0.0155,
+    0.0008
+   ],
+   "turn_1_mended-found": [
+    0.0013,
+    -0.0156,
+    0.0171
+   ],
+   "turn_2_mended-found": [
+    0.0213,
+    -0.0477,
+    0.0909
+   ],
+   "turn_3_mended-found": [
+    0.0354,
+    -0.0646,
+    0.1356
+   ],
+   "turn_4_mended-found": [
+    0.0359,
+    -0.0624,
+    0.1347
+   ],
+   "turn_5_mended-found": [
+    0.0282,
+    -0.0759,
+    0.1265
+   ],
+   "turn_first_0_mended-found": [
+    0.0037,
+    -0.0122,
+    0.0221
+   ],
+   "turn_first_3_mended-found": [
+    0.0095,
+    -0.0197,
+    0.0375
+   ],
+   "turn_first_5_mended-found": [
+    0.0004,
+    -0.0309,
+    0.0276
+   ],
+   "stay_0_mended-found": [
+    0.042,
+    -0.0612,
+    0.1424
+   ],
+   "stay_1_mended-found": [
+    0.0263,
+    -0.0622,
+    0.1107
+   ],
+   "stay_2_mended-found": [
+    0.0163,
+    -0.0792,
+    0.1098
+   ],
+   "stay_3_mended-found": [
+    0.0215,
+    -0.0742,
+    0.1181
+   ],
+   "stay_4_mended-found": [
+    0.0267,
+    -0.0669,
+    0.1196
+   ],
+   "stay_5_mended-found": [
+    0.0435,
+    -0.0482,
+    0.1332
+   ],
+   "stay_first_0_mended-found": [
+    0.021,
+    -0.0137,
+    0.0556
+   ],
+   "stay_first_3_mended-found": [
+    -0.0212,
+    -0.0614,
+    0.0175
+   ],
+   "stay_first_5_mended-found": [
+    0.0135,
+    -0.0167,
+    0.043
+   ],
+   "best_turn_4_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_mended-found": [
+    -0.1667,
+    -0.375,
+    0.0417
+   ],
+   "gone_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give_slip-mended_slip": [
+    0.0833,
+    0.0,
+    0.2083
+   ],
+   "all_four_give_slip-mended_slip": [
+    0.0833,
+    0.0,
+    0.2083
+   ],
+   "alive_give_slip-mended_slip": [
+    -0.5417,
+    -1.375,
+    0.1667
+   ],
+   "ears_give_slip-mended_slip": [
+    -0.2917,
+    -0.5,
+    -0.0833
+   ],
+   "max_hz_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seats_give_slip-mended_slip": [
+    0.25,
+    -0.0417,
+    0.5833
+   ],
+   "short_give_slip-mended_slip": [
+    0.0833,
+    -0.0833,
+    0.25
+   ],
+   "mixed_give_slip-mended_slip": [
+    0.0833,
+    -0.0833,
+    0.25
+   ],
+   "doubts_give_slip-mended_slip": [
+    281.7917,
+    -44.2969,
+    697.3563
+   ],
+   "turn_0_give_slip-mended_slip": [
+    0.0029,
+    -0.0034,
+    0.0102
+   ],
+   "turn_1_give_slip-mended_slip": [
+    0.0341,
+    0.0168,
+    0.053
+   ],
+   "turn_2_give_slip-mended_slip": [
+    0.166,
+    0.0935,
+    0.2461
+   ],
+   "turn_3_give_slip-mended_slip": [
+    0.2061,
+    0.1206,
+    0.298
+   ],
+   "turn_4_give_slip-mended_slip": [
+    0.1974,
+    0.1106,
+    0.2926
+   ],
+   "turn_5_give_slip-mended_slip": [
+    0.1906,
+    0.1031,
+    0.2874
+   ],
+   "turn_first_0_give_slip-mended_slip": [
+    -0.0211,
+    -0.0331,
+    -0.0102
+   ],
+   "turn_first_3_give_slip-mended_slip": [
+    0.06,
+    0.0335,
+    0.089
+   ],
+   "turn_first_5_give_slip-mended_slip": [
+    0.0573,
+    0.0323,
+    0.0848
+   ],
+   "stay_0_give_slip-mended_slip": [
+    0.1941,
+    0.1016,
+    0.2957
+   ],
+   "stay_1_give_slip-mended_slip": [
+    0.161,
+    0.0851,
+    0.2468
+   ],
+   "stay_2_give_slip-mended_slip": [
+    0.1717,
+    0.0923,
+    0.2622
+   ],
+   "stay_3_give_slip-mended_slip": [
+    0.1755,
+    0.0918,
+    0.2737
+   ],
+   "stay_4_give_slip-mended_slip": [
+    0.1835,
+    0.1014,
+    0.274
+   ],
+   "stay_5_give_slip-mended_slip": [
+    0.2073,
+    0.1188,
+    0.3041
+   ],
+   "stay_first_0_give_slip-mended_slip": [
+    0.0567,
+    0.0221,
+    0.0967
+   ],
+   "stay_first_3_give_slip-mended_slip": [
+    0.0546,
+    0.027,
+    0.0857
+   ],
+   "stay_first_5_give_slip-mended_slip": [
+    0.0489,
+    0.0166,
+    0.0846
+   ],
+   "best_turn_4_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give_slip-mended_slip": [
+    -0.0417,
+    -0.125,
+    0.0
+   ],
+   "gone_give_slip-mended_slip": [
+    1.2083,
+    0.6667,
+    1.8333
+   ]
+  },
+  "both": {
+   "give_scenes": [
+    3.8958,
+    3.7083,
+    4.0
+   ],
+   "give_all_four": [
+    0.9583,
+    0.8958,
+    1.0
+   ],
+   "give_alive": [
+    18.125,
+    17.5833,
+    18.5625
+   ],
+   "give_ears": [
+    3.9167,
+    3.7292,
+    4.0417
+   ],
+   "give_max_hz": [
+    19.9465,
+    18.3925,
+    21.5538
+   ],
+   "give_seats": [
+    4.0833,
+    3.8542,
+    4.25
+   ],
+   "give_short": [
+    0.2292,
+    0.125,
+    0.3542
+   ],
+   "give_mixed": [
+    0.1458,
+    0.0625,
+    0.25
+   ],
+   "give_doubts": [
+    3925.8125,
+    3261.7438,
+    4659.2234
+   ],
+   "give_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_turn_1": [
+    0.1075,
+    0.0957,
+    0.1191
+   ],
+   "give_turn_2": [
+    0.6498,
+    0.6107,
+    0.6836
+   ],
+   "give_turn_3": [
+    0.9163,
+    0.8662,
+    0.9533
+   ],
+   "give_turn_4": [
+    0.9314,
+    0.8816,
+    0.9659
+   ],
+   "give_turn_5": [
+    0.9487,
+    0.8997,
+    0.9808
+   ],
+   "give_turn_first_0": [
+    0.4103,
+    0.3995,
+    0.422
+   ],
+   "give_turn_first_3": [
+    0.7869,
+    0.7616,
+    0.8118
+   ],
+   "give_turn_first_5": [
+    0.788,
+    0.7627,
+    0.8116
+   ],
+   "give_stay_0": [
+    0.9608,
+    0.9106,
+    0.9942
+   ],
+   "give_stay_1": [
+    0.9507,
+    0.8997,
+    0.9867
+   ],
+   "give_stay_2": [
+    0.9469,
+    0.8948,
+    0.9848
+   ],
+   "give_stay_3": [
+    0.9579,
+    0.9073,
+    0.9939
+   ],
+   "give_stay_4": [
+    0.953,
+    0.903,
+    0.988
+   ],
+   "give_stay_5": [
+    0.9559,
+    0.9052,
+    0.9899
+   ],
+   "give_stay_first_0": [
+    0.7913,
+    0.7662,
+    0.8146
+   ],
+   "give_stay_first_3": [
+    0.7923,
+    0.763,
+    0.8199
+   ],
+   "give_stay_first_5": [
+    0.7975,
+    0.7689,
+    0.8233
+   ],
+   "give_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_lost": [
+    0.0625,
+    0.0,
+    0.1458
+   ],
+   "give_gone": [
+    0.125,
+    0.0417,
+    0.2292
+   ],
+   "mended_scenes": [
+    3.8958,
+    3.7083,
+    4.0
+   ],
+   "mended_all_four": [
+    0.9583,
+    0.8958,
+    1.0
+   ],
+   "mended_alive": [
+    18.375,
+    17.7911,
+    18.875
+   ],
+   "mended_ears": [
+    4.0417,
+    3.8125,
+    4.2083
+   ],
+   "mended_max_hz": [
+    19.9465,
+    18.3925,
+    21.5538
+   ],
+   "mended_seats": [
+    4.0833,
+    3.8542,
+    4.25
+   ],
+   "mended_short": [
+    0.2292,
+    0.125,
+    0.3542
+   ],
+   "mended_mixed": [
+    0.1458,
+    0.0625,
+    0.25
+   ],
+   "mended_doubts": [
+    3884.1458,
+    3244.9849,
+    4602.0417
+   ],
+   "mended_turn_0": [
+    0.0008,
+    0.0,
+    0.0023
+   ],
+   "mended_turn_1": [
+    0.1033,
+    0.091,
+    0.1157
+   ],
+   "mended_turn_2": [
+    0.6229,
+    0.58,
+    0.6612
+   ],
+   "mended_turn_3": [
+    0.872,
+    0.8171,
+    0.9183
+   ],
+   "mended_turn_4": [
+    0.888,
+    0.8324,
+    0.9348
+   ],
+   "mended_turn_5": [
+    0.9056,
+    0.85,
+    0.9513
+   ],
+   "mended_turn_first_0": [
+    0.4157,
+    0.4045,
+    0.4275
+   ],
+   "mended_turn_first_3": [
+    0.7758,
+    0.7492,
+    0.8014
+   ],
+   "mended_turn_first_5": [
+    0.7738,
+    0.7471,
+    0.7984
+   ],
+   "mended_stay_0": [
+    0.9165,
+    0.8586,
+    0.9635
+   ],
+   "mended_stay_1": [
+    0.9114,
+    0.8519,
+    0.9591
+   ],
+   "mended_stay_2": [
+    0.9124,
+    0.8574,
+    0.9576
+   ],
+   "mended_stay_3": [
+    0.916,
+    0.8602,
+    0.9633
+   ],
+   "mended_stay_4": [
+    0.9103,
+    0.8542,
+    0.9564
+   ],
+   "mended_stay_5": [
+    0.9183,
+    0.8641,
+    0.9621
+   ],
+   "mended_stay_first_0": [
+    0.7767,
+    0.7487,
+    0.8024
+   ],
+   "mended_stay_first_3": [
+    0.7843,
+    0.7544,
+    0.8121
+   ],
+   "mended_stay_first_5": [
+    0.7777,
+    0.7475,
+    0.8059
+   ],
+   "mended_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_lost": [
+    0.1875,
+    0.0833,
+    0.2917
+   ],
+   "mended_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "found_scenes": [
+    3.9583,
+    3.8958,
+    4.0
+   ],
+   "found_all_four": [
+    0.9583,
+    0.8958,
+    1.0
+   ],
+   "found_alive": [
+    18.7292,
+    18.2911,
+    19.2083
+   ],
+   "found_ears": [
+    4.3125,
+    4.1458,
+    4.5
+   ],
+   "found_max_hz": [
+    19.8962,
+    18.318,
+    21.5156
+   ],
+   "found_seats": [
+    4.625,
+    4.3958,
+    4.875
+   ],
+   "found_short": [
+    0.9375,
+    0.6667,
+    1.25
+   ],
+   "found_mixed": [
+    0.1875,
+    0.0833,
+    0.2917
+   ],
+   "found_doubts": [
+    3658.9375,
+    3099.3016,
+    4307.4219
+   ],
+   "found_turn_0": [
+    0.005,
+    0.0011,
+    0.0097
+   ],
+   "found_turn_1": [
+    0.1048,
+    0.0945,
+    0.1147
+   ],
+   "found_turn_2": [
+    0.6216,
+    0.5849,
+    0.6569
+   ],
+   "found_turn_3": [
+    0.8729,
+    0.8263,
+    0.9144
+   ],
+   "found_turn_4": [
+    0.8877,
+    0.8389,
+    0.9302
+   ],
+   "found_turn_5": [
+    0.906,
+    0.8606,
+    0.9454
+   ],
+   "found_turn_first_0": [
+    0.4099,
+    0.4005,
+    0.4199
+   ],
+   "found_turn_first_3": [
+    0.7705,
+    0.7446,
+    0.7965
+   ],
+   "found_turn_first_5": [
+    0.7763,
+    0.7523,
+    0.7999
+   ],
+   "found_stay_0": [
+    0.9176,
+    0.8707,
+    0.9589
+   ],
+   "found_stay_1": [
+    0.9172,
+    0.8769,
+    0.9527
+   ],
+   "found_stay_2": [
+    0.9163,
+    0.8746,
+    0.9525
+   ],
+   "found_stay_3": [
+    0.9236,
+    0.8767,
+    0.9636
+   ],
+   "found_stay_4": [
+    0.9159,
+    0.8696,
+    0.9574
+   ],
+   "found_stay_5": [
+    0.9108,
+    0.8653,
+    0.9526
+   ],
+   "found_stay_first_0": [
+    0.7686,
+    0.7385,
+    0.7979
+   ],
+   "found_stay_first_3": [
+    0.7926,
+    0.7647,
+    0.8196
+   ],
+   "found_stay_first_5": [
+    0.7855,
+    0.7569,
+    0.813
+   ],
+   "found_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "found_lost": [
+    0.2292,
+    0.125,
+    0.3542
+   ],
+   "found_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_scenes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_all_four": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_alive": [
+    6.4583,
+    6.25,
+    6.6875
+   ],
+   "blind_ears": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_max_hz": [
+    19.7875,
+    18.1759,
+    21.4433
+   ],
+   "blind_turn_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_turn_first_0": [
+    0.4971,
+    0.4886,
+    0.506
+   ],
+   "blind_turn_first_3": [
+    0.5011,
+    0.4933,
+    0.5087
+   ],
+   "blind_turn_first_5": [
+    0.5034,
+    0.4944,
+    0.5123
+   ],
+   "blind_stay_0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_4": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_5": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "blind_stay_first_0": [
+    0.5092,
+    0.494,
+    0.526
+   ],
+   "blind_stay_first_3": [
+    0.4962,
+    0.4778,
+    0.5137
+   ],
+   "blind_stay_first_5": [
+    0.4955,
+    0.4803,
+    0.5105
+   ],
+   "blind_best_turn_4": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_best_stay_5": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "blind_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_slip_scenes": [
+    3.8333,
+    3.5833,
+    4.0
+   ],
+   "give_slip_all_four": [
+    0.9375,
+    0.8542,
+    1.0
+   ],
+   "give_slip_alive": [
+    19.7083,
+    18.7286,
+    20.625
+   ],
+   "give_slip_ears": [
+    4.2917,
+    3.9583,
+    4.5625
+   ],
+   "give_slip_max_hz": [
+    19.9506,
+    18.3834,
+    21.5637
+   ],
+   "give_slip_seats": [
+    4.9792,
+    4.5417,
+    5.375
+   ],
+   "give_slip_short": [
+    1.3542,
+    1.0,
+    1.7083
+   ],
+   "give_slip_mixed": [
+    1.1042,
+    0.7917,
+    1.4167
+   ],
+   "give_slip_doubts": [
+    5673.3125,
+    4601.4766,
+    6981.9911
+   ],
+   "give_slip_turn_0": [
+    0.0335,
+    0.0264,
+    0.0404
+   ],
+   "give_slip_turn_1": [
+    0.1327,
+    0.1184,
+    0.1462
+   ],
+   "give_slip_turn_2": [
+    0.5251,
+    0.4787,
+    0.5655
+   ],
+   "give_slip_turn_3": [
+    0.6696,
+    0.6219,
+    0.7088
+   ],
+   "give_slip_turn_4": [
+    0.6742,
+    0.6237,
+    0.7161
+   ],
+   "give_slip_turn_5": [
+    0.7045,
+    0.6493,
+    0.7505
+   ],
+   "give_slip_turn_first_0": [
+    0.4357,
+    0.4262,
+    0.4457
+   ],
+   "give_slip_turn_first_3": [
+    0.6946,
+    0.6721,
+    0.7152
+   ],
+   "give_slip_turn_first_5": [
+    0.7071,
+    0.6841,
+    0.7291
+   ],
+   "give_slip_stay_0": [
+    0.683,
+    0.6278,
+    0.7314
+   ],
+   "give_slip_stay_1": [
+    0.6699,
+    0.6161,
+    0.7188
+   ],
+   "give_slip_stay_2": [
+    0.6911,
+    0.6356,
+    0.7421
+   ],
+   "give_slip_stay_3": [
+    0.6956,
+    0.6427,
+    0.7442
+   ],
+   "give_slip_stay_4": [
+    0.6813,
+    0.631,
+    0.7267
+   ],
+   "give_slip_stay_5": [
+    0.6968,
+    0.6461,
+    0.7433
+   ],
+   "give_slip_stay_first_0": [
+    0.7007,
+    0.6753,
+    0.7248
+   ],
+   "give_slip_stay_first_3": [
+    0.7099,
+    0.6849,
+    0.7341
+   ],
+   "give_slip_stay_first_5": [
+    0.7015,
+    0.6763,
+    0.7256
+   ],
+   "give_slip_best_turn_4": [
+    0.802,
+    0.7886,
+    0.815
+   ],
+   "give_slip_best_stay_5": [
+    0.9285,
+    0.9136,
+    0.9442
+   ],
+   "give_slip_lost": [
+    0.9583,
+    0.8958,
+    1.0
+   ],
+   "give_slip_gone": [
+    1.0833,
+    0.7708,
+    1.4167
+   ],
+   "mended_slip_scenes": [
+    3.7708,
+    3.5208,
+    3.9375
+   ],
+   "mended_slip_all_four": [
+    0.875,
+    0.7708,
+    0.9583
+   ],
+   "mended_slip_alive": [
+    20.6667,
+    19.5833,
+    21.5833
+   ],
+   "mended_slip_ears": [
+    4.75,
+    4.375,
+    5.0625
+   ],
+   "mended_slip_max_hz": [
+    19.9248,
+    18.3455,
+    21.5441
+   ],
+   "mended_slip_seats": [
+    4.8542,
+    4.4583,
+    5.1875
+   ],
+   "mended_slip_short": [
+    1.3125,
+    0.9792,
+    1.6255
+   ],
+   "mended_slip_mixed": [
+    1.0625,
+    0.7911,
+    1.3542
+   ],
+   "mended_slip_doubts": [
+    5598.1667,
+    4533.5688,
+    6868.3318
+   ],
+   "mended_slip_turn_0": [
+    0.0331,
+    0.0264,
+    0.0401
+   ],
+   "mended_slip_turn_1": [
+    0.0967,
+    0.0823,
+    0.1106
+   ],
+   "mended_slip_turn_2": [
+    0.3471,
+    0.2932,
+    0.4004
+   ],
+   "mended_slip_turn_3": [
+    0.4461,
+    0.381,
+    0.5107
+   ],
+   "mended_slip_turn_4": [
+    0.461,
+    0.395,
+    0.5278
+   ],
+   "mended_slip_turn_5": [
+    0.4932,
+    0.4275,
+    0.5588
+   ],
+   "mended_slip_turn_first_0": [
+    0.4589,
+    0.4485,
+    0.4702
+   ],
+   "mended_slip_turn_first_3": [
+    0.6328,
+    0.6114,
+    0.6533
+   ],
+   "mended_slip_turn_first_5": [
+    0.6479,
+    0.6276,
+    0.6678
+   ],
+   "mended_slip_stay_0": [
+    0.4671,
+    0.3989,
+    0.5357
+   ],
+   "mended_slip_stay_1": [
+    0.4735,
+    0.4051,
+    0.5428
+   ],
+   "mended_slip_stay_2": [
+    0.504,
+    0.4335,
+    0.5759
+   ],
+   "mended_slip_stay_3": [
+    0.4871,
+    0.4162,
+    0.5592
+   ],
+   "mended_slip_stay_4": [
+    0.4689,
+    0.4012,
+    0.5377
+   ],
+   "mended_slip_stay_5": [
+    0.4773,
+    0.4114,
+    0.5423
+   ],
+   "mended_slip_stay_first_0": [
+    0.6432,
+    0.617,
+    0.6683
+   ],
+   "mended_slip_stay_first_3": [
+    0.651,
+    0.624,
+    0.6777
+   ],
+   "mended_slip_stay_first_5": [
+    0.6476,
+    0.6242,
+    0.6713
+   ],
+   "mended_slip_best_turn_4": [
+    0.802,
+    0.7886,
+    0.815
+   ],
+   "mended_slip_best_stay_5": [
+    0.9285,
+    0.9136,
+    0.9442
+   ],
+   "mended_slip_lost": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mended_slip_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give-blind": [
+    3.8958,
+    3.7083,
+    4.0
+   ],
+   "all_four_give-blind": [
+    0.9583,
+    0.8958,
+    1.0
+   ],
+   "alive_give-blind": [
+    11.6667,
+    11.0208,
+    12.1875
+   ],
+   "ears_give-blind": [
+    3.9167,
+    3.7292,
+    4.0417
+   ],
+   "max_hz_give-blind": [
+    0.159,
+    -0.0527,
+    0.3969
+   ],
+   "turn_0_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn_1_give-blind": [
+    0.1075,
+    0.0957,
+    0.1191
+   ],
+   "turn_2_give-blind": [
+    0.6498,
+    0.6107,
+    0.6836
+   ],
+   "turn_3_give-blind": [
+    0.9163,
+    0.8662,
+    0.9533
+   ],
+   "turn_4_give-blind": [
+    0.9314,
+    0.8816,
+    0.9659
+   ],
+   "turn_5_give-blind": [
+    0.9487,
+    0.8997,
+    0.9808
+   ],
+   "turn_first_0_give-blind": [
+    -0.0868,
+    -0.0993,
+    -0.0744
+   ],
+   "turn_first_3_give-blind": [
+    0.2858,
+    0.2596,
+    0.3117
+   ],
+   "turn_first_5_give-blind": [
+    0.2846,
+    0.2596,
+    0.3081
+   ],
+   "stay_0_give-blind": [
+    0.9608,
+    0.9106,
+    0.9942
+   ],
+   "stay_1_give-blind": [
+    0.9507,
+    0.8997,
+    0.9867
+   ],
+   "stay_2_give-blind": [
+    0.9469,
+    0.8948,
+    0.9848
+   ],
+   "stay_3_give-blind": [
+    0.9579,
+    0.9073,
+    0.9939
+   ],
+   "stay_4_give-blind": [
+    0.953,
+    0.903,
+    0.988
+   ],
+   "stay_5_give-blind": [
+    0.9559,
+    0.9052,
+    0.9899
+   ],
+   "stay_first_0_give-blind": [
+    0.2821,
+    0.252,
+    0.3097
+   ],
+   "stay_first_3_give-blind": [
+    0.2961,
+    0.2643,
+    0.326
+   ],
+   "stay_first_5_give-blind": [
+    0.302,
+    0.2717,
+    0.3304
+   ],
+   "best_turn_4_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-blind": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-blind": [
+    -0.9375,
+    -1.0,
+    -0.8542
+   ],
+   "scenes_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "all_four_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_give-mended": [
+    -0.25,
+    -0.4792,
+    -0.0625
+   ],
+   "ears_give-mended": [
+    -0.125,
+    -0.2292,
+    -0.0417
+   ],
+   "max_hz_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "seats_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "short_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixed_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "doubts_give-mended": [
+    41.6667,
+    -3.5839,
+    124.4167
+   ],
+   "turn_0_give-mended": [
+    -0.0008,
+    -0.0023,
+    0.0
+   ],
+   "turn_1_give-mended": [
+    0.0042,
+    -0.0002,
+    0.0094
+   ],
+   "turn_2_give-mended": [
+    0.0269,
+    0.0088,
+    0.0497
+   ],
+   "turn_3_give-mended": [
+    0.0444,
+    0.0146,
+    0.0814
+   ],
+   "turn_4_give-mended": [
+    0.0434,
+    0.0137,
+    0.0794
+   ],
+   "turn_5_give-mended": [
+    0.0431,
+    0.0143,
+    0.08
+   ],
+   "turn_first_0_give-mended": [
+    -0.0054,
+    -0.0111,
+    -0.0011
+   ],
+   "turn_first_3_give-mended": [
+    0.0111,
+    0.0034,
+    0.0212
+   ],
+   "turn_first_5_give-mended": [
+    0.0142,
+    0.0042,
+    0.0269
+   ],
+   "stay_0_give-mended": [
+    0.0444,
+    0.0143,
+    0.0826
+   ],
+   "stay_1_give-mended": [
+    0.0394,
+    0.011,
+    0.0776
+   ],
+   "stay_2_give-mended": [
+    0.0345,
+    0.01,
+    0.0653
+   ],
+   "stay_3_give-mended": [
+    0.0419,
+    0.0139,
+    0.0763
+   ],
+   "stay_4_give-mended": [
+    0.0427,
+    0.0132,
+    0.0785
+   ],
+   "stay_5_give-mended": [
+    0.0375,
+    0.0126,
+    0.0694
+   ],
+   "stay_first_0_give-mended": [
+    0.0146,
+    0.0041,
+    0.0282
+   ],
+   "stay_first_3_give-mended": [
+    0.008,
+    0.001,
+    0.017
+   ],
+   "stay_first_5_give-mended": [
+    0.0198,
+    0.0055,
+    0.0387
+   ],
+   "best_turn_4_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give-mended": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give-mended": [
+    -0.125,
+    -0.2292,
+    -0.0417
+   ],
+   "gone_give-mended": [
+    0.125,
+    0.0417,
+    0.2292
+   ],
+   "scenes_mended-found": [
+    -0.0625,
+    -0.2083,
+    0.0417
+   ],
+   "all_four_mended-found": [
+    0.0,
+    -0.0625,
+    0.0625
+   ],
+   "alive_mended-found": [
+    -0.3542,
+    -0.9583,
+    0.2292
+   ],
+   "ears_mended-found": [
+    -0.2708,
+    -0.5,
+    -0.0417
+   ],
+   "max_hz_mended-found": [
+    0.0502,
+    -0.069,
+    0.2008
+   ],
+   "seats_mended-found": [
+    -0.5417,
+    -0.8125,
+    -0.2708
+   ],
+   "short_mended-found": [
+    -0.7083,
+    -1.0625,
+    -0.3958
+   ],
+   "mixed_mended-found": [
+    -0.0417,
+    -0.1875,
+    0.1042
+   ],
+   "doubts_mended-found": [
+    225.2083,
+    -388.0229,
+    810.8964
+   ],
+   "turn_0_mended-found": [
+    -0.0042,
+    -0.0092,
+    -0.0003
+   ],
+   "turn_1_mended-found": [
+    -0.0015,
+    -0.0123,
+    0.0086
+   ],
+   "turn_2_mended-found": [
+    0.0013,
+    -0.0363,
+    0.0404
+   ],
+   "turn_3_mended-found": [
+    -0.001,
+    -0.0549,
+    0.0547
+   ],
+   "turn_4_mended-found": [
+    0.0003,
+    -0.0558,
+    0.0559
+   ],
+   "turn_5_mended-found": [
+    -0.0003,
+    -0.0585,
+    0.0557
+   ],
+   "turn_first_0_mended-found": [
+    0.0058,
+    -0.0034,
+    0.0155
+   ],
+   "turn_first_3_mended-found": [
+    0.0053,
+    -0.0149,
+    0.0253
+   ],
+   "turn_first_5_mended-found": [
+    -0.0025,
+    -0.0213,
+    0.0157
+   ],
+   "stay_0_mended-found": [
+    -0.0012,
+    -0.0624,
+    0.0622
+   ],
+   "stay_1_mended-found": [
+    -0.0058,
+    -0.063,
+    0.049
+   ],
+   "stay_2_mended-found": [
+    -0.0039,
+    -0.0588,
+    0.0505
+   ],
+   "stay_3_mended-found": [
+    -0.0075,
+    -0.0622,
+    0.0477
+   ],
+   "stay_4_mended-found": [
+    -0.0056,
+    -0.059,
+    0.0491
+   ],
+   "stay_5_mended-found": [
+    0.0075,
+    -0.0459,
+    0.0628
+   ],
+   "stay_first_0_mended-found": [
+    0.0081,
+    -0.0216,
+    0.0365
+   ],
+   "stay_first_3_mended-found": [
+    -0.0084,
+    -0.035,
+    0.0176
+   ],
+   "stay_first_5_mended-found": [
+    -0.0079,
+    -0.0304,
+    0.0143
+   ],
+   "best_turn_4_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_mended-found": [
+    -0.0417,
+    -0.1875,
+    0.1042
+   ],
+   "gone_mended-found": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scenes_give_slip-mended_slip": [
+    0.0625,
+    0.0,
+    0.1458
+   ],
+   "all_four_give_slip-mended_slip": [
+    0.0625,
+    0.0,
+    0.1458
+   ],
+   "alive_give_slip-mended_slip": [
+    -0.9583,
+    -1.4583,
+    -0.4375
+   ],
+   "ears_give_slip-mended_slip": [
+    -0.4583,
+    -0.6458,
+    -0.2917
+   ],
+   "max_hz_give_slip-mended_slip": [
+    0.0258,
+    0.0,
+    0.0775
+   ],
+   "seats_give_slip-mended_slip": [
+    0.125,
+    -0.0208,
+    0.3125
+   ],
+   "short_give_slip-mended_slip": [
+    0.0417,
+    -0.0625,
+    0.1458
+   ],
+   "mixed_give_slip-mended_slip": [
+    0.0417,
+    -0.0417,
+    0.125
+   ],
+   "doubts_give_slip-mended_slip": [
+    75.1458,
+    -170.4677,
+    336.1677
+   ],
+   "turn_0_give_slip-mended_slip": [
+    0.0004,
+    -0.0057,
+    0.0062
+   ],
+   "turn_1_give_slip-mended_slip": [
+    0.0361,
+    0.0234,
+    0.0487
+   ],
+   "turn_2_give_slip-mended_slip": [
+    0.178,
+    0.1284,
+    0.2279
+   ],
+   "turn_3_give_slip-mended_slip": [
+    0.2235,
+    0.1646,
+    0.2822
+   ],
+   "turn_4_give_slip-mended_slip": [
+    0.2132,
+    0.1538,
+    0.2723
+   ],
+   "turn_5_give_slip-mended_slip": [
+    0.2113,
+    0.152,
+    0.2699
+   ],
+   "turn_first_0_give_slip-mended_slip": [
+    -0.0233,
+    -0.033,
+    -0.0141
+   ],
+   "turn_first_3_give_slip-mended_slip": [
+    0.0618,
+    0.0439,
+    0.0814
+   ],
+   "turn_first_5_give_slip-mended_slip": [
+    0.0591,
+    0.0414,
+    0.0774
+   ],
+   "stay_0_give_slip-mended_slip": [
+    0.2159,
+    0.1542,
+    0.2786
+   ],
+   "stay_1_give_slip-mended_slip": [
+    0.1964,
+    0.1369,
+    0.2571
+   ],
+   "stay_2_give_slip-mended_slip": [
+    0.1871,
+    0.1319,
+    0.2428
+   ],
+   "stay_3_give_slip-mended_slip": [
+    0.2085,
+    0.1479,
+    0.2704
+   ],
+   "stay_4_give_slip-mended_slip": [
+    0.2124,
+    0.1537,
+    0.2699
+   ],
+   "stay_5_give_slip-mended_slip": [
+    0.2195,
+    0.1576,
+    0.283
+   ],
+   "stay_first_0_give_slip-mended_slip": [
+    0.0575,
+    0.0345,
+    0.0821
+   ],
+   "stay_first_3_give_slip-mended_slip": [
+    0.0589,
+    0.0371,
+    0.0809
+   ],
+   "stay_first_5_give_slip-mended_slip": [
+    0.054,
+    0.034,
+    0.0755
+   ],
+   "best_turn_4_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_stay_5_give_slip-mended_slip": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_give_slip-mended_slip": [
+    -0.0417,
+    -0.1042,
+    0.0
+   ],
+   "gone_give_slip-mended_slip": [
+    1.0833,
+    0.7708,
+    1.4167
+   ]
+  }
+ }
+}
