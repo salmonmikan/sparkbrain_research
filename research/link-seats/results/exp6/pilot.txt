@@ -1,0 +1,24 @@
+Small tries before experiment 6 (8 used wirings from 14401, seed 5400; not evidence; raw is not kept).
+Field 'told' of knows.py, births at rest. Every new order shares one place with the first, by lot
+(as returns.drawn). In points. Written by scripts outside the repo.
+
+1. 13 rounds, lead of the first order before each round, mean of 8
+   back (taught again every 3rd round): 17 23 10 11 20 14 12 23 12 11 14 5 5
+   gone (another new order instead):    17 23 10 11 8 8 5 2 0 0 0 -9 -5
+   back - gone just before rounds 6, 9, 12: mean 9.6, SD over wirings 10.3
+     per wiring: 0 16 8 15 6 -2 4 29
+   gone, the same rounds, minus half of what was there just after teaching: mean -8.5, SD 12.3
+
+2. 27 rounds, back
+   first order, before each return: -2 11 12 11 5 7 6 12 7 ; after it: 17 19 18 16 11 14 17 19 18
+   taken in, new orders: 9 19 15 26 24 12 12 9 13 9 0 20 7 6 7 11 16 24
+   last 9 rounds: new orders take in 11.9 (SD 8.6); before a return 8.4 are left (SD 11.4),
+     that minus half of just after teaching (16.7) = 0.0 (SD 6.3)
+   newborn fields were not run
+
+3. 27 rounds, back, with one more rule: the weight of a link that is taught again more than 60 s
+   after it was last taught goes back to its birth value 4 times as slowly from then on
+   first order, before each return: -2 13 15 14 16 10 15 11 15 ; after it: 17 19 20 17 18 16 25 19 22
+   last 9 rounds: new orders take in 6.0 (SD 6.6); before a return 13.5 are left
+   with the rule minus without: left +5.1 (SD 22.6; per wiring 16 42 -29 -19 15 3 17 -4), taken in -5.9
+   The rule is not in the main run and its code is not kept.

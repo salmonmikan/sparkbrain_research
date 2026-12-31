@@ -5,7 +5,7 @@ question = "新しい順を教え続けても、場はつながりを生やし�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5"]
+branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6"]
 prs = [374, 378, 388, 398, 422]
 runtime = "研究限定"
 updated = 2027-01-01
@@ -28,7 +28,7 @@ updated = 2027-01-01
 
 8. **直接かどうかを外から教えると、1 時間、覚えながら残せた。細胞が自分で知る形では、決まらない。** 休みにも生える形で、外から教える場は、1 時間たっても 16 ポイント入り（生まれたての場は 18）、最初の順は 15 → 19。両方の線を満たした最初の場。細胞が自分で知る場は 13 入り（20）、15 → 14 で、どちらの線も決まらない。学ぶ発火を同じ数だけくじで選ぶと、ほとんど入らない（1）。別の場所に教えたときだけの話（C021〜C025）。
 
-くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)。次は、場所が重なるときに、戻ってくる順は残り、戻らない順は忘れられるかを確かめる（実験6）。
+くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)。次は、場所が重なるときに、戻ってくる順は残り、戻らない順は忘れられるかを確かめる（実験6。[計画](notes/exp6_plan_20270101.md)）。
 
 目標「初期化なしで24時間、学習・記憶・忘却・適応を続ける」（ゆうきさん、2026-12-31）に向けた、ロードマップからの研究の 1 つ。
 
