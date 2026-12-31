@@ -80,6 +80,35 @@ def test_a_seat_takes_the_changed_rule_and_only_that() -> None:
     assert sum(k == ear for _, k, _ in life.strained) >= life.shape.need
 
 
+def test_what_the_seat_gave_up_is_said_later_and_nothing_else() -> None:
+    w = grown()
+    life = w.life
+    ear = next(e for e in life.ears if w.has(e) == w.three(0))
+    for s in [0, 1, 2, 3] * 8:
+        w.visit(s)
+    asked: list[tuple[int, float]] = []
+    real = life.g.lib.sim_delay
+    life.g.lib = Proxy(life.g.lib, lambda p, u, d: (asked.append((u, d.value)), real(p, u, d)))
+    cue, rest = w.pairs[w.odd]
+    life.put_off(ear, tuple(cue), tuple(rest), 7.0)
+    ring = next(r for r, e in life.ear_of.items() if e == ear)
+    for unit, ms in asked:
+        s = life.at[unit]
+        assert ring in s.source and ms == float(s.delay[0]) + 7.0
+        assert life.shares(s.target, life.row[list(rest)])
+    assert asked
+
+
+class Proxy:
+    """The library, but for one call."""
+
+    def __init__(self, lib: Any, delay: Any) -> None:
+        self.lib, self.sim_delay = lib, delay
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.lib, name)
+
+
 def test_the_old_rule_coming_again_makes_the_seat_firm() -> None:
     w = grown()
     life = w.life

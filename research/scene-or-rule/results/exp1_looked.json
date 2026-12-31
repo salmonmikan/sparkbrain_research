@@ -1,0 +1,520 @@
+{
+ "bend_same": {
+  "why": {
+   "right": 40
+  },
+  "both_have_a_seat": 0.0,
+  "bent": {
+   "0": 35,
+   "1": 5
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   5.0,
+   71.256,
+   0.0
+  ],
+  "odd_early": [
+   0.688,
+   0.6047,
+   0.7641
+  ],
+  "odd_mid": [
+   0.6828,
+   0.599,
+   0.7589
+  ],
+  "odd_late": [
+   0.6939,
+   0.6051,
+   0.7734
+  ],
+  "kept_late": [
+   0.7856,
+   0.7432,
+   0.8265
+  ],
+  "first_it_late": [
+   0.755,
+   0.7184,
+   0.79
+  ],
+  "odd_late_wirings_under_half": 9,
+  "seeds_not_right": []
+ },
+ "bend_rule": {
+  "why": {
+   "right": 34,
+   "changed, and a second seat has it too": 5,
+   "taken as another scene": 1
+  },
+  "both_have_a_seat": 0.0,
+  "bent": {
+   "0": 1,
+   "1": 34,
+   "2": 4,
+   "3": 1
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   4.0,
+   81.44,
+   1.0
+  ],
+  "odd_early": [
+   0.3406,
+   0.2594,
+   0.4245
+  ],
+  "odd_mid": [
+   0.5651,
+   0.4589,
+   0.6615
+  ],
+  "odd_late": [
+   0.5818,
+   0.4887,
+   0.6678
+  ],
+  "kept_late": [
+   0.7669,
+   0.714,
+   0.8157
+  ],
+  "first_it_late": [
+   0.7052,
+   0.6619,
+   0.7455
+  ],
+  "odd_late_wirings_under_half": 18,
+  "seeds_not_right": [
+   9401,
+   9409,
+   9417,
+   9419,
+   9444,
+   9445
+  ]
+ },
+ "bend_new": {
+  "why": {
+   "right": 37,
+   "nobody has it": 3
+  },
+  "both_have_a_seat": 0.925,
+  "bent": {
+   "0": 34,
+   "1": 5,
+   "2": 1
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   5.0,
+   77.4305,
+   0.0
+  ],
+  "odd_early": [
+   0.6781,
+   0.5781,
+   0.7734
+  ],
+  "odd_mid": [
+   0.7438,
+   0.6531,
+   0.825
+  ],
+  "odd_late": [
+   0.7588,
+   0.6761,
+   0.8294
+  ],
+  "kept_late": [
+   0.6391,
+   0.575,
+   0.6989
+  ],
+  "first_it_late": [
+   0.679,
+   0.627,
+   0.7286
+  ],
+  "odd_late_wirings_under_half": 6,
+  "seeds_not_right": [
+   9405,
+   9406,
+   9417
+  ]
+ },
+ "bend_twin": {
+  "why": {
+   "right": 27,
+   "the two changed seats": 8,
+   "nobody has it": 5
+  },
+  "both_have_a_seat": 0.875,
+  "bent": {
+   "0": 18,
+   "1": 14,
+   "2": 4,
+   "3": 3,
+   "6": 1
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   5.0,
+   85.6815,
+   0.0
+  ],
+  "odd_early": [
+   0.3057,
+   0.2297,
+   0.3797
+  ],
+  "odd_mid": [
+   0.3734,
+   0.2792,
+   0.4641
+  ],
+  "odd_late": [
+   0.4025,
+   0.3204,
+   0.4802
+  ],
+  "kept_late": [
+   0.7499,
+   0.6986,
+   0.7978
+  ],
+  "first_it_late": [
+   0.6341,
+   0.5888,
+   0.6769
+  ],
+  "odd_late_wirings_under_half": 24,
+  "seeds_not_right": [
+   9403,
+   9405,
+   9406,
+   9408,
+   9410,
+   9415,
+   9416,
+   9419,
+   9448,
+   9454,
+   9455,
+   9456,
+   9459
+  ]
+ },
+ "stay_rule": {
+  "why": {
+   "right": 34,
+   "changed, and a second seat has it too": 5,
+   "taken as another scene": 1
+  },
+  "both_have_a_seat": 0.0,
+  "bent": {
+   "0": 1,
+   "1": 34,
+   "2": 3,
+   "3": 2
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   4.0,
+   81.44,
+   1.0
+  ],
+  "odd_early": [
+   0.2495,
+   0.1823,
+   0.3193
+  ],
+  "odd_mid": [
+   0.3146,
+   0.2307,
+   0.4
+  ],
+  "odd_late": [
+   0.3633,
+   0.2665,
+   0.4614
+  ],
+  "kept_late": [
+   0.7817,
+   0.7389,
+   0.8228
+  ],
+  "first_it_late": [
+   0.6422,
+   0.6014,
+   0.6815
+  ],
+  "odd_late_wirings_under_half": 25,
+  "seeds_not_right": [
+   9401,
+   9409,
+   9417,
+   9419,
+   9444,
+   9445
+  ]
+ },
+ "give_rule": {
+  "why": {
+   "taken as another scene": 36,
+   "nobody has it": 2,
+   "not every scene had a seat before the change": 2
+  },
+  "both_have_a_seat": 0.525,
+  "bent": {
+   "0": 40
+  },
+  "odd_early": [
+   0.3271,
+   0.2474,
+   0.412
+  ],
+  "odd_mid": [
+   0.3729,
+   0.2802,
+   0.4646
+  ],
+  "odd_late": [
+   0.4684,
+   0.3746,
+   0.557
+  ],
+  "kept_late": [
+   0.7452,
+   0.6947,
+   0.7941
+  ],
+  "first_it_late": [
+   0.6529,
+   0.608,
+   0.6978
+  ],
+  "odd_late_wirings_under_half": 20,
+  "seeds_not_right": [
+   9400,
+   9401,
+   9402,
+   9403,
+   9404,
+   9405,
+   9406,
+   9407,
+   9408,
+   9409,
+   9410,
+   9411,
+   9412,
+   9413,
+   9414,
+   9415,
+   9416,
+   9417,
+   9418,
+   9419,
+   9440,
+   9441,
+   9442,
+   9443,
+   9444,
+   9445,
+   9446,
+   9447,
+   9448,
+   9449,
+   9450,
+   9451,
+   9452,
+   9453,
+   9454,
+   9455,
+   9456,
+   9457,
+   9458,
+   9459
+  ]
+ },
+ "asis_rule": {
+  "why": {
+   "taken as another scene": 37,
+   "nobody has it": 3
+  },
+  "both_have_a_seat": 0.3,
+  "bent": {
+   "0": 40
+  },
+  "odd_early": [
+   0.2818,
+   0.2057,
+   0.3599
+  ],
+  "odd_mid": [
+   0.2917,
+   0.2229,
+   0.3651
+  ],
+  "odd_late": [
+   0.3665,
+   0.2937,
+   0.4334
+  ],
+  "kept_late": [
+   0.64,
+   0.5829,
+   0.6924
+  ],
+  "first_it_late": [
+   0.5488,
+   0.4996,
+   0.595
+  ],
+  "odd_late_wirings_under_half": 27,
+  "seeds_not_right": [
+   9400,
+   9401,
+   9402,
+   9403,
+   9404,
+   9405,
+   9406,
+   9407,
+   9408,
+   9409,
+   9410,
+   9411,
+   9412,
+   9413,
+   9414,
+   9415,
+   9416,
+   9417,
+   9418,
+   9419,
+   9440,
+   9441,
+   9442,
+   9443,
+   9444,
+   9445,
+   9446,
+   9447,
+   9448,
+   9449,
+   9450,
+   9451,
+   9452,
+   9453,
+   9454,
+   9455,
+   9456,
+   9457,
+   9458,
+   9459
+  ]
+ },
+ "hasty_twin": {
+  "why": {
+   "right": 11,
+   "nobody has it": 9,
+   "scene 0 lost its seat": 8,
+   "not every scene had a seat before the change": 6,
+   "the two changed seats": 5,
+   "another scene lost its seat": 1
+  },
+  "both_have_a_seat": 0.425,
+  "bent": {
+   "3": 1,
+   "11": 1,
+   "12": 3,
+   "16": 2,
+   "17": 2,
+   "18": 1,
+   "20": 3,
+   "21": 1,
+   "25": 2,
+   "26": 1,
+   "27": 1,
+   "28": 1,
+   "29": 1,
+   "30": 1,
+   "31": 2,
+   "32": 1,
+   "33": 1,
+   "34": 1,
+   "36": 3,
+   "38": 2,
+   "44": 1,
+   "45": 1,
+   "49": 1,
+   "52": 1,
+   "56": 1,
+   "62": 1,
+   "68": 1,
+   "76": 1,
+   "84": 1
+  },
+  "first_bend_times_strained_seconds_right_pair": [
+   1.0,
+   0.247,
+   0.0
+  ],
+  "odd_early": [
+   0.3479,
+   0.2641,
+   0.425
+  ],
+  "odd_mid": [
+   0.326,
+   0.2453,
+   0.4078
+  ],
+  "odd_late": [
+   0.3488,
+   0.2676,
+   0.4309
+  ],
+  "kept_late": [
+   0.7406,
+   0.681,
+   0.7936
+  ],
+  "first_it_late": [
+   0.61,
+   0.5567,
+   0.6593
+  ],
+  "odd_late_wirings_under_half": 27,
+  "seeds_not_right": [
+   9401,
+   9402,
+   9404,
+   9405,
+   9406,
+   9407,
+   9408,
+   9409,
+   9410,
+   9412,
+   9413,
+   9414,
+   9415,
+   9416,
+   9417,
+   9418,
+   9440,
+   9442,
+   9443,
+   9444,
+   9445,
+   9447,
+   9449,
+   9450,
+   9452,
+   9453,
+   9454,
+   9455,
+   9458
+  ]
+ }
+}
