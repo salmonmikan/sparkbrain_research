@@ -67,7 +67,7 @@ def rounds(
     own: list[Any],
     taught: list[Any],
     how: tuple[bool, float, float],
-    touch: tuple[float, bool] | None = None,
+    touch: tuple[Any, ...] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Looks (round, before or after its order) and what the links have come to. ``touch``: what
     seats.touched is given, for the arms of touch.py."""
@@ -80,7 +80,7 @@ def rounds(
     seats.use(live, 0.01, False, seed)
     seats.reopen(live, *how)
     if touch is not None:
-        seats.touched(live, touch[0], seed, touch[1])
+        seats.touched(live, touch[0], seed, *touch[1:])
     live.switch(RULE)
     live.run(SETTLE_MS)
     looks, counts = [], []
@@ -96,7 +96,8 @@ def rounds(
         live.run(REST_MS)
         looks.append(full.look(seed, topology, at, own, live))
         births, back, _ = seats.seen(live)
-        counts.append([(births >= 8).mean(), births.sum(), back])
+        row = [(births >= 8).mean(), births.sum(), back]
+        counts.append(row if touch is None else [*row, seats.teaching(live)])
     return np.array(looks).reshape(len(taught), 2, PLACES, PLACES), np.array(counts)
 
 
@@ -106,19 +107,22 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
 
 
 def collect(
-    topologies: range, seed: int, jobs: int, needed: int, n: int, arms: dict[str, Any]
-) -> dict[str, Any]:
-    """``arms``: what ``rounds`` is given after the orders, for each arm."""
+    topologies: range, seed: int, jobs: int, needed: int, n: int, arms: dict[str, Any],
+    young: dict[str, Any],
+) -> dict[str, Any]:  # fmt: skip
+    """``arms``: what ``rounds`` is given after the orders, for each arm. ``young``: the same,
+    for arms of which only the newborn fields are run."""
+    every = arms | young
     with Pool(jobs) as pool:
         found = full.find(pool, topologies, jobs, needed)
         orders = {t: drawn(seed, t, found[t][0], n) for t in found}
         todo: list[tuple[str, int, str, list[Any]]] = []
         for t, o in orders.items():
             todo += [("hour", t, a, o) for a in arms]
-            todo += [("newborn", t, a, [x]) for a in arms for x in sorted(set(o[-LATE:]))]
+            todo += [("newborn", t, a, [x]) for a in every for x in sorted(set(o[-LATE:]))]
         # the long ones first, so that no core is left waiting at the end
         todo.sort(key=lambda x: -len(x[3]))
-        sent = [(seed, t, *found[t], o, arms[a]) for _, t, a, o in todo]
+        sent = [(seed, t, *found[t], o, every[a]) for _, t, a, o in todo]
         got = dict(zip([(k, t, a, *o[:1]) for k, t, a, o in todo],
                        pool.map(life, sent, chunksize=1), strict=True))  # fmt: skip
     use = list(found)
@@ -126,7 +130,8 @@ def collect(
     def new(t: int, a: str) -> list[np.ndarray]:
         return [got["newborn", t, a, x][0][0] for x in orders[t][-LATE:]]
 
-    return {
+    more = {"young": np.array([[new(t, a) for a in young] for t in use])} if young else {}
+    return more | {
         "looks": np.array([[got["hour", t, a, orders[t][0]][0] for a in arms] for t in use]),
         "counts": np.array([[got["hour", t, a, orders[t][0]][1] for a in arms] for t in use]),
         "newborn": np.array([[new(t, a) for a in arms] for t in use]),
@@ -220,6 +225,7 @@ def main(
     fresh: tuple[int, int, int] = (14401, 14521, 5400),
     extra: dict[str, Any] | None = None,
     level: float = LEVEL,
+    young: dict[str, Any] | None = None,
 ) -> None:
     """``name``, ``arms`` (see collect), ``summing``, ``fresh``, ``extra`` (added to the
     config) and ``level`` (that of ``summing``) are touch.py's when that is what runs."""
@@ -241,7 +247,7 @@ def main(
         print("summary.json matches raw.npz")
         return
     a.out.mkdir(parents=True, exist_ok=True)
-    raw = collect(range(*a.topologies), a.seed, a.jobs, a.needed, a.rounds, arms)
+    raw = collect(range(*a.topologies), a.seed, a.jobs, a.needed, a.rounds, arms, young or {})
     np.savez_compressed(a.out / "raw.npz", **raw)
     summary = summing(raw)
     where = order.exp1.shown(a.out)
