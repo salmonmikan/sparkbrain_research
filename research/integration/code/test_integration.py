@@ -283,6 +283,8 @@ def gate_wiring(k, **values):
     for a in gate.ARMS:
         v = {x: 0.2 for w in gate.READ.values() for x in sum(w.values(), ())}
         v |= {x: -0.2 for x in gate.MUST_FAIL.values()}
+        v |= {f"{x}_{t}": 0.3 for x in ("order", "cont") for t in ("young", "taught_1", "taught_2")}
+        v |= {"order_hour_1": 0.2, "cont_hour_1": 0.2}
         for h in gate.HOURS:
             v |= {f"hz_low_{h}": 2.0, f"hz_high_{h}": 5.0, f"fullest_{h}": 40.0}
         row |= {f"{x}_{a}": y + k / 1000 for x, y in (v | values).items()}
@@ -294,11 +296,12 @@ def test_the_words_of_the_gate():
         rows = [gate_wiring(k, **values) for k in range(8)]
         return gate.over_wirings(rows)["verdict"]["kept_2"]
 
-    assert said()["answer"] == "yes" and said()["wirings_with_all"] == 1 and not said()["no_use"]
+    assert said()["answer"] == "yes" and said()["wirings_with_all"] == 1
     assert said(learn_order_2=-0.1)["answer"] == "no"
     assert said(learn_order_2=-0.0035)["answer"] == "undecided"
     assert said(fullest_2=120.0)["answer"] == "undecided"
-    assert said(unused_cont_2=0.1)["no_use"] == ["memory_cont_2"]
+    for bad in ({"unused_cont_2": 0.1}, {"untaught_order_2": 0.0, "learn_order_2": -0.1}):
+        assert said(**bad)["answer"] == "undecided" and "no use" in said(**bad)["lines"].values()
     assert said(learn_order_1=-0.1)["answer"] == "yes"  # read at one hour, not at two
 
 
@@ -314,11 +317,14 @@ def test_the_values_of_the_gate():
         seen[f"taught_2_{way}"] = look(0.1 * sign, 0.2, 0.1)
         seen[f"silent_1_{way}"] = look(0.0, 0.0)
         seen[f"hour_1_{way}"] = look(0.2 * sign, 0.25)
+        seen[f"alone_1_{way}"] = look(0.25 * sign, 0.1)
+        seen |= {f"before_taught_{h}_{way}": look(0.9, 0.3, 0.2) for h in gate.HOURS}
     for h in gate.HOURS:
         seen |= {f"everyday_{h}": look(0, 0.5), f"changed_{h}": look(0, -0.1)}
         seen |= {f"back_{h}": look(0, 0.4), f"field_{h}": {"hz_low": 1.0}}
     v = gate.summarise({"kept": seen})
     want = {"learn_order_1": 0.1, "learn_order_2": -0.1, "learn_cont_1": 0.1, "learn_cont_2": -0.1,
             "memory_order_2": 0.05, "memory_cont_2": 0.1, "unused_cont_2": -0.15, "adapt_1": 0.2,
-            "adapt_back_2": 0.3, "unchanged_1": -0.4, "hz_low_2": 1.0}  # fmt: skip
+            "adapt_back_2": 0.3, "unchanged_1": -0.4, "hz_low_2": 1.0, "order_alone_1": 0.25,
+            "untaught_order_1": -0.2, "untaught_cont_2": -0.1}  # fmt: skip
     assert {k: v[f"{k}_kept"] for k in want} == pytest.approx(want)
