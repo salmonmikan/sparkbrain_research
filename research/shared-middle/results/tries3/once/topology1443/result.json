@@ -1,0 +1,100 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "3d8ca40a",
+ "metrics": {
+  "topology": 1443,
+  "assemblies": 30,
+  "clear": 0.325,
+  "set_own_once_X": 0.7214,
+  "set_other_once_X": 0.1696,
+  "set_own_once_Y": 0.7269,
+  "set_other_once_Y": 0.3543,
+  "set_own_same_X": 0.6277,
+  "set_other_same_X": 0.6732,
+  "set_own_same_Y": 0.7462,
+  "set_other_same_Y": 0.6,
+  "rest_once": 0.0958,
+  "own_start_once": 0.5229,
+  "other_start_once": 0.2104,
+  "lead_start_once": 0.3125,
+  "own_both_once": 0.6646,
+  "other_both_once": 0.325,
+  "lead_both_once": 0.3396,
+  "way0_once": 0.125,
+  "gain_once": 0.5687,
+  "own_off_once": 0.1313,
+  "other_off_once": 0.0646,
+  "lead_off_once": 0.0667,
+  "way1_once": 0.5542,
+  "sets_once": 5.0,
+  "complete_once": 1.0,
+  "rest_same": 0.0792,
+  "own_start_same": 0.5021,
+  "other_start_same": 0.3542,
+  "lead_start_same": 0.1479,
+  "own_both_same": 0.5479,
+  "other_both_same": 0.4437,
+  "lead_both_same": 0.1042,
+  "way0_same": -0.0542,
+  "gain_same": 0.4687,
+  "own_off_same": 0.0583,
+  "other_off_same": 0.0729,
+  "lead_off_same": -0.0146,
+  "way1_same": 0.2625,
+  "sets_same": 5.0833,
+  "complete_same": 0.4167
+ },
+ "created": "2026-12-31T18:57:21+09:00",
+ "command": "python research/shared-middle/code/once.py --out research/shared-middle/results/tries3/once/topology1443 --topology 1443 --seeds 9860 9866",
+ "raw": [
+  "research/shared-middle/results/tries3/once/topology1443/raw.npz"
+ ],
+ "seeds": [
+  9860,
+  9861,
+  9862,
+  9863,
+  9864,
+  9865
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 1443,
+  "branches": 20
+ }
+}

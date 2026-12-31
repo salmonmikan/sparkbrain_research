@@ -1,6 +1,7 @@
 """Places come back when links fade, never more than there are, and nothing changes without it."""
 
 import dataclasses
+import math
 import sys
 from pathlib import Path
 
@@ -65,25 +66,31 @@ def test_more_places():
     assert few.max() == 8 < many.max()
 
 
+def _home(home, use_tau, quiet, hold_tau=math.inf):
+    """Three seconds of teaching in a field that forgets as ``reopen`` says, then nothing."""
+    seats.install()
+    ref = order.Field(PHYSICS, 0, 1, TOP)
+    live = FastLive(PHYSICS, 1_000_003, UsePlasticity(WIDE), 3000 + quiet, TOP)
+    grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(), 3)
+    live.lib.sim_apart(live.ptr)
+    seats.use(live, 0.01, False, 3)
+    seats.reopen(live, home, use_tau, hold_tau)
+    live.switch(dataclasses.replace(WIDE, idle_use=0.0))
+    for events in CYCLES[:6]:
+        live.inject(events)
+        live.run(500)
+    live.run(quiet)
+    start = np.zeros(live.m)
+    live.lib.sim_start(live.ptr, start.ctypes.data_as(seats.ct.c_void_p))
+    return live, start[live.pick], len(live.pick) - len(live.new)
+
+
 def test_fading_home():
     """Left alone: born links go back to their first weight, grown ones to 0, the use to 0."""
 
-    def life(home, use_tau, quiet):
-        seats.install()
-        ref = order.Field(PHYSICS, 0, 1, TOP)
-        live = FastLive(PHYSICS, 1_000_003, UsePlasticity(WIDE), 3000 + quiet, TOP)
-        grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(), 3)
-        live.lib.sim_apart(live.ptr)
-        seats.use(live, 0.01, False, 3)
-        seats.reopen(live, home, use_tau)
-        live.switch(dataclasses.replace(WIDE, idle_use=0.0))
-        for events in CYCLES[:6]:
-            live.inject(events)
-            live.run(500)
-        live.run(quiet)
-        start = np.zeros(live.m)
-        live.lib.sim_start(live.ptr, start.ctypes.data_as(seats.ct.c_void_p))
-        return live._get()[0], live._get()[1], start, live.m - len(live.new)
+    def life(*how):
+        live, start, old = _home(*how)
+        return live._get()[0], live._get()[1], start, old
 
     w, use, start, old = life(True, 1000.0, 0)
     moved = np.abs(w[:old] - start[:old]).mean()
@@ -93,3 +100,12 @@ def test_fading_home():
         gone = np.abs(w2[:old] - start[:old]).mean()
         assert use2.max() < use.max()
         assert (gone < moved) if home else (gone > moved)
+
+
+def test_two_fadings():
+    """The use can stay, and slow the fading, while it no longer holds the ground."""
+    for hold_tau in (math.inf, 1000.0):
+        live, *_ = _home(True, math.inf, 20_000, hold_tau)
+        use, held = live._get()[1], seats.held(live)
+        assert use.max() > 0.5
+        assert np.allclose(held, use) if hold_tau == math.inf else held.max() < 1e-3

@@ -20,11 +20,14 @@ link harder to push aside. Without ``use``, or with share 0, a life is what grow
   home        a link that was there from the start fades toward the weight it was born with, from
               above or below, not toward 0; one that grew fades toward 0 as before.
   use_tau_ms  the record of use, with the part that came without input, fades with this constant.
+  hold_tau_ms the use goes on slowing the fading, but what of it holds the ground against other
+              links fades with this constant (experiment 3).
 """
 
 from __future__ import annotations
 
 import ctypes as ct
+import math
 import sys
 from pathlib import Path
 from typing import Any
@@ -46,6 +49,7 @@ FIELD = "    int kind;                 /* 0 none"
 FIELDS = """    double yields;             /* share of taught use that does not hold the ground */
     double fade_to;            /* a new link below this share of its first weight goes */
     unsigned long long draw; int given_back, refused, afresh, homes; char *asked;
+    double hold_tau;           /* the use that holds the ground stops doing so with this */
 """
 FULL = "    s->spent[e] = 1;\n    if (s->births[u] >= s->most) return;\n"
 STAYS = """    if (s->births[u] >= s->most) { s->refused++; s->spent[e] = s->fade_to <= 0;
@@ -80,9 +84,15 @@ static void give_back(Sim *s) {
 void sim_seats(Sim *s, double share, unsigned long long draw, int afresh, double yields) {
     s->yields = yields; s->afresh = afresh; s->fade_to = share; s->draw = draw;
 }
-void sim_reopen(Sim *s, int homes, double use_tau) { s->homes = homes; s->use_tau = use_tau; }
+void sim_reopen(Sim *s, int homes, double use_tau, double hold_tau) {
+    s->homes = homes; s->use_tau = use_tau; s->hold_tau = hold_tau;
+}
 void sim_seen(const Sim *s, int *births, int *two) {
     memcpy(births, s->births, 4 * s->n); two[0] = s->given_back; two[1] = s->refused;
+}
+"""
+CODE += """void sim_held(const Sim *s, double *out) {
+    for (int e = 0; e < s->m; e++) out[e] = s->use[e] - (s->own ? s->own[e] : 0);
 }
 """
 RUN = "/* counts: n spikes per unit over the run."
@@ -103,7 +113,10 @@ FORGETS = "if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_ta
 BOTH = """if (isfinite(s->use_tau)) {
                         double left = exp(-s->since_fade / s->use_tau);
                         s->use[e] *= left; if (s->own) s->own[e] *= left;
-                    }"""
+                    }
+                    if (s->own && s->hold_tau > 0)
+                        s->own[e] = s->use[e] - (s->use[e] - s->own[e])
+                                    * exp(-s->since_fade / s->hold_tau);"""
 
 
 def install() -> None:
@@ -150,9 +163,12 @@ def use(
     )
 
 
-def reopen(live: Any, home: bool, use_tau_ms: float) -> None:
+def reopen(live: Any, home: bool, use_tau_ms: float, hold_tau_ms: float = math.inf) -> None:
     """Call after ``use`` and before the field runs."""
-    live.lib.sim_reopen(live.ptr, int(home), ct.c_double(use_tau_ms))
+    if math.isfinite(hold_tau_ms) and not home:
+        raise ValueError("hold_tau_ms is only looked after together with home")
+    held = hold_tau_ms if math.isfinite(hold_tau_ms) else 0.0  # 0: it does not fade by itself
+    live.lib.sim_reopen(live.ptr, int(home), ct.c_double(use_tau_ms), ct.c_double(held))
 
 
 def seen(live: Any) -> tuple[np.ndarray, int, int]:
@@ -160,3 +176,10 @@ def seen(live: Any) -> tuple[np.ndarray, int, int]:
     births, two = np.zeros(live.n, np.int32), np.zeros(2, np.int32)
     live.lib.sim_seen(live.ptr, *(x.ctypes.data_as(ct.c_void_p) for x in (births, two)))
     return births, int(two[0]), int(two[1])
+
+
+def held(live: Any) -> np.ndarray:
+    """Per link: the use that still holds the ground against other links."""
+    out = np.zeros(live.m)
+    live.lib.sim_held(live.ptr, out.ctypes.data_as(ct.c_void_p))
+    return out[live.pick]
