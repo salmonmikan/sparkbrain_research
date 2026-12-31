@@ -40,8 +40,8 @@ COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
     double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
-    int homes, back; double use_tau;  /* reopen; 0: the record of use never fades */
-    double calm, alert;               /* 0: born units go on by themselves at any time */
+    int homes, back, whole; double use_tau;  /* reopen; 0: the record of use never fades */
+    double calm, alert, pace;               /* 0: born units go on by themselves at any time */
 """
 SPROUT = """
 /* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
@@ -67,6 +67,9 @@ static void leave(Sim *s) {
 void sim_reopen(Sim *s, int homes, double use_tau, int back) {
     s->homes = homes; s->use_tau = use_tau; s->back = back;
 }
+/* A born unit fades as a whole: its links in stay, and it goes when its links out are gone. */
+void sim_pace(Sim *s, double hz) { s->pace = hz; }
+void sim_whole(Sim *s, int on) { s->whole = on; }
 /* Within ``ms`` of the last input born units answer what they hear and nothing else: no noise of
  * their own, a threshold of at least ``alert``, and it doesn't move. After that they are like the
  * field's own units again. */
@@ -124,7 +127,7 @@ void sim_wither(Sim *s, double ms) {
     double by = exp(-ms / s->tau);
     if (s->count) for (int i = 0; i < s->n0 * s->n0; i++) s->count[i] *= by;
     for (int u = 0; u < s->n; u++)
-        for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
+        for (int j = 0; j < s->in[u].n && !((s->by_hit || s->whole) && s->apart[u]); j++) {
             int e = s->in[u].e[j];
             double tau = s->apart[s->src[e]] ? s->tau * s->slower : s->tau;
             worn(s, e, ms, tau);
@@ -141,10 +144,13 @@ HELD = "(s->use[e] - s->own[e])"
 EDITS = [  # (what is there, how often, what stands there now)
     ("    Spike *sp; int spn, spcap;\n} Sim;", 1,
      "    Spike *sp; int spn, spcap;\n" + FIELDS + "} Sim;\n"
-     "#define CALM(s, u) ((u) >= (s)->n0 && (s)->calm > 0 && (s)->t <= (s)->busy_until + (s)->calm)"),
+     "#define CALM(s, u) ((u) >= (s)->n0 && (s)->calm > 0 \\\n"
+     "                    && (s)->t <= (s)->busy_until + (s)->calm)"),
     ("s->homeo[s->nk_unit[j]])", 1, "s->homeo[s->nk_unit[j]] && !CALM(s, s->nk_unit[j]))"),
     ("            if (!s->homeo[u]) continue;", 1,
      "            if (!s->homeo[u] || CALM(s, u)) continue;"),
+    ("s->h_eta * (r - s->h_target)", 1,
+     "s->h_eta * (r - (u >= s->n0 && s->pace > 0 ? s->pace : s->h_target))"),
     ("double thr = s->base[u] + (s->adapt", 1,
      "double thr = (CALM(s, u) && s->base[u] < s->alert ? s->alert : s->base[u]) + (s->adapt"),
     ("s->use = calloc(cap_m, 8);", 1, "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);"),
@@ -172,6 +178,7 @@ EDITS = [  # (what is there, how often, what stands there now)
      "        s->last[s->sp[i].u] = s->sp[i].t;\n"),
     ("s->w[e] *= exp(-s->since_fade / (tau * (1.0 + s->hold * s->use[e])));", 1,
      "worn(s, e, s->since_fade, tau);"),
+    ("!(s->by_hit && s->apart[u])", 1, "!((s->by_hit || s->whole) && s->apart[u])"),
     ("            s->since_fade = 0;\n", 1,
      "            if (s->count && isfinite(s->tau)) {\n"
      "                double by = exp(-s->since_fade / s->tau);\n"
@@ -248,6 +255,11 @@ class Shared(births.Growing):
         """Until ``ms`` after the last input born units only answer: no noise of their own, and a
         threshold of at least ``alert`` that stays where it is. 0: never."""
         self.lib.sim_calm(self.ptr, ct.c_double(ms), ct.c_double(alert))
+
+    def whole(self, on: bool) -> None:
+        """What a born unit listens to doesn't fade while it lives, as with births' ``keep``
+        by hits. Otherwise its links in fade four times faster than those out."""
+        self.lib.sim_whole(self.ptr, int(on))
 
     def wither(self, ms: int) -> None:
         """The links, and what was counted towards new ones, fade as in this long without any

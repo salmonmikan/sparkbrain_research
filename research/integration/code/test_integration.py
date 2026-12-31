@@ -292,6 +292,24 @@ def test_calm_born_units_only_answer_while_something_came_in_lately():
     assert alone[10, 7000] <= alone[0, 7000] / 4 and alone[10, 60_000] > alone[10, 7000]
 
 
+def test_a_born_unit_can_keep_its_ears():
+    """With ``whole`` only what a born unit hears by stays; all else fades as before."""
+    u, life = used_life(gate.ARMS["kept"])
+    u.rounds(life, 0, False, 8, 0, 0)
+    was, left = life.g.state(), {}
+    ears = np.isin(was["dst"], list(life.at)) & (was["w"] > 0)
+    mouths = np.isin(was["src"], list(life.at)) & (was["w"] > 0)
+    assert ears.any() and mouths.any()
+    for whole in (False, True):
+        twin = used.twin(life)
+        twin.g.whole(whole)
+        twin.g.wither(600_000)
+        now = twin.g.state()
+        left[whole] = [now["w"][x] / was["w"][x] for x in (ears, mouths)]
+    assert np.all(left[True][0] == 1) and np.all(left[False][0] < 0.9)
+    assert np.array_equal(left[True][1], left[False][1])
+
+
 def gate_wiring(k, **values):
     """A wiring whose lines all hold, but for ``values``, which are for every form."""
     row = {"topology": k, "usable": True, "lives": {}}

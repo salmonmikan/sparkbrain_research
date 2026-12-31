@@ -47,6 +47,7 @@ class Form:
     back: bool = False
     whom: str = "all"  # what a born unit quiets, see hush.py; "": nothing
     grows: bool = True  # links appear between the field's own units
+    whole: bool = False  # what a born unit listens to doesn't fade, see shared.whole
     calm_s: float = 0.0  # for so long after an input born units only answer, see shared.calm
 
 
@@ -59,6 +60,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.g.reopen(form.home, form.use_tau_s * 1000, form.back)
     if not form.grows:
         life.g.no_growth()
+    life.g.whole(form.whole)
     life.g.calm(form.calm_s * 1000, ALERT)
     return life
 
