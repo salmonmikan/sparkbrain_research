@@ -1,0 +1,135 @@
+"""A field that has been in use for hours: every ten minutes three cues come with their rests
+for two minutes, and the rest of the time it is alone. What it can still take in, keep and
+relearn is tried on copies; the field itself never hears of it."""
+
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, replace
+from typing import Any
+
+import numpy as np
+import pair
+import shared
+from families import births, hush, turn
+
+order, relay = pair.order, pair.relay
+BLOCK_MS, BUSY_MS, HOUR = 600_000, 120_000, 3_600_000
+CYCLES, ROUNDS, TRIES = 20, 16, 12
+WAYS = ("LMR", "RML")
+
+
+def twin(life: Any) -> Any:
+    """A copy that goes on living, and learning, as this one would."""
+    g = object.__new__(type(life.g))
+    g.__dict__.update(life.g.__dict__)
+    g.ptr = births.ct.c_void_p(g.lib.sim_clone(life.g.ptr))
+    return copy.deepcopy(life, {id(life.g): g, id(life.way): life.way, id(life.birth): life.birth})
+
+
+def bare(life: Any) -> Any:
+    """A copy without its born units."""
+    other = twin(life)
+    for unit in list(other.at):
+        other.g.death(unit)
+    other.at, other.held = {}, {}
+    return other
+
+
+@dataclass(frozen=True)
+class Form:
+    """A pair.Arm, and what lets a used field take in new things."""
+
+    arm: pair.Arm
+    home: bool = False
+    use_tau_s: float = 0.0
+    back: bool = False
+    whom: str = "all"  # what a born unit quiets, see hush.py; "": nothing
+    grows: bool = True  # links appear between the field's own units
+
+
+def born(seed: int, topology: int, form: Form, hours: float) -> Any:
+    way = replace(pair.sparks(form.arm), whom=form.whom, hush=6.0 * bool(form.whom))
+    life = shared.in_shared(
+        hush.Hush, 1_000_000 + seed, way, int(hours * HOUR) + BLOCK_MS, topology
+    )
+    life.g.counted(form.arm.counted)
+    life.g.reopen(form.home, form.use_tau_s * 1000, form.back)
+    if not form.grows:
+        life.g.no_growth()
+    return life
+
+
+class Used:
+    """One wiring, one life."""
+
+    def __init__(self, seed: int, topology: int, form: Form, owner: Any, who: list[int]):
+        self.seed, self.topology, self.form, self.owner, self.who = seed, topology, form, owner, who
+        self.sets = [turn.stimuli(1_000_000 * k + seed) for k in range(3)]  # 0: everyday
+
+    def rounds(self, life: Any, which: int, new: bool, rounds: int, ms: int, tag: int) -> None:
+        """``rounds`` rounds of a set, or as many as fit into ``ms``."""
+        rng = np.random.default_rng([self.seed, 43, which, tag])
+        end = life.g.t + ms
+        for _ in range(rounds):
+            for c in rng.permutation(3).tolist():
+                wait = int(rng.integers(900, 1500))
+                if ms and life.g.t + turn.GAP + wait > end:
+                    return life.run(end - life.g.t)
+                cue, rest = self.sets[which][c + 3 * new]
+                life.touch(cue, "cue")
+                life.run(turn.GAP - 2)
+                life.touch(rest, "rest")
+                life.run(wait)
+
+    def everyday(self, life: Any, blocks: int, new: bool = False) -> None:
+        for _ in range(blocks):
+            self.rounds(life, 0, new, 10**6, BUSY_MS, life.g.t // BLOCK_MS)
+            life.run(BLOCK_MS - BUSY_MS)
+
+    def teach(self, life: Any, way: str, which: int) -> None:
+        self.order(life, way)
+        self.rounds(life, which, False, ROUNDS, 0, 99)
+
+    def order(self, life: Any, way: str) -> None:
+        for pokes in relay.cycles(way, self.seed, CYCLES):
+            life.g.inject(pokes)
+            life.run(order.EVERY_MS)
+        life.run(order.REST_MS)
+
+    # ---- reading, always on copies
+
+    def runs(self, life: Any) -> list[float]:
+        return pair.runs_on(life.g, self.seed, self.topology, self.owner, self.who)
+
+    def look(self, life: Any, which: int) -> dict[str, Any]:
+        return {"runs_on": self.runs(life)} | self.brings(life, which)
+
+    def brings(self, life: Any, which: int) -> dict[str, float]:
+        """How much more a cue's own rest fires than the other cues' rests, less the same
+        without born units; ``old`` and ``new`` for the two rests a cue can have."""
+        pairs = self.sets[which]
+        cues = [p[0] for p in pairs[:3]]
+        out = {}
+        for name, x in (("", life), ("bare_", bare(life))):
+            hits = x.read(cues, TRIES, self.seed).sum(2)
+            for k, rows in (("old", (0, 1, 2)), ("new", (3, 4, 5))):
+                m = np.array([[hits[i, list(pairs[r][1])].mean() for r in rows] for i in range(3)])
+                out[name + k] = float(np.diag(m).mean() - (m.sum() - np.trace(m)) / 6)
+        out["sparks"] = len(life.at)
+        return out
+
+
+def field(life: Any) -> dict[str, float]:
+    """The whole life so far: the lowest and highest ten minutes, and the fullest 200 ms (spikes
+    per unit and second); and what the field's own links and the born units are like now."""
+    s = life.g.more()
+    own = (s["src"] >= 0) & (s["src"] < life.g.n) & (s["dst"] < life.g.n) & (s["w0"] > 0)
+    rate = np.array(life.rate) / life.g.n * 10
+    tens = rate[: len(rate) // 6000 * 6000].reshape(-1, 6000).mean(1)
+    return {
+        "hz_low": float(tens.min()), "hz_high": float(tens.max()),
+        "fullest": float((rate[1:] + rate[:-1]).max() / 2),
+        "grown": len(life.g.learned()[1]), "use": float(s["use"][own].mean()),
+        "sparks": len(life.at),
+    }  # fmt: skip
