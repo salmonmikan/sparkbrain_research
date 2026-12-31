@@ -68,3 +68,153 @@ value = 0.4635
 tolerance = 0.08
 command = "python research/reverberation/code/run.py --out {out}"
 result = "research/reverberation/results/main/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2027-01-01
+statement = "疲れを外すと、50 ms 後に同じユニットがまた発火しやすい度合い（でたらめなユニットの何倍か）が 64 の配線すべてで上がる: 立ち上げ 30 秒で 2.3 → 4.2 倍、3 秒で 2.4 → 4.5 倍。疲れは発火が同じ所に居すわるのを防ぐ（次の場所へ移すとまでは言えない）"
+metric = "same_no_fatigue_30s"
+value = 1.931
+tolerance = 0.5
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.fatigue_moves"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2027-01-01
+statement = "全体の抑え込みを外すと、86% の回で場が壊れる（暴走するか、なでてもほとんど反応しない）。全部ありでは 0%。立ち上げ 3 秒でも 30 秒でも同じ"
+metric = "broken_no_inhibition_mean_30s"
+value = 0.8594
+tolerance = 0.1
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.inhibition_holds"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2027-01-01
+statement = "抑え込みを半分に弱めると壊れる回が増える、とは言えない: 立ち上げ 3 秒では +25 ポイント [19, 32] だが、30 秒（自己調整が落ち着いたあと）では +1.6 [0.0, 4.3] で、線（両方で下端 > 0）に届かない"
+metric = "broken_weak_30s"
+value = 0.0156
+tolerance = 0.03
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.weak_runs_away"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2027-01-01
+statement = "抑え込みを倍に強めると、刺激のあと発火が続く時間が短くなる: 立ち上げ 30 秒で 63 → 38 ms（差 −25 ms [−39, −11]）、3 秒で 102 → 74 ms（−28 [−51, −6]）"
+metric = "life_strong_30s"
+value = -25.1562
+tolerance = 15
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.strong_shortens"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを外すと発火は長く続く: 立ち上げ 30 秒で 63 → 1025 ms（64 の配線の 88% で長い）、3 秒で 102 → 850 ms（92%）。ゆらぎは発火を長く続かせる役ではない"
+metric = "life_no_noise_30s"
+value = 962.1875
+tolerance = 250
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.noise_shortens"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2027-01-01
+statement = "なでる瞬間からゆらぎだけ止めても、はじめからゆらぎのない場ほどは続かない（差 962 ms [804, 1131]、3 秒では 692 [558, 833]）。続く時間を短くしているのは、主に、その場のゆらぎではなく、それまでに場が発火していたこと"
+metric = "life_no_noise_minus_noise_stops_30s"
+value = 961.7188
+tolerance = 250
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.noise_by_its_past"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2027-01-01
+statement = "自己調整を外すと、ひとりでの発火が 2 倍以上になる配線が 97%（立ち上げ 30 秒、平均 5.4 → 26.9 Hz）、3 秒では 89%"
+metric = "share_louder_30s"
+value = 0.9688
+tolerance = 0.08
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.homeostasis_calms"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2027-01-01
+statement = "自己調整を 4 倍速くしても、場は静まり返らない（ひとりでの発火が 0.5 Hz 未満になる回は 0%、立ち上げ 3 秒でも 0%）。増えると見込んだ線に届かない"
+metric = "quiet_fast_homeostasis_mean_30s"
+value = 0.0
+tolerance = 0.02
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.fast_goes_quiet"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2027-01-01
+statement = "全部ありの場で刺激のあと発火が続く時間の平均は、立ち上げ 3 秒で 102 ms、30 秒で 63 ms。「0.1〜0.2 秒」という線には 30 秒で届かない"
+metric = "life_all_mean_30s"
+value = 62.9688
+tolerance = 20
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+plan = "research/reverberation/notes/rules_plan_20270101.md"
+judged = "research/reverberation/results/rules/main/judged.json"
+line = "lines.echo_100_200"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎも自己調整もない場でも発火は長く続く（立ち上げ 30 秒で平均 1300 ms）。「ゆらぎがあると自己調整が閾値を上げるので短くなる」という 2026-12-17 の説明は支持されない"
+metric = "life_no_noise_no_homeostasis_mean_30s"
+value = 1300.0
+tolerance = 250
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+explore = true
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2027-01-01
+statement = "疲れを外すと、発火が続く時間はむしろ延びる（立ち上げ 30 秒で +121 ms [76, 173]、3 秒で +66 [13, 127]）。疲れは発火を長く続かせる役ではない"
+metric = "life_no_fatigue_30s"
+value = 121.0938
+tolerance = 50
+command = "python research/reverberation/code/rules_judge.py --rows research/reverberation/results/rules/main --out {out}"
+result = "research/reverberation/results/rules/main/result.json"
+explore = true

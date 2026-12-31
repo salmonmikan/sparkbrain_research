@@ -11,7 +11,8 @@ Part 2 (2027-01-01, relay.py): a poke on the start runs to the far end in the ta
 often than after the reverse or a shuffled order. Fields: "one" today's learning, "grow" new
 connections in the order of firing (grow.py), "even" the grown field with the order taken out
 of its connections (even_out), so that a wave can run along them either way.
-Lines: ../notes/exp17_plan_20270101.md.
+Lines: ../notes/exp17_plan_20270101.md. With --half "ordered" asks only for an agreement above 0.5,
+no longer for more than with the names swapped (2027-01-01, ../notes/exp18_plan_20270101.md).
 """
 
 from __future__ import annotations
@@ -189,7 +190,7 @@ class Trials:
         return trial, ms, new
 
 
-def after(t: Trials, poke: str) -> dict[str, Any]:
+def after(t: Trials, poke: str, half: bool = False) -> dict[str, Any]:
     """Lines 1 and 2 of part 1 for one poke, as in run.py's analyse and across.py's by_chance."""
     boot, rng = order.exp1.boot, np.random.default_rng(1)
 
@@ -221,7 +222,7 @@ def after(t: Trials, poke: str) -> dict[str, Any]:
     out["lines"] = [
         out["beyond"][1] > out["beyond_cut"][2],
         out["chain_p"] <= 0.01,
-        out["order"][1] > max(0.5, out["order_null"]),
+        out["order"][1] > (0.5 if half else max(0.5, out["order_null"])),
     ]
     return out
 
@@ -232,9 +233,9 @@ def tells(t: Trials) -> list[float]:
     return order.exp1.boot(order.exp1.decode(a, b, t.lives).mean(1))
 
 
-def part1(raw: dict[str, Any], condition: int, pokes: str) -> dict[str, Any]:
+def part1(raw: dict[str, Any], condition: int, pokes: str, half: bool = False) -> dict[str, Any]:
     t = Trials(raw, condition)
-    got = [after(t, p) for p in pokes]
+    got = [after(t, p, half) for p in pokes]
     out = {k: [round(float(np.mean(v)), 4) for v in zip(*(g[k] for g in got), strict=True)]
            for k in ("beyond", "beyond_cut", "chain", "order")}  # fmt: skip
     out |= {k: round(float(np.mean([g[k] for g in got])), 4) for k in ("chain_null", "order_null")}
@@ -247,16 +248,18 @@ def part1(raw: dict[str, Any], condition: int, pokes: str) -> dict[str, Any]:
 # ---------------------------------------------------------------- both parts
 
 
-def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
+def summarise(raw: dict[str, Any], topology: int, half: bool = False) -> dict[str, Any]:
     out = amount.summarise(whole(raw), CONDITIONS, NAMES) | {"topology": topology}
-    out["part1_before"] = part1(raw, 0, "LR")
+    if half:
+        out["half"] = True
+    out["part1_before"] = part1(raw, 0, "LR", half)
     if len(raw["highs"]) < len(CONDITIONS):
         return out
     for kind in KINDS:
         at = {arm: CONDITIONS.index((arm, CYCLES, kind)) for arm in amount.TEACH}
         for arm, start in STARTS.items():
-            out[f"part1_{kind}_{arm}"] = part1(raw, at[arm], start)
-        out[f"part1_{kind}_shuffled"] = part1(raw, at["shuffled"], "LR")
+            out[f"part1_{kind}_{arm}"] = part1(raw, at[arm], start, half)
+        out[f"part1_{kind}_shuffled"] = part1(raw, at["shuffled"], "LR", half)
         met = [all(out[f"part1_{kind}_{arm}"]["met"].values()) for arm in STARTS]
         out[f"first_{kind}"] = all(met)
         out[f"second_{kind}"] = bool(out[f"passes_{kind}"])
@@ -294,6 +297,12 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
             for k, o in (("grow", "even"), ("even", "grow"))}  # fmt: skip
     out |= {"only_grow": only["grow"], "only_even": only["even"]}
     out["sign_p"] = amount.sign_p(only["grow"], only["even"])
+    if all(r.get("half") for r in rows):  # for reference: the count experiment 17 used
+        for kind in KINDS:
+            swap = [all(_as_in_17(r[f"part1_{kind}_{arm}"]) for arm in STARTS) for r in rows]
+            out[f"first_swap_{kind}"] = sum(swap)
+            both = [s and r[f"second_{kind}"] for s, r in zip(swap, rows, strict=True)]
+            out[f"both_swap_{kind}"] = sum(both)
     enough = relay.ENOUGH * len(rows)
     out["verdict"] = {
         "same_field": out["both_grow"] >= enough,
@@ -302,6 +311,10 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "apart": only["grow"] > only["even"] and out["sign_p"] < 0.05,
     }
     return out
+
+
+def _as_in_17(part: dict[str, Any]) -> bool:
+    return all(part["met"].values()) and part["order"][1] > part["order_null"]
 
 
 FEW = 0.125
@@ -313,13 +326,16 @@ def main() -> None:
     p.add_argument("--seeds", type=int, nargs=2, default=[6100, 6124], help="first, last + 1")
     p.add_argument("--topology", type=int, default=FIRST)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--half", action="store_true", help="ordered: compare only with 0.5")
     p.add_argument("--check", action="store_true", help="recompute summary.json from raw.npz")
     p.add_argument("--across", type=Path, help="combine every wiring under this directory")
     a = p.parse_args()
     if a.check:
         old = json.loads((a.out / "summary.json").read_text())
         with np.load(a.out / "raw.npz") as z:
-            again = json.loads(json.dumps(summarise(dict(z), old["topology"])))
+            again = json.loads(
+                json.dumps(summarise(dict(z), old["topology"], old.get("half", False)))
+            )
         if again != old:
             raise SystemExit(f"{a.out}/summary.json does not match raw.npz")
         print("summary.json matches raw.npz")
@@ -345,10 +361,11 @@ def main() -> None:
         raw = collect(seeds, a.topology, a.jobs, order.FieldPhysics(inhibition=INHIBITION))
         raw["inhibition"] = np.array(INHIBITION)
         np.savez_compressed(a.out / "raw.npz", **raw)
-        summary = summarise(raw, a.topology)
+        summary = summarise(raw, a.topology, a.half)
         config |= {"topology": a.topology, "gap_ms": relay.GAP_MS, "branches": order.BRANCHES}
         extra = {
-            "command": f"{command} --topology {a.topology} --seeds {a.seeds[0]} {a.seeds[1]}",
+            "command": f"{command} --topology {a.topology} --seeds {a.seeds[0]} {a.seeds[1]}"
+            + " --half" * a.half,
             "raw": [f"{shown(a.out)}/raw.npz"],
         }
     order.record(a.out, summary, extra | {"seeds": seeds, "config": config})

@@ -1,0 +1,64 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "84b630fe",
+ "metrics": {
+  "assemblies": 12,
+  "inhibition": 2.0,
+  "runaway_before": 0,
+  "topology": 17113
+ },
+ "created": "2027-01-01T04:15:43+09:00",
+ "command": "python research/assembly-chain/code/both.py --out research/assembly-chain/results/exp18/inh2/topology17113 --topology 17113 --seeds 6200 6224 --half",
+ "raw": [
+  "research/assembly-chain/results/exp18/inh2/topology17113/raw.npz"
+ ],
+ "seeds": [
+  6200,
+  6201,
+  6202,
+  6203,
+  6204,
+  6205,
+  6206,
+  6207,
+  6208,
+  6209,
+  6210,
+  6211,
+  6212,
+  6213,
+  6214,
+  6215,
+  6216,
+  6217,
+  6218,
+  6219,
+  6220,
+  6221,
+  6222,
+  6223
+ ],
+ "config": {
+  "kinds": [
+   "one",
+   "grow",
+   "even"
+  ],
+  "cycles": 20,
+  "inhibition": 2.0,
+  "growth": {
+   "reach_ms": 60.0,
+   "need": 10.0,
+   "most": 8,
+   "weight": 0.663,
+   "lot": false
+  },
+  "window_ms": 200,
+  "swaps": 199,
+  "topology": 17113,
+  "gap_ms": 40,
+  "branches": 20
+ }
+}
