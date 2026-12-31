@@ -1,2 +1,68 @@
 # 番号つきの主張。1つの主張 = 1つの物差しの数字。
 # 追試は replications.toml に追記されます（このファイルは書き換えない）。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中が同じ 2 つの順でも、始まりを突くと自分の終わりがもう一方の終わりより多く点く（差 +12.9 ポイント、98.75% 区間 [7.6, 18.2]）"
+metric = "lead_start_whole_shared"
+value = 0.129
+tolerance = 0.054
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中が同じ 2 つの順が一般に分かれるとは言えない: 線を満たした配線は 32 のうち 15（線は 24）"
+metric = "passes_shared"
+value = 15
+tolerance = 6
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中を同じにすると、別々のときより分かれ方が減る（−11.1 ポイント、損の 98.75% 区間 [6.4, 15.8]）"
+metric = "cost_lead_start_whole"
+value = 0.111
+tolerance = 0.047
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中が同じとき、途中の場所の細胞 32 個を止めても、よその 32 個を止めたときと分かれ方は変わらない（余計に減るのは 0.8 ポイント、98.75% 区間 [-0.9, 2.5]）"
+metric = "through_start_shared"
+value = 0.0076
+tolerance = 0.018
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中が別々のとき、途中の場所の細胞 32 個を止めると、よその 32 個を止めたときより分かれ方が減る（14.6 ポイント、98.75% 区間 [10.0, 19.1]）"
+metric = "through_start_separate"
+value = 0.1456
+tolerance = 0.046
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中の場所の点き方だけから、どちらの始まりから来たかが 79.0% 当たる（98.75% 区間 [75.8, 82.2]、教える前の場では 58.5%）"
+metric = "told_shared"
+value = 0.7899
+tolerance = 0.032
+command = "python research/shared-middle/code/crossing.py --out {out} --across research/shared-middle/results/exp1"
+result = "research/shared-middle/results/exp1/across/result.json"
