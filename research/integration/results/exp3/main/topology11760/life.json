@@ -338,7 +338,7 @@
    "silent_1_RML": {
     "runs_on": [
      0.35,
-     0.1
+     0.0
     ],
     "old": -0.06944444444444443,
     "new": 0.05092592592592593,
@@ -919,7 +919,7 @@
  "cont_taught_1_mended": 0.2176,
  "order_taught_2_mended": -0.025,
  "cont_taught_2_mended": 0.2083,
- "order_silent_1_mended": 0.05,
+ "order_silent_1_mended": 0.0,
  "cont_silent_1_mended": 0.0764,
  "order_hour_1_mended": 0.1,
  "cont_hour_1_mended": 0.3449,
@@ -930,7 +930,7 @@
  "learn_order_2_mended": -0.25,
  "untaught_order_2_mended": -0.225,
  "memory_order_2_mended": 0.2125,
- "unused_order_2_mended": 0.1625,
+ "unused_order_2_mended": 0.1125,
  "learn_cont_1_mended": 0.0799,
  "untaught_cont_1_mended": -0.2859,
  "learn_cont_2_mended": 0.0706,

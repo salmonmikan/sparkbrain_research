@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "integration",
  "agent": "claude-duet",
- "commit": "af272438",
+ "commit": "33fc4f31",
  "metrics": {
   "run": 92,
   "usable": 48,
@@ -53,7 +53,7 @@
   "cont_taught_1_mended": 0.1608,
   "order_taught_2_mended": 0.0932,
   "cont_taught_2_mended": 0.1425,
-  "order_silent_1_mended": 0.001,
+  "order_silent_1_mended": 0.0,
   "cont_silent_1_mended": -0.0136,
   "order_hour_1_mended": 0.001,
   "cont_hour_1_mended": 0.2033,
@@ -64,7 +64,7 @@
   "learn_order_2_mended": -0.1456,
   "untaught_order_2_mended": -0.2388,
   "memory_order_2_mended": -0.0682,
-  "unused_order_2_mended": -0.0682,
+  "unused_order_2_mended": -0.0693,
   "learn_cont_1_mended": -0.0074,
   "untaught_cont_1_mended": -0.1661,
   "learn_cont_2_mended": -0.0257,
@@ -224,8 +224,8 @@
   "cont_taught_2_kept_less_runtime": -0.6295,
   "cont_hour_1_kept_less_runtime": 0.1164
  },
- "created": "2026-12-31T22:52:57+09:00",
- "command": "python research/integration/code/gate.py --out research/integration/results/exp3/main --first 11701 --need 48",
+ "created": "2026-12-31T23:45:11+09:00",
+ "command": "python research/integration/code/gate.py --out research/integration/results/exp3/main --first 11701 --need 48 --across research/integration/results/exp3/main",
  "seeds": [
   23404,
   23408,
