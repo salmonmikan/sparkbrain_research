@@ -142,7 +142,13 @@ def test_page_lists_every_theme_and_never_infers_runtime_from_results():
     text = _render(_github([]))
     for theme in themes:
         assert f"research/{theme.id}/CARD.md" in text
-    assert f"カードに書かれていないテーマ {len(themes)} 件は「不明」です" in text
+    unstated = [theme for theme in themes if "runtime" not in theme.card]
+    assert f"カードに書かれていないテーマ {len(unstated)} 件は「不明」です" in text
+    stated = text.split("### 研究テーマとの対応")[1].split("カードに書かれていないテーマ")[0]
+    for theme in themes:
+        shown = f"| {theme.id} | {theme.card.get('runtime')} |" in stated
+        assert shown == ("runtime" in theme.card)
+        assert "runtime" in theme.card or f"| {theme.id} |" not in stated
     assert "食い違いは見つかりませんでした" in text
     assert "対象のコミット: `abc123`（main）" in text
     assert "main の runtime では選べません" in text
