@@ -251,6 +251,8 @@ def experiment(
 ) -> Any:
     """``parts``: a folder for what is done, so that a stopped run can go on."""
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "lives": {}}
+    if parts:
+        parts.mkdir(parents=True, exist_ok=True)
     for f in sorted(parts.glob("*.npz")) if parts else []:
         raw["lives"] |= load(f)["lives"]
     with Pool(workers) as pool:
@@ -345,14 +347,19 @@ def numbers(raw: dict[str, Any]) -> tuple[Any, Any]:
 
 
 def lines(m: dict[str, float]) -> dict[str, bool]:
-    """The lines of the plan, fixed before the run."""
+    """The lines of the plan, fixed before the run (those whose rules were run)."""
+    plan = (
+        ("1_kept_better_than_by_lot", "rare_tag_minus_lot_low", 1),
+        ("2_mostly_kept", "rare_over_fresh_tag_low", 0.5),
+        ("3_least_used_throws_it_away", "rare_left_count_high", 1),
+        ("3b_least_firing_throws_it_away", "rare_left_idle_high", 1.5),
+        ("4_new_still_taken_in", "late_held_tag_low", 3),
+        ("4b_as_well_as_oldest", "late_tag_over_oldest_low", 0.7),
+    )
     return {
-        "1_kept_better_than_by_lot": m["rare_tag_minus_lot_low"] > 1,
-        "2_mostly_kept": m["rare_over_fresh_tag_low"] > 0.5,
-        "3_least_used_throws_it_away": m["rare_left_count_high"] < 1,
-        "3b_least_firing_throws_it_away": m["rare_left_idle_high"] < 1.5,
-        "4_new_still_taken_in": m["late_held_tag_low"] > 3,
-        "4b_as_well_as_oldest": m["late_tag_over_oldest_low"] > 0.7,
+        name: m[key] > x if key.endswith("_low") else m[key] < x
+        for name, key, x in plan
+        if key in m
     }
 
 

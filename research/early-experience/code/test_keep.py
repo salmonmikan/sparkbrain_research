@@ -134,3 +134,4 @@ def test_sizes_keep_the_draws_apart() -> None:
     assert set(MAIN) <= set(RULES)
     flat = {f"{k}_{end}": 2.0 for k in every for end in ("low", "high")}
     assert list(lines(flat).values()) == [True, True, False, False, False, True]
+    assert list(lines({"late_held_tag_low": 4.0})) == ["4_new_still_taken_in"]  # rules left out
