@@ -177,3 +177,58 @@ value = 0.2376
 tolerance = 0.15
 command = "python research/link-seats/code/hour.py --out {out}"
 result = "research/link-seats/results/exp3/main/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2027-01-01
+statement = "刺激が直接起こした発火だけで学び（休みに新しいつながりは生えない）、時間で忘れる場は、1 時間（27 回）教え続けても、新しい順が、生まれたての場の半分より多く入る（終わりの 8 回で 22、生まれたての場 25 ポイント。半分との差 +10、99% 区間 [4, 16]、40 配線）"
+metric = "learns_direct"
+value = 0.0966
+tolerance = 0.06
+command = "python research/link-seats/code/touch.py --out {out}"
+result = "research/link-seats/results/exp4/main/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場では、1 時間後に、最初に教えた順が半分も残らない（26 → 5 ポイント。半分との差 −8、99% 区間 [−13, −2]、40 配線）"
+metric = "remembers_direct"
+value = -0.0767
+tolerance = 0.06
+command = "python research/link-seats/code/touch.py --out {out}"
+result = "research/link-seats/results/exp4/main/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2027-01-01
+statement = "学び方は C016 と同じで、時間ではなく、刺激で使われた細胞のうち、その発火に加わらなかったつながりだけが忘れる場では、別の場所に教え続けても、最初の順が 1 時間後に半分より多く残る（20 → 21 ポイント。半分との差 +11、99% 区間 [3, 19]、40 配線）"
+metric = "remembers_own"
+value = 0.1076
+tolerance = 0.08
+command = "python research/link-seats/code/touch.py --out {out}"
+result = "research/link-seats/results/exp4/main/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場に、1 時間後も新しい順が、生まれたての場の半分より多く入るかは、決まらない（11 と 17 ポイント。半分との差 +2、99% 区間 [−2, 6]、40 配線）"
+metric = "learns_own"
+value = 0.0215
+tolerance = 0.045
+command = "python research/link-seats/code/touch.py --out {out}"
+result = "research/link-seats/results/exp4/main/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2027-01-01
+statement = "最初の順の残り方（1 時間後の値 − 直後の半分）は、細胞ごとの時計で忘れるほうが、時間で忘れるより大きい（差 +18 ポイント、99% 区間 [8, 29]、40 配線）"
+metric = "keeps_more"
+value = 0.1843
+tolerance = 0.11
+command = "python research/link-seats/code/touch.py --out {out}"
+result = "research/link-seats/results/exp4/main/result.json"
