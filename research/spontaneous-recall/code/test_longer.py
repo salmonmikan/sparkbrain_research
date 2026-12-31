@@ -7,6 +7,7 @@ import longer
 import numpy as np
 import pytest
 import unmixed
+import weak_half
 from late import two
 
 KEYS = ("clean", "both", "up", "mixed", "own")
@@ -31,7 +32,7 @@ def test_answer(short, long, two_long, spread, verdict):
     ]  # fmt: skip
     found = longer.over_wirings(rows)
     assert found["verdict"] == verdict and found["answer"] == verdict["rule"]
-    assert found["in_half_the_fields"] == []
+    assert not any(found["in_half_the_fields"].values())
 
 
 def test_only_the_length_differs(monkeypatch):
@@ -46,3 +47,11 @@ def test_only_the_length_differs(monkeypatch):
         longer.life((1, arm, 320))
     assert seen == [(("X", "none"), 20), (("X", "none"), 80), (("X", "two"), 80)]
     assert two.CYCLES == 20
+
+
+def test_silent_orders_are_split_by_their_weaker_half() -> None:
+    rows = [(0.0, False)] * 6 + [(0.0, True)] * 2 + [(5.0, True)] * 3 + [(9.0, True)]
+    found = weak_half.look([{m: rows for m in longer.MODES}])
+    assert found["up_weak_two_long"] == 0.25
+    assert found["up_strong_two_long"] == 1.0
+    assert found["weaker_silent_two_long"] == 0.0

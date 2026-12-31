@@ -63,7 +63,7 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
         verdict[name] = (
             "more" if low > 0 else "less" if high < 0 else "no_more" if high < LITTLE else "open"
         )
-    half = [m for m in MODES if out[f"clean_{m}"][1] > 0.5]
+    half = {m: out[f"clean_{m}"][1] > 0.5 for m in MODES}
     return out | {"verdict": verdict, "answer": verdict["rule"], "in_half_the_fields": half}
 
 
