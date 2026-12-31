@@ -61,7 +61,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     tests = range(1, len(row["tests"]))
     q["others"] = float(np.mean([first(t, s, s) for t in tests for s in range(1, n)]))
     q["others_end"] = float(np.mean([first(tests[-1], s, s) for s in range(1, n)]))
-    fail = fails({**row, "pairs": row["pairs"][: 3 * n]})[0]
+    fail = fails(row)[0]  # against all three rests a cue has had
     q["fails"] = float(fail.mean())
     q["stuck"] = float((fail.mean(0) >= STUCK / 5).mean())
     stood = np.array(row["stood"]).reshape(len(row["where"]), -1)

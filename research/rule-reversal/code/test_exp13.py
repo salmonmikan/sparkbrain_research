@@ -12,6 +12,8 @@ import numpy as np  # noqa: E402
 from exp3 import live  # noqa: E402
 from exp12 import ARMS, Watched  # noqa: E402
 from exp13 import AFTER, PLANS, job, quantities  # noqa: E402
+from look10 import fails  # noqa: E402
+from run import TRIES  # noqa: E402
 from scene import stimuli, unheard  # noqa: E402
 
 SEED = 7
@@ -52,3 +54,16 @@ def test_numbers() -> None:
         assert all(0 <= q[k] <= 1 for k in q if k.startswith(("new", "back", "others", "stuck")))
         assert 0 <= q["born_new"] <= 3
     assert quantities(rows[0])["quiet_before"] == 0
+
+
+def test_a_new_rest_that_wins_in_an_unchanged_scene_counts_as_a_failure() -> None:
+    rests = [[(0, 1, 2), (3, 4, 5), (6, 7, 8)], [(9, 10, 11), (12, 13, 14), (0, 3, 6)]]
+    pairs = [[[15, 14, 13], r] for row in (rests[0], rests[0][1:] + rests[0][:1]) for r in row]
+    pairs += [[[15, 14, 13], r] for r in rests[1]]  # two scenes, then the new rests
+    hits = np.zeros((2, 3, 16, 1))
+    hits[1, 0, list(rests[0][1])] = 5  # scene 1, first cue: the right rest
+    row = {"pairs": pairs, "tests": [{"hits": hits.tolist(), "right": [TRIES, TRIES]}]}
+    assert not fails(row)[0][0, 0, 0]
+    hits[1, 0, list(rests[1][0])] = 9  # and now the new one more
+    row["tests"][0]["hits"] = hits.tolist()
+    assert fails(row)[0][0, 0, 0]
