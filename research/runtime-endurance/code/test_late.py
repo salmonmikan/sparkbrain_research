@@ -117,3 +117,26 @@ def test_wired_anew_it_is_still_held_back() -> None:
             first += [a - t for a, u in twin.run(40, every=True) if u in mine and a - t > 15]
         when.append(np.quantile(first, 0.1))
     assert 6.5 < when[1] - when[0] < 7.5
+
+
+def test_an_ear_settles_on_what_its_cue_has_in_common() -> None:
+    """No two cues are the same, each has two of the three places it is meant to have."""
+    life, rng = LateLife(FORMS["refill-ear"], 5, 7), np.random.default_rng(5)
+    for _ in range(60):
+        lost = int(rng.integers(3))
+        cue = tuple(p for p in (0, 1, 2) if p != lost) + (int(rng.integers(3, 8)),)
+        lived(life, ((cue, ONE[1]), 1))
+    old = life.sparks[0]
+    assert {life.receptors.index(u) for u in old.source} <= {0, 1, 2}
+    assert old.enough <= 2
+
+
+def test_without_a_rival_nothing_is_wrong() -> None:
+    held = []
+    for form in ("refill-ear-stay", "refill-ear-rival"):
+        life = LateLife(FORMS[form], 5, 7)
+        lived(life, (ONE, 12))
+        n = life.sparks[0].number
+        lived(life, (((0, 1, 5), (11, 12, 13)), 1), (((0, 1, 6), (12, 13, 14)), 1))
+        held.append(life.held[n])
+    assert held[0] >= 0.5 > held[1]
