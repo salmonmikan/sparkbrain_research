@@ -26,6 +26,11 @@ Commands (type while it runs):
                      only that while input arrives
     refill 4         with --learn use: a unit firing less than 4 times a second gets the
                      inputs it has left strengthened together (0 = off)
+    own 0.1          with --learn use: what the field does without input also makes used
+                     connections fade more slowly, a tenth as much as input does (0 = off)
+    grow 8           with --learn use: units that keep firing one after the other get a new
+                     connection, up to 8 at a unit in its whole life (0 = no new ones, those
+                     there stay)
     birth surprise|off   with --birth: a touch that no Spark announced makes a new Spark
                      that joins what was touched just before to it (goes with --learn use
                      --forget 0.25); off = no new ones, those there live on. Switching it
@@ -40,7 +45,8 @@ Commands (type while it runs):
 
 --learn use alone starts with the four settings that were tested together:
     --idle 0.01 --forget 0.5 --count input --refill 4
-Each one given replaces only itself. The settings --learn use had until 2026-12-29 are
+Each one given replaces only itself; --own and --grow are off unless given. The settings
+--learn use had until 2026-12-29 are
     --idle 0.03 --forget 1 --count all --refill 0
 and they are still what it starts with together with --birth surprise, because births were
 only tested that way (with --forget 0.25). With --load the settings in the snapshot stay,
@@ -130,6 +136,18 @@ def main(argv: list[str] | None = None) -> int:
         "remaining inputs strengthened, default 4, 0 = off",
     )
     ap.add_argument(
+        "--own",
+        type=float,
+        help="with --learn use; how much the field's own firing makes used connections fade "
+        "more slowly, 0 to 1, default 0 = off, 0.1 = tested",
+    )
+    ap.add_argument(
+        "--grow",
+        type=int,
+        help="with --learn use; how many new connections a unit can get from units that keep "
+        "firing just before it, default 0 = off, 8 = tested",
+    )
+    ap.add_argument(
         "--birth",
         choices=("off", "surprise"),
         help="surprise = a touch nothing announced makes a new unit (a Spark); off = none, "
@@ -156,10 +174,14 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--count needs --learn use")
     if args.refill is not None and (args.learn != "use" or not 0.0 <= args.refill < math.inf):
         ap.error("--refill needs --learn use and a value of 0 or more")
+    if args.own is not None and (args.learn != "use" or not 0.0 <= args.own <= 1.0):
+        ap.error("--own needs --learn use and a value from 0 to 1")
+    if args.grow is not None and (args.learn != "use" or args.grow < 0):
+        ap.error("--grow needs --learn use and a whole number of 0 or more")
     use = None
     given: dict[str, Any] = {}
     if args.learn == "use":
-        names = ("idle", "forget", "count", "refill")
+        names = ("idle", "forget", "count", "refill", "own", "grow")
         given = {k: v for k in names if (v := getattr(args, k)) is not None}
         start = UseRule() if args.birth == "surprise" else RECOMMENDED
         use = UsePlasticity(replace(start, **given))
@@ -210,7 +232,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.learn == "use" and use is not None:
         r = use.rule
         print(
-            f"learning: idle {r.idle:g}, forget {r.forget:g}, count {r.count}, refill {r.refill:g}"
+            f"learning: idle {r.idle:g}, forget {r.forget:g}, count {r.count}, "
+            f"refill {r.refill:g}, own {r.own:g}, grow {r.grow}"
         )
     loop.start()
     done = threading.Event()
@@ -247,6 +270,8 @@ def main(argv: list[str] | None = None) -> int:
                 loop.inject(pair(first, then), line.strip())
             elif cmd == "s":
                 print(loop.status())
+                if use is not None and (new := loop.read(lambda _: len(use.grown()))):
+                    print(f"new connections: {new}")
                 if birth is not None:
                     alive, born = loop.read(lambda _: (len(birth.sparks), birth.born))
                     print(f"Sparks: {alive} alive, {born} born")
@@ -270,6 +295,10 @@ def main(argv: list[str] | None = None) -> int:
                 _switch(loop, use, "count", rest[0])
             elif cmd == "refill" and rest and use is not None:
                 _switch(loop, use, "refill", rest[0])
+            elif cmd == "own" and rest and use is not None:
+                _switch(loop, use, "own", rest[0])
+            elif cmd == "grow" and rest and use is not None:
+                _switch(loop, use, "grow", rest[0])
             elif cmd == "save" and rest:
                 Path(rest[0]).write_text(json.dumps(loop.snapshot()), encoding="utf-8")
                 print("saved", rest[0])

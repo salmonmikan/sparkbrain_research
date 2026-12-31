@@ -1,6 +1,7 @@
 """Do the two rules that went into the runtime as switches still do there what they did here?
 
     python research/replay-consolidation/code/in_runtime.py --out DIR [--topology 320 322 ...]
+    python research/replay-consolidation/code/in_runtime.py --quiet --out DIR
 
 An observation on wirings the experiments already used, not a test. ``grow`` (new connections,
 assembly-chain experiment 8) and ``own`` (the field's own firing makes a used connection fade
@@ -10,7 +11,9 @@ experiments; test_in_runtime.py checks that the runtime's switches give the same
 weights. One order is taught for 10 s, then the field is alone for 20 minutes. ``through``:
 how often a poke on the first place runs through the middle to the last one, in a field that
 starts afresh with these connections and no longer learns; ``back``: the same from the last
-place, the way that was not taught.
+place, the way that was not taught. ``--quiet`` runs only the fields where connections grow, with
+the experiment's settings and with those of today, and then lets nothing at all fire for 10
+minutes, as experiment 4 did: a runtime field that is alone never falls that silent by itself.
 """
 
 from __future__ import annotations
@@ -30,11 +33,13 @@ from grown import WIDE
 from keep import grow, order, relay
 
 TOPOLOGIES, SEEDS, ALONE_MS, PART_MS = (320, 322, 324, 326, 328, 329), 4, 1_200_000, 60_000
+QUIET_MS = 600_000
 FILL_MIN = (1, 2, 5, 10, 20)
 # RECOMMENDED of the runtime: --learn use
 TODAY = replace(WIDE, window_ms=20.0, tau_ms=10_000.0, refill_ms=1000.0, refill_hz=4.0)
 RULES = {"experiment": WIDE, "today": TODAY, "today, 60 ms": replace(TODAY, window_ms=60.0)}
 WHAT = [(inh, rule, g) for inh in (4.0, 2.0) for rule in RULES for g in (0, 8)]
+QUIET = [(4.0, "today", 8), (2.0, "experiment", 8)]
 OWN = (0.0, 0.1)
 GROWTH = grow.Growth(weight=0.65 * 0.34 * 3.0)
 
@@ -60,22 +65,24 @@ def runs(rows: np.ndarray, who: dict[str, int], a: str, b: str) -> float:
 
 
 def life(args: tuple[Any, ...]) -> dict[str, Any]:
-    seed, topology, owner, who, arm, inh, rule, most, own = args
+    seed, topology, owner, who, arm, inh, rule, most, own, quiet = args
     give.install()
     physics = order.FieldPhysics(inhibition=inh)
     taught = order.TRAIN_SETTLE_MS + order.PAIRS * order.EVERY_MS + order.REST_MS
-    live = field(seed, topology, physics, RULES[rule], most, own, taught + ALONE_MS)
+    live = field(seed, topology, physics, RULES[rule], most, own, taught + ALONE_MS + QUIET_MS)
     out: dict[str, Any] = {"arm": arm, "grown": [], "full": [], "through": [], "back": []}
-    keys = None
     live.run(order.TRAIN_SETTLE_MS)
     for pokes in relay.cycles(arm, seed, order.PAIRS):
         live.inject(pokes)
         live.run(order.EVERY_MS)
     live.run(order.REST_MS)
     ref = order.Field(physics, 0, 1, topology)
-    keys = sorted((int(s), int(t)) for s, t, w in zip(ref.src, ref.dst, ref.w, strict=True) if w > 0)
-    for stage in (0, 1):
-        if stage:
+    links = zip(ref.src, ref.dst, ref.w, strict=True)
+    keys = sorted((int(s), int(t)) for s, t, w in links if w > 0)
+    for stage in range(3 if quiet else 2):
+        if stage == 2:
+            keep.hear(live, np.zeros(0), np.zeros(0, np.int32), QUIET_MS)
+        elif stage:
             counts = np.zeros(live.n)
             for _ in range(ALONE_MS // PART_MS):
                 live.run(PART_MS)
@@ -118,7 +125,9 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--topology", type=int, nargs="+", default=list(TOPOLOGIES))
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--quiet", action="store_true")
     a = p.parse_args()
+    what, stages = (QUIET, ("taught", "alone", "quiet")) if a.quiet else (WHAT, ("taught", "alone"))
     began, lives, skipped = time.time(), [], []
     with Pool(a.jobs) as pool:
         for inh in (4.0, 2.0):
@@ -135,16 +144,18 @@ def main() -> None:
                     skipped.append({"inhibition": inh, "topology": top})
                     continue
                 todo += [
-                    (seed, top, raw["owner"], found["place_assembly"], arm, i, rule, most, own)
-                    for i, rule, most in WHAT if i == inh
+                    (seed, top, raw["owner"], found["place_assembly"], arm)
+                    + (i, rule, most, own, a.quiet)
+                    for i, rule, most in what if i == inh
                     for own in OWN for arm in keep.TAUGHT for seed in range(1600, 1600 + SEEDS)
                 ]  # fmt: skip
             for t, x in zip(todo, pool.map(life, todo, chunksize=1), strict=True):
-                about = dict(zip(("inhibition", "rule", "grow", "own"), t[5:], strict=True))
+                about = dict(zip(("inhibition", "rule", "grow", "own"), t[5:9], strict=True))
                 lives.append({"topology": t[1], "seed": t[0]} | about | x)
-        filling = pool.map(fill, [(s, t) for t in a.topology for s in (1600, 1601)])
+        tops = [] if a.quiet else a.topology
+        filling = pool.map(fill, [(s, t) for t in tops for s in (1600, 1601)])
     table = []
-    for inh, rule, most in WHAT:
+    for inh, rule, most in what:
         for own in OWN:
             same = (inh, rule, most, own)
             x = [r for r in lives if (r["inhibition"], r["rule"], r["grow"], r["own"]) == same]
@@ -153,9 +164,9 @@ def main() -> None:
             row = dict(zip(("inhibition", "rule", "grow", "own"), same, strict=True))
             for k in ("through", "back", "grown", "full"):
                 v = np.array([r[k] for r in x], float).mean(0)
-                row |= {f"{k}_taught": round(v[0], 3), f"{k}_alone": round(v[1], 3)}
+                row |= {f"{k}_{s}": round(x, 3) for s, x in zip(stages, v, strict=True)}
             wirings = sorted({r["topology"] for r in x})
-            for s, k in enumerate(("taught", "alone")):  # wirings where the taught way leads
+            for s, k in enumerate(stages):  # wirings where the taught way leads
                 lead = [np.mean([r["through"][s] - r["back"][s] for r in x if r["topology"] == w])
                         for w in wirings]  # fmt: skip
                 row[f"leads_{k}"] = f"{int((np.array(lead) > 0.1).sum())}/{len(wirings)}"
@@ -165,20 +176,22 @@ def main() -> None:
     a.out.mkdir(parents=True, exist_ok=True)
     config = {"topologies": a.topology, "seeds": [1600, 1600 + SEEDS], "alone_ms": ALONE_MS}
     config |= {"rules": {k: vars(r) for k, r in RULES.items()}, "skipped": skipped}
-    fills = {k: np.mean([r[k] for r in filling], 0).tolist() for k in ("grown", "full")}
+    config |= {"quiet_ms": QUIET_MS if a.quiet else 0}
+    fills = {k: np.mean([r[k] for r in filling], 0).tolist() for k in ("grown", "full") if filling}
     config["fill_minutes"] = FILL_MIN
     shown = order.exp1.shown(a.out)
     tops = " ".join(map(str, a.topology))
     extra = {
         "command": f"python research/replay-consolidation/code/in_runtime.py --out {shown}"
-        f" --topology {tops}",
+        f"{' --quiet' * a.quiet} --topology {tops}",
         "seeds": list(range(1600, 1600 + SEEDS)), "config": config, "raw": [f"{shown}/lives.json"],
     }  # fmt: skip
     (a.out / "lives.json").write_text(
         "[\n" + ",\n".join(json.dumps(r) for r in lives) + "\n]\n", encoding="utf-8"
     )
     extra["theme"] = "replay-consolidation"
-    order.record(a.out, {"table": table, "fill": fills, "fill_lives": filling}, extra)
+    out = {"table": table} | ({"fill": fills, "fill_lives": filling} if filling else {})
+    order.record(a.out, out, extra)
     print(fills)
     print(round(time.time() - began), "s")
 

@@ -547,13 +547,15 @@ function showLive() {
     speed = s.speed ?? measured;
     if (playing === s.paused) setPlaying(!s.paused);
     choices("speed", s.speed === null ? [...SPEEDS, [null, "全速"]] : with_(SPEEDS, s.speed), s.speed, value => value && order({ do: "speed", value }));
-    const { gate, idle, forget, count, refill, birth, reuse } = s.settings;
+    const { gate, idle, forget, count, refill, own, grow, birth, reuse } = s.settings;
     choices("gate", (tape?.geometry.gates || []).map(v => [v, GATE[v] || v]), gate, set("gate"));
-    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined; $("refill").hidden = refill === undefined; $("birth").hidden = birth === undefined; $("reuse").hidden = reuse === undefined; $("sparks").hidden = !s.sparks;
+    $("idle").hidden = idle === undefined; $("forget").hidden = forget === undefined; $("count").hidden = count === undefined; $("refill").hidden = refill === undefined; $("own").hidden = own === undefined; $("grow").hidden = grow === undefined; $("birth").hidden = birth === undefined; $("reuse").hidden = reuse === undefined; $("sparks").hidden = !s.sparks;
     if (idle !== undefined) choices("idle", with_([[0, "0"], [0.01, "0.01"], [0.03, "0.03"], [0.1, "0.1"], [0.3, "0.3"], [1, "1（弱めない）"]], idle), idle, set("idle"));
     if (forget !== undefined) choices("forget", with_([[0, "0（忘れない）"], [0.25, "0.25"], [0.5, "0.5"], [1, "1"], [2, "2"]], forget), forget, set("forget"));
     if (count !== undefined) choices("count", [["all", "いつも"], ["input", "入力中だけ"]], count, set("count"));
     if (refill !== undefined) choices("refill", with_([[0, "しない"], [4, "毎秒4回より減ったら"]], refill), refill, set("refill"));
+    if (own !== undefined) choices("own", with_([[0, "数えない"], [0.1, "0.1倍で数える"]], own), own, set("own"));
+    if (grow !== undefined) choices("grow", with_([[0, "作らない"], [8, "1つに8本まで"]], grow), grow, set("grow"));
     if (birth !== undefined) choices("birth", [["off", "生まない"], ["surprise", "生む"]], birth, set("birth"));
     if (reuse !== undefined) choices("reuse", [["off", "使い回さない"], ["on", "使い回す"]], reuse, set("reuse"));
     if (s.sparks) $("alive").textContent = `いま生きている Spark ${s.sparks.alive}個（これまでに生まれたのは${s.sparks.born}個）`;

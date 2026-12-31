@@ -139,7 +139,7 @@ class UseRule:
             raise ValueError("refill_ms must be more than 0")
         if not 0.0 <= self.own <= 1.0:
             raise ValueError("own must be between 0 (off) and 1 (0.1 = tested)")
-        if not (self.grow >= 0 and self.grow == int(self.grow)):
+        if not (self.grow >= 0 and float(self.grow).is_integer()):
             raise ValueError("grow must be a whole number, 0 (off) or more (8 = tested)")
         if not (self.grow_reach_ms > 0 and self.grow_need > 0 and self.grow_weight > 0):
             raise ValueError("grow_reach_ms, grow_need and grow_weight must be more than 0")
@@ -287,7 +287,8 @@ class UsePlasticity:
 
     @grow.setter
     def grow(self, value: int) -> None:
-        self.rule = replace(self.rule, grow=value)
+        number = float(value)
+        self.rule = replace(self.rule, grow=int(number) if number.is_integer() else number)
 
     # -- Mechanism ---------------------------------------------------------
 

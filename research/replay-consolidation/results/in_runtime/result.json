@@ -1,0 +1,126 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "replay-consolidation",
+ "agent": "claude-duet",
+ "commit": "c2ab637",
+ "metrics": {
+  "table": {
+   "inhibition": 4.0,
+   "rule": "experiment",
+   "grow": 0,
+   "own": 0.0,
+   "through_taught": 0.054,
+   "through_alone": 0.048,
+   "back_taught": 0.001,
+   "back_alone": 0.0,
+   "grown_taught": 0.0,
+   "grown_alone": 0.0,
+   "full_taught": 0.0,
+   "full_alone": 0.0,
+   "leads_taught": "1/6",
+   "leads_alone": "1/6",
+   "rate_hz": 4.09
+  },
+  "fill_lives": {
+   "topology": 320,
+   "seed": 1600,
+   "grown": [
+    894,
+    912,
+    913,
+    922,
+    927
+   ],
+   "full": [
+    102,
+    105,
+    105,
+    105,
+    105
+   ]
+  }
+ },
+ "created": "2026-12-31T14:06:33+09:00",
+ "command": "python research/replay-consolidation/code/in_runtime.py --out research/replay-consolidation/results/in_runtime --topology 320 322 324 326 328 329",
+ "seeds": [
+  1600,
+  1601,
+  1602,
+  1603
+ ],
+ "config": {
+  "topologies": [
+   320,
+   322,
+   324,
+   326,
+   328,
+   329
+  ],
+  "seeds": [
+   1600,
+   1604
+  ],
+  "alone_ms": 1200000,
+  "rules": {
+   "experiment": {
+    "eta": 0.1,
+    "window_ms": 60.0,
+    "cap": 3.0,
+    "tau_ms": 20000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": Infinity,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   },
+   "today": {
+    "eta": 0.1,
+    "window_ms": 20.0,
+    "cap": 3.0,
+    "tau_ms": 10000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": 1000.0,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   },
+   "today, 60 ms": {
+    "eta": 0.1,
+    "window_ms": 60.0,
+    "cap": 3.0,
+    "tau_ms": 10000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": 1000.0,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   }
+  },
+  "skipped": [
+   {
+    "inhibition": 2.0,
+    "topology": 328
+   }
+  ],
+  "fill_minutes": [
+   1,
+   2,
+   5,
+   10,
+   20
+  ]
+ },
+ "raw": [
+  "research/replay-consolidation/results/in_runtime/lives.json"
+ ]
+}

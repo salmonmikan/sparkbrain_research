@@ -147,6 +147,8 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         {"do": "set", "name": "forget", "value": 0.25},
         {"do": "set", "name": "count", "value": "input"},
         {"do": "set", "name": "refill", "value": 4},
+        {"do": "set", "name": "own", "value": 0.1},
+        {"do": "set", "name": "grow", "value": 8},
         {"do": "stroke", "direction": "backward"},
         {"do": "set", "name": "gate", "value": "off"},
     ]
@@ -161,11 +163,13 @@ def test_a_run_steered_from_the_page_can_be_replayed_exactly(view: ViewServer) -
         "forget": 0.25,
         "count": "input",
         "refill": 4.0,
+        "own": 0.1,
+        "grow": 8,
     }
     assert _ask(view, {"do": "pause"})[0] == 200
     now = view.loop.snapshot()
     log = now["mechanisms"]["use_dependent"]["settings_log"]
-    assert len(live.input_log) == 3 and len(log) == 7
+    assert len(live.input_log) == 3 and len(log) == 9
     again = replay(
         live.physics,
         live.input_log,
@@ -235,6 +239,8 @@ def test_pause_go_and_speed(view: ViewServer) -> None:
         {"do": "set", "name": "forget", "value": -1},
         {"do": "set", "name": "count", "value": "some"},
         {"do": "set", "name": "refill", "value": -1},
+        {"do": "set", "name": "own", "value": 2},
+        {"do": "set", "name": "grow", "value": 1.5},
         {"do": "speed", "value": 0},
         {"do": "speed", "value": None},
         {"do": "poke", "receptors": [1] * 5000},
@@ -371,6 +377,7 @@ def test_a_recording_holds_what_is_needed_to_make_it_again() -> None:
 def test_a_recording_can_use_every_setting() -> None:
     rule = rec._rule("count=input,idle=0.01,forget=0.5,refill=4")
     assert rule == UseRule(count="input", idle=0.01, forget=0.5, refill=4.0)
+    assert rec._rule("own=0.1,grow=8") == UseRule(own=0.1, grow=8)
     assert "4回より減ったら強め直す" in rec.title(rule)
     assert "強め直す" not in rec.title(UseRule())
     with pytest.raises(ValueError):
