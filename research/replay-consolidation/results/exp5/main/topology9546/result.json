@@ -1,0 +1,86 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "replay-consolidation",
+ "agent": "claude-duet",
+ "commit": "6e2616c",
+ "metrics": {
+  "topology": 9546,
+  "first_c0_taught": 0.7125,
+  "second_c0_taught": 0.2625,
+  "lesser_c0_taught": 0.2562,
+  "first_c0_quiet": 0.6375,
+  "second_c0_quiet": 0.1,
+  "lesser_c0_quiet": 0.1,
+  "first_c0_alone": 0.775,
+  "second_c0_alone": 0.15,
+  "lesser_c0_alone": 0.15,
+  "first_c0_alone_quiet": 0.6375,
+  "second_c0_alone_quiet": 0.0563,
+  "lesser_c0_alone_quiet": 0.0563,
+  "first_c0_still": 0.4437,
+  "second_c0_still": 0.0312,
+  "lesser_c0_still": 0.025,
+  "first_f10_taught": 0.6375,
+  "second_f10_taught": 0.2875,
+  "lesser_f10_taught": 0.2438,
+  "first_f10_quiet": 0.6625,
+  "second_f10_quiet": 0.175,
+  "lesser_f10_quiet": 0.125,
+  "first_f10_alone": 0.7437,
+  "second_f10_alone": 0.2375,
+  "lesser_f10_alone": 0.2313,
+  "first_f10_alone_quiet": 0.7375,
+  "second_f10_alone_quiet": 0.1813,
+  "lesser_f10_alone_quiet": 0.1813,
+  "first_f10_still": 0.5938,
+  "second_f10_still": 0.0312,
+  "lesser_f10_still": 0.0312,
+  "first_kept": 0.075,
+  "second_kept": 0.0063,
+  "first_lives": 0.1437,
+  "second_lives": 0.15,
+  "second_counts": 0.125
+ },
+ "created": "2026-12-31T07:49:11+09:00",
+ "command": "python research/replay-consolidation/code/after.py --out research/replay-consolidation/results/exp5/main/topology9546 --topology 9546 --seeds 1816 1820 --times 0 1 2 3 4",
+ "seeds": [
+  1816,
+  1817,
+  1818,
+  1819
+ ],
+ "config": {
+  "times_s": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "stages": [
+   "taught",
+   "quiet",
+   "alone",
+   "alone_quiet",
+   "still"
+  ],
+  "kinds": [
+   "c0",
+   "f10"
+  ],
+  "wait_s": 1200,
+  "silent_s": 600,
+  "level": 0.99,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "arms": [
+   "LMR",
+   "RML",
+   "shuffled"
+  ],
+  "topology": 9546
+ },
+ "raw": [
+  "research/replay-consolidation/results/exp5/main/topology9546/raw.npz"
+ ]
+}
