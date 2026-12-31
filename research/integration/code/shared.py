@@ -122,7 +122,10 @@ void sim_wither(Sim *s, double ms) {
         for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
             int e = s->in[u].e[j];
             double tau = s->apart[s->src[e]] ? s->tau * s->slower : s->tau;
-            worn(s, e, ms, tau);
+            /* a fading record of use takes its protection along: 50 ms at a time, as in sim_step */
+            double step = s->use_tau > 0 ? 50.0 : ms;
+            for (double gone = 0; gone < ms; gone += step)
+                worn(s, e, step < ms - gone ? step : ms - gone, tau);
         }
 }
 void sim_counts(const Sim *s, double *to) { memcpy(to, s->count, 8 * (size_t)s->n0 * s->n0); }
