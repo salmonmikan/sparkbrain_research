@@ -53,6 +53,24 @@ def test_silence_only_fades_and_copies_do_not_touch_the_field():
     assert sum(after.values()) < sum(before[0].values())
 
 
+def test_a_born_units_links_fade_as_in_rule_reversal():
+    """Four times slower than the field's own, and slower still with every hit."""
+    life = shared.in_shared(pair.hush.Hush, 1812, pair.SPARKS, 9000, 320)
+    cue, rest = pair.turn.stimuli(1812)[0]
+    life.run(3000)
+    for _ in range(4):
+        life.touch(cue, "cue")
+        life.run(pair.turn.GAP - 2)
+        life.touch(rest, "rest")
+        life.run(1000)
+    was = life.g.more()
+    life.g.wither(20_000)
+    born = (was["src"] >= life.g.n) & (was["w"] > 0)
+    assert born.sum() >= 3 and was["use"][born].max() > 1
+    tau = shared.RULE.tau_ms / pair.turn.RULE.forget * (1 + was["use"][born])
+    assert np.allclose(life.g.more()["w"][born], was["w"][born] * np.exp(-20_000 / tau))
+
+
 def test_births_family_is_put_back():
     was = shared.life.Growing, pair.turn.RULE
     shared.in_shared(lambda: None)
@@ -66,7 +84,7 @@ def lives(order_after, new_after):
     for way in both.WAYS:
         for name in both.ARMS:
             looks = {}
-            for at in ("taught", "alone", "again", "new16", "new32"):
+            for at in ("taught", "alone", "new16", "new32"):
                 if at in both.SKIP.get(name, ()):
                     continue
                 m = order_after[name] if at != "taught" else 0.5
@@ -115,7 +133,7 @@ def test_it_stops_at_the_wiring_that_makes_it_enough():
 
 
 def test_every_wiring_has_its_own_lives():
-    assert len({s for t in range(100) for s in both.seeds(11001 + t)}) == 100 * both.LIVES
+    assert len({s for t in range(100) for s in both.seeds(11201 + t)}) == 100 * both.LIVES
 
 
 def test_noise_is_the_same_when_kept(monkeypatch):

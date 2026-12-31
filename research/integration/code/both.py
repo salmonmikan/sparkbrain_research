@@ -1,7 +1,7 @@
 """Experiment 1: in one field, does the field's own replay keep a taught order while a changed
 rule is relearned?
 
-    python research/integration/code/both.py --out DIR [--first 11001] [--need 96] [--jobs 4]
+    python research/integration/code/both.py --out DIR [--first 11201] [--need 96] [--jobs 4]
     python research/integration/code/both.py --out DIR --across RUN [--rerun]
 
 The first form lives every wiring from ``--first`` on until ``--need`` of them are usable, and
@@ -33,14 +33,14 @@ ARMS = {
 }
 SKIP = {  # looks at which an arm has not parted from "both" yet, or that nobody needs
     "silent": ("taught",),
-    "same_rule": ("taught", "alone", "again"),
-    "neither": ("taught", "again", "new16"),
+    "same_rule": ("taught", "alone"),
+    "neither": ("taught", "new16"),
 }
 WAYS = ("LMR", "RML")
 PLAN = pair.Plan()
 END = f"new{PLAN.new[-1]}"
 JUDGE = list(range(2400, 2424))  # lives that tell whether a wiring is usable
-FIRST, NEED, LIVES, LEVEL, LITTLE = 11001, 96, 2, 0.99, 0.10
+FIRST, NEED, LIVES, LEVEL, LITTLE = 11201, 96, 2, 0.99, 0.10
 PAIRS = {  # the plan's comparisons: measure, moment, arm, arm
     "kept": ("order", "alone", "both", "silent"),
     "relearned": ("new_first", END, "both", "no_sparks"),
@@ -147,7 +147,7 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
     met = {
         "kept": out["kept"][1] > 0,
         "relearned": out["relearned"][1] > 0 and out[f"new_first_{END}_both"][1] > 0.5,
-        "known": out["new_first_again_both"][2] < 0.5,
+        "known": out["new_first_alone_both"][2] < 0.5,
         "still_there": out["half"][1] > 0,
         "not_hindered": out["hindered"][1] > -LITTLE,
     }

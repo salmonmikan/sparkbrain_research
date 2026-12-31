@@ -1,6 +1,5 @@
 """One life in the shared field: an order is taught, a rule is taught, the field is left alone,
-the rule is brought to mind again, and then it changes. What is left of the order, and which rule
-the cues bring, is read on copies."""
+the rule changes. What is left of the order, and which rule the cues bring, is read on copies."""
 
 from __future__ import annotations
 
@@ -35,7 +34,6 @@ class Plan:
     cycles: int = 20  # of the order, one every 500 ms
     old: int = 16  # rounds of the three cues with their old rests
     alone_s: int = 1200
-    again: int = 16  # rounds with the old rests once more: left alone, the Sparks forget them
     new: tuple[int, ...] = (16, 32)  # rounds with the new rests after which it is read
     tries: int = 12
     order_first: bool = True
@@ -63,8 +61,7 @@ def live(
 ) -> dict[str, dict[str, Any]]:  # fmt: skip
     """``way`` "LMR", "RML" or "none"; ``who`` the Assemblies of L, M, R in ``owner``."""
     rng = np.random.default_rng([seed, 41])
-    known = plan.old + plan.again
-    rounds = known + plan.new[-1]
+    rounds = plan.old + plan.new[-1]
     turns = [rng.permutation(3).tolist() for _ in range(rounds)]
     wait = rng.integers(900, 1500, (rounds, 3))
     lesson = plan.cycles * order.EVERY_MS + order.REST_MS
@@ -125,16 +122,14 @@ def live(
         g.wither(plan.alone_s * 1000)
         life.reap()
     look("alone")
-    visits(plan.old, known, False)
-    look("again")
-    done = known
+    done = plan.old
     for k in plan.new:
         if arm.change:
-            visits(done, known + k, True)
+            visits(done, plan.old + k, True)
         else:
-            more = wait[done : known + k]
+            more = wait[done : plan.old + k]
             life.run(int(more.sum()) + more.size * turn.GAP)
-        done = known + k
+        done = plan.old + k
         look(f"new{k}")
     return out
 

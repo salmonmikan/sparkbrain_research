@@ -9,7 +9,8 @@ grow.py and replay-consolidation's give.py:
   counted  how strongly the field's own firing without input counts as use, for fading only:
            what a link gives way when its target's total is reached leaves that part out
 
-The field, its rule (WIDE) and its inhibition (2.0) are the replay family's. With no unit born
+The field, its rule (WIDE) and its inhibition (2.0) are the replay family's; how fast a born
+unit's links fade is rule-reversal's. With no unit born
 it fires spike for spike like that family's field (test_shared.py).
 """
 
@@ -33,6 +34,8 @@ RULE = births.UseRule(
     input_tail_ms=_wide.input_tail_ms,
 )
 GROWTH = keep.recall.grown.GROWTH["grow"]
+SPARKS_SLOWER = 1.0 / turn.RULE.forget  # rule-reversal: every link of its field fades this
+# many times slower than the replay family's. Here it holds for the born units' links only.
 COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
@@ -182,6 +185,7 @@ class Shared(births.Growing):
         self.can = can.astype(np.int8).ravel()
         self.lib.sim_growth(self.ptr, self.can.ctypes.data_as(_p), far.ctypes.data_as(_p),
                             d(g.reach_ms), d(g.need), g.most, d(g.weight))  # fmt: skip
+        self.slower(SPARKS_SLOWER)
         self.counted(0.0)
 
     def counted(self, much: float) -> None:
