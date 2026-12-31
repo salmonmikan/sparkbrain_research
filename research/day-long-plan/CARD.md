@@ -31,4 +31,4 @@ updated = 2026-12-31
 
 - 検証の報告: `notes/review_20261231.md`
 - コード: `code/aged.py`（長く経験した場に新しい順が入るか）、`code/speed.py`（runtime の速さと、保存・再開）
-- 結果: `results/aged/`（あとの順を 40 秒）、`results/longer/`（あとの順を 30 分）、`results/causes/`（原因の切り分け）、`results/speed.jsonl`
+- 結果: `results/aged/`（あとの順を 40 秒）、`results/longer/`（あとの順を 30 分）、`results/speed.jsonl`

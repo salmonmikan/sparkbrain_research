@@ -18,6 +18,8 @@ second order, the opposite one over the same three places, is taught:
 
 Both orders are read before and after, as in keep.py: one end is poked, does it run through to
 the other end? The wirings were used by experiment 6 there; they are not new ones.
+
+    ... --check     # recompute every summary.json under --out from its raw.npz
 """
 
 from __future__ import annotations
@@ -39,17 +41,30 @@ import keep  # noqa: E402
 from grown import GROWTH, WIDE  # noqa: E402
 from keep import TAUGHT, grow, order, relay  # noqa: E402
 
-ALL = ("new", "first20", "idle30", "spaced30", "dense30", "fade30")
-CAUSES = ("zero30", "roomy30")  # only when asked for
+ALL = ("new", "first20", "idle30", "spaced30", "dense30", "fade30", "zero30", "roomy30")
 SPAN_MS, SPACED_MS = 1_800_000, 5000
 KINDS, SECOND = ALL, 80  # main() may change both, before the workers are forked
+# fade30: the share of use that came without input (s->own) has to fade with the whole
+FADE = "s->use[e] *= exp(-s->since_fade / s->use_tau);"
+BOTH = "{ double left = exp(-s->since_fade / s->use_tau); s->use[e] *= left;"
+BOTH += " if (s->own) s->own[e] *= left; }"
+
+
+def install() -> None:
+    """The library of give.py, with FADE made BOTH."""
+    plain = give.split.install
+    give.split.install = lambda edits, _: plain([*edits, (FADE, BOTH)], "fades_both")
+    try:
+        give.install()
+    finally:
+        give.split.install = plain
 
 
 def before(live: Any, kind: str, arm: str, seed: int, ms: int) -> None:
     if kind == "idle30":
         live.run(ms)
     elif ms:
-        every = SPACED_MS if kind in ("spaced30", *CAUSES) else order.EVERY_MS
+        every = SPACED_MS if kind in ("spaced30", "zero30", "roomy30") else order.EVERY_MS
         for pokes in relay.cycles(arm, seed, ms // every):
             live.inject(pokes)
             live.run(every)
@@ -64,7 +79,7 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     rows = [np.zeros((0, 6), np.int64)]
     if arm not in TAUGHT:
         return rows[0], about, links
-    give.install()
+    install()
     second = TAUGHT[1 - TAUGHT.index(arm)]
     ref = order.Field(physics, 0, 1, topology)
 
@@ -103,15 +118,14 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return np.concatenate(rows), about, links
 
 
-def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
+def summarise(raw: dict[str, Any], topology: int, kinds: tuple[str, ...]) -> dict[str, Any]:
     """Per kind [before, after] the second order: share of pokes that run through, and so on."""
     out: dict[str, Any] = {"topology": topology, "usable": bool(raw["usable"])}
     if not out["usable"]:
         return out
-    out |= {"seeds": raw["seeds"].tolist(), "second_rounds": SECOND}
-    got = keep.through(raw, len(KINDS))["relay"]
-    links = raw["heard"].reshape(3, len(raw["seeds"]), len(KINDS), 2, 4)
-    for i, kind in enumerate(KINDS):
+    got = keep.through(raw, len(kinds))["relay"]
+    links = raw["heard"].reshape(3, len(raw["seeds"]), len(kinds), 2, 4)
+    for i, kind in enumerate(kinds):
         for w, way in enumerate(("first", "second")):
             x = [np.mean([got[a, :, i, k, a ^ w].mean() for a in (0, 1)]) for k in (0, 1)]
             out[f"{way}_{kind}"] = [round(float(v), 4) for v in x]
@@ -125,19 +139,39 @@ def main() -> None:
     global KINDS, SECOND
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--topology", type=int, nargs="+", required=True)
+    p.add_argument("--topology", type=int, nargs="+", default=[])
+    p.add_argument("--check", action="store_true", help="recompute from raw.npz")
     p.add_argument("--seeds", type=int, nargs=2, default=[1820, 1822], help="first, last + 1")
-    p.add_argument("--kinds", nargs="+", default=ALL, choices=ALL + CAUSES)
+    p.add_argument("--kinds", nargs="+", default=ALL, choices=ALL)
     p.add_argument("--second", type=int, default=SECOND, help="rounds of the second order")
     p.add_argument("--jobs", type=int, default=4)
     a = p.parse_args()
     KINDS, SECOND = tuple(a.kinds), a.second
-    a.out.mkdir(parents=True, exist_ok=True)
+    if a.check:
+        for path in sorted(a.out.glob("topology*/summary.json")):
+            old = json.loads(path.read_text())
+            ran = json.loads(path.with_name("result.json").read_text())
+            with np.load(path.with_name("raw.npz")) as z:
+                again = summarise(dict(z), old["topology"], tuple(ran["config"]["kinds"]))
+            if json.loads(json.dumps(again)) != old:
+                raise SystemExit(f"{path} does not match raw.npz")
+            print(f"{path} matches raw.npz")
+        return
+    shown = order.exp1.shown
     for topology in a.topology:
-        raw = keep.collect(list(range(*a.seeds)), topology, a.jobs, (0, 1), life)
-        out = summarise(raw, topology)
-        (a.out / f"topology{topology}.json").write_text(json.dumps(out, indent=1) + "\n")
-        print(json.dumps(out), flush=True)
+        out, seeds = a.out / f"topology{topology}", list(range(*a.seeds))
+        out.mkdir(parents=True, exist_ok=True)
+        raw = keep.collect(seeds, topology, a.jobs, (0, 1), life)
+        np.savez_compressed(out / "raw.npz", **raw)
+        summary = summarise(raw, topology, KINDS)
+        command = f"python research/day-long-plan/code/aged.py --out {shown(a.out)}"
+        command += f" --topology {topology} --seeds {seeds[0]} {seeds[-1] + 1}"
+        command += f" --kinds {' '.join(KINDS)} --second {SECOND}"
+        config = {"kinds": KINDS, "second_rounds": SECOND, "topology": topology}
+        config |= {"inhibition": keep.INHIBITION, "span_ms": SPAN_MS, "spaced_ms": SPACED_MS}
+        extra = {"theme": "day-long-plan", "command": command, "seeds": seeds, "config": config}
+        order.record(out, summary, extra | {"raw": [f"{shown(out)}/raw.npz"]})
+        print(json.dumps(summary), flush=True)
 
 
 if __name__ == "__main__":
