@@ -2,6 +2,7 @@
 
 import sys
 from dataclasses import replace
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -9,10 +10,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import both
+import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
 import pair
 import shared
+import used
 from families import births, keep
 
 
@@ -214,3 +217,99 @@ def test_a_second_time_alone_is_read():
     looks = pair.live(23002, 11204, hour.ARMS["kept"], "LMR", plan, *found, skip=("taught",))
     assert list(looks) == ["alone", "new1", "again"]
     assert looks["again"]["t_ms"] >= looks["new1"]["t_ms"] + 1000
+
+
+# ---- experiment 3: a field that has been in use
+
+
+usable = lru_cache(both.usable)
+
+
+def used_life(form, topology=11204, hours=0.1):
+    found = usable(topology)
+    u = used.Used(23002, topology, form, *found)
+    return u, used.born(u.seed, topology, form, hours)
+
+
+def test_a_twin_lives_on_as_the_field_would():
+    u, life = used_life(gate.ARMS["mended"])
+    u.rounds(life, 0, False, 3, 0, 0)
+    x = used.twin(life)
+    for y in (life, x):
+        u.rounds(y, 0, False, 2, 0, 1)
+    assert x.g.t == life.g.t and list(x.at) == list(life.at) and x.rate == life.rate
+    assert all(np.array_equal(a, b) for a, b in zip(x.g.learned(), life.g.learned(), strict=True))
+
+
+def test_reading_leaves_the_field_alone():
+    u, life = used_life(gate.ARMS["kept"])
+    u.teach(life, "LMR", 1)
+    t, links, there = life.g.t, life.g.learned(), list(life.at)
+    seen = u.look(life, 1)
+    assert life.g.t == t and list(life.at) == there and seen["sparks"] == len(there)
+    assert all(np.array_equal(a, b) for a, b in zip(life.g.learned(), links, strict=True))
+    assert not used.bare(life).at
+
+
+def test_everyday_life_keeps_time():
+    u, life = used_life(gate.ARMS["kept"], hours=0.2)
+    u.everyday(life, 1)
+    assert life.g.t == used.BLOCK_MS
+
+
+def test_a_faded_grown_link_gives_its_place_back():
+    for back in (False, True):
+        u, life = used_life(used.Form(gate.ARMS["kept"].arm, True, 10, back, "called"))
+        u.order(life, "LMR")
+        before = len(life.g.learned()[1])
+        life.g.wither(6 * used.HOUR)
+        life.run(200)
+        after = len(life.g.learned()[1])
+        assert before > 50 and (after < before / 2 if back else after >= before), (before, after)
+
+
+def gate_wiring(k, **values):
+    """A wiring whose lines all hold, but for ``values``, which are for every form."""
+    row = {"topology": k, "usable": True, "lives": {}}
+    for a in gate.ARMS:
+        v = {x: 0.2 for w in gate.READ.values() for x in sum(w.values(), ())}
+        v |= {x: -0.2 for x in gate.MUST_FAIL.values()}
+        for h in gate.HOURS:
+            v |= {f"hz_low_{h}": 2.0, f"hz_high_{h}": 5.0, f"fullest_{h}": 40.0}
+        row |= {f"{x}_{a}": y + k / 1000 for x, y in (v | values).items()}
+    return row
+
+
+def test_the_words_of_the_gate():
+    def said(**values):
+        rows = [gate_wiring(k, **values) for k in range(8)]
+        return gate.over_wirings(rows)["verdict"]["kept_2"]
+
+    assert said()["answer"] == "yes" and said()["wirings_with_all"] == 1 and not said()["no_use"]
+    assert said(learn_order_2=-0.1)["answer"] == "no"
+    assert said(learn_order_2=-0.0035)["answer"] == "undecided"
+    assert said(fullest_2=120.0)["answer"] == "undecided"
+    assert said(unused_cont_2=0.1)["no_use"] == ["memory_cont_2"]
+    assert said(learn_order_1=-0.1)["answer"] == "yes"  # read at one hour, not at two
+
+
+def test_the_values_of_the_gate():
+    def look(lead, own, bare=0.0):
+        return {"runs_on": [max(lead, 0), max(-lead, 0)], "old": own, "new": 0.1,
+                "bare_old": bare, "bare_new": 0.0}  # fmt: skip
+
+    seen = {}
+    for sign, way in ((1, "LMR"), (-1, "RML")):
+        seen[f"young_{way}"] = look(0.4 * sign, 0.6, 0.2)
+        seen[f"taught_1_{way}"] = look(0.3 * sign, 0.3)
+        seen[f"taught_2_{way}"] = look(0.1 * sign, 0.2, 0.1)
+        seen[f"silent_1_{way}"] = look(0.0, 0.0)
+        seen[f"hour_1_{way}"] = look(0.2 * sign, 0.25)
+    for h in gate.HOURS:
+        seen |= {f"everyday_{h}": look(0, 0.5), f"changed_{h}": look(0, -0.1)}
+        seen |= {f"back_{h}": look(0, 0.4), f"field_{h}": {"hz_low": 1.0}}
+    v = gate.summarise({"kept": seen})
+    want = {"learn_order_1": 0.1, "learn_order_2": -0.1, "learn_cont_1": 0.1, "learn_cont_2": -0.1,
+            "memory_order_2": 0.05, "memory_cont_2": 0.1, "unused_cont_2": -0.15, "adapt_1": 0.2,
+            "adapt_back_2": 0.3, "unchanged_1": -0.4, "hz_low_2": 1.0}  # fmt: skip
+    assert {k: v[f"{k}_kept"] for k in want} == pytest.approx(want)

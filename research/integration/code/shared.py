@@ -40,8 +40,32 @@ COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
     double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
+    int homes, back; double use_tau;  /* reopen; 0: the record of use never fades */
 """
 SPROUT = """
+/* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
+ * back to the weight it was born with, from above or below, and not to 0. */
+static void worn(Sim *s, int e, double ms, double tau) {
+    double home = s->homes && e < s->m0 ? s->w0[e] : 0;
+    double left = exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
+    if (home != 0) s->w[e] = home + (s->w[e] - home) * left; else s->w[e] *= left;
+    if (s->use_tau > 0 && s->src[e] < s->n0 && s->dst[e] < s->n0) {
+        double kept = exp(-ms / s->use_tau); s->use[e] *= kept; s->own[e] *= kept;
+    }
+}
+/* a grown link that is down to 1% goes, and its unit has room for another */
+static void leave(Sim *s) {
+    for (int e = s->m0; e < s->m; e++) {
+        int v = s->src[e], u = s->dst[e];
+        if (v < 0 || v >= s->n0 || u >= s->n0 || s->w[e] >= 0.01 * s->w0[e]) continue;
+        drop(&s->out[v], e); drop(&s->in[u], e);
+        s->births[u]--; s->spent[v * s->n0 + u] = 0; s->count[v * s->n0 + u] = 0;
+        s->src[e] = -1; s->w[e] = s->w0[e] = 0;
+    }
+}
+void sim_reopen(Sim *s, int homes, double use_tau, int back) {
+    s->homes = homes; s->use_tau = use_tau; s->back = back;
+}
 /* v keeps firing just before u: a link of the field's own appears. The lists keep the order the
  * replay family's field has: old links, then new ones by source and target, then born units'. */
 static int after(const Sim *s, int a, int b) {
@@ -98,7 +122,7 @@ void sim_wither(Sim *s, double ms) {
         for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
             int e = s->in[u].e[j];
             double tau = s->apart[s->src[e]] ? s->tau * s->slower : s->tau;
-            s->w[e] *= exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
+            worn(s, e, ms, tau);
         }
 }
 void sim_counts(const Sim *s, double *to) { memcpy(to, s->count, 8 * (size_t)s->n0 * s->n0); }
@@ -134,11 +158,13 @@ EDITS = [  # (what is there, how often, what stands there now)
      "        if (s->learn && s->count && s->sp[i].u < s->n0)\n"
      "            sprout(s, s->sp[i].t, s->sp[i].u, s->t <= s->busy_until ? 1.0 : s->idle);\n"
      "        s->last[s->sp[i].u] = s->sp[i].t;\n"),
+    ("s->w[e] *= exp(-s->since_fade / (tau * (1.0 + s->hold * s->use[e])));", 1,
+     "worn(s, e, s->since_fade, tau);"),
     ("            s->since_fade = 0;\n", 1,
      "            if (s->count && isfinite(s->tau)) {\n"
      "                double by = exp(-s->since_fade / s->tau);\n"
      "                for (int i = 0; i < s->n0 * s->n0; i++) s->count[i] *= by;\n            }\n"
-     "            s->since_fade = 0;\n"),
+     "            if (s->back) leave(s);\n            s->since_fade = 0;\n"),
 ]  # fmt: skip
 
 
@@ -195,6 +221,12 @@ class Shared(births.Growing):
     def counted(self, much: float) -> None:
         """The field's own firing without input counts as this much use, for fading only."""
         self.lib.sim_counted(self.ptr, ct.c_double(much))
+
+    def reopen(self, home: bool, use_tau_ms: float, back: bool) -> None:
+        """Links that were there from the start fade toward the weight they were born with, and
+        the record of use of the field's own links fades with this constant (0: never).
+        ``back``: a grown link that has faded to 1% leaves its place to another."""
+        self.lib.sim_reopen(self.ptr, int(home), ct.c_double(use_tau_ms), int(back))
 
     def wither(self, ms: int) -> None:
         """The links, and what was counted towards new ones, fade as in this long without any
