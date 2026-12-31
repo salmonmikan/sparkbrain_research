@@ -135,12 +135,18 @@ def leans(unit: np.ndarray, pairs: np.ndarray) -> tuple[np.ndarray, np.ndarray, 
 
 
 def held(unit: np.ndarray, pairs: np.ndarray, links: np.ndarray, births: np.ndarray) -> np.ndarray:
+    """``by_life``, over all lives."""
+    out = by_life(unit, pairs, links, births)
+    return out.sum(0).mean(0) / len(links)
+
+
+def by_life(unit: np.ndarray, pairs: np.ndarray, links: np.ndarray, births: np.ndarray) -> Any:
     """``links``: seeds x lives x links into newborns, ``births``: seeds x lives x n x 2. For the
     first and the second rare experience and the usual ones: units still in their seats, and what
     these hold (a unit of L or R: 1; one that leans the other way: -1; usual: towards L), and in
     how many lives both rare experiences have ``SOME`` units or more."""
     way, middle, _ = leans(unit, pairs)
-    out = np.zeros((len(LIVES), 3, 3))
+    out = np.zeros((len(links), len(LIVES), 3, 3))
     for s in range(len(links)):
         for n, life in enumerate(LIVES):
             along = 2 * np.bincount(unit, (links[s, n] - middle[s]) * way[s], int(unit.max()) + 1)
@@ -149,10 +155,10 @@ def held(unit: np.ndarray, pairs: np.ndarray, links: np.ndarray, births: np.ndar
                 k = 1 + (b - LONG) // TURN
                 row = AT.index(k) if k in AT else 2
                 left[row] += 1
-                out[n, row, 1] += along[seat] * (-1 if life[k] == R else 1)
-            out[n, :, 0] += left
-            out[n, :, 2] += min(left[:2]) >= SOME
-    return out.mean(0) / len(links)
+                out[s, n, row, 1] += along[seat] * (-1 if life[k] == R else 1)
+            out[s, n, :, 0] += left
+            out[s, n, :, 2] += min(left[:2]) >= SOME
+    return out
 
 
 def sizes(m: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
