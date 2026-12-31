@@ -1,0 +1,101 @@
+{
+ "wirings_read": 100,
+ "both_none_short": 0.075,
+ "clean_none_short": 0.0462,
+ "clean_among_both_none_short": 0.6167,
+ "unmixed_among_up_none_short": 0.7112,
+ "mixed_per_own_none_short": 0.5625,
+ "one_unmixed_none_short": 0.2062,
+ "both_none_long": 0.12,
+ "clean_none_long": 0.0663,
+ "clean_among_both_none_long": 0.5521,
+ "unmixed_among_up_none_long": 0.6545,
+ "mixed_per_own_none_long": 0.5783,
+ "one_unmixed_none_long": 0.2344,
+ "both_two_long": 0.2412,
+ "clean_two_long": 0.1475,
+ "clean_among_both_two_long": 0.6114,
+ "unmixed_among_up_two_long": 0.7341,
+ "mixed_per_own_two_long": 0.3835,
+ "one_unmixed_two_long": 0.3538,
+ "one_unmixed_rule": [
+  0.1194,
+  0.0823,
+  0.1565
+ ],
+ "clean_at_0.25_rule": [
+  0.0625,
+  0.0278,
+  0.0972
+ ],
+ "clean_at_0.75_rule": [
+  0.095,
+  0.0575,
+  0.1325
+ ],
+ "clean_at_1.0_rule": [
+  0.1013,
+  0.0605,
+  0.142
+ ],
+ "clean_from_3_rule": [
+  0.0988,
+  0.0565,
+  0.141
+ ],
+ "clean_from_12_rule": [
+  0.065,
+  0.032,
+  0.098
+ ],
+ "wirings_clean_rule": [
+  43,
+  11,
+  46
+ ],
+ "wirings_up_rule": [
+  66,
+  22,
+  12
+ ],
+ "one_unmixed_length": [
+  0.0281,
+  -0.0013,
+  0.0576
+ ],
+ "clean_at_0.25_length": [
+  0.0262,
+  0.0012,
+  0.0513
+ ],
+ "clean_at_0.75_length": [
+  0.0225,
+  -0.0032,
+  0.0482
+ ],
+ "clean_at_1.0_length": [
+  0.035,
+  0.005,
+  0.065
+ ],
+ "clean_from_3_length": [
+  0.0138,
+  -0.0154,
+  0.0429
+ ],
+ "clean_from_12_length": [
+  0.0275,
+  0.0034,
+  0.0516
+ ],
+ "wirings_clean_length": [
+  23,
+  15,
+  62
+ ],
+ "wirings_up_length": [
+  59,
+  27,
+  14
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "replay-consolidation",
+ "agent": "claude-duet",
+ "commit": "fadc580",
+ "metrics": {
+  "topology": 9716,
+  "first_two_0": 0.175,
+  "second_two_0": 0.2687,
+  "lesser_two_0": 0.0688,
+  "first_two_1200": 0.2375,
+  "second_two_1200": 0.3312,
+  "lesser_two_1200": 0.0937,
+  "first_two_4800": 0.25,
+  "second_two_4800": 0.3062,
+  "lesser_two_4800": 0.0938,
+  "first_one_0": 0.125,
+  "second_one_0": 0.8,
+  "lesser_one_0": 0.125,
+  "first_one_1200": 0.0938,
+  "second_one_1200": 0.7812,
+  "lesser_one_1200": 0.0938,
+  "first_one_4800": 0.0625,
+  "second_one_4800": 0.7812,
+  "lesser_one_4800": 0.0625,
+  "first_later": 0.0125,
+  "second_later": -0.025,
+  "sharing": 0.0562
+ },
+ "created": "2026-12-31T09:10:50+09:00",
+ "command": "python research/replay-consolidation/code/longer.py --out research/replay-consolidation/results/exp6/main/topology9716 --topology 9716 --seeds 1820 1824 --times 0 1200 4800",
+ "seeds": [
+  1820,
+  1821,
+  1822,
+  1823
+ ],
+ "config": {
+  "times_s": [
+   0,
+   1200,
+   4800
+  ],
+  "kinds": [
+   "two",
+   "one"
+  ],
+  "level": 0.9833333333333333,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "arms": [
+   "LMR",
+   "RML",
+   "shuffled"
+  ],
+  "topology": 9716
+ },
+ "raw": [
+  "research/replay-consolidation/results/exp6/main/topology9716/raw.npz"
+ ]
+}

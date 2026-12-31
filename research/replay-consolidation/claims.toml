@@ -279,3 +279,36 @@ value = 0.0728
 tolerance = 0.06
 command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
 result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 つの順（逆向き）を覚え、自分の発火を忘れにくさだけに数える場（0.1 倍）をひとりにすると、あとから教えた順は 20 分から 80 分のあいだに 5 ポイント以上は減らない（24% → 23%。差は約 −0.4 ポイント、98.3% 区間 [−2, 1]）"
+metric = "second_later"
+value = -0.0044
+tolerance = 0.04
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、はじめに教えた順も 20 分から 80 分のあいだに 5 ポイント以上は減らない（42% → 41%。差は約 −0.4 ポイント、98.3% 区間 [−2, 1]）"
+metric = "first_later"
+value = -0.0037
+tolerance = 0.04
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-31
+statement = "あとの順が 80 分で減る分は、はじめの順を覚えていない場より約 3 ポイント多いが、同居のせいと言えるかは決まらない（98.3% 区間 [−7, 0.3] が 0 をまたぎ、5 ポイントより小さいとも言えない）"
+metric = "sharing"
+value = -0.0342
+tolerance = 0.05
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
