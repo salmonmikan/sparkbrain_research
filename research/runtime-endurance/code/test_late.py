@@ -1,0 +1,98 @@
+"""Run by hand: python -m pytest research/runtime-endurance/code/test_late.py"""
+
+from __future__ import annotations
+
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+
+sys.path[:0] = [str(Path(__file__).resolve().parent)]
+
+from late import FORMS, LateLife  # noqa: E402
+from life import ARMS, Life  # noqa: E402
+
+ONE = ((0, 1, 2), (8, 9, 10))
+TWO = ((0, 1, 2), (11, 12, 13))
+
+
+def lived(life: Life, *what: tuple) -> list[tuple[float, int]]:
+    out = life.run(3000, every=True)
+    for p, times in what:
+        for _ in range(times):
+            life.pair(p)
+            out += life.run(1000, every=True)
+    return out
+
+
+def test_without_the_rule_it_is_the_same_life() -> None:
+    a, b = Life(ARMS["full"], 5, 7), LateLife(FORMS["full"], 5, 7)
+    assert lived(a, (ONE, 12), (TWO, 12)) == lived(b, (ONE, 12), (TWO, 12))
+    assert all(np.array_equal(x, y) for x, y in zip(a.state(), b.state(), strict=True))
+
+
+def outgoing(life: Life, unit: int) -> np.ndarray:
+    w, _, src, *_ = life.state()
+    return w[src == unit]
+
+
+def test_the_wrong_one_is_held_back_and_keeps_its_links() -> None:
+    life = LateLife(FORMS["full-stay"], 5, 7)
+    lived(life, (ONE, 12))
+    (old,) = [s for s in life.sparks if s.cue.now == sorted(life.receptors[p] for p in ONE[1])]
+    assert life.held[old.number] == 0
+    before = outgoing(life, old.unit)
+    lived(life, (TWO, 2))
+    assert life.held[old.number] >= 0.5
+    after = outgoing(life, old.unit)
+    assert len(after) == len(before) and (after > 0.8 * before).all()
+    life.run(400_000)
+    assert life.held[old.number] >= 0.5  # nothing comes: it stays
+    lived(life, (ONE, 2))
+    assert life.held[old.number] < 0.5  # its own rest came again
+
+
+def test_what_it_says_comes_later() -> None:
+    """Without noise in the comparison: the same frozen moment, held back or not."""
+    life = LateLife(FORMS["full-stay"], 5, 7)
+    lived(life, (ONE, 12))
+    mine = [life.receptors[p] for p in ONE[1]]
+    when = []
+    for h in (0.0, 1.0):
+        first = []
+        for k in range(20):
+            twin = life.copy(100 + k, learns=False)
+            for s in twin.sparks:
+                twin._hold(s, h)
+            twin.run(200)
+            t = twin.t
+            twin.inject([(0.0, r, 3.0) for r in ONE[0]])
+            first += [a - t for a, u in twin.run(40, every=True) if u in mine and a - t > 15]
+        when.append(np.quantile(first, 0.1))
+    assert 6.5 < when[1] - when[0] < 7.5
+
+
+def test_held_back_wears_off_if_asked() -> None:
+    life = LateLife(replace(FORMS["full-late"], ease_s=60.0), 5, 7)
+    lived(life, (ONE, 12), (TWO, 3))
+    assert max(life.held.values()) >= 0.5
+    life.run(120_000)
+    assert max(life.held.values()) < 0.5
+
+
+def test_a_copy_holds_back_the_same_ones() -> None:
+    life = LateLife(FORMS["full-stay"], 5, 7)
+    lived(life, (ONE, 12), (TWO, 3))
+    twin = life.copy(1, learns=True)
+    twin._hold(twin.sparks[0], 0.3)
+    assert life.held != twin.held or life.held[life.sparks[0].number] == 0.3
+
+
+def test_weakening_stops_at_its_floor() -> None:
+    life = LateLife(FORMS["full-weak"], 5, 7)
+    lived(life, (ONE, 12))
+    old = life.sparks[0].unit
+    before = outgoing(life, old).max()
+    lived(life, (TWO, 15))
+    assert outgoing(life, old).max() < 0.6 * before

@@ -411,3 +411,14 @@ int sim_run(Sim *s, int ms, int room, double *t, int *u, double *count, int ever
     return k;
 }
 void sim_last(const Sim *s, double *last) { memcpy(last, s->last, 8 * s->n0); }
+/* Everything unit u says comes this late from now on. */
+void sim_delay(Sim *s, int u, double delay) {
+    for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = delay;
+}
+/* The links out of unit u lose this share, but not below ``least`` of full strength. */
+void sim_weaken(Sim *s, int u, double share, double least) {
+    for (int j = 0; j < s->out[u].n; j++) {
+        int e = s->out[u].e[j]; double low = least * s->w0[e], x = s->w[e] * (1.0 - share);
+        if (s->w[e] > low) s->w[e] = x > low ? x : low;
+    }
+}
