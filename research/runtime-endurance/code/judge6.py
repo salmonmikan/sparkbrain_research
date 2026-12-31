@@ -113,6 +113,21 @@ def lines(per: dict[int, dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
+YES = {"yes": True, "no": False, "open": None}  # as tools/claims.py reads a line
+
+
+def verdicts(summary: dict[str, Any]) -> dict[str, Any]:
+    """day -> arm -> line -> hour -> met (true), on the other side (false) or open (null)"""
+    out: dict[str, Any] = {}
+    for day, arms in summary.items():
+        for arm, one in arms.items():
+            its = {n: {f"h{at}": YES[v["is"]] for at, v in hours.items()}
+                   for n, hours in one["lines"].items()}  # fmt: skip
+            its["goes_on"] = {f"h{at}": YES[v] for at, v in one["goes_on"].items()}
+            out.setdefault(day, {})[arm.replace("-", "_")] = its
+    return out
+
+
 def everything(one: dict[str, Any], at: int) -> bool:
     """Does this one life have all that is read at this hour on the good side?"""
     of = one["of"]
@@ -171,6 +186,7 @@ def main() -> None:
     }  # fmt: skip
     (out / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    (out / "judged.json").write_text(json.dumps(verdicts(summary), indent=1) + "\n")
 
 
 if __name__ == "__main__":
