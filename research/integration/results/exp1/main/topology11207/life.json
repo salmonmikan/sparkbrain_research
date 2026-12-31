@@ -87,30 +87,30 @@
     "new16": {
      "t_ms": 132389,
      "runs_on": [
-      0.95,
+      1.0,
       0.0
      ],
-     "alone_runs": 25.0,
-     "hz": 4.941796875,
+     "alone_runs": 29.0,
+     "hz": 4.955859375,
      "new_first": 1.0,
-     "old_hits": 0.8796296296296297,
-     "new_hits": 1.638888888888889,
+     "old_hits": 0.824074074074074,
+     "new_hits": 1.5740740740740737,
      "sparks": 6,
-     "grown": 899
+     "grown": 929
     },
     "new32": {
      "t_ms": 189965,
      "runs_on": [
-      0.95,
-      0.0
+      0.9,
+      0.15
      ],
-     "alone_runs": 23.0,
-     "hz": 5.165234375,
+     "alone_runs": 37.0,
+     "hz": 4.776953125,
      "new_first": 1.0,
-     "old_hits": 0.8796296296296297,
-     "new_hits": 1.5833333333333333,
+     "old_hits": 0.5648148148148149,
+     "new_hits": 1.222222222222222,
      "sparks": 6,
-     "grown": 902
+     "grown": 962
     }
    }
   },
@@ -237,13 +237,13 @@
       0.95,
       0.0
      ],
-     "alone_runs": 31.0,
-     "hz": 4.52890625,
-     "new_first": 0.16666666666666666,
-     "old_hits": 0.06481481481481481,
-     "new_hits": 0.04629629629629629,
+     "alone_runs": 30.0,
+     "hz": 4.6171875,
+     "new_first": 0.8333333333333334,
+     "old_hits": 0.027777777777777776,
+     "new_hits": 0.037037037037037035,
      "sparks": 0,
-     "grown": 897
+     "grown": 895
     }
    }
   },
@@ -333,29 +333,29 @@
      "t_ms": 132389,
      "runs_on": [
       0.0,
-      0.85
+      0.35
      ],
      "alone_runs": 23.0,
-     "hz": 4.86484375,
+     "hz": 5.102734375,
      "new_first": 1.0,
-     "old_hits": 1.0925925925925926,
-     "new_hits": 1.5185185185185184,
+     "old_hits": 1.0092592592592593,
+     "new_hits": 1.5277777777777777,
      "sparks": 6,
-     "grown": 955
+     "grown": 953
     },
     "new32": {
      "t_ms": 189965,
      "runs_on": [
       0.0,
-      0.15
+      0.3
      ],
-     "alone_runs": 34.0,
-     "hz": 5.1078125,
+     "alone_runs": 33.0,
+     "hz": 5.097265625,
      "new_first": 1.0,
-     "old_hits": 1.0462962962962963,
-     "new_hits": 1.5648148148148147,
+     "old_hits": 1.1111111111111112,
+     "new_hits": 1.6481481481481481,
      "sparks": 6,
-     "grown": 960
+     "grown": 956
     }
    }
   },
@@ -480,15 +480,15 @@
      "t_ms": 189965,
      "runs_on": [
       0.0,
-      0.65
+      0.5
      ],
-     "alone_runs": 28.0,
-     "hz": 4.9265625,
+     "alone_runs": 32.0,
+     "hz": 5.018359375,
      "new_first": 0.6666666666666666,
-     "old_hits": 0.9074074074074073,
-     "new_hits": 0.898148148148148,
+     "old_hits": 0.6759259259259259,
+     "new_hits": 0.6481481481481483,
      "sparks": 0,
-     "grown": 963
+     "grown": 966
     }
    }
   },
@@ -580,27 +580,27 @@
       0.0,
       0.0
      ],
-     "alone_runs": 1.0,
-     "hz": 5.263671875,
+     "alone_runs": 3.0,
+     "hz": 5.021484375,
      "new_first": 1.0,
-     "old_hits": 0.5,
-     "new_hits": 1.0555555555555556,
+     "old_hits": 0.4814814814814814,
+     "new_hits": 1.0925925925925926,
      "sparks": 6,
-     "grown": 781
+     "grown": 819
     },
     "new32": {
      "t_ms": 188782,
      "runs_on": [
-      0.05,
-      0.0
+      0.15,
+      0.05
      ],
-     "alone_runs": 3.0,
-     "hz": 4.91328125,
+     "alone_runs": 1.0,
+     "hz": 4.882421875,
      "new_first": 1.0,
-     "old_hits": 0.39814814814814814,
-     "new_hits": 1.0740740740740742,
+     "old_hits": 0.4259259259259259,
+     "new_hits": 0.8703703703703703,
      "sparks": 6,
-     "grown": 788
+     "grown": 856
     }
    }
   },
@@ -724,16 +724,16 @@
     "new32": {
      "t_ms": 188782,
      "runs_on": [
-      0.0,
-      0.0
+      0.05,
+      0.05
      ],
-     "alone_runs": 0.0,
-     "hz": 4.6671875,
+     "alone_runs": 2.0,
+     "hz": 4.94765625,
      "new_first": 0.6666666666666666,
-     "old_hits": 0.4259259259259259,
-     "new_hits": 0.3333333333333333,
+     "old_hits": 0.3703703703703704,
+     "new_hits": 0.36111111111111116,
      "sparks": 0,
-     "grown": 799
+     "grown": 842
     }
    }
   },
@@ -822,30 +822,30 @@
     "new16": {
      "t_ms": 129707,
      "runs_on": [
-      0.0,
+      0.1,
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 5.048828125,
+     "hz": 5.348046875,
      "new_first": 1.0,
-     "old_hits": 0.46296296296296297,
-     "new_hits": 0.9074074074074074,
+     "old_hits": 0.6018518518518517,
+     "new_hits": 1.1851851851851851,
      "sparks": 6,
-     "grown": 922
+     "grown": 956
     },
     "new32": {
      "t_ms": 188782,
      "runs_on": [
-      0.35,
-      0.0
+      0.95,
+      0.15
      ],
-     "alone_runs": 5.0,
-     "hz": 4.4875,
+     "alone_runs": 14.0,
+     "hz": 4.746484375,
      "new_first": 1.0,
-     "old_hits": 0.5648148148148149,
-     "new_hits": 1.1944444444444446,
+     "old_hits": 0.7129629629629629,
+     "new_hits": 1.3055555555555556,
      "sparks": 6,
-     "grown": 956
+     "grown": 1004
     }
    }
   },
@@ -969,16 +969,16 @@
     "new32": {
      "t_ms": 188782,
      "runs_on": [
-      0.4,
-      0.05
+      0.5,
+      0.2
      ],
      "alone_runs": 10.0,
-     "hz": 5.0515625,
-     "new_first": 0.3333333333333333,
-     "old_hits": 0.3240740740740741,
-     "new_hits": 0.3148148148148148,
+     "hz": 4.828515625,
+     "new_first": 0.6666666666666666,
+     "old_hits": 0.6759259259259259,
+     "new_hits": 0.7129629629629629,
      "sparks": 0,
-     "grown": 965
+     "grown": 992
     }
    }
   }
@@ -1033,26 +1033,26 @@
  "own_alone_silent": 0.175,
  "other_alone_silent": 0.0,
  "order_alone_silent": 0.175,
- "alone_runs_new16_silent": 12.25,
- "hz_new16_silent": 5.0298,
+ "alone_runs_new16_silent": 13.75,
+ "hz_new16_silent": 5.107,
  "new_first_new16_silent": 1.0,
- "old_hits_new16_silent": 0.7338,
- "new_hits_new16_silent": 1.2801,
+ "old_hits_new16_silent": 0.7292,
+ "new_hits_new16_silent": 1.3449,
  "sparks_new16_silent": 6.0,
- "grown_new16_silent": 889.25,
- "own_new16_silent": 0.45,
- "other_new16_silent": 0.0,
- "order_new16_silent": 0.45,
- "alone_runs_new32_silent": 16.25,
- "hz_new32_silent": 4.9185,
+ "grown_new16_silent": 914.25,
+ "own_new16_silent": 0.3375,
+ "other_new16_silent": 0.025,
+ "order_new16_silent": 0.3125,
+ "alone_runs_new32_silent": 21.25,
+ "hz_new32_silent": 4.8758,
  "new_first_new32_silent": 1.0,
- "old_hits_new32_silent": 0.7222,
- "new_hits_new32_silent": 1.3542,
+ "old_hits_new32_silent": 0.7037,
+ "new_hits_new32_silent": 1.2616,
  "sparks_new32_silent": 6.0,
- "grown_new32_silent": 901.5,
- "own_new32_silent": 0.2875,
- "other_new32_silent": 0.0875,
- "order_new32_silent": 0.2,
+ "grown_new32_silent": 944.5,
+ "own_new32_silent": 0.375,
+ "other_new32_silent": 0.2875,
+ "order_new32_silent": 0.0875,
  "alone_runs_taught_no_sparks": 22.5,
  "hz_taught_no_sparks": 5.0156,
  "new_first_taught_no_sparks": 0.5417,
@@ -1123,21 +1123,21 @@
  "own_alone_neither": 0.3875,
  "other_alone_neither": 0.0,
  "order_alone_neither": 0.3875,
- "alone_runs_new32_neither": 17.25,
- "hz_new32_neither": 4.7936,
- "new_first_new32_neither": 0.4583,
- "old_hits_new32_neither": 0.4306,
- "new_hits_new32_neither": 0.3981,
+ "alone_runs_new32_neither": 18.5,
+ "hz_new32_neither": 4.8529,
+ "new_first_new32_neither": 0.7083,
+ "old_hits_new32_neither": 0.4375,
+ "new_hits_new32_neither": 0.4398,
  "sparks_new32_neither": 0.0,
- "grown_new32_neither": 906.0,
- "own_new32_neither": 0.4125,
- "other_new32_neither": 0.1,
- "order_new32_neither": 0.3125,
+ "grown_new32_neither": 923.75,
+ "own_new32_neither": 0.425,
+ "other_new32_neither": 0.1375,
+ "order_new32_neither": 0.2875,
  "kept": 0.1125,
  "relearned": 0.375,
  "cost": 0.05,
  "hindered": 0.0,
  "by_sparks": -0.0625,
- "lasting": 0.1625,
+ "lasting": 0.275,
  "half": 0.2062
 }
