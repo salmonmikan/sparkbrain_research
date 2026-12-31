@@ -41,6 +41,7 @@ COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
     double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
     int homes, back; double use_tau;  /* reopen; 0: the record of use never fades */
+    double calm, alert;               /* 0: born units go on by themselves at any time */
 """
 SPROUT = """
 /* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
@@ -66,6 +67,10 @@ static void leave(Sim *s) {
 void sim_reopen(Sim *s, int homes, double use_tau, int back) {
     s->homes = homes; s->use_tau = use_tau; s->back = back;
 }
+/* Within ``ms`` of the last input born units answer what they hear and nothing else: no noise of
+ * their own, a threshold of at least ``alert``, and it doesn't move. After that they are like the
+ * field's own units again. */
+void sim_calm(Sim *s, double ms, double alert) { s->calm = ms; s->alert = alert; }
 /* v keeps firing just before u: a link of the field's own appears. The lists keep the order the
  * replay family's field has: old links, then new ones by source and target, then born units'. */
 static int after(const Sim *s, int a, int b) {
@@ -135,7 +140,13 @@ void sim_grown(const Sim *s, double *use, double *own, double *w0, double *delay
 HELD = "(s->use[e] - s->own[e])"
 EDITS = [  # (what is there, how often, what stands there now)
     ("    Spike *sp; int spn, spcap;\n} Sim;", 1,
-     "    Spike *sp; int spn, spcap;\n" + FIELDS + "} Sim;"),
+     "    Spike *sp; int spn, spcap;\n" + FIELDS + "} Sim;\n"
+     "#define CALM(s, u) ((u) >= (s)->n0 && (s)->calm > 0 && (s)->t <= (s)->busy_until + (s)->calm)"),
+    ("s->homeo[s->nk_unit[j]])", 1, "s->homeo[s->nk_unit[j]] && !CALM(s, s->nk_unit[j]))"),
+    ("            if (!s->homeo[u]) continue;", 1,
+     "            if (!s->homeo[u] || CALM(s, u)) continue;"),
+    ("double thr = s->base[u] + (s->adapt", 1,
+     "double thr = (CALM(s, u) && s->base[u] < s->alert ? s->alert : s->base[u]) + (s->adapt"),
     ("s->use = calloc(cap_m, 8);", 1, "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);"),
     ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m);\n"
      "    if (o->count) {\n        size_t k = (size_t)o->n0 * o->n0;\n"
@@ -232,6 +243,11 @@ class Shared(births.Growing):
         the record of use of the field's own links fades with this constant (0: never).
         ``back``: a grown link that has faded to 1% leaves its place to another."""
         self.lib.sim_reopen(self.ptr, int(home), ct.c_double(use_tau_ms), int(back))
+
+    def calm(self, ms: float, alert: float) -> None:
+        """Until ``ms`` after the last input born units only answer: no noise of their own, and a
+        threshold of at least ``alert`` that stays where it is. 0: never."""
+        self.lib.sim_calm(self.ptr, ct.c_double(ms), ct.c_double(alert))
 
     def wither(self, ms: int) -> None:
         """The links, and what was counted towards new ones, fade as in this long without any

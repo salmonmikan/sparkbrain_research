@@ -277,6 +277,21 @@ def test_no_link_appears_where_none_may():
     assert grown[True] > 50 and grown[False] == 0
 
 
+def test_calm_born_units_only_answer_while_something_came_in_lately():
+    alone = {}
+    for calm_s in (0, 10):
+        u, life = used_life(replace(gate.ARMS["kept"], calm_s=calm_s))
+        u.rounds(life, 0, False, 8, 0, 0)
+        assert life.at
+        t, was = life.g.t, life.g.state()["base"][list(life.at)].copy()
+        for ms in (7000, 60_000):  # the first of the two ends within ten seconds of the last input
+            life.run(ms)
+            alone[calm_s, ms] = sum(x > t for s in life.at.values() for x in s.fired)
+            moved = not np.array_equal(life.g.state()["base"][list(life.at)], was)
+            assert moved == (not calm_s or ms == 60_000)
+    assert alone[10, 7000] <= alone[0, 7000] / 4 and alone[10, 60_000] > alone[10, 7000]
+
+
 def gate_wiring(k, **values):
     """A wiring whose lines all hold, but for ``values``, which are for every form."""
     row = {"topology": k, "usable": True, "lives": {}}

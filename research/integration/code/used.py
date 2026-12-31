@@ -17,6 +17,7 @@ order, relay = pair.order, pair.relay
 BLOCK_MS, BUSY_MS, HOUR = 600_000, 120_000, 3_600_000
 CYCLES, ROUNDS, TRIES = 20, 16, 12
 WAYS = ("LMR", "RML")
+ALERT = 0.8  # the threshold a born unit is born with
 
 
 def twin(life: Any) -> Any:
@@ -46,6 +47,7 @@ class Form:
     back: bool = False
     whom: str = "all"  # what a born unit quiets, see hush.py; "": nothing
     grows: bool = True  # links appear between the field's own units
+    calm_s: float = 0.0  # for so long after an input born units only answer, see shared.calm
 
 
 def born(seed: int, topology: int, form: Form, hours: float) -> Any:
@@ -57,6 +59,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.g.reopen(form.home, form.use_tau_s * 1000, form.back)
     if not form.grows:
         life.g.no_growth()
+    life.g.calm(form.calm_s * 1000, ALERT)
     return life
 
 
