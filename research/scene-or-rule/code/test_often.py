@@ -86,3 +86,15 @@ def test_every_arm_can_be_read() -> None:
             assert len(row["seats"]) == 3 and {"many_2", "same_late", "first_early"} <= set(q)
     finally:
         del often.PLANS["tiny"]
+
+
+def test_a_changed_scene_that_did_not_come_leaves_no_hole() -> None:
+    arms = often.PLANS["often"].arms
+    often.PLANS["tiny"] = often.Plan(8, 4, 2, 1, arms)  # one visit read: most scenes are not in it
+    try:
+        rows = [often.job((s, "keep", "tiny")) for s in range(4, 10)]
+        assert len({frozenset(often.quantities(r)) for r in rows}) > 1
+        assert {k for r in rows for k in often.whole(r)} >= {"many_2", "stands_late"}
+        assert not any(k in often.whole(r) for r in rows for k in ("odd_1", "odd_2"))
+    finally:
+        del often.PLANS["tiny"]

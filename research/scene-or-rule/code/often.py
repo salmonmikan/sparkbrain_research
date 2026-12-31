@@ -187,6 +187,13 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     return q
 
 
+def whole(row: dict[str, Any]) -> dict[str, float]:
+    """The quantities every life has. In 20 visits the changed scene may not come even once, and
+    then that one stretch has no ``odd``; the means over early and late stretches stay."""
+    lone = {f"odd_{k}" for k in range(1, PLANS[row["part"]].times + 1)}
+    return {k: x for k, x in quantities(row).items() if k not in lone}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawTextHelpFormatter)  # fmt: skip
@@ -196,12 +203,13 @@ def main() -> None:
     p.add_argument("--arms", nargs="*", choices=ARMS)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--check", action="store_true", help="recompute summary.json from the raw rows")
+    p.add_argument("--recount", action="store_true", help="no new lives: read the raw rows there")
     a = p.parse_args()
     raw_file = a.out / "raw.jsonl.gz"
     if a.check:
         with gzip.open(raw_file, "rt") as f:
             rows = [json.loads(x) for x in f]
-        again = json.loads(json.dumps(analyse(rows, quantities)))
+        again = json.loads(json.dumps(analyse(rows, whole)))
         if again != json.loads((a.out / "summary.json").read_text()):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")
@@ -209,13 +217,19 @@ def main() -> None:
     arms, seeds = tuple(a.arms or PLANS[a.part].arms), list(range(*a.seeds))
     a.out.mkdir(parents=True, exist_ok=True)
     rows = []
-    with Pool(a.jobs) as pool:
-        for got in pool.imap(job, [(x, arm, a.part) for x in seeds for arm in arms]):
-            rows.append(got)
-            print(f"seed {got['seed']} {got['arm']} done", flush=True)
-    with gzip.open(raw_file, "wt") as f:
-        f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), quantities)))
+    if a.recount:
+        with gzip.open(raw_file, "rt") as f:
+            rows = [json.loads(x) for x in f]
+        if [(r["seed"], r["arm"]) for r in rows] != [(x, arm) for x in seeds for arm in arms]:
+            raise SystemExit("the raw rows are of other seeds or arms")
+    else:
+        with Pool(a.jobs) as pool:
+            for got in pool.imap(job, [(x, arm, a.part) for x in seeds for arm in arms]):
+                rows.append(got)
+                print(f"seed {got['seed']} {got['arm']} done", flush=True)
+        with gzip.open(raw_file, "wt") as f:
+            f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
+    summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), whole)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]
     commit = subprocess.run(git, cwd=ROOT, capture_output=True, text=True).stdout.strip()
