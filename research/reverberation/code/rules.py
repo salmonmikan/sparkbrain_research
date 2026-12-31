@@ -123,7 +123,7 @@ def main() -> None:
     ap.add_argument("--wirings", default="22900:22908")
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--gains", type=float, nargs="+", default=[2.5, 3.0, 3.5])
-    ap.add_argument("--warms", type=int, nargs="+", default=[3000])
+    ap.add_argument("--warms", type=int, nargs="+", default=[3000, 30000])
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()

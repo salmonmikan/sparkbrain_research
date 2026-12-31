@@ -122,9 +122,14 @@ def judge(rows: list[dict[str, Any]], gain: float, warm: int) -> dict[str, Any]:
     }
 
 
+def raw_file(folder: Path) -> Path:
+    plain = folder / "rows.jsonl"
+    return plain if plain.exists() else folder / "rows.jsonl.gz"
+
+
 def read(folder: Path) -> list[dict[str, Any]]:
-    plain, packed = folder / "rows.jsonl", folder / "rows.jsonl.gz"
-    with open(plain) if plain.exists() else gzip.open(packed, "rt") as fh:
+    path = raw_file(folder)
+    with gzip.open(path, "rt") if path.suffix == ".gz" else open(path) as fh:
         return [json.loads(line) for line in fh]
 
 
@@ -165,7 +170,7 @@ def record(rows: list[dict[str, Any]], source: Path, cells: dict[str, Any]) -> d
             "arms": sorted({r["arm"] for r in rows}),
         },
         "metrics": metrics(cells),
-        "raw": [f"{source}/rows.jsonl.gz"],
+        "raw": [str(raw_file(source))],
         "created": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
     }
 
