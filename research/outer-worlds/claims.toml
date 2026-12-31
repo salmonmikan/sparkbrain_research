@@ -23,6 +23,9 @@ value = 0.7831
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+plan = "research/outer-worlds/notes/exp0_plan_20270101.md"
+judged = "research/outer-worlds/results/exp0/judged.json"
+line = "lines.L1_direction_is_carried"
 
 [[claim]]
 id = "C002"
@@ -34,6 +37,9 @@ value = 0.554
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+plan = "research/outer-worlds/notes/exp0_plan_20270101.md"
+judged = "research/outer-worlds/results/exp0/judged.json"
+line = "lines.L2_the_last_interval_is_carried"
 
 [[claim]]
 id = "C003"
@@ -45,6 +51,9 @@ value = 0.5303
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+plan = "research/outer-worlds/notes/exp0_plan_20270101.md"
+judged = "research/outer-worlds/results/exp0/judged.json"
+line = "lines.L3_the_order_of_intervals_is_carried"
 
 [[claim]]
 id = "C004"
@@ -56,6 +65,9 @@ value = 0.5132
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+plan = "research/outer-worlds/notes/exp0_plan_20270101.md"
+judged = "research/outer-worlds/results/exp0/judged.json"
+line = "lines.L4_read_at_places_never_shown"
 
 [[claim]]
 id = "C005"
@@ -67,6 +79,7 @@ value = 0.7066
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+explore = true
 
 [[claim]]
 id = "C006"
@@ -78,6 +91,9 @@ value = -0.0024
 tolerance = 0.1
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+plan = "research/outer-worlds/notes/exp1_plan_20270101.md"
+judged = "research/outer-worlds/results/exp1/judged.json"
+line = "lines.M1_the_world_leaves_a_mark"
 
 [[claim]]
 id = "C007"
@@ -89,6 +105,9 @@ value = 0.4505
 tolerance = 0.04
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+plan = "research/outer-worlds/notes/exp1_plan_20270101.md"
+judged = "research/outer-worlds/results/exp1/judged.json"
+line = "lines.M2_direction_is_read_across_places"
 
 [[claim]]
 id = "C008"
@@ -100,6 +119,9 @@ value = -1.625
 tolerance = 6.0
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+plan = "research/outer-worlds/notes/exp1_plan_20270101.md"
+judged = "research/outer-worlds/results/exp1/judged.json"
+line = "lines.M3_two_preferences_grow_in_one_field"
 
 [[claim]]
 id = "C009"
@@ -111,6 +133,9 @@ value = 0.071
 tolerance = 0.05
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+plan = "research/outer-worlds/notes/exp1_plan_20270101.md"
+judged = "research/outer-worlds/results/exp1/judged.json"
+line = "lines.M4_silencing_a_group_costs_its_own_direction"
 
 [[claim]]
 id = "C010"
@@ -122,6 +147,7 @@ value = 0.1178
 tolerance = 0.05
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+explore = true
 
 [[claim]]
 id = "C011"
@@ -133,3 +159,4 @@ value = 14.4375
 tolerance = 6.0
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
+explore = true

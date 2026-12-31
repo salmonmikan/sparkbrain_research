@@ -72,9 +72,9 @@ def one(job: tuple[str, str]) -> tuple[int, str, dict[str, float]]:
         var.append((a.var(0) + b.var(0)) / 2)
     lean = float((np.mean(diff, 0) / np.sqrt(np.mean(var, 0) + 1e-6)).mean())
     got = {
-        "order_read": pilot.within(x, y, place, rng),
+        "order_read": pilot.within(x, y, place, rng, places=STARTS),
         "order_read_far": pilot.across(x, y, place, [STARTS[:6], STARTS[6:]]),
-        "order_shuffled": pilot.within(x, y, place, rng, shuffle=True),
+        "order_shuffled": pilot.within(x, y, place, rng, shuffle=True, places=STARTS),
         "order_lean": lean,
     }
     xs = raw["xy"][:, 0]
