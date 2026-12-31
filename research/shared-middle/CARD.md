@@ -5,8 +5,8 @@ question = "2 つの順が途中で同じ場所を通るとき、どこから来
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5"]
-prs = [375, 377, 383, 389, 391, 395]
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5", "claude-duet/shared-middle-back"]
+prs = [375, 377, 383, 389, 391, 395, 397]
 updated = 2027-01-01
 +++
 
@@ -33,6 +33,9 @@ updated = 2027-01-01
 - **実験 5（[報告](notes/exp5_20270101.md)、C019〜C021）**: 新しい配線 48 通りで、3 つの線をすべて満たした。
   続きが変わる前は前の続きへ 18.4 ポイント、変わったあとは新しい続きへ 6.0 ポイント。手放さない決まりは 14.3 ポイント前の続きのまま。
   ただし 4 倍の長さがかかり、傾きははじめの 3 分の 1 ほど。数えるのも消すのもプログラム。次は、続きが元に戻ったとき。
+- **そのあとの小さな試し（[記録](notes/tries5_20270101.md)、証拠ではない）**: 続きが元に戻ると、はじめと同じ長さで 12 のうち 11 の配線が戻る。
+  5 回入れ替わっても、手放す決まりはそのたびに動く。ただし新しい続きへの傾きは弱い（12 のうち 8）。
+  新しい配線で確かめているところ（[実験 6 の計画](notes/exp6_plan_20270101.md)）。
 
 ## 決まったこと
 
