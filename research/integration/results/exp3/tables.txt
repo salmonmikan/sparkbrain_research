@@ -1,0 +1,93 @@
+
+order: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| kept | 37 [26, 48] | 2 [-3, 7] | 1 [-4, 6] | -2 [-8, 5] |  | -0 [-5, 4] |
+| mended | 48 [38, 58] | 14 [4, 24] | 9 [-2, 20] | 0 [-2, 3] | 1 [-1, 3] | 0 [-0, 0] |
+| kept_off | 11 [4, 18] | 3 [-1, 7] | 1 [-2, 4] | -0 [-2, 2] |  | 1 [-0, 2] |
+| runtime | 8 [2, 15] | 1 [-3, 5] | 1 [-4, 5] | -0 [-3, 3] |  | 1 [-2, 5] |
+
+cont: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| kept | 33 [30, 37] | 12 [8, 16] | 10 [6, 14] | 14 [10, 17] |  | -1 [-3, 1] |
+| mended | 34 [29, 39] | 16 [13, 19] | 14 [11, 18] | 20 [17, 24] | 14 [12, 17] | -1 [-4, 1] |
+| kept_off | 28 [23, 33] | 8 [3, 13] | 9 [4, 14] | 10 [6, 15] |  | 1 [-2, 4] |
+| runtime | 71 [65, 77] | 72 [65, 79] | 73 [66, 80] | 2 [-2, 5] |  | 1 [-2, 4] |
+
+lines
+| learn_order_1 | -17 [-24, -10] no | -10 [-21, 1] undecided | -2 [-6, 2] undecided | -3 [-8, 1] undecided | 
+| learn_cont_1 | -5 [-9, -1] no | -1 [-5, 4] undecided | -6 [-12, -0] no | 36 [29, 44] yes | 
+| adapt_1 | 29 [20, 37] yes | 24 [17, 30] yes | 29 [20, 37] yes | -9 [-21, 3] undecided | 
+| adapt_back_1 | 30 [23, 37] yes | 27 [20, 34] yes | 26 [17, 35] yes | 14 [0, 28] yes | 
+| learn_order_2 | -17 [-25, -10] no | -15 [-25, -4] no | -5 [-8, -1] no | -4 [-9, 2] undecided | 
+| learn_cont_2 | -7 [-11, -2] no | -3 [-7, 2] undecided | -5 [-11, 1] undecided | 38 [31, 44] yes | 
+| memory_order_2 | -2 [-9, 4] no use | -7 [-13, -1] no | -2 [-5, 1] no use | -0 [-4, 3] no use | 
+| memory_cont_2 | 8 [4, 11] yes | 12 [9, 16] yes | 6 [2, 11] yes | -34 [-39, -29] no | 
+| adapt_2 | 30 [20, 39] yes | 25 [19, 32] yes | 30 [20, 40] yes | -11 [-24, 1] undecided | 
+| adapt_back_2 | 30 [22, 38] yes | 27 [21, 33] yes | 25 [16, 34] yes | 21 [8, 35] yes | 
+
+must fail
+| untaught_order_1 | -19 [-24, -13] | -24 [-29, -19] | -6 [-9, -2] | -4 [-7, -1] |
+| untaught_order_2 | -19 [-24, -13] | -24 [-29, -19] | -6 [-9, -2] | -4 [-7, -1] |
+| untaught_cont_1 | -17 [-20, -13] | -17 [-21, -13] | -14 [-19, -8] | -35 [-39, -31] |
+| untaught_cont_2 | -18 [-22, -14] | -19 [-22, -15] | -14 [-20, -9] | -35 [-39, -31] |
+| unused_order_2 | -1 [-5, 2] | -7 [-12, -2] | -1 [-2, 1] | 1 [-1, 3] |
+| unused_cont_2 | -7 [-9, -5] | -9 [-12, -6] | -3 [-6, -1] | -35 [-39, -31] |
+| unchanged_1 | -30 [-39, -22] | -37 [-45, -30] | -33 [-42, -23] | -76 [-89, -63] |
+| unchanged_2 | -28 [-35, -21] | -33 [-41, -25] | -32 [-43, -21] | -72 [-84, -60] |
+kept_1 no calm True wirings with all 0.042
+kept_2 no calm True wirings with all 0.021
+mended_1 undecided calm True wirings with all 0.167
+mended_2 no calm True wirings with all 0.021
+kept_off_1 no calm True wirings with all 0.042
+kept_off_2 no calm True wirings with all 0.0
+runtime_1 undecided calm True wirings with all 0.042
+runtime_2 no calm True wirings with all 0.0
+
+differences that are clear
+memory_cont_2_mended_less_kept 5 [0, 9]
+order_taught_1_mended_less_kept 12 [1, 24]
+cont_hour_1_mended_less_kept 7 [2, 11]
+learn_order_1_kept_less_kept_off -15 [-21, -8]
+learn_order_2_kept_less_kept_off -13 [-21, -4]
+order_young_kept_less_kept_off 26 [15, 38]
+learn_order_1_kept_less_runtime -14 [-22, -5]
+learn_cont_1_kept_less_runtime -41 [-49, -33]
+adapt_1_kept_less_runtime 38 [22, 54]
+adapt_back_1_kept_less_runtime 16 [2, 31]
+learn_order_2_kept_less_runtime -14 [-23, -4]
+learn_cont_2_kept_less_runtime -44 [-52, -37]
+memory_cont_2_kept_less_runtime 42 [35, 48]
+adapt_2_kept_less_runtime 41 [26, 56]
+order_young_kept_less_runtime 29 [16, 42]
+cont_young_kept_less_runtime -38 [-44, -31]
+cont_taught_1_kept_less_runtime -60 [-67, -53]
+cont_taught_2_kept_less_runtime -63 [-71, -55]
+cont_hour_1_kept_less_runtime 12 [6, 17]
+
+the field
+kept 1 {'hz_high': 5.05, 'fullest': 54.36, 'grown': 917.42, 'sparks': 3.08}
+kept 2 {'hz_high': 5.05, 'fullest': 54.36, 'grown': 932.81, 'sparks': 3.1}
+mended 1 {'hz_high': 5.14, 'fullest': 55.42, 'grown': 747.31, 'sparks': 3.08}
+mended 2 {'hz_high': 5.14, 'fullest': 55.42, 'grown': 744.4, 'sparks': 3.1}
+kept_off 1 {'hz_high': 4.82, 'fullest': 54.49, 'grown': 0.0, 'sparks': 3.02}
+kept_off 2 {'hz_high': 4.88, 'fullest': 54.49, 'grown': 0.0, 'sparks': 3.08}
+runtime 1 {'hz_high': 4.65, 'fullest': 54.49, 'grown': 0.0, 'sparks': 3.1}
+runtime 2 {'hz_high': 4.7, 'fullest': 54.49, 'grown': 0.0, 'sparks': 3.12}
+
+afterwards
+kept: order, taught_1 - young -36 [-47, -24]
+kept: order, taught_2 - young -36 [-48, -24]
+kept: order, hour_1 - taught_1 -3 [-10, 4]
+kept: cont, taught_1 - young -22 [-27, -16]
+kept: cont, taught_2 - young -23 [-29, -18]
+kept: cont, hour_1 - taught_1 2 [-2, 6]
+kept: young, fields running one way however taught 0.06
+kept: taught_1, fields running one way however taught 0.58
+kept: taught_2, fields running one way however taught 0.54
+mended: order, taught_1 - young -34 [-48, -20]
+mended: order, taught_2 - young -38 [-51, -26]
+mended: order, hour_1 - taught_1 -14 [-24, -3]
+mended: cont, taught_1 - young -18 [-24, -11]
+mended: cont, taught_2 - young -19 [-26, -13]
+mended: cont, hour_1 - taught_1 4 [-0, 9]
+mended: young, fields running one way however taught 0.06
+mended: taught_1, fields running one way however taught 0.23
+mended: taught_2, fields running one way however taught 0.29
