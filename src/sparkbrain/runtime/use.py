@@ -59,6 +59,25 @@ it (not together with ``--birth surprise``, which was only tested without it); `
 itself keeps the defaults named above. In fields of 16x16 and 32x16 units and in a sparse one
 the gap between places is smaller with it (C061-C064).
 
+``own`` lets what the field does by itself make connections last a little: while no input is
+arriving, firing together counts this much as use, but only against fading. When a unit's
+inputs have to give way to a growing one (2. above) it does not count, so what the field keeps
+alive by itself does not block what comes in anew. 0 (default) = off, 0.1 = as in
+research/replay-consolidation (experiment 4). It comes on top of ``idle`` and ``count``.
+``mech.own = 0.1`` switches it while the field runs; what was earned before is kept.
+
+``grow`` lets connections appear that were not there at the start (research/assembly-chain,
+experiment 8). For every excitatory unit s and every unit t it does not reach, a count goes up
+by 1 when t fires within ``grow_reach_ms`` after s and down by 1 when s fires after t (``idle``
+times as much without input), and fades with ``tau_ms / forget``. At ``grow_need`` the
+connection s -> t appears, with the weight and delay of a long-range one. From then on it is
+used, gives way and fades like the others, except that "just before" means ``grow_reach_ms``
+for it. The unit's budget stays what it was, so new connections share it with the old ones.
+``grow`` is how many a unit can get in its whole life: 0 (default) = off, 8 = as in the
+experiments. A faded one leaves no room for another, so growth ends once every unit that has
+partners has had its share. ``mech.grow = 8`` switches it while the field runs. Switched off,
+the counts are gone and no more appear, but those that did stay.
+
 Every change of a setting is kept in ``settings_log`` with its field time and the number of
 inputs that had come by then (which of the two came first at the same time can matter).
 Together with the field's ``input_log`` it rebuilds a run in which settings were switched:
@@ -78,6 +97,8 @@ from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 import numpy as np
+
+from sparkbrain.v04.topology import Connection
 
 from .live import AppliedInput, LiveField, Spikes
 
@@ -99,6 +120,11 @@ class UseRule:
     count: str = "all"
     refill: float = 0.0  # spikes per second below which a unit is refilled; 0 = off
     refill_ms: float = 1000.0  # time constant of refilling at rate 0; slower nearer ``refill``
+    own: float = 0.0  # use per firing together without input, against fading only; 0 = off
+    grow: int = 0  # connections that can appear at a unit; 0 = off
+    grow_reach_ms: float = 60.0
+    grow_need: float = 10.0
+    grow_weight: float = 0.65 * 0.34  # a long-range connection's own, before the field's gain
 
     def __post_init__(self) -> None:
         if not 0.0 <= self.idle <= 1.0:
@@ -111,6 +137,12 @@ class UseRule:
             raise ValueError("refill must be 0 (off) or more, in spikes per second (4 = tested)")
         if not self.refill_ms > 0.0:
             raise ValueError("refill_ms must be more than 0")
+        if not 0.0 <= self.own <= 1.0:
+            raise ValueError("own must be between 0 (off) and 1 (0.1 = tested)")
+        if not (self.grow >= 0 and self.grow == int(self.grow)):
+            raise ValueError("grow must be a whole number, 0 (off) or more (8 = tested)")
+        if not (self.grow_reach_ms > 0 and self.grow_need > 0 and self.grow_weight > 0):
+            raise ValueError("grow_reach_ms, grow_need and grow_weight must be more than 0")
 
 
 # keeps both the gap between places and the firing (C049-C052, C057); use it from the start
@@ -162,6 +194,8 @@ class UsePlasticity:
     def rule(self, value: UseRule) -> None:
         old = asdict(self._rule)
         self._rule = value
+        if self._live is not None and bool(value.grow) != bool(old["grow"]):
+            self.counts = np.zeros_like(self.counts)
         self._note({k: v for k, v in asdict(value).items() if v != old[k]})
 
     def _note(self, changed: dict[str, Any]) -> None:
@@ -236,6 +270,25 @@ class UsePlasticity:
     def refill(self, value: float) -> None:
         self.rule = replace(self.rule, refill=float(value))
 
+    @property
+    def own(self) -> float:
+        """How much firing together without input counts as use, against fading only (0 = off);
+        can be set while running."""
+        return self.rule.own
+
+    @own.setter
+    def own(self, value: float) -> None:
+        self.rule = replace(self.rule, own=float(value))
+
+    @property
+    def grow(self) -> int:
+        """How many new connections can appear at a unit (0 = off); can be set while running."""
+        return self.rule.grow
+
+    @grow.setter
+    def grow(self, value: int) -> None:
+        self.rule = replace(self.rule, grow=value)
+
     # -- Mechanism ---------------------------------------------------------
 
     def attach(self, live: LiveField) -> None:
@@ -249,8 +302,10 @@ class UsePlasticity:
         self.edges = [fld.connections[k] for k in exc]
         self.w0 = [e.weight for e in self.edges]
         self.use = [0.0] * len(exc)
-        self._index(live)
+        self.own_use = [0.0] * len(exc)  # what ``own`` has counted
+        self.at_start = len(exc)  # the connections after these have grown
         self.last: dict[int, float | None] = {u: st.last_spike_ms for u, st in fld.units.items()}
+        self._index(live)
         self.rate = dict.fromkeys(fld.units, 0.0)  # spikes per second, leaky
         self.rate_ms = 0.0
         self.since_ms = 0.0
@@ -267,8 +322,26 @@ class UsePlasticity:
         for u, rows in self.incoming.items():
             total = 0.0
             for i in rows:
-                total += self.w0[i]
+                if i < self.at_start:
+                    total += self.w0[i]
             self.budget[u] = total
+            self._in_order(u)
+        self.ids = sorted(live.field.units)
+        self.at = {u: i for i, u in enumerate(self.ids)}
+        # counts[s, t]: how much more often t fires after s than before it
+        self.counts = np.zeros((len(self.ids), len(self.ids)))
+        self.free = np.zeros(self.counts.shape, dtype=bool)  # where one could still appear
+        for u, state in live.field.units.items():
+            self.free[self.at[u]] = state.excitatory
+        np.fill_diagonal(self.free, False)
+        for s, t in live.field.connections:
+            self.free[self.at[s], self.at[t]] = False
+        self.when = np.array([math.nan if (t := self.last[u]) is None else t for u in self.ids])
+
+    def _in_order(self, unit: int) -> None:
+        """The grown inputs of a unit come after the others, by source: sums stay the same
+        after a snapshot, whichever appeared first."""
+        self.incoming[unit].sort(key=lambda i: (i >= self.at_start, self.keys[i][0]))
 
     def on_input(self, live: LiveField, applied: AppliedInput) -> None:
         until = applied.t_ms + applied.stimulus.span_ms + 1.0 + self.rule.input_tail_ms
@@ -281,11 +354,15 @@ class UsePlasticity:
         busy = live.t <= self.busy_until
         much = 1.0 if busy else self.rule.idle
         used = much if busy or self.rule.count == "all" else 0.0
+        own = 0.0 if busy else self.rule.own
         for t_ms, unit in sorted(spikes):
             if on:
-                self._co_fire(t_ms, unit, much, used)
+                self._co_fire(t_ms, unit, much, used, own)
+                if self.rule.grow and much > 0.0:
+                    self._sprout(live, t_ms, unit, much)
             self.rate[unit] += 1000.0 / RATE_TAU_MS
             self.last[unit] = t_ms
+            self.when[self.at[unit]] = t_ms
         if on:
             self.since_ms += 1.0
             if self.since_ms >= UPDATE_MS:
@@ -300,21 +377,55 @@ class UsePlasticity:
         if self._planned:
             self._make_planned_changes(live)
 
-    def _co_fire(self, t_ms: float, unit: int, much: float, used: float) -> None:
+    def _co_fire(self, t_ms: float, unit: int, much: float, used: float, own: float) -> None:
         r = self.rule
         rows = self.incoming[unit]
         changed = False
         for i in rows:
             e = self.edges[i]
             last = self.last[e.source_id]
-            if last is None or not (t_ms - r.window_ms <= last < t_ms):
+            window = r.window_ms if i < self.at_start else r.grow_reach_ms
+            if last is None or not (t_ms - window <= last < t_ms):
                 continue
             w0 = self.w0[i]
             e.weight = min(e.weight + much * r.eta * w0, max(r.cap * w0, e.weight))
             self.use[i] += used
+            self.own_use[i] += own
             changed = True
         if changed:
             self._keep_budget(rows, self.budget[unit])
+
+    def _sprout(self, live: LiveField, t_ms: float, unit: int, much: float) -> None:
+        r = self.rule
+        u = self.at[unit]
+        near = (t_ms - r.grow_reach_ms <= self.when) & (self.when < t_ms)
+        near[u] = False
+        self.counts[u, near] -= much
+        self.counts[near, u] += much
+        ready = near & self.free[:, u] & (self.counts[:, u] >= r.grow_need)
+        for s in np.flatnonzero(ready):
+            if sum(i >= self.at_start for i in self.incoming[unit]) >= r.grow:
+                return
+            self._appear(live, self.ids[s], unit)
+
+    def _appear(self, live: LiveField, source: int, target: int) -> None:
+        fld = live.field
+        a, b = fld.units[source], fld.units[target]
+        weight = self.rule.grow_weight * live.physics.exc_gain
+        delay = 1.0 + 1.4 * math.hypot(a.x - b.x, a.y - b.y)  # as in v04/topology.py
+        edge = Connection(source, target, weight, delay)
+        fld.connections[source, target] = edge
+        fld.incoming[target].append(edge)
+        fld.outgoing[source].append(edge)
+        fld.outgoing[source].sort(key=lambda e: (e.delay_ms, e.target_id))
+        self.free[self.at[source], self.at[target]] = False
+        self.incoming[target].append(len(self.keys))
+        self.keys.append((source, target))
+        self.edges.append(edge)
+        self.w0.append(weight)
+        self.use.append(0.0)
+        self.own_use.append(0.0)
+        self._in_order(target)
 
     def _keep_budget(self, rows: list[int], budget: float) -> None:
         total = 0.0
@@ -343,10 +454,14 @@ class UsePlasticity:
         tau = r.tau_ms / r.forget if r.forget > 0 else math.inf
         if math.isfinite(tau):
             for i, e in enumerate(self.edges):
-                e.weight *= math.exp(-dt / (tau * (1.0 + r.hold * self.use[i])))
+                use = self.use[i] + self.own_use[i]
+                e.weight *= math.exp(-dt / (tau * (1.0 + r.hold * use)))
+            if r.grow:
+                self.counts *= math.exp(-dt / tau)
         if math.isfinite(r.use_tau_ms):
             keep = math.exp(-dt / r.use_tau_ms)
             self.use = [u * keep for u in self.use]
+            self.own_use = [u * keep for u in self.own_use]
         if r.refill > 0:
             self._refill(1.0 - math.exp(-dt / r.refill_ms))
 
@@ -369,6 +484,10 @@ class UsePlasticity:
     def weights(self) -> np.ndarray:
         return np.array([e.weight for e in self.edges])
 
+    def grown(self) -> list[tuple[int, int]]:
+        """(source, target) of every connection that was not there at the start."""
+        return self.keys[self.at_start :]
+
     # -- snapshots ---------------------------------------------------------
 
     def state_dict(self) -> dict[str, Any]:
@@ -378,6 +497,9 @@ class UsePlasticity:
             "keys": [list(k) for k in self.keys],
             "w0": list(self.w0),
             "use": list(self.use),
+            "own_use": list(self.own_use),
+            "at_start": self.at_start,
+            "counts": self._counts() if self.rule.grow else [],
             "since_ms": self.since_ms,
             "inputs": self.inputs,
             "busy_until": self.busy_until,
@@ -388,6 +510,11 @@ class UsePlasticity:
             "planned": [dict(row) for row in self._planned],
         }
 
+    def _counts(self) -> list[list[Any]]:
+        """[source, target, count] of every pair that could still be connected."""
+        ends = np.argwhere(self.free & (self.counts != 0.0))
+        return [[self.ids[s], self.ids[t], float(self.counts[s, t])] for s, t in ends]
+
     def load_state_dict(self, live: LiveField, value: dict[str, Any]) -> None:
         self._live = None  # restoring is not a change of settings
         self._rule = UseRule(**_from_json(value["rule"]))
@@ -397,11 +524,16 @@ class UsePlasticity:
         self.gate = value["gate"]
         self.w0 = [float(w) for w in value["w0"]]
         self.use = [float(u) for u in value["use"]]
+        # snapshots from before ``own`` and ``grow``: nothing counted, nothing grown
+        self.own_use = [float(u) for u in value.get("own_use", [0.0] * len(self.use))]
+        self.at_start = int(value.get("at_start", len(self.keys)))
+        self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
         self._index(live)
+        for s, t, much in value.get("counts", []):
+            self.counts[self.at[int(s)], self.at[int(t)]] = float(much)
         self.since_ms = float(value["since_ms"])
         self.inputs = int(value.get("inputs", 0))
         self.busy_until = float(value["busy_until"])
-        self.last = {int(u): (None if t is None else float(t)) for u, t in value["last"]}
         # snapshots from before the rate was kept: every unit starts at the field's average
         average = live.total_spikes / len(live.field.units) / max(live.t / 1000.0, 1.0)
         rates = value.get("rate", [[u, average] for u in live.field.units])
