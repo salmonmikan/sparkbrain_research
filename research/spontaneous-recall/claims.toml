@@ -666,3 +666,69 @@ value = 0.4216
 tolerance = 0.1
 command = "python research/spontaneous-recall/code/unmixed_where.py --out {out} --root research/spontaneous-recall/results/exp8/main"
 result = "research/spontaneous-recall/results/exp8/where/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 倍長く教えても、刺激が起こした発火のところにだけつながりを生やす育て方のほうが、2 つの順が両方とも混ざらずにひとりでに出てくる場が約 8 ポイント多い（97.5% 区間 [4, 12]）"
+metric = "clean_rule"
+value = 0.0813
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/longer.py --out {out} --across research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/main/across/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "これまでの決まりで 4 倍長く教えても、2 つの順が両方とも混ざらずに出てくる場は、多くても 5 ポイントまでしか増えない（+2 ポイント、97.5% 区間 [−0.5, 4.5]）"
+metric = "clean_length"
+value = 0.02
+tolerance = 0.04
+command = "python research/spontaneous-recall/code/longer.py --out {out} --across research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/main/across/result.json"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2026-12-31
+statement = "長く教えた混ざりにくい育て方でも、2 つの順が両方とも混ざらずに出てくる場は約 15% で、半分には遠い（97.5% 区間 [11, 19]）"
+metric = "clean_two_long"
+value = 0.1475
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/longer.py --out {out} --across research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/main/across/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2026-12-31
+statement = "これまでの決まりで 4 倍長く教えると、混ざった順が出てくる割合も約 6 ポイント増える（97.5% 区間 [3, 9]）"
+metric = "mixed_length"
+value = 0.0625
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/longer.py --out {out} --across research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/main/across/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2026-12-31
+statement = "混ざりにくい育て方で長く教えた場では、道の 2 つの半分がどちらも強くつながった順（弱いほうが上から 4 分の 1）の約 8 割がひとりでに出てくる（事後の確認）"
+metric = "up_strong_two_long"
+value = 0.815
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/weak_half.py --out {out} --root research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/weak_half/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、道の弱いほうの半分が真ん中以下の順では、ひとりでに出てくるのは約 4 分の 1（事後の確認）"
+metric = "up_weak_two_long"
+value = 0.2462
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/weak_half.py --out {out} --root research/spontaneous-recall/results/exp9/main"
+result = "research/spontaneous-recall/results/exp9/weak_half/result.json"
