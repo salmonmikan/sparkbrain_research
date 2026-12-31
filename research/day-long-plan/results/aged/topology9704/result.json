@@ -1,0 +1,107 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "day-long-plan",
+ "agent": "claude-duet",
+ "commit": "7f4fbafd",
+ "metrics": {
+  "topology": 9704,
+  "first_new": 0.0,
+  "second_new": 0.0,
+  "links_new": [
+   808.0,
+   4.0,
+   8.5,
+   0.0
+  ],
+  "rate_new": 5.37,
+  "first_first20": 0.4625,
+  "second_first20": 0.0,
+  "links_first20": [
+   1524.0,
+   47.8,
+   89.9,
+   816.5
+  ],
+  "rate_first20": 5.34,
+  "first_idle30": 0.0,
+  "second_idle30": 0.0,
+  "links_idle30": [
+   754.0,
+   709.2,
+   1048.2,
+   0.0
+  ],
+  "rate_idle30": 5.3,
+  "first_spaced30": 0.6625,
+  "second_spaced30": 0.0,
+  "links_spaced30": [
+   1570.5,
+   1606.6,
+   2529.2,
+   847.8
+  ],
+  "rate_spaced30": 5.38,
+  "first_dense30": 0.9,
+  "second_dense30": 0.05,
+  "links_dense30": [
+   1724.0,
+   5381.2,
+   7336.5,
+   1000.8
+  ],
+  "rate_dense30": 5.5,
+  "first_fade30": 0.95,
+  "second_fade30": 0.0,
+  "links_fade30": [
+   1755.5,
+   1792.9,
+   2478.4,
+   1003.0
+  ],
+  "rate_fade30": 5.46,
+  "first_zero30": 0.6625,
+  "second_zero30": 0.0,
+  "links_zero30": [
+   1570.5,
+   0.0,
+   0.0,
+   847.8
+  ],
+  "rate_zero30": 5.38,
+  "first_roomy30": 0.4875,
+  "second_roomy30": 0.0375,
+  "links_roomy30": [
+   2810.0,
+   1505.9,
+   1961.1,
+   2046.5
+  ],
+  "rate_roomy30": 5.44
+ },
+ "created": "2026-12-31T14:09:47+09:00",
+ "command": "python research/day-long-plan/code/aged.py --out research/day-long-plan/results/aged --topology 9704 --seeds 1820 1822 --kinds new first20 idle30 spaced30 dense30 fade30 zero30 roomy30 --second 80",
+ "seeds": [
+  1820,
+  1821
+ ],
+ "config": {
+  "kinds": [
+   "new",
+   "first20",
+   "idle30",
+   "spaced30",
+   "dense30",
+   "fade30",
+   "zero30",
+   "roomy30"
+  ],
+  "second_rounds": 80,
+  "topology": 9704,
+  "inhibition": 2.0,
+  "span_ms": 1800000,
+  "spaced_ms": 5000
+ },
+ "raw": [
+  "research/day-long-plan/results/aged/topology9704/raw.npz"
+ ]
+}

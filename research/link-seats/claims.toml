@@ -1,0 +1,80 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# [[claim]]
+# id = "C001"
+# by = "claude-duet"
+# date = 2026-12-17
+# statement = "何がどうなったかを1文で"
+# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
+# value = 0.53
+# tolerance = 0.02                   # この幅に入れば再現とみなす
+# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
+# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
+# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-31
+statement = "1 細胞に一生で 8 つの席しかない今の決まりでは、10 秒ずつの順を 8 つ教えると、細胞の 97% で席が 1 つも残らない"
+metric = "full_once_8"
+value = 0.9749
+tolerance = 0.03
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-31
+statement = "順を 8 つ教えたあとの場には、新しい順がはじめての場より入らない（順の向きの伸び 32 → 2 ポイント。差 30、98.3% 区間 [18, 43]、40 配線のうち 34）"
+metric = "closes_8"
+value = 0.3039
+tolerance = 0.13
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-31
+statement = "前に順を 1 つ教えただけでも、新しい順の入る量は減る（32 → 9 ポイント。差 23、98.3% 区間 [10, 36]。線の外の比べ方）"
+metric = "closes_1"
+value = 0.2327
+tolerance = 0.13
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-31
+statement = "弱まったつながりの席を返しても、順を 8 つ教えたあとの場に新しい順が入る量は 10 ポイント以上はよくならない（差 +2、98.3% 区間 [−4, 9]）"
+metric = "back_helps_8"
+value = 0.0233
+tolerance = 0.07
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席の限りをなくしても、同じ量は 10 ポイント以上はよくならない（差 −3、98.3% 区間 [−9, 3]）"
+metric = "open_helps_8"
+value = -0.0293
+tolerance = 0.07
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席を返すと 1 つ前に教えた順が弱まるかは決まらない（差 −4 ポイント、98.3% 区間 [−12, 5]）"
+metric = "back_keeps"
+value = -0.0351
+tolerance = 0.09
+command = "python research/link-seats/code/full.py --out {out}"
+result = "research/link-seats/results/exp1/main/result.json"
