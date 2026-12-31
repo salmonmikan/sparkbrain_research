@@ -1,0 +1,36 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "b91408c",
+ "metrics": {
+  "length": 1.218055555555556,
+  "end": 0.030555555555555558,
+  "new": 423.6666666666667,
+  "runaway": 0.0
+ },
+ "created": "2026-12-31T10:12:07+09:00",
+ "command": "python research/assembly-chain/code/try17.py --out research/assembly-chain/results/try17",
+ "raw": [
+  "research/assembly-chain/results/try17/04/raw.npz"
+ ],
+ "seeds": [
+  5500
+ ],
+ "config": {
+  "try": "receptor links stay as they are",
+  "physics": {},
+  "every_ms": 500,
+  "gap_ms": 40,
+  "ease": 0.0,
+  "rested": false,
+  "lines": 2,
+  "rule": "two",
+  "wirings": "research/assembly-chain/results/exp14",
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "branches": 20,
+  "watch_ms": 300
+ }
+}

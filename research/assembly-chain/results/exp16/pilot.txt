@@ -1,0 +1,14 @@
+# pilot of experiment 16: wirings already used by experiment 14 (637-643), seeds 5500-5502 (637: 5500-5503); not evidence
+6 run 6 usable
+two       len 1.57 end 0.003 other 0.76 rest 0.11 into 0.22 weakest 0.01 fired 0.31 new 464 both ways 0 runaway 0
+lack      len 2.22 end 0.051 other 0.42 rest 0.19 into 0.35 weakest 0.03 fired 0.25 new 8832 both ways 0 runaway 0
+always    len 1.83 end 0.045 other 0.34 rest 0.13 into 0.37 weakest 0.08 fired 0.23 new 11024 both ways 1 runaway 0
+helped    len 2.94 end 0.129 other 0.29 rest 0.20 into 0.68 weakest 0.22 fired 0.71 new 11066 both ways 2 runaway 0
+others    len 1.14 end 0.025 other 0.35 rest 0.13 into 0.24 weakest 0.04 fired 0.24 new 11433 both ways 0 runaway 0
+shuffled  len 0.71 end 0.001 runaway 0
+fills [0.6517, 0.1807, 1.1228]
+fills_end [0.0486, -0.0542, 0.1514]
+order_end [0.05, -0.0573, 0.1573]
+lacking [0.3854, -0.4135, 1.1844]
+silent [1.8004, 1.1899, 2.4108]
+passes further 3 end 0

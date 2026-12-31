@@ -224,3 +224,91 @@ value = 0.0124
 tolerance = 0.05
 command = "python research/replay-consolidation/code/give.py --out {out} --across research/replay-consolidation/results/exp4/main --rerun"
 result = "research/replay-consolidation/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 つの順（逆向き）を覚え、自分の発火を忘れにくさだけに数える場（0.1 倍）では、またひとりで 20 分生きて静かにした 10 分後のはじめの順が、教えてすぐ静かにした場より 5 ポイント以上は少なくならない（差は約 +4 ポイント、99% 区間 [1, 7]）"
+metric = "first_kept"
+value = 0.0379
+tolerance = 0.05
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ比べ方で、あとから教えた反対の順も 5 ポイント以上は少なくならない（差は約 0 ポイント、99% 区間 [−3, 3]。教えた直後の 28% からは、どちらでも約 20% に減っている）"
+metric = "second_kept"
+value = 0.002
+tolerance = 0.05
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-31
+statement = "はじめの順は、同じ長さ（30 分あまり）をずっと静かにした場より約 11 ポイント多く残る（99% 区間 [8, 15]）"
+metric = "first_lives"
+value = 0.1131
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-31
+statement = "反対の順も、同じ長さをずっと静かにした場より約 10 ポイント多く残る（99% 区間 [6, 14]）"
+metric = "second_lives"
+value = 0.0977
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-31
+statement = "自分の発火を数えると、数えない今までの決まりより、反対の順がひとりで 20 分生きて静かにしたあとに約 7 ポイント多く残る（99% 区間 [4, 11]）"
+metric = "second_counts"
+value = 0.0728
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 つの順（逆向き）を覚え、自分の発火を忘れにくさだけに数える場（0.1 倍）をひとりにすると、あとから教えた順は 20 分から 80 分のあいだに 5 ポイント以上は減らない（24% → 23%。差は約 −0.4 ポイント、98.3% 区間 [−2, 1]）"
+metric = "second_later"
+value = -0.0044
+tolerance = 0.04
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、はじめに教えた順も 20 分から 80 分のあいだに 5 ポイント以上は減らない（42% → 41%。差は約 −0.4 ポイント、98.3% 区間 [−2, 1]）"
+metric = "first_later"
+value = -0.0037
+tolerance = 0.04
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-31
+statement = "あとの順が 80 分で減る分は、はじめの順を覚えていない場より約 3 ポイント多いが、同居のせいと言えるかは決まらない（98.3% 区間 [−7, 0.3] が 0 をまたぎ、5 ポイントより小さいとも言えない）"
+metric = "sharing"
+value = -0.0342
+tolerance = 0.05
+command = "python research/replay-consolidation/code/longer.py --out {out} --across research/replay-consolidation/results/exp6/main --rerun"
+result = "research/replay-consolidation/results/exp6/main/across/result.json"
