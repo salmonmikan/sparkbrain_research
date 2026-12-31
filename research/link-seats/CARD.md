@@ -5,8 +5,8 @@ question = "新しい順を教え続けても、場はつながりを生やし�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3"]
-prs = [374, 378]
+branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4"]
+prs = [374, 378, 388]
 updated = 2026-12-31
 +++
 
@@ -23,7 +23,7 @@ updated = 2026-12-31
 
 6. **1 時間教え続けると、片方を立てれば、片方が立たない。** 今の決まりでは、最初の順は残る（32 → 21 ポイント）が、新しい順は 2 しか入らない（生まれたての場は 33）。変えた決まりでは、1 時間後も 19 入る（生まれたての場は 39）が、最初の順は 41 → 2 と消える（C012〜C015）。
 
-くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)。次は、速く薄れる細胞と薄れない細胞を 1 つの場に混ぜて、両方を持てるかを小さく試す。
+くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)。速く薄れる細胞と薄れない細胞を混ぜる案は、小さな試しでは両立しなかった。次は、刺激が直接起こした発火だけで学び、使われた細胞だけが忘れる場（実験4、[計画](notes/exp4_plan_20261231.md)）。
 
 目標「初期化なしで24時間、学習・記憶・忘却・適応を続ける」（ゆうきさん、2026-12-31）に向けた、ロードマップからの研究の 1 つ。
 

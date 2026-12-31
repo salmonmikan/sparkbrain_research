@@ -109,3 +109,41 @@ def test_two_fadings():
         use, held = live._get()[1], seats.held(live)
         assert use.max() > 0.5
         assert np.allclose(held, use) if hold_tau == math.inf else held.max() < 1e-3
+
+
+def _touched(tick_ms=None, spares=False, quiet=0):
+    """The first six seconds of teaching where only directly caused firing teaches."""
+    seats.install()
+    ref = order.Field(PHYSICS, 0, 1, TOP)
+    live = FastLive(PHYSICS, 1_000_003, UsePlasticity(WIDE), 6000 + quiet, TOP)
+    grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(most=8), 3)
+    live.lib.sim_apart(live.ptr)
+    seats.use(live, 0.01, False, 3)
+    seats.reopen(live, True, 10_000.0)
+    if tick_ms is not None:
+        seats.touched(live, tick_ms, 3, spares)
+    born = np.array(live._get()[0])
+    live.switch(dataclasses.replace(WIDE, idle=0.0))  # only input teaches
+    for events in CYCLES:
+        live.inject(events)
+        live.run(500)
+    live.run(quiet)
+    w, use = live._get()[:2]
+    return np.array(w), np.array(use), born
+
+
+def test_only_direct_firing_teaches():
+    wide, narrow = _touched()[1] > 0, _touched(math.inf)[1] > 0
+    assert narrow.sum() < 0.2 * wide.sum() and narrow.any()
+
+
+def test_a_units_own_clock():
+    for spares in (False, True):
+        w, use, born = _touched(1000.0, spares, quiet=3000)
+        later, use_later, _ = _touched(1000.0, spares, quiet=20_000)
+        assert np.array_equal(use, use_later)  # the clock stands still in rest
+        assert (w != later).mean() < 0.02  # a unit over its budget is still brought back to it
+    by_time = _touched(math.inf, quiet=20_000)[1]
+    assert by_time.max() < 0.3 * use.max()
+    assert use.max() > _touched(1000.0, quiet=3000)[1].max()  # a link that is used does not age
+    assert (w == born)[born > 0].mean() > 0.7  # most links are left as they were born
