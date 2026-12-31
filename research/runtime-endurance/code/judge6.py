@@ -134,7 +134,9 @@ def everything(one: dict[str, Any], at: int) -> bool:
     good = [of[f"{k}__{at}"] > 0 for k in ("learn", "hour", "six", "new_ten", "back_ten")
             if f"{k}__{at}" in of]  # fmt: skip
     good += [of[f"forget__{at}"] < 0] if f"forget__{at}" in of else []
-    return all(good)
+    good += [of[f"{k}_grows__{at}"] < 1.1 for k in ("sparks", "links") if f"{k}_grows__{at}" in of]
+    until = one["hz"][: 6 * at]  # every 10 minutes
+    return all(good) and min(until) >= 1 and max(until) <= 20 and one["top_hz"] < 100
 
 
 def main() -> None:

@@ -3,7 +3,7 @@
  "theme": "runtime-endurance",
  "agent": "claude-duet",
  "command": "bash research/runtime-endurance/code/exp6.sh research/runtime-endurance/results/exp6 && python research/runtime-endurance/code/judge6.py research/runtime-endurance/results/exp6",
- "commit": "6132ea225",
+ "commit": "359813c96",
  "seeds": [
   12600,
   12601,
@@ -765,7 +765,7 @@
   "share_all__6__clean__refill-ear-best-keeps": 0.667,
   "share_all__12__clean__refill-ear-best-keeps": 0.083,
   "share_all__18__clean__refill-ear-best-keeps": 0.417,
-  "share_all__24__clean__refill-ear-best-keeps": 0.167,
+  "share_all__24__clean__refill-ear-best-keeps": 0.0,
   "learn__1__clean__refill-ear-best": 0.2097,
   "learn__1__clean__refill-ear-best__lo": 0.1114,
   "learn__1__clean__refill-ear-best__hi": 0.3081,
@@ -1481,5 +1481,5 @@
  "raw": [
   "research/runtime-endurance/results/exp6/lives"
  ],
- "created": "2027-01-01T04:04:50+09:00"
+ "created": "2027-01-01T04:15:14+09:00"
 }

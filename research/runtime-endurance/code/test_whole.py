@@ -62,3 +62,13 @@ def test_the_words() -> None:
     assert judge6.word([-0.2, -0.3, -0.1]) == "no"
     assert judge6.word([1.0, 0.9, 1.05], 1.1, above=False) == "yes"
     assert judge6.word([1.3, 1.2, 1.4], 1.1, above=False) == "no"
+
+
+def test_all_in_one_life_asks_for_the_counts_and_the_firing_too() -> None:
+    of = {f"{k}__24": 0.2 for k in ("learn", "hour", "six", "new_ten", "back_ten")}
+    of |= {"forget__24": -0.2, "sparks_grows__24": 1.0, "links_grows__24": 1.0}
+    one = {"of": of, "hz": [5.0] * 150, "top_hz": 40.0}
+    assert judge6.everything(one, 24)
+    assert not judge6.everything(one | {"of": of | {"sparks_grows__24": 1.4}}, 24)
+    assert not judge6.everything(one | {"hz": [5.0] * 100 + [0.5] * 50}, 24)
+    assert not judge6.everything(one | {"top_hz": 120.0}, 24)
