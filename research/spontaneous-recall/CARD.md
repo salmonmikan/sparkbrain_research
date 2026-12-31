@@ -5,8 +5,8 @@ question = "入力を完全に止めたあと、教えた順の連なりが場�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5", "claude-duet/spontaneous-recall-exp6", "claude-duet/spontaneous-recall-exp7", "claude-duet/spontaneous-recall-exp8"]
-prs = [296, 305, 313, 324, 334, 344, 350]
+branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5", "claude-duet/spontaneous-recall-exp6", "claude-duet/spontaneous-recall-exp7", "claude-duet/spontaneous-recall-exp8", "claude-duet/spontaneous-recall-exp9"]
+prs = [296, 305, 313, 324, 334, 344, 350, 359]
 updated = 2026-12-31
 +++
 
@@ -26,11 +26,12 @@ updated = 2026-12-31
 10. **場が自分の発火を「使った」と数えるだけでは、固まって順が入らない。** 60 秒動いたあと、つながりは 99% 残るのに出てくるのは 2% で、数えない場の 9% より悪い（C044、C046、C050）。忘れにくさにだけ数え、新しいものに場所をゆずるようにすると 26% で、すぐ教えた場の 25% と並ぶ（C047〜C049）。
 11. ゆずる形の場は、**10 分ひとりで動いたあとに教えても 26% が出てくる**（動きはじめは 29%。C051、C052）。少し落ちるのか落ちないのかは、この規模では決められない（C053）。そのあいだに重みの約 1 割がほかのつながりへ移っている（C054）。
 12. **刺激が起こした発火のところにだけつながりを生やすと、2 つの順が両方とも混ざらずに出る場は 5% → 13% に増える**（C055）。教えた順が出てくる割合も 30% → 45%（C057）。でも半分には遠く、出し分けられるとは言えない（C056）。混ざった順が出る割合は減らない（C058）。増えたのは、おもに教えた順がよく出るようになったから（C060、事後の確認）。
-13. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
+13. **その差は、4 倍長く教えても残る**（7% と 15%、C061、C063）。これまでの決まりの場は、長く教えると教えた順も混ざった順も同じくらい増え、混ざらない場はほとんど増えない（C062、C064）。出てこない順の半分以上は、道のどちらかの半分につながりが 1 本もない。両方の半分が強くつながった順は約 8 割が出てくる（C065、C066、事後の確認）。
+14. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
 
-くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)、実験6の[報告](notes/exp6_20261231.md)と[計画](notes/exp6_plan_20261231.md)、実験7の[報告](notes/exp7_20261231.md)と[計画](notes/exp7_plan_20261231.md)、実験8の[報告](notes/exp8_20261231.md)と[計画](notes/exp8_plan_20261231.md)。
+くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)、実験6の[報告](notes/exp6_20261231.md)と[計画](notes/exp6_plan_20261231.md)、実験7の[報告](notes/exp7_20261231.md)と[計画](notes/exp7_plan_20261231.md)、実験8の[報告](notes/exp8_20261231.md)と[計画](notes/exp8_plan_20261231.md)、実験9の[報告](notes/exp9_20261231.md)と[計画](notes/exp9_plan_20261231.md)。
 
-次は実験9: 長く教えても、実験8の差は残るか。小さい試しでは、これまでの決まりの場も長く教えると追いつくように見えた。
+次は実験10: 途中の足りないつながりを手で足すと、2 つの順は混ざらずにひとりでに出てくるか。
 
 ## 決まったこと
 

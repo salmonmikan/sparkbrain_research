@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 from run import TRIES, main, seconds
-from scene import GAP, TAP, Placed, Scenes, stimuli
+from scene import GAP, TAP, Placed, Scenes, stimuli, unheard
 from turn import GROUPS, lead, told_apart
 
 AWAY = 80  # visits, about 12 minutes
@@ -62,6 +62,9 @@ class Plan:
     turns: int = 0  # from this visit, one to scene 0, on it has the other rest of every cue
     after: tuple[int, ...] = ()  # read again after so many visits to scene 0 from ``turns`` on
     gone: int = 0  # scene 0 stays away for so many visits before ``turns``
+    flips: int = 1  # from ``turns`` on the rests of scene 0 change that many times, there and back
+    flip: int = 0  # after so many visits to it each time
+    fresh: bool = False  # scene 0 changes to rests that no scene ever had (scene.py: unheard)
 
 
 PLANS = {
@@ -76,6 +79,8 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
          kind: type[Scenes] = Scenes) -> dict[str, Any]:  # fmt: skip
     arm, (pairs, scenes) = arms[name], stimuli(seed, plan.drawn, plan.alike)
     pairs, scenes = pairs[: 3 * plan.scenes], scenes[: plan.scenes]
+    if plan.fresh:  # one more row, of no scene
+        pairs = [*pairs, *unheard(seed, pairs, scenes)]
     rng = np.random.default_rng([seed, 32])
     where = rng.integers(0, plan.scenes, plan.visits)
     if plan.blocks:
@@ -89,6 +94,11 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
         where[plan.turns - plan.gone : plan.turns] = gone
     again = plan.turns + np.flatnonzero(where[plan.turns :] == 0) if plan.after else np.zeros(0)
     reads = {*plan.tests, *(int(again[n]) for n in plan.after)}  # before the visit after the n-th
+    # visits in which scene 0 has the other rests
+    other = np.arange(plan.visits) >= plan.turns if plan.turns else np.zeros(plan.visits, bool)
+    if plan.flip:
+        nth = np.cumsum(other & (where == 0)) - 1
+        other &= np.minimum(nth // plan.flip, plan.flips - 1) % 2 == 0
     told = rng.integers(0, 2, plan.visits) if arm.blind else where
     order = [[rng.permutation(3).tolist() for _ in range(plan.rounds)] for _ in where]
     wait = rng.integers(900, 1500, (plan.visits, 1 + 3 * plan.rounds))
@@ -148,13 +158,15 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                 now = rule
                 # an exception, or changed: the next scene that has another rest for this cue
                 # (an exception once it has changed: the old rest)
-                if odd[v, k] != (0 < plan.turns <= v and s == 0):
+                if odd[v, k] != (other[v] and s == 0):
                     now = next(o for o in (*range(rule + 1, plan.scenes), *range(rule))
                                if pairs[i + 3 * o][1] != rest)  # fmt: skip
+                    if plan.fresh and other[v]:
+                        now = plan.scenes
                     rest = pairs[i + 3 * now][1]
-                life.touch(cue, f"{'XYZW'[now]}{i}:cue")
+                life.touch(cue, f"{'XYZWN'[now]}{i}:cue")
                 life.run(GAP - 2)
-                life.touch(rest, f"{'XYZW'[now]}{i}")
+                life.touch(rest, f"{'XYZWN'[now]}{i}")
                 if len(getattr(life, "doubts", ())) > len(picked):
                     picked.append(int(life.stands == unit_of(told[v])))
                 k += 1
