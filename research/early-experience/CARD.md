@@ -5,7 +5,7 @@ question = "場が動き始めて間もないころの経験は、あとから�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8", "claude-duet/early-experience-exp9", "claude-duet/early-experience-exp10", "claude-duet/early-experience-exp11"]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8", "claude-duet/early-experience-exp9", "claude-duet/early-experience-exp10", "claude-duet/early-experience-exp11", "claude-duet/early-experience-hushed"]
 prs = [291, 300, 310, 331, 339, 349, 352, 381, 384, 387]
 updated = 2026-12-31
 +++
@@ -59,8 +59,8 @@ updated = 2026-12-31
 
 なし。
 
-**直している数字:** 実験3〜6の「細胞の働き」の数字は、測るときに、まだ生まれていない細胞を黙らせ忘れていた（主張 C034、C044、C052。つながりの
-数字には関係しない）。計算し直している。
+**直した数字:** 実験3〜6の「細胞の働き」の数字は、測るときに、まだ生まれていない細胞を黙らせ忘れていた。数え直して報告を直した（C034・C044・
+C052 の代わりに C088〜C090。`code/hushed.py`）。線の結果はどれも変わらない。つながりの数字には関係しない。
 
 ## ファイル
 
@@ -70,5 +70,5 @@ updated = 2026-12-31
   実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`。実験8: `exp8_plan_20261231.md`、`exp8_20261231.md`。
   実験9: `exp9_plan_20261231.md`、`exp9_20261231.md`。実験10: `exp10_plan_20261231.md`、`exp10_20261231.md`。
   実験11: `exp11_plan_20261231.md`、`exp11_20261231.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`、実験8 `seats.py`・`seats_look.py`、実験9 `keep.py`・`keep_look.py`、実験10 `many.py`・`many_look.py`、実験11 `again.py`・`again_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`、実験8 `seats.py`・`seats_look.py`、実験9 `keep.py`・`keep_look.py`、実験10 `many.py`・`many_look.py`、実験11 `again.py`・`again_look.py`、実験3〜6の働きの数え直し `hushed.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`
