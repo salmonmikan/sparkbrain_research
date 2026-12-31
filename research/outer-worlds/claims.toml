@@ -160,3 +160,85 @@ tolerance = 6.0
 command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
 result = "research/outer-worlds/results/exp1/result.json"
 explore = true
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2027-01-01
+statement = "突きの間隔 6 ms で育てた場では、右向きと左向きのつながりの強さの差は、右向きが多い世界と左向きが多い世界で変わらない（R − L）"
+metric = "links_right_minus_left__step6__R_minus_L"
+value = 0.0165
+tolerance = 0.1
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+plan = "research/outer-worlds/notes/exp2_plan_20270101.md"
+judged = "research/outer-worlds/results/exp2/judged.json"
+line = "lines.step6.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2027-01-01
+statement = "突きの間隔を 25 ms（配線の規則の窓 20 ms より長い）にしても、つながりの右向き − 左向きは、育った世界の向きで変わらない（R − L）"
+metric = "links_right_minus_left__step25__R_minus_L"
+value = -0.0087
+tolerance = 0.06
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+plan = "research/outer-worlds/notes/exp2_plan_20270101.md"
+judged = "research/outer-worlds/results/exp2/judged.json"
+line = "lines.step25.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2027-01-01
+statement = "突きの間隔を 60 ms にしても、つながりの右向き − 左向きは、育った世界の向きで変わらない（R − L）"
+metric = "links_right_minus_left__step60__R_minus_L"
+value = -0.0326
+tolerance = 0.08
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+plan = "research/outer-worlds/notes/exp2_plan_20270101.md"
+judged = "research/outer-worlds/results/exp2/judged.json"
+line = "lines.step60.K1_direction_is_left_in_the_links"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2027-01-01
+statement = "60 ms 間隔の世界で育てた場を 1 か所だけ突いても、発火が経験した向きの先へ多く広がることはない（広がりの R − L）"
+metric = "spread_right__step60__R_minus_L"
+value = -0.0157
+tolerance = 0.12
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+plan = "research/outer-worlds/notes/exp2_plan_20270101.md"
+judged = "research/outer-worlds/results/exp2/judged.json"
+line = "lines.step60.K2_direction_shows_in_the_answer"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2027-01-01
+statement = "なでていない場でも「広がり」はわずかに右へ寄る（25 ms の世界と同じ長さだけ動かした N の場）。物差しの確かめを満たさず、この間隔の K2 は読まない"
+metric = "spread_right__step25__N"
+value = 0.0377
+tolerance = 0.04
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+plan = "research/outer-worlds/notes/exp2_plan_20270101.md"
+judged = "research/outer-worlds/results/exp2/judged.json"
+line = "lines.step25.K0_the_measure_is_sound"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2027-01-01
+statement = "25 ms 間隔のなで方への好みの傾きは、R の場が L の場よりわずかに右寄り。線を決めずに見た数字の 1 つで、60 ms では逆向き。跡があるとは言わない"
+metric = "order_lean__step25__R_minus_L"
+value = 0.066
+tolerance = 0.07
+command = "python research/outer-worlds/code/slow.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp2/result.json"
+explore = true
