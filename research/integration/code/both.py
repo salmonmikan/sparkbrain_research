@@ -220,18 +220,21 @@ def cut(rows: dict[int, Any], first: int, need: int) -> list[dict[str, Any]]:
     return [rows[t] for t in range(first, last + 1)]
 
 
-def live_all(out: Path, first: int, need: int, jobs: int, exp: Setup) -> list[dict[str, Any]]:
-    """The first ``need`` usable wirings from ``first`` on, and all before the last of them."""
+def live_all(
+    out: Path, first: int, need: int, jobs: int, one: Any, shown: tuple[str, ...]
+) -> list[dict[str, Any]]:
+    """The first ``need`` usable wirings from ``first`` on, and all before the last of them.
+    ``one`` lives a wiring; ``shown``: what of it goes to the log."""
     rows = read(out)
     with Pool(jobs, keep_noise) as pool:
         todo = (t for t in range(first, first + 3 * need) if t not in rows)
         while enough(rows, first, need) is None:
             left = need - sum(r["usable"] for r in rows.values())
             batch = [t for _, t in zip(range(max(jobs, min(left, 4 * jobs))), todo, strict=False)]
-            for x in pool.imap_unordered(partial(wiring, exp=exp), batch):
+            for x in pool.imap_unordered(one, batch):
                 rows[x["topology"]] = x
                 put(out / f"topology{x['topology']}" / "life.json", x)
-                print(x["topology"], x["usable"], [x.get(k) for k in exp.pairs], flush=True)
+                print(x["topology"], x["usable"], [x.get(k) for k in shown], flush=True)
     return cut(rows, first, need)
 
 
@@ -250,7 +253,8 @@ def main(exp: Setup = EXP1, about: str | None = __doc__) -> None:
         if again != rows:
             raise SystemExit("a life.json does not match its lives")
     else:
-        rows = live_all(a.out, a.first, a.need, a.jobs, exp)
+        one = partial(wiring, exp=exp)
+        rows = live_all(a.out, a.first, a.need, a.jobs, one, tuple(exp.pairs))
     good = [r for r in rows if r["usable"]]
     shown = order.exp1.shown
     a.out.mkdir(parents=True, exist_ok=True)

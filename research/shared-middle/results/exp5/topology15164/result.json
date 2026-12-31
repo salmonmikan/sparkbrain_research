@@ -1,0 +1,119 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "a6258bc3",
+ "metrics": {
+  "topology": 15164,
+  "assemblies": 32,
+  "clear": 0.3417,
+  "set_own_before_X": 0.7346,
+  "set_other_before_X": 0.3308,
+  "set_own_before_Y": 0.6447,
+  "set_other_before_Y": 0.3798,
+  "set_own_keep_X": 0.6141,
+  "set_other_keep_X": 0.3027,
+  "set_own_keep_Y": 0.6417,
+  "set_other_keep_Y": 0.4741,
+  "set_own_move_X": 0.6235,
+  "set_other_move_X": 0.3244,
+  "set_own_move_Y": 0.6503,
+  "set_other_move_Y": 0.4354,
+  "rest_before": 0.2083,
+  "own_start_before": 0.5917,
+  "other_start_before": 0.4917,
+  "lead_start_before": 0.1,
+  "own_both_before": 0.8271,
+  "other_both_before": 0.6042,
+  "lead_both_before": 0.2229,
+  "way0_before": 0.3292,
+  "gain_before": 0.6188,
+  "own_off_before": 0.3083,
+  "other_off_before": 0.25,
+  "lead_off_before": 0.0583,
+  "way1_before": 0.1167,
+  "sets_before": 5.5833,
+  "complete_before": 0.8333,
+  "rest_keep": 0.3083,
+  "own_start_keep": 0.6813,
+  "other_start_keep": 0.575,
+  "lead_start_keep": 0.1062,
+  "own_both_keep": 0.8583,
+  "other_both_keep": 0.7521,
+  "lead_both_keep": 0.1063,
+  "way0_keep": 0.0333,
+  "gain_keep": 0.55,
+  "own_off_keep": 0.2687,
+  "other_off_keep": 0.2708,
+  "lead_off_keep": -0.0021,
+  "way1_keep": 0.1792,
+  "sets_keep": 7.5,
+  "complete_keep": 0.9167,
+  "rest_move": 0.2687,
+  "own_start_move": 0.5542,
+  "other_start_move": 0.6146,
+  "lead_start_move": -0.0604,
+  "own_both_move": 0.6958,
+  "other_both_move": 0.8063,
+  "lead_both_move": -0.1104,
+  "way0_move": -0.0542,
+  "gain_move": 0.4271,
+  "own_off_move": 0.3083,
+  "other_off_move": 0.3458,
+  "lead_off_move": -0.0375,
+  "way1_move": -0.1667,
+  "sets_move": 7.3333,
+  "complete_move": 0.9167
+ },
+ "created": "2027-01-01T00:09:46+09:00",
+ "command": "python research/shared-middle/code/relearn.py --out research/shared-middle/results/exp5/topology15164 --topology 15164 --seeds 9880 9886",
+ "raw": [
+  "research/shared-middle/results/exp5/topology15164/raw.npz"
+ ],
+ "seeds": [
+  9880,
+  9881,
+  9882,
+  9883,
+  9884,
+  9885
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 15164,
+  "branches": 20
+ }
+}

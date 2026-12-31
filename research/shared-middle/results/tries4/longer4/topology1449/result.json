@@ -1,0 +1,115 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "9a47cecf",
+ "metrics": {
+  "topology": 1449,
+  "assemblies": 30,
+  "clear": 0.4167,
+  "set_own_once_X": 0.8418,
+  "set_other_once_X": 0.5809,
+  "set_own_once_Y": 0.7317,
+  "set_other_once_Y": 0.4379,
+  "set_own_move_X": 0.7865,
+  "set_other_move_X": 0.5063,
+  "set_own_move_Y": 0.7768,
+  "set_other_move_Y": 0.4299,
+  "rest_none": 0.15,
+  "own_start_none": 0.5146,
+  "other_start_none": 0.3125,
+  "lead_start_none": 0.2021,
+  "own_both_none": 0.4146,
+  "other_both_none": 0.25,
+  "lead_both_none": 0.1646,
+  "way0_none": 0.0833,
+  "gain_none": 0.2646,
+  "own_off_none": 0.4146,
+  "other_off_none": 0.25,
+  "lead_off_none": 0.1646,
+  "way1_none": 0.2458,
+  "sets_none": 0.0,
+  "complete_none": 0.0,
+  "rest_once": 0.0979,
+  "own_start_once": 0.4375,
+  "other_start_once": 0.4104,
+  "lead_start_once": 0.0271,
+  "own_both_once": 0.5292,
+  "other_both_once": 0.5417,
+  "lead_both_once": -0.0125,
+  "way0_once": -0.0292,
+  "gain_once": 0.4312,
+  "own_off_once": 0.2458,
+  "other_off_once": 0.2375,
+  "lead_off_once": 0.0083,
+  "way1_once": 0.0042,
+  "sets_once": 6.75,
+  "complete_once": 0.9167,
+  "rest_move": 0.1333,
+  "own_start_move": 0.5042,
+  "other_start_move": 0.3708,
+  "lead_start_move": 0.1333,
+  "own_both_move": 0.4125,
+  "other_both_move": 0.5062,
+  "lead_both_move": -0.0938,
+  "way0_move": -0.1125,
+  "gain_move": 0.2792,
+  "own_off_move": 0.2583,
+  "other_off_move": 0.2229,
+  "lead_off_move": 0.0354,
+  "way1_move": -0.075,
+  "sets_move": 7.0833,
+  "complete_move": 0.9167
+ },
+ "created": "2026-12-31T22:34:39+09:00",
+ "command": "TIMES=4 python research/shared-middle/code/longer.py --out research/shared-middle/results/tries4/longer4/topology1449 --topology 1449 --seeds 9860 9866",
+ "raw": [
+  "research/shared-middle/results/tries4/longer4/topology1449/raw.npz"
+ ],
+ "seeds": [
+  9860,
+  9861,
+  9862,
+  9863,
+  9864,
+  9865
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 1449,
+  "branches": 20
+ }
+}
