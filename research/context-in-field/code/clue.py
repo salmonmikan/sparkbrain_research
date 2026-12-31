@@ -46,6 +46,7 @@ class Clues(Loose):
     no: float = -1.5  # ... of a scene in which its cue is followed by something else
     pace: float = 0.1
     sums: float = 20.0  # ms a push lasts in a hint: one round of a memo
+    cut: float = 1.5  # how strongly a memo's own cue stops it (its places share this)
     wary: bool = True  # nothing moves while what the memos say speaks against that ring
 
 
@@ -101,7 +102,7 @@ class Clued(Seats):
         k, nods = len(after), [x.unit for x in self.nods.values()]
         memo = self.new([*np.repeat([doors[p] for p in cue], k).tolist(),
                          *np.repeat(nods, k).tolist(), unit],
-                        [*[-1.5 / n] * (n * k), *[b.stop] * (len(nods) * k), b.start],
+                        [*[-b.cut / n] * (n * k), *[b.stop] * (len(nods) * k), b.start],
                         [*np.tile(after, n + len(nods)).tolist(), 3.0], ([], [], []),
                         b.fade)  # fmt: skip
         self.link(memo, memo, b.loop, float(LOOP))
