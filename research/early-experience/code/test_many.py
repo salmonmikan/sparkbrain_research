@@ -6,9 +6,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import many  # noqa: E402
 from early import LEFT, RIGHT  # noqa: E402
 from keep import SEATS, YOUNG, wiring  # noqa: E402
 from many import AT, FULL, LIVES, TIMES, USUAL, L, Long, R, held, leans  # noqa: E402
@@ -80,3 +82,14 @@ def test_held_is_one_for_its_own_and_minus_one_for_the_other() -> None:
     assert got[0, 2] == 0  # one unit is not enough
     births[:, :, 3] = [AT[0] * TURN, 3]
     assert held(unit, pairs, links, births)[0, 2] == 1
+
+
+def test_parts_of_other_rules_are_refused(tmp_path: Path) -> None:
+    done = {"wirings": [1], "seeds": [2], "lives": {(1, 2, "pairs"): (np.zeros(3),)}}
+    for a in ("oldest", "oldest_0", "tag", "tag_0"):
+        done["lives"][1, 2, a] = (np.zeros(3), np.zeros(3), np.zeros(3))
+    many.save(tmp_path / "1_2.npz", done)
+    got = many.experiment([1], [2], ["oldest", "tag"], 1, tmp_path)
+    assert set(got["lives"]) == set(done["lives"])
+    with pytest.raises(ValueError, match="other rules"):
+        many.experiment([1], [2], ["oldest", "lot"], 1, tmp_path)

@@ -105,20 +105,28 @@ def one_seed(job: tuple[int, int, tuple[str, ...]]) -> Any:
 
 
 def experiment(tops: list[int], seeds: list[int], rules: list[str], workers: int,
-               parts: Path) -> Any:  # fmt: skip
-    """``parts``: a folder for what is done, so that a stopped run can go on."""
+               parts: Path | None = None) -> Any:  # fmt: skip
+    """``parts``: a folder for what is done, so that a stopped run can go on. What was run with
+    other rules is not taken from it."""
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "lives": {}}
-    parts.mkdir(parents=True, exist_ok=True)
-    jobs = [(t, s, tuple(rules)) for s in seeds for t in tops
-            if not (parts / f"{t}_{s}.npz").exists()]  # fmt: skip
+    if parts:
+        parts.mkdir(parents=True, exist_ok=True)
+    for f in sorted(parts.glob("*.npz")) if parts else []:
+        done = load(f)
+        if {a for _, _, a in done["lives"] if a != "pairs" and "_" not in a} != set(rules):
+            raise ValueError(f"{f} was run with other rules")
+        if done["wirings"][0] in tops and done["seeds"][0] in seeds:
+            raw["lives"] |= done["lives"]
+    jobs = [
+        (t, s, tuple(rules)) for s in seeds for t in tops if (t, s, "pairs") not in raw["lives"]
+    ]
     with Pool(workers) as pool:
         for n, (t, s, got) in enumerate(pool.imap_unordered(one_seed, jobs)):
-            done = {"wirings": [t], "seeds": [s], "lives": {(t, s, a): v for a, v in got.items()}}
-            save(parts / f"{t}_{s}.npz", done)
+            lives = {(t, s, a): v for a, v in got.items()}
+            raw["lives"] |= lives
+            if parts:
+                save(parts / f"{t}_{s}.npz", {"wirings": [t], "seeds": [s], "lives": lives})
             print(n + 1, "of", len(jobs), flush=True)
-    for t in tops:
-        for s in seeds:
-            raw["lives"] |= load(parts / f"{t}_{s}.npz")["lives"]
     return raw
 
 
@@ -221,7 +229,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", default=[102_001, 102_002])
     ap.add_argument("--rules", nargs="+", default=list(MAIN), choices=MAIN)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--parts", type=Path, default=Path("parts"), help="folder for finished parts")
+    ap.add_argument("--parts", type=Path, help="folder for finished parts, to go on after a stop")
     ap.add_argument("--check", action="store_true", help="recalculate from the raw file")
     args = ap.parse_args()
     path = args.out / "lives.npz"
