@@ -93,7 +93,8 @@ LEVEL, HALF = 1 - 0.05 / 5, 0.5
 
 def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
     """Mean over wirings with a t interval. "cause": filling helps, and it matters from where;
-    "bare": more or less with teaching than without; "half": are both orders unmixed in half of the filled fields?"""
+    "bare": more or less with teaching than without; "half": are both orders unmixed in half of
+    the filled fields?"""
 
     def col(k: str) -> np.ndarray:
         return np.array([r[k] for r in rows], float)
