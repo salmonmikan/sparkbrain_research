@@ -63,3 +63,33 @@ def test_places_come_back():
 def test_more_places():
     few, many = (seats.seen(_life(seats, 0.0, most=m))[0] for m in (8, 100))
     assert few.max() == 8 < many.max()
+
+
+def test_fading_home():
+    """Left alone: born links go back to their first weight, grown ones to 0, the use to 0."""
+
+    def life(home, use_tau, quiet):
+        seats.install()
+        ref = order.Field(PHYSICS, 0, 1, TOP)
+        live = FastLive(PHYSICS, 1_000_003, UsePlasticity(WIDE), 3000 + quiet, TOP)
+        grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(), 3)
+        live.lib.sim_apart(live.ptr)
+        seats.use(live, 0.01, False, 3)
+        seats.reopen(live, home, use_tau)
+        live.switch(dataclasses.replace(WIDE, idle_use=0.0))
+        for events in CYCLES[:6]:
+            live.inject(events)
+            live.run(500)
+        live.run(quiet)
+        start = np.zeros(live.m)
+        live.lib.sim_start(live.ptr, start.ctypes.data_as(seats.ct.c_void_p))
+        return live._get()[0], live._get()[1], start, live.m - len(live.new)
+
+    w, use, start, old = life(True, 1000.0, 0)
+    moved = np.abs(w[:old] - start[:old]).mean()
+    assert use.max() > 0.5 and moved > 0
+    for home in (False, True):
+        w2, use2, start, old = life(home, 1000.0, 60_000)
+        gone = np.abs(w2[:old] - start[:old]).mean()
+        assert use2.max() < use.max()
+        assert (gone < moved) if home else (gone > moved)
