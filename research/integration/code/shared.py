@@ -88,9 +88,12 @@ void sim_growth(Sim *s, const char *can, const double *far, double reach, double
 }
 /* from now on the field's own firing without input counts as this much use */
 void sim_counted(Sim *s, double much) { s->idle_use = much; }
-/* what this long without any firing leaves: every link only fades, as in sim_step */
+/* what this long without any firing leaves: every link only fades, and so does what was counted
+ * towards new ones, as in sim_step */
 void sim_wither(Sim *s, double ms) {
     if (!isfinite(s->tau)) return;
+    double by = exp(-ms / s->tau);
+    if (s->count) for (int i = 0; i < s->n0 * s->n0; i++) s->count[i] *= by;
     for (int u = 0; u < s->n; u++)
         for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
             int e = s->in[u].e[j];
@@ -98,6 +101,7 @@ void sim_wither(Sim *s, double ms) {
             s->w[e] *= exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
         }
 }
+void sim_counts(const Sim *s, double *to) { memcpy(to, s->count, 8 * (size_t)s->n0 * s->n0); }
 void sim_grown(const Sim *s, double *use, double *own, double *w0, double *delay) {
     memcpy(use, s->use, 8 * s->cap_m); memcpy(own, s->own, 8 * s->cap_m);
     memcpy(w0, s->w0, 8 * s->cap_m); memcpy(delay, s->delay, 8 * s->cap_m);
@@ -193,8 +197,15 @@ class Shared(births.Growing):
         self.lib.sim_counted(self.ptr, ct.c_double(much))
 
     def wither(self, ms: int) -> None:
-        """The links fade as in this long without any firing; the clock stays."""
+        """The links, and what was counted towards new ones, fade as in this long without any
+        firing; the clock stays."""
         self.lib.sim_wither(self.ptr, ct.c_double(ms))
+
+    def counts(self) -> np.ndarray:
+        """Per source and target: how far a new link of the field's own is on its way."""
+        x = np.zeros((self.n, self.n))
+        self.lib.sim_counts(self.ptr, x.ctypes.data_as(_p))
+        return x
 
     def frozen(self, noise_seed: int, ms: int) -> Any:
         twin = super().frozen(noise_seed, ms)

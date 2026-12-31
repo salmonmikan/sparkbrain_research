@@ -54,6 +54,16 @@ def test_silence_only_fades_and_copies_do_not_touch_the_field():
     assert sum(after.values()) < sum(before[0].values())
 
 
+def test_what_was_counted_towards_new_links_fades_in_silence_too():
+    """As much as in the running field, where nothing fires either once it is quiet."""
+    g = shared.Shared(1812, 4000, topology_seed=320)
+    g.run(3000)
+    was = g.counts()
+    g.wither(20_000)
+    assert np.abs(was).max() > 0.5
+    assert np.allclose(g.counts(), was * np.exp(-20_000 / shared.RULE.tau_ms))
+
+
 def test_a_born_units_links_fade_as_in_rule_reversal():
     """Four times slower than the field's own, and slower still with every hit."""
     life = shared.in_shared(pair.hush.Hush, 1812, pair.SPARKS, 9000, 320)
