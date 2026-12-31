@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/outer-worlds-exp0"]
-prs = []
+prs = [404]
 updated = 2027-01-01
 +++
 
