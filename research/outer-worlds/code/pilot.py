@@ -151,9 +151,9 @@ def folds(y: np.ndarray, rng: np.random.Generator) -> np.ndarray:
 
 
 def within(x: np.ndarray, y: np.ndarray, place: np.ndarray, rng: np.random.Generator,
-           shuffle: bool = False) -> float:  # fmt: skip
+           shuffle: bool = False, places: tuple[int, ...] | None = None) -> float:  # fmt: skip
     got = []
-    for p in PLACES:
+    for p in PLACES if places is None else places:
         here = place == p
         xs, ys = x[here], y[here].copy()
         if shuffle:
