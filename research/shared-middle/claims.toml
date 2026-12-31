@@ -165,3 +165,36 @@ value = 0.0171
 tolerance = 0.033
 command = "python research/shared-middle/code/made.py --out {out} --across research/shared-middle/results/exp3"
 result = "research/shared-middle/results/exp3/across/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教える間にプログラムがくじで選んだ細胞の組が、選ばれた直後に来た刺激の列へ一度だけ広くつながる決まりでは、途中を共有する 2 つの順の分かれ方が増える（+8.1 ポイント、98.3% 区間 [4.3, 11.9]。もう一方の終わりも 49% 鳴り、混ざりは残る）"
+metric = "once_minus_none_both"
+value = 0.0809
+tolerance = 0.038
+command = "python research/shared-middle/code/birth.py --out {out} --across research/shared-middle/results/exp4"
+result = "research/shared-middle/results/exp4/across/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ選び方と伝え方でいまの刺激だけを聞かせた場より、1 つ前の刺激も聞かせた場のほうが分かれ方が大きい（+8.0 ポイント、98.3% 区間 [4.0, 11.9]）"
+metric = "once_minus_same_both"
+value = 0.0795
+tolerance = 0.04
+command = "python research/shared-middle/code/birth.py --out {out} --across research/shared-middle/results/exp4"
+result = "research/shared-middle/results/exp4/across/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一度だけ伝える決まりで選ばれた細胞を黙らせると、分かれ方が減る（7.2 ポイント、98.3% 区間 [4.8, 9.6]）"
+metric = "once_minus_off"
+value = 0.0715
+tolerance = 0.024
+command = "python research/shared-middle/code/birth.py --out {out} --across research/shared-middle/results/exp4"
+result = "research/shared-middle/results/exp4/across/result.json"
