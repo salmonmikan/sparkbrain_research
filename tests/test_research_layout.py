@@ -273,8 +273,8 @@ def test_own_result_outside_tolerance_is_a_mismatch(tmp_path, monkeypatch):
         ('runtime = "研究限定"\n', "研究限定", ""),
         ('runtime = "PR中"\n', "PR中", ""),
         ('runtime = "搭載済み"\n', "不明", "runtime は"),
-        ('runtime = "mainで標準"\n', "mainで標準", "runtime_evidence"),
-        ('runtime = "mainで任意"\nruntime_evidence = ["nowhere.py"]\n', "mainで任意", "nowhere.py"),
+        ('runtime = "mainで標準"\n', "不明", "runtime_evidence"),
+        ('runtime = "mainで任意"\nruntime_evidence = ["nowhere.py"]\n', "不明", "nowhere.py"),
         ('runtime = "mainで任意"\nruntime_evidence = ["switch_test.py"]\n', "mainで任意", ""),
     ],
 )
