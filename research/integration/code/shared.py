@@ -1,0 +1,233 @@
+"""One field with what replay-consolidation's and rule-reversal's fields each had.
+
+From surprise-birth and rule-reversal (grow.c, links.c): units are born and die while the field
+runs, and a born unit can speak later or quiet a place. Added here, as in assembly-chain's
+grow.py and replay-consolidation's give.py:
+
+  growth   between the field's own units a link appears where two keep firing one after the
+           other (at most 8 new ones per unit); from then on it learns and fades like the rest
+  counted  how strongly the field's own firing without input counts as use, for fading only:
+           what a link gives way when its target's total is reached leaves that part out
+
+The field, its rule (WIDE) and its inhibition (2.0) are the replay family's. With no unit born
+it fires spike for spike like that family's field (test_shared.py).
+"""
+
+from __future__ import annotations
+
+import ctypes as ct
+import hashlib
+import os
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from families import births, keep, life, turn
+
+order, chain = keep.order, keep.grow
+PHYSICS = order.FieldPhysics(inhibition=keep.INHIBITION)
+_wide = keep.recall.grown.WIDE  # of the experiments' UseRule; here as the runtime's
+RULE = births.UseRule(
+    **{k: getattr(_wide, k) for k in ("eta", "window_ms", "cap", "tau_ms", "hold", "idle")},
+    input_tail_ms=_wide.input_tail_ms,
+)
+GROWTH = keep.recall.grown.GROWTH["grow"]
+COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
+
+FIELDS = """    double idle_use, *own;          /* own: use that came without input */
+    double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
+"""
+SPROUT = """
+/* v keeps firing just before u: a link of the field's own appears. The lists keep the order the
+ * replay family's field has: old links, then new ones by source and target, then born units'. */
+static int after(const Sim *s, int a, int b) {
+    int x = a < s->m0 ? 0 : s->src[a] < s->n0 && s->dst[a] < s->n0 ? 1 : 2;
+    int y = b < s->m0 ? 0 : s->src[b] < s->n0 && s->dst[b] < s->n0 ? 1 : 2;
+    if (x != y) return x > y;
+    if (x != 1) return 0;
+    return s->src[a] != s->src[b] ? s->src[a] > s->src[b] : s->dst[a] > s->dst[b];
+}
+static void put(Sim *s, List *l, int e) {
+    add(l, e);
+    for (int j = l->n - 1; j > 0 && after(s, l->e[j - 1], e); j--) {
+        l->e[j] = l->e[j - 1]; l->e[j - 1] = e;
+    }
+}
+static void sprout(Sim *s, double t, int u, double much) {
+    int n = s->n0;
+    for (int v = 0; v < n; v++) {
+        double l = s->last[v];
+        if (v == u || !(t - s->reach <= l && l < t)) continue;
+        int on = v * n + u, back = u * n + v;
+        if (s->can[back]) s->count[back] -= much;
+        if (!s->can[on]) continue;
+        s->count[on] += much;
+        if (s->count[on] < s->need || s->spent[on]) continue;
+        s->spent[on] = 1;
+        if (s->births[u] >= s->most) continue;
+        int e = s->m0;
+        while (e < s->m && s->src[e] >= 0) e++;
+        if (e == s->cap_m) continue;
+        if (e == s->m) s->m++;
+        s->births[u]++;
+        s->src[e] = v; s->dst[e] = u; s->w[e] = s->w0[e] = s->newborn; s->delay[e] = s->far[on];
+        s->use[e] = s->own[e] = 0; s->born[e] = 0;
+        put(s, &s->out[v], e); put(s, &s->in[u], e);
+    }
+}
+void sim_growth(Sim *s, const char *can, const double *far, double reach, double need, int most,
+                double newborn) {
+    size_t k = (size_t)s->n0 * s->n0;
+    s->can = dup(can, k, k); s->far = dup(far, 8 * k, 8 * k);
+    s->count = calloc(k, 8); s->spent = calloc(k, 1); s->births = calloc(s->n0, 4);
+    s->reach = reach; s->need = need; s->most = most; s->newborn = newborn;
+}
+/* from now on the field's own firing without input counts as this much use */
+void sim_counted(Sim *s, double much) { s->idle_use = much; }
+/* what this long without any firing leaves: every link only fades, as in sim_step */
+void sim_wither(Sim *s, double ms) {
+    if (!isfinite(s->tau)) return;
+    for (int u = 0; u < s->n; u++)
+        for (int j = 0; j < s->in[u].n && !(s->by_hit && s->apart[u]); j++) {
+            int e = s->in[u].e[j];
+            double tau = s->apart[s->src[e]] ? s->tau * s->slower : s->tau;
+            s->w[e] *= exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
+        }
+}
+void sim_grown(const Sim *s, double *use, double *own, double *w0, double *delay) {
+    memcpy(use, s->use, 8 * s->cap_m); memcpy(own, s->own, 8 * s->cap_m);
+    memcpy(w0, s->w0, 8 * s->cap_m); memcpy(delay, s->delay, 8 * s->cap_m);
+}
+"""
+HELD = "(s->use[e] - s->own[e])"
+EDITS = [  # (what is there, how often, what stands there now)
+    ("    Spike *sp; int spn, spcap;\n} Sim;", 1,
+     "    Spike *sp; int spn, spcap;\n" + FIELDS + "} Sim;"),
+    ("s->use = calloc(cap_m, 8);", 1, "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);"),
+    ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m);\n"
+     "    if (o->count) {\n        size_t k = (size_t)o->n0 * o->n0;\n"
+     "        D(count, 8*k); D(far, 8*k); D(can, k); D(spent, k);\n"
+     "        D(births, 4*(size_t)o->n0);\n    }"),
+    ("s->use, s->out, s->in, s->q, s->sp, s};", 1,
+     "s->use, s->own, s->count, s->far, s->can, s->spent, s->births,"
+     " s->out, s->in, s->q, s->sp, s};"),
+    ("s->use[e] = 0; s->born[e] = 1;", 3, "s->use[e] = s->own[e] = 0; s->born[e] = 1;"),
+    ("s->w[e] = x < c ? x : c; s->use[e] += much; changed = 1;", 1,
+     "s->w[e] = x < c ? x : c; changed = 1;\n"
+     "        if (s->t <= s->busy_until) s->use[e] += 1.0;\n"
+     "        else { s->use[e] += s->idle_use; s->own[e] += s->idle_use; }"),
+    ("share += s->w[e] / (1.0 + s->hold * s->use[e]);", 1,
+     f"share += s->w[e] / (1.0 + s->hold * {HELD});"),
+    ("double part = s->w[e] / (1.0 + s->hold * s->use[e]), give", 1,
+     f"double part = s->w[e] / (1.0 + s->hold * {HELD}), give"),
+    ("/* One ms. Spikes go to t, u and own:", 1,
+     SPROUT + "\n/* One ms. Spikes go to t, u and own:"),
+    ("        s->last[s->sp[i].u] = s->sp[i].t;\n", 1,
+     "        if (s->learn && s->count && s->sp[i].u < s->n0)\n"
+     "            sprout(s, s->sp[i].t, s->sp[i].u, s->t <= s->busy_until ? 1.0 : s->idle);\n"
+     "        s->last[s->sp[i].u] = s->sp[i].t;\n"),
+    ("            s->since_fade = 0;\n", 1,
+     "            if (s->count && isfinite(s->tau)) {\n"
+     "                double by = exp(-s->since_fade / s->tau);\n"
+     "                for (int i = 0; i < s->n0 * s->n0; i++) s->count[i] *= by;\n            }\n"
+     "            s->since_fade = 0;\n"),
+]  # fmt: skip
+
+
+def _source() -> Path:
+    """rule-reversal's library with EDITS, in the temp folder, named after what it holds."""
+    text = births.SOURCE.read_text()
+    for old, times, new in EDITS:
+        if text.count(old) != times:
+            raise RuntimeError(f"grow.c or links.c changed: {old!r} is there {text.count(old)}x")
+        text = text.replace(old, new)
+    path = Path(tempfile.gettempdir()) / (
+        f"sparkbrain-shared-{hashlib.sha256(text.encode()).hexdigest()[:16]}.c"
+    )
+    if not path.exists():
+        part = path.with_suffix(f".{os.getpid()}")
+        part.write_text(text)
+        part.replace(path)
+    return path
+
+
+SOURCE = _source()
+_p = ct.c_void_p
+
+
+def lib() -> Any:
+    """From here on this process runs every field of the births family on the shared library.
+    (rule-reversal's own fields still do what they did: no growth, but see ``counted``.)"""
+    if births.SOURCE != SOURCE:
+        births.SOURCE, births._lib = SOURCE, None
+    return births.lib()
+
+
+class Shared(births.Growing):
+    """``Growing`` in the replay family's field, with links that grow."""
+
+    def __init__(self, noise_seed: int, total_ms: int, learn: Any = RULE,
+                 topology_seed: int = 41) -> None:  # fmt: skip
+        lib()
+        super().__init__(noise_seed, total_ms, learn, PHYSICS, topology_seed)
+        n = self.n
+        s = self.state()
+        there = np.zeros((n, n), bool)
+        there[s["src"][: self.m], s["dst"][: self.m]] = True
+        can = self.excitatory[:, None] & ~there & ~np.eye(n, dtype=bool)
+        at = np.indices((n, n)).reshape(2, -1).T
+        far = chain.delays(at)
+        g, d = GROWTH, ct.c_double
+        self.can = can.astype(np.int8).ravel()
+        self.lib.sim_growth(self.ptr, self.can.ctypes.data_as(_p), far.ctypes.data_as(_p),
+                            d(g.reach_ms), d(g.need), g.most, d(g.weight))  # fmt: skip
+        self.counted(0.0)
+
+    def counted(self, much: float) -> None:
+        """The field's own firing without input counts as this much use, for fading only."""
+        self.lib.sim_counted(self.ptr, ct.c_double(much))
+
+    def wither(self, ms: int) -> None:
+        """The links fade as in this long without any firing; the clock stays."""
+        self.lib.sim_wither(self.ptr, ct.c_double(ms))
+
+    def frozen(self, noise_seed: int, ms: int) -> Any:
+        twin = super().frozen(noise_seed, ms)
+        twin.__class__ = Shared
+        return twin
+
+    def more(self) -> dict[str, np.ndarray]:
+        """``state`` and per link: use that came without input, full strength, delay."""
+        s = self.state()
+        x = [np.zeros(len(s["w"])) for _ in range(4)]
+        self.lib.sim_grown(self.ptr, *(a.ctypes.data_as(_p) for a in x))
+        return s | dict(zip(("use", "own", "w0", "delay"), x, strict=True))
+
+    def learned(self) -> tuple[dict[tuple[int, int], float], np.ndarray]:
+        """As keep.learned: the old links' weights, and (source, target, weight, delay) of the
+        field's own new ones. Born units and their links are not in it."""
+        s, m = self.more(), self.m
+        ends = zip(s["src"][:m].tolist(), s["dst"][:m].tolist(), s["w"][:m], strict=True)
+        old = {(a, b): w for (a, b, w), e in zip(ends, self.exc, strict=True) if e}
+        k = m + np.flatnonzero(
+            (s["src"][m:] >= 0)
+            & (s["src"][m:] < self.n)
+            & (s["dst"][m:] < self.n)
+            & (s["w0"][m:] > 0)
+        )
+        k = k[np.lexsort((s["dst"][k], s["src"][k]))]
+        return old, np.column_stack([s["src"][k], s["dst"][k], s["w"][k], s["delay"][k]])
+
+
+def in_shared(make: Any, *args: Any) -> Any:
+    """Make a life of the births family (life.py, turn.py, hush.py) in the shared field."""
+    was = life.Growing, turn.RULE
+    life.Growing, turn.RULE = Shared, RULE
+    try:
+        return make(*args)
+    finally:
+        life.Growing, turn.RULE = was
+
+
+__all__ = ["COUNTED", "GROWTH", "PHYSICS", "RULE", "Shared", "in_shared", "lib"]
