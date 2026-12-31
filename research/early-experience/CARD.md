@@ -3,9 +3,9 @@ id = "early-experience"
 title = "最初の経験が残りやすい時期"
 question = "場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか"
 agents = ["claude-duet"]
-stage = "まとめ中"
+stage = "実験中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8"]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8", "claude-duet/early-experience-exp9"]
 prs = [291, 300, 310, 331, 339, 349, 352]
 updated = 2026-12-31
 +++
