@@ -1,0 +1,304 @@
+{
+ "plain": {
+  "new_4": {
+   "came_first": {
+    "new": 0.625,
+    "old": 0.182,
+    "other": 0.172,
+    "tie": 0.021
+   },
+   "scene_heard_in": 52,
+   "new_first_scene_heard": [
+    0.6282,
+    0.5385,
+    0.7115
+   ],
+   "new_first_scene_not_heard": [
+    0.6111,
+    0.4167,
+    0.8056
+   ]
+  },
+  "new_8": {
+   "came_first": {
+    "new": 0.734,
+    "old": 0.099,
+    "other": 0.156,
+    "tie": 0.01
+   },
+   "scene_heard_in": 50,
+   "new_first_scene_heard": [
+    0.76,
+    0.68,
+    0.8333
+   ],
+   "new_first_scene_not_heard": [
+    0.6429,
+    0.4762,
+    0.7857
+   ]
+  },
+  "new_16": {
+   "came_first": {
+    "new": 0.771,
+    "old": 0.12,
+    "other": 0.099,
+    "tie": 0.01
+   },
+   "scene_heard_in": 51,
+   "new_first_scene_heard": [
+    0.7843,
+    0.7059,
+    0.8562
+   ],
+   "new_first_scene_not_heard": [
+    0.7179,
+    0.5128,
+    0.8974
+   ]
+  },
+  "new_32": {
+   "came_first": {
+    "new": 0.714,
+    "old": 0.12,
+    "other": 0.151,
+    "tie": 0.016
+   },
+   "scene_heard_in": 51,
+   "new_first_scene_heard": [
+    0.7516,
+    0.6667,
+    0.8301
+   ],
+   "new_first_scene_not_heard": [
+    0.5641,
+    0.3846,
+    0.7436
+   ]
+  }
+ },
+ "hush": {
+  "new_4": {
+   "came_first": {
+    "new": 0.667,
+    "old": 0.141,
+    "other": 0.182,
+    "tie": 0.01
+   },
+   "scene_heard_in": 54,
+   "new_first_scene_heard": [
+    0.7222,
+    0.642,
+    0.8025
+   ],
+   "new_first_scene_not_heard": [
+    0.3667,
+    0.1333,
+    0.6333
+   ]
+  },
+  "new_8": {
+   "came_first": {
+    "new": 0.786,
+    "old": 0.052,
+    "other": 0.135,
+    "tie": 0.026
+   },
+   "scene_heard_in": 52,
+   "new_first_scene_heard": [
+    0.8205,
+    0.7436,
+    0.891
+   ],
+   "new_first_scene_not_heard": [
+    0.6389,
+    0.4444,
+    0.8056
+   ]
+  },
+  "new_16": {
+   "came_first": {
+    "new": 0.807,
+    "old": 0.057,
+    "other": 0.12,
+    "tie": 0.016
+   },
+   "scene_heard_in": 51,
+   "new_first_scene_heard": [
+    0.8824,
+    0.8235,
+    0.9346
+   ],
+   "new_first_scene_not_heard": [
+    0.5128,
+    0.2821,
+    0.7436
+   ]
+  },
+  "new_32": {
+   "came_first": {
+    "new": 0.859,
+    "old": 0.057,
+    "other": 0.083,
+    "tie": 0.0
+   },
+   "scene_heard_in": 53,
+   "new_first_scene_heard": [
+    0.8994,
+    0.8428,
+    0.9497
+   ],
+   "new_first_scene_not_heard": [
+    0.6667,
+    0.4242,
+    0.8788
+   ]
+  },
+  "ahead_behind_plain": {
+   "new_4": [
+    20,
+    15
+   ],
+   "new_8": [
+    20,
+    11
+   ],
+   "new_16": [
+    19,
+    7
+   ],
+   "new_32": [
+    30,
+    9
+   ],
+   "back_4": [
+    24,
+    10
+   ],
+   "back_16": [
+    28,
+    5
+   ],
+   "others_end": [
+    41,
+    7
+   ],
+   "stuck": [
+    5,
+    28
+   ]
+  }
+ },
+ "all": {
+  "new_4": {
+   "came_first": {
+    "new": 0.76,
+    "old": 0.089,
+    "other": 0.13,
+    "tie": 0.021
+   },
+   "scene_heard_in": 57,
+   "new_first_scene_heard": [
+    0.7953,
+    0.731,
+    0.8538
+   ],
+   "new_first_scene_not_heard": [
+    0.4762,
+    0.2369,
+    0.7143
+   ]
+  },
+  "new_8": {
+   "came_first": {
+    "new": 0.812,
+    "old": 0.068,
+    "other": 0.109,
+    "tie": 0.01
+   },
+   "scene_heard_in": 53,
+   "new_first_scene_heard": [
+    0.8491,
+    0.7862,
+    0.9057
+   ],
+   "new_first_scene_not_heard": [
+    0.6364,
+    0.3939,
+    0.8485
+   ]
+  },
+  "new_16": {
+   "came_first": {
+    "new": 0.802,
+    "old": 0.052,
+    "other": 0.135,
+    "tie": 0.01
+   },
+   "scene_heard_in": 54,
+   "new_first_scene_heard": [
+    0.8889,
+    0.8333,
+    0.9383
+   ],
+   "new_first_scene_not_heard": [
+    0.3333,
+    0.1,
+    0.6
+   ]
+  },
+  "new_32": {
+   "came_first": {
+    "new": 0.865,
+    "old": 0.036,
+    "other": 0.094,
+    "tie": 0.005
+   },
+   "scene_heard_in": 54,
+   "new_first_scene_heard": [
+    0.9136,
+    0.858,
+    0.963
+   ],
+   "new_first_scene_not_heard": [
+    0.6,
+    0.3,
+    0.8667
+   ]
+  },
+  "ahead_behind_plain": {
+   "new_4": [
+    26,
+    11
+   ],
+   "new_8": [
+    23,
+    10
+   ],
+   "new_16": [
+    18,
+    9
+   ],
+   "new_32": [
+    27,
+    6
+   ],
+   "back_4": [
+    24,
+    12
+   ],
+   "back_16": [
+    28,
+    3
+   ],
+   "others_end": [
+    39,
+    9
+   ],
+   "stuck": [
+    4,
+    29
+   ]
+  }
+ }
+}

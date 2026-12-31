@@ -16,7 +16,7 @@ from typing import Any
 
 import numpy as np
 from run import TRIES, main, seconds
-from scene import GAP, TAP, Placed, Scenes, stimuli
+from scene import GAP, TAP, Placed, Scenes, stimuli, unheard
 from turn import GROUPS, lead, told_apart
 
 AWAY = 80  # visits, about 12 minutes
@@ -64,6 +64,7 @@ class Plan:
     gone: int = 0  # scene 0 stays away for so many visits before ``turns``
     flips: int = 1  # from ``turns`` on the rests of scene 0 change that many times, there and back
     flip: int = 0  # after so many visits to it each time
+    fresh: bool = False  # scene 0 changes to rests that no scene ever had (scene.py: unheard)
 
 
 PLANS = {
@@ -78,6 +79,8 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
          kind: type[Scenes] = Scenes) -> dict[str, Any]:  # fmt: skip
     arm, (pairs, scenes) = arms[name], stimuli(seed, plan.drawn, plan.alike)
     pairs, scenes = pairs[: 3 * plan.scenes], scenes[: plan.scenes]
+    if plan.fresh:  # one more row, of no scene
+        pairs = [*pairs, *unheard(seed, pairs, scenes)]
     rng = np.random.default_rng([seed, 32])
     where = rng.integers(0, plan.scenes, plan.visits)
     if plan.blocks:
@@ -158,10 +161,12 @@ def live(seed: int, name: str, plan: Plan, topology: int, arms: dict[str, Arm] =
                 if odd[v, k] != (other[v] and s == 0):
                     now = next(o for o in (*range(rule + 1, plan.scenes), *range(rule))
                                if pairs[i + 3 * o][1] != rest)  # fmt: skip
+                    if plan.fresh and other[v]:
+                        now = plan.scenes
                     rest = pairs[i + 3 * now][1]
-                life.touch(cue, f"{'XYZW'[now]}{i}:cue")
+                life.touch(cue, f"{'XYZWN'[now]}{i}:cue")
                 life.run(GAP - 2)
-                life.touch(rest, f"{'XYZW'[now]}{i}")
+                life.touch(rest, f"{'XYZWN'[now]}{i}")
                 if len(getattr(life, "doubts", ())) > len(picked):
                     picked.append(int(life.stands == unit_of(told[v])))
                 k += 1
