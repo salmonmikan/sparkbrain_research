@@ -194,6 +194,8 @@ def numbers(raw: dict[str, Any]) -> tuple[Any, Any]:
     idx = np.concatenate([np.arange(len(tops))[None], idx])
     m: dict[str, float] = {}
     for k, v in sizes({a: v[idx].mean(1) for a, v in every.items()}).items():
+        if np.isnan(v).any():  # nobody is left in some draws: no number for one unit
+            continue
         low, high = np.quantile(v[1:], [0.025, 0.975])
         m |= {k: float(v[0]), f"{k}_low": float(low), f"{k}_high": float(high)}
     plain = {str(t): {a: v[i].tolist() for a, v in every.items()} for i, t in enumerate(tops)}
