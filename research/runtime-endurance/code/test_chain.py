@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 import chain
 import judge7
 import numpy as np
+import pytest
 from day import MINUTE
 
 FORM = "refill-ear-best-firm"
@@ -64,3 +68,44 @@ def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
 def test_the_value_of_an_order_is_the_difference_of_the_two_ways() -> None:
     assert judge7.value("orders", [0.75, 0.25]) == 0.5
     assert judge7.value("pairs", [0.1, 0.4]) == 0.4
+
+
+class Clock:
+    """A field in which nothing happens but time."""
+
+    def __init__(self, *_: Any) -> None:
+        self.t, self.top, self.counts = 0, 0.0, np.zeros(128)
+        self.sparks: list[Any] = []
+        self.held: dict[int, float] = {}
+
+    def run(self, ms: int) -> None:
+        self.t += ms
+
+    def copy(self, *_: Any, **__: Any) -> Clock:
+        return Clock()
+
+
+def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    came: dict[tuple[str, int], Any] = {}
+    read: dict[int, list[Any]] = {}
+
+    def teach(life: Clock, its: Any, label: str, ms: int, _: Any) -> None:
+        came[label, life.t // chain.HOUR] = its
+        life.run(ms)
+
+    def note(what: Callable[[Any], Any]) -> Callable[..., Any]:
+        def look(life: Clock, its: Any, _: int) -> Any:
+            read.setdefault((life.t - 10_001) // chain.HOUR, []).extend(what(its))
+            return [[0.0, 0.0]] * 2
+
+        return look
+
+    monkeypatch.setattr(chain, "Walker", Clock)
+    monkeypatch.setattr(chain, "come", teach)
+    monkeypatch.setattr(chain, "walk", teach)
+    monkeypatch.setattr(chain, "ask", note(lambda its: its))
+    monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
+    monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
+    chain.lived(("any", 3, False))
+    for then in chain.LONG:
+        assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]

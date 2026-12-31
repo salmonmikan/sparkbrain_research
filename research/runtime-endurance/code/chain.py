@@ -200,6 +200,7 @@ def lived(args: tuple[str, int, bool]) -> dict[str, Any]:
     first = sets.r[0]
     for hour in range(HOURS):
         row: dict[str, Any] = {"hour": hour}
+        old = {k: sets.now.get(k, []) for k in "MTPU"}  # in hour 11 new ones come before the read
         if hour in LONG:
             for k in ("M", "T"):
                 sets.pairs(k)
@@ -245,8 +246,11 @@ def lived(args: tuple[str, int, bool]) -> dict[str, Any]:
         if hour + 1 in LEARN:
             row["learn"] = learn(hour + 1)
         if hour - 6 in LONG:
-            row["later"] = {k: look(sets.now[k])[0] for k in "MT"}
-            row["later"] |= {k: through(sets.now[k]) for k in "PU"}
+            row["later"] = {k: look(old[k])[0] for k in "MT"}
+            row["later"] |= {k: through(old[k]) for k in "PU"}
+            if hour in LONG:  # how many of their touches are touches of what came this hour
+                its = {x for k in "MTPU" for one in sets.now[k] for x in one}
+                row["again"] = {k: sum(x in its for one in old[k] for x in one) for k in "MTPU"}
         rel, _ = field_links(life)
         row |= {"sparks": len(life.sparks), "held": sum(h >= 0.5 for h in life.held.values()),
                 "links": round(float((rel >= 0.01).mean()), 4)}  # fmt: skip
