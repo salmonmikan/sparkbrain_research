@@ -86,7 +86,8 @@ def life(args: tuple[Any, ...]) -> tuple[Any, ...]:
 # ---------------------------------------------------------------- the lines of the plan
 
 AGAINST = ("learned", "elsewhere", "backward")
-PAIRS = {k: ("filled", k) for k in (*AGAINST, "bare")}  # "bare": does the teaching add anything?
+# "bare": does the teaching add anything?
+PAIRS = {k: ("filled", k) for k in (*AGAINST, "bare")}
 LEVEL, HALF = 1 - 0.05 / 5, 0.5
 
 
