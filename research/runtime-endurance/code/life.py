@@ -165,7 +165,7 @@ class Life:
 
     def copy(self, noise_seed: int, *, learns: bool) -> Life:
         """Another life that goes on from this moment, with other noise."""
-        twin = object.__new__(Life)
+        twin = object.__new__(type(self))
         twin.__dict__.update({k: v for k, v in self.__dict__.items() if k != "ptr"})
         for k in ("sparks", "deaths", "touched", "felt", "counts"):
             setattr(twin, k, copy.deepcopy(getattr(self, k)) if k != "deaths" else [])
