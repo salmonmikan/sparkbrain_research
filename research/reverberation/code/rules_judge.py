@@ -8,8 +8,10 @@ Every number is per wiring first (over its noise seeds) and then over the wiring
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import gzip
 import json
+import subprocess
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -19,6 +21,8 @@ import numpy as np
 GAIN = 3.0  # the runtime's own value; the other gains are for reference only
 WARMS = (3000, 30000)
 MOST = 0.75  # "most wirings"
+ROWS = "research/reverberation/results/rules/main"
+COMMAND = f"python research/reverberation/code/rules_judge.py --rows {ROWS} --out {{out}}"
 RUNAWAY = ("runaway", "runaway_spontaneous")
 
 
@@ -124,6 +128,48 @@ def read(folder: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in fh]
 
 
+def metrics(cells: dict[str, Any]) -> dict[str, float]:
+    """The numbers the claims in ``claims.toml`` quote (gain 3.0; 3 s and 30 s of settling)."""
+    out: dict[str, float] = {}
+    for warm, tag in zip(WARMS, ("3s", "30s"), strict=True):
+        c = cells[f"gain={GAIN}|warm={warm}"]
+        for name, (mean, low, high) in c["diffs"].items():
+            out |= {f"{name}_{tag}": mean, f"{name}_low_{tag}": low, f"{name}_high_{tag}": high}
+        for arm, key in (
+            ("all", "life"),
+            ("no_noise", "life"),
+            ("no_noise_no_homeostasis", "life"),
+            ("all", "broken"),
+            ("no_inhibition", "broken"),
+            ("weak_inhibition", "broken"),
+            ("fast_homeostasis", "quiet"),
+        ):
+            out[f"{key}_{arm}_mean_{tag}"] = c["arms"][arm][key][0]
+        out |= {f"share_{k}_{tag}": v for k, v in c["shares"].items()}
+    return {k: round(v, 4) for k, v in out.items()}
+
+
+def record(rows: list[dict[str, Any]], source: Path, cells: dict[str, Any]) -> dict[str, Any]:
+    git = ["git", "-C", str(Path(__file__).parent), "rev-parse", "--short", "HEAD"]
+    return {
+        "schema": "sparkbrain-result/1",
+        "theme": "reverberation",
+        "agent": "claude-duet",
+        "command": COMMAND,
+        "commit": subprocess.run(git, capture_output=True, text=True).stdout.strip() or "unknown",
+        "seeds": sorted({r["seed"] for r in rows}),
+        "config": {
+            "wirings": sorted({r["wiring"] for r in rows}),
+            "gains": sorted({r["gain"] for r in rows}),
+            "warm_ms": sorted({r["warm_ms"] for r in rows}),
+            "arms": sorted({r["arm"] for r in rows}),
+        },
+        "metrics": metrics(cells),
+        "raw": [f"{source}/rows.jsonl.gz"],
+        "created": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--rows", type=Path, required=True)
@@ -140,6 +186,8 @@ def main() -> None:
     (a.out / "judged.json").write_text(
         json.dumps({"lines": verdict, "cells": out}, indent=1) + "\n"
     )
+    result = record(rows, a.rows, out)
+    (a.out / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n")
     for w in WARMS:
         c = out[f"gain={GAIN}|warm={w}"]
         print(w, json.dumps(c["lines"]), json.dumps(c["shares"]))
