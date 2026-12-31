@@ -50,6 +50,9 @@ class Unsaid(Clues):
     meek: bool = True  # a Spark born in no scene is silent while a ring goes
     shy: bool = True  # nothing is born in a scene that knows another rest for this cue
     against: float = 0.55  # a ring's link to its doubt, and that of a memo against it
+    calm: bool = False  # doubts listen to sures: once against the scene is not enough
+    runs: int = 2  # how often running a cue has to have the same rest to be sure
+    once: bool = False  # a sure that is going isn't started again (or it would count twice)
 
 
 class Found(Clued):
@@ -78,7 +81,7 @@ class Found(Clued):
         self.odd = False
 
     def beside(self) -> dict[int, Spark]:
-        more = (*self.agains.values(), *self.sures.values(), *self.doubts.values())
+        more = (*self.agains.values(), *self.doubts.values())
         return super().beside() | {x.unit: x for x in more}
 
     def see(self, cue: tuple[int, ...], rest: tuple[int, ...]) -> None:
@@ -89,17 +92,21 @@ class Found(Clued):
         k, nods, n = len(after), [x.unit for x in self.nods.values()], len(cue)
         echo = np.arange(GAP + 10.0, GAP + 10.0 + LOOP, 2.0)  # the memo as it was before its cue
         each = 0.95 * thr * (1.0 - np.exp(-2.0 / s.fade))
-        again = self.new([*[self.memos[unit].unit] * len(echo), unit],
-                         [*[each] * len(echo), 1.15 * thr], [*echo, 10.0], ([], [], []),
-                         s.fade)  # fmt: skip
-        self.agains[unit] = Spark(again, self.g.t, none, none, none, "again")
-        sure = self.new([*np.repeat([doors[p] for p in cue], k).tolist(),
-                         *np.repeat(nods, k).tolist(), again],
-                        [*[-s.cut / n] * (n * k), *[s.stop] * (len(nods) * k), s.start],
-                        [*np.tile(after, n + len(nods)).tolist(), 3.0], ([], [], []),
-                        s.fade)  # fmt: skip
-        self.link(sure, sure, s.loop, float(LOOP))
-        self.sures[unit] = Spark(sure, self.g.t, none, none, none, "sure")
+        sure = self.memos[unit].unit
+        for _ in range(s.runs - 1):  # each tells whether the one before was going already
+            again = self.new([*[sure] * len(echo), unit],
+                             [*[each] * len(echo), 1.15 * thr], [*echo, 10.0], ([], [], []),
+                             s.fade)  # fmt: skip
+            self.agains[again] = Spark(again, self.g.t, none, none, none, "again")
+            sure = self.new([*np.repeat([doors[p] for p in cue], k).tolist(),
+                             *np.repeat(nods, k).tolist(), again],
+                            [*[-s.cut / n] * (n * k), *[s.stop] * (len(nods) * k), s.start],
+                            [*np.tile(after, n + len(nods)).tolist(), 3.0],
+                            ([again] * k, [-3.0] * k, after) if s.once else ([], [], []),
+                            s.fade)  # fmt: skip
+            self.link(sure, sure, s.loop, float(LOOP))
+            self.agains[sure] = Spark(sure, self.g.t, none, none, none, "sure")
+        self.sures[unit] = self.agains[sure]
         for i, ear in enumerate(self.hints):
             if ear in self.free:
                 self.tell_open(unit, ear, s.fresh, i)
@@ -144,7 +151,8 @@ class Found(Clued):
         w, thr, memo = self.says[unit][ear], self.birth.threshold, self.memos[unit].unit
         self.link(memo, self.hints[ear].unit, w * thr, 1.0)
         no = self.shape.against * min(1.0, max(0.0, -w / 0.75))
-        self.link(memo, self.doubts[ear].unit, no * thr, 1.0)
+        source = self.sures[unit].unit if self.shape.calm else memo
+        self.link(source, self.doubts[ear].unit, no * thr, 1.0)
 
     def weigh(self, cue: tuple[int, ...], rest: tuple[int, ...], went: list[int]) -> None:
         super().weigh(cue, rest, went)
@@ -160,9 +168,8 @@ class Found(Clued):
                 self.take(ear, i, self.hints[ear].fired[0])
 
     def take(self, ear: int, i: int, t: float) -> None:
-        on = [
-            u for u, m in self.memos.items() if any(t - LOOP - 2 <= x <= t for x in m.fired[-90:])
-        ]
+        source = self.sures if self.shape.calm else self.memos
+        on = [u for u, m in source.items() if any(t - LOOP - 2 <= x <= t for x in m.fired[-400:])]
         self.free.remove(ear)
         self.taken.append((t, ear, on))
         for r, e in self.ear_of.items():
@@ -195,8 +202,10 @@ class Plan:
 PLANS = {"unsaid": Plan(320, 80, tuple(ARMS))}
 
 
-def live(seed: int, name: str, plan: Plan) -> dict[str, Any]:
-    shape, (pairs, scenes) = ARMS[name].shape, stimuli(seed, 4, True)
+def live(seed: int, name: str, plan: Plan, arm: Any = None, slip: float = 0.0) -> dict[str, Any]:
+    """slip: how often a cue is followed by its other rest, the one it has in other scenes."""
+    shape, (pairs, scenes) = (arm or ARMS[name]).shape, stimuli(seed, 4, True)
+    odd = np.random.default_rng([seed, 112]).random((plan.visits, 6)) < slip
     rng = np.random.default_rng([seed, 102])
     n = plan.visits
     where = rng.integers(0, 4, n).tolist()
@@ -237,9 +246,11 @@ def live(seed: int, name: str, plan: Plan) -> dict[str, Any]:
             if k in (0, 3, 5) and v >= n - plan.read:
                 reads.append({"v": v, "k": k, "hits": now(life, cues, seed + 10**6)})
             cue, rest = pairs[i + 3 * s]
+            if odd[v, k]:
+                rest = next(r for c, r in pairs if c == cue and r != rest)
             life.touch(cue, f"{'XYZW'[s]}{i}:cue")
             life.run(GAP - 2)
-            life.touch(rest, f"{'XYZW'[s]}{i}")
+            life.touch(rest, f"{'XYZW'[s]}{i}{'?' * int(odd[v, k])}")
             life.run(int(wait[v, k + 1]))
     row = {
         "pairs": pairs,
@@ -252,6 +263,8 @@ def live(seed: int, name: str, plan: Plan) -> dict[str, Any]:
         "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
         "hz": seconds(life.rate),
     }
+    if slip:
+        row["odd"] = odd.astype(int).tolist()
     if isinstance(life, Found):
         row["taken"] = [[round(t), list(life.ears).index(e), [life.witness[u][1:] for u in on]]
                         for t, e, on in life.taken]  # fmt: skip

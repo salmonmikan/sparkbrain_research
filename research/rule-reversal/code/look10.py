@@ -25,8 +25,8 @@ def fails(row: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     in exp5.reading, a tie counts as failing)? How much more than after the other cues does the
     right one come? Per reading and scene: was the scene heard in at least 9 of 10 tries?"""
     pairs = [(tuple(c), tuple(r)) for c, r in row["pairs"]]
-    n = len(pairs) // 3
-    has = [[pairs[3 * s + i][1] for s in range(n)] for i in range(3)]
+    n = len(row["tests"][0]["hits"])  # scenes; exp13.py has a row of rests more than that
+    has = [[pairs[k + i][1] for k in range(0, len(pairs), 3)] for i in range(3)]
     fail, gains = (np.zeros((len(row["tests"]), n, 3)) for _ in range(2))
     for t, test in enumerate(row["tests"]):
         for s, h in enumerate(test["hits"]):
