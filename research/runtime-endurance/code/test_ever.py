@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import again
 import ever
 import judge5
 import numpy as np
 import pytest
+import wobble
 from day import World
 
 
@@ -42,3 +44,10 @@ def test_who_still_lives() -> None:
     ears = [[sorted(c), sorted(n), 0] for h in (9, 10, 11) for c, n in rs[h][:2]]
     got = judge5.alive({"now": 11, "ears": ears[4:]}, rs)
     assert got["alive_now"] == pytest.approx(2 / 3)
+
+
+def test_a_day_has_its_own_file() -> None:
+    # those of experiment 4 keep the name they have
+    assert wobble.named("refill", "swap", "more", 1.0, 41) == "refill_more100_41.json.gz"
+    names = {wobble.named("refill", day, "more", 1.0, 41) for day in again.DAYS}
+    assert len(names) == len(again.DAYS)

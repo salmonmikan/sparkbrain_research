@@ -5,8 +5,8 @@ question = "今日の runtime を初期化せずに 24 時間動かすと、何�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble"]
-prs = [382, 390, 394]
+branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever"]
+prs = [382, 390, 394, 399]
 updated = 2027-01-01
 +++
 
@@ -29,11 +29,12 @@ updated = 2027-01-01
 13. ただし前の続きは消えない。先に言うほうが替わるだけ（C029）。
 14. **合図に毎回よけいな場所が 1 つ混ざっても、覚え直しが 24 時間続く**（実験4、C030〜C037）。Spark が合図に共通する所だけを聞くようにし、外れたものを遅らせる。10 の線をすべて満たした。今の runtime のままでは、変わらない組さえほとんど残らない（C034）。
 15. 3 か所のうち 1 つが毎回別の場所になる合図では、まだ足りない（C038）。
-16. これらの規則は実験のコードだけにある。runtime に入れるかは、ゆうきさんの判断。
+16. **二度と来ない続きは 3〜4 時間で忘れられ、控えはたまらない**（実験5、C039〜C046）。続きが毎時まったく新しいものに変わっても、そのつど覚え直す。10 の線をすべて満たした。忘れるのは runtime がもともと持つ性質で、大事な続きも来なければ同じ速さで消える。
+17. これらの規則は実験のコードだけにある。runtime に入れるかは、ゆうきさんの判断。
 
-いま動かしているもの: 実験5。毎時まったく新しい続きに変わり、前の続きが二度と来ないとき、忘れられるか、控えがたまらないか（線は `notes/exp5_plan_20261231.md`）。
+いま動かしているもの: 実験6の準備。1 つの 24 時間で、学習・記憶・忘却・適応を同時に求める（合格の線は `research/day-long-plan/notes/measures_20261231.md`）。
 
-これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`。
+これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
