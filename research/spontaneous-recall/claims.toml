@@ -732,3 +732,80 @@ value = 0.2462
 tolerance = 0.1
 command = "python research/spontaneous-recall/code/weak_half.py --out {out} --root research/spontaneous-recall/results/exp9/main"
 result = "research/spontaneous-recall/results/exp9/weak_half/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2026-12-31
+statement = "途中の足りないつながりを、前の場所から手で足すと、2 つの順が両方とも混ざらずにひとりでに出てくる場が約 56 ポイント増える（12% → 68%、99% 区間 [44, 67]。細胞が受け取る合計は同じ）"
+metric = "clean_over_learned"
+value = 0.5563
+tolerance = 0.15
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ細胞に同じ数だけ 6 か所の外から足しても増えない（前の場所から足した場との差 56 ポイント、99% 区間 [45, 68]）"
+metric = "clean_over_elsewhere"
+value = 0.5625
+tolerance = 0.15
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-31
+statement = "逆向きに足しても、前の場所から足した場には約 50 ポイント届かない（99% 区間 [38, 62]）"
+metric = "clean_over_backward"
+value = 0.4969
+tolerance = 0.15
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-31
+statement = "手で足した場では、約 68% で 2 つの順が両方とも混ざらずに出てくる（99% 区間 [57, 78]。線は 50%）"
+metric = "clean_filled"
+value = 0.6781
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-31
+statement = "何も教えていない場に同じ足し方をすると約 93% で、教えた場はそれより約 26 ポイント少ない（99% 区間 [17, 35]）。足した場で出てくるのは、覚えたおかげとは言えない"
+metric = "clean_over_bare"
+value = -0.2562
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-31
+statement = "手で足すと、混ざった順が出てくる割合も約 9 ポイント増える（99% 区間 [3, 14]）"
+metric = "mixed_over_learned"
+value = 0.0875
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/topped.py --out {out} --across research/spontaneous-recall/results/exp10/main"
+result = "research/spontaneous-recall/results/exp10/main/across/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-31
+statement = "手で足した場では、混ざった順の回数は教えた順の約 0.2 倍（教えただけの場では約 0.36 倍。事後の確認）"
+metric = "mixed_per_own_filled"
+value = 0.1957
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/unmixed_where.py --out {out} --root research/spontaneous-recall/results/exp10/main --of topped"
+result = "research/spontaneous-recall/results/exp10/where/result.json"

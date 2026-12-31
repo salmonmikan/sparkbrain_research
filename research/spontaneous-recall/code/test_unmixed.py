@@ -5,6 +5,7 @@ python -m pytest research/spontaneous-recall/code/test_unmixed.py
 
 import numpy as np
 import pytest
+import topped
 import unmixed
 import unmixed_where
 from late import two
@@ -81,3 +82,12 @@ def test_where_tells_coming_up_from_mixing():
     assert (found["both_none"], found["both_two"]) == (0.25, 0.5)
     assert found["clean_among_both_none"] == found["clean_among_both_two"] == 0.5
     assert found["wirings_clean"] == [4, 0, 0] and found["clean_at_1.0_over_none"][0] == 0.25
+
+
+def test_where_keeps_a_kind_apart_from_the_difference_to_it():
+    """In topped.py the pairs bear the names of kinds."""
+    kinds = {m: ([10.0, 0.0], [0.0, 0.0]) for m in topped.MODES} | {"filled": ([10, 10], [0, 0])}
+    one = {m: tuple(np.array([x], float) for x in k) for m, k in kinds.items()}
+    found = unmixed_where.look([one] * 4, topped)
+    assert (found["one_unmixed_bare"], found["one_unmixed_filled"]) == (0.5, 1.0)
+    assert found["one_unmixed_over_bare"][0] == 0.5

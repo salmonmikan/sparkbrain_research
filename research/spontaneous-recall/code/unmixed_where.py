@@ -2,9 +2,10 @@
 
     python research/spontaneous-recall/code/unmixed_where.py --out DIR --root .../exp8/main
     python research/spontaneous-recall/code/unmixed_where.py --out DIR --root .../exp9/main \\
-        --of longer
+        --of longer   (or --root .../exp10/main --of topped)
 
-Reads the raw.npz of unmixed.py or longer.py; no field runs again. Over all fields of each kind:
+Reads the raw.npz of unmixed.py, longer.py or topped.py; no field runs again. Over all fields of
+each kind:
 
   both, clean        fields in which both orders come up; in which they do so unmixed
   clean_among_both   the second as a share of the first
@@ -12,9 +13,10 @@ Reads the raw.npz of unmixed.py or longer.py; no field runs again. Over all fiel
   mixed_per_own      mixed runs for one run in a taught order
   one_unmixed        orders that come up unmixed, whatever the other order does
 
-*_over_none (unmixed), *_rule and *_length (longer): the difference between two kinds per wiring,
-mean and t interval. clean_at_*: with another limit on mixed runs per own run; clean_from_*: with
-another line for coming up. wirings_*: in how many wirings a share is higher, lower and the same.
+*_over_none (unmixed), *_rule and *_length (longer), *_over_learned and so on (topped): the
+difference between two kinds per wiring, mean and t interval. clean_at_*: with another limit on
+mixed runs per own run; clean_from_*: with another line for coming up. wirings_*: in how many
+wirings a share is higher, lower and the same.
 """
 
 from __future__ import annotations
@@ -27,13 +29,14 @@ from typing import Any
 import late
 import longer
 import numpy as np
+import topped
 import unmixed
 from late import UP, amount, order, two, two_recall
 
 LIMITS, LINES = (0.25, 0.75, 1.0), (3, 12)
 
 
-OF = {"unmixed": unmixed, "longer": longer}
+OF = {"unmixed": unmixed, "longer": longer, "topped": topped}
 
 
 def fields(raw: dict[str, Any], of: Any = unmixed) -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -75,7 +78,8 @@ def look(wirings: list[dict[str, Any]], of: Any = unmixed) -> dict[str, Any]:
         def gap(share: Any, a: str = a, b: str = b) -> np.ndarray:
             return np.array([share(*w[a]) - share(*w[b]) for w in wirings])
 
-        tail = f"_{name}" if name else "_over_none"
+        # a pair named after a kind would overwrite that kind's own numbers
+        tail = (f"_over_{name}" if name in of.MODES else f"_{name}") if name else "_over_none"
         out |= {f"{k}{tail}": amount.interval(gap(f), of.LEVEL) for k, f in shares.items()}
         for k, f in counted.items():
             d = gap(f)
