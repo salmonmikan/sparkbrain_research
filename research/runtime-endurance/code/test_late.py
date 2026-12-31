@@ -117,3 +117,46 @@ def test_wired_anew_it_is_still_held_back() -> None:
             first += [a - t for a, u in twin.run(40, every=True) if u in mine and a - t > 15]
         when.append(np.quantile(first, 0.1))
     assert 6.5 < when[1] - when[0] < 7.5
+
+
+def test_an_ear_settles_on_what_its_cue_has_in_common() -> None:
+    """No two cues are the same, each has two of the three places it is meant to have."""
+    life, rng = LateLife(FORMS["refill-ear"], 5, 7), np.random.default_rng(5)
+    for _ in range(60):
+        lost = int(rng.integers(3))
+        cue = tuple(p for p in (0, 1, 2) if p != lost) + (int(rng.integers(3, 8)),)
+        lived(life, ((cue, ONE[1]), 1))
+    old = life.sparks[0]
+    assert {life.receptors.index(u) for u in old.source} <= {0, 1, 2}
+    assert old.enough <= 2
+
+
+def test_without_a_rival_nothing_is_wrong() -> None:
+    held = []
+    for form in ("refill-ear-stay", "refill-ear-rival"):
+        life = LateLife(FORMS[form], 5, 7)
+        lived(life, (ONE, 12))
+        n = life.sparks[0].number
+        lived(life, (((0, 1, 5), (11, 12, 13)), 1), (((0, 1, 6), (12, 13, 14)), 1))
+        held.append(life.held[n])
+    assert held[0] >= 0.5 > held[1]
+
+
+def foretells(life: LateLife, places: tuple[int, ...]) -> int:
+    (s,) = [s for s in life.sparks if s.cue.now == sorted(life.receptors[p] for p in places)]
+    return s.number
+
+
+def test_a_touch_that_holds_two_cues_is_the_one_foretold_best() -> None:
+    """What follows ONE and ``other`` shares two places. TWO took ONE's place. Then other's cue
+    comes with places more, so that ONE's is in it as well."""
+    other = ((0, 5, 6), (8, 9, 14))
+    held = {}
+    for form in ("refill-ear-same", "refill-ear-best"):
+        life = LateLife(FORMS[form], 5, 7)
+        lived(life, (ONE, 12), (other, 12), (TWO, 12))
+        one, two = foretells(life, ONE[1]), foretells(life, TWO[1])
+        assert life.held[one] >= 0.5 > life.held.get(two, 0.0)
+        lived(life, (((0, 1, 2, 5, 6), other[1]), 4))
+        held[form] = [life.held[one] >= 0.5, life.held.get(two, 0.0) >= 0.5]
+    assert held == {"refill-ear-same": [False, True], "refill-ear-best": [True, False]}

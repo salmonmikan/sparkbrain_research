@@ -1,0 +1,182 @@
+{
+ "topology": 1450,
+ "assemblies": 31,
+ "usable": true,
+ "at": {
+  "A": 7,
+  "M": 14,
+  "B": 27,
+  "C": 34,
+  "N": 41,
+  "D": 21
+ },
+ "place_assembly": {
+  "A": 8,
+  "M": 20,
+  "B": 12,
+  "C": 25,
+  "N": 17,
+  "D": 1
+ },
+ "clear": 0.475,
+ "set_own_move_X": 0.668,
+ "set_other_move_X": 0.4357,
+ "set_own_move_Y": 0.6081,
+ "set_other_move_Y": 0.5938,
+ "set_own_reborn_X": 0.7528,
+ "set_other_reborn_X": 0.4333,
+ "set_own_reborn_Y": 0.8037,
+ "set_other_reborn_Y": 0.5337,
+ "rest_move": [
+  0.1583,
+  0.1229,
+  0.2104
+ ],
+ "own_start_move": [
+  0.4875,
+  0.4562,
+  0.5188
+ ],
+ "other_start_move": [
+  0.5,
+  0.4104,
+  0.5812
+ ],
+ "lead_start_move": [
+  -0.0125,
+  -0.0875,
+  0.0625
+ ],
+ "own_both_move": [
+  0.5792,
+  0.4542,
+  0.6958
+ ],
+ "other_both_move": [
+  0.5208,
+  0.3396,
+  0.6875
+ ],
+ "lead_both_move": [
+  0.0583,
+  -0.0833,
+  0.2292
+ ],
+ "way0_move": [
+  0.1708,
+  0.0583,
+  0.3002
+ ],
+ "gain_move": [
+  0.4208,
+  0.2917,
+  0.5501
+ ],
+ "own_off_move": [
+  0.525,
+  0.3895,
+  0.6563
+ ],
+ "other_off_move": [
+  0.4271,
+  0.277,
+  0.573
+ ],
+ "lead_off_move": [
+  0.0979,
+  -0.05,
+  0.2812
+ ],
+ "way1_move": [
+  -0.0542,
+  -0.2585,
+  0.1625
+ ],
+ "sets_move": [
+  5.1667,
+  4.3333,
+  6.0833
+ ],
+ "complete_move": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "rest_reborn": [
+  0.1208,
+  0.0938,
+  0.15
+ ],
+ "own_start_reborn": [
+  0.4917,
+  0.4312,
+  0.5667
+ ],
+ "other_start_reborn": [
+  0.4458,
+  0.3625,
+  0.5271
+ ],
+ "lead_start_reborn": [
+  0.0458,
+  -0.0689,
+  0.1542
+ ],
+ "own_both_reborn": [
+  0.6021,
+  0.5312,
+  0.6792
+ ],
+ "other_both_reborn": [
+  0.4646,
+  0.3083,
+  0.6104
+ ],
+ "lead_both_reborn": [
+  0.1375,
+  0.0125,
+  0.2917
+ ],
+ "way0_reborn": [
+  0.175,
+  0.0499,
+  0.3083
+ ],
+ "gain_reborn": [
+  0.4812,
+  0.3937,
+  0.5479
+ ],
+ "own_off_reborn": [
+  0.5958,
+  0.5104,
+  0.675
+ ],
+ "other_off_reborn": [
+  0.4479,
+  0.3042,
+  0.5855
+ ],
+ "lead_off_reborn": [
+  0.1479,
+  0.0292,
+  0.2812
+ ],
+ "way1_reborn": [
+  0.1,
+  -0.0958,
+  0.3167
+ ],
+ "sets_reborn": [
+  3.6667,
+  3.1667,
+  4.1667
+ ],
+ "complete_reborn": [
+  0.5,
+  0.5,
+  0.5
+ ],
+ "passes_move": false,
+ "passes_reborn": true
+}

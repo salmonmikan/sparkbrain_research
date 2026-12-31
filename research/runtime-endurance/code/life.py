@@ -250,8 +250,7 @@ class Life:
             self.touched = [x for x in self.touched if x[0] > now - 100]
             before = sorted({u for t, u in self.touched if 8 <= now - t <= 40})
             self.touched += [(now, u) for u in units]
-            key = (before, sorted(units))
-            its = next((s for s in self.sparks if (s.cue.before, s.cue.now) == key), None)
+            its = self._whose(before, sorted(units))
             said, kept = self._surprise(now, units, its)
         self.run(2)
         if not self.arm.birth:
@@ -268,6 +267,10 @@ class Life:
                 self._learn_cue(its, now, early)
         elif said > self.birth.line and now - self.last_birth >= self.birth.wait_ms:
             self._bear(now, units, early, before, kept, label)
+
+    def _whose(self, before: list[int], now: list[int]) -> Spark | None:
+        """The Spark whose stimulus this is."""
+        return next((s for s in self.sparks if (s.cue.before, s.cue.now) == (before, now)), None)
 
     def _surprise(self, now: int, units: list[int], its: Spark | None) -> tuple[float, bool]:
         r, said, those = self.birth, set(), []
