@@ -126,6 +126,7 @@ void sim_wither(Sim *s, double ms) {
         }
 }
 void sim_counts(const Sim *s, double *to) { memcpy(to, s->count, 8 * (size_t)s->n0 * s->n0); }
+void sim_no_growth(Sim *s) { memset(s->can, 0, (size_t)s->n0 * s->n0); }
 void sim_grown(const Sim *s, double *use, double *own, double *w0, double *delay) {
     memcpy(use, s->use, 8 * s->cap_m); memcpy(own, s->own, 8 * s->cap_m);
     memcpy(w0, s->w0, 8 * s->cap_m); memcpy(delay, s->delay, 8 * s->cap_m);
@@ -221,6 +222,10 @@ class Shared(births.Growing):
     def counted(self, much: float) -> None:
         """The field's own firing without input counts as this much use, for fading only."""
         self.lib.sim_counted(self.ptr, ct.c_double(much))
+
+    def no_growth(self) -> None:
+        """From here on no link appears between the field's own units."""
+        self.lib.sim_no_growth(self.ptr)
 
     def reopen(self, home: bool, use_tau_ms: float, back: bool) -> None:
         """Links that were there from the start fade toward the weight they were born with, and

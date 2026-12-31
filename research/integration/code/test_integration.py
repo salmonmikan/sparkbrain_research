@@ -268,6 +268,15 @@ def test_a_faded_grown_link_gives_its_place_back():
         assert before > 50 and (after < before / 2 if back else after >= before), (before, after)
 
 
+def test_no_link_appears_where_none_may():
+    grown = {}
+    for grows in (True, False):
+        u, life = used_life(used.Form(gate.ARMS["kept"].arm, grows=grows))
+        u.order(life, "LMR")
+        grown[grows] = len(life.g.learned()[1])
+    assert grown[True] > 50 and grown[False] == 0
+
+
 def gate_wiring(k, **values):
     """A wiring whose lines all hold, but for ``values``, which are for every form."""
     row = {"topology": k, "usable": True, "lives": {}}

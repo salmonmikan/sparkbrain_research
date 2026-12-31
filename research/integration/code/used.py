@@ -45,6 +45,7 @@ class Form:
     use_tau_s: float = 0.0
     back: bool = False
     whom: str = "all"  # what a born unit quiets, see hush.py; "": nothing
+    grows: bool = True  # links appear between the field's own units
 
 
 def born(seed: int, topology: int, form: Form, hours: float) -> Any:
@@ -54,6 +55,8 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     )
     life.g.counted(form.arm.counted)
     life.g.reopen(form.home, form.use_tau_s * 1000, form.back)
+    if not form.grows:
+        life.g.no_growth()
     return life
 
 
