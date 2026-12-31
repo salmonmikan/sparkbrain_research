@@ -5,8 +5,8 @@ question = "同じ合図の続きが変わり、あとで元に戻るとき、�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/rule-reversal-exp1", "claude-duet/rule-reversal-exp2", "claude-duet/rule-reversal-exp3", "claude-duet/rule-reversal-exp4", "claude-duet/rule-reversal-exp5", "claude-duet/rule-reversal-exp6", "claude-duet/rule-reversal-exp7", "claude-duet/rule-reversal-exp8", "claude-duet/rule-reversal-exp9", "claude-duet/rule-reversal-exp10", "claude-duet/rule-reversal-exp11", "claude-duet/rule-reversal-exp12"]
-prs = [255, 263, 269, 276, 285, 295, 304, 321, 330, 343, 356]
+branches = ["claude-duet/rule-reversal-exp1", "claude-duet/rule-reversal-exp2", "claude-duet/rule-reversal-exp3", "claude-duet/rule-reversal-exp4", "claude-duet/rule-reversal-exp5", "claude-duet/rule-reversal-exp6", "claude-duet/rule-reversal-exp7", "claude-duet/rule-reversal-exp8", "claude-duet/rule-reversal-exp9", "claude-duet/rule-reversal-exp10", "claude-duet/rule-reversal-exp11", "claude-duet/rule-reversal-exp12", "claude-duet/rule-reversal-exp13"]
+prs = [255, 263, 269, 276, 285, 295, 304, 321, 330, 343, 356, 363]
 updated = 2026-12-31
 +++
 
@@ -41,7 +41,8 @@ updated = 2026-12-31
 25. **いつも失敗する続きは、場が競争相手の続きの場所を鳴らしやすい組だった**。Spark を全部止めた場の癖だけで、かなり言い当てられる（AUC 0.79）。**当たった Spark が、合図のあとに鳴る「続きではない場所」を静かにするよう学ぶと直る**（C087〜C090）。固まった失敗は 8.2% → 4.0%、いま正しい続きが先に出るのは 86% → 93%。例外が 2 割あっても同じ向き（C094、C095）、離れているあいだの変化にも気づける（C091）。
 26. ただし、**静かにする場所をくじ引きで入れ替えても同じだけ直る**（C092）。鳴った場所を選んだことが効いたとは言えない。続きを告げる声を大きくするだけでは、はっきりとは減らない（C093）。
 27. **規則が 6 回行き来しても、静かにする形は崩れない**（C096〜C099）。変わって 16 回後に今の規則が先に出るのは 94%（静かにしない形は 87%）で、最初の変化でも最後の変化でも同じ。静かな場所は約 5 か所から約 7 か所へ増え続けた（C100）が、はじめから 10 か所すべてを静かにしても成績は同じ（C101、C102）なので、手放す仕組みは要らない。
-28. **このテーマで残すのは、場面を疑わず、当たったら合図と続きのほかを全部静かにする形。** 鳴った場所だけを選ぶ得は、実験11でも12でも見えなかった。一度も出たことのない続きを覚えられるかは、まだ試していない（実験13）。
+28. **このテーマで残すのは、場面を疑わず、当たったら合図と続きのほかを全部静かにする形。** 鳴った場所だけを選ぶ得は、実験11でも12でも見えなかった。一度も出たことのない続きに変わっても、損は出なかった（29）。
+29. **一度も出たことのない続きも、静かにする形で覚えられる**（C103〜C106）。変わって 16 回後に新しい続きが先に出るのは 80%、32 回後は 87%（偶然は 33%）で、静かにしない形（78%、72%）に負けない。元に戻せば、16 回後に元の続きが 93% で先に出る（C107）。変わらない場面も傷まない（C108）。ただし、場面を聞き違えた回には弱いように見える（あとから数えた。10 本だけ）。
 
 「生まれた Spark で両方残る」ことも「遅らせたほうがあとから出る」も、かなりの部分は作りから期待されること。確かめたのは、動き続ける場でもそれが崩れないこと。どの場面かと、場面ごとの控えは、発火やつながりではなく規則の側の表が持つ。
 
@@ -62,7 +63,8 @@ updated = 2026-12-31
 
 ## 次の候補
 
-- 一度も出たことのない続きに変わったとき、静かにする形でも覚えられるか（実験13、計画を固定して計算中）。
+続きの実験は実験13で区切った。残る候補は次のとおり。
+
 - もっと場所の多い場でも、静かにする形が同じように効くか。
 - 場面を規則の側の表ではなく、場に持たせることは、別のテーマ（文脈を場の中に持つ）で扱う。
 - 「先に出たほう」を使って何かを選ぶ側を作る。
@@ -70,6 +72,6 @@ updated = 2026-12-31
 ## ファイル
 
 - 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261231.md)、[実験10](notes/exp10_plan_20261231.md)、[実験11](notes/exp11_plan_20261231.md)、[実験12](notes/exp12_plan_20261231.md)、[実験13](notes/exp13_plan_20261231.md)
-- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261231.md)、[実験10](notes/exp10_20261231.md)、[実験11](notes/exp11_20261231.md)、[実験12](notes/exp12_20261231.md)
-- コード: `code/`（`turn.py` 書き換え方のちがい、`links.c` 場への足し、`run.py` 実験1と共通の回し方、`exp2.py` 実験2、`scene.py` 場面、`exp3.py` 実験3、`doubt.py` 場面を疑う、`exp4.py` 実験4、`exp5.py` 実験5、`weigh.py` 当たり外れを足して場面を選ぶ、`exp6.py` 実験6、`voice.py` はっきり聞こえた場面は疑わない、`exp7.py` 実験7、`exp8.py` 実験8、`exp9.py` 実験9、`exp10.py` 実験10、`hush.py` 続きではない場所を静かにする、`exp11.py` 実験11、`exp12.py` 実験12、`judge.py`・`judge2.py`・`judge3.py`・`judge4.py`・`judge5.py`・`judge6.py`・`judge7.py`・`judge8.py`・`judge9.py`・`judge10.py`・`judge11.py`・`judge12.py` 判定、`look.py`・`look2.py`・`look3.py`・`look4.py`・`look5.py`・`look6.py`・`look7.py`・`look8.py`・`look9.py`・`look10.py`・`look11.py`・`look12.py` あとから数えた値、`exp1.sh`〜`exp12.sh` 全部を回す）。場と生まれる規則は `research/surprise-birth/code` のものを使う。
+- 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261231.md)、[実験10](notes/exp10_20261231.md)、[実験11](notes/exp11_20261231.md)、[実験12](notes/exp12_20261231.md)、[実験13](notes/exp13_20261231.md)
+- コード: `code/`（`turn.py` 書き換え方のちがい、`links.c` 場への足し、`run.py` 実験1と共通の回し方、`exp2.py` 実験2、`scene.py` 場面、`exp3.py` 実験3、`doubt.py` 場面を疑う、`exp4.py` 実験4、`exp5.py` 実験5、`weigh.py` 当たり外れを足して場面を選ぶ、`exp6.py` 実験6、`voice.py` はっきり聞こえた場面は疑わない、`exp7.py` 実験7、`exp8.py` 実験8、`exp9.py` 実験9、`exp10.py` 実験10、`hush.py` 続きではない場所を静かにする、`exp11.py` 実験11、`exp12.py` 実験12、`exp13.py` 実験13、`judge.py`・`judge2.py`・`judge3.py`・`judge4.py`・`judge5.py`・`judge6.py`・`judge7.py`・`judge8.py`・`judge9.py`・`judge10.py`・`judge11.py`・`judge12.py`・`judge13.py` 判定、`look.py`・`look2.py`・`look3.py`・`look4.py`・`look5.py`・`look6.py`・`look7.py`・`look8.py`・`look9.py`・`look10.py`・`look11.py`・`look12.py`・`look13.py` あとから数えた値、`exp1.sh`〜`exp13.sh` 全部を回す）。場と生まれる規則は `research/surprise-birth/code` のものを使う。
 - 結果: `results/`

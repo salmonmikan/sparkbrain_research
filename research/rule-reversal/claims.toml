@@ -1127,3 +1127,69 @@ value = 0.8628
 tolerance = 0.1
 command = "python research/rule-reversal/code/exp12.py --out {out} --part flips --seeds 7600 7632"
 result = "research/rule-reversal/results/exp12_flips_a/result.json"
+
+[[claim]]
+id = "C103"
+by = "claude-duet"
+date = 2026-12-31
+statement = "ある場面の続きが一度も出たことのないものに変わっても、当たった Spark が合図と続きのほかを全部静かにする形では、変わって 16 回後に新しい続きが先に出るのは約 78%（もう 1 組は 83%。偶然は 33%）。静かにしない形との差は +0.029、区間 −0.050〜+0.104（2 組合わせて）"
+metric = "new_16__all"
+value = 0.7812
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
+
+[[claim]]
+id = "C104"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その形では、変わって 32 回後には約 81%（もう 1 組は 92%）で新しい続きが先に出る。静かにしない形との差は +0.146、区間 +0.062〜+0.229"
+metric = "new_32__all"
+value = 0.8125
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
+
+[[claim]]
+id = "C105"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その形では、変わって 4 回後にも約 78%（もう 1 組は 77%）で新しい続きが先に出る。静かにしない形との差は +0.135、区間 +0.050〜+0.219"
+metric = "new_4__all"
+value = 0.776
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
+
+[[claim]]
+id = "C106"
+by = "claude-duet"
+date = 2026-12-31
+statement = "鳴った場所だけを静かにする形でも、変わって 16 回後に新しい続きが先に出るのは約 79%（もう 1 組は 84%）。静かにしない形との差は +0.039、区間 −0.039〜+0.115"
+metric = "new_16__hush"
+value = 0.7917
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
+
+[[claim]]
+id = "C107"
+by = "claude-duet"
+date = 2026-12-31
+statement = "全部静かにする形では、新しい続きを覚えたあとで元に戻すと、16 回後に元の続きが先に出るのは約 93%（もう 1 組は 93%）。静かにしない形との差は +0.162、区間 +0.104〜+0.221"
+metric = "back_16__all"
+value = 0.9271
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
+
+[[claim]]
+id = "C108"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その世界の最後に、変わらない 3 場面で正しいほうが先に出るのは、全部静かにする形で約 93%（もう 1 組は 88%）。静かにしない形との差は +0.131、区間 +0.083〜+0.177"
+metric = "others_end__all"
+value = 0.934
+tolerance = 0.1
+command = "python research/rule-reversal/code/exp13.py --out {out} --part fresh --seeds 7800 7832"
+result = "research/rule-reversal/results/exp13_fresh_a/result.json"
