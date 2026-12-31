@@ -1,0 +1,68 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "da2b8c23",
+ "metrics": {
+  "wirings": 40,
+  "tried": 81,
+  "late_direct": 0.2231,
+  "young_direct": 0.253,
+  "learns_direct": 0.0966,
+  "just_after_direct": 0.255,
+  "at_end_direct": 0.0508,
+  "remembers_direct": -0.0767,
+  "both_met_in_direct": 10,
+  "full_direct": 0.0301,
+  "late_own": 0.1085,
+  "young_own": 0.1739,
+  "learns_own": 0.0215,
+  "just_after_own": 0.2004,
+  "at_end_own": 0.2078,
+  "remembers_own": 0.1076,
+  "both_met_in_own": 11,
+  "full_own": 0.0128,
+  "untaught_direct": 0.0183,
+  "untaught_own": 0.0252,
+  "keeps_more": 0.1843
+ },
+ "created": "2027-01-01T00:37:36+09:00",
+ "command": "python research/link-seats/code/touch.py --out research/link-seats/results/exp4/main --topologies 14601 14721 --seed 5600 --needed 40 --rounds 27",
+ "seeds": [
+  5600
+ ],
+ "config": {
+  "arms": {
+   "direct": [
+    true,
+    "10000.0",
+    "inf"
+   ],
+   "own": [
+    true,
+    "10000.0",
+    "inf"
+   ]
+  },
+  "rounds": 27,
+  "late": 8,
+  "cycles": 20,
+  "level": 0.9916666666666667,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0,
+  "touch": {
+   "direct": [
+    "inf",
+    "False"
+   ],
+   "own": [
+    "30000.0",
+    "True"
+   ]
+  }
+ },
+ "raw": [
+  "research/link-seats/results/exp4/main/raw.npz"
+ ]
+}
