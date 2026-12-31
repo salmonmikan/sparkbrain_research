@@ -200,8 +200,10 @@ def test_fetch_reads_pulls_issues_and_files_of_open_pulls(monkeypatch):
             return []
         if "/commits?path=CHANGELOG.md" in url:
             return [_commit("base000000", "feat: 前の版", "2026-08-28T14:08:22Z")]
-        if "/commits?since=" in url:
-            return []
+        if "/compare/base000000...main" in url:
+            return {"total_commits": 0, "commits": []}
+        if url.endswith("/repos/owner/name"):
+            return {"default_branch": "main"}
         raise AssertionError(url)
 
     monkeypatch.setattr(overview, "_get", fake)
@@ -284,31 +286,66 @@ def test_tags_and_releases_that_were_not_read_are_not_shown_as_none():
 
 def test_history_sorts_commits_by_the_first_area_they_touch(monkeypatch):
     base = _commit("base000000", "feat: 前の版", "2026-08-28T14:08:22Z")
-    everything = [
-        _commit("aaa1111111", "[x] runtime: 切り替えを足す (#12)"),
-        _commit("bbb2222222", "ci: 検査を直す"),
-        _commit("ccc3333333", "[x] theme: 実験 3 (#13)"),
-        base,
+    # 古い日付のコミット（前の版より前に書かれ、後からマージされたブランチのもの）も数える
+    old = _commit("ddd4444444", "runtime: 古いブランチの変更", "2026-08-01T00:00:00Z")
+    merged = [
+        _commit("aaa1111111", "[x] runtime: 切り替えを足す (#12)", "2026-12-03T00:00:00Z"),
+        _commit("bbb2222222", "ci: 検査を直す", "2026-12-02T00:00:00Z"),
+        _commit("ccc3333333", "[x] theme: 実験 3 (#13)", "2026-12-01T00:00:00Z"),
+        old,
     ]
+    unrelated = _commit("eee5555555", "runtime: 前の版に入っている変更", "2026-08-10T00:00:00Z")
     by_path = {
-        "src/sparkbrain/runtime": [everything[0]],
-        "src": [everything[0]],  # runtime を変えたコミットは src にも出るが、runtime に数える
-        ".github": [everything[1]],
+        "src/sparkbrain/runtime": [merged[0], old, unrelated],
+        "src": [merged[0], old],  # runtime を変えたコミットは src にも出るが、runtime に数える
+        ".github": [merged[1]],
     }
 
     def fake(url, token):
-        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+        parts = urllib.parse.urlsplit(url)
+        query = urllib.parse.parse_qs(parts.query)
+        if parts.path.endswith("/repos/owner/name"):
+            return {"default_branch": "main"}
+        if "/compare/" in parts.path:
+            assert parts.path.endswith("/compare/base000000...main")
+            page = int(query["page"][0])
+            return {"total_commits": 4, "commits": merged[2 * page - 2 : 2 * page]}
         if "since" not in query:
             assert query["path"] == ["CHANGELOG.md"] and query["per_page"] == ["1"]
             return [base]
-        assert query["since"] == ["2026-08-28T14:08:22Z"]
-        return by_path.get(query["path"][0], []) if "path" in query else everything
+        assert query["since"] == ["2026-08-01T00:00:00Z"]  # 集まりの中でいちばん古い日付
+        return by_path.get(query["path"][0], [])
 
     monkeypatch.setattr(overview, "_get", fake)
     history = overview.fetch_history("owner/name", None)
     assert history["base"]["sha"] == "base00000" and history["base"]["title"] == "feat: 前の版"
-    areas = {c["sha"]: c["area"] for c in history["commits"]}
-    assert areas == {"aaa111111": "runtime", "bbb222222": "rules", "ccc333333": ""}
+    assert [(c["sha"], c["area"]) for c in history["commits"]] == [
+        ("aaa111111", "runtime"),
+        ("bbb222222", "rules"),
+        ("ccc333333", ""),
+        ("ddd444444", "runtime"),
+    ]
+
+
+def test_history_that_stops_short_is_a_failure_not_a_shorter_list(monkeypatch):
+    base = _commit("base000000", "feat: 前の版", "2026-08-28T14:08:22Z")
+
+    def fake(url, token):
+        if "/compare/" in url:
+            page = int(urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["page"][0])
+            return {
+                "total_commits": 3,
+                "commits": [_commit("aaa1111111", "t")] if page == 1 else [],
+            }
+        return [base] if "CHANGELOG.md" in url else {"default_branch": "main"}
+
+    monkeypatch.setattr(overview, "_get", fake)
+    try:
+        overview.fetch_history("owner/name", None)
+    except ValueError as exc:
+        assert "最後まで読めませんでした" in str(exc)
+    else:
+        raise AssertionError("途中までの一覧を、全部として返した")
 
 
 def test_changelog_draft_lists_runtime_and_only_counts_research():

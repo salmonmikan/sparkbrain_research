@@ -254,22 +254,18 @@ _FETCH_ERRORS = (urllib.error.URLError, OSError, ValueError, KeyError, TypeError
 
 
 def fetch_history(repo: str, token: str | None) -> dict:
-    """CHANGELOG.md が最後に変わったコミットより後の、main のコミットを場所で分けて返す。
+    """CHANGELOG.md が最後に変わったコミットより後に main に入ったコミットを、場所で分けて返す。
 
     手元の履歴は浅いことがあるので（Actions の checkout も浅い）、GitHub に尋ねる。
+    「後に入った」は日付ではなく、つながり（そのコミットからは届かず、main からは届く）で決める。
+    古い日付のコミットを持つブランチが後からマージされても、落とさないため。
     """
-    base_url = f"{API}/repos/{repo}/commits"
-    newest = _get(f"{base_url}?path=CHANGELOG.md&per_page=1", token)
+    base_url = f"{API}/repos/{repo}"
+    newest = _get(f"{base_url}/commits?path=CHANGELOG.md&per_page=1", token)
     if not isinstance(newest, list) or not newest:
         raise ValueError("CHANGELOG.md を変えたコミットが見つかりません")
     base = newest[0]
-    since = str(base["commit"]["committer"]["date"])
-
-    def listing(path: str = "") -> list[dict]:
-        url = f"{base_url}?since={urllib.parse.quote(since)}"
-        if path:
-            url += f"&path={urllib.parse.quote(path)}"
-        return [c for c in _pages(url, token) if c["sha"] != base["sha"]]
+    branch = str(_get(base_url, token)["default_branch"])
 
     def entry(commit: dict) -> dict:
         return {
@@ -279,14 +275,30 @@ def fetch_history(repo: str, token: str | None) -> dict:
             "area": "",
         }
 
-    commits = {str(c["sha"]): entry(c) for c in listing()}
-    for key, _label, paths in AREAS:
-        for path in paths:
-            for commit in listing(path):
-                found = commits.get(str(commit["sha"]))
-                if found is not None and not found["area"]:
-                    found["area"] = key
-    return {"base": entry(base), "commits": list(commits.values())}
+    span = f"{base_url}/compare/{base['sha']}...{urllib.parse.quote(branch, safe='')}"
+    commits: dict[str, dict] = {}
+    for page in range(1, 31):
+        answer = _get(f"{span}?per_page=100&page={page}", token)
+        batch = answer["commits"]
+        commits.update((str(c["sha"]), entry(c)) for c in batch)
+        if len(commits) >= int(answer["total_commits"]) or not batch:
+            break
+    else:
+        raise ValueError("件数が多すぎて、最後まで読めませんでした")
+    if len(commits) != int(answer["total_commits"]):
+        raise ValueError("main の履歴を最後まで読めませんでした")
+    if commits:
+        # 場所ごとの一覧は日付でしか絞れない。いちばん古い日付から読み、上の集まりと突き合わせる
+        since = urllib.parse.quote(min(c["date"] for c in commits.values()))
+        for key, _label, paths in AREAS:
+            for path in paths:
+                url = f"{base_url}/commits?since={since}&path={urllib.parse.quote(path)}"
+                for commit in _pages(url, token):
+                    found = commits.get(str(commit["sha"]))
+                    if found is not None and not found["area"]:
+                        found["area"] = key
+    ordered = sorted(commits.values(), key=lambda c: c["date"], reverse=True)
+    return {"base": entry(base), "commits": ordered}
 
 
 def fetch_github(repo: str, token: str | None, now: dt.datetime) -> GitHubState:
