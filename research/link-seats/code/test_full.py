@@ -1,9 +1,11 @@
 """Orders are drawn as said, and the lead is not moved by a field that lights up everywhere."""
 
 import sys
+from multiprocessing.pool import ThreadPool
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import full
@@ -36,3 +38,12 @@ def test_the_lines():
     assert answer(flat, flat) == "places run out, but they are not the limit"
     assert answer(flat, up) == answer(flat, wide) == answer(flat, flat, full_=0.5) == "open"
     assert answer(flat, flat, closes=flat) == "keeps learning"
+
+
+def test_too_few_wirings_give_no_verdict(monkeypatch):
+    nothing = np.zeros((full.PLACES, 1))
+    monkeypatch.setattr(full, "Pool", ThreadPool)
+    monkeypatch.setattr(full, "hits", lambda job: nothing)
+    monkeypatch.setattr(full, "pick", lambda seen, t: (0, [], None))
+    with pytest.raises(SystemExit, match="only 0 of the 2"):
+        full.collect(range(5), 1, 2, 2)

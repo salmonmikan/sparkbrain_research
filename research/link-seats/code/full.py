@@ -178,7 +178,8 @@ def collect(topologies: range, seed: int, jobs: int, needed: int) -> dict[str, n
     """The first ``needed`` wirings on which six places can be found."""
     found: dict[int, tuple[list[int], list[Any]]] = {}
     with Pool(jobs) as pool:
-        for some in itertools.batched(topologies, 2 * jobs):
+        for k in range(0, len(topologies), 2 * jobs):
+            some = topologies[k : k + 2 * jobs]
             seen = pool.map(hits, [(t, s) for t in some for s in (900, 901, 902)], chunksize=1)
             for i, t in enumerate(some):
                 size, at, own = pick(np.mean(seen[3 * i : 3 * i + 3], 0), t)
@@ -187,6 +188,8 @@ def collect(topologies: range, seed: int, jobs: int, needed: int) -> dict[str, n
             if len(found) >= needed:
                 break
         use = sorted(found)[:needed]
+        if len(use) < needed:
+            raise SystemExit(f"only {len(use)} of the {needed} wirings needed: no verdict")
         todo = [(seed, t, a, e, *found[t]) for t in use for a in ARMS for e in EARLIER]
         got = pool.map(life, todo, chunksize=1)
     shape = (len(use), len(ARMS), len(EARLIER))
