@@ -5,7 +5,7 @@ question = "新しい順を教え続けても、場はつながりを生やし�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/link-seats-exp1"]
+branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2"]
 prs = [374]
 updated = 2026-12-31
 +++
