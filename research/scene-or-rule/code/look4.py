@@ -12,9 +12,9 @@ seat     share of the scenes that have a seat with their three pairs at the end 
 none     share of the visits in which no ring goes at the last touch; other: that of another scene
 
 For the whole life:
-lost     how often a life a Spark lost its protection though the rule it was born for still held in
-         the scene it was born in: [while that scene was there, while another was]; dead: the same
-         where the rule no longer held in any scene
+lost     how often a life a Spark lost its protection though the rest that had come at its birth
+         (the lot counted in) was still the rule of the scene it was born in: [while that scene
+         was there, while another was]; dead: the same where it was no longer the rule of any
 held     of the scene that was away, just before it came back: [lives with a seat of its three
          pairs, lives with such a seat and a Spark for each, lives]
 """
@@ -29,6 +29,7 @@ from typing import Any
 
 import numpy as np
 from outgrow import PLANS, won
+from scene import TAP
 
 HERE = Path(__file__).resolve().parents[1]
 
@@ -39,33 +40,51 @@ def odd(row: dict[str, Any]) -> np.ndarray:
     return lot.random((len(row["where"]), 6)) < PLANS[row["part"]].odd
 
 
-def starts(row: dict[str, Any]) -> np.ndarray:
-    """When each visit began (ms): the waits as ``outgrow.live`` drew them."""
+def came(row: dict[str, Any]) -> np.ndarray:
+    """The rest that followed each cue (visits x touches), out of rule or not."""
+    n, plan = len(row["where"]), PLANS[row["part"]]
+    lot = np.random.default_rng([row["seed"], 215])
+    lot.random((n, 6))
+    shift = np.where(odd(row), lot.integers(1, 3, (n, 6)), 0)
+    rule = [[rules(row, plan, v)[s][i] for cycle in row["order"][v] for i in cycle]
+            for v, s in enumerate(row["where"])]  # fmt: skip
+    return (np.array(rule) + shift) % 3
+
+
+def rules(row: dict[str, Any], plan: Any, v: int) -> list[list[int]]:
+    return row["lives"][min(max(0, (v - plan.first) // plan.then + 1), plan.times)]
+
+
+def times(row: dict[str, Any]) -> tuple[np.ndarray, np.ndarray]:
+    """When each visit began, and when each of its rests came (ms): the waits as
+    ``outgrow.live`` drew them."""
     plan, n = PLANS[row["part"]], len(row["where"])
     rng = np.random.default_rng([row["seed"], 214])
     rng.integers(0, 4, n), rng.integers(4), rng.integers(0, 3, plan.away)
     for _ in range(2 * n):
         rng.permutation(3)
-    long = rng.integers(900, 1500, (n, 7)).sum(1)
-    long = long + (row["end"] - 3000 - long.sum()) / n
-    return 3000 + np.concatenate([[0], np.cumsum(long)])
+    wait = rng.integers(900, 1500, (n, 7))
+    fixed = (row["end"] - 3000 - wait.sum()) / n
+    begun = 3000 + np.concatenate([[0], np.cumsum(wait.sum(1) + fixed)])
+    pair = (fixed - 3 * TAP) / 6  # a cue, the gap and its rest
+    rest = begun[:-1, None] + 3 * TAP + np.cumsum(wait[:, :6], 1) + pair * np.arange(1, 7)
+    return begun, rest
 
 
 def life(rows: list[dict[str, Any]]) -> dict[str, list[float]]:
     lost, dead, held = np.zeros(2), np.zeros(2), np.zeros(3, int)
     for row in rows:
-        plan, begun = PLANS[row["part"]], starts(row)
+        plan, (begun, at), went = PLANS[row["part"]], times(row), came(row)
         born = {x[0]: x[1] for x in row["births"]}
-
-        def rules(v: int, plan: Any = plan, row: dict[str, Any] = row) -> list[list[int]]:
-            return row["lives"][min(max(0, (v - plan.first) // plan.then + 1), plan.times)]
 
         for t, b in row["lost"]:
             if ":" in born[b]:
                 continue
             s, i = int(born[b][0]), int(born[b][1])
             v, w = (int(np.searchsorted(begun, x)) - 1 for x in (t, b))
-            rest, now = rules(w)[s][i], rules(v)
+            twice = [k for k, x in enumerate(x for y in row["order"][w] for x in y) if x == i]
+            k = min(twice, key=lambda k: abs(at[w, k] - b))
+            rest, now = int(went[w, k]), rules(row, plan, v)
             if now[s][i] == rest:
                 lost[int(row["where"][v] != s)] += 1
             elif all(x[i] != rest for x in now):
