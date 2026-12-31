@@ -5,7 +5,7 @@ question = "合図がないまま何かが変わったとき、場は「別の�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/scene-or-rule-exp1", "claude-duet/scene-or-rule-exp2", "claude-duet/scene-or-rule-exp3", "claude-duet/scene-or-rule-exp4"]
+branches = ["claude-duet/scene-or-rule-exp1", "claude-duet/scene-or-rule-exp2", "claude-duet/scene-or-rule-exp3", "claude-duet/scene-or-rule-exp4", "claude-duet/scene-or-rule-exp5"]
 prs = [380, 385, 392, 400]
 updated = 2027-01-01
 +++
@@ -20,7 +20,7 @@ updated = 2027-01-01
 4. **続きがたまに外れる世界では、その忘れ方が正しい覚えを余計に消さないとは、言いきれなかった**（実験4、8 本の線のうち 5 本）。平均は忘れる規則があってもなくても同じだが、来ない場面の覚えの区間が広すぎた（`results/exp4_judged.json`）。はっきりしたのは、外れそのものが場面を見失わせること。正しい席に立つ割合は、外れなしで 98%（C028）、1 割で 67%（C027）、2 割で 49%（C029）。覚えのたまる数は減るが、止まらない（C030、C031）。2 つの合図が合わなくなって初めて疑う形にしても、よくならなかった（C033）。
 5. **弱いところ。** 正しい続きがいちばん出るのは、外れがなくても 7 割ほど（C017、C026）。来ない時間は 14 分だけ。数えて待つこと、席をまとめること、外れを数えて忘れさせることは、プログラムの側の規則。はじめが全く同じ 2 つの見分けは、線の上ぎりぎり（C004）。
 
-次は、場面が確かなときだけ「外れた」と数える形を、小さく試す。
+場面が確かなときだけ「外れた」と数える形は、小さな試しで良くならなかった。場面を見失う原因を直した形を、新しい配線で調べている（実験5、計画は `notes/exp5_plan_20270101.md`）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 

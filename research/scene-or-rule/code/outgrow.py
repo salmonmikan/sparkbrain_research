@@ -21,6 +21,7 @@ from typing import Any
 
 import numpy as np
 from change import ROOT
+from clear import Clear, Clearing, beating
 from clue import now
 from exp1 import SETTLE, TRIES, count, grow, silence  # research/context-in-field/code
 from often import Plan, world
@@ -45,10 +46,15 @@ PLANS = {
     # experiment 4: now and then a rest that is not the rule's
     "tenth": Away(160, 60, 8, 20, ("shed", "keep", "steady"), odd=0.1),
     "fifth": Away(160, 60, 8, 20, ("shed",), odd=0.2),
+    # experiment 5: the same worlds for the form that does not lose the scene
+    "tenth5": Away(160, 60, 8, 20, ("shed", "clear"), odd=0.1),
+    "none5": Away(160, 60, 8, 20, ("shed", "clear")),
+    "fifth5": Away(160, 60, 8, 20, ("shed", "clear"), odd=0.2),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
     "steady": Steadying(), "stay": Steadying(row=0),
+    "clear": Clearing(), "plain": Clearing(alone=False),  # experiment 5
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -115,11 +121,13 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     odd = lot.random((n, 6)) < plan.odd
     other = lot.integers(1, 3, (n, 6))
     way = WAYS[name.split("_")[0]]
-    life = (Steady if isinstance(way, Steadying) else Shed)(seed, way, total, seed)
+    kind = Clear if isinstance(way, Clearing) else Steady if isinstance(way, Steadying) else Shed
+    life = kind(seed, way, total, seed)
     ears = list(life.ears)
     which = {(tuple(cues[i]), tuple(r)): (i, k) for i in range(3) for k, r in enumerate(rests[i])}
     seats: list[Any] = []
     stood: list[int] = []
+    knew: list[int] = []  # the ring at the last touch is of a seat that has the rules of now
     alive: list[int] = []
     reads: list[dict[str, Any]] = []
     held: list[list[float]] = []
@@ -146,6 +154,10 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
                               "hits": now(life, cues, seed + 10**6)})  # fmt: skip
             if k == 5:
                 stood.append(ears.index(life.ear_of[r]) if r in life.ear_of else -1)
+                on = [life.ear_of[x] for x in beating(life) if x in life.ear_of]
+                has = {which[life.witness[u][1:]] for u, w in life.says.items()
+                       if len(on) == 1 and w[on[0]] > 0}  # fmt: skip
+                knew.append(int(has == set(enumerate(lives[part][s]))))
                 late = end - plan.last <= v < end
                 if late or (changed and v < end and seen <= 8) or v >= turn + plan.away:
                     reads.append({"v": v, "seen": seen if changed and v < end else 0,
@@ -165,7 +177,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     return {
         "cues": cues, "rests": rests, "lives": lives, "changes": changes, "where": where.tolist(),
         "gone_scene": gone, "held": held, "asked": asked,
-        "order": order, "stood": stood, "reads": reads,
+        "order": order, "stood": stood, "knew": knew, "reads": reads,
         "seats": seats,
         "alive": alive, "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
         "taken": [[round(t), ears.index(e), [said[u] for u in on]] for t, e, on in life.taken],
@@ -203,6 +215,9 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     stands, first: in the visits read at the end of stretches 5 to 8, a seat of this scene goes at
     the last touch, the rest of now comes most; third: comes most at the third touch, for the cue
     that this visit has not brought yet
+    knows, knows_all: as stands, but a ring whose beat is late goes, too, and with what the seat has
+    at that very touch (rows from experiment 5 on): in the same visits, and in every visit from the
+    first change on; away_knows: in the first two visits of the scene that was away
     soon, then: the changed cue, visits 1 to 4 and 5 to 8 of its scene after the change; _new,
     _back: to a rest this scene never had, had before
     away_: the scene that was away, in its first two visits after; stay_: the others among them;
@@ -210,6 +225,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     are just before it comes back, and how many of the three there are; _told, _before: with only
     the ring of the scene going, the rest of now comes most, just before the scene comes back and
     just before it went away
+    away_seat: just before it comes back, a seat has the three rules of the scene that was away
     old_left: share of the Sparks of rules given up still alive ten minutes later (those given up
     at least that long before the end)"""
     plan, q = PLANS[row["part"]], {}
@@ -241,6 +257,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
             continue
         if r["late"] and part > plan.times // 2:
             put("stands", stands)
+            if "knew" in row:
+                put("knows", float(row["knew"][v]))
             put("first", float(np.mean(w)))
         if r["seen"]:
             s, i = row["changes"][part - 1]
@@ -253,6 +271,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
             who = "away" if here == row["gone_scene"] else "stay"
             put(f"{who}_first", float(np.mean(w)))
             put(f"{who}_stands", stands)
+            if "knew" in row:
+                put(f"{who}_knows", float(row["knew"][v]))
         elif v >= start + 4:
             put("after_first", float(np.mean(w)))
     for when, scenes in zip(("before", "told"), row["asked"], strict=True):
@@ -262,7 +282,10 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     for s, x in enumerate(row["held"]):
         put("away_held" if s == row["gone_scene"] else "stay_held", float(np.mean(x)))
         put("away_lives" if s == row["gone_scene"] else "stay_lives", np.mean(np.array(x) > 0))
+    q["away_seat"] = float(any(on == sets[-1][row["gone_scene"]] for _, on in at[-2]))
     q |= {k: float(np.mean(x)) for k, x in got.items()}
+    if "knew" in row:
+        q["knows_all"] = float(np.mean(row["knew"][ends[0] : turn]))
     ten = 600_000
     old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
     if old:
