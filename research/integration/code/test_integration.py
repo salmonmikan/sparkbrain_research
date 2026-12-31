@@ -268,6 +268,19 @@ def test_a_faded_grown_link_gives_its_place_back():
         assert before > 50 and (after < before / 2 if back else after >= before), (before, after)
 
 
+def test_protection_that_fades_does_so_in_silence_too():
+    """An hour at once leaves what the running field's steps of 50 ms leave."""
+    u, life = used_life(gate.ARMS["mended"])
+    u.order(life, "LMR")
+    at_once, by_steps = used.twin(life), used.twin(life)
+    at_once.g.wither(20_000)
+    for _ in range(400):
+        by_steps.g.wither(50)
+    was, a, b = life.g.more(), at_once.g.more(), by_steps.g.more()
+    for k in ("w", "use"):
+        assert np.allclose(a[k], b[k], rtol=1e-9, atol=0) and not np.allclose(a[k], was[k])
+
+
 def test_no_link_appears_where_none_may():
     grown = {}
     for grows in (True, False):

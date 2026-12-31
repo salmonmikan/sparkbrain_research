@@ -135,6 +135,12 @@ class Sets:
             for v in old if r.kind == "pair" else []:
                 self.tie(v, u, r.ear, r.near_ms + gap, True)
 
+    def reach(self, poked: list[int], fired: np.ndarray) -> np.ndarray:
+        """Whom the set that fired last time passes on to."""
+        reached = self.lines[poked].sum(0) >= 2
+        reached[poked] = True
+        return reached
+
     def came_in(self, t: int, poked: list[int]) -> None:
         """Called ``hear_ms`` after ``poked`` were poked at ``t``; the field has run until then."""
         fired = self.live.counts > 0
@@ -146,8 +152,7 @@ class Sets:
         if self.before and t - self.before[0] <= self.rule.wait_ms:
             gap = t - self.before[0]
             if self.rang is not None:
-                reached = self.lines[poked].sum(0) >= 2
-                reached[poked] = True
+                reached = self.reach(poked, fired)
                 for a in self.rang:
                     for b in np.flatnonzero(reached):
                         if a != b:

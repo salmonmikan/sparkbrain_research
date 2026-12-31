@@ -155,3 +155,179 @@ value = -0.0059
 tolerance = 0.12
 command = "python research/runtime-endurance/code/day.py --out {out} --arms learn --wirings 12100 12108"
 result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "外れた Spark を 7 ms 遅らせると、19〜24 時の refill でも、続きが変わって 10 分で新しい続きが先に出る（差 0.43 [0.37, 0.49]、並ぶと 0）"
+metric = "fresh_two_first__refill-stay__late"
+value = 0.4278
+tolerance = 0.12
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "それは規則のおかげ。規則のない refill との差は 0.36 [0.32, 0.40]"
+metric = "E4__refill-stay__minus_refill"
+value = 0.359
+tolerance = 0.1
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きをもとに戻しても、10 分でもとの続きが先に出る（refill、19〜24 時、0.42 [0.34, 0.50]）"
+metric = "fresh_back_first__refill-stay__late"
+value = 0.4179
+tolerance = 0.14
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-31
+statement = "何も来ない 20 分のあとも、今の続きが先に出る（refill、19〜24 時、0.27 [0.22, 0.32]）"
+metric = "fresh_rest_first__refill-stay__late"
+value = 0.2691
+tolerance = 0.1
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-31
+statement = "遅らせても、古い続きは規則なしと同じだけ残る（refill、差 -0.01 [-0.05, 0.03]）"
+metric = "E5__refill-stay__minus_refill"
+value = -0.0119
+tolerance = 0.08
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-31
+statement = "遅らせても、19〜24 時の新しい学習は落ちない（refill、規則なしとの差 0.00 [-0.03, 0.03]）"
+metric = "E6__refill-stay__learn_minus_refill"
+value = 0.0007
+tolerance = 0.06
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms refill refill-stay && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-31
+statement = "控えが 5 分で薄れる形では、何も来ない 20 分のあと、今の続きが先に出るとは言えない（full、0.04 [-0.06, 0.15]）"
+metric = "fresh_rest_first__full-late__late"
+value = 0.0444
+tolerance = 0.18
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms full-late --wirings 12200 12201 12202 12203 12204 12205 12206 12207 && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-31
+statement = "遅らせる代わりに、外れるたびつながりを 30% 弱めると、古い続きが規則なしより薄れる（full、差 -0.24 [-0.32, -0.15]）"
+metric = "E5__full-weak__minus_full"
+value = -0.2364
+tolerance = 0.14
+command = "python research/runtime-endurance/code/relearn.py --out {out} --arms full full-weak --wirings 12200 12201 12202 12203 12204 12205 12206 12207 && python research/runtime-endurance/code/judge2.py {out}"
+result = "research/runtime-endurance/results/exp2/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ合図の続きが 1 時間ごとに行き来しても、17〜24 時に、変わって 10 分後には今の続きが先に出る（refill + 規則、0.50 [0.42, 0.58]）"
+metric = "G1__swap__refill-stay__ten_first"
+value = 0.4957
+tolerance = 0.12
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きが 1 時間ごとに行き来するとき、規則なしの場では今の続きが先に出ない。規則ありとの差は 0.49 [0.40, 0.58]"
+metric = "G4__swap__refill-stay__minus_refill"
+value = 0.4869
+tolerance = 0.13
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-31
+statement = "切り替わりは、次に同じ合図が来る直前（来なくなって 40 分）まで残る（0.54 [0.47, 0.61]）"
+metric = "G3__swap__refill-stay__gone_first"
+value = 0.5393
+tolerance = 0.11
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-31
+statement = "変わって 30 秒後の切り替わりは、3〜8 時と 17〜24 時で変わらない（差 0.00 [-0.03, 0.03]）"
+metric = "G5__swap__refill-stay__late__minus_young"
+value = 0.0009
+tolerance = 0.06
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きが 3 つを 1 時間ごとに順に回っても、10 分後には今の続きが先に出る（0.51 [0.46, 0.57]）"
+metric = "G1__three__refill-stay__ten_first"
+value = 0.5148
+tolerance = 0.09
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days three && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2026-12-31
+statement = "控えの Spark は、続きが 3 つ回る日でもたまらない（17〜24 時 ÷ 9〜16 時 = 1.01 [0.99, 1.03]）"
+metric = "G8__three__refill-stay__held__ratio"
+value = 1.0081
+tolerance = 0.04
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days three && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2026-12-31
+statement = "続きが 3 つ回る日に、変わらない組は規則なしよりわずかに弱い（差 -0.03 [-0.07, -0.00]。線 -0.10 の内）"
+metric = "G6__three__refill-stay__minus_refill"
+value = -0.0343
+tolerance = 0.06
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days three && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2026-12-31
+statement = "前の続きは消えず、遅れて出る（swap、17〜24 時、変わって 10 分後の全体で 0.22）"
+metric = "ten_every_other__swap__refill-stay__late"
+value = 0.2225
+tolerance = 0.14
+command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
+result = "research/runtime-endurance/results/exp3/result.json"

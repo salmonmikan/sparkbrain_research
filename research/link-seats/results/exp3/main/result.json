@@ -1,0 +1,57 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "7cae457e",
+ "metrics": {
+  "wirings": 40,
+  "tried": 61,
+  "late_today": 0.0185,
+  "young_today": 0.3256,
+  "learns_today": -0.1443,
+  "just_after_today": 0.3208,
+  "at_end_today": 0.2139,
+  "remembers_today": 0.0535,
+  "both_met_in_today": 2,
+  "full_today": 0.4026,
+  "late_both": 0.1884,
+  "young_both": 0.3857,
+  "learns_both": -0.0045,
+  "just_after_both": 0.4104,
+  "at_end_both": 0.0211,
+  "remembers_both": -0.1841,
+  "both_met_in_both": 4,
+  "full_both": 0.939,
+  "takes_in_more": 0.1699,
+  "keeps_less": 0.2376
+ },
+ "created": "2026-12-31T19:24:17+09:00",
+ "command": "python research/link-seats/code/hour.py --out research/link-seats/results/exp3/main --topologies 14401 14521 --seed 5400 --needed 40 --rounds 27",
+ "seeds": [
+  5400
+ ],
+ "config": {
+  "arms": {
+   "today": [
+    false,
+    "inf",
+    "inf"
+   ],
+   "both": [
+    true,
+    "10000.0",
+    "inf"
+   ]
+  },
+  "rounds": 27,
+  "late": 8,
+  "cycles": 20,
+  "level": 0.9916666666666667,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0
+ },
+ "raw": [
+  "research/link-seats/results/exp3/main/raw.npz"
+ ]
+}
