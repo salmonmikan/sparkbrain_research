@@ -23,11 +23,29 @@ def test_the_poke_changes_nothing_and_is_the_same_twice(monkeypatch: pytest.Monk
     w = wiring(41)
     state = Long(w, 1, "oldest", 41, np.zeros(0, dtype=int)).f.state()
     before = state.w.copy()
-    a, b = poked(w, state), poked(w, state)
+    none = np.zeros(0, dtype=int)
+    a, b = poked(w, state, none), poked(w, state, none)
     assert np.array_equal(a, b) and np.array_equal(state.w, before)
     assert a[:, list(LEFT)].sum() > 0 > a[:, list(RIGHT)].sum()
     unit = int(np.argmax(np.abs(np.where(np.arange(w.n) < 16, 0, a.sum(0)))))
-    assert (poked(w, state, (unit,))[:, unit] == 0).all()
+    assert (poked(w, state, none, (unit,))[:, unit] == 0).all()
+
+
+def test_who_is_not_born_never_fires(monkeypatch: pytest.MonkeyPatch) -> None:
+    w = wiring(41)
+    state = Long(w, 1, "oldest", 41, np.zeros(0, dtype=int)).f.state()
+    state.base[w.n_grid :] = -1.0  # who may fire does so with every bit of noise
+    runs: list[tuple[int, np.ndarray]] = []
+    run = again.Field.run
+    monkeypatch.setattr(
+        again.Field, "run", lambda f, ms: runs.append((ms, run(f, ms))) or runs[-1][1]
+    )
+    poked(w, state, w.n_grid + np.arange(5), (3, w.n_grid + 2))
+    before = sum(out for ms, out in runs if ms == again.SETTLE)
+    after = sum(out for ms, out in runs if ms != again.SETTLE)
+    assert np.flatnonzero(before[w.n_grid :]).tolist() == [0, 1, 2, 3, 4]
+    assert np.flatnonzero(after[w.n_grid :]).tolist() == [0, 1, 3, 4]
+    assert after[3] == 0 < after[list(LEFT)].sum()
 
 
 def test_told_is_for_the_own_side() -> None:

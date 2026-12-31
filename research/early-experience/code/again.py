@@ -26,8 +26,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from early import LATER, ROOT, THEME, Net, even, shown  # noqa: E402
+from field import Field  # noqa: E402
 from keep import SEATS, wiring  # noqa: E402
-from lab import _answer, _lab  # noqa: E402
+from lab import EARLY, FROZEN, LATE, SETTLE, _answer  # noqa: E402
 from many import AT, FULL, LIVES, TIMES, USUAL, L, Long  # noqa: E402
 from notice import LONG, TURN, load, save  # noqa: E402
 from supply import PER_BIRTH  # noqa: E402
@@ -53,13 +54,19 @@ LINES = (
 )
 
 
-def poked(w: Net, state: Any, silent: tuple[int, ...] = ()) -> np.ndarray:
+def poked(w: Net, state: Any, there: np.ndarray, silent: tuple[int, ...] = ()) -> np.ndarray:
     """Lab noises x units: spikes in the 150 ms after a poke of the left place minus after one of
-    the right, without learning."""
+    the right, without learning. ``there``: the newborns that are born; the others never fire,
+    neither before the poke nor after it. ``silent`` is silent from the poke on."""
     out = np.zeros((len(LAB), w.n))
+    unborn = np.setdiff1d(np.arange(w.n_grid, w.n), there)
+    hushed = (*(int(u) for u in unborn), *silent)  # the field keeps only the last list it is given
     for i, seed in enumerate(LAB):
-        f = _lab(w, state, seed)
-        left, right = (sum(_answer(f, p, silent)) for p in PLACES)
+        f = Field(w, seed, SETTLE + EARLY + LATE, FROZEN)
+        f.load(state)
+        f.mute(unborn)
+        f.run(SETTLE)
+        left, right = (sum(_answer(f, p, hushed)) for p in PLACES)
         out[i] = left - right
     return out
 
@@ -73,13 +80,14 @@ def look(life: Long) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     w, state = life.w, life.f.state()
     last = {seat: at for at, seat in life.births}
     born = np.array([1 + (last[s] - LONG) // TURN if s in last else -1 for s in range(SEATS)])
-    fired = poked(w, state)
+    there = w.n_grid + np.flatnonzero(born >= 0)
+    fired = poked(w, state, there)
     seats = fired[:, w.n_grid : w.n_grid + SEATS]
     rest = np.zeros((2, w.n))
     for i, k in enumerate(AT):
         group = tuple(int(u) for u in w.n_grid + np.flatnonzero(born == k))
         if group:
-            rest[i] = (fired - poked(w, state, group)).mean(0)
+            rest[i] = (fired - poked(w, state, there, group)).mean(0)
             rest[i, [*group, *w.receptors]] = 0
     return born, np.array([seats.mean(0), seats[::2].mean(0)]), rest.astype(np.float32)
 
