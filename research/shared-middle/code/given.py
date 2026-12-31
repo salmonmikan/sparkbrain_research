@@ -83,8 +83,8 @@ class Given(base.Reader):
         cells = np.unique(added[:, 1][added[:, 0] < two.WIDTH]).astype(int)
         mine = np.isin(new[:, 0], cells) | np.isin(new[:, 1], cells)
         rows = np.concatenate([new[~mine], added])
-        # the reader looks weights up by (source, target): where an old connection joins the same two
-        # units, its learned weight would replace the one given here
+        # the reader looks weights up by (source, target): where an old connection joins the same
+        # two units, its learned weight would replace the one given here
         given_to = {(int(x), int(y)) for x, y in added[:, :2]}
         learned = learned and {k: w for k, w in learned.items() if k not in given_to}
         super().__init__(seed, topology, learned, rows, order.BRANCHES)
