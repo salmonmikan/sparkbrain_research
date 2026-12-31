@@ -1,0 +1,320 @@
+# 小さな試し（2026-12-31、使用済みの配線 14001〜14065 だけ。本番には使わない。± は標準誤差、値は配線の平均）
+# 入った量 = 最後の順の向きの、直後 − 直前。はじめての場では .32（実験1）
+
+# 1. 手で元に戻す。順を 8 つ教え、最後の順の直前に一度だけ（休みなし）
+# 11 配線
+none       -.06
+seats      -.06   席だけ
+use        -.07   使った回数だけ
+grown      -.04   生えたつながりを消す
+old        -.03   はじめからあるつながりを元の強さへ
+all         .27 +- .11
+# 23 配線
+none           -.02 +- .02
+old+use         .13 +- .06
+grown+use       .22 +- .05
+grown+old       .10 +- .05
+seats+use+old   .23 +- .05   生えたつながりは残す
+all             .31 +- .06
+
+# 2. いつも働く決まり。13 配線。home: はじめからあるつながりは生まれの強さへ戻る。10: 使った回数が 10 秒で薄れる
+# capN: 使った回数の上限 N（強さは戻る）、capNf: 同じで、強さは戻らない
+# 休みなし、前に 8 つ
+back .03   home10 .02   cap0 -.03   cap3 -.01   cap10 -.00   cap3f -.02
+# 2 分休む、前に 8 つ
+back    .00 +- .02
+home10  .28 +- .07
+cap0    .38 +- .09
+cap3    .18 +- .08
+cap10  -.01 +- .03
+fade10  .02 +- .02   回数は薄れるが、強さは戻らない
+cap0f   .15 +- .04   場ぜんたいが弱る
+# 2 分休む、前に 1 つ（入った量 / 前の順の向き、最後の順の前 → 後）
+back    .12 +- .05   .26 -> .22
+home10  .25 +- .09   .29 -> .29
+cap3    .18          .24 -> .14
+cap10   .15          .35 -> .28
+
+# 3. 下見。rest.py と同じプログラム: --topologies 14001 14066 --seed 5200 --needed 24
+{
+ "wirings": 24,
+ "tried": 41,
+ "gain_today": [
+  0.0017,
+  -0.0388,
+  0.0421
+ ],
+ "reach_today": [
+  0.0194,
+  -0.0342,
+  0.0729
+ ],
+ "lit_today": 0.4029,
+ "old_today": [
+  0.0964,
+  -0.087,
+  0.2798
+ ],
+ "old_after_today": [
+  0.0789,
+  -0.1036,
+  0.2613
+ ],
+ "full_today": 0.4977,
+ "taken_today": 2406.2,
+ "back_today": 21550.6,
+ "alive_today": 2406.2,
+ "gain_fade": [
+  -0.0083,
+  -0.0684,
+  0.0518
+ ],
+ "reach_fade": [
+  -0.0424,
+  -0.1793,
+  0.0946
+ ],
+ "lit_fade": 0.6694,
+ "old_fade": [
+  0.0577,
+  -0.0793,
+  0.1947
+ ],
+ "old_after_fade": [
+  0.091,
+  -0.0283,
+  0.2102
+ ],
+ "full_fade": 0.8803,
+ "taken_fade": 2942.3,
+ "back_fade": 3401.1,
+ "alive_fade": 2942.3,
+ "gain_home": [
+  0.0222,
+  -0.0196,
+  0.0641
+ ],
+ "reach_home": [
+  0.0333,
+  -0.02,
+  0.0866
+ ],
+ "lit_home": 0.4578,
+ "old_home": [
+  0.015,
+  -0.1731,
+  0.2031
+ ],
+ "old_after_home": [
+  0.0329,
+  -0.1585,
+  0.2243
+ ],
+ "full_home": 0.5097,
+ "taken_home": 2469.1,
+ "back_home": 22371.5,
+ "alive_home": 2469.1,
+ "gain_both": [
+  0.2329,
+  0.0734,
+  0.3924
+ ],
+ "reach_both": [
+  0.4028,
+  0.2786,
+  0.5269
+ ],
+ "lit_both": 0.4157,
+ "old_both": [
+  -0.0058,
+  -0.1517,
+  0.1402
+ ],
+ "old_after_both": [
+  0.0476,
+  -0.0807,
+  0.1758
+ ],
+ "full_both": 0.9021,
+ "taken_both": 2961.1,
+ "back_both": 3185.2,
+ "alive_both": 2961.1,
+ "gain_awake": [
+  0.0253,
+  -0.0216,
+  0.0723
+ ],
+ "reach_awake": [
+  -0.0193,
+  -0.0969,
+  0.0583
+ ],
+ "lit_awake": 0.5633,
+ "old_awake": [
+  0.0371,
+  -0.1088,
+  0.1831
+ ],
+ "old_after_awake": [
+  0.0543,
+  -0.0837,
+  0.1922
+ ],
+ "full_awake": 0.931,
+ "taken_awake": 2984.2,
+ "back_awake": 3162.1,
+ "alive_awake": 2984.2,
+ "gain_new_today": [
+  0.2936,
+  0.1201,
+  0.467
+ ],
+ "reach_new_today": [
+  0.3428,
+  0.2031,
+  0.4825
+ ],
+ "lit_new_today": 0.1764,
+ "full_new_today": 0.0,
+ "taken_new_today": 0.0,
+ "back_new_today": 0.0,
+ "alive_new_today": 0.0,
+ "gain_new_both": [
+  0.4533,
+  0.2673,
+  0.6393
+ ],
+ "reach_new_both": [
+  0.4432,
+  0.316,
+  0.5704
+ ],
+ "lit_new_both": 0.2379,
+ "full_new_both": 0.0,
+ "taken_new_both": 0.0,
+ "back_new_both": 0.0,
+ "alive_new_both": 0.0,
+ "gain_one_today": [
+  0.1237,
+  0.0321,
+  0.2153
+ ],
+ "reach_one_today": [
+  0.1487,
+  0.0669,
+  0.2306
+ ],
+ "lit_one_today": 0.3409,
+ "old_one_today": [
+  0.3093,
+  0.1585,
+  0.4601
+ ],
+ "old_after_one_today": [
+  0.2771,
+  0.111,
+  0.4432
+ ],
+ "full_one_today": 0.4468,
+ "taken_one_today": 1833.7,
+ "back_one_today": 757.5,
+ "alive_one_today": 1833.7,
+ "gain_one_both": [
+  0.2911,
+  0.0984,
+  0.4837
+ ],
+ "reach_one_both": [
+  0.3191,
+  0.1896,
+  0.4485
+ ],
+ "lit_one_both": 0.3643,
+ "old_one_both": [
+  0.2701,
+  0.1571,
+  0.3831
+ ],
+ "old_after_one_both": [
+  0.2355,
+  0.1025,
+  0.3686
+ ],
+ "full_one_both": 0.6096,
+ "taken_one_both": 2173.7,
+ "back_one_both": 430.5,
+ "alive_one_both": 2173.7,
+ "opens": [
+  0.2313,
+  0.0704,
+  0.3921
+ ],
+ "up_opens": 19,
+ "down_opens": 5,
+ "sign_p_opens": 0.0066,
+ "needs_home": [
+  0.2412,
+  0.0856,
+  0.3968
+ ],
+ "up_needs_home": 18,
+ "down_needs_home": 6,
+ "sign_p_needs_home": 0.0227,
+ "needs_fade": [
+  0.2107,
+  0.0408,
+  0.3805
+ ],
+ "up_needs_fade": 18,
+ "down_needs_fade": 6,
+ "sign_p_needs_fade": 0.0227,
+ "needs_rest": [
+  0.2076,
+  0.043,
+  0.3721
+ ],
+ "up_needs_rest": 18,
+ "down_needs_rest": 6,
+ "sign_p_needs_rest": 0.0227,
+ "like_new": [
+  -0.2204,
+  -0.4394,
+  -0.0013
+ ],
+ "up_like_new": 7,
+ "down_like_new": 17,
+ "sign_p_like_new": 0.0639,
+ "one_opens": [
+  0.1673,
+  -0.0042,
+  0.3388
+ ],
+ "up_one_opens": 16,
+ "down_one_opens": 8,
+ "sign_p_one_opens": 0.1516,
+ "new_costs": [
+  0.1597,
+  -0.0136,
+  0.333
+ ],
+ "up_new_costs": 14,
+ "down_new_costs": 10,
+ "sign_p_new_costs": 0.5413,
+ "keeps": [
+  -0.0415,
+  -0.2263,
+  0.1432
+ ],
+ "up_keeps": 12,
+ "down_keeps": 12,
+ "sign_p_keeps": 1.0,
+ "verdict": {
+  "opens": true,
+  "needs_home": true,
+  "needs_fade": true,
+  "needs_rest": true,
+  "keeps": "undecided",
+  "remembers": true,
+  "answer": "opens again, and it takes all three"
+ }
+}

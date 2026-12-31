@@ -14,6 +14,12 @@ The field can also keep the use that came without input apart (give.py), or be t
 which firing the stimulus caused. ``yields``: share of the use during input that does not make a
 link harder to push aside. Without ``use``, or with share 0, a life is what grow.py gives
 (test_seats.py).
+
+``reopen(live, home, use_tau_ms)`` (experiment 2):
+
+  home        a link that was there from the start fades toward the weight it was born with, from
+              above or below, not toward 0; one that grew fades toward 0 as before.
+  use_tau_ms  the record of use, with the part that came without input, fades with this constant.
 """
 
 from __future__ import annotations
@@ -39,7 +45,7 @@ import split  # noqa: E402
 FIELD = "    int kind;                 /* 0 none"
 FIELDS = """    double yields;             /* share of taught use that does not hold the ground */
     double fade_to;            /* a new link below this share of its first weight goes */
-    unsigned long long draw; int given_back, refused, afresh; char *asked;
+    unsigned long long draw; int given_back, refused, afresh, homes; char *asked;
 """
 FULL = "    s->spent[e] = 1;\n    if (s->births[u] >= s->most) return;\n"
 STAYS = """    if (s->births[u] >= s->most) { s->refused++; s->spent[e] = s->fade_to <= 0;
@@ -74,6 +80,7 @@ static void give_back(Sim *s) {
 void sim_seats(Sim *s, double share, unsigned long long draw, int afresh, double yields) {
     s->yields = yields; s->afresh = afresh; s->fade_to = share; s->draw = draw;
 }
+void sim_reopen(Sim *s, int homes, double use_tau) { s->homes = homes; s->use_tau = use_tau; }
 void sim_seen(const Sim *s, int *births, int *two) {
     memcpy(births, s->births, 4 * s->n); two[0] = s->given_back; two[1] = s->refused;
 }
@@ -82,6 +89,21 @@ RUN = "/* counts: n spikes per unit over the run."
 ROOM = "s->births = calloc(n, 4);"
 FADED = "                if (isfinite(s->refill)) refill(s);\n"
 KEPT = " if (s->own) s->own[e] += used * part * (busy ? s->yields : 1);"
+
+# how a weight and a use fade, in fast.c, and what comes instead
+FADES = "if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade * s->fadex[e]"
+FADES += " / (s->tau * (1.0 + s->hold * s->use[e])));"
+HOMES = """if (s->homes && isfinite(s->tau)) {
+                        double home = e < s->old ? s->w0[e] : 0;
+                        s->w[e] = home + (s->w[e] - home) * exp(-s->since_fade * s->fadex[e]
+                                  / (s->tau * (1.0 + s->hold * s->use[e])));
+                    } else """
+SKIPS = "if (was == 0 && !isfinite(s->use_tau)) continue;"
+FORGETS = "if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_tau);"
+BOTH = """if (isfinite(s->use_tau)) {
+                        double left = exp(-s->since_fade / s->use_tau);
+                        s->use[e] *= left; if (s->own) s->own[e] *= left;
+                    }"""
 
 
 def install() -> None:
@@ -95,6 +117,10 @@ def install() -> None:
     for old, new in base:
         new = new.replace(FULL, STAYS).replace(ROOM, ROOM + " s->asked = calloc(all, 1);")
         edits.append((old, new.replace(RUN, CODE + give.START + RUN) if old == RUN else new))
+    awake = SKIPS.replace("was == 0", "was == 0 && !s->homes")
+    if sum(n.count(SKIPS) for _, n in edits) != 1:
+        raise RuntimeError("keep.py changed")
+    edits = [(o, n.replace(SKIPS, awake)) for o, n in edits]
     if sum(n.count(STAYS) + n.count("s->asked = calloc") for _, n in edits) != 2:
         raise RuntimeError("grow.py changed")
     edits += [
@@ -103,6 +129,8 @@ def install() -> None:
         (give.SHARE, give.SHARE.replace("s->use[e]", give.HELD)),
         (give.GIVE, give.GIVE.replace("s->use[e]", give.HELD)),
         (FADED, "                if (s->fade_to > 0) give_back(s);\n" + FADED),
+        (FADES, HOMES + FADES),
+        (FORGETS, BOTH),
         (grow.END, "    free(s->asked); free(s->own);\n" + grow.END),
     ]
     split.install(edits, "seats")
@@ -120,6 +148,11 @@ def use(
     live.lib.sim_seats(
         live.ptr, ct.c_double(share), ct.c_ulonglong(draw), int(afresh), ct.c_double(yields)
     )
+
+
+def reopen(live: Any, home: bool, use_tau_ms: float) -> None:
+    """Call after ``use`` and before the field runs."""
+    live.lib.sim_reopen(live.ptr, int(home), ct.c_double(use_tau_ms))
 
 
 def seen(live: Any) -> tuple[np.ndarray, int, int]:
