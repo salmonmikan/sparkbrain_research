@@ -8,7 +8,7 @@
 
 何が分かるか:
     何を研究中か    研究カードと主張（research/）から
-    何が動くか      main の runtime の起動オプション（src/sparkbrain/runtime/__main__.py）から
+    何が動くか      runtime の起動オプション（src/sparkbrain/runtime/__main__.py）から
     何が未解決か    カードの「未決」と、開いている Issue・PR から
     確かめてほしい記載   カードの本文と、GitHub の PR の今の状態が食い違う所
 
@@ -18,8 +18,10 @@
 決めていること:
     - 日付が古いだけでは「古い」と言わない。研究の終了や方針は推し量らない。
     - GitHub の状態を読めなかったときは「読めなかった」と書く。「0 件」とは書かない。
-    - runtime の一覧は main のコードからだけ作る。開いている PR や研究用のコードにあるものは
-      「main で動く」に入れない。
+    - runtime の一覧は、手元のコミットの runtime のコードからだけ作る。研究用のコードや
+      研究の結果からは推し量らない。開いている PR は「まだ main に無いもの」に分ける。
+    - 手元のコミットが main でないとき（作業ブランチ、PR）は、ページにそう書く。
+      main にまだ無いオプションを「main で動く」とは書かない。
 
 標準ライブラリだけで動く。
 """
@@ -367,6 +369,28 @@ def _git_head() -> str:
     return _load_claims_tool()._git_head()
 
 
+def checkout_ref() -> tuple[bool | None, str]:
+    """手元のコミットが main かどうかと、その呼び名。分からなければ (None, "")。"""
+    ref = os.environ.get("GITHUB_REF", "")
+    if not ref:
+        out = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        name = out.stdout.strip()
+        if out.returncode != 0 or name in ("", "HEAD"):
+            return None, ""
+        ref = f"refs/heads/{name}"
+    if ref == "refs/heads/main":
+        return True, "main"
+    if match := re.fullmatch(r"refs/pull/(\d+)/merge", ref):
+        return False, f"PR #{match[1]} を main に取り込んだ場合のコード"
+    return False, "ブランチ " + ref.removeprefix("refs/heads/")
+
+
 def _default_text(switch: Switch) -> str:
     if switch.is_flag:
         return "オン" if switch.default else "オフ"
@@ -383,8 +407,20 @@ def render(
     switches: list[Switch] | None,
     problems: list[str] | None = None,
     link_base: str = "",
+    on_main: bool | None = None,
+    ref: str = "",
 ) -> str:
-    """link_base は、テーマへのリンクの頭（例: https://github.com/<owner>/<name>/blob/<sha>/）。"""
+    """link_base は、テーマへのリンクの頭（例: https://github.com/<owner>/<name>/blob/<sha>/）。
+
+    on_main と ref は checkout_ref() の答え。main でないコミットの runtime を
+    「main で動く」と書かないために使う。
+    """
+    if on_main:
+        where = "main"
+    elif on_main is None:
+        where = "main かどうかは分かりません"
+    else:
+        where = f"**main ではありません**: {_cell(ref, 80)}"
     claims = _load_claims_tool()
     lines = [
         "# SparkBrain の今",
@@ -392,7 +428,7 @@ def render(
         "`python tools/overview.py` が、その場で作った写しです。正本は研究カード・主張・runtime の"
         "コード・GitHub の PR と Issue で、このページを直しても何も変わりません。",
         "",
-        f"- 対象のコミット: `{head}`",
+        f"- 対象のコミット: `{head}`（{where}）",
         f"- 作った時刻: {_stamp(now)}",
     ]
     if github.ok:
@@ -456,12 +492,21 @@ def render(
     # --- 何が動くか
     lines += [
         "",
-        "## 何が動くか（main の runtime）",
-        "",
-        f"`{RUNTIME_MAIN}` の起動オプションを、このコミットのコードから読んだものです。"
-        "ここに無いものは、main の runtime では選べません。",
+        "## 何が動くか（runtime の起動オプション）",
         "",
     ]
+    if on_main:
+        lines.append(
+            f"`{RUNTIME_MAIN}` の起動オプションを、main のこのコミットのコードから読んだものです。"
+            "ここに無いものは、main の runtime では選べません。"
+        )
+    else:
+        lines.append(
+            f"`{RUNTIME_MAIN}` の起動オプションを、このコミットのコードから読んだものです。"
+            f"**このコミットは main とは限りません（{where.replace('**', '')}）。"
+            "main にまだ無いオプションが、下の表に混ざっていることがあります。**"
+        )
+    lines.append("")
     if switches is None:
         lines.append("**runtime のコードを読めませんでした。** 動くものは「不明」です。")
     else:
@@ -607,6 +652,7 @@ def main(argv: list[str] | None = None) -> int:
     themes = claims.load_all(problems)
     repo = args.repo or _repo_name()
     sha = os.environ.get("GITHUB_SHA", "")
+    on_main, ref = checkout_ref()
     text = render(
         themes,
         github,
@@ -615,6 +661,8 @@ def main(argv: list[str] | None = None) -> int:
         runtime_switches(ROOT / RUNTIME_MAIN),
         list(problems),
         link_base=f"https://github.com/{repo}/blob/{sha}/" if repo and sha else "",
+        on_main=on_main,
+        ref=ref,
     )
     if args.output:
         args.output.write_text(text, encoding="utf-8")

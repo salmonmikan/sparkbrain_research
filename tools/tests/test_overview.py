@@ -7,7 +7,7 @@ import importlib.util
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 NOW = dt.datetime(2027, 1, 1, 0, 0, tzinfo=dt.UTC)
 
 
@@ -53,10 +53,10 @@ def _themes():
     return claims.load_all(problems)
 
 
-def _render(github, switches="read"):
+def _render(github, switches="read", on_main=True, ref="main"):
     if switches == "read":
         switches = overview.runtime_switches(ROOT / overview.RUNTIME_MAIN)
-    return overview.render(_themes(), github, NOW, "abc123", switches)
+    return overview.render(_themes(), github, NOW, "abc123", switches, on_main=on_main, ref=ref)
 
 
 def test_runtime_switches_are_read_from_the_code_without_running_it():
@@ -144,7 +144,26 @@ def test_page_lists_every_theme_and_never_infers_runtime_from_results():
         assert f"research/{theme.id}/CARD.md" in text
     assert f"カードに書かれていないテーマ {len(themes)} 件は「不明」です" in text
     assert "食い違いは見つかりませんでした" in text
-    assert "対象のコミット: `abc123`" in text
+    assert "対象のコミット: `abc123`（main）" in text
+    assert "main の runtime では選べません" in text
+
+
+def test_page_made_off_main_does_not_call_its_options_main(monkeypatch):
+    text = _render(_github([]), on_main=False, ref="ブランチ someone/work")
+    assert "対象のコミット: `abc123`（**main ではありません**: ブランチ someone/work）" in text
+    section = text.split("## 何が動くか")[1].split("### まだ main に無いもの")[0]
+    assert "main にまだ無いオプションが、下の表に混ざっていることがあります" in section
+    assert "main の runtime では選べません" not in section
+    unknown = _render(_github([]), on_main=None, ref="")
+    assert "main かどうかは分かりません" in unknown
+    assert "main の runtime では選べません" not in unknown
+
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    assert overview.checkout_ref() == (True, "main")
+    monkeypatch.setenv("GITHUB_REF", "refs/pull/406/merge")
+    assert overview.checkout_ref() == (False, "PR #406 を main に取り込んだ場合のコード")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/someone/work")
+    assert overview.checkout_ref() == (False, "ブランチ someone/work")
 
 
 def test_fetch_failure_is_kept_as_a_failure(monkeypatch):
