@@ -18,6 +18,7 @@ import argparse
 import dataclasses
 import itertools
 import json
+import math
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -132,16 +133,32 @@ def orders(seed: int, topology: int, at: list[int]) -> tuple[np.ndarray, np.ndar
 
 
 def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Two looks, two counts of places, the last order, the one taught just before it."""
     seed, topology, arm, earlier, at, own = args
-    most, share, lot = ARMS[arm]
+    return one_life(seed, topology, earlier, at, own, ARMS[arm])
+
+
+def one_life(
+    seed: int,
+    topology: int,
+    earlier: int,
+    at: list[int],
+    own: list[Any],
+    places: tuple[int, float, bool],
+    pause_ms: int = 0,
+    home: bool = False,
+    use_tau_ms: float = math.inf,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Two looks, two counts of places, the last order, the one taught just before it.
+    ``pause_ms`` without input come right before the last order (experiment 2)."""
+    most, share, lot = places
     seats.install()
     ref = order.Field(PHYSICS, 0, 1, topology)
-    ms = SETTLE_MS + (SLOTS + 1) * SLOT_MS
+    ms = SETTLE_MS + (SLOTS + 1) * SLOT_MS + pause_ms
     live = FastLive(PHYSICS, 1_000_000 + seed, UsePlasticity(WIDE), ms, topology)
     grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(most=most), seed, WIDTH)
     live.lib.sim_apart(live.ptr)
     seats.use(live, share, lot, seed)
+    seats.reopen(live, home, use_tau_ms)
     live.switch(RULE)
     last, before = orders(seed, topology, at)
     live.run(SETTLE_MS)
@@ -155,6 +172,7 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.
 
     for slot in range(SLOTS + 1):
         if slot == SLOTS:
+            live.run(pause_ms)
             see()
         taught = last if slot == SLOTS else before[slot] if slot >= SLOTS - earlier else []
         kicks = [
@@ -174,22 +192,27 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.
 # ---------------------------------------------------------------- all wirings
 
 
-def collect(topologies: range, seed: int, jobs: int, needed: int) -> dict[str, np.ndarray]:
+def find(pool: Any, topologies: range, jobs: int, needed: int) -> dict[int, Any]:
     """The first ``needed`` wirings on which six places can be found."""
     found: dict[int, tuple[list[int], list[Any]]] = {}
+    for k in range(0, len(topologies), 2 * jobs):
+        some = topologies[k : k + 2 * jobs]
+        seen = pool.map(hits, [(t, s) for t in some for s in (900, 901, 902)], chunksize=1)
+        for i, t in enumerate(some):
+            size, at, own = pick(np.mean(seen[3 * i : 3 * i + 3], 0), t)
+            if size >= MIN_GROUP:
+                found[t] = at, own
+        if len(found) >= needed:
+            break
+    if len(found) < needed:
+        raise SystemExit(f"only {len(found)} of the {needed} wirings needed: no verdict")
+    return {t: found[t] for t in sorted(found)[:needed]}
+
+
+def collect(topologies: range, seed: int, jobs: int, needed: int) -> dict[str, np.ndarray]:
     with Pool(jobs) as pool:
-        for k in range(0, len(topologies), 2 * jobs):
-            some = topologies[k : k + 2 * jobs]
-            seen = pool.map(hits, [(t, s) for t in some for s in (900, 901, 902)], chunksize=1)
-            for i, t in enumerate(some):
-                size, at, own = pick(np.mean(seen[3 * i : 3 * i + 3], 0), t)
-                if size >= MIN_GROUP:
-                    found[t] = at, own
-            if len(found) >= needed:
-                break
-        use = sorted(found)[:needed]
-        if len(use) < needed:
-            raise SystemExit(f"only {len(use)} of the {needed} wirings needed: no verdict")
+        found = find(pool, topologies, jobs, needed)
+        use = list(found)
         todo = [(seed, t, a, e, *found[t]) for t in use for a in ARMS for e in EARLIER]
         got = pool.map(life, todo, chunksize=1)
     shape = (len(use), len(ARMS), len(EARLIER))

@@ -1,0 +1,56 @@
+実験1の小さな試し（証拠ではない。使用済みの配線 320〜329）
+order = 教えた向きに通る割合 − 教えていない向きに通る割合（両方の教え方の平均）。new_first = 新しい続きが先に出る割合。
+
+試し3: 思い出させる回なし（もとの規則 16 回 → ひとり 20 分 → 新しい規則 32 回）。配線 320, 322, 324, 326 × 命 1816〜1819 のうち、済んだ組。
+order1st = 順を先に教える、rule1st = 規則を先に教える、-still = 新しい規則を教えない。
+教え方           場                       taught             alone             new16             new32
+                            order  new_first  order  new_first  order  new_first  order  new_first
+order1st        both             0.43     0.00     0.48     0.51     0.38     0.96     0.44     0.95   組 12
+order1st        silent           0.43     0.00     0.28     0.49     0.39     0.95     0.44     0.97   組 12
+order1st        no_sparks        0.38     0.45     0.39     0.43     0.42     0.47     0.39     0.53   組 12
+order1st-still  both             0.43     0.00     0.48     0.51     0.46     0.47     0.48     0.49   組 12
+rule1st         both             0.25     0.01     0.07     0.52     0.11     0.92     0.08     0.94   組 12
+rule1st         silent           0.25     0.01     0.10     0.51     0.11     0.99     0.03     0.93   組 12
+rule1st         no_sparks        0.32     0.58     0.16     0.56     0.13     0.63     0.11     0.64   組 12
+rule1st-still   both             0.25     0.01     0.07     0.52     0.06     0.56     0.08     0.46   組 12
+
+試し4: Spark が 4 倍早く忘れる作り（写しもれ）で、新しい規則の前にもとの規則をもう一度 16 回教えた形。配線 320, 324, 325, 326。
+  order   both  教えた直後 0.46、20 分後 0.49、もう一度教えたあと 0.31、新しい規則 32 回後 0.28（教えない場 0.38、Spark なし 0.38）
+  new_first both  0.10、0.49（忘れた）、0.08、0.77
+試し3 も同じ写しもれのある作り。
+
+試し5: 本番と同じ形（both.py --first 320 --need 4）。使えた配線 320, 324, 325, 326、命 2 つずつ。
+            場             taught   alone   new16   new32
+order       both            0.47    0.40    0.28    0.34
+order       silent             -    0.24    0.41    0.28
+order       no_sparks       0.39    0.43    0.49    0.47
+order       same_rule          -       -    0.39    0.39
+order       neither            -    0.29       -    0.44
+own         both            0.48    0.47    0.35    0.43
+own         silent             -    0.26    0.47    0.37
+own         no_sparks       0.46    0.52    0.51    0.53
+own         same_rule          -       -    0.48    0.47
+own         neither            -    0.31       -    0.53
+other       both            0.01    0.07    0.08    0.09
+other       silent             -    0.02    0.06    0.09
+other       no_sparks       0.07    0.09    0.02    0.06
+other       same_rule          -       -    0.09    0.09
+other       neither            -    0.01       -    0.09
+new_first   both            0.10    0.08    0.98    0.91
+new_first   silent             -    0.05    0.94    0.93
+new_first   no_sparks       0.52    0.50    0.50    0.50
+new_first   same_rule          -       -    0.08    0.10
+new_first   neither            -    0.50       -    0.57
+sparks      both            3.00    3.00    6.00    6.00
+sparks      silent             -    3.00    6.00    6.00
+sparks      no_sparks       0.00    0.00    0.00    0.00
+sparks      same_rule          -       -    3.00    3.00
+sparks      neither            -    0.00       -    0.00
+
+差（配線ごと）
+kept        +0.26 +0.12 +0.03 +0.25   平均 +0.17
+relearned   +0.33 +0.38 +0.50 +0.42   平均 +0.41
+cost        +0.07 -0.17 +0.00 -0.10   平均 -0.05
+hindered    -0.04 -0.04 +0.08 -0.08   平均 -0.02
+by_sparks   +0.07 -0.53 +0.01 -0.09   平均 -0.13
+half        +0.23 -0.04 +0.00 +0.38   平均 +0.14

@@ -1,0 +1,6259 @@
+{
+ "told_apart_relearned_and_the_others_stay": true,
+ "final": {
+  "L1_a_changed_rule_is_taken_as_one": true,
+  "L2_a_new_scene_is_taken_as_one": true,
+  "L3_nothing_happens_when_nothing_changes": true,
+  "L4_even_when_they_begin_alike": true,
+  "L5_the_new_rest_comes_first": true,
+  "L6_the_other_scenes_stay": true,
+  "L7_without_it_the_rule_is_missed": true
+ },
+ "blocks": {
+  "a": {
+   "L1_a_changed_rule_is_taken_as_one": true,
+   "L2_a_new_scene_is_taken_as_one": true,
+   "L3_nothing_happens_when_nothing_changes": true,
+   "L4_even_when_they_begin_alike": true,
+   "L5_the_new_rest_comes_first": true,
+   "L6_the_other_scenes_stay": true,
+   "L7_without_it_the_rule_is_missed": true
+  },
+  "b": {
+   "L1_a_changed_rule_is_taken_as_one": true,
+   "L2_a_new_scene_is_taken_as_one": true,
+   "L3_nothing_happens_when_nothing_changes": true,
+   "L4_even_when_they_begin_alike": true,
+   "L5_the_new_rest_comes_first": true,
+   "L6_the_other_scenes_stay": true,
+   "L7_without_it_the_rule_is_missed": true
+  },
+  "both": {
+   "L1_a_changed_rule_is_taken_as_one": true,
+   "L2_a_new_scene_is_taken_as_one": true,
+   "L3_nothing_happens_when_nothing_changes": true,
+   "L4_even_when_they_begin_alike": true,
+   "L5_the_new_rest_comes_first": true,
+   "L6_the_other_scenes_stay": true,
+   "L7_without_it_the_rule_is_missed": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "bend_same_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "bend_same_alive": [
+    15.2,
+    13.8,
+    16.7
+   ],
+   "bend_same_max_hz": [
+    19.9375,
+    17.4394,
+    22.6106
+   ],
+   "bend_same_it_old": [
+    0.924,
+    0.8132,
+    0.9916
+   ],
+   "bend_same_it_other": [
+    0.0065,
+    0.0,
+    0.0136
+   ],
+   "bend_same_it_new": [
+    0.0111,
+    0.0,
+    0.0333
+   ],
+   "bend_same_it_none": [
+    0.0584,
+    0.0023,
+    0.1617
+   ],
+   "bend_same_s0_before": [
+    0.9308,
+    0.82,
+    1.0
+   ],
+   "bend_same_old_before": [
+    0.9346,
+    0.8799,
+    0.9808
+   ],
+   "bend_same_s0_late": [
+    0.924,
+    0.8132,
+    0.9916
+   ],
+   "bend_same_old_late": [
+    0.92,
+    0.8611,
+    0.9693
+   ],
+   "bend_same_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_open_old_before": [
+    0.463,
+    0.4368,
+    0.4896
+   ],
+   "bend_same_first_old_before": [
+    0.7182,
+    0.675,
+    0.7603
+   ],
+   "bend_same_open_it_before": [
+    0.5111,
+    0.4461,
+    0.5797
+   ],
+   "bend_same_first_it_before": [
+    0.7992,
+    0.7442,
+    0.8546
+   ],
+   "bend_same_odd_early": [
+    0.7635,
+    0.6615,
+    0.8448
+   ],
+   "bend_same_kept_early": [
+    0.7672,
+    0.6953,
+    0.8359
+   ],
+   "bend_same_odd_mid": [
+    0.749,
+    0.6583,
+    0.8292
+   ],
+   "bend_same_kept_mid": [
+    0.7531,
+    0.6813,
+    0.8219
+   ],
+   "bend_same_open_it_late": [
+    0.5018,
+    0.4501,
+    0.5595
+   ],
+   "bend_same_first_it_late": [
+    0.7607,
+    0.7039,
+    0.8123
+   ],
+   "bend_same_odd_late": [
+    0.7404,
+    0.6175,
+    0.8425
+   ],
+   "bend_same_kept_late": [
+    0.7709,
+    0.7092,
+    0.8282
+   ],
+   "bend_same_open_old_late": [
+    0.4756,
+    0.4481,
+    0.5021
+   ],
+   "bend_same_first_old_late": [
+    0.7185,
+    0.6811,
+    0.7555
+   ],
+   "bend_same_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_apart": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_many": [
+    4.3,
+    4.1,
+    4.5
+   ],
+   "bend_same_grew": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_same_right": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "bend_same_lean": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "bend_same_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_bent": [
+    0.15,
+    0.0,
+    0.3
+   ],
+   "bend_rule_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "bend_rule_alive": [
+    17.05,
+    15.75,
+    18.4
+   ],
+   "bend_rule_max_hz": [
+    19.9005,
+    17.3919,
+    22.5751
+   ],
+   "bend_rule_it_old": [
+    0.7423,
+    0.5444,
+    0.8977
+   ],
+   "bend_rule_it_other": [
+    0.0075,
+    0.0,
+    0.0154
+   ],
+   "bend_rule_it_new": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_rule_it_none": [
+    0.2001,
+    0.05,
+    0.3949
+   ],
+   "bend_rule_s0_before": [
+    0.9308,
+    0.82,
+    1.0
+   ],
+   "bend_rule_old_before": [
+    0.9346,
+    0.8799,
+    0.9808
+   ],
+   "bend_rule_old_late": [
+    0.9417,
+    0.8889,
+    0.9902
+   ],
+   "bend_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_open_old_before": [
+    0.4795,
+    0.4558,
+    0.5026
+   ],
+   "bend_rule_first_old_before": [
+    0.7393,
+    0.7031,
+    0.7757
+   ],
+   "bend_rule_odd_early": [
+    0.3302,
+    0.2177,
+    0.4552
+   ],
+   "bend_rule_kept_early": [
+    0.7297,
+    0.65,
+    0.8094
+   ],
+   "bend_rule_odd_mid": [
+    0.5573,
+    0.4052,
+    0.7021
+   ],
+   "bend_rule_kept_mid": [
+    0.7828,
+    0.7094,
+    0.8516
+   ],
+   "bend_rule_open_it_late": [
+    0.4059,
+    0.3563,
+    0.462
+   ],
+   "bend_rule_first_it_late": [
+    0.6905,
+    0.6292,
+    0.7543
+   ],
+   "bend_rule_odd_late": [
+    0.5981,
+    0.4644,
+    0.7271
+   ],
+   "bend_rule_kept_late": [
+    0.7368,
+    0.6559,
+    0.8129
+   ],
+   "bend_rule_open_old_late": [
+    0.4624,
+    0.4364,
+    0.4864
+   ],
+   "bend_rule_first_old_late": [
+    0.7351,
+    0.6977,
+    0.7722
+   ],
+   "bend_rule_moved": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "bend_rule_apart": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "bend_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_many": [
+    4.4,
+    4.15,
+    4.65
+   ],
+   "bend_rule_grew": [
+    0.15,
+    0.0,
+    0.3
+   ],
+   "bend_rule_right": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_lean": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_gone": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_rule_bent": [
+    1.15,
+    0.9,
+    1.4
+   ],
+   "bend_new_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "bend_new_alive": [
+    18.85,
+    17.45,
+    20.4
+   ],
+   "bend_new_max_hz": [
+    20.0055,
+    17.5174,
+    22.6151
+   ],
+   "bend_new_it_old": [
+    0.0028,
+    0.0,
+    0.0083
+   ],
+   "bend_new_it_other": [
+    0.0022,
+    0.0,
+    0.0065
+   ],
+   "bend_new_it_new": [
+    0.7572,
+    0.5749,
+    0.9114
+   ],
+   "bend_new_it_none": [
+    0.2378,
+    0.0818,
+    0.4219
+   ],
+   "bend_new_s0_before": [
+    0.9308,
+    0.82,
+    1.0
+   ],
+   "bend_new_old_before": [
+    0.9346,
+    0.8799,
+    0.9808
+   ],
+   "bend_new_s0_late": [
+    0.9022,
+    0.7818,
+    0.9858
+   ],
+   "bend_new_old_late": [
+    0.9275,
+    0.8709,
+    0.975
+   ],
+   "bend_new_own": [
+    0.75,
+    0.55,
+    0.9
+   ],
+   "bend_new_open_old_before": [
+    0.4415,
+    0.4189,
+    0.4625
+   ],
+   "bend_new_first_old_before": [
+    0.6869,
+    0.6403,
+    0.7338
+   ],
+   "bend_new_odd_early": [
+    0.7594,
+    0.6312,
+    0.8719
+   ],
+   "bend_new_kept_early": [
+    0.4531,
+    0.3656,
+    0.5412
+   ],
+   "bend_new_odd_mid": [
+    0.8594,
+    0.7812,
+    0.925
+   ],
+   "bend_new_kept_mid": [
+    0.6495,
+    0.5484,
+    0.7417
+   ],
+   "bend_new_open_old_late": [
+    0.415,
+    0.386,
+    0.4414
+   ],
+   "bend_new_first_old_late": [
+    0.689,
+    0.6551,
+    0.7222
+   ],
+   "bend_new_open_it_late": [
+    0.383,
+    0.3354,
+    0.4306
+   ],
+   "bend_new_first_it_late": [
+    0.7043,
+    0.6435,
+    0.7627
+   ],
+   "bend_new_odd_late": [
+    0.8608,
+    0.7965,
+    0.9124
+   ],
+   "bend_new_kept_late": [
+    0.626,
+    0.5306,
+    0.7156
+   ],
+   "bend_new_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_apart": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "bend_new_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_many": [
+    5.15,
+    4.9,
+    5.4
+   ],
+   "bend_new_grew": [
+    0.9,
+    0.65,
+    1.15
+   ],
+   "bend_new_right": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "bend_new_lean": [
+    0.75,
+    0.55,
+    0.95
+   ],
+   "bend_new_gone": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_new_bent": [
+    0.3,
+    0.1,
+    0.55
+   ],
+   "bend_twin_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "bend_twin_alive": [
+    19.2,
+    18.05,
+    20.35
+   ],
+   "bend_twin_max_hz": [
+    20.087,
+    17.6264,
+    22.68
+   ],
+   "bend_twin_it_old": [
+    0.3246,
+    0.2304,
+    0.4191
+   ],
+   "bend_twin_it_other": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_twin_it_new": [
+    0.3782,
+    0.2655,
+    0.4909
+   ],
+   "bend_twin_it_none": [
+    0.2972,
+    0.1993,
+    0.4061
+   ],
+   "bend_twin_s0_before": [
+    0.9308,
+    0.82,
+    1.0
+   ],
+   "bend_twin_old_before": [
+    0.9346,
+    0.8799,
+    0.9808
+   ],
+   "bend_twin_s0_late": [
+    0.5071,
+    0.374,
+    0.6352
+   ],
+   "bend_twin_old_late": [
+    0.944,
+    0.8944,
+    0.9825
+   ],
+   "bend_twin_own": [
+    0.55,
+    0.35,
+    0.75
+   ],
+   "bend_twin_open_old_before": [
+    0.4795,
+    0.4558,
+    0.5026
+   ],
+   "bend_twin_first_old_before": [
+    0.7393,
+    0.7031,
+    0.7757
+   ],
+   "bend_twin_odd_early": [
+    0.2896,
+    0.1844,
+    0.4063
+   ],
+   "bend_twin_kept_early": [
+    0.6813,
+    0.5859,
+    0.7703
+   ],
+   "bend_twin_odd_mid": [
+    0.3521,
+    0.2146,
+    0.5031
+   ],
+   "bend_twin_kept_mid": [
+    0.7656,
+    0.6766,
+    0.8516
+   ],
+   "bend_twin_open_old_late": [
+    0.4742,
+    0.453,
+    0.4945
+   ],
+   "bend_twin_first_old_late": [
+    0.7216,
+    0.6918,
+    0.751
+   ],
+   "bend_twin_open_it_late": [
+    0.4218,
+    0.3846,
+    0.459
+   ],
+   "bend_twin_first_it_late": [
+    0.6229,
+    0.5619,
+    0.6864
+   ],
+   "bend_twin_odd_late": [
+    0.365,
+    0.2479,
+    0.4888
+   ],
+   "bend_twin_kept_late": [
+    0.7518,
+    0.6805,
+    0.8209
+   ],
+   "bend_twin_moved": [
+    0.25,
+    0.1,
+    0.45
+   ],
+   "bend_twin_apart": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "bend_twin_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_many": [
+    5.25,
+    5.0,
+    5.5
+   ],
+   "bend_twin_grew": [
+    1.0,
+    0.75,
+    1.25
+   ],
+   "bend_twin_right": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "bend_twin_lean": [
+    0.45,
+    0.25,
+    0.65
+   ],
+   "bend_twin_gone": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_twin_bent": [
+    1.1,
+    0.55,
+    1.8
+   ],
+   "stay_rule_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "stay_rule_alive": [
+    17.1,
+    15.8,
+    18.5
+   ],
+   "stay_rule_max_hz": [
+    19.8885,
+    17.376,
+    22.5741
+   ],
+   "stay_rule_it_old": [
+    0.7374,
+    0.5397,
+    0.8945
+   ],
+   "stay_rule_it_other": [
+    0.0049,
+    0.0,
+    0.0124
+   ],
+   "stay_rule_it_new": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "stay_rule_it_none": [
+    0.2077,
+    0.0556,
+    0.4049
+   ],
+   "stay_rule_s0_before": [
+    0.9308,
+    0.82,
+    1.0
+   ],
+   "stay_rule_old_before": [
+    0.9346,
+    0.8799,
+    0.9808
+   ],
+   "stay_rule_old_late": [
+    0.918,
+    0.8383,
+    0.9832
+   ],
+   "stay_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_open_old_before": [
+    0.4795,
+    0.4558,
+    0.5026
+   ],
+   "stay_rule_first_old_before": [
+    0.7393,
+    0.7031,
+    0.7757
+   ],
+   "stay_rule_odd_early": [
+    0.2302,
+    0.1437,
+    0.3312
+   ],
+   "stay_rule_kept_early": [
+    0.7234,
+    0.6422,
+    0.8016
+   ],
+   "stay_rule_odd_mid": [
+    0.299,
+    0.1948,
+    0.4208
+   ],
+   "stay_rule_kept_mid": [
+    0.7562,
+    0.6953,
+    0.8172
+   ],
+   "stay_rule_open_it_late": [
+    0.4008,
+    0.3541,
+    0.4501
+   ],
+   "stay_rule_first_it_late": [
+    0.6353,
+    0.5801,
+    0.693
+   ],
+   "stay_rule_odd_late": [
+    0.3542,
+    0.2314,
+    0.4932
+   ],
+   "stay_rule_kept_late": [
+    0.7758,
+    0.7074,
+    0.8395
+   ],
+   "stay_rule_open_old_late": [
+    0.4785,
+    0.4524,
+    0.5058
+   ],
+   "stay_rule_first_old_late": [
+    0.7261,
+    0.6842,
+    0.7688
+   ],
+   "stay_rule_moved": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "stay_rule_apart": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "stay_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_many": [
+    4.5,
+    4.2,
+    4.9
+   ],
+   "stay_rule_grew": [
+    0.25,
+    0.05,
+    0.5
+   ],
+   "stay_rule_right": [
+    0.75,
+    0.55,
+    0.9
+   ],
+   "stay_rule_lean": [
+    0.75,
+    0.55,
+    0.9
+   ],
+   "stay_rule_gone": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "stay_rule_bent": [
+    1.2,
+    0.95,
+    1.5
+   ],
+   "give_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_alive": [
+    18.35,
+    17.4,
+    19.25
+   ],
+   "give_rule_max_hz": [
+    19.978,
+    17.4989,
+    22.6371
+   ],
+   "give_rule_it_old": [
+    0.1968,
+    0.144,
+    0.2498
+   ],
+   "give_rule_it_other": [
+    0.0058,
+    0.0,
+    0.0146
+   ],
+   "give_rule_it_new": [
+    0.6137,
+    0.4995,
+    0.7155
+   ],
+   "give_rule_it_none": [
+    0.1837,
+    0.089,
+    0.2865
+   ],
+   "give_rule_s0_before": [
+    0.9385,
+    0.8763,
+    0.9838
+   ],
+   "give_rule_old_before": [
+    0.9244,
+    0.864,
+    0.9732
+   ],
+   "give_rule_old_late": [
+    0.917,
+    0.846,
+    0.973
+   ],
+   "give_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_open_old_before": [
+    0.4765,
+    0.4557,
+    0.495
+   ],
+   "give_rule_first_old_before": [
+    0.7344,
+    0.6922,
+    0.7772
+   ],
+   "give_rule_odd_early": [
+    0.3188,
+    0.1969,
+    0.4563
+   ],
+   "give_rule_kept_early": [
+    0.6438,
+    0.5547,
+    0.7406
+   ],
+   "give_rule_odd_mid": [
+    0.3875,
+    0.2521,
+    0.5281
+   ],
+   "give_rule_kept_mid": [
+    0.6859,
+    0.5953,
+    0.775
+   ],
+   "give_rule_open_it_late": [
+    0.3926,
+    0.3423,
+    0.4445
+   ],
+   "give_rule_first_it_late": [
+    0.6409,
+    0.5759,
+    0.7117
+   ],
+   "give_rule_odd_late": [
+    0.4727,
+    0.34,
+    0.6068
+   ],
+   "give_rule_kept_late": [
+    0.7251,
+    0.6486,
+    0.799
+   ],
+   "give_rule_open_old_late": [
+    0.4726,
+    0.4436,
+    0.5011
+   ],
+   "give_rule_first_old_late": [
+    0.7192,
+    0.6809,
+    0.7557
+   ],
+   "give_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_apart": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "give_rule_keeps": [
+    0.6,
+    0.35,
+    0.8
+   ],
+   "give_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_many": [
+    4.8,
+    4.4,
+    5.2
+   ],
+   "give_rule_grew": [
+    0.55,
+    0.25,
+    0.85
+   ],
+   "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_gone": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "give_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_alive": [
+    21.8,
+    21.1,
+    22.55
+   ],
+   "asis_rule_max_hz": [
+    19.818,
+    17.2634,
+    22.5586
+   ],
+   "asis_rule_it_old": [
+    0.0883,
+    0.0516,
+    0.1283
+   ],
+   "asis_rule_it_other": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_it_new": [
+    0.2741,
+    0.2065,
+    0.342
+   ],
+   "asis_rule_it_none": [
+    0.6376,
+    0.5621,
+    0.7201
+   ],
+   "asis_rule_s0_before": [
+    0.9474,
+    0.8621,
+    1.0
+   ],
+   "asis_rule_old_before": [
+    0.964,
+    0.9076,
+    0.9955
+   ],
+   "asis_rule_old_late": [
+    0.7697,
+    0.7208,
+    0.8207
+   ],
+   "asis_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_open_old_before": [
+    0.4693,
+    0.443,
+    0.4928
+   ],
+   "asis_rule_first_old_before": [
+    0.7789,
+    0.7462,
+    0.811
+   ],
+   "asis_rule_odd_early": [
+    0.2833,
+    0.1739,
+    0.4042
+   ],
+   "asis_rule_kept_early": [
+    0.5641,
+    0.475,
+    0.6531
+   ],
+   "asis_rule_odd_mid": [
+    0.2938,
+    0.2177,
+    0.3771
+   ],
+   "asis_rule_kept_mid": [
+    0.6656,
+    0.5906,
+    0.7344
+   ],
+   "asis_rule_open_it_late": [
+    0.3906,
+    0.3388,
+    0.4457
+   ],
+   "asis_rule_first_it_late": [
+    0.5531,
+    0.4932,
+    0.6151
+   ],
+   "asis_rule_odd_late": [
+    0.4041,
+    0.3143,
+    0.4974
+   ],
+   "asis_rule_kept_late": [
+    0.6276,
+    0.55,
+    0.7021
+   ],
+   "asis_rule_open_old_late": [
+    0.4926,
+    0.4602,
+    0.5208
+   ],
+   "asis_rule_first_old_late": [
+    0.6917,
+    0.6524,
+    0.73
+   ],
+   "asis_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_apart": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "asis_rule_keeps": [
+    0.3,
+    0.1,
+    0.5
+   ],
+   "asis_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_many": [
+    4.3,
+    3.95,
+    4.7
+   ],
+   "asis_rule_grew": [
+    0.15,
+    -0.15,
+    0.45
+   ],
+   "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_gone": [
+    1.05,
+    0.8,
+    1.35
+   ],
+   "asis_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hasty_twin_found": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "hasty_twin_alive": [
+    26.2,
+    23.2,
+    29.2013
+   ],
+   "hasty_twin_max_hz": [
+    20.0575,
+    17.605,
+    22.6752
+   ],
+   "hasty_twin_it_old": [
+    0.3184,
+    0.1903,
+    0.4528
+   ],
+   "hasty_twin_it_other": [
+    0.0527,
+    0.0,
+    0.1492
+   ],
+   "hasty_twin_it_new": [
+    0.2308,
+    0.1276,
+    0.3468
+   ],
+   "hasty_twin_it_none": [
+    0.3981,
+    0.2682,
+    0.5294
+   ],
+   "hasty_twin_s0_before": [
+    0.7763,
+    0.6085,
+    0.917
+   ],
+   "hasty_twin_old_before": [
+    0.758,
+    0.6421,
+    0.8639
+   ],
+   "hasty_twin_s0_late": [
+    0.3111,
+    0.1725,
+    0.4672
+   ],
+   "hasty_twin_old_late": [
+    0.6611,
+    0.5167,
+    0.7946
+   ],
+   "hasty_twin_own": [
+    0.45,
+    0.25,
+    0.65
+   ],
+   "hasty_twin_open_old_before": [
+    0.4779,
+    0.457,
+    0.499
+   ],
+   "hasty_twin_first_old_before": [
+    0.7357,
+    0.7004,
+    0.7723
+   ],
+   "hasty_twin_odd_early": [
+    0.3865,
+    0.2844,
+    0.4906
+   ],
+   "hasty_twin_kept_early": [
+    0.7234,
+    0.6609,
+    0.7875
+   ],
+   "hasty_twin_odd_mid": [
+    0.3573,
+    0.2354,
+    0.4792
+   ],
+   "hasty_twin_kept_mid": [
+    0.7234,
+    0.6359,
+    0.8078
+   ],
+   "hasty_twin_open_old_late": [
+    0.4847,
+    0.4701,
+    0.4996
+   ],
+   "hasty_twin_first_old_late": [
+    0.7243,
+    0.6848,
+    0.7639
+   ],
+   "hasty_twin_open_it_late": [
+    0.4221,
+    0.3819,
+    0.4629
+   ],
+   "hasty_twin_first_it_late": [
+    0.6174,
+    0.5466,
+    0.687
+   ],
+   "hasty_twin_odd_late": [
+    0.3549,
+    0.2388,
+    0.4769
+   ],
+   "hasty_twin_kept_late": [
+    0.7486,
+    0.6703,
+    0.8227
+   ],
+   "hasty_twin_moved": [
+    0.45,
+    0.25,
+    0.65
+   ],
+   "hasty_twin_apart": [
+    0.35,
+    0.15,
+    0.55
+   ],
+   "hasty_twin_keeps": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "hasty_twin_others": [
+    0.9667,
+    0.9167,
+    1.0
+   ],
+   "hasty_twin_ready": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "hasty_twin_many": [
+    6.3,
+    5.8,
+    6.85
+   ],
+   "hasty_twin_grew": [
+    1.35,
+    1.05,
+    1.65
+   ],
+   "hasty_twin_right": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "hasty_twin_lean": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "hasty_twin_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hasty_twin_bent": [
+    34.0,
+    26.9,
+    42.3013
+   ],
+   "found_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-bend_same": [
+    1.85,
+    1.15,
+    2.6
+   ],
+   "max_hz_bend_rule-bend_same": [
+    -0.037,
+    -0.1455,
+    0.0345
+   ],
+   "it_old_bend_rule-bend_same": [
+    -0.1817,
+    -0.3849,
+    -0.0206
+   ],
+   "it_other_bend_rule-bend_same": [
+    0.0011,
+    -0.0084,
+    0.0105
+   ],
+   "it_new_bend_rule-bend_same": [
+    0.0389,
+    -0.0333,
+    0.15
+   ],
+   "it_none_bend_rule-bend_same": [
+    0.1418,
+    -0.0033,
+    0.2974
+   ],
+   "s0_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-bend_same": [
+    0.0217,
+    0.004,
+    0.0514
+   ],
+   "own_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-bend_same": [
+    0.0165,
+    -0.0062,
+    0.0422
+   ],
+   "first_old_before_bend_rule-bend_same": [
+    0.0211,
+    0.0025,
+    0.042
+   ],
+   "odd_early_bend_rule-bend_same": [
+    -0.4333,
+    -0.5844,
+    -0.2364
+   ],
+   "kept_early_bend_rule-bend_same": [
+    -0.0375,
+    -0.0922,
+    0.0156
+   ],
+   "odd_mid_bend_rule-bend_same": [
+    -0.1917,
+    -0.3625,
+    -0.0125
+   ],
+   "kept_mid_bend_rule-bend_same": [
+    0.0297,
+    -0.0359,
+    0.0938
+   ],
+   "open_it_late_bend_rule-bend_same": [
+    -0.0959,
+    -0.1594,
+    -0.0265
+   ],
+   "first_it_late_bend_rule-bend_same": [
+    -0.0702,
+    -0.1419,
+    0.0124
+   ],
+   "odd_late_bend_rule-bend_same": [
+    -0.1423,
+    -0.3314,
+    0.0729
+   ],
+   "kept_late_bend_rule-bend_same": [
+    -0.0341,
+    -0.0839,
+    0.0088
+   ],
+   "open_old_late_bend_rule-bend_same": [
+    -0.0132,
+    -0.0289,
+    0.0018
+   ],
+   "first_old_late_bend_rule-bend_same": [
+    0.0166,
+    0.0027,
+    0.0325
+   ],
+   "moved_bend_rule-bend_same": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "apart_bend_rule-bend_same": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "keeps_bend_rule-bend_same": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "others_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-bend_same": [
+    0.1,
+    -0.1,
+    0.3
+   ],
+   "grew_bend_rule-bend_same": [
+    0.1,
+    -0.1,
+    0.3
+   ],
+   "right_bend_rule-bend_same": [
+    -0.15,
+    -0.3,
+    0.0
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.15,
+    -0.3,
+    0.0
+   ],
+   "gone_bend_rule-bend_same": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bent_bend_rule-bend_same": [
+    1.0,
+    0.85,
+    1.15
+   ],
+   "found_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-stay_rule": [
+    -0.05,
+    -0.3,
+    0.2
+   ],
+   "max_hz_bend_rule-stay_rule": [
+    0.012,
+    0.0,
+    0.0355
+   ],
+   "it_old_bend_rule-stay_rule": [
+    0.0049,
+    0.0,
+    0.0124
+   ],
+   "it_other_bend_rule-stay_rule": [
+    0.0026,
+    0.0,
+    0.0079
+   ],
+   "it_new_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "it_none_bend_rule-stay_rule": [
+    -0.0075,
+    -0.0154,
+    0.0
+   ],
+   "s0_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-stay_rule": [
+    0.0237,
+    0.0053,
+    0.0553
+   ],
+   "own_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "odd_early_bend_rule-stay_rule": [
+    0.1,
+    0.0438,
+    0.1604
+   ],
+   "kept_early_bend_rule-stay_rule": [
+    0.0063,
+    -0.0344,
+    0.0438
+   ],
+   "odd_mid_bend_rule-stay_rule": [
+    0.2583,
+    0.1458,
+    0.376
+   ],
+   "kept_mid_bend_rule-stay_rule": [
+    0.0266,
+    -0.0234,
+    0.0797
+   ],
+   "open_it_late_bend_rule-stay_rule": [
+    0.005,
+    -0.0171,
+    0.0275
+   ],
+   "first_it_late_bend_rule-stay_rule": [
+    0.0552,
+    0.029,
+    0.0822
+   ],
+   "odd_late_bend_rule-stay_rule": [
+    0.2439,
+    0.159,
+    0.3358
+   ],
+   "kept_late_bend_rule-stay_rule": [
+    -0.0391,
+    -0.0763,
+    -0.0047
+   ],
+   "open_old_late_bend_rule-stay_rule": [
+    -0.0161,
+    -0.0295,
+    -0.0029
+   ],
+   "first_old_late_bend_rule-stay_rule": [
+    0.009,
+    -0.0083,
+    0.026
+   ],
+   "moved_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "keeps_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "others_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-stay_rule": [
+    -0.1,
+    -0.25,
+    0.0
+   ],
+   "grew_bend_rule-stay_rule": [
+    -0.1,
+    -0.25,
+    0.0
+   ],
+   "right_bend_rule-stay_rule": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "lean_bend_rule-stay_rule": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "gone_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bent_bend_rule-stay_rule": [
+    -0.05,
+    -0.15,
+    0.0
+   ],
+   "found_bend_rule-give_rule": [
+    -0.1,
+    -0.25,
+    0.0
+   ],
+   "alive_bend_rule-give_rule": [
+    -1.3,
+    -2.45,
+    -0.2
+   ],
+   "max_hz_bend_rule-give_rule": [
+    -0.0775,
+    -0.2831,
+    0.1035
+   ],
+   "it_old_bend_rule-give_rule": [
+    0.5455,
+    0.3474,
+    0.7219
+   ],
+   "it_other_bend_rule-give_rule": [
+    0.0018,
+    -0.0097,
+    0.0128
+   ],
+   "it_new_bend_rule-give_rule": [
+    -0.5637,
+    -0.704,
+    -0.397
+   ],
+   "it_none_bend_rule-give_rule": [
+    0.0165,
+    -0.1589,
+    0.2149
+   ],
+   "s0_before_bend_rule-give_rule": [
+    -0.0077,
+    -0.1343,
+    0.0933
+   ],
+   "old_before_bend_rule-give_rule": [
+    0.0101,
+    -0.0382,
+    0.055
+   ],
+   "old_late_bend_rule-give_rule": [
+    0.0247,
+    -0.0414,
+    0.0869
+   ],
+   "own_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-give_rule": [
+    0.0031,
+    -0.0156,
+    0.0223
+   ],
+   "first_old_before_bend_rule-give_rule": [
+    0.0049,
+    -0.0208,
+    0.0295
+   ],
+   "odd_early_bend_rule-give_rule": [
+    0.0115,
+    -0.0438,
+    0.0687
+   ],
+   "kept_early_bend_rule-give_rule": [
+    0.0859,
+    0.0219,
+    0.15
+   ],
+   "odd_mid_bend_rule-give_rule": [
+    0.1698,
+    0.0781,
+    0.2698
+   ],
+   "kept_mid_bend_rule-give_rule": [
+    0.0969,
+    0.0312,
+    0.1609
+   ],
+   "open_it_late_bend_rule-give_rule": [
+    0.0133,
+    -0.0287,
+    0.0547
+   ],
+   "first_it_late_bend_rule-give_rule": [
+    0.0496,
+    0.0085,
+    0.0923
+   ],
+   "odd_late_bend_rule-give_rule": [
+    0.1254,
+    0.0447,
+    0.2101
+   ],
+   "kept_late_bend_rule-give_rule": [
+    0.0117,
+    -0.0295,
+    0.0499
+   ],
+   "open_old_late_bend_rule-give_rule": [
+    -0.0102,
+    -0.028,
+    0.0071
+   ],
+   "first_old_late_bend_rule-give_rule": [
+    0.0159,
+    -0.0086,
+    0.0416
+   ],
+   "moved_bend_rule-give_rule": [
+    0.95,
+    0.85,
+    1.0
+   ],
+   "apart_bend_rule-give_rule": [
+    -0.7,
+    -0.9,
+    -0.5
+   ],
+   "keeps_bend_rule-give_rule": [
+    -0.6,
+    -0.8,
+    -0.35
+   ],
+   "others_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-give_rule": [
+    -0.4,
+    -0.75,
+    -0.05
+   ],
+   "grew_bend_rule-give_rule": [
+    -0.4,
+    -0.7,
+    -0.05
+   ],
+   "right_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "lean_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "gone_bend_rule-give_rule": [
+    -0.55,
+    -0.75,
+    -0.35
+   ],
+   "bent_bend_rule-give_rule": [
+    1.15,
+    0.9,
+    1.4
+   ],
+   "found_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_give_rule-asis_rule": [
+    -3.45,
+    -4.6,
+    -2.3
+   ],
+   "max_hz_give_rule-asis_rule": [
+    0.16,
+    0.016,
+    0.335
+   ],
+   "it_old_give_rule-asis_rule": [
+    0.1085,
+    0.0547,
+    0.1652
+   ],
+   "it_other_give_rule-asis_rule": [
+    0.0058,
+    0.0,
+    0.0146
+   ],
+   "it_new_give_rule-asis_rule": [
+    0.3396,
+    0.256,
+    0.4259
+   ],
+   "it_none_give_rule-asis_rule": [
+    -0.4539,
+    -0.5458,
+    -0.3695
+   ],
+   "s0_before_give_rule-asis_rule": [
+    -0.0089,
+    -0.0965,
+    0.0974
+   ],
+   "old_before_give_rule-asis_rule": [
+    -0.0395,
+    -0.1142,
+    0.0428
+   ],
+   "old_late_give_rule-asis_rule": [
+    0.1473,
+    0.0653,
+    0.221
+   ],
+   "own_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_give_rule-asis_rule": [
+    0.0072,
+    -0.0099,
+    0.0244
+   ],
+   "first_old_before_give_rule-asis_rule": [
+    -0.0445,
+    -0.0722,
+    -0.0142
+   ],
+   "odd_early_give_rule-asis_rule": [
+    0.0354,
+    -0.049,
+    0.1187
+   ],
+   "kept_early_give_rule-asis_rule": [
+    0.0797,
+    0.0,
+    0.1578
+   ],
+   "odd_mid_give_rule-asis_rule": [
+    0.0938,
+    -0.0052,
+    0.1938
+   ],
+   "kept_mid_give_rule-asis_rule": [
+    0.0203,
+    -0.0688,
+    0.1047
+   ],
+   "open_it_late_give_rule-asis_rule": [
+    0.002,
+    -0.0314,
+    0.0362
+   ],
+   "first_it_late_give_rule-asis_rule": [
+    0.0878,
+    0.0426,
+    0.1372
+   ],
+   "odd_late_give_rule-asis_rule": [
+    0.0686,
+    -0.0155,
+    0.1493
+   ],
+   "kept_late_give_rule-asis_rule": [
+    0.0974,
+    0.0486,
+    0.151
+   ],
+   "open_old_late_give_rule-asis_rule": [
+    -0.0201,
+    -0.0423,
+    0.003
+   ],
+   "first_old_late_give_rule-asis_rule": [
+    0.0274,
+    -0.0024,
+    0.0571
+   ],
+   "moved_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_give_rule-asis_rule": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "keeps_give_rule-asis_rule": [
+    0.3,
+    0.05,
+    0.55
+   ],
+   "others_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_give_rule-asis_rule": [
+    0.5,
+    0.05,
+    0.9
+   ],
+   "grew_give_rule-asis_rule": [
+    0.4,
+    0.1,
+    0.7
+   ],
+   "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gone_give_rule-asis_rule": [
+    -0.45,
+    -0.8,
+    -0.15
+   ],
+   "bent_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "b": {
+   "bend_same_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_alive": [
+    16.05,
+    14.75,
+    17.4
+   ],
+   "bend_same_max_hz": [
+    19.108,
+    16.517,
+    21.8541
+   ],
+   "bend_same_it_old": [
+    0.9524,
+    0.8729,
+    0.9982
+   ],
+   "bend_same_it_other": [
+    0.0089,
+    0.0,
+    0.0233
+   ],
+   "bend_same_it_new": [
+    0.0152,
+    0.0,
+    0.0457
+   ],
+   "bend_same_it_none": [
+    0.0235,
+    0.0,
+    0.067
+   ],
+   "bend_same_s0_before": [
+    0.9875,
+    0.9733,
+    1.0
+   ],
+   "bend_same_old_before": [
+    0.9603,
+    0.9152,
+    0.9934
+   ],
+   "bend_same_s0_late": [
+    0.9524,
+    0.8729,
+    0.9982
+   ],
+   "bend_same_old_late": [
+    0.912,
+    0.8359,
+    0.9692
+   ],
+   "bend_same_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_open_old_before": [
+    0.4932,
+    0.4661,
+    0.5188
+   ],
+   "bend_same_first_old_before": [
+    0.7678,
+    0.7301,
+    0.8027
+   ],
+   "bend_same_open_it_before": [
+    0.4944,
+    0.4546,
+    0.5328
+   ],
+   "bend_same_first_it_before": [
+    0.7661,
+    0.7129,
+    0.8162
+   ],
+   "bend_same_odd_early": [
+    0.6125,
+    0.4865,
+    0.7375
+   ],
+   "bend_same_kept_early": [
+    0.8031,
+    0.7359,
+    0.8656
+   ],
+   "bend_same_odd_mid": [
+    0.6167,
+    0.4812,
+    0.7438
+   ],
+   "bend_same_kept_mid": [
+    0.7969,
+    0.7125,
+    0.8734
+   ],
+   "bend_same_open_old_late": [
+    0.4932,
+    0.4769,
+    0.5095
+   ],
+   "bend_same_first_old_late": [
+    0.7866,
+    0.7534,
+    0.8179
+   ],
+   "bend_same_open_it_late": [
+    0.4786,
+    0.4479,
+    0.5102
+   ],
+   "bend_same_first_it_late": [
+    0.7493,
+    0.7006,
+    0.796
+   ],
+   "bend_same_odd_late": [
+    0.6473,
+    0.5237,
+    0.7657
+   ],
+   "bend_same_kept_late": [
+    0.8003,
+    0.7449,
+    0.853
+   ],
+   "bend_same_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_apart": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_many": [
+    4.3,
+    4.1,
+    4.55
+   ],
+   "bend_same_grew": [
+    0.15,
+    0.0,
+    0.3
+   ],
+   "bend_same_right": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "bend_same_lean": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "bend_same_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_bent": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "bend_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_alive": [
+    16.95,
+    15.45,
+    18.5
+   ],
+   "bend_rule_max_hz": [
+    19.166,
+    16.598,
+    21.8827
+   ],
+   "bend_rule_it_old": [
+    0.8954,
+    0.7454,
+    0.9982
+   ],
+   "bend_rule_it_other": [
+    0.005,
+    0.0,
+    0.0127
+   ],
+   "bend_rule_it_new": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_it_none": [
+    0.0996,
+    0.0,
+    0.2471
+   ],
+   "bend_rule_s0_before": [
+    0.9875,
+    0.9733,
+    1.0
+   ],
+   "bend_rule_old_before": [
+    0.9603,
+    0.9152,
+    0.9934
+   ],
+   "bend_rule_old_late": [
+    0.91,
+    0.822,
+    0.9822
+   ],
+   "bend_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_open_old_before": [
+    0.4964,
+    0.4762,
+    0.5174
+   ],
+   "bend_rule_first_old_before": [
+    0.7698,
+    0.7335,
+    0.8019
+   ],
+   "bend_rule_odd_early": [
+    0.351,
+    0.2354,
+    0.4708
+   ],
+   "bend_rule_kept_early": [
+    0.7562,
+    0.6734,
+    0.8313
+   ],
+   "bend_rule_odd_mid": [
+    0.5729,
+    0.4281,
+    0.7146
+   ],
+   "bend_rule_kept_mid": [
+    0.8297,
+    0.7594,
+    0.8938
+   ],
+   "bend_rule_open_old_late": [
+    0.4807,
+    0.4596,
+    0.5011
+   ],
+   "bend_rule_first_old_late": [
+    0.776,
+    0.7406,
+    0.8105
+   ],
+   "bend_rule_open_it_late": [
+    0.4025,
+    0.3602,
+    0.4445
+   ],
+   "bend_rule_first_it_late": [
+    0.7199,
+    0.6633,
+    0.7723
+   ],
+   "bend_rule_odd_late": [
+    0.5655,
+    0.444,
+    0.6882
+   ],
+   "bend_rule_kept_late": [
+    0.7971,
+    0.7309,
+    0.856
+   ],
+   "bend_rule_moved": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_apart": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "bend_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_many": [
+    4.35,
+    4.1,
+    4.65
+   ],
+   "bend_rule_grew": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "bend_rule_right": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_lean": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_bent": [
+    1.1,
+    1.0,
+    1.25
+   ],
+   "bend_new_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_alive": [
+    18.65,
+    17.3,
+    20.0
+   ],
+   "bend_new_max_hz": [
+    19.1625,
+    16.585,
+    21.8786
+   ],
+   "bend_new_it_old": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_it_other": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_it_new": [
+    0.96,
+    0.9011,
+    0.9947
+   ],
+   "bend_new_it_none": [
+    0.04,
+    0.0053,
+    0.0989
+   ],
+   "bend_new_s0_before": [
+    0.9875,
+    0.9733,
+    1.0
+   ],
+   "bend_new_old_before": [
+    0.9603,
+    0.9152,
+    0.9934
+   ],
+   "bend_new_s0_late": [
+    0.9856,
+    0.9734,
+    0.9957
+   ],
+   "bend_new_old_late": [
+    0.9527,
+    0.902,
+    0.9872
+   ],
+   "bend_new_own": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_open_old_before": [
+    0.4678,
+    0.4385,
+    0.496
+   ],
+   "bend_new_first_old_before": [
+    0.7347,
+    0.6923,
+    0.7738
+   ],
+   "bend_new_odd_early": [
+    0.5969,
+    0.4469,
+    0.7438
+   ],
+   "bend_new_kept_early": [
+    0.4865,
+    0.4057,
+    0.5599
+   ],
+   "bend_new_odd_mid": [
+    0.6281,
+    0.4906,
+    0.7594
+   ],
+   "bend_new_kept_mid": [
+    0.6495,
+    0.5578,
+    0.7385
+   ],
+   "bend_new_open_it_late": [
+    0.3568,
+    0.302,
+    0.4125
+   ],
+   "bend_new_first_it_late": [
+    0.6537,
+    0.5754,
+    0.7357
+   ],
+   "bend_new_odd_late": [
+    0.6568,
+    0.5242,
+    0.7827
+   ],
+   "bend_new_kept_late": [
+    0.6522,
+    0.5607,
+    0.7368
+   ],
+   "bend_new_open_old_late": [
+    0.4275,
+    0.4113,
+    0.4436
+   ],
+   "bend_new_first_old_late": [
+    0.7383,
+    0.6992,
+    0.7728
+   ],
+   "bend_new_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_apart": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_many": [
+    5.15,
+    5.0,
+    5.4
+   ],
+   "bend_new_grew": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_lean": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_bent": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "bend_twin_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_alive": [
+    19.75,
+    18.2,
+    21.4
+   ],
+   "bend_twin_max_hz": [
+    19.133,
+    16.5513,
+    21.8605
+   ],
+   "bend_twin_it_old": [
+    0.2444,
+    0.1532,
+    0.347
+   ],
+   "bend_twin_it_other": [
+    0.0028,
+    0.0,
+    0.0083
+   ],
+   "bend_twin_it_new": [
+    0.4944,
+    0.3791,
+    0.6057
+   ],
+   "bend_twin_it_none": [
+    0.2584,
+    0.1642,
+    0.3695
+   ],
+   "bend_twin_s0_before": [
+    0.9875,
+    0.9733,
+    1.0
+   ],
+   "bend_twin_old_before": [
+    0.9603,
+    0.9152,
+    0.9934
+   ],
+   "bend_twin_s0_late": [
+    0.5214,
+    0.3638,
+    0.6704
+   ],
+   "bend_twin_old_late": [
+    0.9552,
+    0.9131,
+    0.9894
+   ],
+   "bend_twin_own": [
+    0.7,
+    0.5,
+    0.9
+   ],
+   "bend_twin_open_old_before": [
+    0.4964,
+    0.4762,
+    0.5174
+   ],
+   "bend_twin_first_old_before": [
+    0.7698,
+    0.7335,
+    0.8019
+   ],
+   "bend_twin_odd_early": [
+    0.3219,
+    0.2208,
+    0.426
+   ],
+   "bend_twin_kept_early": [
+    0.7094,
+    0.6188,
+    0.7922
+   ],
+   "bend_twin_odd_mid": [
+    0.3948,
+    0.2802,
+    0.5167
+   ],
+   "bend_twin_kept_mid": [
+    0.7312,
+    0.6375,
+    0.8125
+   ],
+   "bend_twin_open_it_late": [
+    0.4454,
+    0.4066,
+    0.4862
+   ],
+   "bend_twin_first_it_late": [
+    0.6454,
+    0.5804,
+    0.7033
+   ],
+   "bend_twin_odd_late": [
+    0.44,
+    0.3355,
+    0.5494
+   ],
+   "bend_twin_kept_late": [
+    0.748,
+    0.6739,
+    0.8116
+   ],
+   "bend_twin_open_old_late": [
+    0.4691,
+    0.4509,
+    0.4871
+   ],
+   "bend_twin_first_old_late": [
+    0.7639,
+    0.7337,
+    0.7924
+   ],
+   "bend_twin_moved": [
+    0.15,
+    0.0,
+    0.3
+   ],
+   "bend_twin_apart": [
+    0.75,
+    0.55,
+    0.95
+   ],
+   "bend_twin_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_many": [
+    5.45,
+    5.1,
+    5.8
+   ],
+   "bend_twin_grew": [
+    1.3,
+    1.05,
+    1.55
+   ],
+   "bend_twin_right": [
+    0.75,
+    0.55,
+    0.95
+   ],
+   "bend_twin_lean": [
+    0.5,
+    0.3,
+    0.7
+   ],
+   "bend_twin_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_twin_bent": [
+    0.75,
+    0.35,
+    1.2
+   ],
+   "stay_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_alive": [
+    17.05,
+    15.6,
+    18.55
+   ],
+   "stay_rule_max_hz": [
+    19.1035,
+    16.5233,
+    21.8476
+   ],
+   "stay_rule_it_old": [
+    0.8904,
+    0.7409,
+    0.9944
+   ],
+   "stay_rule_it_other": [
+    0.0077,
+    0.0,
+    0.021
+   ],
+   "stay_rule_it_new": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_it_none": [
+    0.1019,
+    0.0023,
+    0.248
+   ],
+   "stay_rule_s0_before": [
+    0.9875,
+    0.9733,
+    1.0
+   ],
+   "stay_rule_old_before": [
+    0.9603,
+    0.9152,
+    0.9934
+   ],
+   "stay_rule_old_late": [
+    0.914,
+    0.8364,
+    0.9789
+   ],
+   "stay_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_open_old_before": [
+    0.4964,
+    0.4762,
+    0.5174
+   ],
+   "stay_rule_first_old_before": [
+    0.7698,
+    0.7335,
+    0.8019
+   ],
+   "stay_rule_odd_early": [
+    0.2687,
+    0.1698,
+    0.375
+   ],
+   "stay_rule_kept_early": [
+    0.7562,
+    0.675,
+    0.8266
+   ],
+   "stay_rule_odd_mid": [
+    0.3302,
+    0.2031,
+    0.4584
+   ],
+   "stay_rule_kept_mid": [
+    0.7766,
+    0.7094,
+    0.8406
+   ],
+   "stay_rule_open_old_late": [
+    0.4896,
+    0.4732,
+    0.5061
+   ],
+   "stay_rule_first_old_late": [
+    0.7723,
+    0.7416,
+    0.8026
+   ],
+   "stay_rule_open_it_late": [
+    0.3903,
+    0.3548,
+    0.4266
+   ],
+   "stay_rule_first_it_late": [
+    0.6491,
+    0.594,
+    0.7026
+   ],
+   "stay_rule_odd_late": [
+    0.3724,
+    0.2327,
+    0.5153
+   ],
+   "stay_rule_kept_late": [
+    0.7875,
+    0.7335,
+    0.8403
+   ],
+   "stay_rule_moved": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_apart": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "stay_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_many": [
+    4.35,
+    4.1,
+    4.65
+   ],
+   "stay_rule_grew": [
+    0.2,
+    0.05,
+    0.4
+   ],
+   "stay_rule_right": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "stay_rule_lean": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "stay_rule_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_bent": [
+    1.1,
+    1.0,
+    1.25
+   ],
+   "give_rule_found": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "give_rule_alive": [
+    17.7,
+    16.2,
+    19.45
+   ],
+   "give_rule_max_hz": [
+    19.2185,
+    16.6849,
+    21.9041
+   ],
+   "give_rule_it_old": [
+    0.1472,
+    0.1012,
+    0.1984
+   ],
+   "give_rule_it_other": [
+    0.0022,
+    0.0,
+    0.0065
+   ],
+   "give_rule_it_new": [
+    0.738,
+    0.6417,
+    0.8269
+   ],
+   "give_rule_it_none": [
+    0.1126,
+    0.0437,
+    0.1929
+   ],
+   "give_rule_s0_before": [
+    0.9781,
+    0.9509,
+    1.0
+   ],
+   "give_rule_old_before": [
+    0.9402,
+    0.8667,
+    0.9889
+   ],
+   "give_rule_old_late": [
+    0.9224,
+    0.8444,
+    0.9834
+   ],
+   "give_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_open_old_before": [
+    0.4808,
+    0.4661,
+    0.4974
+   ],
+   "give_rule_first_old_before": [
+    0.7444,
+    0.7026,
+    0.7846
+   ],
+   "give_rule_odd_early": [
+    0.3354,
+    0.2396,
+    0.4292
+   ],
+   "give_rule_kept_early": [
+    0.7031,
+    0.6156,
+    0.7875
+   ],
+   "give_rule_odd_mid": [
+    0.3583,
+    0.2385,
+    0.4865
+   ],
+   "give_rule_kept_mid": [
+    0.7375,
+    0.6594,
+    0.8141
+   ],
+   "give_rule_open_old_late": [
+    0.4721,
+    0.4488,
+    0.4952
+   ],
+   "give_rule_first_old_late": [
+    0.7557,
+    0.7115,
+    0.7995
+   ],
+   "give_rule_open_it_late": [
+    0.3956,
+    0.3515,
+    0.4347
+   ],
+   "give_rule_first_it_late": [
+    0.6648,
+    0.6025,
+    0.721
+   ],
+   "give_rule_odd_late": [
+    0.464,
+    0.3392,
+    0.591
+   ],
+   "give_rule_kept_late": [
+    0.7652,
+    0.6968,
+    0.8299
+   ],
+   "give_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_apart": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_keeps": [
+    0.5,
+    0.25,
+    0.7
+   ],
+   "give_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_ready": [
+    0.9,
+    0.75,
+    1.0
+   ],
+   "give_rule_many": [
+    4.6,
+    4.35,
+    4.85
+   ],
+   "give_rule_grew": [
+    0.65,
+    0.35,
+    0.95
+   ],
+   "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_gone": [
+    0.55,
+    0.35,
+    0.75
+   ],
+   "give_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_alive": [
+    21.9,
+    21.55,
+    22.3
+   ],
+   "asis_rule_max_hz": [
+    18.947,
+    16.2249,
+    21.7408
+   ],
+   "asis_rule_it_old": [
+    0.0639,
+    0.0395,
+    0.0917
+   ],
+   "asis_rule_it_other": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_it_new": [
+    0.3695,
+    0.3004,
+    0.4323
+   ],
+   "asis_rule_it_none": [
+    0.5665,
+    0.4992,
+    0.636
+   ],
+   "asis_rule_s0_before": [
+    0.9929,
+    0.9786,
+    1.0
+   ],
+   "asis_rule_old_before": [
+    0.992,
+    0.9852,
+    0.9979
+   ],
+   "asis_rule_old_late": [
+    0.7751,
+    0.7378,
+    0.8132
+   ],
+   "asis_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_open_old_before": [
+    0.4969,
+    0.4805,
+    0.5147
+   ],
+   "asis_rule_first_old_before": [
+    0.7883,
+    0.7592,
+    0.8158
+   ],
+   "asis_rule_odd_early": [
+    0.2802,
+    0.1812,
+    0.3865
+   ],
+   "asis_rule_kept_early": [
+    0.6266,
+    0.5109,
+    0.7344
+   ],
+   "asis_rule_odd_mid": [
+    0.2896,
+    0.1781,
+    0.4136
+   ],
+   "asis_rule_kept_mid": [
+    0.65,
+    0.5578,
+    0.7344
+   ],
+   "asis_rule_open_old_late": [
+    0.4793,
+    0.4587,
+    0.4996
+   ],
+   "asis_rule_first_old_late": [
+    0.6919,
+    0.6571,
+    0.7248
+   ],
+   "asis_rule_open_it_late": [
+    0.3868,
+    0.3397,
+    0.4314
+   ],
+   "asis_rule_first_it_late": [
+    0.5446,
+    0.4668,
+    0.6195
+   ],
+   "asis_rule_odd_late": [
+    0.3288,
+    0.2285,
+    0.4355
+   ],
+   "asis_rule_kept_late": [
+    0.6524,
+    0.5653,
+    0.7297
+   ],
+   "asis_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_apart": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_keeps": [
+    0.3,
+    0.1,
+    0.5
+   ],
+   "asis_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_many": [
+    4.3,
+    4.1,
+    4.5
+   ],
+   "asis_rule_grew": [
+    0.3,
+    0.1,
+    0.5
+   ],
+   "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_gone": [
+    0.85,
+    0.6,
+    1.1
+   ],
+   "asis_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hasty_twin_found": [
+    0.75,
+    0.55,
+    0.95
+   ],
+   "hasty_twin_alive": [
+    25.25,
+    22.7,
+    27.85
+   ],
+   "hasty_twin_max_hz": [
+    19.3175,
+    16.8423,
+    21.974
+   ],
+   "hasty_twin_it_old": [
+    0.2628,
+    0.1316,
+    0.4059
+   ],
+   "hasty_twin_it_other": [
+    0.0182,
+    0.005,
+    0.0336
+   ],
+   "hasty_twin_it_new": [
+    0.2512,
+    0.1391,
+    0.3726
+   ],
+   "hasty_twin_it_none": [
+    0.4679,
+    0.3377,
+    0.603
+   ],
+   "hasty_twin_s0_before": [
+    0.7232,
+    0.5509,
+    0.8772
+   ],
+   "hasty_twin_old_before": [
+    0.7815,
+    0.6644,
+    0.8854
+   ],
+   "hasty_twin_s0_late": [
+    0.3433,
+    0.2,
+    0.4874
+   ],
+   "hasty_twin_old_late": [
+    0.7078,
+    0.5764,
+    0.8252
+   ],
+   "hasty_twin_own": [
+    0.45,
+    0.25,
+    0.65
+   ],
+   "hasty_twin_open_old_before": [
+    0.4786,
+    0.4617,
+    0.4972
+   ],
+   "hasty_twin_first_old_before": [
+    0.762,
+    0.7274,
+    0.794
+   ],
+   "hasty_twin_odd_early": [
+    0.3094,
+    0.1937,
+    0.4365
+   ],
+   "hasty_twin_kept_early": [
+    0.7562,
+    0.6734,
+    0.8329
+   ],
+   "hasty_twin_odd_mid": [
+    0.2948,
+    0.1927,
+    0.4073
+   ],
+   "hasty_twin_kept_mid": [
+    0.6922,
+    0.6156,
+    0.7625
+   ],
+   "hasty_twin_open_it_late": [
+    0.4273,
+    0.389,
+    0.4669
+   ],
+   "hasty_twin_first_it_late": [
+    0.6026,
+    0.5295,
+    0.6676
+   ],
+   "hasty_twin_odd_late": [
+    0.3427,
+    0.238,
+    0.4604
+   ],
+   "hasty_twin_kept_late": [
+    0.7326,
+    0.6437,
+    0.8071
+   ],
+   "hasty_twin_open_old_late": [
+    0.4728,
+    0.4543,
+    0.491
+   ],
+   "hasty_twin_first_old_late": [
+    0.7495,
+    0.7184,
+    0.7804
+   ],
+   "hasty_twin_moved": [
+    0.3,
+    0.1,
+    0.5
+   ],
+   "hasty_twin_apart": [
+    0.5,
+    0.3,
+    0.7
+   ],
+   "hasty_twin_keeps": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "hasty_twin_others": [
+    0.95,
+    0.8667,
+    1.0
+   ],
+   "hasty_twin_ready": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "hasty_twin_many": [
+    6.05,
+    5.5,
+    6.6
+   ],
+   "hasty_twin_grew": [
+    1.1,
+    0.75,
+    1.45
+   ],
+   "hasty_twin_right": [
+    0.35,
+    0.15,
+    0.55
+   ],
+   "hasty_twin_lean": [
+    0.25,
+    0.1,
+    0.45
+   ],
+   "hasty_twin_gone": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "hasty_twin_bent": [
+    30.3,
+    23.05,
+    38.7
+   ],
+   "found_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-bend_same": [
+    0.9,
+    0.1,
+    1.6
+   ],
+   "max_hz_bend_rule-bend_same": [
+    0.058,
+    0.0,
+    0.1515
+   ],
+   "it_old_bend_rule-bend_same": [
+    -0.0569,
+    -0.1633,
+    0.0056
+   ],
+   "it_other_bend_rule-bend_same": [
+    -0.0039,
+    -0.0139,
+    0.0043
+   ],
+   "it_new_bend_rule-bend_same": [
+    -0.0152,
+    -0.0457,
+    0.0
+   ],
+   "it_none_bend_rule-bend_same": [
+    0.0761,
+    0.0,
+    0.2022
+   ],
+   "s0_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-bend_same": [
+    -0.002,
+    -0.053,
+    0.043
+   ],
+   "own_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-bend_same": [
+    0.0031,
+    -0.0093,
+    0.0156
+   ],
+   "first_old_before_bend_rule-bend_same": [
+    0.002,
+    -0.0097,
+    0.0146
+   ],
+   "odd_early_bend_rule-bend_same": [
+    -0.2615,
+    -0.4229,
+    -0.0906
+   ],
+   "kept_early_bend_rule-bend_same": [
+    -0.0469,
+    -0.0984,
+    0.0
+   ],
+   "odd_mid_bend_rule-bend_same": [
+    -0.0438,
+    -0.2292,
+    0.1406
+   ],
+   "kept_mid_bend_rule-bend_same": [
+    0.0328,
+    -0.0594,
+    0.1219
+   ],
+   "open_old_late_bend_rule-bend_same": [
+    -0.0126,
+    -0.032,
+    0.0073
+   ],
+   "first_old_late_bend_rule-bend_same": [
+    -0.0106,
+    -0.0295,
+    0.0093
+   ],
+   "open_it_late_bend_rule-bend_same": [
+    -0.0761,
+    -0.1239,
+    -0.0286
+   ],
+   "first_it_late_bend_rule-bend_same": [
+    -0.0294,
+    -0.0923,
+    0.0337
+   ],
+   "odd_late_bend_rule-bend_same": [
+    -0.0818,
+    -0.2533,
+    0.1004
+   ],
+   "kept_late_bend_rule-bend_same": [
+    -0.0032,
+    -0.0422,
+    0.0323
+   ],
+   "moved_bend_rule-bend_same": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "apart_bend_rule-bend_same": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "keeps_bend_rule-bend_same": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "others_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-bend_same": [
+    0.05,
+    -0.1,
+    0.2
+   ],
+   "grew_bend_rule-bend_same": [
+    0.05,
+    -0.1,
+    0.2
+   ],
+   "right_bend_rule-bend_same": [
+    -0.05,
+    -0.2,
+    0.1
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.05,
+    -0.2,
+    0.1
+   ],
+   "gone_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bent_bend_rule-bend_same": [
+    1.0,
+    0.85,
+    1.15
+   ],
+   "found_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-stay_rule": [
+    -0.1,
+    -0.4,
+    0.2
+   ],
+   "max_hz_bend_rule-stay_rule": [
+    0.0625,
+    -0.017,
+    0.171
+   ],
+   "it_old_bend_rule-stay_rule": [
+    0.0051,
+    0.0,
+    0.0129
+   ],
+   "it_other_bend_rule-stay_rule": [
+    -0.0028,
+    -0.0083,
+    0.0
+   ],
+   "it_new_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "it_none_bend_rule-stay_rule": [
+    -0.0023,
+    -0.0068,
+    0.0
+   ],
+   "s0_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-stay_rule": [
+    -0.004,
+    -0.0191,
+    0.0067
+   ],
+   "own_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "odd_early_bend_rule-stay_rule": [
+    0.0823,
+    0.0292,
+    0.1417
+   ],
+   "kept_early_bend_rule-stay_rule": [
+    0.0,
+    -0.0266,
+    0.0312
+   ],
+   "odd_mid_bend_rule-stay_rule": [
+    0.2427,
+    0.1563,
+    0.3406
+   ],
+   "kept_mid_bend_rule-stay_rule": [
+    0.0531,
+    -0.0109,
+    0.1094
+   ],
+   "open_old_late_bend_rule-stay_rule": [
+    -0.0089,
+    -0.0231,
+    0.0048
+   ],
+   "first_old_late_bend_rule-stay_rule": [
+    0.0037,
+    -0.0133,
+    0.022
+   ],
+   "open_it_late_bend_rule-stay_rule": [
+    0.0122,
+    -0.0163,
+    0.0415
+   ],
+   "first_it_late_bend_rule-stay_rule": [
+    0.0708,
+    0.0339,
+    0.1078
+   ],
+   "odd_late_bend_rule-stay_rule": [
+    0.1931,
+    0.1157,
+    0.2762
+   ],
+   "kept_late_bend_rule-stay_rule": [
+    0.0096,
+    -0.0275,
+    0.0475
+   ],
+   "moved_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "keeps_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "others_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "grew_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "right_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gone_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bent_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "found_bend_rule-give_rule": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "alive_bend_rule-give_rule": [
+    -0.75,
+    -2.5512,
+    1.1
+   ],
+   "max_hz_bend_rule-give_rule": [
+    -0.0525,
+    -0.1645,
+    0.047
+   ],
+   "it_old_bend_rule-give_rule": [
+    0.7482,
+    0.5769,
+    0.8817
+   ],
+   "it_other_bend_rule-give_rule": [
+    0.0028,
+    -0.0043,
+    0.0111
+   ],
+   "it_new_bend_rule-give_rule": [
+    -0.738,
+    -0.8269,
+    -0.6417
+   ],
+   "it_none_bend_rule-give_rule": [
+    -0.013,
+    -0.1555,
+    0.1547
+   ],
+   "s0_before_bend_rule-give_rule": [
+    0.0094,
+    -0.01,
+    0.0288
+   ],
+   "old_before_bend_rule-give_rule": [
+    0.0201,
+    -0.0348,
+    0.0825
+   ],
+   "old_late_bend_rule-give_rule": [
+    -0.0124,
+    -0.1296,
+    0.1025
+   ],
+   "own_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-give_rule": [
+    0.0156,
+    0.0034,
+    0.0281
+   ],
+   "first_old_before_bend_rule-give_rule": [
+    0.0253,
+    -0.0038,
+    0.0548
+   ],
+   "odd_early_bend_rule-give_rule": [
+    0.0156,
+    -0.0792,
+    0.125
+   ],
+   "kept_early_bend_rule-give_rule": [
+    0.0531,
+    -0.0125,
+    0.1141
+   ],
+   "odd_mid_bend_rule-give_rule": [
+    0.2146,
+    0.1354,
+    0.2958
+   ],
+   "kept_mid_bend_rule-give_rule": [
+    0.0922,
+    0.0093,
+    0.1672
+   ],
+   "open_old_late_bend_rule-give_rule": [
+    0.0086,
+    -0.0072,
+    0.0246
+   ],
+   "first_old_late_bend_rule-give_rule": [
+    0.0203,
+    -0.0055,
+    0.0468
+   ],
+   "open_it_late_bend_rule-give_rule": [
+    0.0069,
+    -0.0158,
+    0.0328
+   ],
+   "first_it_late_bend_rule-give_rule": [
+    0.0551,
+    0.0214,
+    0.0906
+   ],
+   "odd_late_bend_rule-give_rule": [
+    0.1015,
+    0.0546,
+    0.1498
+   ],
+   "kept_late_bend_rule-give_rule": [
+    0.0319,
+    -0.009,
+    0.0753
+   ],
+   "moved_bend_rule-give_rule": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "apart_bend_rule-give_rule": [
+    -0.9,
+    -1.0,
+    -0.75
+   ],
+   "keeps_bend_rule-give_rule": [
+    -0.5,
+    -0.7,
+    -0.25
+   ],
+   "others_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-give_rule": [
+    0.1,
+    0.0,
+    0.25
+   ],
+   "many_bend_rule-give_rule": [
+    -0.25,
+    -0.6,
+    0.15
+   ],
+   "grew_bend_rule-give_rule": [
+    -0.45,
+    -0.8,
+    -0.15
+   ],
+   "right_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "lean_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "gone_bend_rule-give_rule": [
+    -0.55,
+    -0.75,
+    -0.35
+   ],
+   "bent_bend_rule-give_rule": [
+    1.1,
+    1.0,
+    1.25
+   ],
+   "found_give_rule-asis_rule": [
+    -0.1,
+    -0.25,
+    0.0
+   ],
+   "alive_give_rule-asis_rule": [
+    -4.2,
+    -5.55,
+    -2.6
+   ],
+   "max_hz_give_rule-asis_rule": [
+    0.2715,
+    -0.0675,
+    0.6915
+   ],
+   "it_old_give_rule-asis_rule": [
+    0.0833,
+    0.0367,
+    0.1312
+   ],
+   "it_other_give_rule-asis_rule": [
+    0.0022,
+    0.0,
+    0.0065
+   ],
+   "it_new_give_rule-asis_rule": [
+    0.3684,
+    0.2573,
+    0.4741
+   ],
+   "it_none_give_rule-asis_rule": [
+    -0.4539,
+    -0.5492,
+    -0.3458
+   ],
+   "s0_before_give_rule-asis_rule": [
+    -0.0148,
+    -0.046,
+    0.0114
+   ],
+   "old_before_give_rule-asis_rule": [
+    -0.0518,
+    -0.1247,
+    -0.0043
+   ],
+   "old_late_give_rule-asis_rule": [
+    0.1472,
+    0.0564,
+    0.2204
+   ],
+   "own_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_give_rule-asis_rule": [
+    -0.0161,
+    -0.0349,
+    0.0014
+   ],
+   "first_old_before_give_rule-asis_rule": [
+    -0.0438,
+    -0.0783,
+    -0.0086
+   ],
+   "odd_early_give_rule-asis_rule": [
+    0.0552,
+    -0.0302,
+    0.1427
+   ],
+   "kept_early_give_rule-asis_rule": [
+    0.0766,
+    -0.0219,
+    0.1812
+   ],
+   "odd_mid_give_rule-asis_rule": [
+    0.0688,
+    -0.049,
+    0.1854
+   ],
+   "kept_mid_give_rule-asis_rule": [
+    0.0875,
+    0.0063,
+    0.1719
+   ],
+   "open_old_late_give_rule-asis_rule": [
+    -0.0072,
+    -0.0266,
+    0.0118
+   ],
+   "first_old_late_give_rule-asis_rule": [
+    0.0637,
+    0.0286,
+    0.102
+   ],
+   "open_it_late_give_rule-asis_rule": [
+    0.0088,
+    -0.0277,
+    0.044
+   ],
+   "first_it_late_give_rule-asis_rule": [
+    0.1203,
+    0.0737,
+    0.1674
+   ],
+   "odd_late_give_rule-asis_rule": [
+    0.1352,
+    0.0622,
+    0.2168
+   ],
+   "kept_late_give_rule-asis_rule": [
+    0.1128,
+    0.0503,
+    0.1739
+   ],
+   "moved_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "keeps_give_rule-asis_rule": [
+    0.2,
+    -0.1,
+    0.5
+   ],
+   "others_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_give_rule-asis_rule": [
+    -0.1,
+    -0.25,
+    0.0
+   ],
+   "many_give_rule-asis_rule": [
+    0.3,
+    -0.05,
+    0.65
+   ],
+   "grew_give_rule-asis_rule": [
+    0.35,
+    0.0,
+    0.7
+   ],
+   "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gone_give_rule-asis_rule": [
+    -0.3,
+    -0.55,
+    0.0
+   ],
+   "bent_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "both": {
+   "bend_same_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "bend_same_alive": [
+    15.625,
+    14.7,
+    16.65
+   ],
+   "bend_same_max_hz": [
+    19.5227,
+    17.7239,
+    21.3801
+   ],
+   "bend_same_it_old": [
+    0.9382,
+    0.87,
+    0.9875
+   ],
+   "bend_same_it_other": [
+    0.0077,
+    0.0017,
+    0.0153
+   ],
+   "bend_same_it_new": [
+    0.0132,
+    0.0,
+    0.0339
+   ],
+   "bend_same_it_none": [
+    0.041,
+    0.0032,
+    0.1018
+   ],
+   "bend_same_s0_before": [
+    0.9592,
+    0.9012,
+    0.995
+   ],
+   "bend_same_old_before": [
+    0.9474,
+    0.9124,
+    0.9769
+   ],
+   "bend_same_s0_late": [
+    0.9382,
+    0.87,
+    0.9875
+   ],
+   "bend_same_old_late": [
+    0.916,
+    0.8699,
+    0.9558
+   ],
+   "bend_same_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_open_old_before": [
+    0.4781,
+    0.4588,
+    0.4967
+   ],
+   "bend_same_first_old_before": [
+    0.743,
+    0.7132,
+    0.7721
+   ],
+   "bend_same_open_it_before": [
+    0.5028,
+    0.4641,
+    0.5412
+   ],
+   "bend_same_first_it_before": [
+    0.7826,
+    0.7452,
+    0.8201
+   ],
+   "bend_same_odd_early": [
+    0.688,
+    0.6047,
+    0.7641
+   ],
+   "bend_same_kept_early": [
+    0.7852,
+    0.7367,
+    0.832
+   ],
+   "bend_same_odd_mid": [
+    0.6828,
+    0.599,
+    0.7589
+   ],
+   "bend_same_kept_mid": [
+    0.775,
+    0.7226,
+    0.8258
+   ],
+   "bend_same_open_it_late": [
+    0.4902,
+    0.4614,
+    0.5224
+   ],
+   "bend_same_first_it_late": [
+    0.755,
+    0.7184,
+    0.79
+   ],
+   "bend_same_odd_late": [
+    0.6939,
+    0.6051,
+    0.7734
+   ],
+   "bend_same_kept_late": [
+    0.7856,
+    0.7432,
+    0.8265
+   ],
+   "bend_same_open_old_late": [
+    0.4844,
+    0.4681,
+    0.4996
+   ],
+   "bend_same_first_old_late": [
+    0.7526,
+    0.7253,
+    0.7792
+   ],
+   "bend_same_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_apart": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_same_many": [
+    4.3,
+    4.15,
+    4.45
+   ],
+   "bend_same_grew": [
+    0.1,
+    0.025,
+    0.2
+   ],
+   "bend_same_right": [
+    0.9,
+    0.8,
+    0.975
+   ],
+   "bend_same_lean": [
+    0.9,
+    0.8,
+    0.975
+   ],
+   "bend_same_gone": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_same_bent": [
+    0.125,
+    0.025,
+    0.225
+   ],
+   "bend_rule_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "bend_rule_alive": [
+    17.0,
+    16.0,
+    18.075
+   ],
+   "bend_rule_max_hz": [
+    19.5333,
+    17.7271,
+    21.4013
+   ],
+   "bend_rule_it_old": [
+    0.8189,
+    0.6949,
+    0.9204
+   ],
+   "bend_rule_it_other": [
+    0.0062,
+    0.0013,
+    0.0117
+   ],
+   "bend_rule_it_new": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "bend_rule_it_none": [
+    0.1499,
+    0.0514,
+    0.2713
+   ],
+   "bend_rule_s0_before": [
+    0.9592,
+    0.9012,
+    0.995
+   ],
+   "bend_rule_old_before": [
+    0.9474,
+    0.9124,
+    0.9769
+   ],
+   "bend_rule_old_late": [
+    0.9258,
+    0.8758,
+    0.9684
+   ],
+   "bend_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_open_old_before": [
+    0.488,
+    0.4722,
+    0.5032
+   ],
+   "bend_rule_first_old_before": [
+    0.7545,
+    0.7285,
+    0.7807
+   ],
+   "bend_rule_odd_early": [
+    0.3406,
+    0.2594,
+    0.4245
+   ],
+   "bend_rule_kept_early": [
+    0.743,
+    0.6859,
+    0.7984
+   ],
+   "bend_rule_odd_mid": [
+    0.5651,
+    0.4589,
+    0.6615
+   ],
+   "bend_rule_kept_mid": [
+    0.8063,
+    0.7555,
+    0.8539
+   ],
+   "bend_rule_open_it_late": [
+    0.4042,
+    0.3708,
+    0.4379
+   ],
+   "bend_rule_first_it_late": [
+    0.7052,
+    0.6619,
+    0.7455
+   ],
+   "bend_rule_odd_late": [
+    0.5818,
+    0.4887,
+    0.6678
+   ],
+   "bend_rule_kept_late": [
+    0.7669,
+    0.714,
+    0.8157
+   ],
+   "bend_rule_open_old_late": [
+    0.4715,
+    0.4543,
+    0.4879
+   ],
+   "bend_rule_first_old_late": [
+    0.7556,
+    0.7287,
+    0.7814
+   ],
+   "bend_rule_moved": [
+    0.975,
+    0.925,
+    1.0
+   ],
+   "bend_rule_apart": [
+    0.15,
+    0.05,
+    0.275
+   ],
+   "bend_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_rule_many": [
+    4.375,
+    4.2,
+    4.575
+   ],
+   "bend_rule_grew": [
+    0.175,
+    0.075,
+    0.3
+   ],
+   "bend_rule_right": [
+    0.8,
+    0.675,
+    0.925
+   ],
+   "bend_rule_lean": [
+    0.8,
+    0.675,
+    0.925
+   ],
+   "bend_rule_gone": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "bend_rule_bent": [
+    1.125,
+    1.0,
+    1.275
+   ],
+   "bend_new_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "bend_new_alive": [
+    18.75,
+    17.775,
+    19.775
+   ],
+   "bend_new_max_hz": [
+    19.584,
+    17.7859,
+    21.4227
+   ],
+   "bend_new_it_old": [
+    0.0014,
+    0.0,
+    0.0042
+   ],
+   "bend_new_it_other": [
+    0.0011,
+    0.0,
+    0.0033
+   ],
+   "bend_new_it_new": [
+    0.8586,
+    0.7581,
+    0.9438
+   ],
+   "bend_new_it_none": [
+    0.1389,
+    0.0534,
+    0.2401
+   ],
+   "bend_new_s0_before": [
+    0.9592,
+    0.9012,
+    0.995
+   ],
+   "bend_new_old_before": [
+    0.9474,
+    0.9124,
+    0.9769
+   ],
+   "bend_new_s0_late": [
+    0.9439,
+    0.883,
+    0.9861
+   ],
+   "bend_new_old_late": [
+    0.9401,
+    0.9026,
+    0.9717
+   ],
+   "bend_new_own": [
+    0.875,
+    0.775,
+    0.975
+   ],
+   "bend_new_open_old_before": [
+    0.4547,
+    0.4362,
+    0.4723
+   ],
+   "bend_new_first_old_before": [
+    0.7108,
+    0.6785,
+    0.7423
+   ],
+   "bend_new_odd_early": [
+    0.6781,
+    0.5781,
+    0.7734
+   ],
+   "bend_new_kept_early": [
+    0.4698,
+    0.4101,
+    0.5274
+   ],
+   "bend_new_odd_mid": [
+    0.7438,
+    0.6531,
+    0.825
+   ],
+   "bend_new_kept_mid": [
+    0.6495,
+    0.5799,
+    0.7115
+   ],
+   "bend_new_open_old_late": [
+    0.4212,
+    0.4048,
+    0.4368
+   ],
+   "bend_new_first_old_late": [
+    0.7136,
+    0.6875,
+    0.7388
+   ],
+   "bend_new_open_it_late": [
+    0.3699,
+    0.3332,
+    0.4067
+   ],
+   "bend_new_first_it_late": [
+    0.679,
+    0.627,
+    0.7286
+   ],
+   "bend_new_odd_late": [
+    0.7588,
+    0.6761,
+    0.8294
+   ],
+   "bend_new_kept_late": [
+    0.6391,
+    0.575,
+    0.6989
+   ],
+   "bend_new_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bend_new_apart": [
+    0.925,
+    0.825,
+    1.0
+   ],
+   "bend_new_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_many": [
+    5.15,
+    5.0,
+    5.325
+   ],
+   "bend_new_grew": [
+    0.95,
+    0.825,
+    1.075
+   ],
+   "bend_new_right": [
+    0.925,
+    0.825,
+    1.0
+   ],
+   "bend_new_lean": [
+    0.875,
+    0.775,
+    0.975
+   ],
+   "bend_new_gone": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "bend_new_bent": [
+    0.175,
+    0.05,
+    0.325
+   ],
+   "bend_twin_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "bend_twin_alive": [
+    19.475,
+    18.5,
+    20.5
+   ],
+   "bend_twin_max_hz": [
+    19.61,
+    17.8232,
+    21.4487
+   ],
+   "bend_twin_it_old": [
+    0.2845,
+    0.2203,
+    0.3564
+   ],
+   "bend_twin_it_other": [
+    0.0014,
+    0.0,
+    0.0042
+   ],
+   "bend_twin_it_new": [
+    0.4363,
+    0.3544,
+    0.5158
+   ],
+   "bend_twin_it_none": [
+    0.2778,
+    0.2073,
+    0.3514
+   ],
+   "bend_twin_s0_before": [
+    0.9592,
+    0.9012,
+    0.995
+   ],
+   "bend_twin_old_before": [
+    0.9474,
+    0.9124,
+    0.9769
+   ],
+   "bend_twin_s0_late": [
+    0.5142,
+    0.4126,
+    0.6151
+   ],
+   "bend_twin_old_late": [
+    0.9496,
+    0.917,
+    0.9762
+   ],
+   "bend_twin_own": [
+    0.625,
+    0.475,
+    0.75
+   ],
+   "bend_twin_open_old_before": [
+    0.488,
+    0.4722,
+    0.5032
+   ],
+   "bend_twin_first_old_before": [
+    0.7545,
+    0.7285,
+    0.7807
+   ],
+   "bend_twin_odd_early": [
+    0.3057,
+    0.2297,
+    0.3797
+   ],
+   "bend_twin_kept_early": [
+    0.6953,
+    0.6297,
+    0.7563
+   ],
+   "bend_twin_odd_mid": [
+    0.3734,
+    0.2792,
+    0.4641
+   ],
+   "bend_twin_kept_mid": [
+    0.7484,
+    0.6875,
+    0.8086
+   ],
+   "bend_twin_open_old_late": [
+    0.4717,
+    0.4584,
+    0.4851
+   ],
+   "bend_twin_first_old_late": [
+    0.7427,
+    0.72,
+    0.7648
+   ],
+   "bend_twin_open_it_late": [
+    0.4336,
+    0.4065,
+    0.4613
+   ],
+   "bend_twin_first_it_late": [
+    0.6341,
+    0.5888,
+    0.6769
+   ],
+   "bend_twin_odd_late": [
+    0.4025,
+    0.3204,
+    0.4802
+   ],
+   "bend_twin_kept_late": [
+    0.7499,
+    0.6986,
+    0.7978
+   ],
+   "bend_twin_moved": [
+    0.2,
+    0.0994,
+    0.325
+   ],
+   "bend_twin_apart": [
+    0.675,
+    0.525,
+    0.825
+   ],
+   "bend_twin_keeps": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_twin_many": [
+    5.35,
+    5.15,
+    5.575
+   ],
+   "bend_twin_grew": [
+    1.15,
+    0.975,
+    1.325
+   ],
+   "bend_twin_right": [
+    0.675,
+    0.525,
+    0.825
+   ],
+   "bend_twin_lean": [
+    0.475,
+    0.325,
+    0.625
+   ],
+   "bend_twin_gone": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "bend_twin_bent": [
+    0.925,
+    0.575,
+    1.325
+   ],
+   "stay_rule_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "stay_rule_alive": [
+    17.075,
+    16.1,
+    18.15
+   ],
+   "stay_rule_max_hz": [
+    19.496,
+    17.6944,
+    21.3671
+   ],
+   "stay_rule_it_old": [
+    0.8139,
+    0.6909,
+    0.9161
+   ],
+   "stay_rule_it_other": [
+    0.0063,
+    0.0011,
+    0.0135
+   ],
+   "stay_rule_it_new": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "stay_rule_it_none": [
+    0.1548,
+    0.0559,
+    0.2773
+   ],
+   "stay_rule_s0_before": [
+    0.9592,
+    0.9012,
+    0.995
+   ],
+   "stay_rule_old_before": [
+    0.9474,
+    0.9124,
+    0.9769
+   ],
+   "stay_rule_old_late": [
+    0.916,
+    0.8622,
+    0.9621
+   ],
+   "stay_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_open_old_before": [
+    0.488,
+    0.4722,
+    0.5032
+   ],
+   "stay_rule_first_old_before": [
+    0.7545,
+    0.7285,
+    0.7807
+   ],
+   "stay_rule_odd_early": [
+    0.2495,
+    0.1823,
+    0.3193
+   ],
+   "stay_rule_kept_early": [
+    0.7398,
+    0.6813,
+    0.7945
+   ],
+   "stay_rule_odd_mid": [
+    0.3146,
+    0.2307,
+    0.4
+   ],
+   "stay_rule_kept_mid": [
+    0.7664,
+    0.7234,
+    0.8094
+   ],
+   "stay_rule_open_it_late": [
+    0.3956,
+    0.3665,
+    0.4268
+   ],
+   "stay_rule_first_it_late": [
+    0.6422,
+    0.6014,
+    0.6815
+   ],
+   "stay_rule_odd_late": [
+    0.3633,
+    0.2665,
+    0.4614
+   ],
+   "stay_rule_kept_late": [
+    0.7817,
+    0.7389,
+    0.8228
+   ],
+   "stay_rule_open_old_late": [
+    0.484,
+    0.4681,
+    0.4996
+   ],
+   "stay_rule_first_old_late": [
+    0.7492,
+    0.7213,
+    0.776
+   ],
+   "stay_rule_moved": [
+    0.975,
+    0.925,
+    1.0
+   ],
+   "stay_rule_apart": [
+    0.15,
+    0.05,
+    0.275
+   ],
+   "stay_rule_keeps": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "stay_rule_many": [
+    4.425,
+    4.225,
+    4.675
+   ],
+   "stay_rule_grew": [
+    0.225,
+    0.1,
+    0.4
+   ],
+   "stay_rule_right": [
+    0.775,
+    0.65,
+    0.9
+   ],
+   "stay_rule_lean": [
+    0.775,
+    0.65,
+    0.9
+   ],
+   "stay_rule_gone": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "stay_rule_bent": [
+    1.15,
+    1.0,
+    1.325
+   ],
+   "give_rule_found": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "give_rule_alive": [
+    18.025,
+    17.15,
+    19.0006
+   ],
+   "give_rule_max_hz": [
+    19.5983,
+    17.8304,
+    21.4311
+   ],
+   "give_rule_it_old": [
+    0.172,
+    0.135,
+    0.2085
+   ],
+   "give_rule_it_other": [
+    0.004,
+    0.0,
+    0.009
+   ],
+   "give_rule_it_new": [
+    0.6758,
+    0.601,
+    0.7464
+   ],
+   "give_rule_it_none": [
+    0.1482,
+    0.0884,
+    0.2134
+   ],
+   "give_rule_s0_before": [
+    0.9583,
+    0.9231,
+    0.9846
+   ],
+   "give_rule_old_before": [
+    0.9323,
+    0.8867,
+    0.9695
+   ],
+   "give_rule_old_late": [
+    0.9197,
+    0.8691,
+    0.962
+   ],
+   "give_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_open_old_before": [
+    0.4786,
+    0.4661,
+    0.4908
+   ],
+   "give_rule_first_old_before": [
+    0.7394,
+    0.7104,
+    0.768
+   ],
+   "give_rule_odd_early": [
+    0.3271,
+    0.2474,
+    0.412
+   ],
+   "give_rule_kept_early": [
+    0.6734,
+    0.6102,
+    0.7383
+   ],
+   "give_rule_odd_mid": [
+    0.3729,
+    0.2802,
+    0.4646
+   ],
+   "give_rule_kept_mid": [
+    0.7117,
+    0.6531,
+    0.7695
+   ],
+   "give_rule_open_it_late": [
+    0.3941,
+    0.3609,
+    0.4266
+   ],
+   "give_rule_first_it_late": [
+    0.6529,
+    0.608,
+    0.6978
+   ],
+   "give_rule_odd_late": [
+    0.4684,
+    0.3746,
+    0.557
+   ],
+   "give_rule_kept_late": [
+    0.7452,
+    0.6947,
+    0.7941
+   ],
+   "give_rule_open_old_late": [
+    0.4723,
+    0.4534,
+    0.491
+   ],
+   "give_rule_first_old_late": [
+    0.7374,
+    0.7077,
+    0.7661
+   ],
+   "give_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_apart": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "give_rule_keeps": [
+    0.55,
+    0.4,
+    0.7
+   ],
+   "give_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "give_rule_ready": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "give_rule_many": [
+    4.7,
+    4.475,
+    4.95
+   ],
+   "give_rule_grew": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_gone": [
+    0.575,
+    0.425,
+    0.725
+   ],
+   "give_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_found": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_alive": [
+    21.85,
+    21.475,
+    22.275
+   ],
+   "asis_rule_max_hz": [
+    19.3825,
+    17.5082,
+    21.3166
+   ],
+   "asis_rule_it_old": [
+    0.0761,
+    0.0538,
+    0.1
+   ],
+   "asis_rule_it_other": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_it_new": [
+    0.3218,
+    0.2724,
+    0.3704
+   ],
+   "asis_rule_it_none": [
+    0.602,
+    0.5504,
+    0.6562
+   ],
+   "asis_rule_s0_before": [
+    0.9701,
+    0.9251,
+    0.9979
+   ],
+   "asis_rule_old_before": [
+    0.978,
+    0.9487,
+    0.9943
+   ],
+   "asis_rule_old_late": [
+    0.7724,
+    0.7415,
+    0.8033
+   ],
+   "asis_rule_own": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_open_old_before": [
+    0.4831,
+    0.4677,
+    0.4981
+   ],
+   "asis_rule_first_old_before": [
+    0.7836,
+    0.7615,
+    0.8055
+   ],
+   "asis_rule_odd_early": [
+    0.2818,
+    0.2057,
+    0.3599
+   ],
+   "asis_rule_kept_early": [
+    0.5953,
+    0.525,
+    0.6656
+   ],
+   "asis_rule_odd_mid": [
+    0.2917,
+    0.2229,
+    0.3651
+   ],
+   "asis_rule_kept_mid": [
+    0.6578,
+    0.5976,
+    0.7117
+   ],
+   "asis_rule_open_it_late": [
+    0.3887,
+    0.3534,
+    0.4239
+   ],
+   "asis_rule_first_it_late": [
+    0.5488,
+    0.4996,
+    0.595
+   ],
+   "asis_rule_odd_late": [
+    0.3665,
+    0.2937,
+    0.4334
+   ],
+   "asis_rule_kept_late": [
+    0.64,
+    0.5829,
+    0.6924
+   ],
+   "asis_rule_open_old_late": [
+    0.486,
+    0.4674,
+    0.5037
+   ],
+   "asis_rule_first_old_late": [
+    0.6918,
+    0.6646,
+    0.719
+   ],
+   "asis_rule_moved": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_apart": [
+    0.925,
+    0.825,
+    1.0
+   ],
+   "asis_rule_keeps": [
+    0.3,
+    0.175,
+    0.45
+   ],
+   "asis_rule_others": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_ready": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "asis_rule_many": [
+    4.3,
+    4.1,
+    4.525
+   ],
+   "asis_rule_grew": [
+    0.225,
+    0.05,
+    0.4
+   ],
+   "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_gone": [
+    0.95,
+    0.75,
+    1.15
+   ],
+   "asis_rule_bent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hasty_twin_found": [
+    0.675,
+    0.525,
+    0.825
+   ],
+   "hasty_twin_alive": [
+    25.725,
+    23.775,
+    27.7256
+   ],
+   "hasty_twin_max_hz": [
+    19.6875,
+    17.9245,
+    21.5103
+   ],
+   "hasty_twin_it_old": [
+    0.2906,
+    0.1974,
+    0.387
+   ],
+   "hasty_twin_it_other": [
+    0.0355,
+    0.006,
+    0.085
+   ],
+   "hasty_twin_it_new": [
+    0.241,
+    0.1635,
+    0.3213
+   ],
+   "hasty_twin_it_none": [
+    0.433,
+    0.3403,
+    0.5249
+   ],
+   "hasty_twin_s0_before": [
+    0.7497,
+    0.633,
+    0.8562
+   ],
+   "hasty_twin_old_before": [
+    0.7698,
+    0.688,
+    0.8467
+   ],
+   "hasty_twin_s0_late": [
+    0.3272,
+    0.2299,
+    0.4323
+   ],
+   "hasty_twin_old_late": [
+    0.6844,
+    0.5907,
+    0.7756
+   ],
+   "hasty_twin_own": [
+    0.45,
+    0.3,
+    0.6
+   ],
+   "hasty_twin_open_old_before": [
+    0.4783,
+    0.4644,
+    0.4924
+   ],
+   "hasty_twin_first_old_before": [
+    0.7489,
+    0.7238,
+    0.7732
+   ],
+   "hasty_twin_odd_early": [
+    0.3479,
+    0.2641,
+    0.425
+   ],
+   "hasty_twin_kept_early": [
+    0.7398,
+    0.6875,
+    0.7914
+   ],
+   "hasty_twin_odd_mid": [
+    0.326,
+    0.2453,
+    0.4078
+   ],
+   "hasty_twin_kept_mid": [
+    0.7078,
+    0.6492,
+    0.7633
+   ],
+   "hasty_twin_open_old_late": [
+    0.4787,
+    0.4672,
+    0.491
+   ],
+   "hasty_twin_first_old_late": [
+    0.7369,
+    0.7105,
+    0.7622
+   ],
+   "hasty_twin_open_it_late": [
+    0.4247,
+    0.3961,
+    0.4531
+   ],
+   "hasty_twin_first_it_late": [
+    0.61,
+    0.5567,
+    0.6593
+   ],
+   "hasty_twin_odd_late": [
+    0.3488,
+    0.2676,
+    0.4309
+   ],
+   "hasty_twin_kept_late": [
+    0.7406,
+    0.681,
+    0.7936
+   ],
+   "hasty_twin_moved": [
+    0.375,
+    0.225,
+    0.525
+   ],
+   "hasty_twin_apart": [
+    0.425,
+    0.275,
+    0.575
+   ],
+   "hasty_twin_keeps": [
+    0.725,
+    0.575,
+    0.85
+   ],
+   "hasty_twin_others": [
+    0.9583,
+    0.9167,
+    0.9917
+   ],
+   "hasty_twin_ready": [
+    0.85,
+    0.725,
+    0.95
+   ],
+   "hasty_twin_many": [
+    6.175,
+    5.8,
+    6.575
+   ],
+   "hasty_twin_grew": [
+    1.225,
+    1.0,
+    1.45
+   ],
+   "hasty_twin_right": [
+    0.275,
+    0.15,
+    0.425
+   ],
+   "hasty_twin_lean": [
+    0.15,
+    0.05,
+    0.275
+   ],
+   "hasty_twin_gone": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "hasty_twin_bent": [
+    32.15,
+    26.875,
+    37.6506
+   ],
+   "found_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-bend_same": [
+    1.375,
+    0.825,
+    1.925
+   ],
+   "max_hz_bend_rule-bend_same": [
+    0.0105,
+    -0.0558,
+    0.0703
+   ],
+   "it_old_bend_rule-bend_same": [
+    -0.1193,
+    -0.2293,
+    -0.027
+   ],
+   "it_other_bend_rule-bend_same": [
+    -0.0014,
+    -0.0084,
+    0.0053
+   ],
+   "it_new_bend_rule-bend_same": [
+    0.0118,
+    -0.0284,
+    0.0702
+   ],
+   "it_none_bend_rule-bend_same": [
+    0.1089,
+    0.0239,
+    0.2117
+   ],
+   "s0_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-bend_same": [
+    0.0098,
+    -0.0171,
+    0.037
+   ],
+   "own_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-bend_same": [
+    0.0098,
+    -0.0026,
+    0.0237
+   ],
+   "first_old_before_bend_rule-bend_same": [
+    0.0115,
+    0.0008,
+    0.0241
+   ],
+   "odd_early_bend_rule-bend_same": [
+    -0.3474,
+    -0.4646,
+    -0.2219
+   ],
+   "kept_early_bend_rule-bend_same": [
+    -0.0422,
+    -0.0805,
+    -0.0063
+   ],
+   "odd_mid_bend_rule-bend_same": [
+    -0.1177,
+    -0.2432,
+    0.0042
+   ],
+   "kept_mid_bend_rule-bend_same": [
+    0.0312,
+    -0.0273,
+    0.0875
+   ],
+   "open_it_late_bend_rule-bend_same": [
+    -0.086,
+    -0.1262,
+    -0.047
+   ],
+   "first_it_late_bend_rule-bend_same": [
+    -0.0498,
+    -0.0987,
+    -0.0011
+   ],
+   "odd_late_bend_rule-bend_same": [
+    -0.1121,
+    -0.2457,
+    0.0245
+   ],
+   "kept_late_bend_rule-bend_same": [
+    -0.0187,
+    -0.0499,
+    0.0099
+   ],
+   "open_old_late_bend_rule-bend_same": [
+    -0.0129,
+    -0.025,
+    -0.0006
+   ],
+   "first_old_late_bend_rule-bend_same": [
+    0.003,
+    -0.0101,
+    0.0163
+   ],
+   "moved_bend_rule-bend_same": [
+    0.975,
+    0.925,
+    1.0
+   ],
+   "apart_bend_rule-bend_same": [
+    0.15,
+    0.05,
+    0.275
+   ],
+   "keeps_bend_rule-bend_same": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "others_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-bend_same": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-bend_same": [
+    0.075,
+    -0.05,
+    0.2
+   ],
+   "grew_bend_rule-bend_same": [
+    0.075,
+    -0.05,
+    0.2
+   ],
+   "right_bend_rule-bend_same": [
+    -0.1,
+    -0.225,
+    0.0
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.1,
+    -0.225,
+    0.0
+   ],
+   "gone_bend_rule-bend_same": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "bent_bend_rule-bend_same": [
+    1.0,
+    0.9,
+    1.1
+   ],
+   "found_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_bend_rule-stay_rule": [
+    -0.075,
+    -0.275,
+    0.125
+   ],
+   "max_hz_bend_rule-stay_rule": [
+    0.0373,
+    -0.0042,
+    0.094
+   ],
+   "it_old_bend_rule-stay_rule": [
+    0.005,
+    0.0011,
+    0.0101
+   ],
+   "it_other_bend_rule-stay_rule": [
+    -0.0001,
+    -0.0042,
+    0.0039
+   ],
+   "it_new_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "it_none_bend_rule-stay_rule": [
+    -0.0049,
+    -0.0098,
+    -0.0011
+   ],
+   "s0_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_late_bend_rule-stay_rule": [
+    0.0098,
+    -0.0036,
+    0.0291
+   ],
+   "own_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_old_before_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "odd_early_bend_rule-stay_rule": [
+    0.0911,
+    0.0526,
+    0.1339
+   ],
+   "kept_early_bend_rule-stay_rule": [
+    0.0031,
+    -0.0211,
+    0.0281
+   ],
+   "odd_mid_bend_rule-stay_rule": [
+    0.2505,
+    0.1807,
+    0.3245
+   ],
+   "kept_mid_bend_rule-stay_rule": [
+    0.0398,
+    -0.0016,
+    0.0789
+   ],
+   "open_it_late_bend_rule-stay_rule": [
+    0.0086,
+    -0.0099,
+    0.0267
+   ],
+   "first_it_late_bend_rule-stay_rule": [
+    0.063,
+    0.0394,
+    0.0864
+   ],
+   "odd_late_bend_rule-stay_rule": [
+    0.2185,
+    0.1577,
+    0.2833
+   ],
+   "kept_late_bend_rule-stay_rule": [
+    -0.0147,
+    -0.0419,
+    0.0124
+   ],
+   "open_old_late_bend_rule-stay_rule": [
+    -0.0125,
+    -0.0222,
+    -0.003
+   ],
+   "first_old_late_bend_rule-stay_rule": [
+    0.0064,
+    -0.0056,
+    0.0192
+   ],
+   "moved_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "keeps_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "others_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "many_bend_rule-stay_rule": [
+    -0.05,
+    -0.125,
+    0.0
+   ],
+   "grew_bend_rule-stay_rule": [
+    -0.05,
+    -0.125,
+    0.0
+   ],
+   "right_bend_rule-stay_rule": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "lean_bend_rule-stay_rule": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "gone_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bent_bend_rule-stay_rule": [
+    -0.025,
+    -0.075,
+    0.0
+   ],
+   "found_bend_rule-give_rule": [
+    0.0,
+    -0.1,
+    0.1
+   ],
+   "alive_bend_rule-give_rule": [
+    -1.025,
+    -2.0756,
+    0.075
+   ],
+   "max_hz_bend_rule-give_rule": [
+    -0.065,
+    -0.1785,
+    0.0372
+   ],
+   "it_old_bend_rule-give_rule": [
+    0.6468,
+    0.5138,
+    0.7629
+   ],
+   "it_other_bend_rule-give_rule": [
+    0.0023,
+    -0.0048,
+    0.0094
+   ],
+   "it_new_bend_rule-give_rule": [
+    -0.6508,
+    -0.7375,
+    -0.5525
+   ],
+   "it_none_bend_rule-give_rule": [
+    0.0017,
+    -0.1115,
+    0.1292
+   ],
+   "s0_before_bend_rule-give_rule": [
+    0.0009,
+    -0.065,
+    0.0543
+   ],
+   "old_before_bend_rule-give_rule": [
+    0.0151,
+    -0.0207,
+    0.0522
+   ],
+   "old_late_bend_rule-give_rule": [
+    0.0062,
+    -0.0602,
+    0.0704
+   ],
+   "own_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_bend_rule-give_rule": [
+    0.0093,
+    -0.0017,
+    0.0213
+   ],
+   "first_old_before_bend_rule-give_rule": [
+    0.0151,
+    -0.0049,
+    0.0339
+   ],
+   "odd_early_bend_rule-give_rule": [
+    0.0135,
+    -0.0453,
+    0.076
+   ],
+   "kept_early_bend_rule-give_rule": [
+    0.0695,
+    0.025,
+    0.1156
+   ],
+   "odd_mid_bend_rule-give_rule": [
+    0.1922,
+    0.1297,
+    0.2552
+   ],
+   "kept_mid_bend_rule-give_rule": [
+    0.0945,
+    0.0422,
+    0.1445
+   ],
+   "open_it_late_bend_rule-give_rule": [
+    0.0101,
+    -0.0131,
+    0.0343
+   ],
+   "first_it_late_bend_rule-give_rule": [
+    0.0523,
+    0.0246,
+    0.0796
+   ],
+   "odd_late_bend_rule-give_rule": [
+    0.1134,
+    0.0666,
+    0.1627
+   ],
+   "kept_late_bend_rule-give_rule": [
+    0.0218,
+    -0.0074,
+    0.0512
+   ],
+   "open_old_late_bend_rule-give_rule": [
+    -0.0008,
+    -0.0127,
+    0.0114
+   ],
+   "first_old_late_bend_rule-give_rule": [
+    0.0181,
+    0.0,
+    0.0364
+   ],
+   "moved_bend_rule-give_rule": [
+    0.975,
+    0.925,
+    1.0
+   ],
+   "apart_bend_rule-give_rule": [
+    -0.8,
+    -0.9,
+    -0.675
+   ],
+   "keeps_bend_rule-give_rule": [
+    -0.55,
+    -0.7,
+    -0.4
+   ],
+   "others_bend_rule-give_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_bend_rule-give_rule": [
+    0.05,
+    0.0,
+    0.125
+   ],
+   "many_bend_rule-give_rule": [
+    -0.325,
+    -0.575,
+    -0.05
+   ],
+   "grew_bend_rule-give_rule": [
+    -0.425,
+    -0.65,
+    -0.2
+   ],
+   "right_bend_rule-give_rule": [
+    0.8,
+    0.675,
+    0.925
+   ],
+   "lean_bend_rule-give_rule": [
+    0.8,
+    0.675,
+    0.925
+   ],
+   "gone_bend_rule-give_rule": [
+    -0.55,
+    -0.7,
+    -0.4
+   ],
+   "bent_bend_rule-give_rule": [
+    1.125,
+    1.0,
+    1.275
+   ],
+   "found_give_rule-asis_rule": [
+    -0.05,
+    -0.125,
+    0.0
+   ],
+   "alive_give_rule-asis_rule": [
+    -3.825,
+    -4.725,
+    -2.825
+   ],
+   "max_hz_give_rule-asis_rule": [
+    0.2158,
+    0.03,
+    0.4348
+   ],
+   "it_old_give_rule-asis_rule": [
+    0.0959,
+    0.0603,
+    0.1333
+   ],
+   "it_other_give_rule-asis_rule": [
+    0.004,
+    0.0,
+    0.009
+   ],
+   "it_new_give_rule-asis_rule": [
+    0.354,
+    0.2857,
+    0.4243
+   ],
+   "it_none_give_rule-asis_rule": [
+    -0.4539,
+    -0.5201,
+    -0.3853
+   ],
+   "s0_before_give_rule-asis_rule": [
+    -0.0118,
+    -0.0589,
+    0.0428
+   ],
+   "old_before_give_rule-asis_rule": [
+    -0.0457,
+    -0.0971,
+    0.0031
+   ],
+   "old_late_give_rule-asis_rule": [
+    0.1473,
+    0.0864,
+    0.202
+   ],
+   "own_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "open_old_before_give_rule-asis_rule": [
+    -0.0045,
+    -0.0174,
+    0.0078
+   ],
+   "first_old_before_give_rule-asis_rule": [
+    -0.0442,
+    -0.067,
+    -0.0213
+   ],
+   "odd_early_give_rule-asis_rule": [
+    0.0453,
+    -0.0156,
+    0.1047
+   ],
+   "kept_early_give_rule-asis_rule": [
+    0.0781,
+    0.0172,
+    0.1422
+   ],
+   "odd_mid_give_rule-asis_rule": [
+    0.0813,
+    0.0042,
+    0.1583
+   ],
+   "kept_mid_give_rule-asis_rule": [
+    0.0539,
+    -0.0063,
+    0.1172
+   ],
+   "open_it_late_give_rule-asis_rule": [
+    0.0054,
+    -0.0189,
+    0.0306
+   ],
+   "first_it_late_give_rule-asis_rule": [
+    0.104,
+    0.0733,
+    0.1366
+   ],
+   "odd_late_give_rule-asis_rule": [
+    0.1019,
+    0.0457,
+    0.1594
+   ],
+   "kept_late_give_rule-asis_rule": [
+    0.1051,
+    0.0669,
+    0.147
+   ],
+   "open_old_late_give_rule-asis_rule": [
+    -0.0136,
+    -0.0286,
+    0.0009
+   ],
+   "first_old_late_give_rule-asis_rule": [
+    0.0456,
+    0.022,
+    0.0703
+   ],
+   "moved_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "apart_give_rule-asis_rule": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "keeps_give_rule-asis_rule": [
+    0.25,
+    0.05,
+    0.4256
+   ],
+   "others_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ready_give_rule-asis_rule": [
+    -0.05,
+    -0.125,
+    0.0
+   ],
+   "many_give_rule-asis_rule": [
+    0.4,
+    0.125,
+    0.675
+   ],
+   "grew_give_rule-asis_rule": [
+    0.375,
+    0.15,
+    0.6
+   ],
+   "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gone_give_rule-asis_rule": [
+    -0.375,
+    -0.6,
+    -0.15
+   ],
+   "bent_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
