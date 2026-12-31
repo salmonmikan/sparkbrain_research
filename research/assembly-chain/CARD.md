@@ -5,8 +5,8 @@ question = "動き続ける場で、刺激が直接起こす分を超えて Asse
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9", "claude-duet/assembly-chain-exp10", "claude-duet/assembly-chain-exp11", "claude-duet/assembly-chain-exp12", "claude-duet/assembly-chain-exp13", "claude-duet/assembly-chain-exp14", "claude-duet/assembly-chain-exp15", "claude-duet/assembly-chain-exp16", "claude-duet/assembly-chain-exp17", "claude-duet/assembly-chain-both-parts", "claude-duet/assembly-chain-exp18"]
-prs = [236, 239, 244, 247, 250, 257, 266, 273, 286, 297, 301, 311, 325, 335, 345, 355, 361, 364, 408, 418]
+branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9", "claude-duet/assembly-chain-exp10", "claude-duet/assembly-chain-exp11", "claude-duet/assembly-chain-exp12", "claude-duet/assembly-chain-exp13", "claude-duet/assembly-chain-exp14", "claude-duet/assembly-chain-exp15", "claude-duet/assembly-chain-exp16", "claude-duet/assembly-chain-exp17", "claude-duet/assembly-chain-both-parts", "claude-duet/assembly-chain-exp18", "claude-duet/assembly-chain-strong-wave"]
+prs = [236, 239, 244, 247, 250, 257, 266, 273, 286, 297, 301, 311, 325, 335, 345, 355, 361, 364, 408, 418, 419]
 updated = 2027-01-01
 +++
 
