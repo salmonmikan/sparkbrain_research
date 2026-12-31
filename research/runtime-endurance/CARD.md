@@ -5,8 +5,8 @@ question = "今日の runtime を初期化せずに 24 時間動かすと、何�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again"]
-prs = [382, 390]
+branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble"]
+prs = [382, 390, 394]
 updated = 2026-12-31
 +++
 
@@ -29,7 +29,7 @@ updated = 2026-12-31
 13. ただし前の続きは消えない。先に言うほうが替わるだけ（C029）。それに、合図が毎回ぴったり同じ場合しか見ていない。
 14. この規則は実験のコードだけにある。runtime に入れるかは、ゆうきさんの判断。
 
-合図が毎回少し違うときを、次に小さく試している。
+いま動かしているもの: 実験4。合図に毎回よけいな場所が 1 つ混ざっても、24 時間覚え直せるか（線は `notes/exp4_plan_20261231.md`）。
 
 これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`。
 
@@ -40,5 +40,5 @@ updated = 2026-12-31
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py` は次の小さな試し）
+- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4）
 - 結果: `results/`
