@@ -45,6 +45,13 @@ class Setup:
     alone: tuple[str, ...]  # here, what was taught at 1 h is also left an hour without experience
     compared: tuple[tuple[str, str], ...]
     touched: bool = False  # how an order comes and is read, see used.Used
+    hours: tuple[int, ...] = HOURS  # when it is read
+    days: tuple[tuple[str, Any], ...] = ()  # forms whose days are other than used.Used's
+
+    @property
+    def taught(self) -> list[int]:
+        """The hours at which something is taught: what is read an hour later came before."""
+        return sorted({*self.hours, *(h - 1 for h in self.hours if h > 1)})
 
 
 GATE = Setup(
@@ -52,9 +59,9 @@ GATE = Setup(
 )
 
 
-def arm_life(u: used.Used, alone: bool = False) -> dict[str, Any]:
+def arm_life(u: used.Used, alone: bool = False, exp: Setup = GATE) -> dict[str, Any]:
     """What was read of one form of one life."""
-    life = used.born(u.seed, u.topology, u.form, HOURS[-1] + 1)
+    life = used.born(u.seed, u.topology, u.form, exp.hours[-1] + 1)
     life.run(order.TRAIN_SETTLE_MS)
     out: dict[str, Any] = {}
 
@@ -72,12 +79,14 @@ def arm_life(u: used.Used, alone: bool = False) -> dict[str, Any]:
         return taught
 
     lesson("young", 0)
-    for h in HOURS:
-        u.everyday(life, 6)
+    lived = 0
+    for h in exp.taught:
+        u.everyday(life, 6 * (h - lived))
+        lived = h
         out[f"field_{h}"] = used.field(life)
         out[f"everyday_{h}"] = u.brings(life, 0)
         taught = lesson(f"taught_{h}", h)
-        if h + 1 in HOURS:
+        if h + 1 in exp.hours:
             for x, way, which in taught:
                 still = used.twin(x)
                 still.g.wither(used.HOUR)
@@ -89,6 +98,9 @@ def arm_life(u: used.Used, alone: bool = False) -> dict[str, Any]:
                     out[f"alone_{h}_{way}"] = u.look(quiet, which)
                 u.everyday(x, 6)
                 out[f"hour_{h}_{way}"] = u.look(x, which)
+        out |= u.also(life, h)
+        if h not in exp.hours:
+            continue
         turned = used.twin(life)
         u.everyday(turned, 1, new=True)
         out[f"changed_{h}"] = u.brings(turned, 0)
@@ -103,23 +115,29 @@ def wiring(topology: int, exp: Setup = GATE) -> dict[str, Any]:
         return {"topology": topology, "usable": False}
     seed = 2 * topology
     lives = {
-        a: arm_life(used.Used(seed, topology, f, *found, exp.touched), a in exp.alone)
+        a: arm_life(
+            dict(exp.days).get(a, used.Used)(seed, topology, f, *found, exp.touched),
+            a in exp.alone,
+            exp,
+        )
         for a, f in exp.arms.items()
     }
-    return {"topology": topology, "usable": True, "lives": lives} | summarise(lives)
+    return {"topology": topology, "usable": True, "lives": lives} | summarise(lives, exp)
 
 
 def by_sparks(x: dict[str, float], rest: str) -> float:
     return x[rest] - x[f"bare_{rest}"]
 
 
-def summarise(lives: dict[str, dict[str, Any]]) -> dict[str, float]:
+def summarise(lives: dict[str, dict[str, Any]], exp: Setup = GATE) -> dict[str, float]:
     """Per wiring and form, the values that the lines are laid on: 0 is the line."""
     out: dict[str, float] = {}
+    kept = [h - 1 for h in exp.hours if h > 1]  # taught then, read again an hour later
     for a, seen in lives.items():
         v: dict[str, float] = {}
-        times = ["young", *(f"taught_{h}" for h in HOURS), "silent_1", "hour_1"]
-        for at in times + ["alone_1"] * ("alone_1_LMR" in seen):
+        times = ["young", *(f"taught_{h}" for h in exp.taught)]
+        times += [f"{x}_{h}" for h in kept for x in ("silent", "hour", "alone")]
+        for at in (x for x in times if f"{x}_LMR" in seen):
             two = [seen[f"{at}_{way}"] for way in used.WAYS]
             lead = [x["runs_on"][0] - x["runs_on"][1] for x in two]
             v[f"order_{at}"] = (lead[0] - lead[1]) / 2
@@ -129,16 +147,17 @@ def summarise(lives: dict[str, dict[str, Any]]) -> dict[str, float]:
                     v[f"{k}_{at}"] = (ahead[0] - ahead[1]) / 2
             v[f"cont_{at}"] = float(np.mean([by_sparks(x, "old") for x in two]))
         for k in ("order", "cont"):
-            for h in HOURS:
+            for h in exp.taught:
                 v[f"learn_{k}_{h}"] = v[f"{k}_taught_{h}"] - v[f"{k}_young"] / 2
                 # not taught: the order is the same for both ways, so 0 is left of it
                 before = [by_sparks(seen[f"before_taught_{h}_{way}"], "old") for way in used.WAYS]
                 v[f"untaught_{k}_{h}"] = (
                     float(np.mean(before)) * (k == "cont") - v[f"{k}_young"] / 2
                 )
-            v[f"memory_{k}_2"] = v[f"{k}_hour_1"] - v[f"{k}_taught_1"] / 2
-            v[f"unused_{k}_2"] = v[f"{k}_silent_1"] - v[f"{k}_taught_1"] / 2
-        for h in HOURS:
+            for h in kept:
+                v[f"memory_{k}_{h + 1}"] = v[f"{k}_hour_{h}"] - v[f"{k}_taught_{h}"] / 2
+                v[f"unused_{k}_{h + 1}"] = v[f"{k}_silent_{h}"] - v[f"{k}_taught_{h}"] / 2
+        for h in exp.hours:
             for k, at, sign in (("adapt", "changed", 1), ("adapt_back", "back", -1),
                                 ("unchanged", "everyday", 1)):  # fmt: skip
                 x = seen[f"{at}_{h}"]
@@ -148,21 +167,25 @@ def summarise(lives: dict[str, dict[str, Any]]) -> dict[str, float]:
     return out
 
 
-READ = {  # the lines read at each hour, by word
-    1: {"learning": ("learn_order_1", "learn_cont_1"), "adaptation": ("adapt_1", "adapt_back_1")},
-    2: {
-        "learning": ("learn_order_2", "learn_cont_2"),
-        "memory": ("memory_order_2", "memory_cont_2"),
-        "adaptation": ("adapt_2", "adapt_back_2"),
-    },
-}
-MUST_FAIL = {  # a line that this doesn't clearly fail is not used
-    **{f"learn_{k}_{h}": f"untaught_{k}_{h}" for k in ("order", "cont") for h in HOURS},
-    "memory_order_2": "unused_order_2",
-    "memory_cont_2": "unused_cont_2",
-    "adapt_1": "unchanged_1",
-    "adapt_2": "unchanged_2",
-}
+def lines_at(hours: tuple[int, ...]) -> dict[int, dict[str, tuple[str, ...]]]:
+    """The lines read at each hour, by word."""
+    out: dict[int, dict[str, tuple[str, ...]]] = {}
+    for h in hours:
+        out[h] = {"learning": (f"learn_order_{h}", f"learn_cont_{h}")}
+        if h > 1:
+            out[h]["memory"] = (f"memory_order_{h}", f"memory_cont_{h}")
+        out[h]["adaptation"] = (f"adapt_{h}", f"adapt_back_{h}")
+    return out
+
+
+def must_fail(hours: tuple[int, ...]) -> dict[str, str]:
+    """Line: what has to clearly fail it. If that doesn't, the line is not used."""
+    out = {f"learn_{k}_{h}": f"untaught_{k}_{h}" for k in ("order", "cont") for h in hours}
+    out |= {f"memory_{k}_{h}": f"unused_{k}_{h}" for k in ("order", "cont") for h in hours if h > 1}
+    return out | {f"adapt_{h}": f"unchanged_{h}" for h in hours}
+
+
+READ, MUST_FAIL = lines_at(HOURS), must_fail(HOURS)
 
 
 def word(x: list[float]) -> str:
@@ -174,19 +197,20 @@ def over_wirings(rows: list[dict[str, Any]], exp: Setup = GATE) -> dict[str, Any
     for k in rows[0]:
         if k not in ("topology", "usable", "lives"):
             out[k] = both.amount.interval(np.array([r[k] for r in rows]), LEVEL)
-    raw = [
-        f"{k}_{at}" for k in ("order", "cont") for at in ("young", "taught_1", "taught_2", "hour_1")
-    ]
-    lines = sum((sum(words.values(), ()) for words in READ.values()), ())
+    read = lines_at(exp.hours)
+    ats = ["young", *(f"taught_{h}" for h in exp.taught)]
+    ats += [f"hour_{h - 1}" for h in exp.hours if h > 1]
+    raw = [f"{k}_{at}" for k in ("order", "cont") for at in ats]
+    lines = sum((sum(words.values(), ()) for words in read.values()), ())
     for a, b in exp.compared:
         for k in (*lines, *raw):
             x = np.array([r[f"{k}_{a}"] - r[f"{k}_{b}"] for r in rows])
             out[f"{k}_{a}_less_{b}"] = both.amount.interval(x, LEVEL)
     verdict: dict[str, Any] = {}
     for a in exp.arms:
-        for h, words in READ.items():
+        for h, words in read.items():
             lines = {k: word(out[f"{k}_{a}"]) for ks in words.values() for k in ks}
-            for k, m in MUST_FAIL.items():
+            for k, m in must_fail(exp.hours).items():
                 if k in lines and word(out[f"{m}_{a}"]) != "no":
                     lines[k] = "no use"
             calm = all(
@@ -213,11 +237,11 @@ def main(exp: Setup = GATE, about: str | None = __doc__, file: str = "gate.py") 
     a = p.parse_args()
     if a.across and not a.rerun:
         rows = both.cut(both.read(a.across), a.first, a.need)
-        again = [r | summarise(r["lives"]) if r["usable"] else r for r in rows]
+        again = [r | summarise(r["lives"], exp) if r["usable"] else r for r in rows]
         if again != rows:
             raise SystemExit("a life.json does not match its lives")
     else:
-        shown = tuple(f"{k}_2_{b}" for b in list(exp.arms)[:2] for k in LINES)
+        shown = tuple(f"{k}_{exp.hours[-1]}_{b}" for b in list(exp.arms)[:2] for k in LINES)
         rows = both.live_all(a.out, a.first, a.need, a.jobs, partial(wiring, exp=exp), shown)
     good = [r for r in rows if r["usable"]]
     name = order.exp1.shown
@@ -231,7 +255,7 @@ def main(exp: Setup = GATE, about: str | None = __doc__, file: str = "gate.py") 
     order.record(a.out, summary, {
         "theme": "integration", "command": command,
         "seeds": [2 * r["topology"] for r in good],
-        "config": {"level": LEVEL, "hours": HOURS, "judge": both.JUDGE,
+        "config": {"level": LEVEL, "hours": exp.hours, "judge": both.JUDGE,
                    "arms": {k: asdict(v) for k, v in exp.arms.items()},
                    "wirings": [r["topology"] for r in good]},
         "raw": [f"{name(root)}/topology{r['topology']}/life.json" for r in rows],

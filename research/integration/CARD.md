@@ -5,7 +5,7 @@ question = "別々の場で確かめた仕組みは、1つの場で同時に働�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4"]
+branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5"]
 prs = [379, 386, 396, 411]
 runtime = "研究限定"
 updated = 2027-01-01
@@ -38,7 +38,7 @@ updated = 2027-01-01
 - **関門は通らなかった**（[実験3](notes/exp3_20261231.md)、C021〜C031）。経験を 1〜2 時間受けた場は、規則の変化に合わせ、入った続きも 1 時間もつ。しかし新しい順はほとんど入らず（37 → 2 ポイント）、新しい続きも生まれたての 3 分の 1 ほど。直しを 4 つ入れた場も、順が 1 時間で消えて落ちた。6 時間へは進まない。
 - **直した場は関門を通った**（[実験4](notes/exp4_20270101.md)、C032〜C042）。Spark が刺激のあと 10 秒はひとりで鳴らず、答えるだけにした場。2 時間使っても、新しい順（68 ポイント。生まれたて 62）と続き（65。同じ）が入り、1 時間後も 52 と 68 残り、規則の変化に 10 分で合わせた。前の土台の場は、同じ教え方・読み方で落ちた。順の教え方と読み方を変えたので、実験3 の順の数字とは比べない。
 - 弱いところ: 毎日の経験が同じ 3 組だけで、2 時間たっても Spark は 3 つほど。たくさん覚えた場ではまだ見ていない。
-- 次: 直した場で 6 時間（5 段目）。runtime の 2 つの切り替え（PR #373）が、直した場にも要るかをいっしょに確かめる。
+- 次（計算中）: 毎時間ちがう組が来る 6 時間（5 段目、[計画](notes/exp5_plan_20270101.md)）。runtime の 2 つの切り替え（PR #373）が、直した場にも要るかをいっしょに確かめる。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
