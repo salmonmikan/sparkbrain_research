@@ -153,9 +153,12 @@ def firsts(hits: np.ndarray, pairs: list[Any], here: int) -> list[float]:
 def verdict(row: dict[str, Any], pairs: list[Any]) -> dict[str, float]:
     """What the seats say at the end. moved: the seat that had scene 0 has the changed or new scene
     now ("its rule has changed"); apart: another seat has that one ("it is another scene");
-    keeps: scene 0 still has a seat; others: how many of scenes 1 to 3 have one; many: seats.
+    keeps: scene 0 still has a seat; others: how many of scenes 1 to 3 have one; many: seats;
+    grew: how many more than before the change.
     right: is it what happened? In ``rule`` that is moved and not keeps, in ``new`` and ``twin``
-    apart and keeps, in ``same`` keeps; and always all of the others."""
+    apart and keeps, in ``same`` keeps; in ``rule`` and ``same`` no seat more than before; and
+    always all of the others. (Until PR 380's review the seats that came on top weren't looked at.)
+    lean: right, and in ``new`` and ``twin`` one seat more at most, too."""
     sets = [set(pairs[3 * s : 3 * s + 3]) for s in range(len(pairs) // 3)]
     was, end = ([(e, {(tuple(c), tuple(r)) for c, r in on}) for e, on in x] for x in row["seats"])
     of = [e for e, on in was if on == sets[0]]
@@ -165,10 +168,11 @@ def verdict(row: dict[str, Any], pairs: list[Any]) -> dict[str, float]:
          "keeps": float(any(on == sets[0] for _, on in end)),
          "others": float(np.mean([any(on == x for _, on in end) for x in sets[1:4]])),
          "ready": float(all(any(on == x for _, on in was) for x in sets[:4])),
-         "many": float(len(end))}  # fmt: skip
+         "many": float(len(end)), "grew": float(len(end) - len(was))}  # fmt: skip
     good = {"rule": q["moved"] and not q["apart"] and not q["keeps"],
             "same": q["keeps"]}.get(kind, q["apart"] and not q["moved"] and q["keeps"])  # fmt: skip
-    return q | {"right": float(bool(good) and q["others"] == 1.0)}
+    good = bool(good) and q["others"] == 1.0 and (kind in ("new", "twin") or q["grew"] <= 0)
+    return q | {"right": float(good), "lean": float(good and q["grew"] <= 1)}
 
 
 def quantities(row: dict[str, Any]) -> dict[str, float]:

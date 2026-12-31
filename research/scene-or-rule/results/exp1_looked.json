@@ -1,7 +1,8 @@
 {
  "bend_same": {
   "why": {
-   "right": 40
+   "right": 36,
+   "right but for a seat more": 4
   },
   "both_have_a_seat": 0.0,
   "bent": {
@@ -39,12 +40,18 @@
    0.79
   ],
   "odd_late_wirings_under_half": 9,
-  "seeds_not_right": []
+  "seeds_not_right": [
+   9409,
+   9445,
+   9453,
+   9457
+  ]
  },
  "bend_rule": {
   "why": {
-   "right": 34,
+   "right": 32,
    "changed, and a second seat has it too": 5,
+   "right but for a seat more": 2,
    "taken as another scene": 1
   },
   "both_have_a_seat": 0.0,
@@ -91,7 +98,9 @@
    9417,
    9419,
    9444,
-   9445
+   9445,
+   9451,
+   9457
   ]
  },
  "bend_new": {
@@ -205,8 +214,9 @@
  },
  "stay_rule": {
   "why": {
-   "right": 34,
+   "right": 31,
    "changed, and a second seat has it too": 5,
+   "right but for a seat more": 3,
    "taken as another scene": 1
   },
   "both_have_a_seat": 0.0,
@@ -250,10 +260,13 @@
   "seeds_not_right": [
    9401,
    9409,
+   9416,
    9417,
    9419,
    9444,
-   9445
+   9445,
+   9451,
+   9457
   ]
  },
  "give_rule": {

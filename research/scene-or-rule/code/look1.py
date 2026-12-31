@@ -23,6 +23,8 @@ def why(q: dict[str, float], kind: str) -> str:
     """The first thing that isn't as it should be."""
     if q["right"]:
         return "right"
+    if kind in ("rule", "same") and q["grew"] > 0 and q["others"] == 1 and not q["apart"]:
+        return "right but for a seat more"
     if not q["ready"]:
         return "not every scene had a seat before the change"
     if q["others"] < 1:

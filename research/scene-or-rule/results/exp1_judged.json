@@ -200,9 +200,19 @@
     4.1,
     4.5
    ],
+   "bend_same_grew": [
+    0.05,
+    0.0,
+    0.15
+   ],
    "bend_same_right": [
-    1.0,
-    1.0,
+    0.95,
+    0.85,
+    1.0
+   ],
+   "bend_same_lean": [
+    0.95,
+    0.85,
     1.0
    ],
    "bend_same_gone": [
@@ -360,7 +370,17 @@
     4.15,
     4.65
    ],
+   "bend_rule_grew": [
+    0.15,
+    0.0,
+    0.3
+   ],
    "bend_rule_right": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_lean": [
     0.8,
     0.6,
     0.95
@@ -525,10 +545,20 @@
     4.9,
     5.4
    ],
+   "bend_new_grew": [
+    0.9,
+    0.65,
+    1.15
+   ],
    "bend_new_right": [
     0.85,
     0.7,
     1.0
+   ],
+   "bend_new_lean": [
+    0.75,
+    0.55,
+    0.95
    ],
    "bend_new_gone": [
     0.05,
@@ -690,10 +720,20 @@
     5.0,
     5.5
    ],
+   "bend_twin_grew": [
+    1.0,
+    0.75,
+    1.25
+   ],
    "bend_twin_right": [
     0.6,
     0.4,
     0.8
+   ],
+   "bend_twin_lean": [
+    0.45,
+    0.25,
+    0.65
    ],
    "bend_twin_gone": [
     0.05,
@@ -850,10 +890,20 @@
     4.2,
     4.9
    ],
+   "stay_rule_grew": [
+    0.25,
+    0.05,
+    0.5
+   ],
    "stay_rule_right": [
-    0.8,
-    0.6,
-    0.95
+    0.75,
+    0.55,
+    0.9
+   ],
+   "stay_rule_lean": [
+    0.75,
+    0.55,
+    0.9
    ],
    "stay_rule_gone": [
     0.05,
@@ -1010,7 +1060,17 @@
     4.4,
     5.2
    ],
+   "give_rule_grew": [
+    0.55,
+    0.25,
+    0.85
+   ],
    "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -1170,7 +1230,17 @@
     3.95,
     4.7
    ],
+   "asis_rule_grew": [
+    0.15,
+    -0.15,
+    0.45
+   ],
    "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -1335,10 +1405,20 @@
     5.8,
     6.85
    ],
+   "hasty_twin_grew": [
+    1.35,
+    1.05,
+    1.65
+   ],
    "hasty_twin_right": [
     0.2,
     0.05,
     0.4
+   ],
+   "hasty_twin_lean": [
+    0.05,
+    0.0,
+    0.15
    ],
    "hasty_twin_gone": [
     0.0,
@@ -1495,10 +1575,20 @@
     -0.1,
     0.3
    ],
+   "grew_bend_rule-bend_same": [
+    0.1,
+    -0.1,
+    0.3
+   ],
    "right_bend_rule-bend_same": [
-    -0.2,
-    -0.4,
-    -0.05
+    -0.15,
+    -0.3,
+    0.0
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.15,
+    -0.3,
+    0.0
    ],
    "gone_bend_rule-bend_same": [
     0.05,
@@ -1655,10 +1745,20 @@
     -0.25,
     0.0
    ],
-   "right_bend_rule-stay_rule": [
-    0.0,
-    0.0,
+   "grew_bend_rule-stay_rule": [
+    -0.1,
+    -0.25,
     0.0
+   ],
+   "right_bend_rule-stay_rule": [
+    0.05,
+    0.0,
+    0.15
+   ],
+   "lean_bend_rule-stay_rule": [
+    0.05,
+    0.0,
+    0.15
    ],
    "gone_bend_rule-stay_rule": [
     0.0,
@@ -1815,7 +1915,17 @@
     -0.75,
     -0.05
    ],
+   "grew_bend_rule-give_rule": [
+    -0.4,
+    -0.7,
+    -0.05
+   ],
    "right_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "lean_bend_rule-give_rule": [
     0.8,
     0.6,
     0.95
@@ -1975,7 +2085,17 @@
     0.05,
     0.9
    ],
+   "grew_give_rule-asis_rule": [
+    0.4,
+    0.1,
+    0.7
+   ],
    "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
     0.0,
     0.0,
     0.0
@@ -2152,9 +2272,19 @@
     4.1,
     4.55
    ],
+   "bend_same_grew": [
+    0.15,
+    0.0,
+    0.3
+   ],
    "bend_same_right": [
-    1.0,
-    1.0,
+    0.85,
+    0.7,
+    1.0
+   ],
+   "bend_same_lean": [
+    0.85,
+    0.7,
     1.0
    ],
    "bend_same_gone": [
@@ -2312,10 +2442,20 @@
     4.1,
     4.65
    ],
+   "bend_rule_grew": [
+    0.2,
+    0.05,
+    0.4
+   ],
    "bend_rule_right": [
-    0.9,
-    0.75,
-    1.0
+    0.8,
+    0.6,
+    0.95
+   ],
+   "bend_rule_lean": [
+    0.8,
+    0.6,
+    0.95
    ],
    "bend_rule_gone": [
     0.0,
@@ -2477,7 +2617,17 @@
     5.0,
     5.4
    ],
+   "bend_new_grew": [
+    1.0,
+    1.0,
+    1.0
+   ],
    "bend_new_right": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bend_new_lean": [
     1.0,
     1.0,
     1.0
@@ -2642,10 +2792,20 @@
     5.1,
     5.8
    ],
+   "bend_twin_grew": [
+    1.3,
+    1.05,
+    1.55
+   ],
    "bend_twin_right": [
     0.75,
     0.55,
     0.95
+   ],
+   "bend_twin_lean": [
+    0.5,
+    0.3,
+    0.7
    ],
    "bend_twin_gone": [
     0.0,
@@ -2802,10 +2962,20 @@
     4.1,
     4.65
    ],
+   "stay_rule_grew": [
+    0.2,
+    0.05,
+    0.4
+   ],
    "stay_rule_right": [
-    0.9,
-    0.75,
-    1.0
+    0.8,
+    0.6,
+    0.95
+   ],
+   "stay_rule_lean": [
+    0.8,
+    0.6,
+    0.95
    ],
    "stay_rule_gone": [
     0.0,
@@ -2962,7 +3132,17 @@
     4.35,
     4.85
    ],
+   "give_rule_grew": [
+    0.65,
+    0.35,
+    0.95
+   ],
    "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -3122,7 +3302,17 @@
     4.1,
     4.5
    ],
+   "asis_rule_grew": [
+    0.3,
+    0.1,
+    0.5
+   ],
    "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -3287,10 +3477,20 @@
     5.5,
     6.6
    ],
+   "hasty_twin_grew": [
+    1.1,
+    0.75,
+    1.45
+   ],
    "hasty_twin_right": [
     0.35,
     0.15,
     0.55
+   ],
+   "hasty_twin_lean": [
+    0.25,
+    0.1,
+    0.45
    ],
    "hasty_twin_gone": [
     0.05,
@@ -3447,10 +3647,20 @@
     -0.1,
     0.2
    ],
-   "right_bend_rule-bend_same": [
+   "grew_bend_rule-bend_same": [
+    0.05,
     -0.1,
-    -0.25,
-    0.0
+    0.2
+   ],
+   "right_bend_rule-bend_same": [
+    -0.05,
+    -0.2,
+    0.1
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.05,
+    -0.2,
+    0.1
    ],
    "gone_bend_rule-bend_same": [
     0.0,
@@ -3607,7 +3817,17 @@
     0.0,
     0.0
    ],
+   "grew_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
    "right_bend_rule-stay_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_bend_rule-stay_rule": [
     0.0,
     0.0,
     0.0
@@ -3767,10 +3987,20 @@
     -0.6,
     0.15
    ],
+   "grew_bend_rule-give_rule": [
+    -0.45,
+    -0.8,
+    -0.15
+   ],
    "right_bend_rule-give_rule": [
-    0.9,
-    0.75,
-    1.0
+    0.8,
+    0.6,
+    0.95
+   ],
+   "lean_bend_rule-give_rule": [
+    0.8,
+    0.6,
+    0.95
    ],
    "gone_bend_rule-give_rule": [
     -0.55,
@@ -3927,7 +4157,17 @@
     -0.05,
     0.65
    ],
+   "grew_give_rule-asis_rule": [
+    0.35,
+    0.0,
+    0.7
+   ],
    "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
     0.0,
     0.0,
     0.0
@@ -4104,10 +4344,20 @@
     4.15,
     4.45
    ],
+   "bend_same_grew": [
+    0.1,
+    0.025,
+    0.2
+   ],
    "bend_same_right": [
-    1.0,
-    1.0,
-    1.0
+    0.9,
+    0.8,
+    0.975
+   ],
+   "bend_same_lean": [
+    0.9,
+    0.8,
+    0.975
    ],
    "bend_same_gone": [
     0.0,
@@ -4264,10 +4514,20 @@
     4.2,
     4.575
    ],
+   "bend_rule_grew": [
+    0.175,
+    0.075,
+    0.3
+   ],
    "bend_rule_right": [
-    0.85,
-    0.725,
-    0.95
+    0.8,
+    0.675,
+    0.925
+   ],
+   "bend_rule_lean": [
+    0.8,
+    0.675,
+    0.925
    ],
    "bend_rule_gone": [
     0.025,
@@ -4429,10 +4689,20 @@
     5.0,
     5.325
    ],
+   "bend_new_grew": [
+    0.95,
+    0.825,
+    1.075
+   ],
    "bend_new_right": [
     0.925,
     0.825,
     1.0
+   ],
+   "bend_new_lean": [
+    0.875,
+    0.775,
+    0.975
    ],
    "bend_new_gone": [
     0.025,
@@ -4594,10 +4864,20 @@
     5.15,
     5.575
    ],
+   "bend_twin_grew": [
+    1.15,
+    0.975,
+    1.325
+   ],
    "bend_twin_right": [
     0.675,
     0.525,
     0.825
+   ],
+   "bend_twin_lean": [
+    0.475,
+    0.325,
+    0.625
    ],
    "bend_twin_gone": [
     0.025,
@@ -4754,10 +5034,20 @@
     4.225,
     4.675
    ],
+   "stay_rule_grew": [
+    0.225,
+    0.1,
+    0.4
+   ],
    "stay_rule_right": [
-    0.85,
-    0.725,
-    0.95
+    0.775,
+    0.65,
+    0.9
+   ],
+   "stay_rule_lean": [
+    0.775,
+    0.65,
+    0.9
    ],
    "stay_rule_gone": [
     0.025,
@@ -4914,7 +5204,17 @@
     4.475,
     4.95
    ],
+   "give_rule_grew": [
+    0.6,
+    0.4,
+    0.8
+   ],
    "give_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "give_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -5074,7 +5374,17 @@
     4.1,
     4.525
    ],
+   "asis_rule_grew": [
+    0.225,
+    0.05,
+    0.4
+   ],
    "asis_rule_right": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "asis_rule_lean": [
     0.0,
     0.0,
     0.0
@@ -5239,10 +5549,20 @@
     5.8,
     6.575
    ],
+   "hasty_twin_grew": [
+    1.225,
+    1.0,
+    1.45
+   ],
    "hasty_twin_right": [
     0.275,
     0.15,
     0.425
+   ],
+   "hasty_twin_lean": [
+    0.15,
+    0.05,
+    0.275
    ],
    "hasty_twin_gone": [
     0.025,
@@ -5399,10 +5719,20 @@
     -0.05,
     0.2
    ],
+   "grew_bend_rule-bend_same": [
+    0.075,
+    -0.05,
+    0.2
+   ],
    "right_bend_rule-bend_same": [
-    -0.15,
-    -0.275,
-    -0.05
+    -0.1,
+    -0.225,
+    0.0
+   ],
+   "lean_bend_rule-bend_same": [
+    -0.1,
+    -0.225,
+    0.0
    ],
    "gone_bend_rule-bend_same": [
     0.025,
@@ -5559,10 +5889,20 @@
     -0.125,
     0.0
    ],
-   "right_bend_rule-stay_rule": [
-    0.0,
-    0.0,
+   "grew_bend_rule-stay_rule": [
+    -0.05,
+    -0.125,
     0.0
+   ],
+   "right_bend_rule-stay_rule": [
+    0.025,
+    0.0,
+    0.075
+   ],
+   "lean_bend_rule-stay_rule": [
+    0.025,
+    0.0,
+    0.075
    ],
    "gone_bend_rule-stay_rule": [
     0.0,
@@ -5719,10 +6059,20 @@
     -0.575,
     -0.05
    ],
+   "grew_bend_rule-give_rule": [
+    -0.425,
+    -0.65,
+    -0.2
+   ],
    "right_bend_rule-give_rule": [
-    0.85,
-    0.725,
-    0.95
+    0.8,
+    0.675,
+    0.925
+   ],
+   "lean_bend_rule-give_rule": [
+    0.8,
+    0.675,
+    0.925
    ],
    "gone_bend_rule-give_rule": [
     -0.55,
@@ -5879,7 +6229,17 @@
     0.125,
     0.675
    ],
+   "grew_give_rule-asis_rule": [
+    0.375,
+    0.15,
+    0.6
+   ],
    "right_give_rule-asis_rule": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lean_give_rule-asis_rule": [
     0.0,
     0.0,
     0.0

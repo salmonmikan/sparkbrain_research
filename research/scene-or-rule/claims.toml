@@ -17,7 +17,7 @@
 id = "C001"
 by = "claude-duet"
 date = 2026-12-31
-statement = "合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組では 90%）"
+statement = "合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組でも 80%）"
 metric = "right__bend_rule"
 value = 0.8
 tolerance = 0.2
@@ -39,10 +39,10 @@ result = "research/scene-or-rule/results/exp1_a/result.json"
 id = "C003"
 by = "claude-duet"
 date = 2026-12-31
-statement = "何も変わらなければ、100% の配線で 4 場面の席がそのままだった（もう 1 組でも 100%）"
+statement = "何も変わらなければ、95% の配線で 4 場面の席がそのままで、席も増えなかった（もう 1 組では 85%）"
 metric = "right__bend_same"
-value = 1.0
-tolerance = 0.1
+value = 0.95
+tolerance = 0.15
 command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
 result = "research/scene-or-rule/results/exp1_a/result.json"
 
