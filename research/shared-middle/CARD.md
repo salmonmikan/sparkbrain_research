@@ -5,9 +5,9 @@ question = "2 つの順が途中で同じ場所を通るとき、どこから来
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed"]
-prs = [375, 377, 383, 389, 391]
-updated = 2026-12-31
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5"]
+prs = [375, 377, 383, 389, 391, 395]
+updated = 2027-01-01
 +++
 
 # 同じ場所を通る 2 つの順
@@ -30,7 +30,9 @@ updated = 2026-12-31
   ただし、もう一方の終わりも 49% 鳴り、選んでつなぐのはプログラム。次は、続きが変わったときに覚え直せるか。
 - **そのあとの小さな試し（[記録](notes/tries4_20261231.md)、証拠ではない）**: 続きが途中で変わると、実験 4 の決まりは前の続きに固まる。
   当てが 3 回続けて外れた相手を手放してつなぎ直す決まりなら、4 倍の長さ教えると、新しい続きへ少し傾く。
-  新しい配線で確かめる（[実験 5 の計画](notes/exp5_plan_20261231.md)）。
+- **実験 5（[報告](notes/exp5_20270101.md)、C019〜C021）**: 新しい配線 48 通りで、3 つの線をすべて満たした。
+  続きが変わる前は前の続きへ 18.4 ポイント、変わったあとは新しい続きへ 6.0 ポイント。手放さない決まりは 14.3 ポイント前の続きのまま。
+  ただし 4 倍の長さがかかり、傾きははじめの 3 分の 1 ほど。数えるのも消すのもプログラム。次は、続きが元に戻ったとき。
 
 ## 決まったこと
 
