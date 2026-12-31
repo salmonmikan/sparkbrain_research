@@ -375,3 +375,129 @@ value = 0.6977
 tolerance = 0.15
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
 result = "research/scene-or-rule/results/exp4_a/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、場面を見失わないように直した形が、最後の合図で場面を分かっていたのは約 87%（もう 1 組では 85%）"
+metric = "knows__clear"
+value = 0.8742
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L2_in_three_of_four_visits"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、直す前の形が場面を分かっていたのは約 66%（もう 1 組でも 66%）で、直した形はそれより多い"
+metric = "knows__shed"
+value = 0.6555
+tolerance = 0.12
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L1_the_scene_is_known_more_often"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、変わった決まりの新しい続きが、その場面の 5〜8 回目の訪問でいちばん出たのは、直した形で約 58%（もう 1 組では 51%。直す前は 40%・41%）"
+metric = "then__clear"
+value = 0.5781
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L3_the_changed_rule_is_learned_no_worse"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、いまの正しい続きがいちばん出たのは、直した形で約 65%（もう 1 組でも 65%。直す前は 57%・61%）"
+metric = "first__clear"
+value = 0.6483
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L6_the_right_rest_more_often"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、決まりが 8 回変わるあいだに増えた Spark は、直した形で約 1.6（もう 1 組では 1.8。直す前は 7.1・8.4）"
+metric = "grew__clear"
+value = 1.5625
+tolerance = 1.5
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L8_the_sparks_do_not_pile_up"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、14 分来なかった場面の席が戻る直前に残っていたのは、直した形で約 75%（もう 1 組では 81%。直す前は 81%・81%で、減らないとは言いきれない）"
+metric = "away_seat__clear"
+value = 0.75
+tolerance = 0.25
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L4_the_scene_away_is_kept_no_worse"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 2 割外れると、直した形が場面を分かっていたのは約 68%（直す前は 41%）"
+metric = "knows__clear"
+value = 0.676
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part fifth5 --seeds 15300 15312 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_fifth/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L10_better_with_twice_as_many"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが外れない世界では、直した形が場面を分かっていたのは約 100%（直す前は 98%）"
+metric = "knows__clear"
+value = 0.9958
+tolerance = 0.05
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part none5 --seeds 15300 15312 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_none/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L9_no_worse_without_exceptions"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、決まりが 8 回変わったあとの席は、直した形で約 4.8（もう 1 組では 4.9。直す前は 4.7・4.8）で、4 つの場面より多い"
+metric = "many__clear"
+value = 4.75
+tolerance = 0.5
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth5 --seeds 15300 15316 --arms shed clear"
+result = "research/scene-or-rule/results/exp5_a/result.json"
+plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp5_judged.json"
+line = "final.L7_no_scene_is_taken_for_new"
