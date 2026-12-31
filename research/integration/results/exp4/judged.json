@@ -1,0 +1,50 @@
+{
+ "ready_1": {
+  "goes_on": true,
+  "learn_order_1": true,
+  "learn_cont_1": true,
+  "adapt_1": true,
+  "adapt_back_1": true
+ },
+ "ready_2": {
+  "goes_on": true,
+  "learn_order_2": true,
+  "learn_cont_2": true,
+  "memory_order_2": true,
+  "memory_cont_2": true,
+  "adapt_2": true,
+  "adapt_back_2": true
+ },
+ "kept_1": {
+  "goes_on": false,
+  "learn_order_1": null,
+  "learn_cont_1": false,
+  "adapt_1": true,
+  "adapt_back_1": true
+ },
+ "kept_2": {
+  "goes_on": false,
+  "learn_order_2": null,
+  "learn_cont_2": false,
+  "memory_order_2": null,
+  "memory_cont_2": null,
+  "adapt_2": true,
+  "adapt_back_2": true
+ },
+ "unfelt_1": {
+  "goes_on": true,
+  "learn_order_1": true,
+  "learn_cont_1": true,
+  "adapt_1": true,
+  "adapt_back_1": true
+ },
+ "unfelt_2": {
+  "goes_on": null,
+  "learn_order_2": true,
+  "learn_cont_2": true,
+  "memory_order_2": null,
+  "memory_cont_2": true,
+  "adapt_2": true,
+  "adapt_back_2": true
+ }
+}

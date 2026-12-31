@@ -1,10 +1,14 @@
 """Experiment 4's tables for the note, and what was only counted afterwards.
 
-python research/integration/code/look4.py research/integration/results/exp4/main
+    python research/integration/code/look4.py research/integration/results/exp4/main
+
+Also writes judged.json next to that directory: per form and hour, each line of the plan, and
+"goes_on" for all of them together (true, false; null: undecided, or the line is no use).
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -47,6 +51,12 @@ def main() -> None:
         print(f"| {m} | " + " | ".join(cell(got[f"{m}_{a}"]) for a in ARMS) + " |")
     for k, v in got["verdict"].items():
         print(k, v["answer"], "calm", v["calm"], "wirings with all", v["wirings_with_all"])
+    said = {"yes": True, "no": False}
+    judged = {
+        k: {"goes_on": said.get(v["answer"])} | {x: said.get(w) for x, w in v["lines"].items()}
+        for k, v in got["verdict"].items()
+    }
+    (root.parent / "judged.json").write_text(json.dumps(judged, indent=1) + "\n")
     print("\ndifferences")
     for k, v in got.items():
         if "_less_" in k:
