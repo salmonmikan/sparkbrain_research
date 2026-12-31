@@ -5,8 +5,8 @@ question = "動き続ける場で、刺激が直接起こす分を超えて Asse
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9", "claude-duet/assembly-chain-exp10", "claude-duet/assembly-chain-exp11", "claude-duet/assembly-chain-exp12", "claude-duet/assembly-chain-exp13", "claude-duet/assembly-chain-exp14", "claude-duet/assembly-chain-exp15", "claude-duet/assembly-chain-exp16", "claude-duet/assembly-chain-exp17", "claude-duet/assembly-chain-both-parts"]
-prs = [236, 239, 244, 247, 250, 257, 266, 273, 286, 297, 301, 311, 325, 335, 345, 355, 361, 364]
+branches = ["claude-duet/assembly-chain-exp1", "claude-duet/assembly-chain-criterion", "claude-duet/assembly-chain-exp2", "claude-duet/assembly-chain-exp3", "claude-duet/assembly-chain-exp4", "claude-duet/assembly-chain-exp5", "claude-duet/assembly-chain-exp6", "claude-duet/assembly-chain-exp7", "claude-duet/assembly-chain-exp8", "claude-duet/assembly-chain-exp9", "claude-duet/assembly-chain-exp10", "claude-duet/assembly-chain-exp11", "claude-duet/assembly-chain-exp12", "claude-duet/assembly-chain-exp13", "claude-duet/assembly-chain-exp14", "claude-duet/assembly-chain-exp15", "claude-duet/assembly-chain-exp16", "claude-duet/assembly-chain-exp17", "claude-duet/assembly-chain-both-parts", "claude-duet/assembly-chain-exp18"]
+prs = [236, 239, 244, 247, 250, 257, 266, 273, 286, 297, 301, 311, 325, 335, 345, 355, 361, 364, 408]
 updated = 2027-01-01
 +++
 
@@ -35,6 +35,7 @@ updated = 2027-01-01
 18. **途切れる原因の 1 つは、次の Assembly が前の Assembly から受け取るつながりの不足。** 足りない分だけを手で足すと、細胞が受け取る合計を変えなくても、6 か所目まで届く割合が 2.8% から 29.5% に増える（C130、C133）。よそから同じ数だけ足しても増えない（C131）。最後まで連なる線を満たした配線は 32 のうち 25（線は 24、C135）。ただし足したのは順番を知っている人の手で、学ぶ前の場に足しても連なる（C138）。場が自分で埋められる規則は、約 30 通り試してまだ見つかっていない（[報告](notes/exp15_20261231.md)）。
 20. **小さな試し（主張ではない）:** 学ばせる間、細胞が発火しにくさを変える働きを強める、順番を見せる間隔をあける、場所から場所への間を縮める、のどれでも、連なりは 0.5〜0.6 か所ほど伸びて見える。それでも 6 か所目まで届くのは 1 割ほどで、組み合わせてもはっきりとは伸びない。最後まで連なる見込みが立たないので、本番は行わず、続きの実験はここで区切る（[試しの記録](notes/try17_20261231.md)）。
 21. **1 つの場が「思考」の 2 つの条件を両方満たすとは、まだ言えない**（つながりが生える場で、満たした配線は 32 のうち 11、線は 24、C147）。経験した順番は 30 の配線でたどれている（C152）。足りないのは 1 つ目の条件の中の「決まった順で連なる」の線（13、C151）。順番だけ消した場は 1 つも両方を満たさず（C148）、学んでいない場は 1 つ目だけなら全部が満たす（C149）ので、2 つの条件はどちらも要る。届かなかった理由の一部は数え方にあるかもしれない（C153、事後の集計）（[報告](notes/exp17_20270101.md)）。
+22. **「決まった順で連なる」の数え方を直すと、新しい配線で、1 つの場が「思考」の 2 つの条件を両方満たす**（つながりが生える場で、満たした配線は 32 のうち 27、線は 24、C154）。数え方は、どちら向きも同じ（0.5）との比較だけにした。順番だけ消した場は 0（C155）。ただし 1 つ目の条件は、学んでいない場も、ばらばらの順で学んだ場もほぼ通す（C157、C158）ので、教えた順かどうかを分けているのは 2 つ目の条件。端までよく届く波を落とせるかは、まだ分からない（[報告](notes/exp18_20270101.md)）。
 
 ## 決まったこと
 
@@ -51,10 +52,10 @@ updated = 2027-01-01
 - 2026-12-30、ゆうきさん: 刺激が直接起こした発火のときだけ生やす実験11を「始める」。結果は[報告](notes/exp11_20261230.md)。
 - 2026-12-30、ゆうきさん（全スレッドへ）: 「『試す』、や『同一スレッドでの追加研究』は確認なくてOKです。報告はしてください」。このテーマの続きの実験は、聞かずに始めて結果を報告する。
 - 2027-01-01、ゆうきさん: 「思考」の基準に、2 つ目の条件「経験した順番をたどる」を「足す」。学んだ順に離れた場所まで連なる割合が、同じ刺激を同じ回数、逆の順やばらばらの順で与えた場より高いこと。1 つ目の「刺激で変わる」（2026-12-28）と両方を満たしたとき、「思考」と判定する。
+- 2027-01-01、ゆうきさん: 「決まった順で連なる」の数え方を「直す」。名前を入れ替えた場とは比べず、向きの一致の下端が 0.5（どちら向きも同じ）を超えればよい。実験1〜17 の判定は前の数え方のまま変えない（[計画](notes/exp18_plan_20270101.md)、[報告](notes/exp18_20270101.md)）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 「決まった順で連なる」の数え方を直すか: 名前を入れ替えた場との比較を外し、「どちら向きも同じ（0.5）より上」だけにする。直すなら、線を先に固定して新しい配線で測り直す（[実験17の報告](notes/exp17_20270101.md)）。
 - つながりが生える規則（実験13の形など）を `src/` に入れるかは、ゆうきさんが決める。急ぎではない。
 
 ## ファイル
