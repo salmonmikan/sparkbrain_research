@@ -70,3 +70,18 @@ def test_a_set_fires_most_after_its_own_way_in():
             share[k] += [on[c].mean() / order.BRANCHES for c in cells]
     assert share[0, 0] > share[0, 1] + 0.3 and share[1, 1] > share[1, 0] + 0.3
     assert share[2].max() < min(share[0, 0], share[1, 1])
+
+
+def test_an_old_connection_between_the_same_units_does_not_change_the_given_strength():
+    cells, plain = cells_and_field()
+    up = [(int(s), int(t)) for s, t, w in zip(plain.src, plain.dst, plain.w, strict=True) if w > 0]
+    places = [r for p in "ACM" for r in range(AT[p], AT[p] + two.SIZE)]
+    idle = given.idle_cells(plain, AT)
+    heard = [u for u in idle if any((r, u) in up for r in places)]
+    cells = np.array([*heard, *np.setdiff1d(idle, heard)][: 2 * given.SIZE]).reshape(2, -1)
+    added = given.wires("pair_shared", cells, WAYS, AT)
+    assert {(int(s), int(t)) for s, t in added[:, :2]} & set(up)
+    f = given.Given(5, TOP, dict.fromkeys(up, 2.0), NONE, added).field
+    mine = (np.isin(f.src, cells) | np.isin(f.dst, cells)) & (f.w != 0)
+    left = sorted(zip(f.src[mine], f.dst[mine], f.w[mine], strict=True))
+    assert left == sorted((int(s), int(t), w) for s, t, w, _ in added)
