@@ -29,17 +29,26 @@ from run import analyse, flat, seconds  # research/rule-reversal/code
 from scene import GAP, TAP, stimuli
 from seats import NEAR
 from shed import Shed, Shedding
+from steady import Steady, Steadying
 
 
 @dataclass(frozen=True)
 class Away(Plan):
     away: int = 90  # visits without one of the scenes
     back: int = 24  # visits after that; in the first four the scene that was away comes twice
+    odd: float = 0.0  # experiment 4: this share of the cues is followed by a rest that is not the
+    #                   rule's, one of the two others by lot, though no rule has changed
 
 
-PLANS = {"away": Away(160, 60, 8, 20, ("shed", "keep", "most"))}
+PLANS = {
+    "away": Away(160, 60, 8, 20, ("shed", "keep", "most")),
+    # experiment 4: now and then a rest that is not the rule's
+    "tenth": Away(160, 60, 8, 20, ("shed", "keep", "steady"), odd=0.1),
+    "fifth": Away(160, 60, 8, 20, ("shed",), odd=0.2),
+}
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
+    "steady": Steadying(), "stay": Steadying(row=0),
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -102,7 +111,11 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     order = [[rng.permutation(3).tolist() for _ in range(2)] for _ in range(n)]
     wait = rng.integers(900, 1500, (n, 7))
     total = 3000 + int(wait.sum()) + n * (3 * TAP + 6 * (NEAR + GAP + 2))
-    life = Shed(seed, WAYS[name.split("_")[0]], total, seed)
+    lot = np.random.default_rng([seed, 215])
+    odd = lot.random((n, 6)) < plan.odd
+    other = lot.integers(1, 3, (n, 6))
+    way = WAYS[name.split("_")[0]]
+    life = (Steady if isinstance(way, Steadying) else Shed)(seed, way, total, seed)
     ears = list(life.ears)
     which = {(tuple(cues[i]), tuple(r)): (i, k) for i in range(3) for k, r in enumerate(rests[i])}
     seats: list[Any] = []
@@ -139,7 +152,8 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
                                   "late": late, "hits": now(life, cues, seed + 10**6)})  # fmt: skip
             life.touch(cues[i], f"{s}{i}:cue")
             life.run(GAP - 2)
-            life.touch(rests[i][lives[part][s][i]], f"{s}{i}")
+            rest = (lives[part][s][i] + int(odd[v, k]) * int(other[v, k])) % 3
+            life.touch(rests[i][rest], f"{s}{i}")
             life.run(int(wait[v, k + 1]))
         alive.append(len(life.at))
         if v == end - 1 or v in (turn + plan.away - 1, n - 1):
@@ -201,14 +215,14 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
     turn, start = ends[-1], ends[-1] + plan.away
-    for k in (0, 4, 8):
+    for k in (0, plan.times // 2, plan.times):
         q[f"alive_{k}"] = float(row["alive"][ends[k] - 1])
-    q["grew"] = q["alive_8"] - q["alive_0"]
+    q["grew"] = q[f"alive_{plan.times}"] - q["alive_0"]
     q["alive_away"] = float(row["alive"][start - 1])
     sets = [[{(i, r) for i, r in enumerate(x)} for x in y] for y in row["lives"]]
     at = [[(e, {tuple(p) for p in on}) for e, on in x] for x in row["seats"]]
-    q["many"] = float(len(at[8]))
-    q["all"] = float(all(any(on == x for _, on in at[8]) for x in sets[8]))
+    q["many"] = float(len(at[plan.times]))
+    q["all"] = float(all(any(on == x for _, on in at[plan.times]) for x in sets[-1]))
     got: dict[str, list[float]] = {}
 
     def put(name: str, x: float) -> None:

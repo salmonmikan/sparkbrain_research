@@ -298,3 +298,80 @@ value = 0.7105
 tolerance = 0.08
 command = "python research/scene-or-rule/code/outgrow.py --out {out} --seeds 15000 15016"
 result = "research/scene-or-rule/results/exp3_a/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、外れ続けた Spark の守りをなくす形が、最後の合図で正しい席に立っていたのは約 67%（もう 1 組でも 67%）"
+metric = "stands__shed"
+value = 0.6742
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
+result = "research/scene-or-rule/results/exp4_a/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ配線・同じ場面の順で、続きが外れなければ約 98%"
+metric = "stands__shed"
+value = 0.9781
+tolerance = 0.05
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part away --seeds 15200 15216 --arms shed"
+result = "research/scene-or-rule/results/exp4_none/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 2 割外れると約 49%"
+metric = "stands__shed"
+value = 0.493
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part fifth --seeds 15200 15216 --arms shed"
+result = "research/scene-or-rule/results/exp4_fifth/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、守りをなくす形では、決まりが 8 回変わるあいだに Spark が約 7.3 増えた（もう 1 組では 8.1）"
+metric = "grew__shed"
+value = 7.3125
+tolerance = 3.0
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
+result = "research/scene-or-rule/results/exp4_a/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、守りをなくさない形では約 13.5 増えた（もう 1 組では 14.2）"
+metric = "grew__keep"
+value = 13.5
+tolerance = 3.0
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
+result = "research/scene-or-rule/results/exp4_a/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる世界で、いまの正しい続きがいちばん出たのは、守りをなくす形で約 60%（もう 1 組では 56%。守りをなくさない形では 60%・55%）"
+metric = "first__shed"
+value = 0.5994
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
+result = "research/scene-or-rule/results/exp4_a/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 つの合図が合わなくなって初めて場面を疑う形が、最後の合図で正しい席に立っていたのは約 70%（もう 1 組では 68%。1 回で疑う形と、はっきりした差はない）"
+metric = "stands__steady"
+value = 0.6977
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth --seeds 15200 15216 --arms shed keep steady"
+result = "research/scene-or-rule/results/exp4_a/result.json"
