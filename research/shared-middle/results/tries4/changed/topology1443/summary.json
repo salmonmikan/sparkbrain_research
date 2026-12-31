@@ -1,0 +1,338 @@
+{
+ "topology": 1443,
+ "assemblies": 30,
+ "usable": true,
+ "at": {
+  "A": 36,
+  "M": 18,
+  "B": 0,
+  "C": 26,
+  "N": 7,
+  "D": 12
+ },
+ "place_assembly": {
+  "A": 11,
+  "M": 8,
+  "B": 14,
+  "C": 17,
+  "N": 19,
+  "D": 2
+ },
+ "clear": 0.325,
+ "set_own_once_X": 0.7366,
+ "set_other_once_X": 0.2326,
+ "set_own_once_Y": 0.7711,
+ "set_other_once_Y": 0.3227,
+ "set_own_again_X": 0.7004,
+ "set_other_again_X": 0.233,
+ "set_own_again_Y": 0.7299,
+ "set_other_again_Y": 0.3661,
+ "set_own_placed_X": 0.7484,
+ "set_other_placed_X": 0.3599,
+ "set_own_placed_Y": 0.8526,
+ "set_other_placed_Y": 0.1677,
+ "rest_none": [
+  0.0771,
+  0.0542,
+  0.0958
+ ],
+ "own_start_none": [
+  0.3667,
+  0.2124,
+  0.4896
+ ],
+ "other_start_none": [
+  0.2104,
+  0.0688,
+  0.375
+ ],
+ "lead_start_none": [
+  0.1562,
+  -0.0104,
+  0.325
+ ],
+ "own_both_none": [
+  0.2771,
+  0.2354,
+  0.3063
+ ],
+ "other_both_none": [
+  0.2354,
+  0.1438,
+  0.3292
+ ],
+ "lead_both_none": [
+  0.0417,
+  -0.0542,
+  0.1125
+ ],
+ "way0_none": [
+  0.0417,
+  -0.15,
+  0.1833
+ ],
+ "gain_none": [
+  0.2,
+  0.1625,
+  0.2333
+ ],
+ "own_off_none": [
+  0.2771,
+  0.2354,
+  0.3063
+ ],
+ "other_off_none": [
+  0.2354,
+  0.1438,
+  0.3292
+ ],
+ "lead_off_none": [
+  0.0417,
+  -0.0542,
+  0.1125
+ ],
+ "way1_none": [
+  0.0417,
+  -0.0042,
+  0.0875
+ ],
+ "sets_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "complete_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rest_once": [
+  0.1021,
+  0.0708,
+  0.1417
+ ],
+ "own_start_once": [
+  0.5375,
+  0.4604,
+  0.6396
+ ],
+ "other_start_once": [
+  0.2917,
+  0.1417,
+  0.4354
+ ],
+ "lead_start_once": [
+  0.2458,
+  0.0437,
+  0.4834
+ ],
+ "own_both_once": [
+  0.7812,
+  0.725,
+  0.8479
+ ],
+ "other_both_once": [
+  0.3813,
+  0.2042,
+  0.5501
+ ],
+ "lead_both_once": [
+  0.4,
+  0.1957,
+  0.6189
+ ],
+ "way0_once": [
+  0.225,
+  -0.075,
+  0.5126
+ ],
+ "gain_once": [
+  0.6792,
+  0.6146,
+  0.7583
+ ],
+ "own_off_once": [
+  0.1313,
+  0.0542,
+  0.2521
+ ],
+ "other_off_once": [
+  0.1021,
+  0.0271,
+  0.2
+ ],
+ "lead_off_once": [
+  0.0292,
+  -0.0875,
+  0.1833
+ ],
+ "way1_once": [
+  0.575,
+  0.4333,
+  0.7375
+ ],
+ "sets_once": [
+  5.4167,
+  5.1667,
+  5.6667
+ ],
+ "complete_once": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "rest_again": [
+  0.1125,
+  0.0854,
+  0.1437
+ ],
+ "own_start_again": [
+  0.5312,
+  0.4708,
+  0.5958
+ ],
+ "other_start_again": [
+  0.25,
+  0.1083,
+  0.3917
+ ],
+ "lead_start_again": [
+  0.2812,
+  0.0854,
+  0.4729
+ ],
+ "own_both_again": [
+  0.7396,
+  0.6271,
+  0.8312
+ ],
+ "other_both_again": [
+  0.4833,
+  0.2438,
+  0.725
+ ],
+ "lead_both_again": [
+  0.2562,
+  0.0187,
+  0.4855
+ ],
+ "way0_again": [
+  0.0833,
+  -0.3375,
+  0.4
+ ],
+ "gain_again": [
+  0.6271,
+  0.5208,
+  0.7208
+ ],
+ "own_off_again": [
+  0.0833,
+  0.0271,
+  0.1583
+ ],
+ "other_off_again": [
+  0.0417,
+  0.0125,
+  0.0729
+ ],
+ "lead_off_again": [
+  0.0417,
+  -0.0063,
+  0.0937
+ ],
+ "way1_again": [
+  0.4292,
+  0.0833,
+  0.7333
+ ],
+ "sets_again": [
+  5.25,
+  4.9167,
+  5.5
+ ],
+ "complete_again": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "rest_placed": [
+  0.0958,
+  0.0646,
+  0.1333
+ ],
+ "own_start_placed": [
+  0.6188,
+  0.4875,
+  0.7646
+ ],
+ "other_start_placed": [
+  0.2375,
+  0.0604,
+  0.5062
+ ],
+ "lead_start_placed": [
+  0.3812,
+  0.2125,
+  0.5667
+ ],
+ "own_both_placed": [
+  0.7979,
+  0.7062,
+  0.8875
+ ],
+ "other_both_placed": [
+  0.3396,
+  0.1313,
+  0.5708
+ ],
+ "lead_both_placed": [
+  0.4583,
+  0.2771,
+  0.6396
+ ],
+ "way0_placed": [
+  0.3667,
+  0.1208,
+  0.6208
+ ],
+ "gain_placed": [
+  0.7021,
+  0.5792,
+  0.8104
+ ],
+ "own_off_placed": [
+  0.0625,
+  0.0125,
+  0.1438
+ ],
+ "other_off_placed": [
+  0.0167,
+  0.0,
+  0.05
+ ],
+ "lead_off_placed": [
+  0.0458,
+  -0.0333,
+  0.1417
+ ],
+ "way1_placed": [
+  0.55,
+  0.3999,
+  0.6958
+ ],
+ "sets_placed": [
+  2.0,
+  2.0,
+  2.0
+ ],
+ "complete_placed": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "passes_none": false,
+ "passes_once": true,
+ "passes_again": true,
+ "passes_placed": true
+}
