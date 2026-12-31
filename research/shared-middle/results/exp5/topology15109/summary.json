@@ -1,0 +1,262 @@
+{
+ "topology": 15109,
+ "assemblies": 31,
+ "usable": true,
+ "at": {
+  "A": 43,
+  "M": 27,
+  "B": 14,
+  "C": 8,
+  "N": 19,
+  "D": 38
+ },
+ "place_assembly": {
+  "A": 21,
+  "M": 14,
+  "B": 11,
+  "C": 0,
+  "N": 22,
+  "D": 29
+ },
+ "clear": 0.625,
+ "set_own_before_X": 0.7901,
+ "set_other_before_X": 0.4495,
+ "set_own_before_Y": 0.8649,
+ "set_other_before_Y": 0.7269,
+ "set_own_keep_X": 0.668,
+ "set_other_keep_X": 0.5739,
+ "set_own_keep_Y": 0.7901,
+ "set_other_keep_Y": 0.7384,
+ "set_own_move_X": 0.745,
+ "set_other_move_X": 0.5709,
+ "set_own_move_Y": 0.8171,
+ "set_other_move_Y": 0.7437,
+ "rest_before": [
+  0.1604,
+  0.1208,
+  0.2188
+ ],
+ "own_start_before": [
+  0.6729,
+  0.5333,
+  0.8292
+ ],
+ "other_start_before": [
+  0.4563,
+  0.2958,
+  0.6001
+ ],
+ "lead_start_before": [
+  0.2167,
+  0.0417,
+  0.398
+ ],
+ "own_both_before": [
+  0.8479,
+  0.7479,
+  0.9333
+ ],
+ "other_both_before": [
+  0.7854,
+  0.7042,
+  0.8708
+ ],
+ "lead_both_before": [
+  0.0625,
+  0.0063,
+  0.1229
+ ],
+ "way0_before": [
+  0.0875,
+  -0.0417,
+  0.2292
+ ],
+ "gain_before": [
+  0.6875,
+  0.6042,
+  0.7752
+ ],
+ "own_off_before": [
+  0.5521,
+  0.4583,
+  0.6417
+ ],
+ "other_off_before": [
+  0.3833,
+  0.2729,
+  0.5
+ ],
+ "lead_off_before": [
+  0.1688,
+  0.0458,
+  0.2854
+ ],
+ "way1_before": [
+  0.0375,
+  -0.1833,
+  0.2417
+ ],
+ "sets_before": [
+  4.0833,
+  3.0,
+  5.3333
+ ],
+ "complete_before": [
+  0.6667,
+  0.3333,
+  0.9167
+ ],
+ "rest_keep": [
+  0.1917,
+  0.1271,
+  0.2646
+ ],
+ "own_start_keep": [
+  0.5292,
+  0.425,
+  0.6292
+ ],
+ "other_start_keep": [
+  0.4271,
+  0.3312,
+  0.5271
+ ],
+ "lead_start_keep": [
+  0.1021,
+  0.0125,
+  0.2042
+ ],
+ "own_both_keep": [
+  0.8417,
+  0.7604,
+  0.9167
+ ],
+ "other_both_keep": [
+  0.8021,
+  0.7417,
+  0.8708
+ ],
+ "lead_both_keep": [
+  0.0396,
+  -0.0,
+  0.1
+ ],
+ "way0_keep": [
+  0.0667,
+  -0.05,
+  0.2417
+ ],
+ "gain_keep": [
+  0.65,
+  0.5417,
+  0.7646
+ ],
+ "own_off_keep": [
+  0.3396,
+  0.175,
+  0.4959
+ ],
+ "other_off_keep": [
+  0.2354,
+  0.0917,
+  0.3792
+ ],
+ "lead_off_keep": [
+  0.1042,
+  0.025,
+  0.2
+ ],
+ "way1_keep": [
+  0.0125,
+  -0.225,
+  0.2125
+ ],
+ "sets_keep": [
+  5.6667,
+  3.75,
+  7.8333
+ ],
+ "complete_keep": [
+  0.75,
+  0.4167,
+  1.0
+ ],
+ "rest_move": [
+  0.1333,
+  0.0938,
+  0.1687
+ ],
+ "own_start_move": [
+  0.4646,
+  0.3813,
+  0.5417
+ ],
+ "other_start_move": [
+  0.425,
+  0.3479,
+  0.5146
+ ],
+ "lead_start_move": [
+  0.0396,
+  -0.1062,
+  0.1271
+ ],
+ "own_both_move": [
+  0.7187,
+  0.6417,
+  0.8126
+ ],
+ "other_both_move": [
+  0.7833,
+  0.6979,
+  0.8708
+ ],
+ "lead_both_move": [
+  -0.0646,
+  -0.1271,
+  -0.0124
+ ],
+ "way0_move": [
+  -0.0875,
+  -0.3083,
+  0.15
+ ],
+ "gain_move": [
+  0.5854,
+  0.4917,
+  0.6833
+ ],
+ "own_off_move": [
+  0.4438,
+  0.3125,
+  0.5687
+ ],
+ "other_off_move": [
+  0.3042,
+  0.1479,
+  0.4479
+ ],
+ "lead_off_move": [
+  0.1396,
+  0.0958,
+  0.1917
+ ],
+ "way1_move": [
+  -0.0417,
+  -0.3,
+  0.2333
+ ],
+ "sets_move": [
+  5.4167,
+  3.5,
+  7.75
+ ],
+ "complete_move": [
+  0.6667,
+  0.3333,
+  0.9167
+ ],
+ "passes_before": true,
+ "passes_keep": false,
+ "passes_move": false
+}

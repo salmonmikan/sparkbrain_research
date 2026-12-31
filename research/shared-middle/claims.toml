@@ -198,3 +198,36 @@ value = 0.0715
 tolerance = 0.024
 command = "python research/shared-middle/code/birth.py --out {out} --across research/shared-middle/results/exp4"
 result = "research/shared-middle/results/exp4/across/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中を共有する 2 つの順を覚えたあとで続きを入れ替え、4 倍の長さ教えると、当てが 3 回続けて外れた相手を手放してつなぎ直す決まりでは、新しい続きのほうが多く鳴る（はじめの続き − 新しい続き = −6.0 ポイント、98.3% 区間 [−10.1, −2.0]。前の終わりも 53% 鳴り、はじめに覚えたときの 18.4 ポイントより小さい）"
+metric = "lead_both_move"
+value = -0.0603
+tolerance = 0.041
+command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
+result = "research/shared-middle/results/exp5/across/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ教え方で、伝える先を変えない決まりより、外れた相手を手放す決まりのほうが、前の続きへの傾きが小さい（差 20.3 ポイント、98.3% 区間 [13.7, 26.9]。変えない決まりは前の続きへ 14.3 ポイント傾いたまま）"
+metric = "keep_minus_move_both"
+value = 0.2029
+tolerance = 0.067
+command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
+result = "research/shared-middle/results/exp5/across/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2027-01-01
+statement = "手放す決まりの場でこの細胞を黙らせると、新しい続きへの傾きは消える（差 9.9 ポイント、98.3% 区間 [6.6, 13.1]。黙らせた場は前の続きへ 3.8 ポイント [0.5, 7.1] 傾いている）"
+metric = "off_minus_move"
+value = 0.0986
+tolerance = 0.033
+command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
+result = "research/shared-middle/results/exp5/across/result.json"
