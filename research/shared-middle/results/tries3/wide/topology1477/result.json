@@ -1,0 +1,119 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "3d8ca40a",
+ "metrics": {
+  "topology": 1477,
+  "assemblies": 33,
+  "clear": 0.15,
+  "set_own_thin_X": 0.7693,
+  "set_other_thin_X": 0.7219,
+  "set_own_thin_Y": 0.7052,
+  "set_other_thin_Y": 0.6807,
+  "set_own_zone_X": 0.4056,
+  "set_other_zone_X": 0.3333,
+  "set_own_zone_Y": 0.6894,
+  "set_other_zone_Y": 0.6,
+  "set_own_fired_X": 0.5114,
+  "set_other_fired_X": 0.4375,
+  "set_own_fired_Y": 0.8598,
+  "set_other_fired_Y": 0.8357,
+  "rest_thin": 0.1562,
+  "own_start_thin": 0.4583,
+  "other_start_thin": 0.4583,
+  "lead_start_thin": 0.0,
+  "own_both_thin": 0.7292,
+  "other_both_thin": 0.7333,
+  "lead_both_thin": -0.0042,
+  "way0_thin": 0.025,
+  "gain_thin": 0.5729,
+  "own_off_thin": 0.4396,
+  "other_off_thin": 0.4396,
+  "lead_off_thin": -0.0,
+  "way1_thin": -0.0333,
+  "sets_thin": 2.0,
+  "complete_thin": 1.0,
+  "rest_zone": 0.2167,
+  "own_start_zone": 0.5521,
+  "other_start_zone": 0.5,
+  "lead_start_zone": 0.0521,
+  "own_both_zone": 0.6333,
+  "other_both_zone": 0.6375,
+  "lead_both_zone": -0.0042,
+  "way0_zone": 0.0875,
+  "gain_zone": 0.4167,
+  "own_off_zone": 0.4771,
+  "other_off_zone": 0.4896,
+  "lead_off_zone": -0.0125,
+  "way1_zone": -0.0958,
+  "sets_zone": 3.3333,
+  "complete_zone": 0.4167,
+  "rest_fired": 0.175,
+  "own_start_fired": 0.6625,
+  "other_start_fired": 0.5375,
+  "lead_start_fired": 0.125,
+  "own_both_fired": 0.6771,
+  "other_both_fired": 0.6312,
+  "lead_both_fired": 0.0458,
+  "way0_fired": -0.025,
+  "gain_fired": 0.5021,
+  "own_off_fired": 0.4583,
+  "other_off_fired": 0.4208,
+  "lead_off_fired": 0.0375,
+  "way1_fired": 0.1167,
+  "sets_fired": 3.25,
+  "complete_fired": 0.3333
+ },
+ "created": "2026-12-31T18:50:20+09:00",
+ "command": "python research/shared-middle/code/wide.py --out research/shared-middle/results/tries3/wide/topology1477 --topology 1477 --seeds 9860 9866",
+ "raw": [
+  "research/shared-middle/results/tries3/wide/topology1477/raw.npz"
+ ],
+ "seeds": [
+  9860,
+  9861,
+  9862,
+  9863,
+  9864,
+  9865
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 1477,
+  "branches": 20
+ }
+}

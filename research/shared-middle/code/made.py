@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -202,7 +203,7 @@ def main() -> None:
         return
     a.out.mkdir(parents=True, exist_ok=True)
     shown, seeds = order.exp1.shown, list(range(*a.seeds))
-    command = f"python research/shared-middle/code/made.py --out {shown(a.out)}"
+    command = f"python research/shared-middle/code/{Path(sys.argv[0]).name} --out {shown(a.out)}"
     rule = pairs.Pairs()
     config: dict[str, Any] = {"width": two.WIDTH, "inhibition": two.INHIBITION, "level": LEVEL}
     config |= {"rule": vars(rule), "cycles": two.CYCLES, "gap_ms": base.GAP}
