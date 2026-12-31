@@ -10,7 +10,7 @@ from "as in experiment 16" (rule "two") in one thing; the field is always read a
 import argparse
 import ctypes as ct
 import json
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from multiprocessing import Pool
 from pathlib import Path
 from typing import Any
@@ -71,7 +71,8 @@ AGAIN = {
 
 _FIELDS = "    double goal, gap, heard; int step, *can;\n"
 _INHIBIT = "            double c = -s->inh * s->spn / s->n;\n"
-_END = "        s->t = end;\n"
+_DELIVER = "            deliver(s, t, g, k);\n"
+_FADE = "                    if (isfinite(s->tau)) s->w[e] *="
 _SHARE = "{ int e = s->in_idx[j]; share += s->w[e] / (1.0 + s->hold * s->use[e]); }"
 _GIVE = (
     "            double part = s->w[e] / (1.0 + s->hold * s->use[e]), give = over * part / share;\n"
@@ -106,15 +107,15 @@ def _edits() -> list[tuple[str, str]]:
             "            }\n",
         ),
         (
-            _END,
-            _END + "        if (s->rested) for (int i = 0; i < s->kicks; i++) {\n"
-            "            double gone = end - s->kick[i].t;\n"
-            "            if (gone <= 0 && gone > -1) for (int u = 0; u < s->n; u++)\n"
-            "                s->adapt[u] = 0;\n"
-            "        }\n",
+            _DELIVER,
+            "            for (int i = 0; s->rested && i < s->kicks; i++) if (s->kick[i].t == t) {\n"
+            "                for (int u = 0; u < s->n; u++) s->adapt[u] = 0;\n"
+            "                break;\n"
+            "            }\n" + _DELIVER,
         ),
         (_SHARE, _SHARE.replace("; share", f"; if (s->spared && {_LINE} share")),
         (_GIVE, f"            if (s->spared && {_LINE}\n" + _GIVE),
+        (_FADE, _FADE.replace("if (", "if (!(s->spared == 2 && s->src[e] < s->ears) && ")),
         (_GROW, _GROW + f"        if (s->spared == 2 && {_LINE}\n"),
     ]
 
@@ -161,22 +162,48 @@ def life(args: tuple[int, str, str] | tuple[int, str, str, int]) -> dict[str, An
         closing.Gate.install, closing.Gate.use = map(staticmethod, kept[:2])  # type: ignore
         closing.fired, order.respond = kept[2:]
         order.EVERY_MS, relay.GAP_MS = rhythm
-    poke, way = (1, 1) if arm == "fwd" else (2, -1)
-    on = np.zeros((order.BRANCHES, owner.max() + 1, far.RUN_MS), bool)
-    mine = rows[rows[:, 0] == poke].astype(int)
-    on[mine[:, 1], mine[:, 3], mine[:, 2]] = True
-    n = far.length(on, [path[p] for p in far.NAMES][::way])
+    mine = rows[rows[:, 0] == (1 if arm == "fwd" else 2)][:, 1:].astype(np.int16)
     return {
-        "topology": topology,
-        "arm": arm,
-        "seed": seed,
-        "length": float(np.mean(n)),
-        "end": float(np.mean(n == len(far.NAMES))),
-        "fired": [round(x, 4) for x in rounds],
-        "into": [round(float(x), 4) for x in into],
-        "new": new,
-        "runaway": bool(high[:, 1].max() >= 50),
+        "life": (topology, int(arm == "rev"), seed, new),
+        "onsets": mine,  # branch, ms after the poke, Assembly
+        "high": high[:, 1],
+        "fired": rounds,
+        "into": into,
     }
+
+
+def pack(got: list[dict[str, Any]]) -> dict[str, np.ndarray]:
+    which = np.concatenate([np.full(len(x["onsets"]), i, np.int16) for i, x in enumerate(got)])
+    onsets = np.concatenate([x["onsets"] for x in got])
+    raw = {k: np.array([x[k] for x in got]) for k in ("life", "high", "fired", "into")}
+    return raw | {"onsets": np.column_stack([which, onsets])}
+
+
+def summarise(raw: dict[str, np.ndarray]) -> dict[str, Any]:
+    """Every number of the note, from the raw onsets."""
+    lives = []
+    for i, (topology, back, seed, new) in enumerate(raw["life"].tolist()):
+        path = json.loads((WIRINGS / f"topology{topology}" / "summary.json").read_text())
+        names = [path["place_assembly"][p] for p in far.NAMES]
+        mine = raw["onsets"][raw["onsets"][:, 0] == i]
+        on = np.zeros((order.BRANCHES, max(names + mine[:, 3].tolist()) + 1, far.RUN_MS), bool)
+        on[mine[:, 1], mine[:, 3], mine[:, 2]] = True
+        n = far.length(on, names[::-1] if back else names)
+        lives.append(
+            {
+                "topology": topology,
+                "arm": "rev" if back else "fwd",
+                "seed": seed,
+                "length": float(np.mean(n)),
+                "end": float(np.mean(n == len(far.NAMES))),
+                "fired": [round(float(x), 4) for x in raw["fired"][i]],
+                "into": [round(float(x), 4) for x in raw["into"][i]],
+                "new": new,
+                "runaway": bool(raw["high"][i].max() >= 50),
+            }
+        )
+    means = {k: float(np.mean([x[k] for x in lives])) for k in ("length", "end", "new", "runaway")}
+    return means | {"lives": tuple(lives)}  # a tuple: record() keeps lists as metrics
 
 
 def usable() -> list[int]:
@@ -187,23 +214,48 @@ def usable() -> list[int]:
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--wirings", type=int, default=18)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--check", action="store_true", help="recompute the summaries from the raw data")
     a = p.parse_args()
-    a.out.mkdir(parents=True, exist_ok=True)
-    first = [(f"{i:02d}", x, usable()[: a.wirings], (SEED,)) for i, x in enumerate(TRIES)]
+    first = [(f"{i:02d}", x, usable()[:18], (SEED,)) for i, x in enumerate(TRIES)]
     again = [(f"again{i}", x, usable(), SEEDS_AGAIN) for i, x in enumerate(AGAIN)]
     with Pool(a.jobs, initializer=far.set_up) as pool:
         base: dict[str, Any] = {}
-        for file, name, wirings, seeds in first + again:
-            out = a.out / f"{file}.json"
-            if not out.exists():
+        for folder, name, wirings, seeds in first + again:
+            out = a.out / folder
+            if not (out / "summary.json").exists():
+                out.mkdir(parents=True, exist_ok=True)
                 todo = [(t, arm, name, s) for t in wirings for arm in ("fwd", "rev") for s in seeds]
-                lives = pool.map(life, todo, chunksize=1)
-                out.write_text(json.dumps({"try": name, "lives": lives}) + "\n")
-            got = json.loads(out.read_text())
+                raw = pack(pool.map(life, todo, chunksize=1))
+                np.savez_compressed(out / "raw.npz", **raw)
+                order.record(out, summarise(raw), recorded(a.out, out, name, seeds))
+            got = json.loads((out / "summary.json").read_text())
+            if a.check:
+                with np.load(out / "raw.npz") as z:
+                    if json.loads(json.dumps(summarise(dict(z)))) != got:
+                        raise SystemExit(f"{out}/summary.json does not match raw.npz")
             base = got if name == "as in experiment 16" else base
-            show(got, base)
+            show(name, got, base)
+
+
+def recorded(top: Path, out: Path, name: str, seeds: tuple[int, ...]) -> dict[str, Any]:
+    shown = order.exp1.shown
+    return {
+        "command": f"python research/assembly-chain/code/try17.py --out {shown(top)}",
+        "raw": [f"{shown(out)}/raw.npz"],
+        "seeds": list(seeds),
+        "config": {
+            "try": name,
+            **asdict((TRIES | AGAIN)[name]),
+            "rule": "two",
+            "wirings": shown(WIRINGS),
+            "width": two.WIDTH,
+            "inhibition": two.INHIBITION,
+            "cycles": two.CYCLES,
+            "branches": order.BRANCHES,
+            "watch_ms": far.RUN_MS,
+        },
+    }
 
 
 def by_wiring(got: dict[str, Any], key: str) -> np.ndarray:
@@ -211,7 +263,7 @@ def by_wiring(got: dict[str, Any], key: str) -> np.ndarray:
     return np.array([np.mean([x[key] for x in got["lives"] if x["topology"] == t]) for t in names])
 
 
-def show(got: dict[str, Any], base: dict[str, Any]) -> None:
+def show(name: str, got: dict[str, Any], base: dict[str, Any]) -> None:
     """One line: the means, and the difference to the base in the same wirings (1.96 s.e.)."""
     x = got["lives"]
     more = []
@@ -220,7 +272,7 @@ def show(got: dict[str, Any], base: dict[str, Any]) -> None:
         more.append(f"{d.mean():+.2f} ± {1.96 * d.std(ddof=1) / len(d) ** 0.5:.2f}")
     f = np.mean([v["fired"] for v in x], 0)
     print(
-        f"{got['try']:40s} places {np.mean([v['length'] for v in x]):.2f}"
+        f"{name:40s} places {np.mean([v['length'] for v in x]):.2f}"
         f"  end {np.mean([v['end'] for v in x]):.1%}"
         f"  fired {f[:4].mean():.0%} -> {f[-4:].mean():.0%}"
         f"  links on {np.mean([v['into'] for v in x]):.2f}"
