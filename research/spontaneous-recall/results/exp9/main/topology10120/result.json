@@ -1,0 +1,33 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "ff0273a2",
+ "metrics": {
+  "topology": 10120,
+  "assemblies": 31,
+  "clear": 0.05
+ },
+ "created": "2026-12-31T10:26:36+09:00",
+ "command": "python research/spontaneous-recall/code/longer.py --out research/spontaneous-recall/results/exp9/main/topology10120 --topology 10120 --seeds 2200 2204 --quiet 60000 --wait 0",
+ "seeds": [
+  2200,
+  2201,
+  2202,
+  2203
+ ],
+ "config": {
+  "inhibition": 2.0,
+  "width": 48,
+  "cycles": 20,
+  "wait_ms": 0,
+  "quiet_ms": 60000,
+  "step_ms": 40,
+  "up": 6.0,
+  "level": 0.975,
+  "topology": 10120
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp9/main/topology10120/raw.npz"
+ ]
+}
