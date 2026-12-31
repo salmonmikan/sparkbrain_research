@@ -67,3 +67,69 @@ value = 0.7066
 tolerance = 0.03
 command = "python research/outer-worlds/code/pilot.py --out {out} --seeds 17000 17016"
 result = "research/outer-worlds/results/exp0/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ生まれの場を、右向きが 9 割の世界と左向きが 9 割の世界で 240 秒育てても、場全体の向きの好みに差は出なかった（R − L、95% の幅は −0.13〜0.13）"
+metric = "lean__R_minus_L"
+value = -0.0024
+tolerance = 0.1
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2027-01-01
+statement = "向きを半々に経験した場でも、教えていない離れた場所では向きを読めなかった（当てずっぽうは 0.50）"
+metric = "far__B"
+value = 0.4505
+tolerance = 0.04
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2027-01-01
+statement = "右好みと左好みの両方がそろって育つ数は、向きをそろえた世界（B）と順番がでたらめな世界（S）で変わらなかった（B − S、個）"
+metric = "prefer_both__B_minus_S"
+value = -1.625
+tolerance = 6.0
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2027-01-01
+statement = "向きを半々に経験した場で、好みの集団 8 個を止めると、場の残りの答えは自分の向きで多く減った（自分の向きの減り − 他方の減り）"
+metric = "drop_own_minus_other__B"
+value = 0.071
+tolerance = 0.05
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ減り方は、順番がでたらめな世界で育てた場でも同じように出た。向きの経験のおかげではない"
+metric = "drop_own_minus_other__S"
+value = 0.1178
+tolerance = 0.05
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2027-01-01
+statement = "触られた場は、触られなかった場より、好みを持つユニットがはっきり多い（B − N、個）。育つのは触られた場所への好み"
+metric = "prefer_both__B_minus_N"
+value = 14.4375
+tolerance = 6.0
+command = "python research/outer-worlds/code/rear.py --out {out} --seeds 17100 17116"
+result = "research/outer-worlds/results/exp1/result.json"

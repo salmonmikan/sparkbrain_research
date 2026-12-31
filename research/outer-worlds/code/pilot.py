@@ -78,6 +78,16 @@ def tail_ms() -> int:
     return DELAYS[-1] + WINDOW_MS
 
 
+def kept(paths: list[str]) -> list[str]:
+    """Where the raw files are, from the top of the repository when they are inside it."""
+    top = Path(__file__).resolve().parents[3]
+    out = []
+    for p in paths:
+        full = Path(p).resolve()
+        out.append(full.relative_to(top).as_posix() if full.is_relative_to(top) else str(full))
+    return out
+
+
 def one_field(job: tuple[int, int, str]) -> str:
     """All trials of one wiring. Writes spikes per trial, window and unit."""
     seed, reps, out = job
@@ -271,7 +281,7 @@ def main() -> None:
                    "intervals_ms": INTERVALS, "step_ms": STEP_MS, "current": CURRENT,
                    "rest_ms": REST_MS},  # fmt: skip
         "metrics": {k: v[0] for k, v in judged["mean_low_high"].items()},
-        "raw": [f"research/{THEME}/results/{out.name}/raw/seed_{s}.npz" for s in seeds],
+        "raw": kept(paths),
         "created": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat("T", "seconds"),
     }
     (out / "result.json").write_text(json.dumps(result, indent=1) + "\n")
