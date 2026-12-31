@@ -121,3 +121,47 @@ value = 0.4152
 tolerance = 0.092
 command = "python research/shared-middle/code/given.py --out {out} --across research/shared-middle/results/exp2"
 result = "research/shared-middle/results/exp2/across/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教える間にプログラムがくじで細胞を選び、いまと 1 つ前の刺激を聞かせる決まりでは、分かれ方が増えるとは言えない（+5.4 ポイント、98.3% 区間 [−0.1, 10.9]。線は区間が 0 より上）"
+metric = "pair_minus_none_both"
+value = 0.0539
+tolerance = 0.056
+command = "python research/shared-middle/code/made.py --out {out} --across research/shared-middle/results/exp3"
+result = "research/shared-middle/results/exp3/across/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ選び方でいまの刺激だけを聞かせた場より、分かれ方が大きいとは言えない（+3.6 ポイント、98.3% 区間 [−1.0, 8.2]）"
+metric = "pair_minus_now_both"
+value = 0.0359
+tolerance = 0.047
+command = "python research/shared-middle/code/made.py --out {out} --across research/shared-middle/results/exp3"
+result = "research/shared-middle/results/exp3/across/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "始まりと途中を聞く細胞を教える前に手で置き、一緒に学ばせて薄れさせても、分かれ方は増える（+13.7 ポイント、98.3% 区間 [4.9, 22.6]）"
+metric = "placed_minus_none_both"
+value = 0.1371
+tolerance = 0.089
+command = "python research/shared-middle/code/made.py --out {out} --across research/shared-middle/results/exp3"
+result = "research/shared-middle/results/exp3/across/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "教える間に選ばれた細胞を黙らせても、分かれ方が減るとは言えない（1.7 ポイント、98.3% 区間 [−1.5, 4.9]。手で置いた細胞では 10.8 ポイント [3.1, 18.5] 減る。あとから見た集計）"
+metric = "carried_pair"
+value = 0.0171
+tolerance = 0.033
+command = "python research/shared-middle/code/made.py --out {out} --across research/shared-middle/results/exp3"
+result = "research/shared-middle/results/exp3/across/result.json"

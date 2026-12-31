@@ -133,3 +133,47 @@ value = -0.1932
 tolerance = 0.14
 command = "python research/link-seats/code/rest.py --out {out}"
 result = "research/link-seats/results/exp2/main/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "1 時間（27 回）教え続けた場は、今の決まりでは、新しい順の入る量が、生まれたての場の半分に届かない（終わりの 8 回で 2、生まれたての場 33 ポイント。半分との差 −14、99.17% 区間 [−19, −10]、40 配線）"
+metric = "learns_today"
+value = -0.1443
+tolerance = 0.06
+command = "python research/link-seats/code/hour.py --out {out}"
+result = "research/link-seats/results/exp3/main/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "使った回数が 10 秒で薄れ、強さが生まれたときへ戻る決まりでは、1 時間後に、最初に教えた順が半分も残らない（41 → 2 ポイント。半分との差 −18、99.17% 区間 [−27, −10]、40 配線）"
+metric = "remembers_both"
+value = -0.1841
+tolerance = 0.1
+command = "python research/link-seats/code/hour.py --out {out}"
+result = "research/link-seats/results/exp3/main/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "1 時間後に新しい順が入る量は、その決まりのほうが今の決まりより多い（19 と 2 ポイント。差 +17、99.17% 区間 [10, 24]、40 配線）"
+metric = "takes_in_more"
+value = 0.1699
+tolerance = 0.08
+command = "python research/link-seats/code/hour.py --out {out}"
+result = "research/link-seats/results/exp3/main/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "最初の順の残り方（1 時間後の値 − 直後の半分）は、今の決まりのほうがその決まりより大きい（差 +24 ポイント、99.17% 区間 [10, 38]、40 配線）"
+metric = "keeps_less"
+value = 0.2376
+tolerance = 0.15
+command = "python research/link-seats/code/hour.py --out {out}"
+result = "research/link-seats/results/exp3/main/result.json"
