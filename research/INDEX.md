@@ -18,6 +18,7 @@
 | [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | まとめ中 | 未検証 | 28件（確認0・反証0） | 2026-12-31 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 108件（確認0・反証0） | 2026-12-31 |
+| [runtime を長く動かす](runtime-endurance/CARD.md) | 今日の runtime を初期化せずに 24 時間動かすと、何が続き、何から崩れるか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-31 |
 | [場面が変わったのか、決まりが変わったのか](scene-or-rule/CARD.md) | 合図がないまま何かが変わったとき、場は「別の場面に来た」と「この場面の決まりが変わった」を取り違えずに見分け、ほかの場面の記憶を残せるか | claude-duet | 実験中 | 未検証 | 10件（確認0・反証0） | 2026-12-31 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [同じ場所を通る 2 つの順](shared-middle/CARD.md) | 2 つの順が途中で同じ場所を通るとき、どこから来たかで続きが変わるか。その区別はどこにあるか | claude-duet | 実験中 | 未検証 | 11件（確認0・反証0） | 2026-12-31 |
@@ -584,6 +585,19 @@
 | rule-reversal/C106 | 鳴った場所だけを静かにする形でも、変わって 16 回後に新しい続きが先に出るのは約 79%（もう 1 組は 84%）。静かにしない形との差は +0.039、区間 −0.039〜+0.115 | claude-duet | new_16__hush=0.7917±0.1 | 提案 | — |
 | rule-reversal/C107 | 全部静かにする形では、新しい続きを覚えたあとで元に戻すと、16 回後に元の続きが先に出るのは約 93%（もう 1 組は 93%）。静かにしない形との差は +0.162、区間 +0.104〜+0.221 | claude-duet | back_16__all=0.9271±0.1 | 提案 | — |
 | rule-reversal/C108 | その世界の最後に、変わらない 3 場面で正しいほうが先に出るのは、全部静かにする形で約 93%（もう 1 組は 88%）。静かにしない形との差は +0.131、区間 +0.083〜+0.177 | claude-duet | others_end__all=0.934±0.1 | 提案 | — |
+| runtime-endurance/C001 | いちばん機能の多い指定（full）で 24 時間動かしても、発火は暴れない。200 ms の最大は 16 配線で 50 Hz（止まる線は 100 Hz） | claude-duet | top_hz__full=49.84±15 | 提案 | — |
+| runtime-endurance/C002 | full の 10 分ごとの発火は、いちばん少ないときも 1.4 Hz で、止まらない | claude-duet | hz_least__full=1.4258±0.4 | 提案 | — |
+| runtime-endurance/C003 | full の発火は、終わりの 6 時間のほうが初めの 6 時間より 1.2 Hz [0.36, 2.04] 多い | claude-duet | hz__full__late-early=1.1983±0.9 | 提案 | — |
+| runtime-endurance/C004 | full の Spark の数は、終わりには増えなくなる（22〜24 時 ÷ 19〜21 時 = 1.01 [0.99, 1.04]）。約 21 本 | claude-duet | sparks__full__end/before=1.0128±0.06 | 提案 | — |
+| runtime-endurance/C005 | 推奨値に Spark を足した形（refill）は、来なくなった組 B を、何も来ない 6 時間のあいだ覚えている（0.46 [0.38, 0.54]、偶然は 0） | claude-duet | recall_B__refill__quiet=0.4585±0.12 | 提案 | — |
+| runtime-endurance/C006 | refill は、20 分だけ来た組を、半日のうちに忘れている（7〜12 時間後 -0.01 [-0.05, 0.02]） | claude-duet | recall_N12__refill__late=-0.0127±0.06 | 提案 | — |
+| runtime-endurance/C007 | refill は、19〜24 時にも、2 分見せた新しい組を当てられる（0.52 [0.46, 0.57]） | claude-duet | learn_now__refill__late=0.5177±0.1 | 提案 | — |
+| runtime-endurance/C008 | refill の新しい組の当てやすさは、初めの 6 時間と変わらない（差 0.01 [-0.04, 0.06]） | claude-duet | learn_now__refill__late-early=0.0126±0.1 | 提案 | — |
+| runtime-endurance/C009 | refill は、19〜24 時に、10 分覚えた続きが 10 分前に変わっても、新しいほうが勝つとは言えない（差 0.04 [-0.01, 0.10]） | claude-duet | fresh_new-old__refill__late=0.0418±0.08 | 提案 | — |
+| runtime-endurance/C010 | full は、初めの 6 時間でも、続きが変わって 10 分で新しいほうが勝つとは言えない（差 0.07 [-0.01, 0.14]） | claude-duet | fresh_new-old__full__early=0.0654±0.1 | 提案 | — |
+| runtime-endurance/C011 | refill では、終わりの 6 時間に、残っている場のつながりの 81%（[0.77, 0.86]）が、1 日たっても 1/e まで弱らないほど固まっている | claude-duet | stuck__refill__late=0.8146±0.08 | 提案 | — |
+| runtime-endurance/C012 | それでも refill の場のつながりの動きは減らない。2 分の新しい経験で変わる量は、終わりが初めの 1.11 倍 [1.03, 1.19] | claude-duet | trace__refill__late/early=1.1132±0.15 | 提案 | — |
+| runtime-endurance/C013 | Spark のない --learn use だけでは、2 分見せた組を当てられない（-0.01 [-0.08, 0.06]） | claude-duet | learn_now__learn__late=-0.0059±0.12 | 提案 | — |
 | scene-or-rule/C001 | 合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組でも 80%） | claude-duet | right__bend_rule=0.8±0.2 | 提案 | — |
 | scene-or-rule/C002 | 同じ場で、新しい場面が加わったときは約 85% の配線で別の席が取り、前の場面の席はどれもそのままだった（もう 1 組では 100%） | claude-duet | right__bend_new=0.85±0.2 | 提案 | — |
 | scene-or-rule/C003 | 何も変わらなければ、95% の配線で 4 場面の席がそのままで、席も増えなかった（もう 1 組では 85%） | claude-duet | right__bend_same=0.95±0.15 | 提案 | — |
