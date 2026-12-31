@@ -88,17 +88,18 @@ class LateLife(Life):
             by = -self.arm.each if right else self.arm.each
             h = self.held.get(who.number, 0.0) + by
             self._hold(who, min(max(h, 0.0), 1.0))
-        if self.arm.lot:
-            for s in self.sparks:
-                if s.number in self.held:
-                    self._hold(s, self.held[s.number])
+
+    def _learn_cue(self, s: Spark, now: int, early: dict[int, float]) -> None:
+        """Its links are wired anew here, with the delay of ``lag``: hold it back again."""
+        super()._learn_cue(s, now, early)
+        if s.number in self.held:
+            self._hold(s, self.held[s.number])
 
     @staticmethod
     def _spoke(s: Spark, now: float) -> bool:
         return any(abs(at + s.lag - now) <= 8 for at in s.fired)
 
     def _hold(self, s: Spark, h: float) -> None:
-        """Also after every change of ``lag``: the runtime sets the delay anew."""
         self.held[s.number] = h
         late = self.arm.later if h >= 0.5 else 0.0
         self.lib.sim_delay(self.ptr, s.unit, ct.c_double(s.lag + late))

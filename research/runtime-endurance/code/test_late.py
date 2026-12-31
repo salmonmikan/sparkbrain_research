@@ -96,3 +96,24 @@ def test_weakening_stops_at_its_floor() -> None:
     before = outgoing(life, old).max()
     lived(life, (TWO, 15))
     assert outgoing(life, old).max() < 0.6 * before
+
+
+def test_wired_anew_it_is_still_held_back() -> None:
+    life = LateLife(FORMS["full-spoke"], 5, 7)
+    lived(life, (ONE, 12))
+    (s,) = [s for s in life.sparks if s.cue.now == sorted(life.receptors[p] for p in ONE[1])]
+    mine, when = [life.receptors[p] for p in ONE[1]], []
+    for h in (0.0, 1.0):
+        first = []
+        for k in range(20):
+            twin = life.copy(100 + k, learns=False)
+            (its,) = [x for x in twin.sparks if x.number == s.number]
+            twin._hold(its, h)
+            # its own cue and rest came, but it is not judged: as when it did not fire in time
+            twin._learn_cue(its, twin.t, {u: twin.t - 24.0 for u in its.cue.before})
+            twin.run(200)
+            t = twin.t
+            twin.inject([(0.0, r, 3.0) for r in ONE[0]])
+            first += [a - t for a, u in twin.run(40, every=True) if u in mine and a - t > 15]
+        when.append(np.quantile(first, 0.1))
+    assert 6.5 < when[1] - when[0] < 7.5
