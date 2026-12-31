@@ -3,6 +3,7 @@
  "theme": "early-experience",
  "agent": "claude-duet",
  "command": "python research/early-experience/code/hushed.py --exp exp3 --out results/hushed_exp3",
+ "commit": "5ca09eb7d1f449c7918daa7e280559b74c3318ff",
  "date": "2026-12-31",
  "seconds": 2382,
  "seeds": [

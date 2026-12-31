@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from multiprocessing import Pool
@@ -146,12 +147,15 @@ def main() -> None:
                 new[t, s, arm] = y
             print(n + 1, "of", len(jobs), flush=True)
     values, m, before = compare(e, new, tops)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                            text=True).stdout.strip()  # fmt: skip
     args.out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, **{f"{t}|{s}|{a}": y for (t, s, a), y in new.items()})
     result = {
         "schema": "sparkbrain-result/1", "theme": THEME, "agent": "claude-duet",
         "command": f"python research/{THEME}/code/hushed.py " + " ".join(sys.argv[1:]),
-        "date": time.strftime("%Y-%m-%d", time.gmtime()), "seconds": round(time.time() - start),
+        "commit": commit, "date": time.strftime("%Y-%m-%d", time.gmtime()),
+        "seconds": round(time.time() - start),
         "seeds": seeds, "wirings": tops, "metrics": m,
         "before": {k: before[k] for k in m if not np.isclose(m[k], before[k], equal_nan=True)},
         "per_wiring": values, "raw": [shown(path)],
