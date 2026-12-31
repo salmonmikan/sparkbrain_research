@@ -18,7 +18,7 @@
 | [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | まとめ中 | 未検証 | 28件（確認0・反証0） | 2026-12-31 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 108件（確認0・反証0） | 2026-12-31 |
-| [runtime を長く動かす](runtime-endurance/CARD.md) | 今日の runtime を初期化せずに 24 時間動かすと、何が続き、何から崩れるか | claude-duet | まとめ中 | 未検証 | 13件（確認0・反証0） | 2026-12-31 |
+| [runtime を長く動かす](runtime-endurance/CARD.md) | 今日の runtime を初期化せずに 24 時間動かすと、何が続き、何から崩れるか | claude-duet | 実験中 | 未検証 | 21件（確認0・反証0） | 2026-12-31 |
 | [場面が変わったのか、決まりが変わったのか](scene-or-rule/CARD.md) | 合図がないまま何かが変わったとき、場は「別の場面に来た」と「この場面の決まりが変わった」を取り違えずに見分け、ほかの場面の記憶を残せるか | claude-duet | 実験中 | 未検証 | 19件（確認0・反証0） | 2026-12-31 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [同じ場所を通る 2 つの順](shared-middle/CARD.md) | 2 つの順が途中で同じ場所を通るとき、どこから来たかで続きが変わるか。その区別はどこにあるか | claude-duet | 実験中 | 未検証 | 15件（確認0・反証0） | 2026-12-31 |
@@ -625,6 +625,14 @@
 | runtime-endurance/C011 | refill では、終わりの 6 時間に、残っている場のつながりの 81%（[0.77, 0.86]）が、1 日たっても 1/e まで弱らないほど固まっている | claude-duet | stuck__refill__late=0.8146±0.08 | 提案 | — |
 | runtime-endurance/C012 | それでも refill の場のつながりの動きは減らない。2 分の新しい経験で変わる量は、終わりが初めの 1.11 倍 [1.03, 1.19] | claude-duet | trace__refill__late/early=1.1132±0.15 | 提案 | — |
 | runtime-endurance/C013 | Spark のない --learn use だけでは、2 分見せた組を当てられない（-0.01 [-0.08, 0.06]） | claude-duet | learn_now__learn__late=-0.0059±0.12 | 提案 | — |
+| runtime-endurance/C014 | 外れた Spark を 7 ms 遅らせると、19〜24 時の refill でも、続きが変わって 10 分で新しい続きが先に出る（差 0.43 [0.37, 0.49]、並ぶと 0） | claude-duet | fresh_two_first__refill-stay__late=0.4278±0.12 | 提案 | — |
+| runtime-endurance/C015 | それは規則のおかげ。規則のない refill との差は 0.36 [0.32, 0.40] | claude-duet | E4__refill-stay__minus_refill=0.359±0.1 | 提案 | — |
+| runtime-endurance/C016 | 続きをもとに戻しても、10 分でもとの続きが先に出る（refill、19〜24 時、0.42 [0.34, 0.50]） | claude-duet | fresh_back_first__refill-stay__late=0.4179±0.14 | 提案 | — |
+| runtime-endurance/C017 | 何も来ない 20 分のあとも、今の続きが先に出る（refill、19〜24 時、0.27 [0.22, 0.32]） | claude-duet | fresh_rest_first__refill-stay__late=0.2691±0.1 | 提案 | — |
+| runtime-endurance/C018 | 遅らせても、古い続きは規則なしと同じだけ残る（refill、差 -0.01 [-0.05, 0.03]） | claude-duet | E5__refill-stay__minus_refill=-0.0119±0.08 | 提案 | — |
+| runtime-endurance/C019 | 遅らせても、19〜24 時の新しい学習は落ちない（refill、規則なしとの差 0.00 [-0.03, 0.03]） | claude-duet | E6__refill-stay__learn_minus_refill=0.0007±0.06 | 提案 | — |
+| runtime-endurance/C020 | 控えが 5 分で薄れる形では、何も来ない 20 分のあと、今の続きが先に出るとは言えない（full、0.04 [-0.06, 0.15]） | claude-duet | fresh_rest_first__full-late__late=0.0444±0.18 | 提案 | — |
+| runtime-endurance/C021 | 遅らせる代わりに、外れるたびつながりを 30% 弱めると、古い続きが規則なしより薄れる（full、差 -0.24 [-0.32, -0.15]） | claude-duet | E5__full-weak__minus_full=-0.2364±0.14 | 提案 | — |
 | scene-or-rule/C001 | 合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組でも 80%） | claude-duet | right__bend_rule=0.8±0.2 | 提案 | — |
 | scene-or-rule/C002 | 同じ場で、新しい場面が加わったときは約 85% の配線で別の席が取り、前の場面の席はどれもそのままだった（もう 1 組では 100%） | claude-duet | right__bend_new=0.85±0.2 | 提案 | — |
 | scene-or-rule/C003 | 何も変わらなければ、95% の配線で 4 場面の席がそのままで、席も増えなかった（もう 1 組では 85%） | claude-duet | right__bend_same=0.95±0.15 | 提案 | — |
