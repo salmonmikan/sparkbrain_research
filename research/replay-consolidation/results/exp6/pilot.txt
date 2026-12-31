@@ -1,0 +1,28 @@
+実験6の小さな試し（longer.py、命 5400〜5403、--times 0 1200 3600 4800）。端まで通る割合（%）。配線: 320 322 324 326 329
+first two 0s mean 41.9   38 20 29 93 30
+first two 1200s mean 42.5   31 18 48 94 22
+first two 3600s mean 43.1   36 17 47 92 23
+first two 4800s mean 43.4   35 16 48 94 24
+first one 0s mean 5.8   12 2 14 0 1
+first one 1200s mean 7.1   9 3 21 1 1
+first one 3600s mean 6.9   14 2 18 0 1
+first one 4800s mean 7.6   12 5 19 0 1
+second two 0s mean 30.5   41 39 38 21 14
+second two 1200s mean 25.4   38 36 37 12 4
+second two 3600s mean 26.1   38 41 36 14 1
+second two 4800s mean 25.6   37 40 37 12 2
+second one 0s mean 61.2   78 8 78 71 72
+second one 1200s mean 59.1   79 13 75 64 64
+second one 3600s mean 58.1   79 13 71 60 68
+second one 4800s mean 57.1   80 17 72 49 67
+lesser two 0s mean 10.8   7 15 5 21 6
+lesser two 1200s mean 6.9   8 9 4 12 1
+lesser two 3600s mean 7.6   6 12 4 14 1
+lesser two 4800s mean 6.6   3 12 5 12 1
+lesser one 0s mean 3.3   11 0 4 0 1
+lesser one 1200s mean 5.8   9 2 16 1 1
+lesser one 3600s mean 5.5   12 1 14 0 1
+lesser one 4800s mean 6.1   11 4 14 0 1
+first_later mean 0.9   4 -2 1 -1 2
+second_later mean 0.2   -1 4 0 -0 -2
+sharing mean -0.8   -6 -8 4 12 -6
