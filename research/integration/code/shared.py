@@ -67,8 +67,9 @@ static void leave(Sim *s) {
 void sim_reopen(Sim *s, int homes, double use_tau, int back) {
     s->homes = homes; s->use_tau = use_tau; s->back = back;
 }
-/* A born unit fades as a whole: its links in stay, and it goes when its links out are gone. */
+/* The rate a born unit's own threshold regulation aims at. */
 void sim_pace(Sim *s, double hz) { s->pace = hz; }
+/* A born unit fades as a whole: its links in stay, and it goes when its links out are gone. */
 void sim_whole(Sim *s, int on) { s->whole = on; }
 /* Within ``ms`` of the last input born units answer what they hear and nothing else: no noise of
  * their own, a threshold of at least ``alert``, and it doesn't move. After that they are like the
@@ -258,6 +259,10 @@ class Shared(births.Growing):
         """Until ``ms`` after the last input born units only answer: no noise of their own, and a
         threshold of at least ``alert`` that stays where it is. 0: never."""
         self.lib.sim_calm(self.ptr, ct.c_double(ms), ct.c_double(alert))
+
+    def pace(self, hz: float) -> None:
+        """The rate a born unit's own threshold regulation aims at. 0: the field's."""
+        self.lib.sim_pace(self.ptr, ct.c_double(hz))
 
     def whole(self, on: bool) -> None:
         """What a born unit listens to doesn't fade while it lives, as with births' ``keep``

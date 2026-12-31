@@ -14,6 +14,7 @@ import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
 import pair
+import regate
 import shared
 import used
 from families import births, keep
@@ -321,6 +322,47 @@ def test_a_born_unit_can_keep_its_ears():
         left[whole] = [now["w"][x] / was["w"][x] for x in (ears, mouths)]
     assert np.all(left[True][0] == 1) and np.all(left[False][0] < 0.9)
     assert np.array_equal(left[True][1], left[False][1])
+
+
+def test_a_place_that_fired_just_before_its_touch_was_felt():
+    """It can't fire again, so without ``early`` nothing is born that goes on from it."""
+    felt = {}
+    for early in (0, 12):
+        u, life = used_life(replace(gate.ARMS["kept"], early=early))
+        life.run(300)
+        units = life.row[list(used.order.PLACES["M"])].tolist()
+        life.g.inject([(0, r, used.turn.CURRENT) for r in used.order.PLACES["M"]])
+        life.run(1)
+        life.touch(tuple(used.order.PLACES["M"]), "order")
+        felt[early] = {x for t, x in life.felt if x in units}
+        assert all(life.g.t - 3 <= t <= life.g.t for t, _ in life.felt)
+    assert not felt[0] and felt[12] == set(units)
+
+
+def test_an_order_that_comes_as_touches_is_read_in_the_field_itself():
+    found = usable(11204)
+    u = used.Used(23002, 11204, regate.READY, *found, touched=True)
+    lead = {}
+    for way in used.WAYS:
+        life = used.born(u.seed, 11204, regate.READY, 0.1)
+        life.run(used.order.TRAIN_SETTLE_MS)
+        u.order(life, way)
+        t, there = life.g.t, list(life.at)
+        assert there and [x["label"] for x in life.touches] == ["order"] * 3 * used.CYCLES
+        seen = u.look(life, 1)
+        assert life.g.t == t and list(life.at) == there
+        assert all(a >= b for a, b in zip(seen["middle"], seen["runs_on"], strict=True))
+        assert seen["links"] == u.runs(life)
+        lead[way] = seen["runs_on"][0] - seen["runs_on"][1]
+    assert lead["LMR"] > 0.3 and lead["RML"] < -0.3
+
+
+def test_the_forms_of_the_mend_differ_only_as_the_plan_says():
+    ready, arms = regate.READY, regate.ARMS
+    assert replace(ready, early=0) == arms["unfelt"]
+    assert replace(ready, early=0, whole=False, calm_s=0, pace=0) == gate.ARMS["mended"]
+    assert list(arms) == ["ready", "kept", "unfelt"] and arms["kept"] == gate.ARMS["kept"]
+    assert regate.MEND.touched and not gate.GATE.touched and regate.MEND.first > 11801
 
 
 def gate_wiring(k, **values):

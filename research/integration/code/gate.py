@@ -44,6 +44,7 @@ class Setup:
     arms: dict[str, used.Form]
     alone: tuple[str, ...]  # here, what was taught at 1 h is also left an hour without experience
     compared: tuple[tuple[str, str], ...]
+    touched: bool = False  # how an order comes and is read, see used.Used
 
 
 GATE = Setup(
@@ -102,7 +103,7 @@ def wiring(topology: int, exp: Setup = GATE) -> dict[str, Any]:
         return {"topology": topology, "usable": False}
     seed = 2 * topology
     lives = {
-        a: arm_life(used.Used(seed, topology, f, *found), a in exp.alone)
+        a: arm_life(used.Used(seed, topology, f, *found, exp.touched), a in exp.alone)
         for a, f in exp.arms.items()
     }
     return {"topology": topology, "usable": True, "lives": lives} | summarise(lives)
@@ -122,6 +123,10 @@ def summarise(lives: dict[str, dict[str, Any]]) -> dict[str, float]:
             two = [seen[f"{at}_{way}"] for way in used.WAYS]
             lead = [x["runs_on"][0] - x["runs_on"][1] for x in two]
             v[f"order_{at}"] = (lead[0] - lead[1]) / 2
+            for k in ("middle", "links"):  # how far it goes; and what the field's own links hold
+                if k in two[0]:
+                    ahead = [x[k][0] - x[k][1] for x in two]
+                    v[f"{k}_{at}"] = (ahead[0] - ahead[1]) / 2
             v[f"cont_{at}"] = float(np.mean([by_sparks(x, "old") for x in two]))
         for k in ("order", "cont"):
             for h in HOURS:
