@@ -147,3 +147,20 @@ def test_a_units_own_clock():
     assert by_time.max() < 0.3 * use.max()
     assert use.max() > _touched(1000.0, quiet=3000)[1].max()  # a link that is used does not age
     assert (w == born)[born > 0].mean() > 0.7  # most links are left as they were born
+
+
+def test_births_at_rest():
+    def grown(awake):
+        seats.install()
+        ref = order.Field(PHYSICS, 0, 1, TOP)
+        live = FastLive(PHYSICS, 1_000_003, UsePlasticity(WIDE), 20_000, TOP)
+        grow.use(live, ref.src, ref.dst, ref.w, grow.Growth(most=8), 3)
+        live.lib.sim_apart(live.ptr)
+        seats.use(live, 0.01, False, 3)
+        seats.reopen(live, True, 10_000.0)
+        seats.touched(live, 1000.0, 3, awake=awake)
+        live.switch(dataclasses.replace(WIDE, idle=1.0))
+        live.run(20_000)
+        return int(seats.seen(live)[0].sum())
+
+    assert grown(True) > 0 and grown(False) == 0

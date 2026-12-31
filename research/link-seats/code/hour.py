@@ -219,9 +219,10 @@ def main(
     summing: Callable[[dict[str, np.ndarray]], dict[str, Any]] = summarise,
     fresh: tuple[int, int, int] = (14401, 14521, 5400),
     extra: dict[str, Any] | None = None,
+    level: float = LEVEL,
 ) -> None:
-    """``name``, ``arms`` (see collect), ``summing``, ``fresh`` and ``extra`` (added to the
-    config) are touch.py's when that is what runs."""
+    """``name``, ``arms`` (see collect), ``summing``, ``fresh``, ``extra`` (added to the
+    config) and ``level`` (that of ``summing``) are touch.py's when that is what runs."""
     arms = arms or {k: (x,) for k, x in ARMS.items()}
     p = argparse.ArgumentParser(description=about)
     p.add_argument("--out", type=Path, required=True)
@@ -247,7 +248,7 @@ def main(
     ends = f"--topologies {a.topologies[0]} {a.topologies[1]} --seed {a.seed} --needed {a.needed}"
     ends += f" --rounds {a.rounds}"
     config = {"arms": {k: [x[0][0], *map(str, x[0][1:])] for k, x in arms.items()}}
-    config |= {"rounds": a.rounds, "late": LATE, "cycles": CYCLES, "level": LEVEL}
+    config |= {"rounds": a.rounds, "late": LATE, "cycles": CYCLES, "level": level}
     config |= {"width": WIDTH, "looks": LOOKS}
     order.record(a.out, summary, {
         "theme": "link-seats",

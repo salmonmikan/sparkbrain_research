@@ -56,4 +56,4 @@ def judge(out: dict[str, Any]) -> dict[str, Any]:
 
 if __name__ == "__main__":
     touch = {k: [str(x) for x in v[1]] for k, v in ARMS.items()}
-    hour.main("touch", __doc__, ARMS, summarise, (14601, 14721, 5600), {"touch": touch})
+    hour.main("touch", __doc__, ARMS, summarise, (14601, 14721, 5600), {"touch": touch}, LEVEL)
