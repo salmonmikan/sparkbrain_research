@@ -10,8 +10,8 @@ grow.py and replay-consolidation's give.py:
            what a link gives way when its target's total is reached leaves that part out
 
 The field, its rule (WIDE) and its inhibition (2.0) are the replay family's; how fast a born
-unit's links fade is rule-reversal's. With no unit born
-it fires spike for spike like that family's field (test_shared.py).
+unit's links fade is rule-reversal's. With no unit born it fires spike for spike like the
+replay family's field (test_integration.py).
 """
 
 from __future__ import annotations

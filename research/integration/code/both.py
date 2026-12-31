@@ -225,6 +225,7 @@ def main() -> None:
         rows = live_all(a.out, a.first, a.need, a.jobs)
     good = [r for r in rows if r["usable"]]
     shown = order.exp1.shown
+    a.out.mkdir(parents=True, exist_ok=True)
     summary: dict[str, Any] = {"run": len(rows), "usable": len(good)}
     if len(good) >= a.need:  # the plan: fewer, no numbers
         summary |= over_wirings(good)
