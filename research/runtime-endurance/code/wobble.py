@@ -57,6 +57,12 @@ def lived(args: tuple[str, str, int, int, float, str]) -> dict[str, Any]:
     return again.lived((name, day, wiring, hours)) | {"wobble": chance, "how": how}
 
 
+def named(arm: str, day: str, how: str, wobble: float, wiring: int) -> str:
+    """The file of one life; ``swap``, the day of experiment 4, goes unnamed."""
+    which = "" if day == "swap" else f"{day}_"
+    return f"{arm}_{which}{how}{round(100 * wobble):03d}_{wiring}.json.gz"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
@@ -75,7 +81,7 @@ def main() -> None:
         ap.error("--wobble takes whole percents (0.05, 0.5): they name the result files")
 
     def at(arm: str, how: str, wobble: float, wiring: int) -> Path:
-        return lives / f"{arm}_{how}{round(100 * wobble):03d}_{wiring}.json.gz"
+        return lives / named(arm, a.day, how, wobble, wiring)
 
     todo = [(arm, a.day, w, a.hours, c, how)
             for w in a.wirings for how in a.how for c in a.wobble for arm in a.arms
