@@ -750,3 +750,80 @@ value = 0.4167
 tolerance = 0.15
 command = "python research/context-in-field/code/slips.py --out {out} --seeds 9000 9024"
 result = "research/context-in-field/results/exp11_a/result.json"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2026-12-31
+statement = "どの場面のものでもない席を手放せるようにすると、合図が一度もなくても、4 つの場面すべてに別々の係ができる配線は約 96%（もう 1 組でも 96%）"
+metric = "all_four__give"
+value = 0.9583
+tolerance = 0.2
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場では、場面が変わったあと 4 回目の「合図→続き」を見終えたとき正しい輪が鳴っているのは約 96%（もう 1 組では 90%）"
+metric = "turn_4__give"
+value = 0.9637
+tolerance = 0.12
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場では、場面が変わらなかった訪問の 6 つ目の合図で正しい輪が鳴っているのは約 98%（もう 1 組では 94%）"
+metric = "stay_5__give"
+value = 0.9768
+tolerance = 0.12
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場では、合図が一度もなくても、6 つ目の合図で正しいほうの続きが先に出る割合は約 79%（もう 1 組でも 79%。仕組みを足さない場は 50%）"
+metric = "turn_first_5__give"
+value = 0.7894
+tolerance = 0.1
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2026-12-31
+statement = "10 回に 1 回、場面に合わない続きが混じっても、席を手放せる場では、変わった場面にたどり着くのは約 71%（もう 1 組では 64%）"
+metric = "turn_4__give_slip"
+value = 0.7057
+tolerance = 0.15
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ世界で、席を手放せない場では約 48%（もう 1 組では 45%）"
+metric = "turn_4__mended_slip"
+value = 0.4766
+tolerance = 0.15
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2026-12-31
+statement = "実験10の場の抜けを直しただけで、席を手放せない場では、場面を見失う配線は約 21%（もう 1 組では 17%）で、直す前（13%・33%）より減ったとは言えない"
+metric = "lost__mended"
+value = 0.2083
+tolerance = 0.25
+command = "python research/context-in-field/code/mended.py --out {out} --seeds 9200 9224"
+result = "research/context-in-field/results/exp12_a/result.json"

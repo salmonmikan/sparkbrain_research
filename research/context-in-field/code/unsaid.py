@@ -53,6 +53,8 @@ class Unsaid(Clues):
     calm: bool = False  # doubts listen to sures: once against the scene is not enough
     runs: int = 2  # how often running a cue has to have the same rest to be sure
     once: bool = False  # a sure that is going isn't started again (or it would count twice)
+    wear: float = 0.0  # step of the link from a doubt to its ``leave`` (0: a seat is for ever)
+    worn: float = 0.6  # at this strength one doubt makes ``leave`` fire, and the seat is open again
 
 
 class Found(Clued):
@@ -63,6 +65,8 @@ class Found(Clued):
         self.agains: dict[int, Spark] = {}
         self.doubts: dict[int, Spark] = {}
         self.taken: list[tuple[float, int, list[int]]] = []  # when, ear, the witnesses it took
+        self.leaves: dict[int, Spark] = {}
+        self.gone: list[tuple[float, int]] = []  # when, ear
         super().__init__(seed, shape, total_ms, topology)
         thr, none, after = self.birth.threshold, np.empty(0, int), np.arange(1.0, LOOP, 2.0)
         ring_of = {e: r for r, e in self.ear_of.items()}
@@ -77,11 +81,16 @@ class Found(Clued):
             for h in self.hints.values():
                 if h.unit != hint.unit:
                     self.link(hint.unit, h.unit, -3.0, 0.5)
+        self.since = dict.fromkeys(self.hints, -1.0)  # open since
+        self.wear = dict.fromkeys(self.hints, shape.worn / 2)
+        for ear, doubt in self.doubts.items() if shape.wear else ():
+            unit = self.new([doubt.unit], [0.5 * thr], [1.0], ([], [], []), 1.0)
+            self.leaves[ear] = Spark(unit, 0, none, none, none, "leave")
         self.free = list(self.hints)
         self.odd = False
 
     def beside(self) -> dict[int, Spark]:
-        more = (*self.agains.values(), *self.doubts.values())
+        more = (*self.agains.values(), *self.doubts.values(), *self.leaves.values())
         return super().beside() | {x.unit: x for x in more}
 
     def see(self, cue: tuple[int, ...], rest: tuple[int, ...]) -> None:
@@ -155,6 +164,12 @@ class Found(Clued):
         self.link(source, self.doubts[ear].unit, no * thr, 1.0)
 
     def weigh(self, cue: tuple[int, ...], rest: tuple[int, ...], went: list[int]) -> None:
+        s = self.shape
+        for ear in {self.ear_of[r] for r in went if s.wear} - set(self.free):
+            said = next(self.says[u][ear] for u, w in self.witness.items() if w[1:] == (cue, rest))
+            self.wear[ear] += s.wear * ((said <= 0) - self.wear[ear])
+            w = self.wear[ear] / s.worn * self.birth.threshold
+            self.link(self.doubts[ear].unit, self.leaves[ear].unit, w, 1.0)
         super().weigh(cue, rest, went)
         if len(went) == 1:
             for unit, (_, c, _) in self.witness.items():
@@ -164,14 +179,30 @@ class Found(Clued):
     def run(self, ms: int) -> None:
         super().run(ms)
         for i, ear in enumerate(self.hints):
-            if ear in getattr(self, "free", []) and self.hints[ear].fired:
-                self.take(ear, i, self.hints[ear].fired[0])
+            if ear in getattr(self, "free", []):
+                if t := next((t for t in self.hints[ear].fired if t > self.since[ear]), 0):
+                    self.take(ear, i, t)
+            elif ear in self.leaves and self.leaves[ear].fired[-1:] > [self.since[ear]]:
+                self.leave(ear, i, self.leaves[ear].fired[-1])
+
+    def leave(self, ear: int, i: int, t: float) -> None:
+        """The seat is open again: its links are as they were before it was taken."""
+        self.gone.append((t, ear))
+        self.since[ear], self.wear[ear] = self.g.t, self.shape.worn / 2
+        self.free.append(ear)
+        for r in self.rings:
+            self.link(r, self.hints[ear].unit, -3.0, 1.0)
+        for u in self.witness:
+            self.says[u][ear] = 0.0
+            self.write_says(u, ear)
+            self.tell_open(u, ear, self.shape.fresh, i)
 
     def take(self, ear: int, i: int, t: float) -> None:
         source = self.sures if self.shape.calm else self.memos
         on = [u for u, m in source.items() if any(t - LOOP - 2 <= x <= t for x in m.fired[-400:])]
         self.free.remove(ear)
         self.taken.append((t, ear, on))
+        self.since[ear] = t
         for r, e in self.ear_of.items():
             if e != ear:
                 self.link(r, self.hints[ear].unit, 0.0, 1.0)
@@ -268,6 +299,7 @@ def live(seed: int, name: str, plan: Plan, arm: Any = None, slip: float = 0.0) -
     if isinstance(life, Found):
         row["taken"] = [[round(t), list(life.ears).index(e), [life.witness[u][1:] for u in on]]
                         for t, e, on in life.taken]  # fmt: skip
+        row["gone"] = [[round(t), list(life.ears).index(e)] for t, e in life.gone]
         row["doubted"] = [[list(life.ears).index(e), round(t)] for e, d in life.doubts.items()
                           for t in d.fired]  # fmt: skip
     return row
