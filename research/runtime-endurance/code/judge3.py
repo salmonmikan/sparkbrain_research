@@ -30,6 +30,10 @@ def numbers(row: dict[str, Any], rules: int) -> dict[str, float]:
         for part, name in enumerate(("first", "whole")):
             out[f"{at}_{name}"] = rs[row["now"]][part] - float(np.mean([r[part] for r in others]))
             out[f"{at}_S_{name}"], out[f"{at}_N_{name}"] = s[part], new[part]
+        # not in the plan, looked at afterwards; in every hour of slow too
+        out[f"{at}_every_ahead"] = float(rs[row["now"]][0] > max(r[0] for r in others))
+        out[f"{at}_every_now"] = rs[row["now"]][1]
+        out[f"{at}_every_other"] = float(np.mean([r[1] for r in others]))
     return out
 
 
@@ -45,7 +49,8 @@ def read(out: Path) -> dict[tuple[str, str], dict[int, dict[str, Any]]]:
             turns = TURNS.get(part, hours) if x["day"] == "slow" else hours
             mine[part] = {}
             for k in flat[1]:
-                at = hours if k in ("sparks", "held") or "_S_" in k or "_N_" in k else turns
+                every = k in ("sparks", "held") or any(x in k for x in ("_S_", "_N_", "_every_"))
+                at = hours if every else turns
                 mine[part][k] = float(np.mean([flat[h][k] for h in at]))
         got.setdefault((x["day"], x["arm"]), {})[x["wiring"]] = mine
     return got
