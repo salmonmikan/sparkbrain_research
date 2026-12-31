@@ -5,7 +5,7 @@ question = "同じ生まれの場を、違う外の世界で育てると、違�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1"]
+branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2"]
 prs = [404]
 updated = 2027-01-01
 +++
@@ -20,6 +20,7 @@ updated = 2027-01-01
   - 触られた場と触られなかった場ははっきり違うが、向きをそろえても順番をでたらめにしても同じ。育つのは触られた場所への好みで、細胞レベルの既存の結果と同じ種類。
   - 集団を止めると自分の向きの答えが多く減る（線は満たした）が、順番がでたらめな世界でも同じなので、向きの経験のおかげとは言わない。
   - 今の場と今の配線の規則では「向きの違う世界 → 違う働きの分担」は起きなかった。なぜ書き込まれないかは確かめていない。
+- 実験2（計画 `notes/exp2_plan_20270101.md`）: なで方を配線の規則の窓（20 ms）より遅くすれば向きが書き込まれるかを確かめている。結果はまだない。
 - 実験0（`notes/exp0_20270101.md`、C001〜C005）: 学習を止めた、生まれたばかりの場（16 配線）で、最後の一突きが同じ刺激の組を、直後の発火から読めるかを測った。
   - 方向（右から / 左から）は 78% 読めた。線を満たした。50 ms 後 71%、200 ms 後 56% と薄れる。
   - リズム（10〜90 ms の間の長さと並び）は 52〜55%。運ばれていない。5 ms 刻みのタイミングで見ても 60% に届かない。
@@ -35,5 +36,5 @@ updated = 2027-01-01
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`field.c`・`field.py` は born-alike の複製。`pilot.py` が実験0、`fine.py` はあとから足した確かめ、`rear.py` が実験1、`order_only.py` は実験1 のあとに足した確かめ）
+- コード: `code/`（`field.c`・`field.py` は born-alike の複製。`pilot.py` が実験0、`fine.py` はあとから足した確かめ、`rear.py` が実験1、`order_only.py` は実験1 のあとに足した確かめ、`slow.py` が実験2）
 - 結果: `results/`
