@@ -1,0 +1,199 @@
+{
+ "wirings_read": 40,
+ "both_learned": 0.1688,
+ "clean_learned": 0.1219,
+ "clean_among_both_learned": 0.7222,
+ "unmixed_among_up_learned": 0.8118,
+ "mixed_per_own_learned": 0.3556,
+ "one_unmixed_learned": 0.3234,
+ "both_filled": 0.8406,
+ "clean_filled": 0.6781,
+ "clean_among_both_filled": 0.8067,
+ "unmixed_among_up_filled": 0.8925,
+ "mixed_per_own_filled": 0.1957,
+ "one_unmixed_filled": 0.8172,
+ "both_elsewhere": 0.1625,
+ "clean_elsewhere": 0.1156,
+ "clean_among_both_elsewhere": 0.7115,
+ "unmixed_among_up_elsewhere": 0.7909,
+ "mixed_per_own_elsewhere": 0.3384,
+ "one_unmixed_elsewhere": 0.325,
+ "both_backward": 0.2719,
+ "clean_backward": 0.1812,
+ "clean_among_both_backward": 0.6667,
+ "unmixed_among_up_backward": 0.7628,
+ "mixed_per_own_backward": 0.3722,
+ "one_unmixed_backward": 0.3969,
+ "both_little": 0.35,
+ "clean_little": 0.25,
+ "clean_among_both_little": 0.7143,
+ "unmixed_among_up_little": 0.8133,
+ "mixed_per_own_little": 0.3206,
+ "one_unmixed_little": 0.4766,
+ "both_bare": 0.9656,
+ "clean_bare": 0.9344,
+ "clean_among_both_bare": 0.9676,
+ "unmixed_among_up_bare": 0.9841,
+ "mixed_per_own_bare": 0.078,
+ "one_unmixed_bare": 0.9672,
+ "one_unmixed_over_learned": [
+  0.4938,
+  0.4009,
+  0.5866
+ ],
+ "clean_at_0.25_over_learned": [
+  0.4813,
+  0.364,
+  0.5985
+ ],
+ "clean_at_0.75_over_learned": [
+  0.5906,
+  0.4763,
+  0.705
+ ],
+ "clean_at_1.0_over_learned": [
+  0.6469,
+  0.5333,
+  0.7605
+ ],
+ "clean_from_3_over_learned": [
+  0.5625,
+  0.4419,
+  0.6831
+ ],
+ "clean_from_12_over_learned": [
+  0.5437,
+  0.4284,
+  0.6591
+ ],
+ "wirings_clean_over_learned": [
+  37,
+  0,
+  3
+ ],
+ "wirings_up_over_learned": [
+  40,
+  0,
+  0
+ ],
+ "one_unmixed_over_elsewhere": [
+  0.4922,
+  0.3995,
+  0.5849
+ ],
+ "clean_at_0.25_over_elsewhere": [
+  0.4906,
+  0.3754,
+  0.6059
+ ],
+ "clean_at_0.75_over_elsewhere": [
+  0.5938,
+  0.4796,
+  0.7079
+ ],
+ "clean_at_1.0_over_elsewhere": [
+  0.65,
+  0.5368,
+  0.7632
+ ],
+ "clean_from_3_over_elsewhere": [
+  0.5531,
+  0.4332,
+  0.673
+ ],
+ "clean_from_12_over_elsewhere": [
+  0.5406,
+  0.4286,
+  0.6526
+ ],
+ "wirings_clean_over_elsewhere": [
+  37,
+  0,
+  3
+ ],
+ "wirings_up_over_elsewhere": [
+  39,
+  0,
+  1
+ ],
+ "one_unmixed_over_backward": [
+  0.4203,
+  0.328,
+  0.5126
+ ],
+ "clean_at_0.25_over_backward": [
+  0.4313,
+  0.3101,
+  0.5524
+ ],
+ "clean_at_0.75_over_backward": [
+  0.5219,
+  0.3995,
+  0.6442
+ ],
+ "clean_at_1.0_over_backward": [
+  0.5656,
+  0.4397,
+  0.6916
+ ],
+ "clean_from_3_over_backward": [
+  0.4813,
+  0.3561,
+  0.6064
+ ],
+ "clean_from_12_over_backward": [
+  0.5188,
+  0.4015,
+  0.636
+ ],
+ "wirings_clean_over_backward": [
+  37,
+  2,
+  1
+ ],
+ "wirings_up_over_backward": [
+  36,
+  1,
+  3
+ ],
+ "one_unmixed_over_bare": [
+  -0.15,
+  -0.1976,
+  -0.1024
+ ],
+ "clean_at_0.25_over_bare": [
+  -0.2594,
+  -0.382,
+  -0.1367
+ ],
+ "clean_at_0.75_over_bare": [
+  -0.2344,
+  -0.3284,
+  -0.1403
+ ],
+ "clean_at_1.0_over_bare": [
+  -0.1625,
+  -0.2509,
+  -0.0741
+ ],
+ "clean_from_3_over_bare": [
+  -0.2469,
+  -0.3304,
+  -0.1634
+ ],
+ "clean_from_12_over_bare": [
+  -0.3031,
+  -0.4059,
+  -0.2004
+ ],
+ "wirings_clean_over_bare": [
+  2,
+  32,
+  6
+ ],
+ "wirings_up_over_bare": [
+  1,
+  19,
+  20
+ ]
+}
