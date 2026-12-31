@@ -22,6 +22,19 @@ link harder to push aside. Without ``use``, or with share 0, a life is what grow
   use_tau_ms  the record of use, with the part that came without input, fades with this constant.
   hold_tau_ms the use goes on slowing the fading, but what of it holds the ground against other
               links fades with this constant (experiment 3).
+
+``touched(live, tick_ms)`` (experiment 4), told by caused.py which firing the stimulus caused:
+
+  while input arrives, a link is strengthened and counted as used only at a firing of its receiver
+  that the stimulus caused directly, and born only at such a firing; firing that spread further
+  teaches nothing.
+  tick_ms     links fade, and their use too, not with time but with their receiver's own clock,
+              which moves on by this much at each such firing and stands still otherwise.
+              inf: with time, as before.
+  spares      a firing does not age the links that had a part in it, only the receiver's others.
+  awake       without input, links go on being born from any firing, counted ``idle`` times, as in
+              the field without ``touched``. Experiment 4 was meant to be so but ran without it:
+              there no link is born at rest (links that are there do go on learning).
 """
 
 from __future__ import annotations
@@ -50,6 +63,10 @@ FIELDS = """    double yields;             /* share of taught use that does not 
     double fade_to;            /* a new link below this share of its first weight goes */
     unsigned long long draw; int given_back, refused, afresh, homes; char *asked;
     double hold_tau;           /* the use that holds the ground stops doing so with this */
+    int direct, by_now;        /* learn from directly caused firing only (2: births at rest go
+                                  on whatever caused the firing); whether this one is */
+    double *tick, tick_ms;     /* such firings of a unit since the last fading; NULL: time */
+    double *shared;            /* of those, the ones link e had a part in; NULL: all age it */
 """
 FULL = "    s->spent[e] = 1;\n    if (s->births[u] >= s->most) return;\n"
 STAYS = """    if (s->births[u] >= s->most) { s->refused++; s->spent[e] = s->fade_to <= 0;
@@ -91,7 +108,17 @@ void sim_seen(const Sim *s, int *births, int *two) {
     memcpy(births, s->births, 4 * s->n); two[0] = s->given_back; two[1] = s->refused;
 }
 """
-CODE += """void sim_held(const Sim *s, double *out) {
+CODE += """void sim_touched(Sim *s, double tick_ms, int spares, int awake) {
+    s->direct = 1 + awake; s->tick_ms = tick_ms;
+    if (isfinite(tick_ms)) s->tick = calloc(s->n, 8);
+    if (isfinite(tick_ms) && spares) s->shared = calloc(s->m, 8);
+}
+/* how far link e has aged since the last fading */
+static double aged(const Sim *s, int e) {
+    if (!s->tick) return s->since_fade;
+    return (s->tick[s->dst[e]] - (s->shared ? s->shared[e] : 0)) * s->tick_ms;
+}
+void sim_held(const Sim *s, double *out) {
     for (int e = 0; e < s->m; e++) out[e] = s->use[e] - (s->own ? s->own[e] : 0);
 }
 """
@@ -105,18 +132,35 @@ FADES = "if (isfinite(s->tau)) s->w[e] *= exp(-s->since_fade * s->fadex[e]"
 FADES += " / (s->tau * (1.0 + s->hold * s->use[e])));"
 HOMES = """if (s->homes && isfinite(s->tau)) {
                         double home = e < s->old ? s->w0[e] : 0;
-                        s->w[e] = home + (s->w[e] - home) * exp(-s->since_fade * s->fadex[e]
+                        s->w[e] = home + (s->w[e] - home) * exp(-aged(s, e) * s->fadex[e]
                                   / (s->tau * (1.0 + s->hold * s->use[e])));
                     } else """
 SKIPS = "if (was == 0 && !isfinite(s->use_tau)) continue;"
 FORGETS = "if (isfinite(s->use_tau)) s->use[e] *= exp(-s->since_fade / s->use_tau);"
 BOTH = """if (isfinite(s->use_tau)) {
-                        double left = exp(-s->since_fade / s->use_tau);
+                        double left = exp(-aged(s, e) / s->use_tau);
                         s->use[e] *= left; if (s->own) s->own[e] *= left;
                     }
                     if (s->own && s->hold_tau > 0)
                         s->own[e] = s->use[e] - (s->use[e] - s->own[e])
-                                    * exp(-s->since_fade / s->hold_tau);"""
+                                    * exp(-aged(s, e) / s->hold_tau);"""
+
+
+# what a firing teaches, and the clock of the unit that fired
+MUCH = "double much = busy ? 1.0 : s->idle * s->grow[e], was = s->w[e], part = 1.0;"
+ONLY = """if (s->direct && busy && !s->by_now) continue;
+        if (s->shared && busy) s->shared[e] += 1.0;
+        """
+LEARNS = "            if (learn && s->kind == 2) learn_use("
+TOLD = """            s->by_now = by;
+            if (s->tick && learn && by && s->t <= s->busy_until) s->tick[u] += 1.0;
+"""
+# caused.py's gate on births holds at rest too, where no firing is direct; ``awake`` lifts it there
+GATE = "if (s->marks && !counts_(s, v, by)) continue;"
+AWAKE = "if (s->marks && !(s->direct == 2 && s->t > s->busy_until) && !counts_(s, v, by)) continue;"
+SLOWS = "for (int u = 0; u < s->n; u++) s->rate[u] *= exp(-s->since_fade / RATE_TAU_MS);"
+CLEARS = "\n                if (s->tick) memset(s->tick, 0, 8 * s->n);"
+CLEARS += "\n                if (s->shared) memset(s->shared, 0, 8 * s->m);"
 
 
 def install() -> None:
@@ -136,6 +180,9 @@ def install() -> None:
     edits = [(o, n.replace(SKIPS, awake)) for o, n in edits]
     if sum(n.count(STAYS) + n.count("s->asked = calloc") for _, n in edits) != 2:
         raise RuntimeError("grow.py changed")
+    if sum(n.count(GATE) for _, n in edits) != 1:
+        raise RuntimeError("caused.py changed")
+    edits = [(o, n.replace(GATE, AWAKE)) for o, n in edits]
     edits += [
         (FIELD, FIELDS + give.OWN + FIELD),
         (give.COUNT, give.COUNT + KEPT),
@@ -144,7 +191,13 @@ def install() -> None:
         (FADED, "                if (s->fade_to > 0) give_back(s);\n" + FADED),
         (FADES, HOMES + FADES),
         (FORGETS, BOTH),
-        (grow.END, "    free(s->asked); free(s->own);\n" + grow.END),
+        (MUCH, ONLY + MUCH),
+        (LEARNS, TOLD + LEARNS),
+        (SLOWS, SLOWS + CLEARS),
+        (
+            grow.END,
+            "    free(s->asked); free(s->own); free(s->tick); free(s->shared);\n" + grow.END,
+        ),
     ]
     split.install(edits, "seats")
     lib = split.fast._lib
@@ -168,7 +221,18 @@ def reopen(live: Any, home: bool, use_tau_ms: float, hold_tau_ms: float = math.i
     if math.isfinite(hold_tau_ms) and not home:
         raise ValueError("hold_tau_ms is only looked after together with home")
     held = hold_tau_ms if math.isfinite(hold_tau_ms) else 0.0  # 0: it does not fade by itself
+    live.homes = home
     live.lib.sim_reopen(live.ptr, int(home), ct.c_double(use_tau_ms), ct.c_double(held))
+
+
+def touched(
+    live: Any, tick_ms: float, seed: int, spares: bool = False, awake: bool = False
+) -> None:
+    """Call after ``reopen`` and before the field runs."""
+    if math.isfinite(tick_ms) and not live.homes:
+        raise ValueError("a unit's own clock is only looked after together with home")
+    caused.use(live, caused.Caused("target", kept=True), seed)
+    live.lib.sim_touched(live.ptr, ct.c_double(tick_ms), int(spares), int(awake))
 
 
 def seen(live: Any) -> tuple[np.ndarray, int, int]:

@@ -26,7 +26,7 @@
 
 ## 2. 出力: 結果記録（result.json）
 
-主張を出すときは、指標をこの形の JSON に書きます。`tools/claims.py replicate --run` はこのファイルから値を読みます。
+主張を出すときは、指標をこの形の JSON に書きます。`tools/claims.py recompute --run` と `--result` はこの形のファイルから値を読みます。
 
 ```json
 {

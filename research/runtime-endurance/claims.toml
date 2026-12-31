@@ -331,3 +331,190 @@ value = 0.2225
 tolerance = 0.14
 command = "python research/runtime-endurance/code/again.py --out {out} --wirings $(seq 12300 12315) --days swap && python research/runtime-endurance/code/judge3.py {out}"
 result = "research/runtime-endurance/results/exp3/result.json"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2027-01-01
+statement = "合図に毎回よけいな場所が 1 つ混ざっても、続きが変わって 10 分後には今の続きが先に出る（17〜24 時、0.55 [0.47, 0.64]）"
+metric = "H1__ten_first"
+value = 0.5528
+tolerance = 0.13
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ日に、変わって 30 秒後でもう今の続きが先に出る（0.55 [0.46, 0.64]）"
+metric = "H2__half_first"
+value = 0.5523
+tolerance = 0.13
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その切り替わりは、次に同じ合図が来る直前まで残る（0.51 [0.42, 0.59]）"
+metric = "H3__gone_first"
+value = 0.5055
+tolerance = 0.13
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2027-01-01
+statement = "合図の共通する所だけを聞く耳があっても、外れた Spark を遅らせなければ切り替わらない（10 分後の差 0.54 [0.45, 0.63]）"
+metric = "H4__minus_refill-ear"
+value = 0.5403
+tolerance = 0.13
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の推奨値の runtime は、合図によけいな場所が 1 つ混ざるだけで、毎時来る変わらない組もほとんど覚えていない（0.02 [0.00, 0.03]）"
+metric = "gone_S_whole__more__refill__late"
+value = 0.0161
+tolerance = 0.03
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ日に、耳と遅らせる規則のある形は、変わらない組を覚えている（0.54 [0.45, 0.63]）"
+metric = "H6__gone_S_whole"
+value = 0.5389
+tolerance = 0.13
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ぴったり同じ合図の日でも、耳のある形は実験3の規則に負けない（10 分後の差 0.01 [-0.05, 0.08]）"
+metric = "H10__clean_minus_refill-stay"
+value = 0.0137
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2027-01-01
+statement = "「いちばんよく当てた Spark と同じ所を聞くものだけを外れにする」を抜くと、次に来る直前の切り替わりが減る（差 0.29 [0.16, 0.43]）"
+metric = "gone_first__more__refill-ear-best__minus__refill-ear-same__late"
+value = 0.2921
+tolerance = 0.2
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3 か所のうち 1 つが毎回別の場所になる日は、次に来る直前まで切り替わりが残るとは言えない（0.11 [-0.01, 0.23]）"
+metric = "gone_first__other__refill-ear-best__late"
+value = 0.1087
+tolerance = 0.18
+command = "bash research/runtime-endurance/code/exp4.sh {out} && python research/runtime-endurance/code/judge4.py {out}"
+result = "research/runtime-endurance/results/exp4/result.json"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが毎時まったく新しいものに変わっても、17〜24 時、10 分で今の続きが先に出る（直前の 3 つとの差 0.54 [0.49, 0.58]）"
+metric = "F1__clean__ten_first"
+value = 0.5372
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2027-01-01
+statement = "外れた Spark を遅らせない今の推奨値の形より、はっきり切り替わる（10 分後の差 0.36 [0.31, 0.40]）"
+metric = "F4__clean__minus_without"
+value = 0.3567
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2027-01-01
+statement = "5〜8 時間前に来て二度と来ない続きの Spark は、ほとんど生きていない（0.003 [-0.001, 0.006]）"
+metric = "F6__clean__alive_old"
+value = 0.0026
+tolerance = 0.03
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その続きの思い出しも、見たことがないものとほぼ同じ（差 0.02 [0.00, 0.03]）"
+metric = "F6__clean__gone_old_whole"
+value = 0.016
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2027-01-01
+statement = "控えの Spark はたまらない（17〜24 時 ÷ 9〜16 時 = 1.01 [1.00, 1.02]）"
+metric = "F9__clean__held_ratio"
+value = 1.0097
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ日に、毎時来る変わらない組は、遅らせない形よりわずかに弱い（差 -0.03 [-0.06, -0.00]）"
+metric = "F7__clean__minus_without"
+value = -0.0311
+tolerance = 0.06
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2027-01-01
+statement = "合図によけいな場所が混ざる日も、10 分で今の続きが先に出る（0.52 [0.44, 0.60]）"
+metric = "F1__more__ten_first"
+value = 0.5194
+tolerance = 0.15
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2027-01-01
+statement = "よけいな場所が混ざる日も、5〜8 時間前の続きの Spark はほとんど生きていない（0.039 [0.011, 0.067]）"
+metric = "F6__more__alive_old"
+value = 0.0391
+tolerance = 0.06
+command = "bash research/runtime-endurance/code/exp5.sh {out} && python research/runtime-endurance/code/judge5.py {out}"
+result = "research/runtime-endurance/results/exp5/result.json"

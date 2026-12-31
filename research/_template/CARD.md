@@ -7,6 +7,8 @@ stage = "構想"                   # 構想 / 実験中 / まとめ中 / 休止 
 bench = []                      # 使う共通課題（bench/tasks/ のフォルダ名）
 branches = []                   # 作業中のブランチ
 prs = []                        # 関係する PR 番号
+# runtime = "不明"             # 製品コード（src/）への反映。研究限定 / PR中 / mainで任意 / mainで標準 / 不明。書かなければ不明
+# runtime_evidence = []         # mainで任意・mainで標準 と書くときだけ: 根拠になる main のファイル（テストや設定）
 updated = 2026-12-17
 +++
 

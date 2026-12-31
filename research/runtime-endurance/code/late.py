@@ -25,7 +25,8 @@ class Late(Arm):
     # near: at every cue that shares more than half of its own
     ear: bool = False  # a cue is its own if more than half of it is what the Spark listens to
     often: float = 0.4
-    rival: bool = False  # wrong only if a right one listens to the same (else: not its cue)
+    rival: str = ""  # wrong only if a right one listens to more than half the same (most), to
+    # exactly the same (same), or the same as the one that foretold best (best)
     lot: bool = False  # another living Spark is held back in its place, drawn by lot
     weaken: float = 0.0  # instead: a wrong one loses this share of its links ...
     floor: float = 0.3  # ... but not below this share of full strength
@@ -48,7 +49,9 @@ FORMS = {
     "refill-near": _late("refill", later=7.0, judge="near"),
     "refill-ear": _late("refill", ear=True),
     "refill-ear-stay": _late("refill", later=7.0, judge="ear", ear=True),
-    "refill-ear-rival": _late("refill", later=7.0, judge="ear", ear=True, rival=True),
+    "refill-ear-rival": _late("refill", later=7.0, judge="ear", ear=True, rival="most"),
+    "refill-ear-same": _late("refill", later=7.0, judge="ear", ear=True, rival="same"),
+    "refill-ear-best": _late("refill", later=7.0, judge="ear", ear=True, rival="best"),
 }
 
 
@@ -85,11 +88,17 @@ class LateLife(Life):
         super()._meet(places, label)
         if len(early) < 2 or not (self.arm.later or self.arm.weaken):
             return
-        ears = [set(s.source) for s in there if s in self.sparks and shares(s.target, units)]
+        fits = {s.number: len(set(s.target) & set(units)) for s in there
+                if s in self.sparks and shares(s.target, units)}  # fmt: skip
+        if self.arm.rival == "best":
+            fits = {k: n for k, n in fits.items() if n == max(fits.values())}
+        ears = [set(s.source) for s in there if s.number in fits]
         for s in there:
             if s not in self.sparks:
                 continue
             right = shares(s.target, units)
+            if self.arm.rival == "best" and right and s.number not in fits:
+                continue  # another one foretold it better: neither right nor wrong
             if self.arm.rival and not right and not any(self._alike(s, x) for x in ears):
                 continue
             self.judged[not right] += 1
@@ -134,8 +143,9 @@ class LateLife(Life):
         if self.lib.sim_rewire(self.ptr, s.unit, *args) < 0:
             raise RuntimeError("no room for links")
 
-    @staticmethod
-    def _alike(s: Spark, ear: set[int]) -> bool:
+    def _alike(self, s: Spark, ear: set[int]) -> bool:
+        if self.arm.rival in ("same", "best"):
+            return ear == set(s.source)
         both = len(ear & set(s.source))
         return 2 * both > len(ear) and 2 * both > len(s.source)
 
