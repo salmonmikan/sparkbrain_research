@@ -246,13 +246,22 @@ def one_seed(job: tuple[int, int, tuple[str, ...]]) -> Any:
     return topology, noise, got
 
 
-def experiment(tops: list[int], seeds: list[int], rules: list[str], workers: int) -> Any:
+def experiment(
+    tops: list[int], seeds: list[int], rules: list[str], workers: int, parts: Path | None = None
+) -> Any:
+    """``parts``: a folder for what is done, so that a stopped run can go on."""
     raw: dict[str, Any] = {"wirings": tops, "seeds": seeds, "lives": {}}
+    for f in sorted(parts.glob("*.npz")) if parts else []:
+        raw["lives"] |= load(f)["lives"]
     with Pool(workers) as pool:
-        jobs = [(t, s, tuple(rules)) for t in tops for s in seeds]
+        jobs = [
+            (t, s, tuple(rules)) for t in tops for s in seeds if (t, s, "fresh") not in raw["lives"]
+        ]
         for n, (t, s, got) in enumerate(pool.imap_unordered(one_seed, jobs)):
-            for arm, v in got.items():
-                raw["lives"][t, s, arm] = v
+            done = {(t, s, arm): v for arm, v in got.items()}
+            raw["lives"] |= done
+            if parts:
+                save(parts / f"{t}_{s}.npz", {"wirings": [t], "seeds": [s], "lives": done})
             print(n + 1, "of", len(jobs), flush=True)
     return raw
 
@@ -354,6 +363,7 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, nargs="+", default=[101_001, 101_002])
     ap.add_argument("--rules", nargs="+", default=list(MAIN), choices=RULES)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--parts", type=Path, help="folder for finished parts, to go on after a stop")
     ap.add_argument("--check", action="store_true", help="recalculate from the raw file")
     args = ap.parse_args()
     path = args.out / "lives.npz"
@@ -367,7 +377,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True).stdout.strip()  # fmt: skip
-    save(path, experiment(args.wirings, args.seeds, args.rules, args.workers))
+    save(path, experiment(args.wirings, args.seeds, args.rules, args.workers, args.parts))
     raw = load(path)
     values, m = numbers(raw)
     result = {
