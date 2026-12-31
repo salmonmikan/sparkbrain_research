@@ -1,0 +1,90 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "9ba6275",
+ "metrics": {
+  "topology": 710,
+  "assemblies": 24,
+  "clear": 0.0437
+ },
+ "created": "2026-12-31T08:32:56+09:00",
+ "command": "python research/assembly-chain/code/closing.py --out research/assembly-chain/results/exp16/topology710 --topology 710 --seeds 1896 1904",
+ "raw": [
+  "research/assembly-chain/results/exp16/topology710/raw.npz"
+ ],
+ "seeds": [
+  1896,
+  1897,
+  1898,
+  1899,
+  1900,
+  1901,
+  1902,
+  1903
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "cycles": 20,
+  "level": 0.99,
+  "watch_ms": 300,
+  "step_ms": 40,
+  "some": 0.05,
+  "flat": {
+   "length": 0.25,
+   "end": 0.03
+  },
+  "help_ms": 3.0,
+  "rules": {
+   "two": {
+    "need": 1.0,
+    "most": 8,
+    "receptors": 48,
+    "signal": true,
+    "open_ms": 1.0,
+    "after_ms": 0.0,
+    "lines": 2,
+    "within_ms": 10.0
+   },
+   "lack": {
+    "need": 1.0,
+    "most": 60,
+    "goal": 2.0,
+    "gap_ms": 25.0,
+    "step": 2,
+    "open_ms": 15.0
+   },
+   "always": {
+    "need": 1.0,
+    "most": 45,
+    "goal": "inf",
+    "gap_ms": 25.0,
+    "step": 2,
+    "open_ms": 15.0
+   },
+   "helped": {
+    "need": 1.0,
+    "most": 60,
+    "goal": 2.0,
+    "gap_ms": 25.0,
+    "step": 2,
+    "open_ms": 15.0
+   },
+   "others": {
+    "need": 1.0,
+    "most": 60,
+    "goal": 2.0,
+    "gap_ms": 25.0,
+    "step": 2,
+    "open_ms": 15.0
+   }
+  },
+  "topology": 710,
+  "gap_ms": 40,
+  "branches": 20,
+  "idle": 0.01,
+  "tau_ms": 20000.0,
+  "idle_use": 0.0
+ }
+}

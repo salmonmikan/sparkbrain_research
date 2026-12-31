@@ -552,3 +552,135 @@ value = 0.6094
 tolerance = 0.12
 command = "python research/context-in-field/code/savings.py --out {out} --seeds 8400 8424"
 result = "research/context-in-field/results/exp8_a/result.json"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2026-12-31
+statement = "4 つの場面を合図つきで学んだあと、合図がないまま場面が変わっても、見届け・覚え・ほのめかしを足した場では、4 回目の「合図→続き」を見終えたとき約 92% で正しい輪だけが鳴っている（もう 1 組の 24 配線では 95%）"
+metric = "dark_4__clue"
+value = 0.9195
+tolerance = 0.15
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2026-12-31
+statement = "そのとき、6 つ目の合図で正しいほうの続きが先に出る割合は約 70%（もう 1 組では 72%、偶然は 50%）"
+metric = "dark_first_5__clue"
+value = 0.6953
+tolerance = 0.12
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足さない場では、同じところで約 54%（もう 1 組では 53%）で、偶然に近い"
+metric = "dark_first_5__deaf"
+value = 0.5404
+tolerance = 0.1
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図がなく、場面も変わっていない訪問では、約 95% で正しい輪が鳴ったまま（もう 1 組では 99%）"
+metric = "same_5__clue"
+value = 0.9545
+tolerance = 0.12
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2026-12-31
+statement = "鳴っている覚えが場面に反しているあいだもつながりを動かすと、変わった場面に気づく割合は約 40% に落ちる（もう 1 組では 45%）"
+metric = "dark_4__rash"
+value = 0.4035
+tolerance = 0.2
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面が変わるたびにプログラムが正しい輪を鳴らす場では、同じところで約 79%（もう 1 組では 81%）。気づく場がこれに近いとは言えない（差は −10 ポイント）"
+metric = "dark_first_5__ring_told"
+value = 0.7942
+tolerance = 0.1
+command = "python research/context-in-field/code/clue.py --out {out} --seeds 8600 8624"
+result = "research/context-in-field/results/exp9_a/result.json"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図が一度もない世界で、4 つの場面すべてに別々の係ができた配線は 24 のうち 24（もう 1 組では 22）"
+metric = "all_four__found"
+value = 1.0
+tolerance = 0.2
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面が変わったあと、4 回目の「合図→続き」を見終えたとき、約 87% で正しい輪が鳴っている（もう 1 組では 88%）"
+metric = "turn_4__found"
+value = 0.873
+tolerance = 0.12
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面が変わらなかった訪問の 6 つ目の合図で、約 90% で正しい輪が鳴っている（もう 1 組では 89.5%）。前もって決めた線の 90% には 1 組が届かない"
+metric = "stay_5__found"
+value = 0.9036
+tolerance = 0.12
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2026-12-31
+statement = "6 つ目の合図で正しいほうの続きが先に出る割合は約 80%（もう 1 組では 76%）"
+metric = "turn_first_5__found"
+value = 0.7984
+tolerance = 0.1
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2026-12-31
+statement = "場面を見つける仕組みを足さない場では、同じところで約 50%（もう 1 組でも 50%）で、偶然と同じ"
+metric = "turn_first_5__blind"
+value = 0.5043
+tolerance = 0.1
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2026-12-31
+statement = "「ひかえめ」と「遠慮」の規則を外すと、場面は同じくらい見つけるのに、正しいほうが先に出る割合は約 52%（もう 1 組では 53%）に落ちる"
+metric = "turn_first_5__loud"
+value = 0.5192
+tolerance = 0.1
+command = "python research/context-in-field/code/unsaid.py --out {out} --seeds 8800 8824"
+result = "research/context-in-field/results/exp10_a/result.json"
