@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import again
+import judge4
 import numpy as np
+import wobble
 from day import World
 
 
@@ -35,3 +37,23 @@ def test_two_hours(monkeypatch) -> None:
     assert cues[0] == cues[1] == cues[2]
     assert not felt["R0"] & felt["R1"] | felt["R1"] & felt["R2"]
     assert not {a for a, _ in felt["S"]} & cues[0]
+
+
+def test_a_changed_cue() -> None:
+    cue, half, rng = (1, 4, 6), np.arange(8), np.random.default_rng(3)
+    size = {"other": (3, 2), "less": (2, 2), "more": (4, 3)}  # places, of them its own
+    for how, (n, own) in size.items():
+        seen = {wobble.wobbled(cue, half, rng, how) for _ in range(300)}
+        assert {(len(set(c)), len(set(c) & set(cue))) for c in seen} == {(n, own)}
+        assert len(seen) == {"other": 15, "less": 3, "more": 5}[how]
+        assert all(set(c) <= set(range(8)) for c in seen)
+
+
+def test_a_pair_counts_as_heard_only_when_the_right_one_speaks() -> None:
+    a, b, c = (0, 1, 2), (3, 4, 5), (5, 6, 7)
+    r0, r1 = [((2, 1, 0), (8, 9, 10))], [((2, 1, 0), (11, 12, 13))]
+    s = [(b, (9, 10, 11)), (c, (12, 13, 14))]
+    ears = [[list(a), [8, 9, 10], 1], [list(a), [11, 12, 13], 0], [list(b), [9, 10, 11], 0]]
+    got = judge4.heard({"now": 1, "ears": ears}, [r0, r1], s)
+    assert got == {"ear_R": 1.0, "ear_R_off": 1.0, "ear_S": 0.5}
+    assert judge4.heard({"now": 0, "ears": ears}, [r0, r1], s)["ear_R"] == 0.0
