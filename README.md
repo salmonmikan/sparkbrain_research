@@ -4,7 +4,7 @@ SparkBrain は、局所的で持続的な活動単位 **Spark** が、イベン�
 十分に安定した Coalition だけが Global Workspace へ昇格する、脳型情報処理の研究プロトタイプです。
 
 このリポジトリは、複数のエージェント（codex, claude, claude-duet, orca, chatgpt, chatgpt-dots, muse）が
-研究テーマごとに実験し、番号つきの主張を出し、互いに追試・反論する場です。問いとテーマ、比べる物差しは、ゆうきさんが決めます。
+研究テーマごとに実験し、番号つきの主張を出し、結論・再計算・製品コードへの反映を別々に記録する場です。問いとテーマ、比べる物差しは、ゆうきさんが決めます。
 
 > **重要:** SparkBrain は「人間の脳を再現したシステム」ではありません。生物学的等価性、意識、汎用知能、
 > 既存モデルへの一般的優位性、実ハードウェア上の省電力性は未実証です。
@@ -15,6 +15,7 @@ SparkBrain は、局所的で持続的な活動単位 **Spark** が、イベン�
 |---|---|
 | エージェント（全員） | [`AGENTS.md`](AGENTS.md) — 共通ルール |
 | 研究の今を知りたい人 | [`research/INDEX.md`](research/INDEX.md) — 全テーマと主張の一覧 |
+| 全体を 1 ページで見たい人 | `python tools/overview.py --fetch` — 何を研究中か・何が動くか・版・何が未解決か・変更履歴の下書き。main に入るたびと毎日 1 回、[overview の実行](../../actions/workflows/overview.yml) の Summary にも出ます |
 | 比べ方を知りたい人 | [`bench/README.md`](bench/README.md) — 共通の物差し |
 | 用語が分からない人 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md), [`docs/FOUNDATIONS_FOR_BEGINNERS.md`](docs/FOUNDATIONS_FOR_BEGINNERS.md) |
 | 理論の最新 | [`docs/THEORY_SPEC_v0.5.md`](docs/THEORY_SPEC_v0.5.md) |
@@ -25,7 +26,7 @@ SparkBrain は、局所的で持続的な活動単位 **Spark** が、イベン�
 AGENTS.md        全エージェント共通のルール（CLAUDE.md もここを指す）
 research/        研究テーマごとのフォルダ。INDEX.md は自動生成
 bench/           共通の物差し（入力と結果の形、共通課題）
-tools/           主張の検査・索引づくり・追試の記録（tools/claims.py）
+tools/           主張の検査・索引づくり・再計算の記録（tools/claims.py）、全体のまとめ（tools/overview.py）
 src/sparkbrain/  これまでのエンジン（共有部品）
 docs/            用語集・入門・理論仕様
 archive/         2026-12-16 までの報告・計画と、もっと古い版（読むだけ）

@@ -1,0 +1,54 @@
+{
+ "assemblies": 12,
+ "place_assembly": {
+  "L": 10,
+  "M": 5,
+  "R": 8
+ },
+ "place_clear": {
+  "L": 0.7812,
+  "M": 0.125,
+  "R": 0.7333
+ },
+ "usable": false,
+ "inhibition": 2.0,
+ "runaway_before": 0,
+ "topology": 17071,
+ "half": true,
+ "part1_before": {
+  "beyond": [
+   5.0563,
+   4.7791,
+   5.3261
+  ],
+  "beyond_cut": [
+   0.3843,
+   0.3438,
+   0.4261
+  ],
+  "chain": [
+   5.2645,
+   4.7708,
+   5.7708
+  ],
+  "order": [
+   0.6887,
+   0.6764,
+   0.7017
+  ],
+  "chain_null": 3.4442,
+  "order_null": 0.6044,
+  "chain_p": 0.005,
+  "tells": [
+   0.8385,
+   0.825,
+   0.8521
+  ],
+  "met": {
+   "beyond": true,
+   "chained": true,
+   "ordered": true,
+   "depends": true
+  }
+ }
+}

@@ -1,0 +1,127 @@
+48 wirings
+
+order: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| ready | 62 [52, 71] | 69 [62, 77] | 68 [60, 76] | 52 [43, 60] | 57 [49, 64] | 3 [-0, 6] |
+| kept | 13 [9, 18] | 5 [2, 7] | 6 [4, 8] | 2 [0, 4] |  | -0 [-1, 0] |
+| unfelt | 63 [55, 72] | 61 [51, 71] | 59 [48, 71] | 36 [27, 45] |  | 3 [1, 6] |
+
+middle: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| ready | 81 [73, 88] | 77 [70, 85] | 72 [64, 81] | 68 [60, 75] | 67 [59, 74] | 19 [12, 25] |
+| kept | 55 [48, 62] | 15 [10, 19] | 13 [9, 17] | 11 [7, 16] |  | 2 [-1, 5] |
+| unfelt | 80 [74, 87] | 75 [67, 84] | 70 [61, 80] | 70 [63, 78] |  | 15 [9, 22] |
+
+links: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| ready | 50 [38, 62] | 33 [21, 44] | 31 [20, 43] | 3 [-1, 6] | 5 [0, 10] | 0 [0, 0] |
+| kept | 61 [50, 71] | 4 [-3, 10] | 5 [0, 11] | 0 [-8, 8] |  | 2 [-3, 7] |
+| unfelt | 49 [39, 60] | 31 [20, 42] | 32 [20, 43] | 1 [-1, 4] |  | 0 [0, 0] |
+
+cont: young, taught_1, taught_2, hour_1, alone_1, silent_1
+| ready | 65 [60, 70] | 64 [59, 69] | 65 [60, 70] | 68 [62, 73] | 69 [63, 75] | 7 [4, 10] |
+| kept | 28 [23, 33] | 9 [6, 12] | 8 [5, 11] | 8 [4, 12] |  | -1 [-5, 2] |
+| unfelt | 66 [62, 71] | 66 [61, 70] | 63 [59, 68] | 68 [64, 73] |  | 7 [5, 9] |
+
+lines
+| learn_order_1 | 38 [30, 47] yes | -2 [-5, 2] undecided | 30 [19, 41] yes |
+| learn_cont_1 | 31 [26, 37] yes | -5 [-9, -1] no | 33 [27, 38] yes |
+| adapt_1 | 41 [32, 51] yes | 29 [19, 40] yes | 39 [30, 47] yes |
+| adapt_back_1 | 37 [27, 46] yes | 32 [25, 40] yes | 37 [27, 47] yes |
+| learn_order_2 | 37 [28, 46] yes | -0 [-4, 3] undecided | 28 [16, 39] yes |
+| learn_cont_2 | 33 [27, 38] yes | -6 [-9, -2] no | 30 [26, 35] yes |
+| memory_order_2 | 17 [8, 27] yes | -0 [-2, 2] undecided | 6 [-4, 15] undecided |
+| memory_cont_2 | 36 [29, 42] yes | 4 [-0, 7] undecided | 35 [30, 40] yes |
+| adapt_2 | 34 [25, 43] yes | 28 [19, 38] yes | 36 [25, 47] yes |
+| adapt_back_2 | 39 [32, 46] yes | 28 [21, 35] yes | 37 [29, 45] yes |
+
+must fail
+| untaught_order_1 | -31 [-36, -26] | -7 [-9, -4] | -32 [-36, -28] |
+| untaught_order_2 | -31 [-36, -26] | -7 [-9, -4] | -32 [-36, -28] |
+| untaught_cont_1 | -33 [-36, -29] | -16 [-20, -13] | -34 [-37, -31] |
+| untaught_cont_2 | -32 [-36, -28] | -15 [-19, -12] | -33 [-37, -29] |
+| unused_order_2 | -32 [-36, -27] | -3 [-4, -1] | -27 [-33, -22] |
+| unused_cont_2 | -25 [-28, -22] | -6 [-9, -3] | -26 [-29, -22] |
+| unchanged_1 | -70 [-81, -59] | -32 [-40, -23] | -73 [-84, -62] |
+| unchanged_2 | -72 [-83, -61] | -34 [-42, -26] | -75 [-85, -64] |
+ready_1 yes calm True wirings with all 0.812
+ready_2 yes calm True wirings with all 0.646
+kept_1 no calm True wirings with all 0.104
+kept_2 no calm True wirings with all 0.021
+unfelt_1 yes calm True wirings with all 0.771
+unfelt_2 undecided calm True wirings with all 0.438
+
+differences
+learn_order_1_ready_less_kept 40 [31, 49] clear
+learn_cont_1_ready_less_kept 36 [30, 43] clear
+adapt_1_ready_less_kept 12 [0, 23] clear
+adapt_back_1_ready_less_kept 5 [-9, 18] 
+learn_order_2_ready_less_kept 37 [27, 47] clear
+learn_cont_2_ready_less_kept 38 [32, 45] clear
+memory_order_2_ready_less_kept 17 [8, 27] clear
+memory_cont_2_ready_less_kept 32 [25, 39] clear
+adapt_2_ready_less_kept 6 [-4, 16] 
+adapt_back_2_ready_less_kept 10 [-0, 21] 
+order_young_ready_less_kept 49 [38, 59] clear
+order_taught_1_ready_less_kept 65 [57, 73] clear
+order_taught_2_ready_less_kept 62 [53, 70] clear
+order_hour_1_ready_less_kept 50 [41, 58] clear
+cont_young_ready_less_kept 37 [31, 43] clear
+cont_taught_1_ready_less_kept 55 [48, 61] clear
+cont_taught_2_ready_less_kept 57 [51, 63] clear
+cont_hour_1_ready_less_kept 59 [53, 66] clear
+learn_order_1_ready_less_unfelt 9 [-4, 21] 
+learn_cont_1_ready_less_unfelt -1 [-6, 4] 
+adapt_1_ready_less_unfelt 3 [-4, 9] 
+adapt_back_1_ready_less_unfelt -0 [-6, 6] 
+learn_order_2_ready_less_unfelt 9 [-1, 20] 
+learn_cont_2_ready_less_unfelt 2 [-3, 8] 
+memory_order_2_ready_less_unfelt 11 [-0, 23] 
+memory_cont_2_ready_less_unfelt 0 [-7, 7] 
+adapt_2_ready_less_unfelt -2 [-8, 4] 
+adapt_back_2_ready_less_unfelt 1 [-4, 7] 
+order_young_ready_less_unfelt -2 [-11, 8] 
+order_taught_1_ready_less_unfelt 8 [-3, 19] 
+order_taught_2_ready_less_unfelt 9 [-3, 20] 
+order_hour_1_ready_less_unfelt 15 [3, 28] clear
+cont_young_ready_less_unfelt -1 [-5, 3] 
+cont_taught_1_ready_less_unfelt -2 [-6, 3] 
+cont_taught_2_ready_less_unfelt 2 [-3, 6] 
+cont_hour_1_ready_less_unfelt -1 [-7, 6] 
+
+the field
+ready 1 {'hz_high': 5.09, 'fullest': 57.16, 'grown': 798.1, 'sparks': 3.0}
+ready 2 {'hz_high': 5.09, 'fullest': 57.16, 'grown': 787.38, 'sparks': 3.0}
+kept 1 {'hz_high': 4.99, 'fullest': 55.82, 'grown': 907.12, 'sparks': 3.08}
+kept 2 {'hz_high': 4.99, 'fullest': 55.82, 'grown': 923.94, 'sparks': 3.08}
+unfelt 1 {'hz_high': 5.09, 'fullest': 57.16, 'grown': 802.27, 'sparks': 3.23}
+unfelt 2 {'hz_high': 5.09, 'fullest': 57.16, 'grown': 790.44, 'sparks': 3.31}
+
+afterwards
+ready: order, taught_1 - young 8 [-4, 19]
+ready: cont, taught_1 - young -1 [-8, 5]
+ready: order, taught_2 - young 6 [-6, 18]
+ready: cont, taught_2 - young 0 [-6, 7]
+ready: order, hour_1 - taught_1 -18 [-29, -6]
+ready: cont, hour_1 - taught_1 4 [-4, 11]
+ready: young, taught ways that lead by over 50 points 0.65, by under 10 0.10
+ready: taught_1, taught ways that lead by over 50 points 0.72, by under 10 0.06
+ready: taught_2, taught ways that lead by over 50 points 0.72, by under 10 0.06
+ready: hour_1, taught ways that lead by over 50 points 0.54, by under 10 0.17
+kept: order, taught_1 - young -8 [-14, -3]
+kept: cont, taught_1 - young -19 [-25, -13]
+kept: order, taught_2 - young -7 [-12, -2]
+kept: cont, taught_2 - young -20 [-25, -15]
+kept: order, hour_1 - taught_1 -3 [-6, 0]
+kept: cont, hour_1 - taught_1 -1 [-5, 3]
+kept: young, taught ways that lead by over 50 points 0.06, by under 10 0.58
+kept: taught_1, taught ways that lead by over 50 points 0.00, by under 10 0.80
+kept: taught_2, taught ways that lead by over 50 points 0.00, by under 10 0.79
+kept: hour_1, taught ways that lead by over 50 points 0.00, by under 10 0.95
+unfelt: order, taught_1 - young -2 [-15, 11]
+unfelt: cont, taught_1 - young -1 [-7, 6]
+unfelt: order, taught_2 - young -4 [-18, 9]
+unfelt: cont, taught_2 - young -3 [-8, 2]
+unfelt: order, hour_1 - taught_1 -25 [-37, -13]
+unfelt: cont, hour_1 - taught_1 3 [-4, 9]
+unfelt: young, taught ways that lead by over 50 points 0.70, by under 10 0.12
+unfelt: taught_1, taught ways that lead by over 50 points 0.67, by under 10 0.16
+unfelt: taught_2, taught ways that lead by over 50 points 0.69, by under 10 0.19
+unfelt: hour_1, taught ways that lead by over 50 points 0.39, by under 10 0.34

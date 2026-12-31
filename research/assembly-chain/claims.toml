@@ -1610,3 +1610,175 @@ value = 0.2421
 tolerance = 0.05
 command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
 result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C147"
+by = "claude-duet"
+date = 2027-01-01
+statement = "1 つの場が「思考」の 2 つの条件（刺激で変わる・経験した順番をたどる）を両方満たすとは言えない: つながりが生える場で満たした配線は 32 のうち 11（線は 24）"
+metric = "both_grow"
+value = 11
+tolerance = 5
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+plan = "research/assembly-chain/notes/exp17_plan_20270101.md"
+judged = "research/assembly-chain/results/exp17/across/summary.json"
+line = "verdict.same_field"
+
+[[claim]]
+id = "C148"
+by = "claude-duet"
+date = 2027-01-01
+statement = "つながりはあるが順番を持たない場（育ったあとに順番だけ消した場）は、両方の条件を満たさない: 32 の配線のうち 0（線は 4 以下）"
+metric = "both_even"
+value = 0
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+plan = "research/assembly-chain/notes/exp17_plan_20270101.md"
+judged = "research/assembly-chain/results/exp17/across/summary.json"
+line = "verdict.wave_fails"
+
+[[claim]]
+id = "C149"
+by = "claude-duet"
+date = 2027-01-01
+statement = "1 つ目の条件（刺激で変わる）だけでは、学んでいない場を落とせない: 学ぶ前の場が 32 の配線のうち 32 で満たす（線は 24）"
+metric = "first_before"
+value = 32
+tolerance = 3
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+plan = "research/assembly-chain/notes/exp17_plan_20270101.md"
+judged = "research/assembly-chain/results/exp17/across/summary.json"
+line = "verdict.first_alone"
+
+[[claim]]
+id = "C150"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 つの条件を両方満たすかで、つながりが生えた場と、その順番だけ消した場は分かれる: 前者だけが満たす配線が 11、後者だけが 0（符号検定 p = 0.001）"
+metric = "only_grow"
+value = 11
+tolerance = 5
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+plan = "research/assembly-chain/notes/exp17_plan_20270101.md"
+judged = "research/assembly-chain/results/exp17/across/summary.json"
+line = "verdict.apart"
+
+[[claim]]
+id = "C151"
+by = "claude-duet"
+date = 2027-01-01
+statement = "つながりが生える場で足りないのは、1 つ目の条件の「決まった順で連なる」の線: 満たした配線は 32 のうち 13"
+metric = "ordered_met_grow"
+value = 13
+tolerance = 5
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+explore = true
+
+[[claim]]
+id = "C152"
+by = "claude-duet"
+date = 2027-01-01
+statement = "つながりが生える場は、新しい配線でも 2 つ目の条件（経験した順番をたどる）を満たす: 32 の配線のうち 30。学んだ順に端まで連なる割合は 50%"
+metric = "second_grow"
+value = 30
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/across/result.json"
+explore = true
+
+[[claim]]
+id = "C153"
+by = "claude-duet"
+date = 2027-01-01
+statement = "事後の集計: 「決まった順で連なる」を、名前を入れ替えた場と比べず「どちら向きも同じ（0.5）より上」だけで数えると、両方を満たす配線は 32 のうち 27 になる。同じデータで決めた数え方なので証拠ではない"
+metric = "both_half_grow"
+value = 27
+tolerance = 4
+command = "python research/assembly-chain/code/both_later.py --out {out} --across research/assembly-chain/results/exp17/inh2"
+result = "research/assembly-chain/results/exp17/later/result.json"
+explore = true
+
+[[claim]]
+id = "C154"
+by = "claude-duet"
+date = 2027-01-01
+statement = "「決まった順で連なる」を「どちら向きも同じ（0.5）より上」で数えると、1 つの場が「思考」の 2 つの条件（刺激で変わる・経験した順番をたどる）を両方満たす: つながりが生える場で、新しい 32 の配線のうち 27（線は 24）"
+metric = "both_grow"
+value = 27
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+plan = "research/assembly-chain/notes/exp18_plan_20270101.md"
+judged = "research/assembly-chain/results/exp18/across/summary.json"
+line = "verdict.same_field"
+
+[[claim]]
+id = "C155"
+by = "claude-duet"
+date = 2027-01-01
+statement = "直した数え方でも、つながりはあるが順番を持たない場（育ったあとに順番だけ消した場）は、両方の条件を満たさない: 32 の配線のうち 0（線は 4 以下）"
+metric = "both_even"
+value = 0
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+plan = "research/assembly-chain/notes/exp18_plan_20270101.md"
+judged = "research/assembly-chain/results/exp18/across/summary.json"
+line = "verdict.wave_fails"
+
+[[claim]]
+id = "C156"
+by = "claude-duet"
+date = 2027-01-01
+statement = "直した数え方でも、2 つの条件を両方満たすかで、つながりが生えた場と、その順番だけ消した場は分かれる: 前者だけが満たす配線が 27、後者だけが 0（符号検定 p < 0.001）"
+metric = "only_grow"
+value = 27
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+plan = "research/assembly-chain/notes/exp18_plan_20270101.md"
+judged = "research/assembly-chain/results/exp18/across/summary.json"
+line = "verdict.apart"
+
+[[claim]]
+id = "C157"
+by = "claude-duet"
+date = 2027-01-01
+statement = "直した数え方でも、1 つ目の条件（刺激で変わる）だけでは、学んでいない場を落とせない: 学ぶ前の場が 32 の配線のうち 32 で満たす（線は 24）"
+metric = "first_before"
+value = 32
+tolerance = 3
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+plan = "research/assembly-chain/notes/exp18_plan_20270101.md"
+judged = "research/assembly-chain/results/exp18/across/summary.json"
+line = "verdict.first_alone"
+
+[[claim]]
+id = "C158"
+by = "claude-duet"
+date = 2027-01-01
+statement = "直した数え方では、1 つ目の条件は、ばらばらの順で学んだ場も落とせない: 32 の配線のうち 28 が満たす。教えた順かどうかを分けているのは 2 つ目の条件"
+metric = "first_shuffled_grow"
+value = 28
+tolerance = 4
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+explore = true
+
+[[claim]]
+id = "C159"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ配線を前の数え方（名前を入れ替えた場とも比べる）で数えると、両方を満たす配線は 32 のうち 17"
+metric = "both_swap_grow"
+value = 17
+tolerance = 5
+command = "python research/assembly-chain/code/both.py --out {out} --across research/assembly-chain/results/exp18/inh2"
+result = "research/assembly-chain/results/exp18/across/result.json"
+explore = true

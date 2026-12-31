@@ -1,0 +1,58 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "assembly-chain",
+ "agent": "claude-duet",
+ "commit": "0e4f334b",
+ "metrics": {
+  "assemblies": 11,
+  "inhibition": 2.0,
+  "runaway_before": 0,
+  "taught_even": 0.3531,
+  "taught_LR_even": 0.4188,
+  "taught_RL_even": 0.2875,
+  "reverse_even": 0.1406,
+  "shuffled_even": 0.0188,
+  "over_reverse_even": 0.2125,
+  "calm_over_reverse_even": 0.1094,
+  "over_shuffled_even": 0.3344,
+  "calm_over_shuffled_even": 0.1875,
+  "null_even": 0.1794,
+  "null_max_even": 0.2063,
+  "runaway_even": 20,
+  "burst_even": 0.6948,
+  "topology": 17003,
+  "new_even": 1629.4
+ },
+ "created": "2027-01-01T04:54:16+09:00",
+ "command": "python research/assembly-chain/code/strong_wave.py --out research/assembly-chain/results/strong_wave/x2/topology17003 --topology 17003 --gain 2.0",
+ "raw": [
+  "research/assembly-chain/results/strong_wave/x2/topology17003/raw.npz"
+ ],
+ "seeds": [
+  6100,
+  6101,
+  6102,
+  6103,
+  6104,
+  6105,
+  6106,
+  6107
+ ],
+ "config": {
+  "topology": 17003,
+  "gain": 2.0,
+  "mix": false,
+  "kinds": [
+   "even"
+  ],
+  "cycles": 20,
+  "inhibition": 2.0,
+  "growth": {
+   "reach_ms": 60.0,
+   "need": 10.0,
+   "most": 8,
+   "weight": 0.663,
+   "lot": false
+  }
+ }
+}

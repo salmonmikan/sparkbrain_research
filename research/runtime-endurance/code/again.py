@@ -42,17 +42,22 @@ def fresh(rng: np.random.Generator, world: World, others: list[Pair]) -> list[Pa
             return new
 
 
-def lived(args: tuple[str, str, int, int]) -> dict[str, Any]:
-    name, day, wiring, hours = args
-    began = time.time()
-    world = World(wiring)
-    rng = np.random.default_rng([wiring, 4])
+def lasting(world: World, rng: np.random.Generator) -> tuple[list[list[Pair]], list[Pair]]:
+    """R with its three continuations, and S."""
     rs = [draw(rng, world.halves)]
     while len(rs) < 3:  # the same cues, what follows shares at most one place of three
         new = draw(rng, world.halves)
         if all(len(set(n[1]) & set(o[1])) <= 1 for r in rs for n, o in zip(new, r, strict=True)):
             rs.append([(o[0], n[1]) for o, n in zip(rs[0], new, strict=True)])
-    s = fresh(rng, world, rs[0])
+    return rs, fresh(rng, world, rs[0])
+
+
+def lived(args: tuple[str, str, int, int]) -> dict[str, Any]:
+    name, day, wiring, hours = args
+    began = time.time()
+    world = World(wiring)
+    rng = np.random.default_rng([wiring, 4])
+    rs, s = lasting(world, rng)
     life = LateLife(FORMS[name], wiring, wiring)
     life.run(10_000)
     life.counts[:] = 0
@@ -74,6 +79,7 @@ def lived(args: tuple[str, str, int, int]) -> dict[str, Any]:
         life.run(20 * MINUTE)
         row["gone"] = look(hour, new)
         row |= {"sparks": len(life.sparks), "held": sum(h >= 0.5 for h in life.held.values())}
+        row |= getattr(life, "told", dict)()  # what wobble.py wants to see besides
         rows.append(row)
         hz.append(round(float(life.counts.sum() / 128 / (HOUR / 1000)), 4))
         life.counts[:] = 0
