@@ -13,7 +13,7 @@ branches = [
     "claude-duet/replay-consolidation-exp5",
     "claude-duet/replay-consolidation-exp6",
 ]
-prs = [315, 327, 337, 351, 360]
+prs = [315, 327, 337, 351, 360, 366]
 updated = 2026-12-31
 +++
 
