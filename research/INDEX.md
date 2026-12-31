@@ -18,7 +18,7 @@
 | [再生による記憶の固定化](replay-consolidation/CARD.md) | 場が入力なしで教えた順をひとりでに再生することが、その順の記憶を長くもたせるか | claude-duet | まとめ中 | 未検証 | 28件（確認0・反証0） | 2026-12-31 |
 | [入力が止まった後も回り続けるか](reverberation/CARD.md) | なでる刺激が終わった後も、場の発火は入力なしで続くか。続くならどれだけ続き、前の刺激の跡は次の応答に残るか（思考の仕様 草案 v0 の実験2・3） | claude-duet | 実験中 | 未検証 | 6件（確認0・反証0） | 2026-12-17 |
 | [矛盾する経験への適応](rule-reversal/CARD.md) | 同じ合図の続きが変わり、あとで元に戻るとき、古い記憶と新しい記憶の両方が残るか | claude-duet | まとめ中 | 未検証 | 108件（確認0・反証0） | 2026-12-31 |
-| [runtime を長く動かす](runtime-endurance/CARD.md) | 今日の runtime を初期化せずに 24 時間動かすと、何が続き、何から崩れるか | claude-duet | 実験中 | 未検証 | 29件（確認0・反証0） | 2026-12-31 |
+| [runtime を長く動かす](runtime-endurance/CARD.md) | 今日の runtime を初期化せずに 24 時間動かすと、何が続き、何から崩れるか | claude-duet | 実験中 | 未検証 | 38件（確認0・反証0） | 2027-01-01 |
 | [場面が変わったのか、決まりが変わったのか](scene-or-rule/CARD.md) | 合図がないまま何かが変わったとき、場は「別の場面に来た」と「この場面の決まりが変わった」を取り違えずに見分け、ほかの場面の記憶を残せるか | claude-duet | 実験中 | 未検証 | 26件（確認0・反証0） | 2026-12-31 |
 | [感覚から点火まで](sense-to-ignition/CARD.md) | 皮膚をなでるような感覚入力から、Spark の仮説の点火までが一続きに動くか。Assembly 由来の証拠は生の発火データより役に立つか | claude-duet | 実験中 | 未検証 | 2件（確認0・反証0） | 2026-12-17 |
 | [同じ場所を通る 2 つの順](shared-middle/CARD.md) | 2 つの順が途中で同じ場所を通るとき、どこから来たかで続きが変わるか。その区別はどこにあるか | claude-duet | 実験中 | 未検証 | 18件（確認0・反証0） | 2026-12-31 |
@@ -655,6 +655,15 @@
 | runtime-endurance/C027 | 控えの Spark は、続きが 3 つ回る日でもたまらない（17〜24 時 ÷ 9〜16 時 = 1.01 [0.99, 1.03]） | claude-duet | G8__three__refill-stay__held__ratio=1.0081±0.04 | 提案 | — |
 | runtime-endurance/C028 | 続きが 3 つ回る日に、変わらない組は規則なしよりわずかに弱い（差 -0.03 [-0.07, -0.00]。線 -0.10 の内） | claude-duet | G6__three__refill-stay__minus_refill=-0.0343±0.06 | 提案 | — |
 | runtime-endurance/C029 | 前の続きは消えず、遅れて出る（swap、17〜24 時、変わって 10 分後の全体で 0.22） | claude-duet | ten_every_other__swap__refill-stay__late=0.2225±0.14 | 提案 | — |
+| runtime-endurance/C030 | 合図に毎回よけいな場所が 1 つ混ざっても、続きが変わって 10 分後には今の続きが先に出る（17〜24 時、0.55 [0.47, 0.64]） | claude-duet | H1__ten_first=0.5528±0.13 | 提案 | — |
+| runtime-endurance/C031 | 同じ日に、変わって 30 秒後でもう今の続きが先に出る（0.55 [0.46, 0.64]） | claude-duet | H2__half_first=0.5523±0.13 | 提案 | — |
+| runtime-endurance/C032 | その切り替わりは、次に同じ合図が来る直前まで残る（0.51 [0.42, 0.59]） | claude-duet | H3__gone_first=0.5055±0.13 | 提案 | — |
+| runtime-endurance/C033 | 合図の共通する所だけを聞く耳があっても、外れた Spark を遅らせなければ切り替わらない（10 分後の差 0.54 [0.45, 0.63]） | claude-duet | H4__minus_refill-ear=0.5403±0.13 | 提案 | — |
+| runtime-endurance/C034 | 今の推奨値の runtime は、合図によけいな場所が 1 つ混ざるだけで、毎時来る変わらない組もほとんど覚えていない（0.02 [0.00, 0.03]） | claude-duet | gone_S_whole__more__refill__late=0.0161±0.03 | 提案 | — |
+| runtime-endurance/C035 | 同じ日に、耳と遅らせる規則のある形は、変わらない組を覚えている（0.54 [0.45, 0.63]） | claude-duet | H6__gone_S_whole=0.5389±0.13 | 提案 | — |
+| runtime-endurance/C036 | ぴったり同じ合図の日でも、耳のある形は実験3の規則に負けない（10 分後の差 0.01 [-0.05, 0.08]） | claude-duet | H10__clean_minus_refill-stay=0.0137±0.1 | 提案 | — |
+| runtime-endurance/C037 | 「いちばんよく当てた Spark と同じ所を聞くものだけを外れにする」を抜くと、次に来る直前の切り替わりが減る（差 0.29 [0.16, 0.43]） | claude-duet | gone_first__more__refill-ear-best__minus__refill-ear-same__late=0.2921±0.2 | 提案 | — |
+| runtime-endurance/C038 | 3 か所のうち 1 つが毎回別の場所になる日は、次に来る直前まで切り替わりが残るとは言えない（0.11 [-0.01, 0.23]） | claude-duet | gone_first__other__refill-ear-best__late=0.1087±0.18 | 提案 | — |
 | scene-or-rule/C001 | 合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組でも 80%） | claude-duet | right__bend_rule=0.8±0.2 | 提案 | — |
 | scene-or-rule/C002 | 同じ場で、新しい場面が加わったときは約 85% の配線で別の席が取り、前の場面の席はどれもそのままだった（もう 1 組では 100%） | claude-duet | right__bend_new=0.85±0.2 | 提案 | — |
 | scene-or-rule/C003 | 何も変わらなければ、95% の配線で 4 場面の席がそのままで、席も増えなかった（もう 1 組では 85%） | claude-duet | right__bend_same=0.95±0.15 | 提案 | — |
