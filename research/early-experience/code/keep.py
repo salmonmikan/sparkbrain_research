@@ -93,8 +93,10 @@ class Life:
     """A field that lives turn by turn. ``at``: the pokes before which a unit is born; ``rule``
     picks its seat."""
 
+    times, most = TIMES, MOST  # experiences; the length of the list of births
+
     def __init__(self, w: Net, noise: int, rule: str, topology: int, at: np.ndarray):
-        ms = SETTLE_MS + TIMES * TURN * EVERY_MS + LATER * MINUTE  # all lives draw one noise
+        ms = SETTLE_MS + self.times * TURN * EVERY_MS + LATER * MINUTE  # all lives draw one noise
         self.f, self.w, self.noise, self.at, self.rule = (
             Field(w, noise, ms, ARMS["both"]), w, noise, at, rule)  # fmt: skip
         s = self.f.state()
@@ -109,7 +111,7 @@ class Life:
         self.notice = Notice(w.n_grid)
         n = w.n - w.n_grid
         self.since, self.rate, self.tag = np.full(n, -1), np.zeros(n), np.zeros(n)
-        self.fired = np.zeros((TURN * TIMES, n), dtype=np.int16)
+        self.fired = np.zeros((TURN * self.times, n), dtype=np.int16)
         self.odd = np.zeros(n, dtype=bool)  # born for the side the life did not begin with
         self.first, self.right = -1, -1
 
@@ -179,9 +181,12 @@ class Life:
         self.tag[seat] = 0.0
         self.odd[seat] = self.right != self.first
 
+    def places(self, k: int, right: int) -> Any:
+        return pokes(self.noise, k, right)
+
     def turn(self, k: int, right: int) -> None:
         self.first = right if self.first < 0 else self.first
-        for i, place in enumerate(pokes(self.noise, k, right)):
+        for i, place in enumerate(self.places(k, right)):
             self.right = right if i < LONG else self.first
             for _ in range(int((self.at == self.now).sum())):
                 self.birth(self.seat())
@@ -203,7 +208,7 @@ class Life:
         even(self.f, self.noise, LATER)
         w, s = self.w, self.f.state()
         links = s.w[w.in_idx] / np.maximum(totals(w, s.w), 1e-9)[owner(w)]
-        out = np.full((MOST, 2), -1)
+        out = np.full((self.most, 2), -1)
         out[: len(self.births)] = np.array(self.births).reshape(-1, 2)
         return links[owner(w) >= w.n_grid].astype(np.float16), out, looks
 

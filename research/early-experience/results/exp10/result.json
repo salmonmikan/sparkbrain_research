@@ -1,0 +1,9804 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "early-experience",
+ "agent": "claude-duet",
+ "command": "python research/early-experience/code/many.py --out results/exp10",
+ "commit": "956eb297e9ed7a929a4a818cb44438d931c71c53",
+ "seeds": [
+  102001,
+  102002
+ ],
+ "wirings": [
+  12201,
+  12202,
+  12203,
+  12204,
+  12205,
+  12206,
+  12207,
+  12208,
+  12209,
+  12210,
+  12211,
+  12212,
+  12213,
+  12214,
+  12215,
+  12216,
+  12217,
+  12218,
+  12219,
+  12220,
+  12221,
+  12222,
+  12223,
+  12224,
+  12225,
+  12226,
+  12227,
+  12228,
+  12229,
+  12230,
+  12231,
+  12232,
+  12233,
+  12234,
+  12235,
+  12236
+ ],
+ "config": {
+  "lives": [
+   [
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    1,
+    -1,
+    -1
+   ],
+   [
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    0,
+    -1,
+    -1
+   ]
+  ],
+  "seats": 12,
+  "rules": [
+   "oldest",
+   "lot",
+   "tag",
+   "share",
+   "best"
+  ]
+ },
+ "date": "2026-12-31",
+ "seconds": 3187,
+ "metrics": {
+  "first_left_best": 2.9027777777777777,
+  "first_left_best_low": 2.7222222222222223,
+  "first_left_best_high": 3.0555555555555554,
+  "first_held_best": 3.7313978647402144,
+  "first_held_best_low": 2.915955712383555,
+  "first_held_best_high": 4.847139234739488,
+  "first_new_best": 6.516490508097258,
+  "first_new_best_low": 5.258414566946148,
+  "first_new_best_high": 8.388059656976731,
+  "first_kept_best": 0.47177579048088664,
+  "first_kept_best_low": 0.3878033198514632,
+  "first_kept_best_high": 0.5642542321983958,
+  "first_new_best_over_oldest": 0.8239063675491537,
+  "first_new_best_over_oldest_low": 0.7090433454717342,
+  "first_new_best_over_oldest_high": 0.9374944570420691,
+  "second_left_best": 2.5694444444444446,
+  "second_left_best_low": 2.4166666666666665,
+  "second_left_best_high": 2.7083333333333335,
+  "second_held_best": 2.831756894206583,
+  "second_held_best_low": 1.6999445846257601,
+  "second_held_best_high": 3.880036749096642,
+  "second_new_best": 5.68365969912425,
+  "second_new_best_low": 4.050060111382671,
+  "second_new_best_high": 7.2517508953736645,
+  "second_kept_best": 0.460036266048853,
+  "second_kept_best_low": 0.27804168281151537,
+  "second_kept_best_high": 0.6251866038283447,
+  "second_new_best_over_oldest": 0.9233453587865511,
+  "second_new_best_over_oldest_low": 0.6674935071054792,
+  "second_new_best_over_oldest_high": 1.1970959910627892,
+  "both_there_best": 0.7430555555555556,
+  "both_there_best_low": 0.6180555555555556,
+  "both_there_best_high": 0.8611111111111112,
+  "both_held_best": 6.563154758946798,
+  "both_held_best_low": 5.100458726543319,
+  "both_held_best_high": 8.220479432591393,
+  "first_left_lot": 0.3888888888888889,
+  "first_left_lot_low": 0.2916666666666667,
+  "first_left_lot_high": 0.4861111111111111,
+  "first_held_lot": 0.46194912912259184,
+  "first_held_lot_low": 0.19093971823766048,
+  "first_held_lot_high": 0.9002018910610601,
+  "first_new_lot": 7.902503270136115,
+  "first_new_lot_low": 6.470224334570629,
+  "first_new_lot_high": 10.23559884148712,
+  "first_kept_lot": 0.05840610501848508,
+  "first_kept_lot_low": 0.025775749016606456,
+  "first_kept_lot_high": 0.09842934283733698,
+  "first_new_lot_over_oldest": 0.9991455915960923,
+  "first_new_lot_over_oldest_low": 0.9087838717652024,
+  "first_new_lot_over_oldest_high": 1.1027071153483354,
+  "second_left_lot": 1.4305555555555556,
+  "second_left_lot_low": 1.2083333333333333,
+  "second_left_lot_high": 1.6527777777777777,
+  "second_held_lot": 1.3371561500613063,
+  "second_held_lot_low": 0.9156301361414513,
+  "second_held_lot_high": 1.9166786395846878,
+  "second_new_lot": 5.520064500999702,
+  "second_new_lot_low": 4.272431733624501,
+  "second_new_lot_high": 7.231565733264714,
+  "second_kept_lot": 0.21722921330463166,
+  "second_kept_lot_low": 0.14808550957000735,
+  "second_kept_lot_high": 0.3034639564753694,
+  "second_new_lot_over_oldest": 0.8967683160175509,
+  "second_new_lot_over_oldest_low": 0.71506735560358,
+  "second_new_lot_over_oldest_high": 1.0913227914783785,
+  "both_there_lot": 0.0,
+  "both_there_lot_low": 0.0,
+  "both_there_lot_high": 0.0,
+  "both_held_lot": 1.7991052791838982,
+  "both_held_lot_low": 1.2499892945508175,
+  "both_held_lot_high": 2.6267792972863457,
+  "first_left_oldest": 0.0,
+  "first_left_oldest_low": 0.0,
+  "first_left_oldest_high": 0.0,
+  "first_held_oldest": 0.0,
+  "first_held_oldest_low": 0.0,
+  "first_held_oldest_high": 0.0,
+  "first_new_oldest": 7.909261009211084,
+  "first_new_oldest_low": 6.533398366126512,
+  "first_new_oldest_high": 10.121372772437484,
+  "first_kept_oldest": 0.0,
+  "first_kept_oldest_low": 0.0,
+  "first_kept_oldest_high": 0.0,
+  "first_new_oldest_over_oldest": 1.0,
+  "first_new_oldest_over_oldest_low": 1.0,
+  "first_new_oldest_over_oldest_high": 1.0,
+  "second_left_oldest": 0.0,
+  "second_left_oldest_low": 0.0,
+  "second_left_oldest_high": 0.0,
+  "second_held_oldest": 0.0,
+  "second_held_oldest_low": 0.0,
+  "second_held_oldest_high": 0.0,
+  "second_new_oldest": 6.155507952727075,
+  "second_new_oldest_low": 4.827194576584933,
+  "second_new_oldest_high": 8.11053428835132,
+  "second_kept_oldest": 0.0,
+  "second_kept_oldest_low": 0.0,
+  "second_kept_oldest_high": 0.0,
+  "second_new_oldest_over_oldest": 1.0,
+  "second_new_oldest_over_oldest_low": 1.0,
+  "second_new_oldest_over_oldest_high": 1.0,
+  "both_there_oldest": 0.0,
+  "both_there_oldest_low": 0.0,
+  "both_there_oldest_high": 0.0,
+  "both_held_oldest": 0.0,
+  "both_held_oldest_low": 0.0,
+  "both_held_oldest_high": 0.0,
+  "first_left_share": 2.8680555555555554,
+  "first_left_share_low": 2.7083333333333335,
+  "first_left_share_high": 3.0208333333333335,
+  "first_held_share": 3.5487498437268186,
+  "first_held_share_low": 2.8033989620261326,
+  "first_held_share_high": 4.608043318212545,
+  "first_new_share": 7.320672269252681,
+  "first_new_share_low": 5.954557911655706,
+  "first_new_share_high": 9.442789859232501,
+  "first_kept_share": 0.44868285919429934,
+  "first_kept_share_low": 0.37089404822851285,
+  "first_kept_share_high": 0.5298841925911516,
+  "first_new_share_over_oldest": 0.9255823345224117,
+  "first_new_share_over_oldest_low": 0.8187931306719177,
+  "first_new_share_over_oldest_high": 1.0489995713743971,
+  "second_left_share": 2.611111111111111,
+  "second_left_share_low": 2.5,
+  "second_left_share_high": 2.7152777777777777,
+  "second_held_share": 2.6174242698861865,
+  "second_held_share_low": 1.7081104722354372,
+  "second_held_share_high": 3.5988534820952665,
+  "second_new_share": 6.1555241018046765,
+  "second_new_share_low": 4.847750081248506,
+  "second_new_share_high": 7.749706861951073,
+  "second_kept_share": 0.4252166173754335,
+  "second_kept_share_low": 0.3143213578629869,
+  "second_kept_share_high": 0.5100924545061502,
+  "second_new_share_over_oldest": 1.0000026235166497,
+  "second_new_share_over_oldest_low": 0.8090117570410919,
+  "second_new_share_over_oldest_high": 1.183646756514562,
+  "both_there_share": 0.7708333333333334,
+  "both_there_share_low": 0.6597222222222222,
+  "both_there_share_high": 0.875,
+  "both_held_share": 6.166174113613005,
+  "both_held_share_low": 4.871344745568466,
+  "both_held_share_high": 7.848670204401289,
+  "first_left_tag": 3.0416666666666665,
+  "first_left_tag_low": 2.6666666666666665,
+  "first_left_tag_high": 3.4166666666666665,
+  "first_held_tag": 3.8907527244153273,
+  "first_held_tag_low": 3.029618905105508,
+  "first_held_tag_high": 5.099742616652382,
+  "first_new_tag": 7.535357448857886,
+  "first_new_tag_low": 6.280590559702981,
+  "first_new_tag_high": 9.634335190102757,
+  "first_kept_tag": 0.4919236727532669,
+  "first_kept_tag_low": 0.40259371675027467,
+  "first_kept_tag_high": 0.5798558028721754,
+  "first_new_tag_over_oldest": 0.9527258539176098,
+  "first_new_tag_over_oldest_low": 0.8790237191017877,
+  "first_new_tag_over_oldest_high": 1.031998834869165,
+  "second_left_tag": 2.6666666666666665,
+  "second_left_tag_low": 2.375,
+  "second_left_tag_high": 2.9583333333333335,
+  "second_held_tag": 2.455514548367227,
+  "second_held_tag_low": 1.5048306644622382,
+  "second_held_tag_high": 3.551309108840136,
+  "second_new_tag": 5.826283844049691,
+  "second_new_tag_low": 4.416262844373453,
+  "second_new_tag_high": 7.454649680347153,
+  "second_kept_tag": 0.3989133906129323,
+  "second_kept_tag_low": 0.26563665299385836,
+  "second_kept_tag_high": 0.532936979832827,
+  "second_new_tag_over_oldest": 0.946515525411428,
+  "second_new_tag_over_oldest_low": 0.7395904213787202,
+  "second_new_tag_over_oldest_high": 1.1630638140489875,
+  "both_there_tag": 0.0,
+  "both_there_tag_low": 0.0,
+  "both_there_tag_high": 0.0,
+  "both_held_tag": 6.346267272782555,
+  "both_held_tag_low": 4.901311447842184,
+  "both_held_tag_high": 8.286566615765071,
+  "first_held_best_minus_lot": 3.2694487356176225,
+  "first_held_best_minus_lot_low": 2.479896641431917,
+  "first_held_best_minus_lot_high": 4.250249288199574,
+  "second_held_best_minus_lot": 1.4946007441452767,
+  "second_held_best_minus_lot_low": 0.3483855303147821,
+  "second_held_best_minus_lot_high": 2.4586991952267665,
+  "both_held_best_minus_lot": 4.7640494797629,
+  "both_held_best_minus_lot_low": 3.2696908978053174,
+  "both_held_best_minus_lot_high": 6.1660475201205776,
+  "both_there_best_minus_lot": 0.7430555555555556,
+  "both_there_best_minus_lot_low": 0.6180555555555556,
+  "both_there_best_minus_lot_high": 0.8611111111111112,
+  "first_held_best_minus_oldest": 3.7313978647402144,
+  "first_held_best_minus_oldest_low": 2.915955712383555,
+  "first_held_best_minus_oldest_high": 4.847139234739488,
+  "second_held_best_minus_oldest": 2.831756894206583,
+  "second_held_best_minus_oldest_low": 1.6999445846257601,
+  "second_held_best_minus_oldest_high": 3.880036749096642,
+  "both_held_best_minus_oldest": 6.563154758946798,
+  "both_held_best_minus_oldest_low": 5.100458726543319,
+  "both_held_best_minus_oldest_high": 8.220479432591393,
+  "both_there_best_minus_oldest": 0.7430555555555556,
+  "both_there_best_minus_oldest_low": 0.6180555555555556,
+  "both_there_best_minus_oldest_high": 0.8611111111111112,
+  "first_held_best_minus_share": 0.18264802101339583,
+  "first_held_best_minus_share_low": -0.514178323178858,
+  "first_held_best_minus_share_high": 0.9135241917701682,
+  "second_held_best_minus_share": 0.21433262432039646,
+  "second_held_best_minus_share_low": -0.726765029362828,
+  "second_held_best_minus_share_high": 1.132496460759842,
+  "both_held_best_minus_share": 0.39698064533379274,
+  "both_held_best_minus_share_low": -0.49214722152875834,
+  "both_held_best_minus_share_high": 1.2476951405366379,
+  "both_there_best_minus_share": -0.02777777777777779,
+  "both_there_best_minus_share_low": -0.07638888888888884,
+  "both_there_best_minus_share_high": 0.01388888888888895,
+  "first_held_best_minus_tag": -0.15935485967511287,
+  "first_held_best_minus_tag_low": -0.730234135473173,
+  "first_held_best_minus_tag_high": 0.4391644885782679,
+  "second_held_best_minus_tag": 0.3762423458393558,
+  "second_held_best_minus_tag_low": -0.9868010485576103,
+  "second_held_best_minus_tag_high": 1.4544677693889758,
+  "both_held_best_minus_tag": 0.21688748616424292,
+  "both_held_best_minus_tag_low": -1.02527426992356,
+  "both_held_best_minus_tag_high": 1.266986998998497,
+  "both_there_best_minus_tag": 0.7430555555555556,
+  "both_there_best_minus_tag_low": 0.6180555555555556,
+  "both_there_best_minus_tag_high": 0.8611111111111112,
+  "first_held_lot_minus_best": -3.2694487356176225,
+  "first_held_lot_minus_best_low": -4.250249288199574,
+  "first_held_lot_minus_best_high": -2.479896641431917,
+  "second_held_lot_minus_best": -1.4946007441452767,
+  "second_held_lot_minus_best_low": -2.4586991952267665,
+  "second_held_lot_minus_best_high": -0.3483855303147818,
+  "both_held_lot_minus_best": -4.7640494797629,
+  "both_held_lot_minus_best_low": -6.1660475201205776,
+  "both_held_lot_minus_best_high": -3.2696908978053165,
+  "both_there_lot_minus_best": -0.7430555555555556,
+  "both_there_lot_minus_best_low": -0.8611111111111112,
+  "both_there_lot_minus_best_high": -0.6180555555555556,
+  "first_held_lot_minus_oldest": 0.46194912912259184,
+  "first_held_lot_minus_oldest_low": 0.19093971823766048,
+  "first_held_lot_minus_oldest_high": 0.9002018910610601,
+  "second_held_lot_minus_oldest": 1.3371561500613063,
+  "second_held_lot_minus_oldest_low": 0.9156301361414513,
+  "second_held_lot_minus_oldest_high": 1.9166786395846878,
+  "both_held_lot_minus_oldest": 1.7991052791838982,
+  "both_held_lot_minus_oldest_low": 1.2499892945508175,
+  "both_held_lot_minus_oldest_high": 2.6267792972863457,
+  "both_there_lot_minus_oldest": 0.0,
+  "both_there_lot_minus_oldest_low": 0.0,
+  "both_there_lot_minus_oldest_high": 0.0,
+  "first_held_lot_minus_share": -3.0868007146042267,
+  "first_held_lot_minus_share_low": -3.9645127691918858,
+  "first_held_lot_minus_share_high": -2.3380185049061994,
+  "second_held_lot_minus_share": -1.2802681198248802,
+  "second_held_lot_minus_share_low": -2.2069695298830205,
+  "second_held_lot_minus_share_high": -0.3330029254155968,
+  "both_held_lot_minus_share": -4.367068834429107,
+  "both_held_lot_minus_share_low": -5.695706531423192,
+  "both_held_lot_minus_share_high": -3.098390097386093,
+  "both_there_lot_minus_share": -0.7708333333333334,
+  "both_there_lot_minus_share_low": -0.875,
+  "both_there_lot_minus_share_high": -0.6597222222222222,
+  "first_held_lot_minus_tag": -3.4288035952927354,
+  "first_held_lot_minus_tag_low": -4.445111387968072,
+  "first_held_lot_minus_tag_high": -2.5845212459817954,
+  "second_held_lot_minus_tag": -1.1183583983059209,
+  "second_held_lot_minus_tag_low": -2.14669172700595,
+  "second_held_lot_minus_tag_high": -0.12265832983750727,
+  "both_held_lot_minus_tag": -4.547161993598657,
+  "both_held_lot_minus_tag_low": -6.116955479692903,
+  "both_held_lot_minus_tag_high": -3.1344333913855773,
+  "both_there_lot_minus_tag": 0.0,
+  "both_there_lot_minus_tag_low": 0.0,
+  "both_there_lot_minus_tag_high": 0.0,
+  "first_held_oldest_minus_best": -3.7313978647402144,
+  "first_held_oldest_minus_best_low": -4.847139234739487,
+  "first_held_oldest_minus_best_high": -2.915955712383555,
+  "second_held_oldest_minus_best": -2.831756894206583,
+  "second_held_oldest_minus_best_low": -3.880036749096642,
+  "second_held_oldest_minus_best_high": -1.69994458462576,
+  "both_held_oldest_minus_best": -6.563154758946798,
+  "both_held_oldest_minus_best_low": -8.220479432591393,
+  "both_held_oldest_minus_best_high": -5.100458726543319,
+  "both_there_oldest_minus_best": -0.7430555555555556,
+  "both_there_oldest_minus_best_low": -0.8611111111111112,
+  "both_there_oldest_minus_best_high": -0.6180555555555556,
+  "first_held_oldest_minus_lot": -0.46194912912259184,
+  "first_held_oldest_minus_lot_low": -0.90020189106106,
+  "first_held_oldest_minus_lot_high": -0.1909397182376604,
+  "second_held_oldest_minus_lot": -1.3371561500613063,
+  "second_held_oldest_minus_lot_low": -1.9166786395846875,
+  "second_held_oldest_minus_lot_high": -0.9156301361414512,
+  "both_held_oldest_minus_lot": -1.7991052791838982,
+  "both_held_oldest_minus_lot_low": -2.6267792972863453,
+  "both_held_oldest_minus_lot_high": -1.2499892945508175,
+  "both_there_oldest_minus_lot": 0.0,
+  "both_there_oldest_minus_lot_low": 0.0,
+  "both_there_oldest_minus_lot_high": 0.0,
+  "first_held_oldest_minus_share": -3.5487498437268186,
+  "first_held_oldest_minus_share_low": -4.608043318212544,
+  "first_held_oldest_minus_share_high": -2.8033989620261326,
+  "second_held_oldest_minus_share": -2.6174242698861865,
+  "second_held_oldest_minus_share_low": -3.5988534820952665,
+  "second_held_oldest_minus_share_high": -1.7081104722354372,
+  "both_held_oldest_minus_share": -6.166174113613005,
+  "both_held_oldest_minus_share_low": -7.848670204401288,
+  "both_held_oldest_minus_share_high": -4.871344745568465,
+  "both_there_oldest_minus_share": -0.7708333333333334,
+  "both_there_oldest_minus_share_low": -0.875,
+  "both_there_oldest_minus_share_high": -0.6597222222222222,
+  "first_held_oldest_minus_tag": -3.8907527244153273,
+  "first_held_oldest_minus_tag_low": -5.099742616652381,
+  "first_held_oldest_minus_tag_high": -3.029618905105508,
+  "second_held_oldest_minus_tag": -2.455514548367227,
+  "second_held_oldest_minus_tag_low": -3.551309108840136,
+  "second_held_oldest_minus_tag_high": -1.5048306644622382,
+  "both_held_oldest_minus_tag": -6.346267272782555,
+  "both_held_oldest_minus_tag_low": -8.28656661576507,
+  "both_held_oldest_minus_tag_high": -4.9013114478421835,
+  "both_there_oldest_minus_tag": 0.0,
+  "both_there_oldest_minus_tag_low": 0.0,
+  "both_there_oldest_minus_tag_high": 0.0,
+  "first_held_share_minus_best": -0.18264802101339583,
+  "first_held_share_minus_best_low": -0.9135241917701677,
+  "first_held_share_minus_best_high": 0.5141783231788581,
+  "second_held_share_minus_best": -0.21433262432039646,
+  "second_held_share_minus_best_low": -1.1324964607598416,
+  "second_held_share_minus_best_high": 0.726765029362828,
+  "both_held_share_minus_best": -0.39698064533379274,
+  "both_held_share_minus_best_low": -1.2476951405366379,
+  "both_held_share_minus_best_high": 0.4921472215287585,
+  "both_there_share_minus_best": 0.02777777777777779,
+  "both_there_share_minus_best_low": -0.01388888888888895,
+  "both_there_share_minus_best_high": 0.07638888888888884,
+  "first_held_share_minus_lot": 3.0868007146042267,
+  "first_held_share_minus_lot_low": 2.3380185049061994,
+  "first_held_share_minus_lot_high": 3.964512769191886,
+  "second_held_share_minus_lot": 1.2802681198248802,
+  "second_held_share_minus_lot_low": 0.3330029254155968,
+  "second_held_share_minus_lot_high": 2.2069695298830205,
+  "both_held_share_minus_lot": 4.367068834429107,
+  "both_held_share_minus_lot_low": 3.098390097386093,
+  "both_held_share_minus_lot_high": 5.695706531423192,
+  "both_there_share_minus_lot": 0.7708333333333334,
+  "both_there_share_minus_lot_low": 0.6597222222222222,
+  "both_there_share_minus_lot_high": 0.875,
+  "first_held_share_minus_oldest": 3.5487498437268186,
+  "first_held_share_minus_oldest_low": 2.8033989620261326,
+  "first_held_share_minus_oldest_high": 4.608043318212545,
+  "second_held_share_minus_oldest": 2.6174242698861865,
+  "second_held_share_minus_oldest_low": 1.7081104722354372,
+  "second_held_share_minus_oldest_high": 3.5988534820952665,
+  "both_held_share_minus_oldest": 6.166174113613005,
+  "both_held_share_minus_oldest_low": 4.871344745568466,
+  "both_held_share_minus_oldest_high": 7.848670204401289,
+  "both_there_share_minus_oldest": 0.7708333333333334,
+  "both_there_share_minus_oldest_low": 0.6597222222222222,
+  "both_there_share_minus_oldest_high": 0.875,
+  "first_held_share_minus_tag": -0.3420028806885087,
+  "first_held_share_minus_tag_low": -0.9277783675549373,
+  "first_held_share_minus_tag_high": 0.23296619894517262,
+  "second_held_share_minus_tag": 0.16190972151895933,
+  "second_held_share_minus_tag_low": -0.735843385932949,
+  "second_held_share_minus_tag_high": 0.8717919435097842,
+  "both_held_share_minus_tag": -0.18009315916954982,
+  "both_held_share_minus_tag_low": -1.1323864070183618,
+  "both_held_share_minus_tag_high": 0.6096339697229107,
+  "both_there_share_minus_tag": 0.7708333333333334,
+  "both_there_share_minus_tag_low": 0.6597222222222222,
+  "both_there_share_minus_tag_high": 0.875,
+  "first_held_tag_minus_best": 0.15935485967511287,
+  "first_held_tag_minus_best_low": -0.43916448857826784,
+  "first_held_tag_minus_best_high": 0.730234135473173,
+  "second_held_tag_minus_best": -0.3762423458393558,
+  "second_held_tag_minus_best_low": -1.4544677693889754,
+  "second_held_tag_minus_best_high": 0.9868010485576103,
+  "both_held_tag_minus_best": -0.21688748616424292,
+  "both_held_tag_minus_best_low": -1.2669869989984965,
+  "both_held_tag_minus_best_high": 1.0252742699235604,
+  "both_there_tag_minus_best": -0.7430555555555556,
+  "both_there_tag_minus_best_low": -0.8611111111111112,
+  "both_there_tag_minus_best_high": -0.6180555555555556,
+  "first_held_tag_minus_lot": 3.4288035952927354,
+  "first_held_tag_minus_lot_low": 2.5845212459817954,
+  "first_held_tag_minus_lot_high": 4.445111387968072,
+  "second_held_tag_minus_lot": 1.1183583983059209,
+  "second_held_tag_minus_lot_low": 0.12265832983750762,
+  "second_held_tag_minus_lot_high": 2.1466917270059502,
+  "both_held_tag_minus_lot": 4.547161993598657,
+  "both_held_tag_minus_lot_low": 3.1344333913855773,
+  "both_held_tag_minus_lot_high": 6.116955479692904,
+  "both_there_tag_minus_lot": 0.0,
+  "both_there_tag_minus_lot_low": 0.0,
+  "both_there_tag_minus_lot_high": 0.0,
+  "first_held_tag_minus_oldest": 3.8907527244153273,
+  "first_held_tag_minus_oldest_low": 3.029618905105508,
+  "first_held_tag_minus_oldest_high": 5.099742616652382,
+  "second_held_tag_minus_oldest": 2.455514548367227,
+  "second_held_tag_minus_oldest_low": 1.5048306644622382,
+  "second_held_tag_minus_oldest_high": 3.551309108840136,
+  "both_held_tag_minus_oldest": 6.346267272782555,
+  "both_held_tag_minus_oldest_low": 4.901311447842184,
+  "both_held_tag_minus_oldest_high": 8.286566615765071,
+  "both_there_tag_minus_oldest": 0.0,
+  "both_there_tag_minus_oldest_low": 0.0,
+  "both_there_tag_minus_oldest_high": 0.0,
+  "first_held_tag_minus_share": 0.3420028806885087,
+  "first_held_tag_minus_share_low": -0.23296619894517234,
+  "first_held_tag_minus_share_high": 0.9277783675549374,
+  "second_held_tag_minus_share": -0.16190972151895933,
+  "second_held_tag_minus_share_low": -0.8717919435097838,
+  "second_held_tag_minus_share_high": 0.7358433859329495,
+  "both_held_tag_minus_share": 0.18009315916954982,
+  "both_held_tag_minus_share_low": -0.6096339697229106,
+  "both_held_tag_minus_share_high": 1.1323864070183622,
+  "both_there_tag_minus_share": -0.7708333333333334,
+  "both_there_tag_minus_share_low": -0.875,
+  "both_there_tag_minus_share_high": -0.6597222222222222,
+  "line_1_both_kept": 1.0,
+  "line_1b_better_than_by_lot": 1.0,
+  "line_2_more_often_both_than_by_surprise_alone": 1.0,
+  "line_3_second_still_taken_in": 0.0,
+  "line_3b_first_still_taken_in": 1.0,
+  "line_4_the_better_learned_hold_more": 0.0
+ },
+ "per_wiring": {
+  "12201": {
+   "best_0": [
+    [
+     6.0,
+     1.4211744781907782,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.1902199171625778,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     6.0,
+     1.3724616531854963,
+     1.0
+    ],
+    [
+     6.0,
+     2.273845269366575,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.6768145178055427,
+     1.0
+    ],
+    [
+     2.75,
+     1.1834783903659627,
+     1.0
+    ],
+    [
+     6.0,
+     1.1932964062613216,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.8311147512831667,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.13438351814716754,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.3862783670629142,
+     0.5
+    ],
+    [
+     6.0,
+     2.029080138813626,
+     0.5
+    ],
+    [
+     4.5,
+     -0.20485525516395597,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.6341222436913085,
+     0.0
+    ],
+    [
+     10.5,
+     -0.6549460000574658,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.6619573534395116,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.02177251788605794,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.037075130341691,
+     0.0
+    ],
+    [
+     6.0,
+     -0.4487370300186715,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.4686541018624357,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.2883996897901682,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3975187487762568,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     6.0,
+     1.2546255519579148,
+     1.0
+    ],
+    [
+     6.0,
+     1.366512632262129,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     1.047164730039242,
+     1.0
+    ],
+    [
+     3.0,
+     0.5720628249237052,
+     1.0
+    ],
+    [
+     6.0,
+     -0.2267753197519724,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.6535165083732863,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8724756657732868,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.65898315150298,
+     1.0
+    ],
+    [
+     6.0,
+     0.9969911701391965,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.7948790024187486,
+     0.0
+    ],
+    [
+     3.0,
+     0.20953333140967345,
+     0.0
+    ],
+    [
+     6.0,
+     0.6070526713628892,
+     0.0
+    ]
+   ],
+   "one": 0.27814293730595335
+  },
+  "12202": {
+   "best_0": [
+    [
+     6.0,
+     -0.034921073273835646,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7929561404222536,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     -0.0162138723802423,
+     1.0
+    ],
+    [
+     6.0,
+     0.1956520815935141,
+     1.0
+    ],
+    [
+     0.75,
+     0.11455648876449231,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     -0.007607381449227013,
+     1.0
+    ],
+    [
+     2.75,
+     0.3075622415677275,
+     1.0
+    ],
+    [
+     6.25,
+     0.30149828889539343,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     -0.08273885584458185,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.14689993228655673,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     -0.009702476487291278,
+     1.0
+    ],
+    [
+     6.0,
+     -0.10483312501492037,
+     1.0
+    ],
+    [
+     4.0,
+     0.26278071654475,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.0011073620444221888,
+     0.0
+    ],
+    [
+     1.0,
+     0.012225351762026548,
+     0.0
+    ],
+    [
+     10.5,
+     0.5785508209625423,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.05736325922599761,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3467265987803998,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0232595235769395,
+     0.0
+    ],
+    [
+     6.0,
+     0.4200009824278581,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.5240082561040609,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     -0.010676399143449089,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.06714471009060752,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.5,
+     0.009277618431042356,
+     1.0
+    ],
+    [
+     6.0,
+     -0.12083912260550811,
+     1.0
+    ],
+    [
+     0.5,
+     -0.00705051246822741,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.0070995494304986195,
+     1.0
+    ],
+    [
+     3.0,
+     -0.04855345868111094,
+     1.0
+    ],
+    [
+     6.25,
+     0.31550667966821155,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     -0.031070551843185967,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.43490749082754654,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     -0.061025714851837165,
+     1.0
+    ],
+    [
+     6.0,
+     -0.01563973748989156,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     1.5,
+     -0.20264034290537492,
+     0.0
+    ],
+    [
+     4.5,
+     0.010272525586952241,
+     0.0
+    ],
+    [
+     6.0,
+     0.24243286658908847,
+     0.0
+    ]
+   ],
+   "one": -0.0008432375833346365
+  },
+  "12203": {
+   "best_0": [
+    [
+     6.0,
+     -0.2643150935691594,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.276694875614929,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     -0.2565684393475749,
+     1.0
+    ],
+    [
+     6.0,
+     0.3254804807502829,
+     1.0
+    ],
+    [
+     0.5,
+     0.14465194916004265,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.5,
+     -0.30813211067233226,
+     0.0
+    ],
+    [
+     1.25,
+     -0.002807603078566423,
+     0.0
+    ],
+    [
+     7.25,
+     0.8966018368479842,
+     0.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.16684147714673614,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6814793895017406,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.09818510573180816,
+     0.5
+    ],
+    [
+     6.0,
+     0.21286268542924347,
+     0.5
+    ],
+    [
+     4.5,
+     -0.0256217566326864,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     3.0296938348328695e-05,
+     0.0
+    ],
+    [
+     2.0,
+     0.209150621996109,
+     0.0
+    ],
+    [
+     9.5,
+     0.8468000617893168,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     -0.049628273520546884,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.26746928555140137,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.015953170774253067,
+     0.0
+    ],
+    [
+     6.0,
+     1.1485686425775814,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.8158957865027112,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.18423467284692663,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.49877114764484,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     3.75,
+     0.22554178559872895,
+     0.75
+    ],
+    [
+     6.0,
+     -0.008137543393245572,
+     0.75
+    ],
+    [
+     2.25,
+     0.042406505297805985,
+     0.75
+    ]
+   ],
+   "share": [
+    [
+     2.5,
+     0.17120921487098428,
+     0.0
+    ],
+    [
+     1.5,
+     0.0718128945767944,
+     0.0
+    ],
+    [
+     8.0,
+     0.9149562615781921,
+     0.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     -0.12460804584202023,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6656491295719569,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     4.5,
+     -0.14668897161428163,
+     0.75
+    ],
+    [
+     6.0,
+     -0.5784081668911156,
+     0.75
+    ],
+    [
+     1.5,
+     0.040793505796102636,
+     0.75
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     -0.12464762358974468,
+     0.0
+    ],
+    [
+     1.5,
+     -0.15827258157176605,
+     0.0
+    ],
+    [
+     7.5,
+     1.0583039520632331,
+     0.0
+    ]
+   ],
+   "one": -0.048000506319607915
+  },
+  "12204": {
+   "best_0": [
+    [
+     6.0,
+     0.11986141705369846,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.3619739472548833,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.5,
+     0.11020858609297246,
+     1.0
+    ],
+    [
+     6.0,
+     0.34748438953848915,
+     1.0
+    ],
+    [
+     1.5,
+     -0.13253029043701403,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.10684862423809971,
+     1.0
+    ],
+    [
+     2.75,
+     0.14861336001186043,
+     1.0
+    ],
+    [
+     6.5,
+     -0.00831908164638584,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.48159391883018543,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.14926314589806644,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.22244934998581556,
+     1.0
+    ],
+    [
+     6.0,
+     0.0015215614283476953,
+     1.0
+    ],
+    [
+     4.0,
+     -0.0831523173190476,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.11637714152247014,
+     0.0
+    ],
+    [
+     2.0,
+     -0.000979379161435645,
+     0.0
+    ],
+    [
+     9.5,
+     -0.14957458380695954,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.30694479718340517,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.233829401519559,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.23158709913195707,
+     0.0
+    ],
+    [
+     6.0,
+     -0.251991052831686,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.06035579572058225,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.9761452096417997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.01695713254303932,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.5,
+     0.38742086935030784,
+     1.0
+    ],
+    [
+     6.0,
+     0.3634661127007348,
+     1.0
+    ],
+    [
+     1.5,
+     -0.0069891213751986925,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.0777062544451006,
+     1.0
+    ],
+    [
+     2.25,
+     0.0004510293793451581,
+     1.0
+    ],
+    [
+     6.75,
+     -0.02227676942718837,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.30694479718340517,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.233829401519559,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.21692620171234012,
+     1.0
+    ],
+    [
+     6.0,
+     0.22808343782980955,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.10250422307217377,
+     0.0
+    ],
+    [
+     3.0,
+     0.1252390133740846,
+     0.0
+    ],
+    [
+     6.0,
+     0.16815104620171972,
+     0.0
+    ]
+   ],
+   "one": 0.038196547317890385
+  },
+  "12205": {
+   "best_0": [
+    [
+     6.0,
+     0.7910522398269677,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6314281811241056,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     6.0,
+     0.7900321380147943,
+     1.0
+    ],
+    [
+     6.0,
+     0.7937428422737867,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.5,
+     0.6813971141980923,
+     1.0
+    ],
+    [
+     2.5,
+     0.34854127682375946,
+     1.0
+    ],
+    [
+     6.0,
+     0.7070911393722854,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.7092151155302417,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.09239070763426405,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     -0.002386911306530237,
+     0.5
+    ],
+    [
+     6.0,
+     0.8840858831081277,
+     0.5
+    ],
+    [
+     5.0,
+     0.8852374692772678,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     11.0,
+     1.4618266138968892,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.6062199213010899,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.0990215274921233,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8248975537509402,
+     0.0
+    ],
+    [
+     6.0,
+     0.7618735176458991,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.6929709934757255,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.4080432107075467,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.45773558371233136,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     6.0,
+     0.3846808935122681,
+     1.0
+    ],
+    [
+     6.0,
+     0.9606312497744511,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.5,
+     0.1163780076540446,
+     1.0
+    ],
+    [
+     2.5,
+     0.4637705338776259,
+     1.0
+    ],
+    [
+     6.0,
+     1.1626275027659467,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.9689860375438002,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.024437657455362,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.9636679673822073,
+     1.0
+    ],
+    [
+     6.0,
+     0.968465443696914,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.4286834381865763,
+     0.0
+    ],
+    [
+     3.0,
+     0.3124258926832848,
+     0.0
+    ],
+    [
+     6.0,
+     0.5698025793745032,
+     0.0
+    ]
+   ],
+   "one": 0.11371245989597749
+  },
+  "12206": {
+   "best_0": [
+    [
+     6.0,
+     0.7590071595441259,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0024110517979352153,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.5,
+     0.4701605800546531,
+     1.0
+    ],
+    [
+     6.0,
+     0.28250074574498285,
+     1.0
+    ],
+    [
+     1.5,
+     0.011509670177474618,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.1951187020558791,
+     0.25
+    ],
+    [
+     2.5,
+     -0.012148451137363736,
+     0.25
+    ],
+    [
+     6.5,
+     -0.1757901242672233,
+     0.25
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.1273718173006273,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.009648648212532862,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.18939224909991026,
+     0.0
+    ],
+    [
+     6.0,
+     0.7541108978330158,
+     0.0
+    ],
+    [
+     5.0,
+     0.5545588865861646,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.18990467488765717,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     11.5,
+     0.5446902342710018,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.921959342143964,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.1154107181810105,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9371568000060506,
+     0.0
+    ],
+    [
+     6.0,
+     0.008029850969251129,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.18015184806245088,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.7461465459109604,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.17629770912753884,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.5,
+     0.27377350074311835,
+     1.0
+    ],
+    [
+     6.0,
+     0.9272356716310242,
+     1.0
+    ],
+    [
+     1.5,
+     0.09331457363441586,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.17968882455079438,
+     0.25
+    ],
+    [
+     2.5,
+     0.1838338925572316,
+     0.25
+    ],
+    [
+     6.5,
+     0.9259439732604733,
+     0.25
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.7195441140174808,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5710669985983259,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.7395024151282996,
+     1.0
+    ],
+    [
+     6.0,
+     0.5697013099561445,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.3506699534254949,
+     0.0
+    ],
+    [
+     3.0,
+     0.28741710782105656,
+     0.0
+    ],
+    [
+     6.0,
+     0.6500897220230399,
+     0.0
+    ]
+   ],
+   "one": 0.026769182819407433
+  },
+  "12207": {
+   "best_0": [
+    [
+     6.0,
+     1.7488770949199157,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5454658292992249,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     1.4628809270955632,
+     1.0
+    ],
+    [
+     6.0,
+     1.6801464647976747,
+     1.0
+    ],
+    [
+     0.75,
+     -0.2637433549389243,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.9109861762606872,
+     0.25
+    ],
+    [
+     2.5,
+     0.6621425393454619,
+     0.25
+    ],
+    [
+     6.5,
+     0.9142999987969134,
+     0.25
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.7373043274465942,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.1699124844438309,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     0.5,
+     0.20766944330534898,
+     0.0
+    ],
+    [
+     6.0,
+     1.7670393445311703,
+     0.0
+    ],
+    [
+     5.5,
+     0.74179836716851,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.4109397523150591,
+     0.0
+    ],
+    [
+     10.0,
+     1.9081926164320784,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.9570561166539129,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7557124897402687,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.9749972222639656,
+     0.0
+    ],
+    [
+     6.0,
+     -0.07677663169395288,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.1574432768953962,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.7816567210857066,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5912258512371196,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.25,
+     1.4841715823220767,
+     1.0
+    ],
+    [
+     6.0,
+     0.7043589013010205,
+     1.0
+    ],
+    [
+     0.75,
+     -0.2635739604011178,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.765832575698842,
+     0.5
+    ],
+    [
+     2.75,
+     0.7531655480270274,
+     0.5
+    ],
+    [
+     6.5,
+     0.6014879425667283,
+     0.5
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.9570561166539129,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7557124897402687,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.9682857652195054,
+     1.0
+    ],
+    [
+     6.0,
+     0.7016679360349372,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.992581908953186,
+     0.0
+    ],
+    [
+     3.0,
+     0.7456833212768181,
+     0.0
+    ],
+    [
+     6.0,
+     1.7234876058151247,
+     0.0
+    ]
+   ],
+   "one": 0.18853728643594536
+  },
+  "12208": {
+   "best_0": [
+    [
+     6.0,
+     0.33655682011522003,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8122423169009831,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.0,
+     0.3744167625800596,
+     1.0
+    ],
+    [
+     6.0,
+     -0.23103773915124037,
+     1.0
+    ],
+    [
+     1.0,
+     0.07965186580228156,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     -0.10505717952309901,
+     0.75
+    ],
+    [
+     2.25,
+     -0.113487769177266,
+     0.75
+    ],
+    [
+     6.5,
+     0.24065442539452864,
+     0.75
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.40124162475149205,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.0240315301191885,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.18781015970307635,
+     0.0
+    ],
+    [
+     6.0,
+     0.05471145168849034,
+     0.0
+    ],
+    [
+     5.0,
+     0.4758839786540534,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     -0.032384490816856015,
+     0.0
+    ],
+    [
+     1.5,
+     0.0003405949173611589,
+     0.0
+    ],
+    [
+     10.0,
+     0.9786362383861373,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.3501569298168761,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7518918991001673,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.19734686851734295,
+     0.0
+    ],
+    [
+     6.0,
+     0.35395003454069673,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.3504282573809707,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.2288840269731054,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6673846265977854,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.0,
+     0.28107361702495837,
+     1.0
+    ],
+    [
+     6.0,
+     -0.1755577607154919,
+     1.0
+    ],
+    [
+     1.0,
+     0.053250357924866876,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.06858761616763331,
+     1.0
+    ],
+    [
+     2.5,
+     0.08028576895594597,
+     1.0
+    ],
+    [
+     6.5,
+     0.21316528767950338,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.3271124157890881,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8210848278693224,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.23368310544297444,
+     1.0
+    ],
+    [
+     6.0,
+     -0.06344360340881394,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     -0.15797252453079302,
+     0.0
+    ],
+    [
+     3.0,
+     0.07834510048234034,
+     0.0
+    ],
+    [
+     6.0,
+     0.45294608735377917,
+     0.0
+    ]
+   ],
+   "one": 0.008414190897989707
+  },
+  "12209": {
+   "best_0": [
+    [
+     6.0,
+     0.9662383088493698,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.2259202759305481,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     3.0,
+     0.8375972437443568,
+     0.75
+    ],
+    [
+     6.0,
+     0.3685912970577414,
+     0.75
+    ],
+    [
+     3.0,
+     0.29371567479754557,
+     0.75
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.7309090850213114,
+     0.0
+    ],
+    [
+     1.75,
+     -0.12072874417933743,
+     0.0
+    ],
+    [
+     7.5,
+     1.1162073322120483,
+     0.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.2317659181826457,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.01341965515166521,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     0.5,
+     0.0011976957321166992,
+     0.0
+    ],
+    [
+     6.0,
+     -0.006371913419570774,
+     0.0
+    ],
+    [
+     5.5,
+     0.5997766122163739,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.001016411930322647,
+     0.0
+    ],
+    [
+     0.5,
+     0.0009919994408846833,
+     0.0
+    ],
+    [
+     11.0,
+     1.4442766732026495,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.9856188790618035,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5114594277657467,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.987339622573927,
+     0.0
+    ],
+    [
+     6.0,
+     0.27393906440547866,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     2.3582596772183955,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.9856188790618035,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5114594277657467,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.5,
+     0.7933183775749058,
+     1.0
+    ],
+    [
+     6.0,
+     0.7436516585985373,
+     1.0
+    ],
+    [
+     1.5,
+     0.19908278388902545,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.6001805950072594,
+     0.25
+    ],
+    [
+     2.25,
+     0.3428560230495794,
+     0.25
+    ],
+    [
+     7.0,
+     0.8197746385448692,
+     0.25
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.9856188790618035,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5114594277657467,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.9773121338803321,
+     1.0
+    ],
+    [
+     6.0,
+     1.1535480403799738,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.49469174403930083,
+     0.0
+    ],
+    [
+     3.0,
+     0.444584048349542,
+     0.0
+    ],
+    [
+     6.0,
+     0.824768630061909,
+     0.0
+    ]
+   ],
+   "one": 0.13844720530930013
+  },
+  "12210": {
+   "best_0": [
+    [
+     6.0,
+     1.0465294383848391,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4585393853598507,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.0,
+     1.121077711951087,
+     1.0
+    ],
+    [
+     6.0,
+     0.5873910140282108,
+     1.0
+    ],
+    [
+     1.0,
+     0.01755036904101459,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.5,
+     0.8880424427528366,
+     1.0
+    ],
+    [
+     2.0,
+     0.2972326852026512,
+     1.0
+    ],
+    [
+     6.5,
+     -0.45698326570150005,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.7956379179806845,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.10203781032905113,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.28567047622163955,
+     0.5
+    ],
+    [
+     6.0,
+     0.5225080724275486,
+     0.5
+    ],
+    [
+     4.0,
+     0.3669908103890851,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.22780801243762383,
+     0.0
+    ],
+    [
+     11.0,
+     1.09367153029525,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.0465294383848391,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4585393853598507,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7458115038249495,
+     0.0
+    ],
+    [
+     6.0,
+     0.4834051945400919,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.1772949723601709,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.0465294383848391,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4585393853598507,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.0,
+     1.0082703868461014,
+     1.0
+    ],
+    [
+     6.0,
+     0.6430016415331856,
+     1.0
+    ],
+    [
+     1.0,
+     0.09245228094457225,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.6451808726335724,
+     1.0
+    ],
+    [
+     2.25,
+     0.30897132938825855,
+     1.0
+    ],
+    [
+     6.5,
+     -0.3590001960520226,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.0465294383848391,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4585393853598507,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.0906754449830167,
+     1.0
+    ],
+    [
+     6.0,
+     0.4619878927660217,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     6.0,
+     1.0537983368785913,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9184856641831747,
+     0.0
+    ]
+   ],
+   "one": 0.16052151646346147
+  },
+  "12211": {
+   "best_0": [
+    [
+     6.0,
+     0.7597241933322039,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5014611384263254,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     6.0,
+     0.7147875505615957,
+     1.0
+    ],
+    [
+     6.0,
+     2.4240010858370624,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.3651283448016329,
+     1.0
+    ],
+    [
+     3.0,
+     1.1986323165857709,
+     1.0
+    ],
+    [
+     6.0,
+     1.5312330902618054,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.654729904744272,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.43396652628486443,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.8377194390482146,
+     1.0
+    ],
+    [
+     6.0,
+     1.0038234663252297,
+     1.0
+    ],
+    [
+     4.0,
+     0.1817862470412983,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.4086333074956201,
+     0.0
+    ],
+    [
+     10.5,
+     0.9631073253785551,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.5989409512770862,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8492840879216761,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5891002276694053,
+     0.0
+    ],
+    [
+     6.0,
+     1.1577192558640785,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.8951824042607903,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     2.0505189335478917,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8083988556038548,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     6.0,
+     2.0534156545959377,
+     1.0
+    ],
+    [
+     6.0,
+     1.181755674939268,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.9040938483786007,
+     1.0
+    ],
+    [
+     2.75,
+     0.19093256665291847,
+     1.0
+    ],
+    [
+     6.0,
+     2.095276440061884,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.6030846927515086,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.2751797620072853,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.5994582448297479,
+     1.0
+    ],
+    [
+     6.0,
+     1.6134778268303762,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.7707552755137987,
+     0.0
+    ],
+    [
+     3.0,
+     0.7722996468927397,
+     0.0
+    ],
+    [
+     6.0,
+     1.5528784282653145,
+     0.0
+    ]
+   ],
+   "one": 0.2690352613608411
+  },
+  "12212": {
+   "best_0": [
+    [
+     6.0,
+     0.13214625863474794,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6910029436276091,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     3.5,
+     0.07105461640458088,
+     0.75
+    ],
+    [
+     6.0,
+     -0.42079393054928005,
+     0.75
+    ],
+    [
+     2.5,
+     -0.1772318905273096,
+     0.75
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.15721243802181561,
+     0.0
+    ],
+    [
+     2.5,
+     -0.15148054233577568,
+     0.0
+    ],
+    [
+     6.75,
+     0.7911300203741121,
+     0.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.6468379796970112,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6747350057266885,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     0.5,
+     0.19043542072176933,
+     0.0
+    ],
+    [
+     6.0,
+     0.6326832934573758,
+     0.0
+    ],
+    [
+     5.5,
+     -0.7952699230336293,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.19041457027196884,
+     0.0
+    ],
+    [
+     1.5,
+     0.003515355914714746,
+     0.0
+    ],
+    [
+     10.0,
+     0.4746331330488829,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.7389192367099895,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.575112588164302,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.21371063229889842,
+     0.0
+    ],
+    [
+     6.0,
+     -0.49723699986043357,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.2603586687846473,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.13214625863474794,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6910029436276091,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     3.25,
+     0.150538684494677,
+     0.75
+    ],
+    [
+     6.0,
+     -0.47592703667805836,
+     0.75
+    ],
+    [
+     2.75,
+     -0.254301772047711,
+     0.75
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.14700561559948255,
+     0.0
+    ],
+    [
+     2.5,
+     -0.21125715603557182,
+     0.0
+    ],
+    [
+     6.75,
+     -0.6613616249405823,
+     0.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.722007710399339,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7145401071265951,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     3.0,
+     0.5123577699378075,
+     0.5
+    ],
+    [
+     6.0,
+     0.33334193005111956,
+     0.5
+    ],
+    [
+     3.0,
+     -0.3711755419385554,
+     0.5
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.5134581127749698,
+     0.0
+    ],
+    [
+     3.0,
+     -0.024541225418943213,
+     0.0
+    ],
+    [
+     6.0,
+     0.14574939352587535,
+     0.0
+    ]
+   ],
+   "one": -0.010236302327636318
+  },
+  "12213": {
+   "best_0": [
+    [
+     6.0,
+     0.37553814507555217,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5901330253329018,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.75,
+     0.005077155641629361,
+     1.0
+    ],
+    [
+     6.0,
+     0.12859078494400933,
+     1.0
+    ],
+    [
+     0.25,
+     -0.016398251281117382,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.10058020368370624,
+     0.25
+    ],
+    [
+     3.25,
+     0.2796694847840806,
+     0.25
+    ],
+    [
+     6.0,
+     1.122493025399299,
+     0.25
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.0872304706781506,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.5627075682431553,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.00039109960198402405,
+     0.5
+    ],
+    [
+     6.0,
+     -0.31926409728475846,
+     0.5
+    ],
+    [
+     5.0,
+     0.7781080794264845,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     -1.9354047253727913e-09,
+     0.0
+    ],
+    [
+     11.0,
+     1.255017438949773,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.4480862705513573,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.091221296802269,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.24872659778520756,
+     0.0
+    ],
+    [
+     6.0,
+     1.4999914060458313,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.3679796253447467,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.3794605805305764,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6262398366056647,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.75,
+     0.17800258366656863,
+     1.0
+    ],
+    [
+     6.0,
+     0.0971074059746968,
+     1.0
+    ],
+    [
+     0.25,
+     -0.016413978918336625,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     -0.17735760127786548,
+     0.75
+    ],
+    [
+     3.25,
+     0.28288097576705873,
+     0.75
+    ],
+    [
+     6.0,
+     1.221335833706041,
+     0.75
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.3779446072285282,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6176927268775501,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.2602240977935253,
+     1.0
+    ],
+    [
+     6.0,
+     -0.07938221896620234,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     -0.219780843300458,
+     0.0
+    ],
+    [
+     3.0,
+     0.2220054623660559,
+     0.0
+    ],
+    [
+     6.0,
+     1.0411605316488144,
+     0.0
+    ]
+   ],
+   "one": 0.009803445608364806
+  },
+  "12214": {
+   "best_0": [
+    [
+     6.0,
+     0.004082749524741303,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3400779598250683,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     0.09443560670577966,
+     1.0
+    ],
+    [
+     6.0,
+     0.011713203123122184,
+     1.0
+    ],
+    [
+     0.75,
+     0.2796685979119502,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.042437372907443205,
+     1.0
+    ],
+    [
+     2.75,
+     -0.15158298067862574,
+     1.0
+    ],
+    [
+     6.5,
+     0.42814985647491177,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.005932743404727603,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.12439458874386489,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.01694355744015752,
+     0.5
+    ],
+    [
+     6.0,
+     -0.01618309594690004,
+     0.5
+    ],
+    [
+     4.0,
+     -0.009778525694379425,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.0,
+     -0.00014240644117080592,
+     0.0
+    ],
+    [
+     10.0,
+     0.7044494918462014,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.023621927016158395,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.10157545467988172,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.03320415494289364,
+     0.0
+    ],
+    [
+     6.0,
+     -0.10421906685983018,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.623732346844756,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.0015953462837430266,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.2660001968310013,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.25,
+     0.006674093981505536,
+     1.0
+    ],
+    [
+     6.0,
+     -0.09994887659470386,
+     1.0
+    ],
+    [
+     0.75,
+     0.27247744891792536,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.001620763440854489,
+     1.0
+    ],
+    [
+     2.5,
+     -0.10002075131229216,
+     1.0
+    ],
+    [
+     6.5,
+     0.6116770218711087,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.11019031966531756,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6966625579517807,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.004433915559687307,
+     1.0
+    ],
+    [
+     6.0,
+     -0.013404417808480673,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     -0.0527460098229966,
+     0.0
+    ],
+    [
+     1.5,
+     -0.019226665327098935,
+     0.0
+    ],
+    [
+     6.0,
+     0.6263717552170016,
+     0.0
+    ]
+   ],
+   "one": -0.0020146080382043388
+  },
+  "12215": {
+   "best_0": [
+    [
+     6.0,
+     0.9594390885723953,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8970952000173789,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.0,
+     0.9548619740937738,
+     1.0
+    ],
+    [
+     6.0,
+     0.47446280937469965,
+     1.0
+    ],
+    [
+     1.0,
+     -0.2083094044152869,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.8620778478087452,
+     1.0
+    ],
+    [
+     2.5,
+     -0.04111263114851127,
+     1.0
+    ],
+    [
+     6.25,
+     -0.587346853083643,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.819445267749515,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9461253493548227,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.48830098046070347,
+     1.0
+    ],
+    [
+     6.0,
+     0.10613037176111995,
+     1.0
+    ],
+    [
+     4.0,
+     -0.7049395099985922,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.011580480819977979,
+     0.0
+    ],
+    [
+     2.0,
+     -0.0006052369717508554,
+     0.0
+    ],
+    [
+     9.5,
+     -0.6121543021610467,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.2348152289737726,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.584021643686663,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6472592486637865,
+     0.0
+    ],
+    [
+     6.0,
+     -1.4933019413178545,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -1.4474907844939455,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.1633719140483265,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.0909718137111124,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.75,
+     1.0588408086161962,
+     1.0
+    ],
+    [
+     6.0,
+     0.48001656347667687,
+     1.0
+    ],
+    [
+     1.25,
+     0.09697421419635877,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.6600811816008942,
+     1.0
+    ],
+    [
+     2.5,
+     0.00753068416864533,
+     1.0
+    ],
+    [
+     6.5,
+     -1.4277734508439606,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.0928129586092954,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6947616176095313,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.8444178042299519,
+     1.0
+    ],
+    [
+     6.0,
+     0.3715104541326042,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.757802760331785,
+     0.0
+    ],
+    [
+     3.0,
+     -0.11672718711009367,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8561444783586385,
+     0.0
+    ]
+   ],
+   "one": 0.1556374640970386
+  },
+  "12216": {
+   "best_0": [
+    [
+     6.0,
+     1.1626138894554288,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.1074866507465444,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     1.1622955111501403,
+     1.0
+    ],
+    [
+     6.0,
+     1.8871291002357742,
+     1.0
+    ],
+    [
+     0.5,
+     -0.0009389784898843345,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.691194568114069,
+     1.0
+    ],
+    [
+     2.75,
+     0.958603169806767,
+     1.0
+    ],
+    [
+     6.0,
+     1.2923406880414747,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.9227649020080335,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.005274468714004499,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.5,
+     0.5928977431883595,
+     1.0
+    ],
+    [
+     6.0,
+     1.8488007254736871,
+     1.0
+    ],
+    [
+     3.5,
+     0.24483523527057294,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.011268501349150029,
+     0.0
+    ],
+    [
+     1.5,
+     0.38327422232032404,
+     0.0
+    ],
+    [
+     10.0,
+     1.0723373187367873,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     2.115943831115146,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9988043946922041,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.887506002932625,
+     0.0
+    ],
+    [
+     6.0,
+     -0.42097998927770064,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.7231108316814705,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.1607774785517222,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.2704452552073704,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.5,
+     1.0569339669527835,
+     1.0
+    ],
+    [
+     6.0,
+     2.13338923248466,
+     1.0
+    ],
+    [
+     0.5,
+     0.1890177286695689,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.5260826290108866,
+     1.0
+    ],
+    [
+     2.75,
+     1.0617061235824643,
+     1.0
+    ],
+    [
+     6.0,
+     1.3502275280073412,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.3575199099641395,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9489795937484828,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.35391217833876,
+     1.0
+    ],
+    [
+     6.0,
+     2.0662251866721135,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.7230612480623808,
+     0.0
+    ],
+    [
+     3.0,
+     1.0597635577102658,
+     0.0
+    ],
+    [
+     6.0,
+     1.312565346952427,
+     0.0
+    ]
+   ],
+   "one": 0.2621179156047522
+  },
+  "12217": {
+   "best_0": [
+    [
+     6.0,
+     0.35451331547764653,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.0961466085610514,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.25,
+     0.17940473040242377,
+     1.0
+    ],
+    [
+     6.0,
+     -0.0203111169790402,
+     1.0
+    ],
+    [
+     1.75,
+     -0.08155097606730344,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.18489608115901035,
+     0.75
+    ],
+    [
+     2.25,
+     -0.0623378732125488,
+     0.75
+    ],
+    [
+     6.75,
+     -0.37501025190549697,
+     0.75
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.5663647613314424,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.2718484206349334,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.31205584591589286,
+     0.5
+    ],
+    [
+     6.0,
+     -0.0018612653051572892,
+     0.5
+    ],
+    [
+     4.5,
+     0.180652820212865,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     1.0,
+     0.15821382959620678,
+     0.0
+    ],
+    [
+     2.0,
+     -0.0020555777232367234,
+     0.0
+    ],
+    [
+     9.0,
+     -0.7268154318344102,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.17939333177600858,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5145943857435,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.01268984720638855,
+     0.0
+    ],
+    [
+     6.0,
+     -0.662809159094742,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.6002404539564932,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.187119033365434,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.06930342037266968,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     3.5,
+     0.3000546776636659,
+     1.0
+    ],
+    [
+     6.0,
+     -0.033179199443571505,
+     1.0
+    ],
+    [
+     2.5,
+     0.003604960586440775,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.0,
+     0.3242695571299121,
+     0.5
+    ],
+    [
+     3.0,
+     0.044047021254283614,
+     0.5
+    ],
+    [
+     7.0,
+     -0.349852311196976,
+     0.5
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.3402701933771368,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.0908578793859629,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.2776026906293545,
+     1.0
+    ],
+    [
+     6.0,
+     -0.0019596992712251904,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     0.2347656085557812,
+     0.0
+    ],
+    [
+     1.5,
+     0.19788581415372786,
+     0.0
+    ],
+    [
+     6.0,
+     -0.43813740479964647,
+     0.0
+    ]
+   ],
+   "one": -0.01520061559071125
+  },
+  "12218": {
+   "best_0": [
+    [
+     6.0,
+     0.8222195578596274,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.03420435462612659,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.25,
+     0.7323766633489868,
+     1.0
+    ],
+    [
+     6.0,
+     0.971426885935216,
+     1.0
+    ],
+    [
+     1.75,
+     0.7243012074613944,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.34427919255779127,
+     0.75
+    ],
+    [
+     2.0,
+     0.42373245768249035,
+     0.75
+    ],
+    [
+     7.25,
+     2.5479219677377314,
+     0.75
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.7696208716730553,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.6146295438031988,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.5,
+     0.1807443224824965,
+     1.0
+    ],
+    [
+     6.0,
+     1.0684106297358085,
+     1.0
+    ],
+    [
+     3.5,
+     1.3615526064215118,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     -0.0005342196673154831,
+     0.0
+    ],
+    [
+     1.0,
+     0.23401161777655943,
+     0.0
+    ],
+    [
+     10.5,
+     2.814316178351115,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.8222195578596274,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.03420435462612659,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8234316133803077,
+     0.0
+    ],
+    [
+     6.0,
+     1.8940147096291184,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.9974582225571922,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.8222195578596274,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.03420435462612659,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.25,
+     0.7362391988093595,
+     1.0
+    ],
+    [
+     6.0,
+     0.9707945418068693,
+     1.0
+    ],
+    [
+     1.75,
+     0.6359383793314919,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.5,
+     0.35726099244493525,
+     0.75
+    ],
+    [
+     2.25,
+     0.24814159469678998,
+     0.75
+    ],
+    [
+     7.25,
+     2.7775649889464162,
+     0.75
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.8222195578596274,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.03420435462612659,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     3.0,
+     0.8255822219070978,
+     0.5
+    ],
+    [
+     6.0,
+     0.34142650352805504,
+     0.5
+    ],
+    [
+     3.0,
+     1.179383437789511,
+     0.5
+    ]
+   ],
+   "tag": [
+    [
+     1.5,
+     0.4079627918715705,
+     0.0
+    ],
+    [
+     3.0,
+     -0.19495197482225102,
+     0.0
+    ],
+    [
+     7.5,
+     2.7686400558839885,
+     0.0
+    ]
+   ],
+   "one": 0.33564597341046465
+  },
+  "12219": {
+   "best_0": [
+    [
+     6.0,
+     0.13593487208675548,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7204967394531163,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     0.1317857231658106,
+     1.0
+    ],
+    [
+     6.0,
+     0.5289536231800467,
+     1.0
+    ],
+    [
+     0.5,
+     -0.07696972656132228,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.05163568807214425,
+     1.0
+    ],
+    [
+     2.75,
+     0.1958040652730464,
+     1.0
+    ],
+    [
+     6.0,
+     0.19394743088688315,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.22640177728976418,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0683838752442174,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     3.34095642742227e-05,
+     0.5
+    ],
+    [
+     6.0,
+     -0.19308881677332934,
+     0.5
+    ],
+    [
+     4.5,
+     0.27708422660124654,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     5.823159816387147e-05,
+     0.0
+    ],
+    [
+     1.5,
+     0.08888262650100387,
+     0.0
+    ],
+    [
+     10.0,
+     0.89041867610411,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.0652995669361669,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4868666903159671,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.20392683411116863,
+     0.0
+    ],
+    [
+     6.0,
+     0.18929928604858048,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.257057944851196,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.5008046987573334,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5115875661044846,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.5,
+     0.4755872061992026,
+     1.0
+    ],
+    [
+     6.0,
+     0.09280138702011165,
+     1.0
+    ],
+    [
+     0.5,
+     0.014373990405289305,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.22548489252716042,
+     1.0
+    ],
+    [
+     2.75,
+     -0.032724618564356156,
+     1.0
+    ],
+    [
+     6.0,
+     0.6320052418978364,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.06343210393339938,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.49492679550389873,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.07966356301235678,
+     1.0
+    ],
+    [
+     6.0,
+     0.11944434764588507,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     0.0356976362822099,
+     0.0
+    ],
+    [
+     1.5,
+     0.01813854193621456,
+     0.0
+    ],
+    [
+     6.0,
+     0.6773929375827992,
+     0.0
+    ]
+   ],
+   "one": 0.03981731893997539
+  },
+  "12220": {
+   "best_0": [
+    [
+     6.0,
+     1.8387247583609074,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.8873078249317459,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     6.0,
+     1.584687638730781,
+     1.0
+    ],
+    [
+     6.0,
+     1.9848939468373885,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.8934734477506057,
+     1.0
+    ],
+    [
+     3.0,
+     1.334150773782083,
+     1.0
+    ],
+    [
+     6.0,
+     0.9707072143852491,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     2.0596010358780106,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.1500982501871544,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.5191996028297581,
+     0.5
+    ],
+    [
+     6.0,
+     1.4286605478581826,
+     0.5
+    ],
+    [
+     4.5,
+     0.9701901970401785,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.00732075578707736,
+     0.0
+    ],
+    [
+     1.5,
+     0.1748179686255753,
+     0.0
+    ],
+    [
+     10.0,
+     1.4422822268687288,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     2.385061576177055,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.15177277358253605,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.1323535809165968,
+     0.0
+    ],
+    [
+     6.0,
+     0.7502389103154314,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.5554982957480998,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.9284512183223725,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     2.3016442876692516,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     6.0,
+     1.9671905079945873,
+     1.0
+    ],
+    [
+     6.0,
+     2.1219899796334616,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     1.0164784974879026,
+     1.0
+    ],
+    [
+     3.0,
+     1.0744122211864902,
+     1.0
+    ],
+    [
+     6.0,
+     1.3934977079203872,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.9252174311720935,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.8033888847037378,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.910577720391565,
+     1.0
+    ],
+    [
+     6.0,
+     1.90473123212303,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     1.24349592181402,
+     0.0
+    ],
+    [
+     1.5,
+     0.6388019196507955,
+     0.0
+    ],
+    [
+     6.0,
+     2.0876631190054056,
+     0.0
+    ]
+   ],
+   "one": 0.2773888564817402
+  },
+  "12221": {
+   "best_0": [
+    [
+     6.0,
+     0.7569312476052428,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.7237660413245717,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     3.0,
+     0.4647048901600881,
+     0.75
+    ],
+    [
+     6.0,
+     -0.5960966458531916,
+     0.75
+    ],
+    [
+     3.0,
+     0.9774275526345875,
+     0.75
+    ]
+   ],
+   "best": [
+    [
+     1.5,
+     0.3167097775780574,
+     0.0
+    ],
+    [
+     2.75,
+     -0.6152339793228263,
+     0.0
+    ],
+    [
+     7.75,
+     1.572427696657643,
+     0.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.8066243010304817,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.442860314313501,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.20649300143122673,
+     0.5
+    ],
+    [
+     6.0,
+     0.2100810388191352,
+     0.5
+    ],
+    [
+     5.0,
+     1.2557961359878682,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     4.285946488380432e-06,
+     0.0
+    ],
+    [
+     1.5,
+     -4.658130968948626e-06,
+     0.0
+    ],
+    [
+     10.0,
+     2.285511807812229,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.5284902511882557,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.246606856018003,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.004262006960404463,
+     0.0
+    ],
+    [
+     6.0,
+     1.2486942022433674,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     2.5423484567372974,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.7586577177944118,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.7227439859540556,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     3.0,
+     0.5695235386354875,
+     0.75
+    ],
+    [
+     6.0,
+     0.22243036443684971,
+     0.75
+    ],
+    [
+     3.0,
+     0.8562529396423235,
+     0.75
+    ]
+   ],
+   "share": [
+    [
+     1.75,
+     0.4213547431503226,
+     0.25
+    ],
+    [
+     2.75,
+     -0.1242591482357529,
+     0.25
+    ],
+    [
+     7.5,
+     1.282931685865936,
+     0.25
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.9365754066718299,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.4890483012968652,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     3.0,
+     0.3651895612480409,
+     0.5
+    ],
+    [
+     6.0,
+     0.6501719452445087,
+     0.5
+    ],
+    [
+     3.0,
+     1.0551510323387756,
+     0.5
+    ]
+   ],
+   "tag": [
+    [
+     1.5,
+     0.1459926050561995,
+     0.0
+    ],
+    [
+     3.0,
+     0.2014123776686514,
+     0.0
+    ],
+    [
+     7.5,
+     1.736426697754447,
+     0.0
+    ]
+   ],
+   "one": 0.12387633331496921
+  },
+  "12222": {
+   "best_0": [
+    [
+     6.0,
+     0.043278688655021824,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9116969834821518,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.25,
+     0.07662125216585114,
+     1.0
+    ],
+    [
+     6.0,
+     -0.1582595215525613,
+     1.0
+    ],
+    [
+     1.75,
+     -0.18340599727805973,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.5,
+     0.3764223474813422,
+     1.0
+    ],
+    [
+     2.75,
+     0.0038976149111080716,
+     1.0
+    ],
+    [
+     6.75,
+     -0.7081170570514246,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.06781537516426894,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7933599806411902,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     3.0,
+     0.057669594213207276,
+     1.0
+    ],
+    [
+     6.0,
+     0.5660835703433804,
+     1.0
+    ],
+    [
+     3.0,
+     0.04796030381982952,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     2.5,
+     0.18252310687242002,
+     0.0
+    ],
+    [
+     9.5,
+     -0.28564461543791175,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.04636771271299267,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.08842641971075516,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.14658302040487214,
+     0.0
+    ],
+    [
+     6.0,
+     0.21542893373684002,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.3629584090364819,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.043912818699737954,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8936049605608609,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.25,
+     0.16695268343022374,
+     1.0
+    ],
+    [
+     6.0,
+     0.04966089689921649,
+     1.0
+    ],
+    [
+     1.75,
+     -0.292078128132955,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.5,
+     -0.04860243927404717,
+     1.0
+    ],
+    [
+     2.75,
+     -0.08474884200379051,
+     1.0
+    ],
+    [
+     6.75,
+     0.4642152048745487,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.05837539073544917,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9116216496508791,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.03316339110504707,
+     1.0
+    ],
+    [
+     6.0,
+     0.004199065108302591,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.15790334213884893,
+     0.0
+    ],
+    [
+     3.0,
+     -0.33902884099492425,
+     0.0
+    ],
+    [
+     6.0,
+     0.2970376900372509,
+     0.0
+    ]
+   ],
+   "one": 0.023236209146939284
+  },
+  "12223": {
+   "best_0": [
+    [
+     6.0,
+     0.10079079938624602,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.49556756644611255,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     2.25,
+     -0.12396957945432607,
+     0.75
+    ],
+    [
+     6.0,
+     -0.10323622775969543,
+     0.75
+    ],
+    [
+     3.75,
+     -0.2543186171889271,
+     0.75
+    ]
+   ],
+   "best": [
+    [
+     1.5,
+     -0.04789643403314514,
+     0.5
+    ],
+    [
+     1.75,
+     -0.09795610492358264,
+     0.5
+    ],
+    [
+     8.75,
+     -0.4097529909906008,
+     0.5
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.08358932917935746,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5200091057546103,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.05847840746719157,
+     0.0
+    ],
+    [
+     6.0,
+     -0.18737382177986106,
+     0.0
+    ],
+    [
+     5.0,
+     -0.48726660720734216,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     -0.07934649057642673,
+     0.0
+    ],
+    [
+     9.0,
+     -0.53454264040659,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.08520744476960473,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.738969303862044,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.18135132247085295,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6363215738976944,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.2858461641298522,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.12687045096437544,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6952719164522421,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     2.5,
+     -0.10296412663470367,
+     0.75
+    ],
+    [
+     6.0,
+     0.08214020422427293,
+     0.75
+    ],
+    [
+     3.5,
+     -0.43491253652480566,
+     0.75
+    ]
+   ],
+   "share": [
+    [
+     1.75,
+     -0.10974304789633749,
+     0.5
+    ],
+    [
+     2.0,
+     -0.05054483441199764,
+     0.5
+    ],
+    [
+     8.25,
+     -0.7051724687687262,
+     0.5
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.0236922650710909,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9176426875548316,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     4.5,
+     -0.18108663479972087,
+     0.75
+    ],
+    [
+     6.0,
+     0.30911960734686694,
+     0.75
+    ],
+    [
+     1.5,
+     -0.32038836697751094,
+     0.75
+    ]
+   ],
+   "tag": [
+    [
+     1.5,
+     -0.04730258573533774,
+     0.0
+    ],
+    [
+     3.0,
+     -0.00848414200174652,
+     0.0
+    ],
+    [
+     7.5,
+     -0.4571082796177439,
+     0.0
+    ]
+   ],
+   "one": 0.0018807909188277943
+  },
+  "12224": {
+   "best_0": [
+    [
+     6.0,
+     0.16532426740372053,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.317345600392164,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     2.25,
+     0.1651071321335813,
+     1.0
+    ],
+    [
+     6.0,
+     0.19626126705847025,
+     1.0
+    ],
+    [
+     3.75,
+     0.7720225688867606,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     1.5,
+     0.07770790661799953,
+     0.25
+    ],
+    [
+     1.75,
+     -0.167010158547245,
+     0.25
+    ],
+    [
+     8.75,
+     1.6474187004020635,
+     0.25
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.816520361026754,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.166970689796429,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.3500661077524079,
+     0.5
+    ],
+    [
+     6.0,
+     0.6917905738003185,
+     0.5
+    ],
+    [
+     4.5,
+     0.6894400792661877,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.1573675461113453,
+     0.0
+    ],
+    [
+     3.0,
+     0.5171592855883453,
+     0.0
+    ],
+    [
+     8.5,
+     1.9565999454095842,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.9037102411316482,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.524756181843884,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8826908389901291,
+     0.0
+    ],
+    [
+     6.0,
+     1.7172903993577329,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     2.8442825466614483,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.16301545931405137,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9594793962775654,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     2.25,
+     0.14084883982098795,
+     1.0
+    ],
+    [
+     6.0,
+     0.5366638510395898,
+     1.0
+    ],
+    [
+     3.75,
+     0.7321449157493873,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     1.5,
+     0.015047816940751524,
+     0.25
+    ],
+    [
+     2.5,
+     0.2032175622311314,
+     0.25
+    ],
+    [
+     8.0,
+     2.107276845902258,
+     0.25
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.5030625333882046,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9636086474613919,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.2366345307643218,
+     0.0
+    ],
+    [
+     6.0,
+     0.960459312483458,
+     0.0
+    ]
+   ],
+   "tag": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.37908052826511085,
+     0.0
+    ],
+    [
+     10.5,
+     1.3354447876106486,
+     0.0
+    ]
+   ],
+   "one": 0.17085362634369616
+  },
+  "12225": {
+   "best_0": [
+    [
+     6.0,
+     0.8217069369457022,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.4012674094200825,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     0.7777795204892755,
+     1.0
+    ],
+    [
+     6.0,
+     0.5122391968616284,
+     1.0
+    ],
+    [
+     0.75,
+     -0.33316319808363914,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.4669303258893365,
+     1.0
+    ],
+    [
+     2.5,
+     0.6210528882606621,
+     1.0
+    ],
+    [
+     6.25,
+     -0.8036590153587024,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.8063737727206899,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.594811343919563,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.14944287482649088,
+     0.0
+    ],
+    [
+     6.0,
+     0.6000899932168977,
+     0.0
+    ],
+    [
+     5.0,
+     -0.9492144059568588,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.151037922129035,
+     0.0
+    ],
+    [
+     0.5,
+     0.005443459376692772,
+     0.0
+    ],
+    [
+     11.0,
+     -1.3205773297227665,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.8203394214033324,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.3587478561445359,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9509547187190037,
+     0.0
+    ],
+    [
+     6.0,
+     -0.8989265883716406,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -2.519950257995845,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.8217069369457022,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.4012674094200825,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.25,
+     0.625012845332094,
+     1.0
+    ],
+    [
+     6.0,
+     1.1846663909964263,
+     1.0
+    ],
+    [
+     0.75,
+     -0.22211828413106005,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.3525408583958569,
+     1.0
+    ],
+    [
+     2.75,
+     0.8051097258285154,
+     1.0
+    ],
+    [
+     6.0,
+     -1.3795276239384346,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.8217069369457022,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.4012674094200825,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.7667535179643892,
+     1.0
+    ],
+    [
+     6.0,
+     0.6508798905961157,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     0.4639801830861092,
+     0.0
+    ],
+    [
+     1.5,
+     0.6352573238786743,
+     0.0
+    ],
+    [
+     6.0,
+     -0.018556799561139314,
+     0.0
+    ]
+   ],
+   "one": 0.07929423212772235
+  },
+  "12226": {
+   "best_0": [
+    [
+     6.0,
+     0.3633270227180674,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5970206063736612,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     0.3653552625897518,
+     1.0
+    ],
+    [
+     6.0,
+     0.6390190991190821,
+     1.0
+    ],
+    [
+     0.75,
+     0.09191262761340724,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.17957907122139716,
+     1.0
+    ],
+    [
+     3.0,
+     0.4608459264525777,
+     1.0
+    ],
+    [
+     6.0,
+     0.18149993632306227,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.7354593970973156,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.23706788083700658,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     3.5,
+     0.5480336832288231,
+     1.0
+    ],
+    [
+     6.0,
+     0.36362142224924554,
+     1.0
+    ],
+    [
+     2.5,
+     0.049115520026823845,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     -0.0009869009445537813,
+     0.0
+    ],
+    [
+     1.5,
+     0.0004632348733153435,
+     0.0
+    ],
+    [
+     10.0,
+     0.8258555640803618,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.9116811860281366,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.09692275207877543,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7327308379319675,
+     0.0
+    ],
+    [
+     6.0,
+     -0.27250708272504554,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.27180644533160603,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.7268970677621098,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0866446229627762,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.0,
+     0.45439245318030963,
+     1.0
+    ],
+    [
+     6.0,
+     0.46019821496702207,
+     1.0
+    ],
+    [
+     1.0,
+     -0.002586985729294611,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.36222662604814104,
+     1.0
+    ],
+    [
+     2.75,
+     0.11937782736913505,
+     1.0
+    ],
+    [
+     6.25,
+     0.021547780655607696,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.9116811860281366,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.09692275207877543,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.9094192896764106,
+     1.0
+    ],
+    [
+     6.0,
+     0.0020709318527227794,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.46026195285748006,
+     0.0
+    ],
+    [
+     3.0,
+     -0.2286307556791094,
+     0.0
+    ],
+    [
+     6.0,
+     0.41602357823220526,
+     0.0
+    ]
+   ],
+   "one": 0.06041363843010661
+  },
+  "12227": {
+   "best_0": [
+    [
+     6.0,
+     1.320879962188883,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.3369051990399736,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     1.1461958993259032,
+     1.0
+    ],
+    [
+     6.0,
+     1.0352148637983225,
+     1.0
+    ],
+    [
+     0.75,
+     0.26287788653080835,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.7660501005200819,
+     1.0
+    ],
+    [
+     2.75,
+     0.7610211270874094,
+     1.0
+    ],
+    [
+     6.25,
+     1.5457713304591731,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.5524440576391498,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.38254521672227426,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.566234209574759,
+     1.0
+    ],
+    [
+     6.0,
+     1.1513478721126376,
+     1.0
+    ],
+    [
+     4.0,
+     1.1286805870404493,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.18775448994711041,
+     0.0
+    ],
+    [
+     2.0,
+     0.3895229355966876,
+     0.0
+    ],
+    [
+     9.5,
+     1.5086572049955276,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.6997944293507317,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5624638075117776,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.1281710108742118,
+     0.0
+    ],
+    [
+     6.0,
+     1.1707202272761048,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.9065876565075222,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.377333049986298,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.9426173760875969,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.0,
+     1.1738757963095168,
+     1.0
+    ],
+    [
+     6.0,
+     1.3240113737920183,
+     1.0
+    ],
+    [
+     1.0,
+     0.18547725537791848,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     0.704833684437582,
+     1.0
+    ],
+    [
+     2.5,
+     0.5725410466548055,
+     1.0
+    ],
+    [
+     6.25,
+     1.4128962744369522,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.3955750483009979,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.2871506119932814,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.3936698229927202,
+     1.0
+    ],
+    [
+     6.0,
+     1.1304439799905595,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.699236234047242,
+     0.0
+    ],
+    [
+     3.0,
+     0.2970916337810161,
+     0.0
+    ],
+    [
+     6.0,
+     1.3166294022008724,
+     0.0
+    ]
+   ],
+   "one": 0.12467678759549017
+  },
+  "12228": {
+   "best_0": [
+    [
+     6.0,
+     1.1440831028157845,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.1951262381109231,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.25,
+     1.0442775541089304,
+     1.0
+    ],
+    [
+     6.0,
+     0.7854184534853701,
+     1.0
+    ],
+    [
+     0.75,
+     -0.10215028650213753,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.570719822531828,
+     0.25
+    ],
+    [
+     2.75,
+     0.39081986651581246,
+     0.25
+    ],
+    [
+     6.0,
+     -1.1662658827824064,
+     0.25
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.17637841461692,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.1705703300587516,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.5,
+     0.5897021342534572,
+     1.0
+    ],
+    [
+     6.0,
+     0.7933074021711946,
+     1.0
+    ],
+    [
+     3.5,
+     -0.5855931564874481,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     0.20371196791529655,
+     0.0
+    ],
+    [
+     2.5,
+     0.4052345133564472,
+     0.0
+    ],
+    [
+     9.0,
+     -1.7469322865403587,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.1563252892445917,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.1782908863224293,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.1686395313590765,
+     0.0
+    ],
+    [
+     6.0,
+     -0.416358735279573,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -2.370999538898724,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.1811799668939784,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.16187196626813,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.25,
+     1.0850075347925667,
+     1.0
+    ],
+    [
+     6.0,
+     0.9775699887148939,
+     1.0
+    ],
+    [
+     0.75,
+     -0.09478073593851555,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.5,
+     0.6856450594807484,
+     0.5
+    ],
+    [
+     2.5,
+     0.4737604060727705,
+     0.5
+    ],
+    [
+     6.0,
+     -1.2102021405366123,
+     0.5
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.160455577657558,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.181152023886419,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     1.1675322754890658,
+     1.0
+    ],
+    [
+     6.0,
+     1.170126493349585,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.5815138755797307,
+     0.0
+    ],
+    [
+     3.0,
+     0.5738028897225673,
+     0.0
+    ],
+    [
+     6.0,
+     -1.1906152151073615,
+     0.0
+    ]
+   ],
+   "one": 0.00013922033105018272
+  },
+  "12229": {
+   "best_0": [
+    [
+     6.0,
+     0.8349491745340174,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.18250631898749425,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     0.7453998821358976,
+     1.0
+    ],
+    [
+     6.0,
+     0.6256860732934868,
+     1.0
+    ],
+    [
+     0.5,
+     -0.1514868102262028,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.25,
+     0.7183154583165718,
+     1.0
+    ],
+    [
+     2.75,
+     0.6399697316413384,
+     1.0
+    ],
+    [
+     6.0,
+     1.004347916569924,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     1.1753362282940287,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7011664012736958,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     0.5,
+     0.15446679707174837,
+     0.0
+    ],
+    [
+     6.0,
+     0.8541772564284535,
+     0.0
+    ],
+    [
+     5.5,
+     0.8447830939177834,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.2174864810992858,
+     0.0
+    ],
+    [
+     11.0,
+     1.3094805201293909,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.1488079748747104,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.132159002253319,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.8360780770590335,
+     0.0
+    ],
+    [
+     6.0,
+     0.1854850277227431,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.402819481049681,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.1609266821865472,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.6518620132011783,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.75,
+     1.0094420073369736,
+     1.0
+    ],
+    [
+     6.0,
+     0.8330578596342981,
+     1.0
+    ],
+    [
+     0.25,
+     0.08863003209446241,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.5,
+     0.5347388569229468,
+     1.0
+    ],
+    [
+     2.5,
+     0.5428808383487294,
+     1.0
+    ],
+    [
+     6.0,
+     1.480035646726603,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.995281296875504,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3357381987839556,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.9157788687463633,
+     1.0
+    ],
+    [
+     6.0,
+     0.6240391003762227,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.5672643036945484,
+     0.0
+    ],
+    [
+     3.0,
+     0.43001721361663137,
+     0.0
+    ],
+    [
+     6.0,
+     1.3776864966963096,
+     0.0
+    ]
+   ],
+   "one": 0.1979652404301969
+  },
+  "12230": {
+   "best_0": [
+    [
+     6.0,
+     0.010620790175668304,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.07068363761822027,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.0,
+     -0.02982044075604051,
+     1.0
+    ],
+    [
+     6.0,
+     -0.03362194466826729,
+     1.0
+    ],
+    [
+     1.0,
+     0.004780003528880528,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     0.013945208506568108,
+     1.0
+    ],
+    [
+     3.0,
+     0.11456275022714202,
+     1.0
+    ],
+    [
+     6.0,
+     -0.056373929916182064,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     -0.06160175479578811,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.18997792489687626,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     -8.521121344529092e-06,
+     0.5
+    ],
+    [
+     6.0,
+     0.2093263504285261,
+     0.5
+    ],
+    [
+     4.5,
+     0.12261167182888144,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     -6.05359673500061e-08,
+     0.0
+    ],
+    [
+     0.5,
+     5.6015560403466225e-06,
+     0.0
+    ],
+    [
+     11.0,
+     0.41937852266045716,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     -0.012105400636217567,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.04209221880334901,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.013302440450843278,
+     0.0
+    ],
+    [
+     6.0,
+     0.11354047474538298,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.26333351669417127,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     -0.002832247563381074,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.08317530364280756,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.0,
+     0.0004105585828231284,
+     1.0
+    ],
+    [
+     6.0,
+     -0.16921810695580142,
+     1.0
+    ],
+    [
+     1.0,
+     0.0104808509349823,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.014228488506887516,
+     1.0
+    ],
+    [
+     3.25,
+     -0.1433387838459046,
+     1.0
+    ],
+    [
+     6.0,
+     -0.11964977306216351,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     -0.0104903179841358,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.06904059174596,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     -0.009955032652328555,
+     1.0
+    ],
+    [
+     6.0,
+     0.06135669128277321,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.08394021511847516,
+     0.0
+    ],
+    [
+     3.0,
+     0.01580111568232656,
+     0.0
+    ],
+    [
+     6.0,
+     -0.10080811860646044,
+     0.0
+    ]
+   ],
+   "one": -0.011845118997870033
+  },
+  "12231": {
+   "best_0": [
+    [
+     6.0,
+     1.9818700535934113,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.2862678859307266,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     6.0,
+     2.0265103731094314,
+     1.0
+    ],
+    [
+     6.0,
+     1.9489179818265256,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.0,
+     1.2551460119793738,
+     1.0
+    ],
+    [
+     3.0,
+     0.774399104455366,
+     1.0
+    ],
+    [
+     6.0,
+     0.8863380430560142,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     2.0015868158334342,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7292714323877476,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.38127043536223937,
+     0.5
+    ],
+    [
+     6.0,
+     1.002491970295523,
+     0.5
+    ],
+    [
+     5.0,
+     -0.8699284415276338,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.5,
+     0.2138210437988164,
+     0.0
+    ],
+    [
+     11.5,
+     -0.7619431328724815,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     1.7843716402148857,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.507223559192937,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.6019390674291571,
+     0.0
+    ],
+    [
+     6.0,
+     -1.060253768324003,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -1.3771449929084838,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     1.8055872967661344,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.2819473498618095,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     6.0,
+     1.817553518407749,
+     1.0
+    ],
+    [
+     6.0,
+     2.364406383538153,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.25,
+     1.1468762770318754,
+     1.0
+    ],
+    [
+     2.75,
+     1.047753757218743,
+     1.0
+    ],
+    [
+     6.0,
+     0.7045577923199637,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     1.990435968985821,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -1.0596430188450654,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     2.019359644544238,
+     1.0
+    ],
+    [
+     6.0,
+     1.9345922770662582,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     4.5,
+     1.4241341808475738,
+     0.0
+    ],
+    [
+     1.5,
+     0.5767923442326683,
+     0.0
+    ],
+    [
+     6.0,
+     -0.29487798543109633,
+     0.0
+    ]
+   ],
+   "one": 0.3314550024147138
+  },
+  "12232": {
+   "best_0": [
+    [
+     6.0,
+     0.6019879346816044,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.21189540889100122,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.5,
+     0.48806207249940226,
+     1.0
+    ],
+    [
+     6.0,
+     0.12808779775860657,
+     1.0
+    ],
+    [
+     1.5,
+     -0.02936856174888991,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.386711917781283,
+     0.75
+    ],
+    [
+     2.75,
+     0.008715160359925811,
+     0.75
+    ],
+    [
+     6.5,
+     0.16255743125073785,
+     0.75
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.572882521630163,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.1987086348540963,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.5,
+     0.19355771411210299,
+     0.5
+    ],
+    [
+     6.0,
+     0.3774025355491428,
+     0.5
+    ],
+    [
+     4.5,
+     -0.02089050350665822,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0005165655165910721,
+     0.0
+    ],
+    [
+     10.5,
+     -0.014033230467001445,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.5674667006562988,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6097992697882795,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.19411287241018726,
+     0.0
+    ],
+    [
+     6.0,
+     0.14497130969988348,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.19996319949869168,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.6019879346816044,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.21189540889100122,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.5,
+     0.29266408776633934,
+     1.0
+    ],
+    [
+     6.0,
+     0.6804582643271386,
+     1.0
+    ],
+    [
+     1.5,
+     0.008254759028204717,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.20280945920058002,
+     0.5
+    ],
+    [
+     2.5,
+     0.1012578205409227,
+     0.5
+    ],
+    [
+     6.75,
+     0.07762394803209638,
+     0.5
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.6019879346816044,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.21189540889100122,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.583630395391765,
+     1.0
+    ],
+    [
+     6.0,
+     0.39577191578402093,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.3046867346889126,
+     0.0
+    ],
+    [
+     3.0,
+     0.3103298658469944,
+     0.0
+    ],
+    [
+     6.0,
+     0.5561505379274037,
+     0.0
+    ]
+   ],
+   "one": 0.060275407554096695
+  },
+  "12233": {
+   "best_0": [
+    [
+     6.0,
+     2.437156551816969,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7480189858773763,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     2.2344127611081968,
+     1.0
+    ],
+    [
+     6.0,
+     1.7571219151228012,
+     1.0
+    ],
+    [
+     0.5,
+     0.12234541341058502,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     1.0559401209583577,
+     1.0
+    ],
+    [
+     3.25,
+     1.1525577396690503,
+     1.0
+    ],
+    [
+     6.0,
+     2.43797172403793,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     2.455951047131988,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.406950767987727,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     0.37057350909172726,
+     0.0
+    ],
+    [
+     6.0,
+     2.061341714572812,
+     0.0
+    ],
+    [
+     5.0,
+     0.6843694648250871,
+     0.0
+    ]
+   ],
+   "lot": [
+    [
+     1.0,
+     0.3712440444336238,
+     0.0
+    ],
+    [
+     1.5,
+     0.3864425663023212,
+     0.0
+    ],
+    [
+     9.5,
+     2.1900242743171336,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     2.169393997882338,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0003008647863911307,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     1.7195515774642125,
+     0.0
+    ],
+    [
+     6.0,
+     1.3998929337432422,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.3306345710641967,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     2.1161599984027344,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.7636615614403954,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.5,
+     1.8797099915526037,
+     1.0
+    ],
+    [
+     6.0,
+     2.208366172524147,
+     1.0
+    ],
+    [
+     0.5,
+     -0.2065120751503935,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.9335327472715509,
+     1.0
+    ],
+    [
+     3.0,
+     1.2005507512317939,
+     1.0
+    ],
+    [
+     6.0,
+     2.4879382408461863,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     2.169393997882338,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0003008647863911307,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     2.1427317415185207,
+     1.0
+    ],
+    [
+     6.0,
+     2.384056547583242,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.9783005127074906,
+     0.0
+    ],
+    [
+     3.0,
+     1.1601991513463927,
+     0.0
+    ],
+    [
+     6.0,
+     2.408448928713705,
+     0.0
+    ]
+   ],
+   "one": 0.34485215563845656
+  },
+  "12234": {
+   "best_0": [
+    [
+     6.0,
+     0.4620755647788428,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.6544486925051167,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.75,
+     0.4677873233608869,
+     1.0
+    ],
+    [
+     6.0,
+     -0.45239444825388375,
+     1.0
+    ],
+    [
+     1.25,
+     -0.24360488391070678,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     0.41746007087749604,
+     1.0
+    ],
+    [
+     2.75,
+     -0.28253540168323266,
+     1.0
+    ],
+    [
+     6.5,
+     -0.5953981521150267,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.5770386144527997,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9854930858987103,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.2324386829670857,
+     1.0
+    ],
+    [
+     6.0,
+     0.0021688007074303073,
+     1.0
+    ],
+    [
+     4.0,
+     -0.7986202280423278,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     1.0,
+     0.010234903180389665,
+     0.0
+    ],
+    [
+     1.0,
+     0.0013569686343544163,
+     0.0
+    ],
+    [
+     10.0,
+     -0.4968697942232154,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.14909194520120472,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9926551821223164,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.005365585676582185,
+     0.0
+    ],
+    [
+     6.0,
+     -0.5136731320790773,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     -0.6057985993398489,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.28373244453410607,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9297377480886571,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.75,
+     0.23746014947979344,
+     1.0
+    ],
+    [
+     6.0,
+     0.14237124786998656,
+     1.0
+    ],
+    [
+     1.25,
+     -0.33821560431652475,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     2.75,
+     0.2278307734013687,
+     1.0
+    ],
+    [
+     2.75,
+     -0.18695973984701997,
+     1.0
+    ],
+    [
+     6.5,
+     -0.24064600975238282,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.14909194520120472,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.9926551821223164,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.20010050028692739,
+     1.0
+    ],
+    [
+     6.0,
+     -0.12640339407533752,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     1.5,
+     0.23724008195252466,
+     0.0
+    ],
+    [
+     4.5,
+     0.20487404782792407,
+     0.0
+    ],
+    [
+     6.0,
+     -0.06423753639758178,
+     0.0
+    ]
+   ],
+   "one": 0.021922440812789528
+  },
+  "12235": {
+   "best_0": [
+    [
+     6.0,
+     0.004631613324818318,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.7631125671877097,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     5.5,
+     0.0051164974029234145,
+     1.0
+    ],
+    [
+     6.0,
+     0.5676083338460529,
+     1.0
+    ],
+    [
+     0.5,
+     0.19235171756913338,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     3.5,
+     0.004073944594949808,
+     1.0
+    ],
+    [
+     2.5,
+     0.19067995191395504,
+     1.0
+    ],
+    [
+     6.0,
+     0.38115157211067974,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     0.7577311599725576,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.0017229127485620666,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     2.0,
+     0.18870408843720377,
+     1.0
+    ],
+    [
+     6.0,
+     0.38141764548285906,
+     1.0
+    ],
+    [
+     4.0,
+     -0.19001938918956007,
+     1.0
+    ]
+   ],
+   "lot": [
+    [
+     1.0,
+     -0.00013398222199612064,
+     0.0
+    ],
+    [
+     0.5,
+     0.0005411803722381592,
+     0.0
+    ],
+    [
+     10.5,
+     0.382248148389273,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     0.3792747888203447,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3803317056056805,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.38049040679166524,
+     0.0
+    ],
+    [
+     6.0,
+     0.19029134452026142,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     0.37988264760795687,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     0.37770951413403964,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.38377717322946836,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     5.25,
+     0.188015953523065,
+     1.0
+    ],
+    [
+     6.0,
+     0.5689208234308918,
+     1.0
+    ],
+    [
+     0.75,
+     -9.954720735549927e-05,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.5,
+     -0.0005139652639627457,
+     1.0
+    ],
+    [
+     2.5,
+     0.28207338273295957,
+     1.0
+    ],
+    [
+     6.0,
+     0.4729766247790339,
+     1.0
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     0.3792747888203447,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.3803317056056805,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     0.3811745875574175,
+     1.0
+    ],
+    [
+     6.0,
+     0.3789016140390231,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.19075796867203465,
+     0.0
+    ],
+    [
+     3.0,
+     0.19062189751180547,
+     0.0
+    ],
+    [
+     6.0,
+     -0.0004945578937967099,
+     0.0
+    ]
+   ],
+   "one": 6.262961902366489e-05
+  },
+  "12236": {
+   "best_0": [
+    [
+     6.0,
+     -0.015365599626234072,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4482112138284666,
+     0.0
+    ]
+   ],
+   "best_1": [
+    [
+     4.75,
+     -0.013097342300921078,
+     1.0
+    ],
+    [
+     6.0,
+     -0.10384088044491602,
+     1.0
+    ],
+    [
+     1.25,
+     -0.006528321208351784,
+     1.0
+    ]
+   ],
+   "best": [
+    [
+     2.75,
+     -0.008752696954901218,
+     1.0
+    ],
+    [
+     2.75,
+     -0.005091782619719432,
+     1.0
+    ],
+    [
+     6.5,
+     1.0731615334110032,
+     1.0
+    ]
+   ],
+   "lot_0": [
+    [
+     6.0,
+     -0.008721178499142113,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5289153599143823,
+     0.0
+    ]
+   ],
+   "lot_1": [
+    [
+     1.0,
+     -0.00010459837408660633,
+     0.5
+    ],
+    [
+     6.0,
+     -0.02240807623427088,
+     0.5
+    ],
+    [
+     5.0,
+     0.9173456779349838,
+     0.5
+    ]
+   ],
+   "lot": [
+    [
+     0.5,
+     -1.2679833929496453e-06,
+     0.0
+    ],
+    [
+     0.5,
+     -0.005111664533615112,
+     0.0
+    ],
+    [
+     11.0,
+     0.5902000480918002,
+     0.0
+    ]
+   ],
+   "oldest_0": [
+    [
+     6.0,
+     -0.09563554779179917,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.5162847940078539,
+     0.0
+    ]
+   ],
+   "oldest_1": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     -0.1014372103462744,
+     0.0
+    ],
+    [
+     6.0,
+     0.11305658670615237,
+     0.0
+    ]
+   ],
+   "oldest": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     12.0,
+     1.0352218705301937,
+     0.0
+    ]
+   ],
+   "share_0": [
+    [
+     6.0,
+     -0.015365599626234072,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4482112138284666,
+     0.0
+    ]
+   ],
+   "share_1": [
+    [
+     4.75,
+     -0.00802048753112139,
+     1.0
+    ],
+    [
+     6.0,
+     -0.22500041311107122,
+     1.0
+    ],
+    [
+     1.25,
+     0.2276761261812945,
+     1.0
+    ]
+   ],
+   "share": [
+    [
+     3.0,
+     0.2186051919636256,
+     0.75
+    ],
+    [
+     2.5,
+     -0.22461942796973222,
+     0.75
+    ],
+    [
+     6.5,
+     0.44101150088928254,
+     0.75
+    ]
+   ],
+   "tag_0": [
+    [
+     6.0,
+     -0.015365599626234072,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.4482112138284666,
+     0.0
+    ]
+   ],
+   "tag_1": [
+    [
+     6.0,
+     -0.0154675948797518,
+     1.0
+    ],
+    [
+     6.0,
+     -0.006787703350223495,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "tag": [
+    [
+     3.0,
+     0.2147410977061197,
+     0.0
+    ],
+    [
+     3.0,
+     0.2125784610294046,
+     0.0
+    ],
+    [
+     6.0,
+     0.48682886469561026,
+     0.0
+    ]
+   ],
+   "one": 2.2084110477216257e-05
+  }
+ },
+ "raw": [
+  "research/early-experience/results/exp10/lives.npz"
+ ]
+}
