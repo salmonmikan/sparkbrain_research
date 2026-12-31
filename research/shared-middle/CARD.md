@@ -5,8 +5,8 @@ question = "2 つの順が途中で同じ場所を通るとき、どこから来
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3"]
-prs = [375, 377]
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves"]
+prs = [375, 377, 383]
 updated = 2026-12-31
 +++
 
@@ -22,7 +22,10 @@ updated = 2026-12-31
   ただし教えていない場に置いても 41.5 ポイント分かれるので、多くは置いた形そのもの。
 - **実験 3（[報告](notes/exp3_20261231.md)、C012〜C015）**: その細胞を教える前に置いても、学びの中で働き続ける（+13.7 ポイント）。
   教える間にプログラムがくじで選ぶ決まりでは +5.4 ポイント [−0.1, 10.9] で、線にわずかに届かず、場が作れるとは言えない。
-  選ばれた細胞は来た道を聞き分けているのに、続きを分ける力が小さい。いま、聞く側と伝える側のどちらが足りないかを小さく見ている。
+  選ばれた細胞は来た道を聞き分けているのに、続きを分ける力が小さい。
+- **そのあとの小さな試し（[記録](notes/tries3_20261231.md)、証拠ではない）**: 足りないのは伝える側。
+  選ばれた直後に来た刺激へ一度だけ広く伝える決まりは、順を知らなくても、人が置いた形とほぼ同じだけ分かれた。
+- **実験 4（[計画](notes/exp4_plan_20261231.md)）**: その決まりを、線を先に決めて新しい配線 64 通りで確かめている。
 
 ## 決まったこと
 
