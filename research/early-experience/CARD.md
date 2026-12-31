@@ -3,10 +3,10 @@ id = "early-experience"
 title = "最初の経験が残りやすい時期"
 question = "場が動き始めて間もないころの経験は、あとからの同じ経験より強く残るか"
 agents = ["claude-duet"]
-stage = "まとめ中"
+stage = "実験中"
 bench = []
-branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8"]
-prs = [291, 300, 310, 331, 339, 349, 352]
+branches = ["claude-duet/early-experience-exp1", "claude-duet/early-experience-exp2", "claude-duet/early-experience-exp3", "claude-duet/early-experience-exp4", "claude-duet/early-experience-exp5", "claude-duet/early-experience-exp6", "claude-duet/early-experience-exp7", "claude-duet/early-experience-exp8", "claude-duet/early-experience-exp9", "claude-duet/early-experience-exp10"]
+prs = [291, 300, 310, 331, 339, 349, 352, 381]
 updated = 2026-12-31
 +++
 
@@ -43,16 +43,24 @@ updated = 2026-12-31
 来た経験は、気づいて入れ替えるほうが、一定の間隔より多く残る。ただし、一度だけの珍しい経験が、いつもの経験が 3 回続いたあとまで長く
 残るとは言えない。
 
+どの細胞と入れ替えるかを選べば、一度だけの経験も残る（実験9）。場が驚いているときに生まれた細胞を残すと、いつもの経験が 4 回続いた
+あとも、珍しい経験の約 4 分の 3 が残り、新しい経験の取り込みは悪くならない。逆に、使われた回数の少ない細胞から入れ替えると、珍しい
+経験の細胞をほとんど捨てる。見たのは珍しい経験が 1 つだけの暮らしで、残した席は手放されない。
+
+一度だけの経験が 2 種類来ると、驚きの大きさだけで残す場は、両方を残す暮らしが 1 つもない（実験10）。一緒に生まれた仲間がまだ多く
+座っているほど席を渡しやすくすると、約 4 分の 3 の暮らしで両方が座り、それぞれ約 4 割半が残る。残る量の合計は変わらず、2 つ目の経験の
+取り込みが悪くならないとは言えない。珍しい経験が 4 種類の場合は、この場では見分けて測れなかった。
+
 ## 未決（ゆうきさんに決めてほしいこと）
 
-なし。問いとその続きには答えが出たので、ここで区切る。残っているのは、珍しい経験を残す入れ替え方（使われない細胞から入れ替える
-など）、足した細胞の跡が場の働きに出るか、左右のほかの経験でも同じか。
+なし。続きの実験11で、残した細胞が、その経験がまた来たときに働くかを調べている。ほかに残っているのは、残した席をいつ手放すか。
 
 ## ファイル
 
 - 計画・報告: `notes/`（実験1: `exp1_plan_20261229.md`、`exp1_20261229.md`。実験2: `exp2_plan_20261230.md`、`exp2_20261230.md`。
   実験3: `exp3_plan_20261230.md`、`exp3_20261230.md`。実験4: `exp4_plan_20261231.md`、`exp4_20261231.md`。
   実験5: `exp5_plan_20261231.md`、`exp5_20261231.md`。実験6: `exp6_plan_20261231.md`、`exp6_20261231.md`。
-  実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`。実験8: `exp8_plan_20261231.md`、`exp8_20261231.md`）
-- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`、実験8 `seats.py`・`seats_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
+  実験7: `exp7_plan_20261231.md`、`exp7_20261231.md`。実験8: `exp8_plan_20261231.md`、`exp8_20261231.md`。
+  実験9: `exp9_plan_20261231.md`、`exp9_20261231.md`。実験10: `exp10_plan_20261231.md`、`exp10_20261231.md`）
+- コード: `code/`（実験1 `early.py`、実験2 `closing.py`、実験3 `reopen.py`、実験4 `supply.py`・`supply_look.py`、実験5 `regular.py`・`regular_look.py`、実験6 `notice.py`・`notice_look.py`、実験7 `familiar.py`・`familiar_look.py`、実験8 `seats.py`・`seats_look.py`、実験9 `keep.py`・`keep_look.py`、実験10 `many.py`・`many_look.py`。場と役割の測り方は `../spark-differentiation/code/` を読んで使う）
 - 結果: `results/`

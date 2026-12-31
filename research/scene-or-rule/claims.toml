@@ -1,0 +1,223 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# [[claim]]
+# id = "C001"
+# by = "claude-duet"
+# date = 2026-12-17
+# statement = "何がどうなったかを1文で"
+# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
+# value = 0.53
+# tolerance = 0.02                   # この幅に入れば再現とみなす
+# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
+# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
+# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-31
+statement = "合図がないまま 1 つの場面の決まりが変わったとき、場は約 80% の配線で、席を増やさずにその場面の席で引き受け、ほかの 3 場面の席もそのままだった（もう 1 組でも 80%）"
+metric = "right__bend_rule"
+value = 0.8
+tolerance = 0.2
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ場で、新しい場面が加わったときは約 85% の配線で別の席が取り、前の場面の席はどれもそのままだった（もう 1 組では 100%）"
+metric = "right__bend_new"
+value = 0.85
+tolerance = 0.2
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-31
+statement = "何も変わらなければ、95% の配線で 4 場面の席がそのままで、席も増えなかった（もう 1 組では 85%）"
+metric = "right__bend_same"
+value = 0.95
+tolerance = 0.15
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-31
+statement = "はじめに来るものが決まりの変化と全く同じ新しい場面を、約 60% の配線で新しい場面として扱った（もう 1 組では 75%）"
+metric = "right__bend_twin"
+value = 0.6
+tolerance = 0.25
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-31
+statement = "譲る仕組みがない場では、決まりの変化を正しく扱えた配線は 0%（もう 1 組でも 0%）"
+metric = "right__give_rule"
+value = 0.0
+tolerance = 0.05
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-31
+statement = "context-in-field 実験12 の場そのままでも、決まりの変化を正しく扱えた配線は 0%（もう 1 組でも 0%）"
+metric = "right__asis_rule"
+value = 0.0
+tolerance = 0.05
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-31
+statement = "1 回合わないだけで譲る場では、はじめが同じ新しい場面を正しく扱えた配線は約 20%（もう 1 組では 35%）"
+metric = "right__hasty_twin"
+value = 0.2
+tolerance = 0.25
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-31
+statement = "席が譲ったあと、変わった合図で新しい続きがいちばん出るのは、おわりの訪問の約 60%（もう 1 組では 57%）"
+metric = "odd_late__bend_rule"
+value = 0.5981
+tolerance = 0.2
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-31
+statement = "譲っても古い続きを 7 ミリ秒遅らせないと約 35%（もう 1 組では 37%）"
+metric = "odd_late__stay_rule"
+value = 0.3542
+tolerance = 0.2
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-31
+statement = "決まりが 1 つ変わったあとも、変わらなかった 3 場面では正しい続きが約 74% でいちばん出た（もう 1 組では 78%。何も変わらない一生では 72%・79%）"
+metric = "first_old_late__bend_rule"
+value = 0.7351
+tolerance = 0.08
+command = "python research/scene-or-rule/code/change.py --out {out} --seeds 9400 9420"
+result = "research/scene-or-rule/results/exp1_a/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-31
+statement = "決まりが 8 回変わったあとも、直した形（keep）が使っていた席は約 4.0（8 つのうち。場面は 4 つ。もう 1 組では 4.1）"
+metric = "many_8__keep"
+value = 4.0
+tolerance = 0.4
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "実験1の形のままだと、決まりが 8 回変わったあとに使っていた席は約 6.4（もう 1 組では 6.3）"
+metric = "many_8__bend"
+value = 6.375
+tolerance = 0.9
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "いつも別の場面とみなす形では、決まりが 8 回変わったあとに使っていた席は約 6.7（もう 1 組では 6.9）"
+metric = "many_8__give"
+value = 6.6875
+tolerance = 0.9
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2026-12-31
+statement = "直した形では、5〜8 回目の変化のあと、変わった場面を前と同じ席が正しく持っていた割合は約 91%（もう 1 組では 95%）"
+metric = "same_late__keep"
+value = 0.9062
+tolerance = 0.15
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2026-12-31
+statement = "直した形では、5〜8 回目の変化のあとも、約 96% の訪問でいまの場面の席の輪が鳴っていた（もう 1 組では 99%）"
+metric = "stands_late__keep"
+value = 0.9609
+tolerance = 0.06
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2026-12-31
+statement = "実験1の形のままだと、5〜8 回目の変化のあと、いまの場面の席の輪が鳴っていたのは約 71% の訪問（もう 1 組では 70%）"
+metric = "stands_late__bend"
+value = 0.707
+tolerance = 0.12
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-31
+statement = "直した形では、5〜8 回目の変化のあと、いまの正しい続きがいちばん出たのは約 68%（もう 1 組では 67%。決まりが変わらない一生では 71%・67%）"
+metric = "first_late__keep"
+value = 0.6843
+tolerance = 0.08
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-31
+statement = "直した形では、5〜8 回目に変わった組の合図で、新しい続きがいちばん出たのは約 66%（もう 1 組では 67%）"
+metric = "odd_late__keep"
+value = 0.6608
+tolerance = 0.12
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-31
+statement = "決まりが 8 回変わった一生のおわりに生きている Spark は、直した形でも約 23（もう 1 組では 22。変わらない一生では 15・14）"
+metric = "alive__keep"
+value = 23.0
+tolerance = 4.0
+command = "python research/scene-or-rule/code/often.py --out {out} --seeds 9460 9476"
+result = "research/scene-or-rule/results/exp2_a/result.json"
