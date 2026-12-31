@@ -5,8 +5,8 @@ question = "2 つの順が途中で同じ場所を通るとき、どこから来
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4"]
-prs = [375, 377, 383, 389]
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed"]
+prs = [375, 377, 383, 389, 391]
 updated = 2026-12-31
 +++
 
@@ -28,6 +28,9 @@ updated = 2026-12-31
 - **実験 4（[報告](notes/exp4_20261231.md)、C016〜C018）**: その決まりは新しい配線 64 通りでも効き、3 つの線をすべて満たした。
   分かれ方は 6.4 から 14.5 ポイントに増え、増えた分はこの細胞が運ぶ。場は教わる間に、来た道で鳴る細胞を手に入れて、続きを分けられる。
   ただし、もう一方の終わりも 49% 鳴り、選んでつなぐのはプログラム。次は、続きが変わったときに覚え直せるか。
+- **そのあとの小さな試し（[記録](notes/tries4_20261231.md)、証拠ではない）**: 続きが途中で変わると、実験 4 の決まりは前の続きに固まる。
+  当てが 3 回続けて外れた相手を手放してつなぎ直す決まりなら、4 倍の長さ教えると、新しい続きへ少し傾く。
+  新しい配線で確かめる（[実験 5 の計画](notes/exp5_plan_20261231.md)）。
 
 ## 決まったこと
 

@@ -1,0 +1,1183 @@
+{
+ "run": 92,
+ "usable": 48,
+ "wirings": 48,
+ "order_young_kept": [
+  0.3734,
+  0.2629,
+  0.484
+ ],
+ "cont_young_kept": [
+  0.3346,
+  0.2992,
+  0.37
+ ],
+ "order_taught_1_kept": [
+  0.0167,
+  -0.0318,
+  0.0651
+ ],
+ "cont_taught_1_kept": [
+  0.1194,
+  0.0827,
+  0.1562
+ ],
+ "order_taught_2_kept": [
+  0.012,
+  -0.0352,
+  0.0591
+ ],
+ "cont_taught_2_kept": [
+  0.1016,
+  0.0601,
+  0.1431
+ ],
+ "order_silent_1_kept": [
+  -0.0031,
+  -0.0452,
+  0.039
+ ],
+ "cont_silent_1_kept": [
+  -0.0102,
+  -0.0327,
+  0.0124
+ ],
+ "order_hour_1_kept": [
+  -0.0156,
+  -0.0791,
+  0.0478
+ ],
+ "cont_hour_1_kept": [
+  0.1362,
+  0.0975,
+  0.1749
+ ],
+ "learn_order_1_kept": [
+  -0.1701,
+  -0.2372,
+  -0.1029
+ ],
+ "untaught_order_1_kept": [
+  -0.1867,
+  -0.242,
+  -0.1314
+ ],
+ "learn_order_2_kept": [
+  -0.1747,
+  -0.2466,
+  -0.1029
+ ],
+ "untaught_order_2_kept": [
+  -0.1867,
+  -0.242,
+  -0.1314
+ ],
+ "memory_order_2_kept": [
+  -0.024,
+  -0.0859,
+  0.038
+ ],
+ "unused_order_2_kept": [
+  -0.0115,
+  -0.046,
+  0.0231
+ ],
+ "learn_cont_1_kept": [
+  -0.0479,
+  -0.0884,
+  -0.0074
+ ],
+ "untaught_cont_1_kept": [
+  -0.1679,
+  -0.2042,
+  -0.1315
+ ],
+ "learn_cont_2_kept": [
+  -0.0657,
+  -0.1119,
+  -0.0195
+ ],
+ "untaught_cont_2_kept": [
+  -0.1813,
+  -0.2232,
+  -0.1394
+ ],
+ "memory_cont_2_kept": [
+  0.0765,
+  0.0417,
+  0.1113
+ ],
+ "unused_cont_2_kept": [
+  -0.0699,
+  -0.0938,
+  -0.046
+ ],
+ "adapt_1_kept": [
+  0.2856,
+  0.1991,
+  0.3721
+ ],
+ "adapt_back_1_kept": [
+  0.3033,
+  0.2343,
+  0.3723
+ ],
+ "unchanged_1_kept": [
+  -0.3044,
+  -0.3851,
+  -0.2237
+ ],
+ "hz_low_1_kept": [
+  4.9216,
+  4.8892,
+  4.954
+ ],
+ "hz_high_1_kept": [
+  5.0495,
+  4.9658,
+  5.1331
+ ],
+ "fullest_1_kept": [
+  54.3628,
+  49.7479,
+  58.9777
+ ],
+ "grown_1_kept": [
+  917.4167,
+  897.1709,
+  937.6624
+ ],
+ "use_1_kept": [
+  1500.7394,
+  1451.2217,
+  1550.2571
+ ],
+ "sparks_1_kept": [
+  3.0833,
+  2.9786,
+  3.1881
+ ],
+ "adapt_2_kept": [
+  0.295,
+  0.1952,
+  0.3947
+ ],
+ "adapt_back_2_kept": [
+  0.2963,
+  0.2174,
+  0.3752
+ ],
+ "unchanged_2_kept": [
+  -0.2802,
+  -0.3524,
+  -0.208
+ ],
+ "hz_low_2_kept": [
+  4.9136,
+  4.8873,
+  4.9398
+ ],
+ "hz_high_2_kept": [
+  5.0504,
+  4.9669,
+  5.134
+ ],
+ "fullest_2_kept": [
+  54.3628,
+  49.7479,
+  58.9777
+ ],
+ "grown_2_kept": [
+  932.8125,
+  915.9129,
+  949.7121
+ ],
+ "use_2_kept": [
+  2994.4697,
+  2897.2139,
+  3091.7255
+ ],
+ "sparks_2_kept": [
+  3.1042,
+  2.9884,
+  3.2199
+ ],
+ "order_young_mended": [
+  0.4776,
+  0.3769,
+  0.5783
+ ],
+ "cont_young_mended": [
+  0.3363,
+  0.2861,
+  0.3865
+ ],
+ "order_taught_1_mended": [
+  0.1385,
+  0.0377,
+  0.2393
+ ],
+ "cont_taught_1_mended": [
+  0.1608,
+  0.1277,
+  0.1939
+ ],
+ "order_taught_2_mended": [
+  0.0932,
+  -0.0167,
+  0.2031
+ ],
+ "cont_taught_2_mended": [
+  0.1425,
+  0.1084,
+  0.1765
+ ],
+ "order_silent_1_mended": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_silent_1_mended": [
+  -0.0136,
+  -0.0363,
+  0.0091
+ ],
+ "order_hour_1_mended": [
+  0.001,
+  -0.0242,
+  0.0263
+ ],
+ "cont_hour_1_mended": [
+  0.2033,
+  0.1701,
+  0.2365
+ ],
+ "order_alone_1_mended": [
+  0.0125,
+  -0.007,
+  0.032
+ ],
+ "cont_alone_1_mended": [
+  0.1448,
+  0.1171,
+  0.1724
+ ],
+ "learn_order_1_mended": [
+  -0.1003,
+  -0.2095,
+  0.0089
+ ],
+ "untaught_order_1_mended": [
+  -0.2388,
+  -0.2892,
+  -0.1884
+ ],
+ "learn_order_2_mended": [
+  -0.1456,
+  -0.2526,
+  -0.0385
+ ],
+ "untaught_order_2_mended": [
+  -0.2388,
+  -0.2892,
+  -0.1884
+ ],
+ "memory_order_2_mended": [
+  -0.0682,
+  -0.1251,
+  -0.0114
+ ],
+ "unused_order_2_mended": [
+  -0.0693,
+  -0.1197,
+  -0.0189
+ ],
+ "learn_cont_1_mended": [
+  -0.0074,
+  -0.0501,
+  0.0354
+ ],
+ "untaught_cont_1_mended": [
+  -0.1661,
+  -0.2064,
+  -0.1257
+ ],
+ "learn_cont_2_mended": [
+  -0.0257,
+  -0.071,
+  0.0196
+ ],
+ "untaught_cont_2_mended": [
+  -0.1879,
+  -0.2234,
+  -0.1523
+ ],
+ "memory_cont_2_mended": [
+  0.1229,
+  0.0885,
+  0.1573
+ ],
+ "unused_cont_2_mended": [
+  -0.094,
+  -0.1235,
+  -0.0645
+ ],
+ "adapt_1_mended": [
+  0.238,
+  0.1737,
+  0.3024
+ ],
+ "adapt_back_1_mended": [
+  0.2694,
+  0.2001,
+  0.3387
+ ],
+ "unchanged_1_mended": [
+  -0.3746,
+  -0.4522,
+  -0.297
+ ],
+ "hz_low_1_mended": [
+  5.0154,
+  4.9953,
+  5.0354
+ ],
+ "hz_high_1_mended": [
+  5.1364,
+  5.1115,
+  5.1614
+ ],
+ "fullest_1_mended": [
+  55.4224,
+  50.4837,
+  60.361
+ ],
+ "grown_1_mended": [
+  747.3125,
+  716.5148,
+  778.1102
+ ],
+ "use_1_mended": [
+  3.3985,
+  3.2774,
+  3.5195
+ ],
+ "sparks_1_mended": [
+  3.0833,
+  2.9532,
+  3.2135
+ ],
+ "adapt_2_mended": [
+  0.2536,
+  0.1906,
+  0.3166
+ ],
+ "adapt_back_2_mended": [
+  0.27,
+  0.2133,
+  0.3266
+ ],
+ "unchanged_2_mended": [
+  -0.3301,
+  -0.4079,
+  -0.2524
+ ],
+ "hz_low_2_mended": [
+  5.009,
+  4.9886,
+  5.0295
+ ],
+ "hz_high_2_mended": [
+  5.1364,
+  5.1115,
+  5.1614
+ ],
+ "fullest_2_mended": [
+  55.4224,
+  50.4837,
+  60.361
+ ],
+ "grown_2_mended": [
+  744.3958,
+  717.8522,
+  770.9394
+ ],
+ "use_2_mended": [
+  3.4767,
+  3.3644,
+  3.589
+ ],
+ "sparks_2_mended": [
+  3.1042,
+  2.965,
+  3.2434
+ ],
+ "order_young_kept_off": [
+  0.1125,
+  0.0435,
+  0.1815
+ ],
+ "cont_young_kept_off": [
+  0.2839,
+  0.2338,
+  0.334
+ ],
+ "order_taught_1_kept_off": [
+  0.0318,
+  -0.0057,
+  0.0692
+ ],
+ "cont_taught_1_kept_off": [
+  0.083,
+  0.0314,
+  0.1345
+ ],
+ "order_taught_2_kept_off": [
+  0.0078,
+  -0.0218,
+  0.0374
+ ],
+ "cont_taught_2_kept_off": [
+  0.0897,
+  0.0399,
+  0.1395
+ ],
+ "order_silent_1_kept_off": [
+  0.0099,
+  -0.0021,
+  0.0219
+ ],
+ "cont_silent_1_kept_off": [
+  0.007,
+  -0.0211,
+  0.0351
+ ],
+ "order_hour_1_kept_off": [
+  -0.0021,
+  -0.0245,
+  0.0204
+ ],
+ "cont_hour_1_kept_off": [
+  0.1049,
+  0.059,
+  0.1508
+ ],
+ "learn_order_1_kept_off": [
+  -0.0245,
+  -0.0647,
+  0.0157
+ ],
+ "untaught_order_1_kept_off": [
+  -0.0562,
+  -0.0908,
+  -0.0217
+ ],
+ "learn_order_2_kept_off": [
+  -0.0484,
+  -0.0845,
+  -0.0123
+ ],
+ "untaught_order_2_kept_off": [
+  -0.0562,
+  -0.0908,
+  -0.0217
+ ],
+ "memory_order_2_kept_off": [
+  -0.018,
+  -0.0453,
+  0.0094
+ ],
+ "unused_order_2_kept_off": [
+  -0.006,
+  -0.0225,
+  0.0105
+ ],
+ "learn_cont_1_kept_off": [
+  -0.059,
+  -0.1171,
+  -0.0008
+ ],
+ "untaught_cont_1_kept_off": [
+  -0.1357,
+  -0.1887,
+  -0.0826
+ ],
+ "learn_cont_2_kept_off": [
+  -0.0522,
+  -0.1101,
+  0.0056
+ ],
+ "untaught_cont_2_kept_off": [
+  -0.1426,
+  -0.1987,
+  -0.0865
+ ],
+ "memory_cont_2_kept_off": [
+  0.0634,
+  0.0194,
+  0.1074
+ ],
+ "unused_cont_2_kept_off": [
+  -0.0345,
+  -0.0613,
+  -0.0078
+ ],
+ "adapt_1_kept_off": [
+  0.2887,
+  0.2025,
+  0.3748
+ ],
+ "adapt_back_1_kept_off": [
+  0.2562,
+  0.1666,
+  0.3457
+ ],
+ "unchanged_1_kept_off": [
+  -0.3291,
+  -0.4241,
+  -0.2341
+ ],
+ "hz_low_1_kept_off": [
+  4.6202,
+  4.4466,
+  4.7938
+ ],
+ "hz_high_1_kept_off": [
+  4.8227,
+  4.631,
+  5.0144
+ ],
+ "fullest_1_kept_off": [
+  54.4873,
+  49.8682,
+  59.1064
+ ],
+ "grown_1_kept_off": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "use_1_kept_off": [
+  400.3609,
+  346.0927,
+  454.6291
+ ],
+ "sparks_1_kept_off": [
+  3.0208,
+  2.9667,
+  3.0749
+ ],
+ "adapt_2_kept_off": [
+  0.3006,
+  0.2035,
+  0.3977
+ ],
+ "adapt_back_2_kept_off": [
+  0.2537,
+  0.1638,
+  0.3436
+ ],
+ "unchanged_2_kept_off": [
+  -0.3166,
+  -0.4253,
+  -0.2078
+ ],
+ "hz_low_2_kept_off": [
+  4.6058,
+  4.4401,
+  4.7715
+ ],
+ "hz_high_2_kept_off": [
+  4.8752,
+  4.6882,
+  5.0623
+ ],
+ "fullest_2_kept_off": [
+  54.4873,
+  49.8682,
+  59.1064
+ ],
+ "grown_2_kept_off": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "use_2_kept_off": [
+  803.3131,
+  691.4211,
+  915.2051
+ ],
+ "sparks_2_kept_off": [
+  3.0833,
+  2.9786,
+  3.1881
+ ],
+ "order_young_runtime": [
+  0.0844,
+  0.0235,
+  0.1452
+ ],
+ "cont_young_runtime": [
+  0.7112,
+  0.6536,
+  0.7688
+ ],
+ "order_taught_1_runtime": [
+  0.0094,
+  -0.0307,
+  0.0495
+ ],
+ "cont_taught_1_runtime": [
+  0.719,
+  0.6459,
+  0.7921
+ ],
+ "order_taught_2_runtime": [
+  0.0052,
+  -0.037,
+  0.0474
+ ],
+ "cont_taught_2_runtime": [
+  0.7311,
+  0.6633,
+  0.7989
+ ],
+ "order_silent_1_runtime": [
+  0.0146,
+  -0.0204,
+  0.0496
+ ],
+ "cont_silent_1_runtime": [
+  0.0088,
+  -0.021,
+  0.0387
+ ],
+ "order_hour_1_runtime": [
+  -0.0,
+  -0.0281,
+  0.0281
+ ],
+ "cont_hour_1_runtime": [
+  0.0198,
+  -0.015,
+  0.0546
+ ],
+ "learn_order_1_runtime": [
+  -0.0328,
+  -0.0792,
+  0.0136
+ ],
+ "untaught_order_1_runtime": [
+  -0.0422,
+  -0.0726,
+  -0.0118
+ ],
+ "learn_order_2_runtime": [
+  -0.037,
+  -0.09,
+  0.016
+ ],
+ "untaught_order_2_runtime": [
+  -0.0422,
+  -0.0726,
+  -0.0118
+ ],
+ "memory_order_2_runtime": [
+  -0.0047,
+  -0.0359,
+  0.0265
+ ],
+ "unused_order_2_runtime": [
+  0.0099,
+  -0.0109,
+  0.0307
+ ],
+ "learn_cont_1_runtime": [
+  0.3634,
+  0.2889,
+  0.4379
+ ],
+ "untaught_cont_1_runtime": [
+  -0.3542,
+  -0.3949,
+  -0.3134
+ ],
+ "learn_cont_2_runtime": [
+  0.3755,
+  0.3127,
+  0.4382
+ ],
+ "untaught_cont_2_runtime": [
+  -0.3523,
+  -0.3908,
+  -0.3138
+ ],
+ "memory_cont_2_runtime": [
+  -0.3397,
+  -0.3916,
+  -0.2879
+ ],
+ "unused_cont_2_runtime": [
+  -0.3507,
+  -0.3936,
+  -0.3077
+ ],
+ "adapt_1_runtime": [
+  -0.0909,
+  -0.2128,
+  0.0309
+ ],
+ "adapt_back_1_runtime": [
+  0.1406,
+  0.0008,
+  0.2805
+ ],
+ "unchanged_1_runtime": [
+  -0.7611,
+  -0.8904,
+  -0.6317
+ ],
+ "hz_low_1_runtime": [
+  4.466,
+  4.3079,
+  4.624
+ ],
+ "hz_high_1_runtime": [
+  4.6506,
+  4.4589,
+  4.8423
+ ],
+ "fullest_1_runtime": [
+  54.4873,
+  49.8682,
+  59.1064
+ ],
+ "grown_1_runtime": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "use_1_runtime": [
+  701.9942,
+  624.6316,
+  779.3569
+ ],
+ "sparks_1_runtime": [
+  3.1042,
+  2.965,
+  3.2434
+ ],
+ "adapt_2_runtime": [
+  -0.1146,
+  -0.2421,
+  0.0129
+ ],
+ "adapt_back_2_runtime": [
+  0.2132,
+  0.0772,
+  0.3491
+ ],
+ "unchanged_2_runtime": [
+  -0.7208,
+  -0.8435,
+  -0.598
+ ],
+ "hz_low_2_runtime": [
+  4.4628,
+  4.3054,
+  4.6202
+ ],
+ "hz_high_2_runtime": [
+  4.6964,
+  4.5143,
+  4.8785
+ ],
+ "fullest_2_runtime": [
+  54.4873,
+  49.8682,
+  59.1064
+ ],
+ "grown_2_runtime": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "use_2_runtime": [
+  1386.5822,
+  1232.1292,
+  1541.0352
+ ],
+ "sparks_2_runtime": [
+  3.125,
+  2.9587,
+  3.2913
+ ],
+ "learn_order_1_mended_less_kept": [
+  0.0698,
+  -0.0585,
+  0.1981
+ ],
+ "learn_cont_1_mended_less_kept": [
+  0.0405,
+  -0.0138,
+  0.0948
+ ],
+ "adapt_1_mended_less_kept": [
+  -0.0476,
+  -0.135,
+  0.0399
+ ],
+ "adapt_back_1_mended_less_kept": [
+  -0.0339,
+  -0.1232,
+  0.0553
+ ],
+ "learn_order_2_mended_less_kept": [
+  0.0292,
+  -0.0988,
+  0.1572
+ ],
+ "learn_cont_2_mended_less_kept": [
+  0.04,
+  -0.0297,
+  0.1097
+ ],
+ "memory_order_2_mended_less_kept": [
+  -0.0443,
+  -0.1276,
+  0.0391
+ ],
+ "memory_cont_2_mended_less_kept": [
+  0.0464,
+  0.003,
+  0.0899
+ ],
+ "adapt_2_mended_less_kept": [
+  -0.0414,
+  -0.1389,
+  0.0561
+ ],
+ "adapt_back_2_mended_less_kept": [
+  -0.0263,
+  -0.1142,
+  0.0615
+ ],
+ "order_young_mended_less_kept": [
+  0.1042,
+  -0.0226,
+  0.231
+ ],
+ "order_taught_1_mended_less_kept": [
+  0.1219,
+  0.0082,
+  0.2356
+ ],
+ "order_taught_2_mended_less_kept": [
+  0.0813,
+  -0.0405,
+  0.203
+ ],
+ "order_hour_1_mended_less_kept": [
+  0.0167,
+  -0.0506,
+  0.0839
+ ],
+ "cont_young_mended_less_kept": [
+  0.0017,
+  -0.0527,
+  0.0561
+ ],
+ "cont_taught_1_mended_less_kept": [
+  0.0414,
+  -0.0048,
+  0.0875
+ ],
+ "cont_taught_2_mended_less_kept": [
+  0.0408,
+  -0.0141,
+  0.0957
+ ],
+ "cont_hour_1_mended_less_kept": [
+  0.0671,
+  0.0237,
+  0.1105
+ ],
+ "learn_order_1_kept_less_kept_off": [
+  -0.1456,
+  -0.2134,
+  -0.0777
+ ],
+ "learn_cont_1_kept_less_kept_off": [
+  0.0111,
+  -0.0599,
+  0.0821
+ ],
+ "adapt_1_kept_less_kept_off": [
+  -0.0031,
+  -0.1165,
+  0.1103
+ ],
+ "adapt_back_1_kept_less_kept_off": [
+  0.0472,
+  -0.0554,
+  0.1498
+ ],
+ "learn_order_2_kept_less_kept_off": [
+  -0.1263,
+  -0.2078,
+  -0.0448
+ ],
+ "learn_cont_2_kept_less_kept_off": [
+  -0.0134,
+  -0.0882,
+  0.0613
+ ],
+ "memory_order_2_kept_less_kept_off": [
+  -0.006,
+  -0.0673,
+  0.0553
+ ],
+ "memory_cont_2_kept_less_kept_off": [
+  0.0131,
+  -0.0388,
+  0.0649
+ ],
+ "adapt_2_kept_less_kept_off": [
+  -0.0057,
+  -0.1367,
+  0.1253
+ ],
+ "adapt_back_2_kept_less_kept_off": [
+  0.0426,
+  -0.0665,
+  0.1517
+ ],
+ "order_young_kept_less_kept_off": [
+  0.2609,
+  0.1453,
+  0.3766
+ ],
+ "order_taught_1_kept_less_kept_off": [
+  -0.0151,
+  -0.0808,
+  0.0506
+ ],
+ "order_taught_2_kept_less_kept_off": [
+  0.0042,
+  -0.0539,
+  0.0623
+ ],
+ "order_hour_1_kept_less_kept_off": [
+  -0.0135,
+  -0.0828,
+  0.0557
+ ],
+ "cont_young_kept_less_kept_off": [
+  0.0507,
+  -0.0014,
+  0.1028
+ ],
+ "cont_taught_1_kept_less_kept_off": [
+  0.0364,
+  -0.0314,
+  0.1043
+ ],
+ "cont_taught_2_kept_less_kept_off": [
+  0.0119,
+  -0.0545,
+  0.0783
+ ],
+ "cont_hour_1_kept_less_kept_off": [
+  0.0313,
+  -0.0247,
+  0.0873
+ ],
+ "learn_order_1_kept_less_runtime": [
+  -0.1372,
+  -0.221,
+  -0.0535
+ ],
+ "learn_cont_1_kept_less_runtime": [
+  -0.4113,
+  -0.4899,
+  -0.3326
+ ],
+ "adapt_1_kept_less_runtime": [
+  0.3765,
+  0.217,
+  0.5361
+ ],
+ "adapt_back_1_kept_less_runtime": [
+  0.1627,
+  0.0164,
+  0.309
+ ],
+ "learn_order_2_kept_less_runtime": [
+  -0.1378,
+  -0.231,
+  -0.0445
+ ],
+ "learn_cont_2_kept_less_runtime": [
+  -0.4412,
+  -0.5155,
+  -0.3668
+ ],
+ "memory_order_2_kept_less_runtime": [
+  -0.0193,
+  -0.0845,
+  0.0459
+ ],
+ "memory_cont_2_kept_less_runtime": [
+  0.4162,
+  0.3508,
+  0.4816
+ ],
+ "adapt_2_kept_less_runtime": [
+  0.4095,
+  0.2558,
+  0.5632
+ ],
+ "adapt_back_2_kept_less_runtime": [
+  0.0831,
+  -0.0588,
+  0.225
+ ],
+ "order_young_kept_less_runtime": [
+  0.2891,
+  0.1613,
+  0.4169
+ ],
+ "order_taught_1_kept_less_runtime": [
+  0.0073,
+  -0.0572,
+  0.0718
+ ],
+ "order_taught_2_kept_less_runtime": [
+  0.0068,
+  -0.0618,
+  0.0754
+ ],
+ "order_hour_1_kept_less_runtime": [
+  -0.0156,
+  -0.0888,
+  0.0575
+ ],
+ "cont_young_kept_less_runtime": [
+  -0.3766,
+  -0.4427,
+  -0.3106
+ ],
+ "cont_taught_1_kept_less_runtime": [
+  -0.5996,
+  -0.673,
+  -0.5261
+ ],
+ "cont_taught_2_kept_less_runtime": [
+  -0.6295,
+  -0.7063,
+  -0.5527
+ ],
+ "cont_hour_1_kept_less_runtime": [
+  0.1164,
+  0.0586,
+  0.1742
+ ],
+ "verdict": {
+  "kept_1": {
+   "answer": "no",
+   "lines": {
+    "learn_order_1": "no",
+    "learn_cont_1": "no",
+    "adapt_1": "yes",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.042
+  },
+  "kept_2": {
+   "answer": "no",
+   "lines": {
+    "learn_order_2": "no",
+    "learn_cont_2": "no",
+    "memory_order_2": "no use",
+    "memory_cont_2": "yes",
+    "adapt_2": "yes",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.021
+  },
+  "mended_1": {
+   "answer": "undecided",
+   "lines": {
+    "learn_order_1": "undecided",
+    "learn_cont_1": "undecided",
+    "adapt_1": "yes",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.167
+  },
+  "mended_2": {
+   "answer": "no",
+   "lines": {
+    "learn_order_2": "no",
+    "learn_cont_2": "undecided",
+    "memory_order_2": "no",
+    "memory_cont_2": "yes",
+    "adapt_2": "yes",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.021
+  },
+  "kept_off_1": {
+   "answer": "no",
+   "lines": {
+    "learn_order_1": "undecided",
+    "learn_cont_1": "no",
+    "adapt_1": "yes",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.042
+  },
+  "kept_off_2": {
+   "answer": "no",
+   "lines": {
+    "learn_order_2": "no",
+    "learn_cont_2": "undecided",
+    "memory_order_2": "no use",
+    "memory_cont_2": "yes",
+    "adapt_2": "yes",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.0
+  },
+  "runtime_1": {
+   "answer": "undecided",
+   "lines": {
+    "learn_order_1": "undecided",
+    "learn_cont_1": "yes",
+    "adapt_1": "undecided",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.042
+  },
+  "runtime_2": {
+   "answer": "no",
+   "lines": {
+    "learn_order_2": "undecided",
+    "learn_cont_2": "yes",
+    "memory_order_2": "no use",
+    "memory_cont_2": "no",
+    "adapt_2": "undecided",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.0
+  }
+ }
+}

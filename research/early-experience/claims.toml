@@ -966,3 +966,40 @@ value = 0.9387
 tolerance = 1.4
 command = "python research/early-experience/code/again.py --out {out}"
 result = "research/early-experience/results/exp11/result.json"
+
+# C088〜C090: 実験3・4・5の「細胞の働き」（C034、C044、C052）を、まだ生まれていない細胞を黙らせて数え直したもの。配線も乱数も元の実験と同じなので、
+# 新しい証拠ではなく、元の主張の測り方の訂正（discussion.md）。線の結果は変わらない。4 並列で約 40 分・24 分・18 分。
+# 許容幅は、元の主張と同じにした。
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい細胞を足すと、細胞の働きに出る前の経験の跡は減る（何もしない場 = 1。線のない参考。C034 の数え直し）"
+metric = "roles_first_born"
+value = 0.7309
+tolerance = 0.16
+command = "python research/early-experience/code/hushed.py --exp exp3 --out {out}"
+result = "research/early-experience/results/hushed_exp3/result.json"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足し続けると、2〜4 回目の経験は細胞の働きにも、小さいが出る（足さない場との差。C044 の数え直し）"
+metric = "roles_later_steady_minus_none"
+value = 0.1064
+tolerance = 0.07
+command = "python research/early-experience/code/hushed.py --exp exp4 --out {out}"
+result = "research/early-experience/results/hushed_exp4/result.json"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一定の間隔で足しても、2〜4 回目の経験は細胞の働きに、小さいが出る（足さない場との差。C052 の数え直し）"
+metric = "roles_later_regular_minus_none"
+value = 0.0498
+tolerance = 0.05
+command = "python research/early-experience/code/hushed.py --exp exp5 --out {out}"
+result = "research/early-experience/results/hushed_exp5/result.json"
