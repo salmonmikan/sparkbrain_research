@@ -1,0 +1,68 @@
+
+order
+| kept | 53 [40, 65] | 44 [31, 57] | 47 [35, 60] | 41 [26, 56] |
+| silent |  | 0 [-0, 0] | 38 [25, 51] | 8 [1, 14] |
+| fading |  | 44 [31, 57] | 46 [33, 59] | 39 [26, 53] |
+| as_is | 49 [36, 62] | 47 [34, 60] | 42 [28, 55] | 40 [27, 53] |
+
+own
+| kept | 55 [43, 67] | 46 [34, 59] | 54 [42, 66] | 47 [34, 60] |
+| silent |  | 0 [-0, 0] | 43 [31, 56] | 8 [2, 14] |
+| fading |  | 46 [34, 59] | 52 [40, 65] | 45 [33, 57] |
+| as_is | 53 [41, 66] | 52 [40, 64] | 49 [37, 60] | 47 [35, 59] |
+
+other
+| kept | 2 [0, 5] | 2 [-0, 4] | 6 [2, 11] | 6 [1, 11] |
+| silent |  | 0 [0, 0] | 5 [1, 10] | 1 [0, 2] |
+| fading |  | 2 [-0, 4] | 7 [2, 12] | 5 [1, 10] |
+| as_is | 4 [0, 8] | 5 [0, 10] | 7 [2, 12] | 7 [2, 12] |
+
+new_first
+| kept | 4 [1, 7] | 6 [2, 9] | 75 [68, 82] | 90 [85, 94] |
+| silent |  | 48 [45, 51] | 84 [77, 91] | 50 [46, 54] |
+| fading |  | 6 [2, 9] | 82 [76, 87] | 47 [38, 56] |
+| as_is | 4 [0, 7] | 48 [40, 56] | 98 [94, 101] | 89 [83, 95] |
+
+sparks
+| kept | 3.01 | 3.01 | 5.97 | 5.97 |
+| silent |  | 3.01 | 6.03 | 6.03 |
+| fading |  | 3.01 | 5.98 | 5.98 |
+| as_is | 3.03 | 0.00 | 3.02 | 3.01 |
+
+grown
+| kept | 898.54 | 898.54 | 935.82 | 935.82 |
+| silent |  | 898.54 | 919.57 | 919.57 |
+| fading |  | 898.54 | 935.74 | 935.74 |
+| as_is | 911.62 | 911.62 | 947.43 | 947.43 |
+
+hz
+| kept | 5.02 | 5.05 | 5.22 | 5.26 |
+| silent |  | 0.72 | 4.69 | 1.27 |
+| fading |  | 5.05 | 5.22 | 5.10 |
+| as_is | 4.90 | 4.98 | 4.86 | 4.98 |
+
+alone_runs
+| kept | 17.04 | 15.42 | 23.19 | 20.14 |
+| silent |  | 0.04 | 16.24 | 1.01 |
+| fading |  | 15.42 | 22.94 | 17.89 |
+| as_is | 14.55 | 16.12 | 17.44 | 19.25 |
+
+order_1h             44 [31, 57]  up 38 down 3
+rule_1h           -42 [-47, -38]  up 0 down 48
+rule_2h              39 [33, 46]  up 46 down 0
+order_2h             33 [21, 46]  up 38 down 6
+mark                 42 [33, 51]  up 44 down 1
+as_cells          -42 [-50, -35]  up 0 down 45
+price                 6 [-3, 15]  up 22 down 18
+{"order_1h": true, "rule_1h": true, "relearned": true, "rule_2h": true, "order_2h": true, "all": true, "old_rule_returns": true, "needs_cells": true, "order_gains": false, "order_loses": false}
+
+afterwards
+kept: order, alone - taught -8 [-16, -0]
+kept: new_first, alone - taught 2 [-3, 6]
+kept: order, again - new32 -7 [-13, -0]
+kept: new_first, again - new32 15 [7, 22]
+as_is: order, alone - taught -2 [-8, 3]
+as_is: new_first, alone - taught 44 [36, 53]
+as_is: order, again - new32 -2 [-6, 3]
+as_is: new_first, again - new32 -9 [-14, -3]
+wirings (kept) of 48: old rule first after an hour 48, new rule first at the end 48, half the order at the end 32, all three 32

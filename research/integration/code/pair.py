@@ -27,6 +27,9 @@ class Arm:
     counted: float = shared.COUNTED
     replay: bool = True  # False: the time alone passes without any firing
     change: bool = True  # False: as much time as the changed rule takes, without it
+    noise: bool = False  # born units hear the field's noise and keep their own threshold in range
+    held: bool = False  # being held back does not wear off with time
+    fire: bool = False  # their links are kept by firing together, as the field's own links are
 
 
 @dataclass(frozen=True)
@@ -37,6 +40,17 @@ class Plan:
     new: tuple[int, ...] = (16, 32)  # rounds with the new rests after which it is read
     tries: int = 12
     order_first: bool = True
+    again_s: int = 0  # alone once more after the changed rule
+
+
+def sparks(arm: Arm) -> Any:
+    if not arm.sparks:
+        return NONE
+    if not (arm.noise or arm.fire or arm.held):
+        return SPARKS
+    keep_by = "fire" if arm.fire else "hit"
+    way = replace(SPARKS, ease_s=1e9) if arm.held else SPARKS
+    return replace(way, birth=replace(OWN, homeo=arm.noise, keep=keep_by))
 
 
 def runs_on(g: Any, seed: int, topology: int, owner: Any, who: list[int]) -> list[float]:
@@ -67,8 +81,8 @@ def live(
     lesson = plan.cycles * order.EVERY_MS + order.REST_MS
     total = order.TRAIN_SETTLE_MS + lesson + int(wait.sum()) + wait.size * turn.GAP
     life = shared.in_shared(
-        hush.Hush, 1_000_000 + seed, SPARKS if arm.sparks else NONE,
-        total + plan.alone_s * 1000 + 1000, topology,
+        hush.Hush, 1_000_000 + seed, sparks(arm),
+        total + (plan.alone_s + plan.again_s) * 1000 + 1000, topology,
     )  # fmt: skip
     g, pairs = life.g, turn.stimuli(seed)
     g.counted(arm.counted)
@@ -109,6 +123,13 @@ def live(
             life.run(order.EVERY_MS)
         life.run(order.REST_MS)
 
+    def alone(s: int) -> None:
+        if arm.replay:
+            life.run(s * 1000)
+        else:
+            g.wither(s * 1000)
+            life.reap()
+
     life.run(order.TRAIN_SETTLE_MS)
     if plan.order_first:
         teach()
@@ -116,11 +137,7 @@ def live(
     if not plan.order_first:
         teach()
     look("taught")
-    if arm.replay:
-        life.run(plan.alone_s * 1000)
-    else:
-        g.wither(plan.alone_s * 1000)
-        life.reap()
+    alone(plan.alone_s)
     look("alone")
     done = plan.old
     for k in plan.new:
@@ -131,6 +148,9 @@ def live(
             life.run(int(more.sum()) + more.size * turn.GAP)
         done = plan.old + k
         look(f"new{k}")
+    if plan.again_s:
+        alone(plan.again_s)
+        look("again")
     return out
 
 

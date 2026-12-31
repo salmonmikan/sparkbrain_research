@@ -23,7 +23,7 @@ def cell(x: list[float]) -> str:
 def main() -> None:
     root = Path(sys.argv[1])
     rows = [r for r in both.cut(both.read(root), both.FIRST, both.NEED) if r["usable"]]
-    got = both.over_wirings(rows)
+    got = both.over_wirings(rows, both.EXP1)
 
     def across(values: list[float]) -> str:
         return cell(keep.amount.interval(np.array(values), both.LEVEL))
@@ -35,7 +35,7 @@ def main() -> None:
             form = cell if what in ("order", "own", "other", "new_first") else "{0[0]:.2f}".format
             print(f"| {arm} | " + " | ".join(form(got[k]) if k in got else "" for k in keys) + " |")
     print()
-    for k in both.LINES:
+    for k in (*both.PAIRS, "half"):
         print(f"{k:14}{cell(got[k]):>18}  up {got[f'up_{k}']} down {got[f'down_{k}']}")
     print(json.dumps(got["verdict"]))
     print("\nafterwards")
