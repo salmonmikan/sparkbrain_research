@@ -5,8 +5,8 @@ question = "2 つの順が途中で同じ場所を通るとき、どこから来
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves"]
-prs = [375, 377, 383]
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4"]
+prs = [375, 377, 383, 389]
 updated = 2026-12-31
 +++
 
@@ -25,7 +25,9 @@ updated = 2026-12-31
   選ばれた細胞は来た道を聞き分けているのに、続きを分ける力が小さい。
 - **そのあとの小さな試し（[記録](notes/tries3_20261231.md)、証拠ではない）**: 足りないのは伝える側。
   選ばれた直後に来た刺激へ一度だけ広く伝える決まりは、順を知らなくても、人が置いた形とほぼ同じだけ分かれた。
-- **実験 4（[計画](notes/exp4_plan_20261231.md)）**: その決まりを、線を先に決めて新しい配線 64 通りで確かめている。
+- **実験 4（[報告](notes/exp4_20261231.md)、C016〜C018）**: その決まりは新しい配線 64 通りでも効き、3 つの線をすべて満たした。
+  分かれ方は 6.4 から 14.5 ポイントに増え、増えた分はこの細胞が運ぶ。場は教わる間に、来た道で鳴る細胞を手に入れて、続きを分けられる。
+  ただし、もう一方の終わりも 49% 鳴り、選んでつなぐのはプログラム。次は、続きが変わったときに覚え直せるか。
 
 ## 決まったこと
 

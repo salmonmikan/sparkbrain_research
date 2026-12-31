@@ -1,0 +1,62 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "285ca4ad",
+ "metrics": {
+  "topology": 4938,
+  "assemblies": 26,
+  "clear": 0.1167
+ },
+ "created": "2026-12-31T20:00:36+09:00",
+ "command": "python research/shared-middle/code/birth.py --out research/shared-middle/results/exp4/topology4938 --topology 4938 --seeds 9870 9876",
+ "raw": [
+  "research/shared-middle/results/exp4/topology4938/raw.npz"
+ ],
+ "seeds": [
+  9870,
+  9871,
+  9872,
+  9873,
+  9874,
+  9875
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 4938,
+  "branches": 20
+ }
+}

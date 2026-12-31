@@ -9,16 +9,29 @@ sys.path.insert(0, str(Path(__file__).parent))
 import base  # first: it puts the shared code on the path
 
 # isort: split
-import birth
 import made
-import once
 import pairs
 import two
+
+PLAIN = dict(vars(made)), pairs.Sets
+import birth  # noqa: E402 (importing it changes made and pairs; each test here gets that, others not)
+import once  # noqa: E402
+
+BORN = {k: v for k, v in vars(made).items() if v is not PLAIN[0].get(k)}
+vars(made).update(PLAIN[0])
+pairs.Sets = PLAIN[1]
 
 TOP = 571
 AT = dict(zip(two.NAMES, (1, 18, 38, 12, 25, 30), strict=True))
 WAYS = base.orders("shared", "X")
 TAUGHT = [base.stroke("".join(w), AT) for w in WAYS]
+
+
+@pytest.fixture(autouse=True)
+def as_in_the_experiment(monkeypatch):
+    monkeypatch.setattr(pairs, "Sets", once.Once)
+    for name, value in BORN.items():
+        monkeypatch.setattr(made, name, value)
 
 
 @pytest.mark.parametrize("kind", ["pair", "now"])

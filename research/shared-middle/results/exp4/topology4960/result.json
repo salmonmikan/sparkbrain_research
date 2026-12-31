@@ -1,0 +1,115 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "285ca4ad",
+ "metrics": {
+  "topology": 4960,
+  "assemblies": 30,
+  "clear": 0.2417,
+  "set_own_once_X": 0.7323,
+  "set_other_once_X": 0.5234,
+  "set_own_once_Y": 0.7962,
+  "set_other_once_Y": 0.6745,
+  "set_own_same_X": 0.7554,
+  "set_other_same_X": 0.7964,
+  "set_own_same_Y": 0.8083,
+  "set_other_same_Y": 0.7965,
+  "rest_none": 0.1438,
+  "own_start_none": 0.5313,
+  "other_start_none": 0.5042,
+  "lead_start_none": 0.0271,
+  "own_both_none": 0.4563,
+  "other_both_none": 0.4917,
+  "lead_both_none": -0.0354,
+  "way0_none": 0.0583,
+  "gain_none": 0.3125,
+  "own_off_none": 0.4563,
+  "other_off_none": 0.4917,
+  "lead_off_none": -0.0354,
+  "way1_none": -0.1292,
+  "sets_none": 0.0,
+  "complete_none": 0.0,
+  "rest_once": 0.15,
+  "own_start_once": 0.5604,
+  "other_start_once": 0.5208,
+  "lead_start_once": 0.0396,
+  "own_both_once": 0.7458,
+  "other_both_once": 0.6208,
+  "lead_both_once": 0.125,
+  "way0_once": 0.2625,
+  "gain_once": 0.5958,
+  "own_off_once": 0.225,
+  "other_off_once": 0.1333,
+  "lead_off_once": 0.0917,
+  "way1_once": -0.0125,
+  "sets_once": 3.9167,
+  "complete_once": 1.0,
+  "rest_same": 0.1854,
+  "own_start_same": 0.5917,
+  "other_start_same": 0.45,
+  "lead_start_same": 0.1417,
+  "own_both_same": 0.7208,
+  "other_both_same": 0.5938,
+  "lead_both_same": 0.1271,
+  "way0_same": 0.3667,
+  "gain_same": 0.5354,
+  "own_off_same": 0.2708,
+  "other_off_same": 0.1583,
+  "lead_off_same": 0.1125,
+  "way1_same": -0.1125,
+  "sets_same": 3.4167,
+  "complete_same": 0.25
+ },
+ "created": "2026-12-31T20:21:10+09:00",
+ "command": "python research/shared-middle/code/birth.py --out research/shared-middle/results/exp4/topology4960 --topology 4960 --seeds 9870 9876",
+ "raw": [
+  "research/shared-middle/results/exp4/topology4960/raw.npz"
+ ],
+ "seeds": [
+  9870,
+  9871,
+  9872,
+  9873,
+  9874,
+  9875
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 4960,
+  "branches": 20
+ }
+}
