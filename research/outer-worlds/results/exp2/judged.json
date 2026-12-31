@@ -1,0 +1,756 @@
+{
+ "lines": {
+  "step6": {
+   "K0_the_measure_is_sound": false,
+   "K1_direction_is_left_in_the_links": false,
+   "K2_direction_shows_in_the_answer": null
+  },
+  "step25": {
+   "K0_the_measure_is_sound": false,
+   "K1_direction_is_left_in_the_links": false,
+   "K2_direction_shows_in_the_answer": null
+  },
+  "step60": {
+   "K0_the_measure_is_sound": true,
+   "K1_direction_is_left_in_the_links": false,
+   "K2_direction_shows_in_the_answer": false
+  }
+ },
+ "mean_low_high": {
+  "links_left__step6__R": [
+   0.8314,
+   0.7987,
+   0.866
+  ],
+  "links_left__step6__L": [
+   0.8451,
+   0.8085,
+   0.8881
+  ],
+  "links_left__step6__S": [
+   0.8312,
+   0.8046,
+   0.8597
+  ],
+  "links_left__step6__N": [
+   0.3176,
+   0.3081,
+   0.3273
+  ],
+  "links_left__step6__R_minus_L": [
+   -0.0137,
+   -0.0675,
+   0.033
+  ],
+  "links_left__step6__R_minus_S": [
+   0.0003,
+   -0.0193,
+   0.0207
+  ],
+  "links_left__step6__S_minus_L": [
+   -0.014,
+   -0.0612,
+   0.0264
+  ],
+  "links_right__step6__R": [
+   0.8334,
+   0.7957,
+   0.869
+  ],
+  "links_right__step6__L": [
+   0.8306,
+   0.7847,
+   0.8707
+  ],
+  "links_right__step6__S": [
+   0.8515,
+   0.8175,
+   0.8837
+  ],
+  "links_right__step6__N": [
+   0.3181,
+   0.3073,
+   0.3289
+  ],
+  "links_right__step6__R_minus_L": [
+   0.0028,
+   -0.0457,
+   0.0617
+  ],
+  "links_right__step6__R_minus_S": [
+   -0.0181,
+   -0.0486,
+   0.013
+  ],
+  "links_right__step6__S_minus_L": [
+   0.0209,
+   -0.0134,
+   0.062
+  ],
+  "links_right_minus_left__step6__R": [
+   0.002,
+   -0.0687,
+   0.0689
+  ],
+  "links_right_minus_left__step6__L": [
+   -0.0145,
+   -0.103,
+   0.0605
+  ],
+  "links_right_minus_left__step6__S": [
+   0.0203,
+   -0.0395,
+   0.0763
+  ],
+  "links_right_minus_left__step6__N": [
+   0.0005,
+   -0.0054,
+   0.006
+  ],
+  "links_right_minus_left__step6__R_minus_L": [
+   0.0165,
+   -0.0765,
+   0.1284
+  ],
+  "links_right_minus_left__step6__R_minus_S": [
+   -0.0183,
+   -0.0657,
+   0.0285
+  ],
+  "links_right_minus_left__step6__S_minus_L": [
+   0.0349,
+   -0.0385,
+   0.122
+  ],
+  "order_lean__step6__R": [
+   -0.0039,
+   -0.0559,
+   0.0495
+  ],
+  "order_lean__step6__L": [
+   -0.0528,
+   -0.1221,
+   0.0114
+  ],
+  "order_lean__step6__S": [
+   -0.0159,
+   -0.0454,
+   0.0145
+  ],
+  "order_lean__step6__N": [
+   0.0055,
+   -0.0051,
+   0.016
+  ],
+  "order_lean__step6__R_minus_L": [
+   0.0489,
+   -0.0354,
+   0.1351
+  ],
+  "order_lean__step6__R_minus_S": [
+   0.012,
+   -0.045,
+   0.0657
+  ],
+  "order_lean__step6__S_minus_L": [
+   0.0369,
+   -0.0258,
+   0.1001
+  ],
+  "order_read__step6__R": [
+   0.722,
+   0.6893,
+   0.7554
+  ],
+  "order_read__step6__L": [
+   0.747,
+   0.7171,
+   0.7776
+  ],
+  "order_read__step6__S": [
+   0.7418,
+   0.7064,
+   0.7751
+  ],
+  "order_read__step6__N": [
+   0.6308,
+   0.6097,
+   0.6512
+  ],
+  "order_read__step6__R_minus_L": [
+   -0.0251,
+   -0.0587,
+   0.0054
+  ],
+  "order_read__step6__R_minus_S": [
+   -0.0199,
+   -0.0466,
+   0.0027
+  ],
+  "order_read__step6__S_minus_L": [
+   -0.0052,
+   -0.0393,
+   0.0288
+  ],
+  "spikes_after_touch__step6__R": [
+   27.4106,
+   22.2839,
+   33.3304
+  ],
+  "spikes_after_touch__step6__L": [
+   25.2964,
+   20.535,
+   30.0625
+  ],
+  "spikes_after_touch__step6__S": [
+   26.0136,
+   20.9648,
+   31.0876
+  ],
+  "spikes_after_touch__step6__N": [
+   14.625,
+   14.0103,
+   15.2211
+  ],
+  "spikes_after_touch__step6__R_minus_L": [
+   2.1142,
+   -5.9259,
+   9.8732
+  ],
+  "spikes_after_touch__step6__R_minus_S": [
+   1.397,
+   -3.5458,
+   6.4134
+  ],
+  "spikes_after_touch__step6__S_minus_L": [
+   0.7172,
+   -6.0115,
+   6.9342
+  ],
+  "spread_right__step6__R": [
+   -0.0103,
+   -0.1061,
+   0.0814
+  ],
+  "spread_right__step6__L": [
+   0.0436,
+   -0.0555,
+   0.1392
+  ],
+  "spread_right__step6__S": [
+   -0.0433,
+   -0.1326,
+   0.0422
+  ],
+  "spread_right__step6__N": [
+   0.0329,
+   0.0011,
+   0.0625
+  ],
+  "spread_right__step6__R_minus_L": [
+   -0.054,
+   -0.18,
+   0.0889
+  ],
+  "spread_right__step6__R_minus_S": [
+   0.0329,
+   -0.1032,
+   0.1701
+  ],
+  "spread_right__step6__S_minus_L": [
+   -0.0869,
+   -0.1832,
+   0.0101
+  ],
+  "links_left__step25__R": [
+   0.8544,
+   0.8285,
+   0.8813
+  ],
+  "links_left__step25__L": [
+   0.8441,
+   0.8167,
+   0.877
+  ],
+  "links_left__step25__S": [
+   0.8464,
+   0.8134,
+   0.8834
+  ],
+  "links_left__step25__N": [
+   0.3105,
+   0.3008,
+   0.3205
+  ],
+  "links_left__step25__R_minus_L": [
+   0.0102,
+   -0.0211,
+   0.0407
+  ],
+  "links_left__step25__R_minus_S": [
+   0.008,
+   -0.0156,
+   0.0312
+  ],
+  "links_left__step25__S_minus_L": [
+   0.0022,
+   -0.0263,
+   0.0324
+  ],
+  "links_right__step25__R": [
+   0.8399,
+   0.8147,
+   0.8657
+  ],
+  "links_right__step25__L": [
+   0.8384,
+   0.7998,
+   0.8675
+  ],
+  "links_right__step25__S": [
+   0.845,
+   0.8105,
+   0.8776
+  ],
+  "links_right__step25__N": [
+   0.3105,
+   0.2994,
+   0.3228
+  ],
+  "links_right__step25__R_minus_L": [
+   0.0016,
+   -0.0264,
+   0.0318
+  ],
+  "links_right__step25__R_minus_S": [
+   -0.0051,
+   -0.0345,
+   0.0222
+  ],
+  "links_right__step25__S_minus_L": [
+   0.0066,
+   -0.0227,
+   0.0367
+  ],
+  "links_right_minus_left__step25__R": [
+   -0.0145,
+   -0.0649,
+   0.035
+  ],
+  "links_right_minus_left__step25__L": [
+   -0.0058,
+   -0.0766,
+   0.0488
+  ],
+  "links_right_minus_left__step25__S": [
+   -0.0014,
+   -0.0724,
+   0.0626
+  ],
+  "links_right_minus_left__step25__N": [
+   0.0,
+   -0.0074,
+   0.0068
+  ],
+  "links_right_minus_left__step25__R_minus_L": [
+   -0.0087,
+   -0.0634,
+   0.0505
+  ],
+  "links_right_minus_left__step25__R_minus_S": [
+   -0.0131,
+   -0.065,
+   0.0369
+  ],
+  "links_right_minus_left__step25__S_minus_L": [
+   0.0044,
+   -0.054,
+   0.0619
+  ],
+  "order_lean__step25__R": [
+   0.0255,
+   -0.0192,
+   0.0729
+  ],
+  "order_lean__step25__L": [
+   -0.0405,
+   -0.1091,
+   0.0182
+  ],
+  "order_lean__step25__S": [
+   -0.0533,
+   -0.1141,
+   -0.0014
+  ],
+  "order_lean__step25__N": [
+   0.0039,
+   -0.0028,
+   0.0111
+  ],
+  "order_lean__step25__R_minus_L": [
+   0.066,
+   0.0017,
+   0.1394
+  ],
+  "order_lean__step25__R_minus_S": [
+   0.0788,
+   0.0042,
+   0.1747
+  ],
+  "order_lean__step25__S_minus_L": [
+   -0.0128,
+   -0.0969,
+   0.064
+  ],
+  "order_read__step25__R": [
+   0.7192,
+   0.6833,
+   0.7522
+  ],
+  "order_read__step25__L": [
+   0.6975,
+   0.6545,
+   0.7422
+  ],
+  "order_read__step25__S": [
+   0.7177,
+   0.6829,
+   0.751
+  ],
+  "order_read__step25__N": [
+   0.6342,
+   0.6087,
+   0.6585
+  ],
+  "order_read__step25__R_minus_L": [
+   0.0216,
+   -0.0186,
+   0.0693
+  ],
+  "order_read__step25__R_minus_S": [
+   0.0014,
+   -0.0232,
+   0.0272
+  ],
+  "order_read__step25__S_minus_L": [
+   0.0202,
+   -0.0191,
+   0.0646
+  ],
+  "spikes_after_touch__step25__R": [
+   26.9761,
+   21.0447,
+   33.5967
+  ],
+  "spikes_after_touch__step25__L": [
+   26.7048,
+   22.1153,
+   31.4036
+  ],
+  "spikes_after_touch__step25__S": [
+   25.1355,
+   21.0182,
+   30.6479
+  ],
+  "spikes_after_touch__step25__N": [
+   14.987,
+   14.2623,
+   15.6902
+  ],
+  "spikes_after_touch__step25__R_minus_L": [
+   0.2712,
+   -6.7773,
+   7.688
+  ],
+  "spikes_after_touch__step25__R_minus_S": [
+   1.8406,
+   -3.6196,
+   7.8226
+  ],
+  "spikes_after_touch__step25__S_minus_L": [
+   -1.5694,
+   -6.7917,
+   3.6017
+  ],
+  "spread_right__step25__R": [
+   0.0471,
+   -0.0782,
+   0.1653
+  ],
+  "spread_right__step25__L": [
+   -0.0027,
+   -0.1091,
+   0.1038
+  ],
+  "spread_right__step25__S": [
+   0.0582,
+   -0.0018,
+   0.1143
+  ],
+  "spread_right__step25__N": [
+   0.0377,
+   0.0028,
+   0.0742
+  ],
+  "spread_right__step25__R_minus_L": [
+   0.0497,
+   -0.0528,
+   0.1491
+  ],
+  "spread_right__step25__R_minus_S": [
+   -0.0112,
+   -0.1386,
+   0.1198
+  ],
+  "spread_right__step25__S_minus_L": [
+   0.0609,
+   -0.0551,
+   0.1713
+  ],
+  "links_left__step60__R": [
+   0.8572,
+   0.8307,
+   0.8855
+  ],
+  "links_left__step60__L": [
+   0.8366,
+   0.7784,
+   0.8903
+  ],
+  "links_left__step60__S": [
+   0.8824,
+   0.8603,
+   0.9049
+  ],
+  "links_left__step60__N": [
+   0.2983,
+   0.2895,
+   0.3075
+  ],
+  "links_left__step60__R_minus_L": [
+   0.0206,
+   -0.0191,
+   0.069
+  ],
+  "links_left__step60__R_minus_S": [
+   -0.0252,
+   -0.0508,
+   0.0008
+  ],
+  "links_left__step60__S_minus_L": [
+   0.0458,
+   -0.0101,
+   0.1071
+  ],
+  "links_right__step60__R": [
+   0.8354,
+   0.8091,
+   0.8612
+  ],
+  "links_right__step60__L": [
+   0.8475,
+   0.796,
+   0.8993
+  ],
+  "links_right__step60__S": [
+   0.8271,
+   0.7953,
+   0.8558
+  ],
+  "links_right__step60__N": [
+   0.2977,
+   0.2878,
+   0.3078
+  ],
+  "links_right__step60__R_minus_L": [
+   -0.0121,
+   -0.0513,
+   0.0216
+  ],
+  "links_right__step60__R_minus_S": [
+   0.0083,
+   -0.0257,
+   0.0385
+  ],
+  "links_right__step60__S_minus_L": [
+   -0.0204,
+   -0.0688,
+   0.0338
+  ],
+  "links_right_minus_left__step60__R": [
+   -0.0218,
+   -0.074,
+   0.0282
+  ],
+  "links_right_minus_left__step60__L": [
+   0.0109,
+   -0.0939,
+   0.1202
+  ],
+  "links_right_minus_left__step60__S": [
+   -0.0553,
+   -0.1079,
+   -0.0066
+  ],
+  "links_right_minus_left__step60__N": [
+   -0.0006,
+   -0.0092,
+   0.0074
+  ],
+  "links_right_minus_left__step60__R_minus_L": [
+   -0.0326,
+   -0.1188,
+   0.0394
+  ],
+  "links_right_minus_left__step60__R_minus_S": [
+   0.0335,
+   -0.0235,
+   0.0857
+  ],
+  "links_right_minus_left__step60__S_minus_L": [
+   -0.0661,
+   -0.1745,
+   0.0413
+  ],
+  "order_lean__step60__R": [
+   -0.0137,
+   -0.0351,
+   0.006
+  ],
+  "order_lean__step60__L": [
+   0.0037,
+   -0.0249,
+   0.029
+  ],
+  "order_lean__step60__S": [
+   -0.0193,
+   -0.0433,
+   0.0034
+  ],
+  "order_lean__step60__N": [
+   0.0026,
+   -0.0033,
+   0.0085
+  ],
+  "order_lean__step60__R_minus_L": [
+   -0.0174,
+   -0.0438,
+   0.0097
+  ],
+  "order_lean__step60__R_minus_S": [
+   0.0056,
+   -0.0213,
+   0.0332
+  ],
+  "order_lean__step60__S_minus_L": [
+   -0.023,
+   -0.0444,
+   -0.0006
+  ],
+  "order_read__step60__R": [
+   0.6997,
+   0.657,
+   0.7402
+  ],
+  "order_read__step60__L": [
+   0.6567,
+   0.6176,
+   0.6949
+  ],
+  "order_read__step60__S": [
+   0.652,
+   0.6092,
+   0.697
+  ],
+  "order_read__step60__N": [
+   0.5898,
+   0.5669,
+   0.6123
+  ],
+  "order_read__step60__R_minus_L": [
+   0.043,
+   0.0006,
+   0.089
+  ],
+  "order_read__step60__R_minus_S": [
+   0.0477,
+   -0.0047,
+   0.0974
+  ],
+  "order_read__step60__S_minus_L": [
+   -0.0046,
+   -0.0417,
+   0.0335
+  ],
+  "spikes_after_touch__step60__R": [
+   26.3555,
+   21.0519,
+   33.2773
+  ],
+  "spikes_after_touch__step60__L": [
+   26.5112,
+   21.2314,
+   32.8775
+  ],
+  "spikes_after_touch__step60__S": [
+   26.8191,
+   21.2696,
+   32.5623
+  ],
+  "spikes_after_touch__step60__N": [
+   14.398,
+   13.773,
+   15.0323
+  ],
+  "spikes_after_touch__step60__R_minus_L": [
+   -0.1558,
+   -8.864,
+   9.037
+  ],
+  "spikes_after_touch__step60__R_minus_S": [
+   -0.4636,
+   -7.514,
+   7.5073
+  ],
+  "spikes_after_touch__step60__S_minus_L": [
+   0.3078,
+   -4.6822,
+   5.2202
+  ],
+  "spread_right__step60__R": [
+   0.0263,
+   -0.0645,
+   0.1247
+  ],
+  "spread_right__step60__L": [
+   0.042,
+   -0.0605,
+   0.1468
+  ],
+  "spread_right__step60__S": [
+   0.0873,
+   -0.032,
+   0.2102
+  ],
+  "spread_right__step60__N": [
+   -0.0139,
+   -0.0762,
+   0.0464
+  ],
+  "spread_right__step60__R_minus_L": [
+   -0.0157,
+   -0.1338,
+   0.1003
+  ],
+  "spread_right__step60__R_minus_S": [
+   -0.061,
+   -0.1968,
+   0.0649
+  ],
+  "spread_right__step60__S_minus_L": [
+   0.0452,
+   -0.0289,
+   0.1146
+  ]
+ }
+}

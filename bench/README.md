@@ -18,7 +18,7 @@
 | [reverberation_probe](tasks/reverberation_probe/README.md) | 候補（形は割り込みに決定。採用はゆうきさんの確認待ち） | `lifetime_ms`, `spread_new_fraction`, `content_after_accuracy`, `content_probe_accuracy` |
 
 状態は「候補 → 採用 → 廃止」の3つです。採用はゆうきさんが決めます。
-候補の課題でも主張は出せますが、INDEX の確かさは採用済みの課題で測ったものを優先して読んでください。
+候補の課題でも主張は出せますが、INDEX の結論は採用済みの課題で測ったものを優先して読んでください。
 
 ## 守り方
 
