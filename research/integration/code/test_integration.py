@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 import both
 import give  # noqa: E402  the replay family's own library, found once keep is there
+import hour
 import pair
 import shared
 from families import births, keep
@@ -101,12 +102,14 @@ def judged(order_after, new_after):
         wobble = (k - 3.5) / 1000
         x = {n: v + wobble * (i + 1) for i, (n, v) in enumerate(order_after.items())}
         r = {n: v + wobble * (i + 1) for i, (n, v) in enumerate(new_after.items())}
-        rows.append({"topology": k, "usable": True, "lives": []} | both.summarise(lives(x, r)))
-    return both.over_wirings(rows)
+        got = both.summarise(lives(x, r), both.EXP1)
+        rows.append({"topology": k, "usable": True, "lives": []} | got)
+    return both.over_wirings(rows, both.EXP1)
 
 
 def test_a_way_that_is_favoured_anyway_falls_out():
-    got = both.summarise(lives(dict.fromkeys(both.ARMS, 0.4), dict.fromkeys(both.ARMS, 1.0)))
+    flat = lives(dict.fromkeys(both.ARMS, 0.4), dict.fromkeys(both.ARMS, 1.0))
+    got = both.summarise(flat, both.EXP1)
     assert got["order_alone_both"] == pytest.approx(0.4)
     assert got["kept"] == got["cost"] == 0
 
@@ -144,3 +147,60 @@ def test_noise_is_the_same_when_kept(monkeypatch):
     b = births.kicks(5, 128, 0.001, 200_000)
     assert births.kicks(5, 128, 0.001, 200_000) is b
     assert all(np.array_equal(x, y) for x, y in zip(a, b, strict=True))
+
+
+def hour_wiring(order, first, k):
+    """A wiring of experiment 2: order[arm][moment] and first[arm][moment]."""
+    out = []
+    for way in both.WAYS:
+        for name in hour.ARMS:
+            looks = {}
+            for at in ("taught", "alone", "new32", "again"):
+                if at in hour.SKIP.get(name, ()):
+                    continue
+                m = order[name].get(at, 0.5) + (k - 3.5) / 1000
+                on = [m, 0.0] if way == "LMR" else [0.0, m]
+                new = first[name].get(at, 0.05) + (k - 3.5) / 1000
+                looks[at] = {"runs_on": on, "new_first": new, "t_ms": 1}
+            out.append({"seed": 1, "way": way, "arm": name, "looks": looks})
+    return {"topology": k, "usable": True, "lives": out} | both.summarise(out, hour.EXP2)
+
+
+def test_the_lines_of_the_hour():
+    order = {n: {"alone": 0.5, "new32": 0.5, "again": 0.4} for n in hour.ARMS}
+    order["silent"] = {"alone": 0.0, "new32": 0.4, "again": 0.0}
+    first = {n: {"alone": 0.1, "new32": 0.95, "again": 0.9} for n in hour.ARMS}
+    first["silent"] = {"alone": 0.5, "new32": 0.9, "again": 0.5}
+    first["fading"]["again"] = 0.3
+    first["as_is"]["alone"] = 0.4
+
+    def judged(o, f):
+        rows = [hour_wiring(o, f, k) for k in range(8)]
+        return both.over_wirings(rows, hour.EXP2)["verdict"]
+
+    good = judged(order, first)
+    assert good["all"] and good["old_rule_returns"] and good["needs_cells"]
+    back = judged(order, first | {"kept": {"alone": 0.1, "new32": 0.95, "again": 0.3}})
+    assert back["relearned"] and not back["rule_2h"] and not back["all"]
+    gone = judged(order, first | {"kept": {"alone": 0.5, "new32": 0.95, "again": 0.9}})
+    assert not gone["rule_1h"] and gone["rule_2h"] and not gone["all"]
+    lost = judged(order | {"kept": {"alone": 0.5, "new32": 0.5, "again": 0.0}}, first)
+    assert lost["order_1h"] and not lost["order_2h"] and not lost["all"]
+
+
+def test_the_arms_differ_only_as_the_plan_says():
+    """As cells: the field's noise and homeostasis, links kept by firing together, no mark that
+    wears off. As in experiment 1: rule-reversal's own Sparks."""
+    assert pair.sparks(hour.ARMS["as_is"]) is pair.SPARKS
+    kept, fading = pair.sparks(hour.ARMS["kept"]), pair.sparks(hour.ARMS["fading"])
+    assert kept.birth.homeo and kept.birth.keep == "fire" and kept.ease_s > 1e6
+    assert replace(kept, ease_s=fading.ease_s) == fading and fading.ease_s == pair.SPARKS.ease_s
+    assert pair.sparks(hour.ARMS["silent"]) == kept
+
+
+def test_a_second_time_alone_is_read():
+    plan = pair.Plan(cycles=1, old=1, alone_s=1, new=(1,), again_s=1, tries=1)
+    found = both.usable(11204)
+    looks = pair.live(23002, 11204, hour.ARMS["kept"], "LMR", plan, *found, skip=("taught",))
+    assert list(looks) == ["alone", "new1", "again"]
+    assert looks["again"]["t_ms"] >= looks["new1"]["t_ms"] + 1000
