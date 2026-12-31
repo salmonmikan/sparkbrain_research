@@ -99,6 +99,13 @@ def test_a_road_that_never_varies_is_called_unordered():
     assert not got["lines"][2]
 
 
+def test_with_half_only_an_order_that_goes_either_way_fails():
+    """Experiment 18: names swapped or not no longer matters, pairs in no set order still fail."""
+    got = {k: both.after(both.Trials(_raw(_made(k)), 0), "L", half=True) for k in (True, False)}
+    assert got[True]["lines"] == [True, True, True]
+    assert got[False]["lines"] == [True, False, False]
+
+
 def test_uncut_runs_are_what_amount_reads():
     raw = _raw([(0, 1, 0, 2, 30, 1), (0, 1, 1, 2, 31, 2)])
     assert both.whole(raw)["events"].tolist() == [[0, 0, 1, 2, 30, 1]]
@@ -128,3 +135,13 @@ def test_lines():
     assert not both.over_wirings(rows)["verdict"]["same_field"]
     rows[30] = _row((1, 1), (1, 1))
     assert not both.over_wirings(rows)["verdict"]["wave_fails"]
+
+
+def test_the_old_count_is_kept_beside_the_new_one():
+    rows = [_row((1, 1), (0, 0)) | {"half": True} for _ in range(4)]
+    for arm in both.STARTS:
+        part = rows[0][f"part1_grow_{arm}"]
+        rows[0][f"part1_grow_{arm}"] = part | {"order_null": 1.0}
+    got = both.over_wirings(rows)
+    assert got["both_grow"] == 4 and got["both_swap_grow"] == 3 and got["both_swap_even"] == 0
+    assert "both_swap_grow" not in both.over_wirings([_row((1, 1), (0, 0))])
