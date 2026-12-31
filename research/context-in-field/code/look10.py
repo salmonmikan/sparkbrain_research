@@ -1,4 +1,4 @@
-"""Experiment 10, counted after the fact: which wirings lose the scene, and what their seats hold."""
+"""Experiment 10, counted after the fact: which wirings lose the scene, and their seats."""
 
 from __future__ import annotations
 
@@ -30,7 +30,9 @@ def main() -> None:
         "neither": ~short & ~mixed,
     }
     for name, who in groups.items():
-        means = {k: round(float(of[k][who].mean()), 3) for k in ("turn_4", "stay_5", "turn_first_5")}
+        means = {
+            k: round(float(of[k][who].mean()), 3) for k in ("turn_4", "stay_5", "turn_first_5")
+        }
         print(name, int(who.sum()), means)
     total, odd, bad = (int(of[k].sum()) for k in ("seats", "mixed", "short"))
     print(f"seats {total}: mixed {odd}, not all three pairs {bad - odd}")
