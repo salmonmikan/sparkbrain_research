@@ -231,3 +231,47 @@ value = 0.0986
 tolerance = 0.033
 command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
 result = "research/shared-middle/results/exp5/across/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中を共有する 2 つの順の続きを 5 回入れ替え、毎回 4 倍の長さ教えると、外れた相手を手放してつなぎ直す決まりでは、5 回目のあとも新しい続きのほうが多く鳴る（はじめの続き − 新しい続き = −5.7 ポイント、98.75% 区間 [−8.7, −2.6]。前の終わりも 50% 鳴る。1 つの場を初期化せずに続けた、約 7 分）"
+metric = "lead_both_move5"
+value = -0.0567
+tolerance = 0.031
+command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
+result = "research/shared-middle/results/exp6/across/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ場は、4 回目に元の続きへ戻ったとき、元の続きのほうが多く鳴る（+14.3 ポイント、98.75% 区間 [10.0, 18.5]。手放さない決まりでも +17.2 なので、これだけでは決まりの効果ではない）"
+metric = "lead_both_move4"
+value = 0.1426
+tolerance = 0.043
+command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
+result = "research/shared-middle/results/exp6/across/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2027-01-01
+statement = "4 回目から 5 回目の入れ替わりでの動き方は、外れた相手を手放す決まりのほうが、手放さない決まりより大きい（差 19.5 ポイント、98.75% 区間 [14.3, 24.6]。手放さない決まりの動きは 0.4）"
+metric = "swing_move_minus_keep"
+value = 0.1948
+tolerance = 0.052
+command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
+result = "research/shared-middle/results/exp6/across/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2027-01-01
+statement = "新しい続きへの合い方は、5 回目のあとでも 1 回目のあとより鈍らない（はじめの続き − 新しい続きの、5 回目 − 1 回目 = −0.7 ポイント、98.75% 区間 [−2.8, 1.5]、線は上の端が +5 より下）"
+metric = "last_minus_first"
+value = -0.0066
+tolerance = 0.022
+command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
+result = "research/shared-middle/results/exp6/across/result.json"
