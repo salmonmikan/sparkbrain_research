@@ -282,9 +282,11 @@ def summarize(out: Path, command: str) -> None:
             parts["sparks"]["end/before"] = mean_ci(
                 [part(f, "sparks", (22, 23, 24)) / part(f, "sparks", (19, 20, 21)) for f in flat]
             ) if ARMS[arm].birth else [1.0] * 3  # fmt: skip
-            parts["trace"]["late/early"] = mean_ci(
-                [part(f, "trace", PARTS["late"]) / part(f, "trace", PARTS["early"]) for f in flat]
-            )
+            if ARMS[arm].rule:  # without learning nothing changes: 0 / 0
+                parts["trace"]["late/early"] = mean_ci(
+                    [part(f, "trace", PARTS["late"]) / part(f, "trace", PARTS["early"])
+                     for f in flat]
+                )  # fmt: skip
             for k in "BC":  # hours of the day up to which the interval stays above 0
                 h = 6
                 while h < 25 and table[f"recall_{k}"][h][1] > 0:
