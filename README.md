@@ -15,7 +15,7 @@ SparkBrain は、局所的で持続的な活動単位 **Spark** が、イベン�
 |---|---|
 | エージェント（全員） | [`AGENTS.md`](AGENTS.md) — 共通ルール |
 | 研究の今を知りたい人 | [`research/INDEX.md`](research/INDEX.md) — 全テーマと主張の一覧 |
-| 全体を 1 ページで見たい人 | `python tools/overview.py --fetch` — 何を研究中か・何が動くか・何が未解決か。main に入るたびに [overview の実行](../../actions/workflows/overview.yml) の Summary にも出ます |
+| 全体を 1 ページで見たい人 | `python tools/overview.py --fetch` — 何を研究中か・何が動くか・版・何が未解決か・変更履歴の下書き。main に入るたびと毎日 1 回、[overview の実行](../../actions/workflows/overview.yml) の Summary にも出ます |
 | 比べ方を知りたい人 | [`bench/README.md`](bench/README.md) — 共通の物差し |
 | 用語が分からない人 | [`docs/GLOSSARY.md`](docs/GLOSSARY.md), [`docs/FOUNDATIONS_FOR_BEGINNERS.md`](docs/FOUNDATIONS_FOR_BEGINNERS.md) |
 | 理論の最新 | [`docs/THEORY_SPEC_v0.5.md`](docs/THEORY_SPEC_v0.5.md) |

@@ -6,11 +6,15 @@
     python tools/overview.py --github-json g.json   # 保存しておいた GitHub の状態を使う
     python tools/overview.py --fetch --output overview.md
 
+    python tools/overview.py --fetch --changelog draft.md   # 変更履歴の下書きも別に書き出す
+
 何が分かるか:
     何を研究中か    研究カードと主張（research/）から
     何が動くか      runtime の起動オプション（src/sparkbrain/runtime/__main__.py）から
-    何が未解決か    カードの「未決」と、開いている Issue・PR から
-    確かめてほしい記載   カードの本文と、GitHub の PR の今の状態が食い違う所
+    版              pyproject.toml（正本）と、版を書いているほかの場所・タグ・リリース
+    何が未解決か    カードの「未決」と、開いている Issue・PR。Issue をどのカードが挙げているか
+    確かめてほしい記載   カードの本文と、GitHub の PR・Issue の今の状態が食い違う所
+    変更履歴の下書き   CHANGELOG.md が最後に変わった後に main に入ったコミットを、場所で分けたもの
 
 正本は、研究カード・主張・runtime のコード・GitHub の PR と Issue。このページは写しなので、
 リポジトリには置かない（置くと古くなる）。研究する人が、このために書き足すものはない。
@@ -22,6 +26,8 @@
       研究の結果からは推し量らない。開いている PR は「まだ main に無いもの」に分ける。
     - 手元のコミットが main でないとき（作業ブランチ、PR）は、ページにそう書く。
       main にまだ無いオプションを「main で動く」とは書かない。
+    - 版の番号、CHANGELOG.md、タグ、Issue は読むだけ。番号を上げるか、Issue を開くか閉じるかは
+      決めない。変更履歴は「下書き」を出すだけで、CHANGELOG.md には書かない。
 
 標準ライブラリだけで動く。
 """
@@ -39,6 +45,7 @@ import subprocess
 import sys
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -68,6 +75,21 @@ CLOSED_WORDS = (*DONE_WORDS, "閉じ", "クローズ", "終了", "取り下げ",
 NEAR = 14  # PR 番号の前後、何文字までを「そば」とみるか
 NOTHING = re.compile(r"^(いまは|今は)?(なし|ない|ありません)")
 PR_REF = re.compile(r"#(\d+)")
+# 版の形をしたタグ（v0.3.1、0.4.0rc1 など）。archive/… のような記録用のタグは当たらない
+VERSION_TAG = re.compile(r"v?\d+\.\d+(\.\d+)?([.\-+]?[0-9A-Za-z]+)*")
+VERSION_IN_TEXT = re.compile(r"v?(\d+\.\d+(?:\.\d+)?(?:[.\-+]?[0-9A-Za-z]+)*)")
+# 変更履歴の下書きで、コミットを分ける場所。上から順に当てはめ、最初に当たった所に入れる
+AREAS = (
+    ("runtime", "runtime（実際に動くもの）", ("src/sparkbrain/runtime",)),
+    ("src", "そのほかの src/", ("src",)),
+    ("bench", "物差し（bench/）", ("bench",)),
+    (
+        "rules",
+        "決まり・道具・自動検査（AGENTS.md、tools/、.github/、pyproject.toml）",
+        ("AGENTS.md", "tools", ".github", "pyproject.toml"),
+    ),
+)
+MERGED_PR = re.compile(r"\(#(\d+)\)\s*$|^Merge pull request #(\d+)")
 
 
 def _load_claims_tool():
@@ -155,6 +177,12 @@ class GitHubState:
     issues: list[dict] = field(default_factory=list)
     files: dict[int, list[str]] = field(default_factory=dict)  # 開いている PR が変えるファイル
     files_missing: list[int] = field(default_factory=list)  # ファイルの一覧を読めなかった PR
+    # ここから下は、読めなかったら None（「無い」という意味ではない）。理由は unread に残す
+    closed_issues: dict[int, dict] | None = None  # 閉じた Issue
+    tags: list[str] | None = None
+    releases: list[dict] | None = None
+    history: dict | None = None  # CHANGELOG.md が最後に変わった後の、main のコミット
+    unread: dict[str, str] = field(default_factory=dict)
 
     def to_json(self) -> dict:
         return {
@@ -163,6 +191,13 @@ class GitHubState:
             "issues": self.issues,
             "files": {str(n): names for n, names in self.files.items()},
             "files_missing": self.files_missing,
+            "closed_issues": None
+            if self.closed_issues is None
+            else list(self.closed_issues.values()),
+            "tags": self.tags,
+            "releases": self.releases,
+            "history": self.history,
+            "unread": self.unread,
         }
 
     @classmethod
@@ -175,7 +210,20 @@ class GitHubState:
             issues=list(data.get("issues", [])),
             files={int(n): list(names) for n, names in data.get("files", {}).items()},
             files_missing=[int(n) for n in data.get("files_missing", [])],
+            closed_issues=None
+            if data.get("closed_issues") is None
+            else {int(i["number"]): i for i in data["closed_issues"]},
+            tags=None if data.get("tags") is None else [str(t) for t in data["tags"]],
+            releases=None if data.get("releases") is None else list(data["releases"]),
+            history=data.get("history"),
+            unread={str(k): str(v) for k, v in (data.get("unread") or {}).items()},
         )
+
+    def known_numbers(self) -> set[int] | None:
+        """このリポジトリにある PR・Issue の番号。Issue を読み切れていなければ None。"""
+        if not self.ok or self.closed_issues is None:
+            return None
+        return set(self.pulls) | {int(i["number"]) for i in self.issues} | set(self.closed_issues)
 
 
 def _get(url: str, token: str | None) -> object:
@@ -202,8 +250,51 @@ def _pages(url: str, token: str | None, limit: int = 30) -> list[dict]:
     raise ValueError("件数が多すぎて、最後まで読めませんでした")
 
 
+_FETCH_ERRORS = (urllib.error.URLError, OSError, ValueError, KeyError, TypeError, IndexError)
+
+
+def fetch_history(repo: str, token: str | None) -> dict:
+    """CHANGELOG.md が最後に変わったコミットより後の、main のコミットを場所で分けて返す。
+
+    手元の履歴は浅いことがあるので（Actions の checkout も浅い）、GitHub に尋ねる。
+    """
+    base_url = f"{API}/repos/{repo}/commits"
+    newest = _get(f"{base_url}?path=CHANGELOG.md&per_page=1", token)
+    if not isinstance(newest, list) or not newest:
+        raise ValueError("CHANGELOG.md を変えたコミットが見つかりません")
+    base = newest[0]
+    since = str(base["commit"]["committer"]["date"])
+
+    def listing(path: str = "") -> list[dict]:
+        url = f"{base_url}?since={urllib.parse.quote(since)}"
+        if path:
+            url += f"&path={urllib.parse.quote(path)}"
+        return [c for c in _pages(url, token) if c["sha"] != base["sha"]]
+
+    def entry(commit: dict) -> dict:
+        return {
+            "sha": str(commit["sha"])[:9],
+            "date": str(commit["commit"]["committer"]["date"]),
+            "title": str(commit["commit"]["message"]).split("\n", 1)[0][:200],
+            "area": "",
+        }
+
+    commits = {str(c["sha"]): entry(c) for c in listing()}
+    for key, _label, paths in AREAS:
+        for path in paths:
+            for commit in listing(path):
+                found = commits.get(str(commit["sha"]))
+                if found is not None and not found["area"]:
+                    found["area"] = key
+    return {"base": entry(base), "commits": list(commits.values())}
+
+
 def fetch_github(repo: str, token: str | None, now: dt.datetime) -> GitHubState:
-    """PR（全部）と開いている Issue を読む。失敗したら ok=False で理由を残す。"""
+    """PR（全部）と Issue を読む。失敗したら ok=False で理由を残す。
+
+    タグ・リリース・main の履歴・閉じた Issue は、読めなくても全体は失敗にしない。
+    読めなかったものは None のままにして、理由を unread に残す。
+    """
     state = GitHubState(asked=True, fetched_at=_stamp(now))
     try:
         for pr in _pages(f"{API}/repos/{repo}/pulls?state=all", token):
@@ -238,6 +329,40 @@ def fetch_github(repo: str, token: str | None, now: dt.datetime) -> GitHubState:
             state.files[number] = [str(f.get("filename", "")) for f in files]
         except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError):
             state.files_missing.append(number)
+
+    def closed_issues() -> dict[int, dict]:
+        return {
+            int(i["number"]): {
+                "number": int(i["number"]),
+                "title": str(i.get("title", "")),
+                "closed_at": i.get("closed_at"),
+            }
+            for i in _pages(f"{API}/repos/{repo}/issues?state=closed", token)
+            if "pull_request" not in i
+        }
+
+    def releases() -> list[dict]:
+        return [
+            {
+                "tag": str(r.get("tag_name", "")),
+                "draft": bool(r.get("draft")),
+                "prerelease": bool(r.get("prerelease")),
+                "published_at": r.get("published_at"),
+            }
+            for r in _pages(f"{API}/repos/{repo}/releases", token)
+        ]
+
+    extras = {
+        "closed_issues": closed_issues,
+        "tags": lambda: [str(t["name"]) for t in _pages(f"{API}/repos/{repo}/tags", token)],
+        "releases": releases,
+        "history": lambda: fetch_history(repo, token),
+    }
+    for name, read in extras.items():
+        try:
+            setattr(state, name, read())
+        except _FETCH_ERRORS as exc:
+            state.unread[name] = f"{type(exc).__name__}: {exc}"
     return state
 
 
@@ -336,7 +461,197 @@ def versions() -> dict[str, str]:
         out["changelog"] = found.group(1).strip() if found else ""
     except (OSError, UnicodeDecodeError):
         out["changelog"] = ""
+    try:
+        meta = json.loads((ROOT / "RELEASE_METADATA.json").read_text(encoding="utf-8"))
+        out["metadata"] = str(meta.get("package_version", "")) if isinstance(meta, dict) else ""
+    except (OSError, ValueError):
+        out["metadata"] = ""
+    try:
+        contents = (ROOT / "PACKAGE_CONTENTS.md").read_text(encoding="utf-8")
+        found = re.search(r"Package version:\s*`([^`]+)`", contents)
+        out["contents"] = found.group(1) if found else ""
+    except (OSError, UnicodeDecodeError):
+        out["contents"] = ""
     return out
+
+
+VERSION_PLACES = (
+    ("pyproject", "`pyproject.toml`（正本）"),
+    ("package", "`src/sparkbrain/__init__.py`"),
+    ("metadata", "`RELEASE_METADATA.json`"),
+    ("contents", "`PACKAGE_CONTENTS.md`"),
+    ("changelog", "`CHANGELOG.md` の先頭"),
+)
+
+
+def _version_of(text: str) -> str:
+    """「v0.3.2.dev0 — 2026-08-28」のような書き方から、版だけを取り出す。"""
+    found = VERSION_IN_TEXT.search(text)
+    return found.group(1) if found else ""
+
+
+def version_mismatches(ver: dict[str, str]) -> list[str]:
+    """正本（pyproject.toml）と違う版を書いている場所。
+
+    読めなかった場所と、版を書いていない場所（「Unreleased」のような見出し）は数えない。
+    """
+    truth = _version_of(ver.get("pyproject", ""))
+    if not truth:
+        return []
+    return [
+        label
+        for key, label in VERSION_PLACES[1:]
+        if _version_of(ver.get(key, "")) not in ("", truth)  # 版の無い見出しは食い違いにしない
+    ]
+
+
+def version_section(ver: dict[str, str], github: GitHubState) -> list[str]:
+    lines = ["", "## 版", "", "| 場所 | 書いてある版 |", "|---|---|"]
+    for key, label in VERSION_PLACES:
+        value = ver.get(key, "")
+        lines.append(f"| {label} | {f'`{_cell(value)}`' if value else '読めませんでした'} |")
+    wrong = version_mismatches(ver)
+    lines.append("")
+    if not ver.get("pyproject"):
+        lines.append("- 食い違い: 不明（正本の `pyproject.toml` の版を読めませんでした）")
+    elif wrong:
+        lines.append(f"- 食い違い: **あります**。正本と違う版を書いている場所: {'・'.join(wrong)}")
+    else:
+        lines.append("- 食い違い: ありません（読めた場所はどれも正本と同じ版です）")
+    truth = _version_of(ver.get("pyproject", ""))
+    if not github.ok:
+        lines.append("- タグとリリース: 不明（GitHub の状態を読んでいません）")
+    else:
+        if github.tags is None:
+            why = _cell(github.unread.get("tags", ""), 100)
+            lines.append(f"- タグ: **読めませんでした**（{why}）")
+        else:
+            shaped = [t for t in github.tags if VERSION_TAG.fullmatch(t)]
+            shown = "・".join(f"`{_cell(t)}`" for t in shaped[:12]) + (
+                f" ほか {len(shaped) - 12} 個" if len(shaped) > 12 else ""
+            )
+            lines.append(
+                f"- タグ: {len(github.tags)} 個。版の形をしたタグ（`v1.2.3` など）: "
+                + (shown if shaped else "ありません（どれも記録用の名前です）")
+            )
+            if truth:
+                has = any(t.removeprefix("v") == truth for t in shaped)
+                lines.append(
+                    f"- 正本の版 `{truth}` に当たるタグ: {'あります' if has else 'ありません'}"
+                )
+        if github.releases is None:
+            why = _cell(github.unread.get("releases", ""), 100)
+            lines.append(f"- GitHub のリリース: **読めませんでした**（{why}）")
+        else:
+            lines.append(f"- GitHub のリリース: {len(github.releases)} 件")
+    lines += [
+        "",
+        "版の番号を上げるか、タグを打つかは、この道具は決めません（読んで並べるだけです）。",
+    ]
+    return lines
+
+
+# ---------- 課題の集約と、確かめてほしい記載 ----------
+
+
+def issue_mentions(themes: list) -> dict[int, list[str]]:
+    """「#番号」を、どのテーマのカードが挙げているか。"""
+    found: dict[int, list[str]] = {}
+    for theme in themes:
+        for number in sorted({int(m.group(1)) for m in PR_REF.finditer(card_body(theme))}):
+            found.setdefault(number, []).append(theme.id)
+    return found
+
+
+def candidates(themes: list, github: GitHubState) -> list[str] | None:
+    """カードの記載と GitHub の今の状態が食い違う所（候補）。比べられなければ None。"""
+    if not github.ok:
+        return None
+    known = github.known_numbers()
+    closed = github.closed_issues or {}
+    out: list[str] = []
+    for theme in themes:
+        body = card_body(theme)
+        card = f"`research/{theme.id}/CARD.md`"
+        for line, number, state in stale_lines(body, github.pulls):
+            out.append(f"{card}: 「{_cell(line, 110)}」と書いていますが、#{number} は {state}です")
+        for item in undecided(body):
+            for number in sorted({int(m.group(1)) for m in PR_REF.finditer(item)}):
+                if number in closed:
+                    out.append(
+                        f"{card}: 未決の項目「{_cell(item.replace('**', ''), 90)}」が挙げる "
+                        f"Issue #{number} は、{_day(closed[number].get('closed_at'))} に"
+                        "閉じています"
+                    )
+        if known is None:
+            continue
+        listed = [n for n in theme.card.get("prs", []) or [] if isinstance(n, int)]
+        for number in listed:
+            if number not in known:
+                out.append(
+                    f"{card}: `prs` の #{number} は、このリポジトリの PR にも Issue にもありません"
+                )
+            elif number not in github.pulls:
+                out.append(f"{card}: `prs` の #{number} は、PR ではなく Issue です")
+        newest = max(known, default=0)
+        for number in sorted({int(m.group(1)) for m in PR_REF.finditer(body)}):
+            if number > newest and number not in listed:
+                out.append(f"{card}: 本文の #{number} は、このリポジトリにまだ無い番号です")
+    return out
+
+
+# ---------- 変更履歴の下書き ----------
+
+
+def _commit_line(commit: dict) -> str:
+    title = str(commit.get("title", ""))
+    sha = "" if MERGED_PR.search(title) else f"（`{_cell(commit.get('sha', ''))}`）"
+    return f"- {_day(commit.get('date'))} {_cell(title, 130)}{sha}"
+
+
+def changelog_draft(github: GitHubState, heading: str = "## 変更履歴の下書き", full: bool = False):
+    """CHANGELOG.md の最後の更新より後に main に入ったコミットを、場所で分けて並べる。
+
+    full でなければ、数と runtime の一覧だけ（全体のページ用）。下書きで、何も書き換えない。
+    """
+    lines = ["", heading, ""]
+    if not github.ok:
+        why = "読めませんでした" if github.asked else "読んでいません"
+        lines.append(f"不明（GitHub の状態を{why}）。")
+        return lines
+    if github.history is None:
+        why = _cell(github.unread.get("history", ""), 120)
+        lines.append(f"**main の履歴を読めませんでした**（{why}）。0 件という意味ではありません。")
+        return lines
+    base = github.history.get("base") or {}
+    commits = list(github.history.get("commits") or [])
+    lines += [
+        f"`CHANGELOG.md` が最後に変わったコミット（`{_cell(base.get('sha', '?'))}`、"
+        f"{_day(base.get('date'))}、「{_cell(base.get('title', ''), 70)}」）より後に main に入った"
+        f"コミットは {len(commits)} 件です。変えた場所で分けました。",
+        "",
+        "**下書きです。** `CHANGELOG.md` も版の番号も、この道具は書き換えません。"
+        "どれを変更履歴に書くか、いつ版を上げるかは、ここでは決めません。",
+    ]
+    for key, label, _paths in AREAS:
+        mine = [c for c in commits if c.get("area") == key]
+        lines += ["", f"### {label}: {len(mine)} 件", ""]
+        if not mine:
+            lines.append("ありません。")
+        elif full or key == "runtime":
+            lines += [_commit_line(c) for c in mine]
+        else:
+            lines.append(
+                "一覧は、変更履歴の下書きのファイルにあります（`--changelog <ファイル>`）。"
+            )
+    rest = [c for c in commits if not c.get("area")]
+    lines += [
+        "",
+        f"### 研究・記録など（上のどれも変えていないコミット）: {len(rest)} 件",
+        "",
+        "一覧は省きます。研究の中身は `research/INDEX.md` と各テーマのカードにあります。",
+    ]
+    return lines
 
 
 # ---------- ページを作る ----------
@@ -444,12 +759,14 @@ def render(
             "下の GitHub に関わる欄は空ではなく「不明」です"
         )
     ver = versions()
+    wrong = version_mismatches(ver)
     lines.append(
-        f"- パッケージの版: pyproject `{ver['pyproject'] or '不明'}`・実装 "
-        f"`{ver['package'] or '不明'}`"
-        + ("" if ver["pyproject"] == ver["package"] else "（**食い違っています**）")
+        f"- パッケージの版: `{_cell(ver['pyproject']) or '不明'}`"
+        + ("（**版の書き方に食い違いがあります**。下の「版」に）" if wrong else "")
         + f"。変更履歴の先頭: {_cell(ver['changelog']) or '不明'}"
     )
+    for name, why in sorted(github.unread.items()):
+        lines.append(f"- GitHub から **読めなかったもの**: {_cell(name)}（{_cell(why, 100)}）")
     if problems:
         lines.append(
             f"- 研究カード・主張の形式に直す所が {len(problems)} 件あります"
@@ -459,6 +776,21 @@ def render(
     # --- 何を研究中か
     all_claims = [c for t in themes for c in t.claims]
     stages = [t.card.get("stage", "?") for t in themes]
+    order = {name: i for i, name in enumerate(claims.STAGES)}
+    by_stage = sorted(
+        themes,
+        key=lambda t: (
+            order.get(t.card.get("stage"), 99),
+            -_ordinal(t.card.get("updated")),
+            t.id,
+        ),
+    )
+    doubts = candidates(by_stage, github)
+    lines.append(
+        "- 見てほしい所: 確かめてほしい記載 "
+        + ("不明（GitHub の状態を読んでいません）" if doubts is None else f"{len(doubts)} 件")
+        + f"、版の食い違い {'あり' if wrong else 'なし'}"
+    )
     lines += [
         "",
         "## 何を研究中か",
@@ -472,15 +804,6 @@ def render(
         "| テーマ | 段階 | 問い | 主張 | カードの最終更新 |",
         "|---|---|---|---|---|",
     ]
-    order = {name: i for i, name in enumerate(claims.STAGES)}
-    by_stage = sorted(
-        themes,
-        key=lambda t: (
-            order.get(t.card.get("stage"), 99),
-            -_ordinal(t.card.get("updated")),
-            t.id,
-        ),
-    )
     for theme in by_stage:
         lines.append(
             f"| [{theme.id}]({link_base}research/{theme.id}/CARD.md) "
@@ -562,10 +885,27 @@ def render(
         "（研究の結果から「入っている」とは推し量りません）。"
     )
 
+    lines += version_section(ver, github)
+
     # --- 何が未解決か
-    lines += ["", "## 何が未解決か", "", "### カードの「未決」", ""]
     open_items = [(t, undecided(card_body(t))) for t in by_stage]
     open_items = [(t, items) for t, items in open_items if items]
+    open_prs = [p for _, p in sorted(github.pulls.items()) if p["state"] == "open"]
+    lines += [
+        "",
+        "## 何が未解決か",
+        "",
+        f"カードの未決 {sum(len(items) for _, items in open_items)} 件"
+        f"（{len(open_items)} テーマ）、"
+        + (
+            f"開いている Issue {len(github.issues)} 件、開いている PR {len(open_prs)} 件。"
+            if github.ok
+            else "開いている Issue と PR は不明。"
+        ),
+        "",
+        "### カードの「未決」",
+        "",
+    ]
     if open_items:
         for theme, items in open_items:
             lines.append(f"- **{theme.id}**（{_cell(theme.card.get('stage', '?'))}）")
@@ -576,14 +916,17 @@ def render(
     if not github.ok:
         lines.append("不明（GitHub の状態を読んでいません）。")
     else:
+        mentions = issue_mentions(by_stage)
         for issue in sorted(github.issues, key=lambda i: i["number"]):
+            cards = "・".join(mentions.get(int(issue["number"]), []))
             lines.append(
                 f"- Issue #{issue['number']}: {_cell(issue['title'], 90)}"
-                f"（最終更新 {_day(issue.get('updated_at'))}）"
+                f"（最終更新 {_day(issue.get('updated_at'))}。"
+                + (f"挙げているカード: {cards}" if cards else "どのカードも挙げていません")
+                + "）"
             )
         if not github.issues:
             lines.append("- 開いている Issue はありません。")
-        open_prs = [p for _, p in sorted(github.pulls.items()) if p["state"] == "open"]
         for pr in open_prs:
             draft = "、下書き" if pr.get("draft") else ""
             lines.append(
@@ -595,24 +938,24 @@ def render(
 
     # --- 確かめてほしい記載
     lines += ["", "## 確かめてほしい記載（候補）", ""]
-    if not github.ok:
+    if doubts is None:
         lines.append("不明（GitHub の状態を読んでいないので、比べていません）。")
     else:
-        count = 0
-        for theme in by_stage:
-            for line, number, state in stale_lines(card_body(theme), github.pulls):
-                count += 1
-                lines.append(
-                    f"- `research/{theme.id}/CARD.md`: 「{_cell(line, 110)}」と書いていますが、"
-                    f"#{number} は {state}です"
-                )
-        if not count:
-            lines.append("カードの本文と PR の状態に、食い違いは見つかりませんでした。")
+        lines += [f"- {doubt}" for doubt in doubts]
+        if not doubts:
+            lines.append("カードの記載と GitHub の状態に、食い違いは見つかりませんでした。")
         lines += [
             "",
-            "PR 番号のそばに「下書き」「進行中」「マージ済み」などがある行を、PR の今の状態と比べた"
-            "だけです。日付が古いだけの行は挙げません。研究が終わったかどうかは推し量りません。",
+            "比べたのは次の所だけです: PR 番号のそばに「下書き」「進行中」「マージ済み」などが"
+            "ある行とその PR の今の状態、未決の項目が挙げる Issue が閉じていないか、"
+            "カードの `prs` と本文の番号がこのリポジトリにあるか。日付が古いだけの行は挙げません。"
+            "研究が終わったかどうかは推し量りません。",
         ]
+        if github.closed_issues is None:
+            lines.append(
+                "閉じた Issue の一覧を読めなかったので、Issue と番号については比べていません。"
+            )
+    lines += changelog_draft(github)
     return "\n".join(lines) + "\n"
 
 
@@ -622,11 +965,14 @@ def _ordinal(value: object) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--fetch", action="store_true", help="GitHub の PR・Issue の状態を読む")
+    ap.add_argument(
+        "--fetch", action="store_true", help="GitHub の PR・Issue・タグ・main の履歴を読む"
+    )
     ap.add_argument("--github-json", type=Path, help="保存しておいた GitHub の状態を使う")
     ap.add_argument("--save-github", type=Path, help="読んだ GitHub の状態を保存する")
     ap.add_argument("--repo", help="owner/name。省くと GITHUB_REPOSITORY か origin から決める")
     ap.add_argument("--output", type=Path, help="書き出す先。省くと画面に出す")
+    ap.add_argument("--changelog", type=Path, help="変更履歴の下書き（全部の一覧）を書き出す先")
     args = ap.parse_args(argv)
 
     now = dt.datetime.now(dt.UTC)
@@ -668,6 +1014,10 @@ def main(argv: list[str] | None = None) -> int:
         args.output.write_text(text, encoding="utf-8")
     else:
         sys.stdout.write(text)
+    if args.changelog:
+        draft = changelog_draft(github, heading="# 変更履歴の下書き", full=True)
+        draft.insert(3, f"main の履歴を GitHub から読んだ時刻: {github.fetched_at or '不明'}\n")
+        args.changelog.write_text("\n".join(draft).lstrip("\n") + "\n", encoding="utf-8")
     return 0
 
 
