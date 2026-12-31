@@ -1,0 +1,111 @@
+# 小さな試し（2026-12-31、使用済みの配線 14001〜 の 8 通りだけ。本番には使わない。命 5200）
+# 1 回 = 2 分の休み + 写し + 順 1 つを教える + 写し（場の時間で 2 分 15 秒）
+# gain/round, intake: その回の順の入った量（ポイント）。first order: 最初の順の向き
+# both: 強さが戻る、回数は 10 秒で薄れる。t30, t100, t300: 薄れる速さが 30、100、300 秒
+# both1, t3001: 最初の 1 つだけ教え、あとは休むだけ
+# ainf, a300, a100: 忘れにくさは（薄れない、300 秒、100 秒）、場所を守る力だけ 10 秒で薄れる
+# places: 満席の細胞の割合、生えたつながり、返した席（はじめ、まんなか、終わり）
+
+# 1. 28 回（約 1 時間）。あとの順は 6 か所のどちらかの 3 か所
+today gain/round [12, 24, 6, 13, -2, -3, -3, 1, 0, -3, 6, 11, 0, -1, 4, -2, -4, -6, -4, 7, 12, 4, 1, 3, 4, 5, -4, 7]
+ first half 0.04 second 0.02 se 0.01
+  lead of the order 1 rounds ago, before the new one: -0.01
+  lead of the order 2 rounds ago, before the new one: -0.00
+  lead of the order 4 rounds ago, before the new one: -0.01
+  lead of the order 8 rounds ago, before the new one: 0.00
+  places [[0.32, 1431.12, 597.25], [0.45, 2279.12, 37619.0], [0.42, 2239.38, 77850.0]]
+both gain/round [33, 17, 32, 22, 21, 1, 10, 3, 26, 26, 12, 35, 27, 21, 16, 40, 20, 13, 26, 15, 20, 13, 1, 11, 4, 9, 10, 15]
+ first half 0.20 second 0.15 se 0.03
+  lead of the order 1 rounds ago, before the new one: 0.10
+  lead of the order 2 rounds ago, before the new one: 0.03
+  lead of the order 4 rounds ago, before the new one: 0.02
+  lead of the order 8 rounds ago, before the new one: -0.02
+  places [[0.46, 1821.5, 449.75], [0.88, 2928.25, 5890.88], [0.93, 2996.5, 8873.88]]
+
+# 2. 10 回。薄れる速さと、時間だけの忘れ
+both lead of first order at each look before [-7, 3, -2, 2, -12, -13, -5, -11, -11, -4] after 1st 26
+both gain/round [33, 17, 32, 22, 21, 1, 10, 3, 26, 26]
+ first half 0.25 second 0.13 se 0.03
+  lead of the order 1 rounds ago, before the new one: 0.09
+  lead of the order 2 rounds ago, before the new one: 0.04
+  lead of the order 4 rounds ago, before the new one: 0.02
+  lead of the order 8 rounds ago, before the new one: -0.11
+  places [[0.46, 1821.5, 449.75], [0.91, 2959.0, 2619.25], [0.83, 2899.12, 4111.0]]
+t30 lead of first order at each look before [-5, 27, 21, 19, 9, 10, 7, 2, -5, -5] after 1st 26
+t30 gain/round [31, 16, 30, 6, 4, 6, 9, -3, 7, 14]
+ first half 0.17 second 0.06 se 0.02
+  lead of the order 1 rounds ago, before the new one: 0.10
+  lead of the order 2 rounds ago, before the new one: 0.02
+  lead of the order 4 rounds ago, before the new one: 0.02
+  lead of the order 8 rounds ago, before the new one: -0.10
+  places [[0.41, 1692.75, 493.12], [0.88, 2923.0, 1819.88], [0.94, 2998.25, 2308.25]]
+t100 lead of first order at each look before [-8, 20, 17, 12, 5, -2, 1, -4, 10, 7] after 1st 21
+t100 gain/round [29, 13, 11, 20, 14, 6, 3, 4, 2, 1]
+ first half 0.17 second 0.03 se 0.03
+  lead of the order 1 rounds ago, before the new one: 0.09
+  lead of the order 2 rounds ago, before the new one: 0.09
+  lead of the order 4 rounds ago, before the new one: 0.05
+  lead of the order 8 rounds ago, before the new one: 0.04
+  places [[0.42, 1855.75, 558.75], [0.81, 2865.0, 3936.38], [0.89, 2950.12, 5370.62]]
+t300 lead of first order at each look before [-5, 34, 33, 26, 15, 23, 21, 23, 22, 20] after 1st 34
+t300 gain/round [39, 7, 7, 5, 13, 2, 0, 14, 2, -10]
+ first half 0.14 second 0.02 se 0.02
+  lead of the order 1 rounds ago, before the new one: 0.03
+  lead of the order 2 rounds ago, before the new one: 0.06
+  lead of the order 4 rounds ago, before the new one: 0.05
+  lead of the order 8 rounds ago, before the new one: 0.14
+  places [[0.41, 1777.25, 621.0], [0.6, 2600.12, 8201.12], [0.58, 2629.62, 16991.38]]
+both1 lead of first order at each look before [-7, 3, -4, -5, -3, -2, -7, -3, -8, -5] after 1st 26
+both1 gain/round [33, 3, -2, 1, 2, -4, -4, 0, -3, -3]
+ first half 0.07 second -0.03 se 0.02
+  lead of the order 1 rounds ago, before the new one: -0.02
+  lead of the order 2 rounds ago, before the new one: -0.00
+  lead of the order 4 rounds ago, before the new one: -0.03
+  lead of the order 8 rounds ago, before the new one: -0.05
+  places [[0.46, 1821.5, 449.75], [0.37, 1675.38, 595.88], [0.36, 1659.25, 612.0]]
+t3001 lead of first order at each look before [-5, 34, 33, 33, 30, 28, 30, 25, 27, 28] after 1st 34
+t3001 gain/round [39, 3, 2, 0, -1, 0, -2, -1, -4, 2]
+ first half 0.09 second -0.01 se 0.01
+  lead of the order 1 rounds ago, before the new one: 0.02
+  lead of the order 2 rounds ago, before the new one: 0.05
+  lead of the order 4 rounds ago, before the new one: 0.08
+  lead of the order 8 rounds ago, before the new one: 0.15
+  places [[0.41, 1777.25, 621.0], [0.4, 1737.0, 661.25], [0.4, 1731.62, 666.62]]
+
+# 3. 10 回。回数の 2 つの働きを分ける
+ainf lead of first order at each look before [-5, 30, 33, 28, 9, -1, 1, 4, 9, 7] after 1st 27
+ainf gain/round [32, 14, 10, 19, 18, -1, 2, 10, 14, 10]
+ first half 0.19 second 0.07 se 0.05
+  lead of the order 1 rounds ago, before the new one: 0.08
+  lead of the order 2 rounds ago, before the new one: 0.06
+  lead of the order 4 rounds ago, before the new one: 0.03
+  lead of the order 8 rounds ago, before the new one: 0.04
+  places [[0.6, 2172.12, 456.88], [0.87, 2885.25, 1345.25], [0.92, 2957.62, 1735.62]]
+a300 lead of first order at each look before [-5, 25, 20, 29, 20, 15, 8, 2, 16, 8] after 1st 27
+a300 gain/round [31, 14, 4, 20, 8, 2, 7, 1, 3, -2]
+ first half 0.15 second 0.02 se 0.03
+  lead of the order 1 rounds ago, before the new one: 0.05
+  lead of the order 2 rounds ago, before the new one: -0.02
+  lead of the order 4 rounds ago, before the new one: 0.06
+  lead of the order 8 rounds ago, before the new one: 0.05
+  places [[0.57, 2046.62, 408.25], [0.88, 2899.0, 1186.25], [0.93, 2956.88, 1495.88]]
+a100 lead of first order at each look before [-8, 15, 4, 14, 9, 15, 7, 7, 0, 0] after 1st 19
+a100 gain/round [27, 7, 14, 14, 13, 2, -4, 11, -5, 8]
+ first half 0.15 second 0.03 se 0.04
+  lead of the order 1 rounds ago, before the new one: 0.06
+  lead of the order 2 rounds ago, before the new one: 0.02
+  lead of the order 4 rounds ago, before the new one: 0.06
+  lead of the order 8 rounds ago, before the new one: -0.02
+  places [[0.44, 1753.38, 344.25], [0.92, 2950.25, 1516.12], [0.96, 3034.25, 1896.75]]
+
+# 4. 10 回。教え方を直した: あとの順は、最初の順と別の 3 か所だけ（本番と同じ）
+ainf | first order, kept: [22, 25, 20, 11, 13, 8, 9, 7, 16, 12] end per wiring [13, -5, 49, -29, 18, 49, -22, 19]
+   intake: [19, 4, -1, 11, 10, 12, 3, -3, 2, 4] late 4 +- 4 lead after, late 1 full 0.92
+both | first order, kept: [39, 27, 18, 12, 15, 10, 10, 12, 14, 8] end per wiring [4, 9, 33, 11, 7, 24, -26, 26]
+   intake: [36, 5, -7, 9, 24, 24, 6, 2, 15, 14] late 12 +- 4 lead after, late 12 full 0.93
+t300 | first order, kept: [31, 31, 23, 20, 21, 18, 15, 15, 15, 13] end per wiring [25, 2, 56, -13, 25, 35, -19, 1]
+   intake: [33, 16, 17, 9, 1, 2, 4, -4, 4, 4] late 2 +- 1 lead after, late 3 full 0.58
+today | first order, kept: [19, 23, 19, 8, 16, 16, 18, 17, 19, 21] end per wiring [-4, -12, 49, 47, -26, 50, 0, 48]
+   intake: [21, 2, 2, 3, 5, 3, 6, 11, 2, -4] late 4 +- 3 lead after, late -2 full 0.46
+a300 | first order, kept: [25, 26, 20, 18, 20, 18, 15, 17, 23, 17] end per wiring [45, 25, 23, 38, -15, 45, 4, -14]
+   intake: [27, 6, 5, 3, -4, -3, 7, 11, 11, 1] late 5 +- 6 lead after, late 5 full 0.94

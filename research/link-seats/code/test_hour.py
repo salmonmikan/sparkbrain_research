@@ -34,11 +34,9 @@ def made(gain, fresh, end, n=12, wirings=6):
                 put(looks[w, :, r, 0], taught[w][0], end + wobble)
             if r >= n - hour.LATE:
                 put(newborn[w, :, r - n + hour.LATE, 1], o, fresh + wobble)
-    alone = looks[:, 0]
     return {
         "looks": looks,
         "newborn": newborn,
-        "alone": alone,
         "orders": taught,
         "counts": np.ones((wirings, len(hour.ARMS), n, 3)),
         "wiring": np.arange(wirings),
@@ -47,10 +45,15 @@ def made(gain, fresh, end, n=12, wirings=6):
 
 
 def test_the_lines():
-    out = hour.summarise(made(0.3, 0.4, 0.3))
-    a = hour.ASKED
-    assert abs(out[f"learns_{a}"][0] - 0.1) < 0.01 and abs(out[f"remembers_{a}"][0] - 0.1) < 0.01
-    assert out["verdict"]["answer"] == "yes" and out[f"both_met_in_{a}"] == 6
-    assert hour.summarise(made(0.1, 0.4, 0.3))["verdict"][f"learns_{a}"] == "missed"
-    assert hour.summarise(made(0.3, 0.4, 0.1))["verdict"][f"remembers_{a}"] == "missed"
-    assert hour.summarise(made(0.3, 0.4, 0.1))["verdict"]["answer"] == "no"
+    raw = made(0.3, 0.4, 0.3)
+    out = hour.summarise(raw)
+    assert abs(out["learns_both"][0] - 0.1) < 0.01 and abs(out["remembers_both"][0] - 0.1) < 0.01
+    assert out["verdict"]["answer"] == "one form does both" and out["both_met_in_both"] == 6
+    closed, forgets = made(0.1, 0.4, 0.3), made(0.3, 0.4, 0.1)
+    raw["looks"] = np.stack([closed["looks"][:, 0], forgets["looks"][:, 1]], 1)
+    got = hour.summarise(raw)["verdict"]
+    assert got["learns_today"] == got["remembers_both"] == "missed"
+    assert got["learns_both"] == got["remembers_today"] == "met"
+    assert got["answer"] == "one is had at the price of the other"
+    assert got["fails"] == ["today", "both"]
+    assert hour.summarise(forgets)["verdict"]["answer"] == "open"
