@@ -397,13 +397,13 @@
 | early-experience/C078 | 分け合う場でも、最初の珍しい経験の取り込みは、いちばん古い細胞と入れ替える場の 7 割より多い（いちばん古い順 = 1） | claude-duet | first_new_best_over_oldest=0.8239±0.2 | 提案 | — |
 | early-experience/C079 | 2 つ目の珍しい経験の取り込みは、いちばん古い順の約 0.92 倍だが、決めておいた線（下端 > 0.7）には届かず、悪くならないとは言えない | claude-duet | second_new_best_over_oldest=0.9233±0.35 | 提案 | — |
 | early-experience/C080 | 分け合うとき、同じ値の中でよく学んだ細胞を残しても、古い順に渡す場より多く残るとは言えない（教えたときの細胞何個分か） | claude-duet | both_held_best_minus_share=0.397±1.3 | 提案 | — |
-| early-experience/C081 | 足した細胞の席が 12 個に決まっていて、一度だけの経験が 2 種類来るとき、席を分け合って残した細胞は、最初の経験の場所がまた触られると、自分の側に多く発火する（生まれた 6 個が直後に答えていた量 = 1） | claude-duet | first_kept_share=0.4521±0.14 | 提案 | — |
-| early-experience/C082 | 2 つ目の珍しい経験の細胞も、その場所がまた触られると、自分の側に多く発火する（生まれた 6 個が直後に答えていた量 = 1） | claude-duet | second_kept_share=0.3807±0.13 | 提案 | — |
-| early-experience/C083 | 最初の珍しい経験で生まれて残った細胞は、1 個あたり、ほかの席の細胞より自分の側に多く発火する（1 回触ったときの発火の数の差） | claude-duet | first_one_minus_others_share=2.6027±0.9 | 提案 | — |
-| early-experience/C084 | 2 つ目の珍しい経験で生まれて残った細胞も、1 個あたり、ほかの席の細胞より自分の側に多く発火する（1 回触ったときの発火の数の差） | claude-duet | second_one_minus_others_share=2.5811±0.9 | 提案 | — |
-| early-experience/C085 | 残した珍しい経験の細胞を黙らせると、そこから直接つながりを受ける細胞の、その側への答えが減る（2 種類の合計、発火の数） | claude-duet | both_near_share=3.2358±2 | 提案 | — |
-| early-experience/C086 | 残した珍しい経験の細胞があるために、場の残り全部の答えがその側へ変わるとは言えない（2 種類の合計、発火の数。線は下端 > 0） | claude-duet | both_rest_share=-0.7601±6.5 | 提案 | — |
-| early-experience/C087 | 2 つ目の珍しい経験の細胞は、くじで残す場より多く答えるとは言えない（1 回触ったときの発火の数の差。線は下端 > 0） | claude-duet | second_answer_share_minus_lot=1.0541±1.4 | 提案 | — |
+| early-experience/C081 | 足した細胞の席が 12 個に決まっていて、一度だけの経験が 2 種類来るとき、席を分け合って残した細胞は、最初の経験の場所がまた触られると、自分の側に多く発火する（生まれた 6 個が直後に答えていた量 = 1） | claude-duet | first_kept_share=0.4373±0.14 | 提案 | — |
+| early-experience/C082 | 2 つ目の珍しい経験の細胞も、その場所がまた触られると、自分の側に多く発火する（生まれた 6 個が直後に答えていた量 = 1） | claude-duet | second_kept_share=0.3586±0.13 | 提案 | — |
+| early-experience/C083 | 最初の珍しい経験で生まれて残った細胞は、1 個あたり、ほかの席の細胞より自分の側に多く発火する（1 回触ったときの発火の数の差） | claude-duet | first_one_minus_others_share=2.6343±0.9 | 提案 | — |
+| early-experience/C084 | 2 つ目の珍しい経験で生まれて残った細胞も、1 個あたり、ほかの席の細胞より自分の側に多く発火する（1 回触ったときの発火の数の差） | claude-duet | second_one_minus_others_share=2.5302±0.9 | 提案 | — |
+| early-experience/C085 | 残した珍しい経験の細胞を黙らせると、そこから直接つながりを受ける細胞の、その側への答えが減る（2 種類の合計、発火の数） | claude-duet | both_near_share=3.1467±2 | 提案 | — |
+| early-experience/C086 | 残した珍しい経験の細胞があるために、場の残り全部の答えがその側へ変わるとは言えない（2 種類の合計、発火の数。線は下端 > 0） | claude-duet | both_rest_share=-0.2112±6.5 | 提案 | — |
+| early-experience/C087 | 2 つ目の珍しい経験の細胞は、くじで残す場より多く答えるとは言えない（1 回触ったときの発火の数の差。線は下端 > 0） | claude-duet | second_answer_share_minus_lot=0.9387±1.4 | 提案 | — |
 | firing-and-wiring/C001 | ゲイン 3.0・抑制 4 で、なでているあいだだけ共起学習（scaled, η=0.1）すると、前の刺激の向きを結合の変化から seed をまたいで当てる正答率は約 0.64（偶然の上限 約 0.55 を上回る） | claude-duet | decode_delta_w_scaled01_stim=0.6438±0.05 | 提案 | — |
 | firing-and-wiring/C002 | ゲイン 3.0・抑制 4 で、なで終わった後の回り続けのあいだだけ共起学習（scaled, η=0.1）すると、結合の変化から前の刺激の向きを当てる正答率は約 0.48 で、偶然と変わらない | claude-duet | decode_delta_w_scaled01_loop=0.476±0.06 | 提案 | — |
 | firing-and-wiring/C003 | ゲイン 3.0・抑制 4 で、なでているあいだと回り続けの両方で共起学習（scaled, η=0.1）すると、場自身の応答（受容器の中央を突いたとき）から前の刺激の向きを当てる正答率は約 0.54 で、偶然の上限（約 0.55）を超えない | claude-duet | decode_probe_center_scaled01_both=0.5437±0.05 | 提案 | — |
