@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ctypes as ct
 from dataclasses import dataclass
+from itertools import combinations
 from typing import Any
 
 import numpy as np
@@ -171,4 +172,21 @@ def stimuli(
     return [(first[k % 3], rests[r]) for k, r in enumerate(rows)], first[3:]
 
 
-__all__ = ["GAP", "TAP", "Life", "Placed", "Scenes", "stimuli"]
+def unheard(seed: int, pairs: list[Pair], scenes: list[tuple[int, ...]]) -> list[Pair]:
+    """Each of the three cues with a rest that nothing had before: three of all sixteen places,
+    none of its cue's, and one at most in common with any other cue, rest, scene or new rest."""
+    rng = np.random.default_rng([seed, 35])
+    cues = [c for c, _ in pairs[:3]]
+    had = [set(x) for x in (*cues, *(r for _, r in pairs), *scenes)]
+    while True:  # drawn again from the start if the last cue finds none
+        new: list[tuple[int, ...]] = []
+        for cue in cues:
+            free = [x for x in combinations(sorted(set(range(16)) - set(cue)), 3)
+                    if all(len(set(x) & h) < 2 for h in (*had, *map(set, new)))]  # fmt: skip
+            if free:
+                new.append(free[int(rng.integers(len(free)))])
+        if len(new) == 3:
+            return list(zip(cues, new, strict=True))
+
+
+__all__ = ["GAP", "TAP", "Life", "Placed", "Scenes", "stimuli", "unheard"]

@@ -62,14 +62,14 @@ updated = 2026-12-31
 
 ## 次の候補
 
-- 一度も出たことのない続きに変わったとき、静かにする形でも覚えられるか（実験13、次に始める）。
+- 一度も出たことのない続きに変わったとき、静かにする形でも覚えられるか（実験13、計画を固定して計算中）。
 - もっと場所の多い場でも、静かにする形が同じように効くか。
 - 場面を規則の側の表ではなく、場に持たせることは、別のテーマ（文脈を場の中に持つ）で扱う。
 - 「先に出たほう」を使って何かを選ぶ側を作る。
 
 ## ファイル
 
-- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261231.md)、[実験10](notes/exp10_plan_20261231.md)、[実験11](notes/exp11_plan_20261231.md)、[実験12](notes/exp12_plan_20261231.md)
+- 計画: [実験1](notes/exp1_plan_20261229.md)、[実験2](notes/exp2_plan_20261229.md)、[実験3](notes/exp3_plan_20261229.md)、[実験4](notes/exp4_plan_20261229.md)、[実験5](notes/exp5_plan_20261229.md)、[実験6](notes/exp6_plan_20261229.md)、[実験7](notes/exp7_plan_20261230.md)、[実験8](notes/exp8_plan_20261230.md)、[実験9](notes/exp9_plan_20261231.md)、[実験10](notes/exp10_plan_20261231.md)、[実験11](notes/exp11_plan_20261231.md)、[実験12](notes/exp12_plan_20261231.md)、[実験13](notes/exp13_plan_20261231.md)
 - 報告: [実験1](notes/exp1_20261229.md)、[実験2](notes/exp2_20261229.md)、[実験3](notes/exp3_20261229.md)、[実験4](notes/exp4_20261229.md)、[実験5](notes/exp5_20261229.md)、[実験6](notes/exp6_20261229.md)、[実験7](notes/exp7_20261230.md)、[実験8](notes/exp8_20261230.md)、[実験9](notes/exp9_20261231.md)、[実験10](notes/exp10_20261231.md)、[実験11](notes/exp11_20261231.md)、[実験12](notes/exp12_20261231.md)
 - コード: `code/`（`turn.py` 書き換え方のちがい、`links.c` 場への足し、`run.py` 実験1と共通の回し方、`exp2.py` 実験2、`scene.py` 場面、`exp3.py` 実験3、`doubt.py` 場面を疑う、`exp4.py` 実験4、`exp5.py` 実験5、`weigh.py` 当たり外れを足して場面を選ぶ、`exp6.py` 実験6、`voice.py` はっきり聞こえた場面は疑わない、`exp7.py` 実験7、`exp8.py` 実験8、`exp9.py` 実験9、`exp10.py` 実験10、`hush.py` 続きではない場所を静かにする、`exp11.py` 実験11、`exp12.py` 実験12、`judge.py`・`judge2.py`・`judge3.py`・`judge4.py`・`judge5.py`・`judge6.py`・`judge7.py`・`judge8.py`・`judge9.py`・`judge10.py`・`judge11.py`・`judge12.py` 判定、`look.py`・`look2.py`・`look3.py`・`look4.py`・`look5.py`・`look6.py`・`look7.py`・`look8.py`・`look9.py`・`look10.py`・`look11.py`・`look12.py` あとから数えた値、`exp1.sh`〜`exp12.sh` 全部を回す）。場と生まれる規則は `research/surprise-birth/code` のものを使う。
 - 結果: `results/`
