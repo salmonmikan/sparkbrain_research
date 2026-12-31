@@ -1,0 +1,116 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+# 計画と判定の線は本番の前に固定した（notes/exp1_plan_20261231.md）。
+# 実験1は配線 11201–11355 の 155 通り（使えたのは 96）、1 配線に命 2 つ。区間は配線のあいだの 99%。
+# コマンドは 155 通りの配線を動かし直して（4 コアで約 100 分）、そのあとまとめる。
+# --rerun を外すと、保存した配線ごとの life.json をまとめるだけになる（追試には数えない）。
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-31
+statement = "順を教えたあと、入力なしで 20 分ひとりにした場では、教えた向きに端まで通る割合から逆向きを引いた値が約 48%（教えた直後も約 48%）"
+metric = "order_alone_both"
+value = 0.4758
+tolerance = 0.06
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ 20 分を発火なしですごした場では、約 27% に下がる"
+metric = "order_alone_silent"
+value = 0.2664
+tolerance = 0.06
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-31
+statement = "ひとりの 20 分のあとの順は、再生のある場がない場より 21 ポイント高い（99% 区間 16〜26、96 配線のうち 77 で正）"
+metric = "kept"
+value = 0.2094
+tolerance = 0.05
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その 20 分のあとも、もとの規則を覚えている。新しい続きが先に出るのは約 7%（何も覚えていなければ 50%）"
+metric = "new_first_alone_both"
+value = 0.0729
+tolerance = 0.04
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-31
+statement = "新しい規則を 32 回ずつ受けたあと、再生と Spark の両方がある場では、新しい続きが先に出るのが約 95%"
+metric = "new_first_new32_both"
+value = 0.9501
+tolerance = 0.04
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-31
+statement = "それは Spark のない場より 43 ポイント高い（99% 区間 39〜47、96 配線の全部で正）"
+metric = "relearned"
+value = 0.4267
+tolerance = 0.05
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-31
+statement = "覚え直したあとも、順は約 44% 残る（規則が変わらない場は約 48%）"
+metric = "order_new32_both"
+value = 0.4358
+tolerance = 0.06
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-31
+statement = "覚え直したあとの順は、規則が変わらない場の半分より 20 ポイント多い（99% 区間 16〜24、96 配線のうち 86 で正）"
+metric = "half"
+value = 0.1979
+tolerance = 0.05
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-31
+statement = "覚え直しは順を少し傷つける。規則が変わらない場との差は −4 ポイント（99% 区間 −8〜−0、ぎりぎり）"
+metric = "cost"
+value = -0.0401
+tolerance = 0.04
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-31
+statement = "20 分の再生の得が最後まで残るとは言えない。発火なしですごした場との差は +3 ポイント（99% 区間は 0 をまたぐ）"
+metric = "lasting"
+value = 0.0276
+tolerance = 0.04
+command = "python research/integration/code/both.py --out {out} --across research/integration/results/exp1/main --rerun"
+result = "research/integration/results/exp1/main/across/result.json"
