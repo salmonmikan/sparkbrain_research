@@ -105,3 +105,9 @@ def test_the_verdict_reads_the_lines():
     dull = often.over_wirings(rows(0.05, 0.11))["verdict"]
     assert not dull["follows"] and not dull["no_worse"] and dull["swings"]
     assert not often.over_wirings(rows(-0.07, -0.09))["verdict"]["by_letting_go"]
+
+
+def test_the_plan_of_experiment_6():
+    assert (BORN["FIRST"], BORN["NEEDED"], BORN["SEEDS"]) == (15260, 64, (9890, 9896))
+    assert " -lt 64 " in (Path(__file__).parent / "exp6.sh").read_text()
+    assert often.LEVEL == pytest.approx(0.9875) and often.MARGIN == 0.05

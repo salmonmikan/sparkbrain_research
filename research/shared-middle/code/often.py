@@ -178,7 +178,7 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 pairs.Sets, pairs.teach = Watched, _plain
 made.life, made.collect, made.over_wirings = life, collect, over_wirings
-made.FIRST, made.NEEDED, made.SEEDS = 15260, 48, (9890, 9896)
+made.FIRST, made.NEEDED, made.SEEDS = 15260, 64, (9890, 9896)
 made.KINDS, made.JOBS = KINDS, [(k, p) for k in KINDS for p in made.two.PAIRS]
 made.JUDGED, made.LEVEL = JUDGED, LEVEL
 
