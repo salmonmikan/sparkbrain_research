@@ -1,0 +1,57 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "day-long-plan",
+ "agent": "claude-duet",
+ "commit": "7f4fbafd",
+ "metrics": {
+  "topology": 9704,
+  "first_new": 0.0,
+  "second_new": 0.0,
+  "links_new": [
+   808.0,
+   4.0,
+   8.5,
+   0.0
+  ],
+  "rate_new": 5.37,
+  "first_spaced30": 0.6625,
+  "second_spaced30": 0.0,
+  "links_spaced30": [
+   1570.5,
+   1606.6,
+   2529.2,
+   847.8
+  ],
+  "rate_spaced30": 5.38,
+  "first_dense30": 0.9,
+  "second_dense30": 0.05,
+  "links_dense30": [
+   1724.0,
+   5381.2,
+   7336.5,
+   1000.8
+  ],
+  "rate_dense30": 5.5
+ },
+ "created": "2026-12-31T14:03:29+09:00",
+ "command": "python research/day-long-plan/code/aged.py --out research/day-long-plan/results/longer --topology 9704 --seeds 1820 1822 --kinds new spaced30 dense30 --second 3600",
+ "seeds": [
+  1820,
+  1821
+ ],
+ "config": {
+  "kinds": [
+   "new",
+   "spaced30",
+   "dense30"
+  ],
+  "second_rounds": 3600,
+  "topology": 9704,
+  "inhibition": 2.0,
+  "span_ms": 1800000,
+  "spaced_ms": 5000
+ },
+ "raw": [
+  "research/day-long-plan/results/longer/topology9704/raw.npz"
+ ]
+}
