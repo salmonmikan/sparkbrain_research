@@ -1,0 +1,100 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "shared-middle",
+ "agent": "claude-duet",
+ "commit": "3d8ca40a",
+ "metrics": {
+  "topology": 1442,
+  "assemblies": 31,
+  "clear": 0.1833,
+  "set_own_once_X": 0.5985,
+  "set_other_once_X": 0.0577,
+  "set_own_once_Y": 0.6453,
+  "set_other_once_Y": 0.0695,
+  "set_own_same_X": 0.3011,
+  "set_other_same_X": 0.3051,
+  "set_own_same_Y": 0.3447,
+  "set_other_same_Y": 0.2923,
+  "rest_once": 0.1146,
+  "own_start_once": 0.55,
+  "other_start_once": 0.1042,
+  "lead_start_once": 0.4458,
+  "own_both_once": 0.7792,
+  "other_both_once": 0.1167,
+  "lead_both_once": 0.6625,
+  "way0_once": 0.6792,
+  "gain_once": 0.6646,
+  "own_off_once": 0.05,
+  "other_off_once": 0.0,
+  "lead_off_once": 0.05,
+  "way1_once": 0.6458,
+  "sets_once": 6.3333,
+  "complete_once": 1.0,
+  "rest_same": 0.1125,
+  "own_start_same": 0.475,
+  "other_start_same": 0.2583,
+  "lead_start_same": 0.2167,
+  "own_both_same": 0.4562,
+  "other_both_same": 0.3375,
+  "lead_both_same": 0.1187,
+  "way0_same": 0.1125,
+  "gain_same": 0.3438,
+  "own_off_same": 0.2063,
+  "other_off_same": 0.0688,
+  "lead_off_same": 0.1375,
+  "way1_same": 0.125,
+  "sets_same": 7.0833,
+  "complete_same": 0.5833
+ },
+ "created": "2026-12-31T18:56:26+09:00",
+ "command": "python research/shared-middle/code/once.py --out research/shared-middle/results/tries3/once/topology1442 --topology 1442 --seeds 9860 9866",
+ "raw": [
+  "research/shared-middle/results/tries3/once/topology1442/raw.npz"
+ ],
+ "seeds": [
+  9860,
+  9861,
+  9862,
+  9863,
+  9864,
+  9865
+ ],
+ "config": {
+  "width": 48,
+  "inhibition": 2.0,
+  "level": 0.9833333333333333,
+  "rule": {
+   "kind": "pair",
+   "size": 8,
+   "ear": 0.3,
+   "out": 1.0,
+   "wait_ms": 60,
+   "near_ms": 3.0,
+   "hear_ms": 10,
+   "awake": 2,
+   "rings": 3
+  },
+  "cycles": 20,
+  "gap_ms": 40,
+  "window_ms": {
+   "start": [
+    10,
+    80
+   ],
+   "mid": [
+    10,
+    80
+   ],
+   "both": [
+    50,
+    120
+   ]
+  },
+  "rang_ms": [
+   0,
+   25
+  ],
+  "topology": 1442,
+  "branches": 20
+ }
+}
