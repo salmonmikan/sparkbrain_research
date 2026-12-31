@@ -180,3 +180,102 @@ value = -0.1986
 tolerance = 0.08
 command = "python research/replay-consolidation/code/over.py --out {out} --across research/replay-consolidation/results/exp3/main --rerun"
 result = "research/replay-consolidation/results/exp3/main/across/result.json"
+
+[[claim]]
+id = "C017"
+by = "claude-duet"
+date = 2026-12-31
+statement = "自分の発火で数えた「使った」を忘れにくさだけに効かせる（0.1 倍）と、20 分ひとりで生きて静かにして 10 分後に、はじめの順が端まで通る割合が約 28 ポイント高い（98.75% 区間 [22, 34]。数えない場は 12%）"
+metric = "hold"
+value = 0.2804
+tolerance = 0.08
+command = "python research/replay-consolidation/code/give.py --out {out} --across research/replay-consolidation/results/exp4/main --rerun"
+result = "research/replay-consolidation/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C018"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場には、同じ強さで「場所のゆずりにくさ」にも効かせる場より、あとから教えた反対の順が約 19 ポイント多く入る（80 回教えて。98.75% 区間 [15, 23]）"
+metric = "relief"
+value = 0.189
+tolerance = 0.06
+command = "python research/replay-consolidation/code/give.py --out {out} --across research/replay-consolidation/results/exp4/main --rerun"
+result = "research/replay-consolidation/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C019"
+by = "claude-duet"
+date = 2026-12-31
+statement = "その場に反対の順が入る割合は、数えない今までの決まりに比べて 5 ポイント以上は下がらない（差は約 +3 ポイント、98.75% 区間 [0, 6]）"
+metric = "cost"
+value = 0.0315
+tolerance = 0.05
+command = "python research/replay-consolidation/code/give.py --out {out} --across research/replay-consolidation/results/exp4/main --rerun"
+result = "research/replay-consolidation/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C020"
+by = "claude-duet"
+date = 2026-12-31
+statement = "忘れにくさだけに効かせても、反対の順を教えたあとのはじめの順が、両方に効かせる場より減るとは言えない（差は約 +1 ポイント、98.75% 区間 [−4, 7]）"
+metric = "pushed"
+value = 0.0124
+tolerance = 0.05
+command = "python research/replay-consolidation/code/give.py --out {out} --across research/replay-consolidation/results/exp4/main --rerun"
+result = "research/replay-consolidation/results/exp4/main/across/result.json"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2026-12-31
+statement = "2 つの順（逆向き）を覚え、自分の発火を忘れにくさだけに数える場（0.1 倍）では、またひとりで 20 分生きて静かにした 10 分後のはじめの順が、教えてすぐ静かにした場より 5 ポイント以上は少なくならない（差は約 +4 ポイント、99% 区間 [1, 7]）"
+metric = "first_kept"
+value = 0.0379
+tolerance = 0.05
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ比べ方で、あとから教えた反対の順も 5 ポイント以上は少なくならない（差は約 0 ポイント、99% 区間 [−3, 3]。教えた直後の 28% からは、どちらでも約 20% に減っている）"
+metric = "second_kept"
+value = 0.002
+tolerance = 0.05
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2026-12-31
+statement = "はじめの順は、同じ長さ（30 分あまり）をずっと静かにした場より約 11 ポイント多く残る（99% 区間 [8, 15]）"
+metric = "first_lives"
+value = 0.1131
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2026-12-31
+statement = "反対の順も、同じ長さをずっと静かにした場より約 10 ポイント多く残る（99% 区間 [6, 14]）"
+metric = "second_lives"
+value = 0.0977
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2026-12-31
+statement = "自分の発火を数えると、数えない今までの決まりより、反対の順がひとりで 20 分生きて静かにしたあとに約 7 ポイント多く残る（99% 区間 [4, 11]）"
+metric = "second_counts"
+value = 0.0728
+tolerance = 0.06
+command = "python research/replay-consolidation/code/after.py --out {out} --across research/replay-consolidation/results/exp5/main --rerun"
+result = "research/replay-consolidation/results/exp5/main/across/result.json"

@@ -1423,3 +1423,190 @@ value = 0.1489
 tolerance = 0.039
 command = "python research/assembly-chain/code/far.py --out {out} --across research/assembly-chain/results/exp14"
 result = "research/assembly-chain/results/exp14/across/result.json"
+
+[[claim]]
+id = "C130"
+by = "claude-duet"
+date = 2026-12-31
+statement = "前の Assembly から受け取る量を手で平均 0.30 から 1.60 に増やすと、6 か所目まで届く割合が増える（足さない場との差 +26.7 ポイント、99% 区間 [16.7, 36.7]。細胞が受け取る合計は同じ）"
+metric = "end_learned"
+value = 0.2673
+tolerance = 0.1
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C131"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ細胞に同じ数だけ 6 か所の外から足しても増えない（前の Assembly から足した場との差 26.6 ポイント、99% 区間 [16.6, 36.6]）"
+metric = "end_elsewhere"
+value = 0.266
+tolerance = 0.1
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C132"
+by = "claude-duet"
+date = 2026-12-31
+statement = "逆向きに足しても増えない（差 28.3 ポイント、99% 区間 [18.0, 38.5]）。ただし逆向きの場は、突いた場所そのものも点きにくくなる"
+metric = "end_backward"
+value = 0.2826
+tolerance = 0.103
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C133"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足した場では 29.5% が 6 か所目まで届く（99% 区間 [18.7, 40.3]）。7 割は届かないので、不足だけが原因ではない"
+metric = "reach6_filled"
+value = 0.2952
+tolerance = 0.108
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C134"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一般に言える: 3 つの比べ方をすべて満たした配線は、使えた 32 のうち 29（線は 24）"
+metric = "passes_cause"
+value = 29
+tolerance = 4
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C135"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一般に最後まで連なる: 加えて両方の向きで 5% 以上届いた配線は 32 のうち 25（線は 24。1 つ上回っただけ）"
+metric = "passes_end"
+value = 25
+tolerance = 4
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C136"
+by = "claude-duet"
+date = 2026-12-31
+statement = "学んだだけの場で、前の Assembly から受け取る量の多い歩ほど、次が点きやすい（配線の中の順位相関 0.68、99% 区間 [0.59, 0.78]）"
+metric = "steps"
+value = 0.6846
+tolerance = 0.1
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C137"
+by = "claude-duet"
+date = 2026-12-31
+statement = "つなぐ元が刺激で点いたときだけ生やす規則で、連なりが長くなるかは決まらない（差 +0.08 か所、99% 区間 [−0.15, 0.30]）"
+metric = "rule"
+value = 0.0778
+tolerance = 0.23
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C138"
+by = "claude-duet"
+date = 2026-12-31
+statement = "学ぶ前の場に同じ足し方をしても 48.7% が 6 か所目まで届く（99% 区間 [36.3, 61.1]）。足した場が連なるのは、学んだおかげとは言えない"
+metric = "reach6_bare"
+value = 0.487
+tolerance = 0.124
+command = "python research/assembly-chain/code/fill.py --out {out} --across research/assembly-chain/results/exp15"
+result = "research/assembly-chain/results/exp15/across/result.json"
+
+[[claim]]
+id = "C139"
+by = "claude-duet"
+date = 2026-12-31
+statement = "足りないときだけ生やす規則で、学んだ順の連なりが長くなるとは言えない（差 +0.09 か所、99% 区間 [−0.19, 0.37]）"
+metric = "fills"
+value = 0.092
+tolerance = 0.28
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C140"
+by = "claude-duet"
+date = 2026-12-31
+statement = "6 か所目まで届く割合も、増えたとは決まらない（2.2% と 6.2%、差 +4.0 ポイント、99% 区間 [−0.2, 8.3]。線のわずか手前）"
+metric = "fills_end"
+value = 0.0404
+tolerance = 0.042
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C141"
+by = "claude-duet"
+date = 2026-12-31
+statement = "同じ規則で、ばらばらの順を教えた場よりは最後まで届く（差 +5.4 ポイント、99% 区間 [1.8, 9.1]）"
+metric = "order_end"
+value = 0.0542
+tolerance = 0.037
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C142"
+by = "claude-duet"
+date = 2026-12-31
+statement = "「足りないときだけ」という条件を外しても、連なりの長さは変わらない（差 +0.02 か所、99% 区間 [−0.19, 0.22]、差はないとする幅は ±0.25）"
+metric = "lacking"
+value = 0.0174
+tolerance = 0.21
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C143"
+by = "claude-duet"
+date = 2026-12-31
+statement = "学ばせている間、突いた場所の Assembly を手で点けると、同じ数だけよそを点けた場より連なりが長くなる（差 +1.23 か所、99% 区間 [0.88, 1.58]）"
+metric = "silent"
+value = 1.228
+tolerance = 0.35
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C144"
+by = "claude-duet"
+date = 2026-12-31
+statement = "一般に最後まで連なるとは言えない: 線を満たした配線は 32 のうち 2（線は 24）"
+metric = "passes_end"
+value = 2
+tolerance = 4
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C145"
+by = "claude-duet"
+date = 2026-12-31
+statement = "手で点けた場でも、6 か所目まで届くのは 13.9%（99% 区間 [7.3, 20.5]）。発火していないことだけが理由ではない"
+metric = "end_helped"
+value = 0.1391
+tolerance = 0.066
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
+
+[[claim]]
+id = "C146"
+by = "claude-duet"
+date = 2026-12-31
+statement = "学ばせている間、自分の場所を突かれて 15 ms 以内に点く細胞は、Assembly の 24% しかない（足りないときだけ生やす場）"
+metric = "fired_lack"
+value = 0.2421
+tolerance = 0.05
+command = "python research/assembly-chain/code/closing.py --out {out} --across research/assembly-chain/results/exp16"
+result = "research/assembly-chain/results/exp16/across/result.json"
