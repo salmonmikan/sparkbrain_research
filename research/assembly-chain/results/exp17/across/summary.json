@@ -1,0 +1,189 @@
+{
+ "run": 61,
+ "usable": 35,
+ "wirings": 32,
+ "first_before": 32,
+ "taught_one": [
+  0.073,
+  0.0407,
+  0.1053
+ ],
+ "reverse_one": [
+  0.0039,
+  0.0011,
+  0.0068
+ ],
+ "shuffled_one": [
+  0.0179,
+  0.0091,
+  0.0266
+ ],
+ "over_reverse_one": [
+  0.0691,
+  0.0364,
+  0.1018
+ ],
+ "over_shuffled_one": [
+  0.0551,
+  0.027,
+  0.0833
+ ],
+ "null_one": 0.0349,
+ "new_one": 0.0,
+ "runaway_one": 0,
+ "first_one": 24,
+ "second_one": 6,
+ "both_one": 6,
+ "first_shuffled_one": 18,
+ "beyond_met_one": 32,
+ "chained_met_one": 32,
+ "ordered_met_one": 26,
+ "depends_met_one": 30,
+ "beyond_one": [
+  3.8843,
+  3.4958,
+  4.2729
+ ],
+ "chain_one": [
+  4.4537,
+  3.6676,
+  5.2399
+ ],
+ "order_one": [
+  0.7213,
+  0.6985,
+  0.744
+ ],
+ "tells_one": [
+  0.7555,
+  0.7246,
+  0.7864
+ ],
+ "chain_null_one": 2.9316,
+ "order_null_one": 0.6187,
+ "taught_grow": [
+  0.5005,
+  0.4129,
+  0.5881
+ ],
+ "reverse_grow": [
+  0.0213,
+  0.0107,
+  0.0318
+ ],
+ "shuffled_grow": [
+  0.1006,
+  0.0762,
+  0.125
+ ],
+ "over_reverse_grow": [
+  0.4793,
+  0.3939,
+  0.5646
+ ],
+ "over_shuffled_grow": [
+  0.3999,
+  0.3236,
+  0.4762
+ ],
+ "null_grow": 0.1391,
+ "new_grow": 820.7375,
+ "runaway_grow": 0,
+ "first_grow": 13,
+ "second_grow": 30,
+ "both_grow": 11,
+ "first_shuffled_grow": 21,
+ "beyond_met_grow": 32,
+ "chained_met_grow": 30,
+ "ordered_met_grow": 13,
+ "depends_met_grow": 32,
+ "beyond_grow": [
+  4.2628,
+  3.8323,
+  4.6933
+ ],
+ "chain_grow": [
+  4.6548,
+  4.0221,
+  5.2875
+ ],
+ "order_grow": [
+  0.6912,
+  0.6744,
+  0.7079
+ ],
+ "tells_grow": [
+  0.6879,
+  0.6578,
+  0.7181
+ ],
+ "chain_null_grow": 3.451,
+ "order_null_grow": 0.6182,
+ "taught_even": [
+  0.0776,
+  0.0438,
+  0.1114
+ ],
+ "reverse_even": [
+  0.0901,
+  0.0631,
+  0.1172
+ ],
+ "shuffled_even": [
+  0.0306,
+  0.0205,
+  0.0408
+ ],
+ "over_reverse_even": [
+  -0.0125,
+  -0.0395,
+  0.0145
+ ],
+ "over_shuffled_even": [
+  0.047,
+  0.0173,
+  0.0766
+ ],
+ "null_even": 0.0511,
+ "new_even": 1563.0438,
+ "runaway_even": 15,
+ "first_even": 5,
+ "second_even": 3,
+ "both_even": 0,
+ "first_shuffled_even": 16,
+ "beyond_met_even": 32,
+ "chained_met_even": 17,
+ "ordered_met_even": 15,
+ "depends_met_even": 17,
+ "beyond_even": [
+  3.901,
+  3.4447,
+  4.3572
+ ],
+ "chain_even": [
+  2.7961,
+  2.1867,
+  3.4055
+ ],
+ "order_even": [
+  0.528,
+  0.5236,
+  0.5324
+ ],
+ "tells_even": [
+  0.5834,
+  0.5622,
+  0.6046
+ ],
+ "chain_null_even": 2.2631,
+ "order_null_even": 0.5082,
+ "only_grow": 11,
+ "only_even": 0,
+ "sign_p": 0.001,
+ "verdict": {
+  "same_field": false,
+  "first_alone": true,
+  "wave_fails": true,
+  "apart": true
+ }
+}

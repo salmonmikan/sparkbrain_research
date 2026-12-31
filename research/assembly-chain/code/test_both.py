@@ -86,6 +86,19 @@ def test_a_chain_meets_the_lines_and_unrelated_onsets_do_not():
     assert chain["beyond"][0] == 2 and chain["beyond_cut"][0] == 0  # the poked one is left out
 
 
+def test_a_road_that_never_varies_is_called_unordered():
+    """What experiment 17 ran into: swapping names among trials keeps an order they all share."""
+    rng, rows = np.random.default_rng(0), []
+    for life in range(4):
+        for b in range(order.BRANCHES):
+            rows += [(life, order.POKES.index("L"), cut, b, 3, 0) for cut in (0, 1)]
+            for i, a in enumerate((1, 2, 3)):
+                rows.append((life, order.POKES.index("L"), 0, b, 30 + 12 * i + rng.integers(6), a))
+    got = both.after(both.Trials(_raw(rows), 0), "L")
+    assert got["order"] == [1, 1, 1] and got["order_null"] == 1
+    assert not got["lines"][2]
+
+
 def test_uncut_runs_are_what_amount_reads():
     raw = _raw([(0, 1, 0, 2, 30, 1), (0, 1, 1, 2, 31, 2)])
     assert both.whole(raw)["events"].tolist() == [[0, 0, 1, 2, 30, 1]]
