@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import asdict, replace
+from dataclasses import asdict, dataclass, replace
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,7 @@ import used
 from hour import ARMS as FORMS
 
 order = both.order
-FIRST, NEED, LEVEL, HOURS = 11701, 48, 0.9875, (1, 2)
+NEED, LEVEL, HOURS = 48, 0.9875, (1, 2)
 ARMS = {
     "kept": used.Form(FORMS["kept"]),
     "mended": used.Form(FORMS["kept"], home=True, use_tau_s=10, back=True, whom="called"),
@@ -32,10 +33,23 @@ ARMS = {
     "kept_off": used.Form(replace(FORMS["kept"], counted=0.0), grows=False),
     "runtime": used.Form(replace(FORMS["as_is"], counted=0.0), grows=False),
 }
-ALONE = ("mended",)  # here, what was taught at 1 h is also left an hour without experience
-COMPARED = (("mended", "kept"), ("kept", "kept_off"), ("kept", "runtime"))
 LINES = ("learn_order", "learn_cont", "adapt", "adapt_back")
-SHOWN = tuple(f"{k}_2_{a}" for a in ("kept", "mended") for k in LINES)
+
+
+@dataclass(frozen=True)
+class Setup:
+    """Which forms are put to these lines, and from which wiring on."""
+
+    first: int
+    arms: dict[str, used.Form]
+    alone: tuple[str, ...]  # here, what was taught at 1 h is also left an hour without experience
+    compared: tuple[tuple[str, str], ...]
+    touched: bool = False  # how an order comes and is read, see used.Used
+
+
+GATE = Setup(
+    11701, ARMS, ("mended",), (("mended", "kept"), ("kept", "kept_off"), ("kept", "runtime"))
+)
 
 
 def arm_life(u: used.Used, alone: bool = False) -> dict[str, Any]:
@@ -83,12 +97,15 @@ def arm_life(u: used.Used, alone: bool = False) -> dict[str, Any]:
     return out
 
 
-def wiring(topology: int) -> dict[str, Any]:
+def wiring(topology: int, exp: Setup = GATE) -> dict[str, Any]:
     found = both.usable(topology)
     if found is None:
         return {"topology": topology, "usable": False}
     seed = 2 * topology
-    lives = {a: arm_life(used.Used(seed, topology, f, *found), a in ALONE) for a, f in ARMS.items()}
+    lives = {
+        a: arm_life(used.Used(seed, topology, f, *found, exp.touched), a in exp.alone)
+        for a, f in exp.arms.items()
+    }
     return {"topology": topology, "usable": True, "lives": lives} | summarise(lives)
 
 
@@ -106,6 +123,10 @@ def summarise(lives: dict[str, dict[str, Any]]) -> dict[str, float]:
             two = [seen[f"{at}_{way}"] for way in used.WAYS]
             lead = [x["runs_on"][0] - x["runs_on"][1] for x in two]
             v[f"order_{at}"] = (lead[0] - lead[1]) / 2
+            for k in ("middle", "links"):  # how far it goes; and what the field's own links hold
+                if k in two[0]:
+                    ahead = [x[k][0] - x[k][1] for x in two]
+                    v[f"{k}_{at}"] = (ahead[0] - ahead[1]) / 2
             v[f"cont_{at}"] = float(np.mean([by_sparks(x, "old") for x in two]))
         for k in ("order", "cont"):
             for h in HOURS:
@@ -148,7 +169,7 @@ def word(x: list[float]) -> str:
     return "yes" if x[1] > 0 else "no" if x[2] < 0 else "undecided"
 
 
-def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def over_wirings(rows: list[dict[str, Any]], exp: Setup = GATE) -> dict[str, Any]:
     out: dict[str, Any] = {"wirings": len(rows)}
     for k in rows[0]:
         if k not in ("topology", "usable", "lives"):
@@ -157,12 +178,12 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
         f"{k}_{at}" for k in ("order", "cont") for at in ("young", "taught_1", "taught_2", "hour_1")
     ]
     lines = sum((sum(words.values(), ()) for words in READ.values()), ())
-    for a, b in COMPARED:
+    for a, b in exp.compared:
         for k in (*lines, *raw):
             x = np.array([r[f"{k}_{a}"] - r[f"{k}_{b}"] for r in rows])
             out[f"{k}_{a}_less_{b}"] = both.amount.interval(x, LEVEL)
     verdict: dict[str, Any] = {}
-    for a in ARMS:
+    for a in exp.arms:
         for h, words in READ.items():
             lines = {k: word(out[f"{k}_{a}"]) for ks in words.values() for k in ks}
             for k, m in MUST_FAIL.items():
@@ -181,10 +202,10 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out | {"verdict": verdict}
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
+def main(exp: Setup = GATE, about: str | None = __doc__, file: str = "gate.py") -> None:
+    p = argparse.ArgumentParser(description=about)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--first", type=int, default=FIRST)
+    p.add_argument("--first", type=int, default=exp.first)
     p.add_argument("--need", type=int, default=NEED)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--across", type=Path, help="put the wirings under this directory together")
@@ -196,23 +217,24 @@ def main() -> None:
         if again != rows:
             raise SystemExit("a life.json does not match its lives")
     else:
-        rows = both.live_all(a.out, a.first, a.need, a.jobs, wiring, SHOWN)
+        shown = tuple(f"{k}_2_{b}" for b in list(exp.arms)[:2] for k in LINES)
+        rows = both.live_all(a.out, a.first, a.need, a.jobs, partial(wiring, exp=exp), shown)
     good = [r for r in rows if r["usable"]]
-    shown = order.exp1.shown
+    name = order.exp1.shown
     a.out.mkdir(parents=True, exist_ok=True)
-    summary = {"run": len(rows), "usable": len(good)} | over_wirings(good)
-    command = f"python research/integration/code/gate.py --out {shown(a.out)}"
+    summary = {"run": len(rows), "usable": len(good)} | over_wirings(good, exp)
+    command = f"python research/integration/code/{file} --out {name(a.out)}"
     command += f" --first {a.first} --need {a.need}"
     if a.across:
-        command += f" --across {shown(a.across)}" + " --rerun" * a.rerun
+        command += f" --across {name(a.across)}" + " --rerun" * a.rerun
     root = a.out if a.rerun or not a.across else a.across
     order.record(a.out, summary, {
         "theme": "integration", "command": command,
         "seeds": [2 * r["topology"] for r in good],
         "config": {"level": LEVEL, "hours": HOURS, "judge": both.JUDGE,
-                   "arms": {k: asdict(v) for k, v in ARMS.items()},
+                   "arms": {k: asdict(v) for k, v in exp.arms.items()},
                    "wirings": [r["topology"] for r in good]},
-        "raw": [f"{shown(root)}/topology{r['topology']}/life.json" for r in rows],
+        "raw": [f"{name(root)}/topology{r['topology']}/life.json" for r in rows],
     })  # fmt: skip
     print(json.dumps(summary["verdict"], indent=1))
 

@@ -17,6 +17,9 @@ order, relay = pair.order, pair.relay
 BLOCK_MS, BUSY_MS, HOUR = 600_000, 120_000, 3_600_000
 CYCLES, ROUNDS, TRIES = 20, 16, 12
 WAYS = ("LMR", "RML")
+ALERT = 0.8  # the threshold a born unit is born with
+STEP, NEXT = 22, 450  # ms between the touches of an order, and to its next round
+ENDS = (("L", "R"), ("R", "L"))
 
 
 def twin(life: Any) -> Any:
@@ -46,25 +49,49 @@ class Form:
     back: bool = False
     whom: str = "all"  # what a born unit quiets, see hush.py; "": nothing
     grows: bool = True  # links appear between the field's own units
+    whole: bool = False  # what a born unit listens to doesn't fade, see shared.whole
+    calm_s: float = 0.0  # for so long after an input born units only answer, see shared.calm
+    pace: float = 0.0  # Hz a born unit's threshold aims at, see shared.pace; 0: the field's
+    early: int = 0  # a touched place that had fired up to so many ms before was felt too
+
+
+class Early(hush.Hush):
+    """A place that fires because a born unit announced its touch can't fire again when the
+    touch comes, so for births it was not felt, and nothing is born that goes on from there."""
+
+    early = 0
+
+    def touch(self, places: tuple[int, ...], label: str) -> dict[str, Any]:
+        t = self.g.t
+        ev = super().touch(places, label)
+        units = set(self.row[list(places)].tolist()) - {u for a, u in self.felt if a >= t}
+        soon = {u for a, u in self.recent if t - self.early <= a < t}
+        self.felt += [(t + 1, u) for u in sorted(units & soon)]
+        return ev
 
 
 def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     way = replace(pair.sparks(form.arm), whom=form.whom, hush=6.0 * bool(form.whom))
-    life = shared.in_shared(
-        hush.Hush, 1_000_000 + seed, way, int(hours * HOUR) + BLOCK_MS, topology
-    )
+    life = shared.in_shared(Early, 1_000_000 + seed, way, int(hours * HOUR) + BLOCK_MS, topology)
     life.g.counted(form.arm.counted)
     life.g.reopen(form.home, form.use_tau_s * 1000, form.back)
     if not form.grows:
         life.g.no_growth()
+    life.g.whole(form.whole)
+    life.g.calm(form.calm_s * 1000, ALERT)
+    life.g.pace(form.pace)
+    life.early = form.early
     return life
 
 
 class Used:
-    """One wiring, one life."""
+    """One wiring, one life. ``touched``: an order comes as three touches, which born units can
+    hear of, and is read in the field itself; else it is poked in, and read from its links."""
 
-    def __init__(self, seed: int, topology: int, form: Form, owner: Any, who: list[int]):
+    def __init__(self, seed: int, topology: int, form: Form, owner: Any, who: list[int],
+                 touched: bool = False):  # fmt: skip
         self.seed, self.topology, self.form, self.owner, self.who = seed, topology, form, owner, who
+        self.touched = touched
         self.sets = [turn.stimuli(1_000_000 * k + seed) for k in range(3)]  # 0: everyday
 
     def rounds(self, life: Any, which: int, new: bool, rounds: int, ms: int, tag: int) -> None:
@@ -92,7 +119,11 @@ class Used:
         self.rounds(life, which, False, ROUNDS, 0, 99)
 
     def order(self, life: Any, way: str) -> None:
-        for pokes in relay.cycles(way, self.seed, CYCLES):
+        for _ in range(CYCLES * self.touched):
+            for k, p in enumerate(way):
+                life.touch(tuple(order.PLACES[p]), "order")
+                life.run(STEP if k < 2 else NEXT)
+        for pokes in () if self.touched else relay.cycles(way, self.seed, CYCLES):
             life.g.inject(pokes)
             life.run(order.EVERY_MS)
         life.run(order.REST_MS)
@@ -102,8 +133,27 @@ class Used:
     def runs(self, life: Any) -> list[float]:
         return pair.runs_on(life.g, self.seed, self.topology, self.owner, self.who)
 
+    def goes(self, life: Any, tries: int = 24) -> dict[str, list[float]]:
+        """One end is touched, on a frozen copy: share of tries in which 3 of the 4 places
+        of the middle fire 10-40 ms later, and then 3 of the 4 of the other end (30-75 ms)."""
+        on = np.zeros((2, 2, tries))
+        for k in range(tries):
+            noise = int(np.random.SeedSequence([self.seed, k, 77]).generate_state(1)[0])
+            for i, (first, last) in enumerate(ENDS):
+                g = life.g.frozen(noise, 400)
+                g.run(200)
+                g.inject([(0, r, turn.CURRENT) for r in order.PLACES[first]])
+                t, u, _ = g.run(80)
+                for j, (p, lo, hi) in enumerate((("M", 210, 240), (last, 230, 275))):
+                    now = u[(t >= lo) & (t < hi)]
+                    on[j, i, k] = np.isin(life.row[list(order.PLACES[p])], now).sum() >= 3
+        return {"middle": on[0].mean(1).tolist(), "runs_on": (on[0] * on[1]).mean(1).tolist()}
+
     def look(self, life: Any, which: int) -> dict[str, Any]:
-        return {"runs_on": self.runs(life)} | self.brings(life, which)
+        ran = {"runs_on": self.runs(life)}
+        if self.touched:
+            ran = self.goes(life) | {"links": ran["runs_on"]}
+        return ran | self.brings(life, which)
 
     def brings(self, life: Any, which: int) -> dict[str, float]:
         """How much more a cue's own rest fires than the other cues' rests, less the same

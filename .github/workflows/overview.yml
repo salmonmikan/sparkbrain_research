@@ -3,9 +3,13 @@ name: overview
 # プロジェクト全体の今を 1 ページにまとめ、この実行の Summary と成果物に出す。
 # 読むだけ: リポジトリも PR も Issue も書き換えない。必須の検査ではなく、PR の合否にも関わらない。
 # GitHub の状態を読めなかったときも失敗にはせず、ページに「読めませんでした」と書く。
+# 毎日 1 回も動かす: main が変わらなくても、PR や Issue が閉じればカードの記載は古くなるので。
+# 版の番号・CHANGELOG.md・タグ・Issue は読むだけ。変更履歴は下書きを成果物に出すだけ。
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "23 21 * * *" # 毎日 06:23（日本時間）。main のコードで動く
   pull_request:
     paths:
       - 'tools/overview.py'
@@ -38,12 +42,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python -I -B tools/overview.py --fetch --output "$RUNNER_TEMP/overview.md"
-          cat "$RUNNER_TEMP/overview.md" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/overview"
+          python -I -B tools/overview.py --fetch \
+            --output "$RUNNER_TEMP/overview/overview.md" \
+            --changelog "$RUNNER_TEMP/overview/changelog-draft.md"
+          {
+            cat "$RUNNER_TEMP/overview/overview.md"
+            echo
+            echo "<details><summary>変更履歴の下書き（場所ごとの全部の一覧）</summary>"
+            echo
+            cat "$RUNNER_TEMP/overview/changelog-draft.md"
+            echo
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the overview
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: overview-${{ github.sha }}
-          path: ${{ runner.temp }}/overview.md
+          path: ${{ runner.temp }}/overview/
           if-no-files-found: error
           retention-days: 30
