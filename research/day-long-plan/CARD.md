@@ -5,8 +5,8 @@ question = "「初期化なしで 24 時間、学習・記憶・忘却・適応�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = []
-prs = []
+branches = ["claude-duet/day-long-plan-review"]
+prs = [372]
 updated = 2026-12-31
 +++
 
