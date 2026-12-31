@@ -33,8 +33,10 @@ even で足したつながりの重みを 1.5〜3 倍にした。さらに、足
 ## 再現
 
 ```
-python research/assembly-chain/code/strong_wave.py 17006 1.5        # 1 分ほど
-python research/assembly-chain/code/strong_wave.py 17006 2 mix      # 引き直し
+# 1 配線（1 分ほど）。--mix で両端を引き直す
+python research/assembly-chain/code/strong_wave.py --out DIR --topology 17006 --gain 1.5
+# 保存した raw.npz から数え直して、summary.json と同じかを見る
+python research/assembly-chain/code/strong_wave.py --out DIR --topology 17006 --gain 1.5 --check
 ```
 
-数は [results/strong_wave/try.jsonl](../results/strong_wave/try.jsonl)。17006 の 1.5 倍は、このコードでもう一度動かして同じ数になった。
+16 の試しの生のデータ、設定、まとめは [results/strong_wave/](../results/strong_wave/)。はじめの試しは生のデータを残していなかったので、同じ seed でもう一度動かして残した。上の表の数は、2 回とも同じだった。
