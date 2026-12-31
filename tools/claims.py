@@ -182,8 +182,7 @@ class Theme:
     @property
     def runtime(self) -> str:
         """軸3。カードに根拠つきで書いていなければ不明。主張の結論からは推し量らない。"""
-        state = self.card.get("runtime", RUNTIME_UNKNOWN)
-        return state if state in RUNTIME_STATES else RUNTIME_UNKNOWN
+        return _runtime_state(self.card)[0]
 
 
 class Problems(list):
@@ -261,31 +260,40 @@ def load_theme(path: Path, problems: Problems) -> Theme | None:
     return Theme(id=theme_id, path=path, card=card, claims=claims)
 
 
-def _check_runtime(card: dict, card_path: Path, problems: Problems) -> None:
-    """runtime は書かなくてよい（不明になる）。main にあると書くなら、根拠のファイルが要る。"""
+def _runtime_state(card: dict) -> tuple[str, list[str]]:
+    """カードの runtime を読む。表示してよい状態と、直してほしい点を返す。
+
+    main にあると書くなら、根拠のファイルが要る。根拠がない・見つからないときは、
+    検査で知らせたうえで「不明」と表示する（show や索引が、根拠のない搭載を出さないように）。
+    """
     if "runtime" not in card:
-        return
+        return RUNTIME_UNKNOWN, []
     state = card["runtime"]
     if state not in RUNTIME_STATES:
-        problems.add(card_path, f"runtime は {' / '.join(RUNTIME_STATES)} のどれかにしてください")
-        return
+        return RUNTIME_UNKNOWN, [f"runtime は {' / '.join(RUNTIME_STATES)} のどれかにしてください"]
     if state not in (RUNTIME_OPTIONAL, RUNTIME_DEFAULT):
-        return
+        return state, []
     evidence = card.get("runtime_evidence")
     if (
         not isinstance(evidence, list)
         or not evidence
         or not all(isinstance(item, str) and item for item in evidence)
     ):
-        problems.add(
-            card_path,
+        message = (
             f"runtime を「{state}」と書くときは、runtime_evidence に根拠になる main のファイル"
-            "（テストや設定）を1つ以上書いてください。根拠がなければ「不明」にします",
+            "（テストや設定）を1つ以上書いてください。根拠がなければ「不明」にします"
         )
-        return
-    for item in evidence:
-        if not (ROOT / item).exists():
-            problems.add(card_path, f"runtime_evidence の '{item}' がありません")
+        return RUNTIME_UNKNOWN, [message]
+    missing = [item for item in evidence if not (ROOT / item).exists()]
+    if missing:
+        return RUNTIME_UNKNOWN, [f"runtime_evidence の '{item}' がありません" for item in missing]
+    return state, []
+
+
+def _check_runtime(card: dict, card_path: Path, problems: Problems) -> None:
+    """runtime は書かなくてよい（不明になる）。直してほしい点があれば知らせる。"""
+    for message in _runtime_state(card)[1]:
+        problems.add(card_path, message)
 
 
 def _load_claims(path: Path, theme_id: str, problems: Problems) -> list[Claim]:
