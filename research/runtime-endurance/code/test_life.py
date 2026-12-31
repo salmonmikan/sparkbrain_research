@@ -5,7 +5,9 @@ Life against the runtime itself: every spike of the field, every weight, every u
 
 from __future__ import annotations
 
+import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -14,6 +16,7 @@ import pytest
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 
+import day  # noqa: E402
 from life import ARMS, Life  # noqa: E402
 
 from sparkbrain.runtime import LiveField, pair  # noqa: E402
@@ -91,3 +94,16 @@ def test_a_copy_goes_its_own_way_and_leaves_the_life_alone() -> None:
     twin.run(3000)
     assert twin.born == 2 and one.born == 1
     assert one.run(3000, every=True) == two.run(3000, every=True)
+
+
+def test_saved_lives_are_reused_only_for_the_same_length_and_set(tmp_path: Path) -> None:
+    lives = Path(__file__).resolve().parents[1] / "results/exp1/lives"
+    (tmp_path / "lives").mkdir()
+    for name in ("full_12100", "full_12101", "refill_12100"):
+        shutil.copy(lives / f"{name}.json.gz", tmp_path / "lives")
+    files = [tmp_path / "lives/full_12100.json.gz"]
+    with pytest.raises(SystemExit):
+        day.summarize(tmp_path, files, 1, "")
+    day.summarize(tmp_path, files, 24, "")
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert {k: v["wirings"] for k, v in summary.items()} == {"full": [12100]}

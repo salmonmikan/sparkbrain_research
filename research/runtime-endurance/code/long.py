@@ -62,6 +62,9 @@ def main() -> None:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     todo = [(arm, w, a.hours) for arm in a.arms for w in range(*a.wirings)]
+    for at in [a.out / f"{x[0]}_{x[1]}.json" for x in todo]:
+        if at.exists() and len(json.loads(at.read_text())["hz"]) != a.hours * 6:
+            raise SystemExit(f"{at} is not {a.hours} h long: use another --out")
     todo = [x for x in todo if not (a.out / f"{x[0]}_{x[1]}.json").exists()]
     with ProcessPoolExecutor(a.jobs) as pool:
         for r in pool.map(lived, todo):

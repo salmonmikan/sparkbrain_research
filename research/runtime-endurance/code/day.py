@@ -246,10 +246,16 @@ def numbers(row: dict[str, Any], birth: bool) -> dict[str, float]:
     return out | {"trace": row["trace"][0], "trace_nothing": row["trace"][1]}
 
 
-def summarize(out: Path, command: str) -> None:
-    lives = [
-        json.loads(gzip.decompress(p.read_bytes())) for p in sorted((out / "lives").glob("*.gz"))
-    ]
+def load(at: Path, hours: int) -> dict[str, Any]:
+    """One saved life; a life of another length is not the one asked for."""
+    life = json.loads(gzip.decompress(at.read_bytes()))
+    if len(life["hours"]) != hours + 1:
+        raise SystemExit(f"{at} holds {len(life['hours']) - 1} h, not {hours} h: use another --out")
+    return life
+
+
+def summarize(out: Path, files: list[Path], hours: int, command: str) -> None:
+    lives = [load(p, hours) for p in sorted(files)]
     hourly: dict[str, Any] = {}
     metrics: dict[str, float] = {}
     for arm in ARMS:
@@ -336,11 +342,16 @@ def main() -> None:
     a = ap.parse_args()
     lives = a.out / "lives"
     lives.mkdir(parents=True, exist_ok=True)
-    todo = []
+    todo, files = [], []
     for w in range(*a.wirings):
         for arm in a.arms:
             few = not ARMS[arm].birth and w - a.wirings[0] >= a.few
-            if not few and not (lives / f"{arm}_{w}.json.gz").exists():
+            if few:
+                continue
+            files.append(lives / f"{arm}_{w}.json.gz")
+            if files[-1].exists():
+                load(files[-1], a.hours)
+            else:
                 todo.append((arm, w, w, a.hours))
     if todo and not a.check:
         with Pool(a.jobs) as pool:
@@ -351,7 +362,7 @@ def main() -> None:
                 at.with_suffix(".tmp").replace(at)
                 print(at.name, round(r["took_s"]), "s", flush=True)
     first, last = a.wirings
-    summarize(a.out, "python research/runtime-endurance/code/day.py --out {out}"
+    summarize(a.out, files, a.hours, "python research/runtime-endurance/code/day.py --out {out}"
               f" --arms {' '.join(a.arms)} --wirings {first} {last} --few {a.few}"
               f" --hours {a.hours}")  # fmt: skip
 
