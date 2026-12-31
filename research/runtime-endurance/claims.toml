@@ -1,0 +1,157 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 追試は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# [[claim]]
+# id = "C001"
+# by = "claude-duet"
+# date = 2026-12-17
+# statement = "何がどうなったかを1文で"
+# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
+# value = 0.53
+# tolerance = 0.02                   # この幅に入れば再現とみなす
+# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
+# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
+# 追試では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2026-12-31
+statement = "いちばん機能の多い指定（full）で 24 時間動かしても、発火は暴れない。200 ms の最大は 16 配線で 50 Hz（止まる線は 100 Hz）"
+metric = "top_hz__full"
+value = 49.84
+tolerance = 15.0
+command = "python research/runtime-endurance/code/day.py --out {out} --arms full"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2026-12-31
+statement = "full の 10 分ごとの発火は、いちばん少ないときも 1.4 Hz で、止まらない"
+metric = "hz_least__full"
+value = 1.4258
+tolerance = 0.4
+command = "python research/runtime-endurance/code/day.py --out {out} --arms full"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2026-12-31
+statement = "full の発火は、終わりの 6 時間のほうが初めの 6 時間より 1.2 Hz [0.36, 2.04] 多い"
+metric = "hz__full__late-early"
+value = 1.1983
+tolerance = 0.9
+command = "python research/runtime-endurance/code/day.py --out {out} --arms full"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2026-12-31
+statement = "full の Spark の数は、終わりには増えなくなる（22〜24 時 ÷ 19〜21 時 = 1.01 [0.99, 1.04]）。約 21 本"
+metric = "sparks__full__end/before"
+value = 1.0128
+tolerance = 0.06
+command = "python research/runtime-endurance/code/day.py --out {out} --arms full"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2026-12-31
+statement = "推奨値に Spark を足した形（refill）は、来なくなった組 B を、何も来ない 6 時間のあいだ覚えている（0.46 [0.38, 0.54]、偶然は 0）"
+metric = "recall_B__refill__quiet"
+value = 0.4585
+tolerance = 0.12
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2026-12-31
+statement = "refill は、20 分だけ来た組を、半日のうちに忘れている（7〜12 時間後 -0.01 [-0.05, 0.02]）"
+metric = "recall_N12__refill__late"
+value = -0.0127
+tolerance = 0.06
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2026-12-31
+statement = "refill は、19〜24 時にも、2 分見せた新しい組を当てられる（0.52 [0.46, 0.57]）"
+metric = "learn_now__refill__late"
+value = 0.5177
+tolerance = 0.1
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2026-12-31
+statement = "refill の新しい組の当てやすさは、初めの 6 時間と変わらない（差 0.01 [-0.04, 0.06]）"
+metric = "learn_now__refill__late-early"
+value = 0.0126
+tolerance = 0.1
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2026-12-31
+statement = "refill は、19〜24 時に、10 分覚えた続きが 10 分前に変わっても、新しいほうが勝つとは言えない（差 0.04 [-0.01, 0.10]）"
+metric = "fresh_new-old__refill__late"
+value = 0.0418
+tolerance = 0.08
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2026-12-31
+statement = "full は、初めの 6 時間でも、続きが変わって 10 分で新しいほうが勝つとは言えない（差 0.07 [-0.01, 0.14]）"
+metric = "fresh_new-old__full__early"
+value = 0.0654
+tolerance = 0.1
+command = "python research/runtime-endurance/code/day.py --out {out} --arms full"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2026-12-31
+statement = "refill では、終わりの 6 時間に、残っている場のつながりの 81%（[0.77, 0.86]）が、1 日たっても 1/e まで弱らないほど固まっている"
+metric = "stuck__refill__late"
+value = 0.8146
+tolerance = 0.08
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2026-12-31
+statement = "それでも refill の場のつながりの動きは減らない。2 分の新しい経験で変わる量は、終わりが初めの 1.11 倍 [1.03, 1.19]"
+metric = "trace__refill__late/early"
+value = 1.1132
+tolerance = 0.15
+command = "python research/runtime-endurance/code/day.py --out {out} --arms refill"
+result = "research/runtime-endurance/results/exp1/result.json"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2026-12-31
+statement = "Spark のない --learn use だけでは、2 分見せた組を当てられない（-0.01 [-0.08, 0.06]）"
+metric = "learn_now__learn__late"
+value = -0.0059
+tolerance = 0.12
+command = "python research/runtime-endurance/code/day.py --out {out} --arms learn --wirings 12100 12108"
+result = "research/runtime-endurance/results/exp1/result.json"

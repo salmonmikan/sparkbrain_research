@@ -1,0 +1,816 @@
+{
+ "run": 155,
+ "usable": 96,
+ "wirings": 96,
+ "alone_runs_taught_both": [
+  17.5443,
+  14.4051,
+  20.6835
+ ],
+ "hz_taught_both": [
+  4.8927,
+  4.8525,
+  4.9329
+ ],
+ "new_first_taught_both": [
+  0.0265,
+  0.0149,
+  0.0381
+ ],
+ "old_hits_taught_both": [
+  1.2277,
+  1.1974,
+  1.2581
+ ],
+ "new_hits_taught_both": [
+  0.5286,
+  0.4935,
+  0.5638
+ ],
+ "sparks_taught_both": [
+  3.0026,
+  2.9958,
+  3.0094
+ ],
+ "grown_taught_both": [
+  906.6094,
+  894.0958,
+  919.1229
+ ],
+ "own_taught_both": [
+  0.5051,
+  0.4333,
+  0.5769
+ ],
+ "other_taught_both": [
+  0.0284,
+  0.0119,
+  0.0448
+ ],
+ "order_taught_both": [
+  0.4767,
+  0.4031,
+  0.5503
+ ],
+ "alone_runs_alone_both": [
+  19.1328,
+  15.6274,
+  22.6382
+ ],
+ "hz_alone_both": [
+  4.9307,
+  4.8983,
+  4.963
+ ],
+ "new_first_alone_both": [
+  0.0729,
+  0.0487,
+  0.0971
+ ],
+ "old_hits_alone_both": [
+  0.8995,
+  0.8598,
+  0.9391
+ ],
+ "new_hits_alone_both": [
+  0.4066,
+  0.3688,
+  0.4444
+ ],
+ "sparks_alone_both": [
+  3.0026,
+  2.9958,
+  3.0094
+ ],
+ "grown_alone_both": [
+  906.6094,
+  894.0958,
+  919.1229
+ ],
+ "own_alone_both": [
+  0.5008,
+  0.4263,
+  0.5752
+ ],
+ "other_alone_both": [
+  0.025,
+  0.0101,
+  0.0399
+ ],
+ "order_alone_both": [
+  0.4758,
+  0.3999,
+  0.5516
+ ],
+ "alone_runs_new16_both": [
+  19.4245,
+  16.2825,
+  22.5664
+ ],
+ "hz_new16_both": [
+  4.8434,
+  4.8064,
+  4.8803
+ ],
+ "new_first_new16_both": [
+  0.9466,
+  0.9302,
+  0.9631
+ ],
+ "old_hits_new16_both": [
+  0.715,
+  0.6713,
+  0.7587
+ ],
+ "new_hits_new16_both": [
+  1.326,
+  1.2922,
+  1.3599
+ ],
+ "sparks_new16_both": [
+  6.0312,
+  6.0033,
+  6.0592
+ ],
+ "grown_new16_both": [
+  928.0078,
+  916.6913,
+  939.3244
+ ],
+ "own_new16_both": [
+  0.4957,
+  0.428,
+  0.5634
+ ],
+ "other_new16_both": [
+  0.0451,
+  0.024,
+  0.0661
+ ],
+ "order_new16_both": [
+  0.4507,
+  0.3808,
+  0.5205
+ ],
+ "alone_runs_new32_both": [
+  20.3516,
+  16.8968,
+  23.8063
+ ],
+ "hz_new32_both": [
+  4.8403,
+  4.8047,
+  4.8759
+ ],
+ "new_first_new32_both": [
+  0.9501,
+  0.9356,
+  0.9646
+ ],
+ "old_hits_new32_both": [
+  0.7021,
+  0.6592,
+  0.7449
+ ],
+ "new_hits_new32_both": [
+  1.3326,
+  1.2969,
+  1.3683
+ ],
+ "sparks_new32_both": [
+  6.0495,
+  6.0136,
+  6.0854
+ ],
+ "grown_new32_both": [
+  937.8698,
+  927.0687,
+  948.6708
+ ],
+ "own_new32_both": [
+  0.4939,
+  0.4283,
+  0.5595
+ ],
+ "other_new32_both": [
+  0.0581,
+  0.0359,
+  0.0802
+ ],
+ "order_new32_both": [
+  0.4358,
+  0.3674,
+  0.5042
+ ],
+ "alone_runs_alone_silent": [
+  9.5833,
+  7.4094,
+  11.7573
+ ],
+ "hz_alone_silent": [
+  2.5942,
+  2.5197,
+  2.6687
+ ],
+ "new_first_alone_silent": [
+  0.0226,
+  0.0113,
+  0.0338
+ ],
+ "old_hits_alone_silent": [
+  0.8015,
+  0.7673,
+  0.8358
+ ],
+ "new_hits_alone_silent": [
+  0.2501,
+  0.2328,
+  0.2674
+ ],
+ "sparks_alone_silent": [
+  3.0026,
+  2.9958,
+  3.0094
+ ],
+ "grown_alone_silent": [
+  906.6094,
+  894.0958,
+  919.1229
+ ],
+ "own_alone_silent": [
+  0.2832,
+  0.2218,
+  0.3446
+ ],
+ "other_alone_silent": [
+  0.0168,
+  0.0064,
+  0.0272
+ ],
+ "order_alone_silent": [
+  0.2664,
+  0.2044,
+  0.3284
+ ],
+ "alone_runs_new16_silent": [
+  17.6745,
+  14.4281,
+  20.9208
+ ],
+ "hz_new16_silent": [
+  4.7603,
+  4.7175,
+  4.8031
+ ],
+ "new_first_new16_silent": [
+  0.9423,
+  0.9229,
+  0.9616
+ ],
+ "old_hits_new16_silent": [
+  0.7238,
+  0.6819,
+  0.7657
+ ],
+ "new_hits_new16_silent": [
+  1.3391,
+  1.3043,
+  1.374
+ ],
+ "sparks_new16_silent": [
+  6.0052,
+  5.9956,
+  6.0148
+ ],
+ "grown_new16_silent": [
+  925.5703,
+  913.7806,
+  937.36
+ ],
+ "own_new16_silent": [
+  0.466,
+  0.393,
+  0.5391
+ ],
+ "other_new16_silent": [
+  0.0393,
+  0.0187,
+  0.0599
+ ],
+ "order_new16_silent": [
+  0.4267,
+  0.352,
+  0.5014
+ ],
+ "alone_runs_new32_silent": [
+  18.8672,
+  15.5152,
+  22.2191
+ ],
+ "hz_new32_silent": [
+  4.7851,
+  4.7473,
+  4.823
+ ],
+ "new_first_new32_silent": [
+  0.951,
+  0.9323,
+  0.9697
+ ],
+ "old_hits_new32_silent": [
+  0.7121,
+  0.6682,
+  0.756
+ ],
+ "new_hits_new32_silent": [
+  1.3314,
+  1.2952,
+  1.3676
+ ],
+ "sparks_new32_silent": [
+  6.0104,
+  5.9969,
+  6.0239
+ ],
+ "grown_new32_silent": [
+  937.9036,
+  927.1595,
+  948.6478
+ ],
+ "own_new32_silent": [
+  0.4665,
+  0.3973,
+  0.5358
+ ],
+ "other_new32_silent": [
+  0.0583,
+  0.0354,
+  0.0813
+ ],
+ "order_new32_silent": [
+  0.4082,
+  0.338,
+  0.4784
+ ],
+ "alone_runs_taught_no_sparks": [
+  18.0208,
+  14.7267,
+  21.315
+ ],
+ "hz_taught_no_sparks": [
+  4.8567,
+  4.8136,
+  4.8998
+ ],
+ "new_first_taught_no_sparks": [
+  0.5095,
+  0.4687,
+  0.5504
+ ],
+ "old_hits_taught_no_sparks": [
+  0.4761,
+  0.4214,
+  0.5308
+ ],
+ "new_hits_taught_no_sparks": [
+  0.4742,
+  0.4172,
+  0.5311
+ ],
+ "sparks_taught_no_sparks": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_taught_no_sparks": [
+  911.9219,
+  899.3719,
+  924.4719
+ ],
+ "own_taught_no_sparks": [
+  0.4995,
+  0.429,
+  0.57
+ ],
+ "other_taught_no_sparks": [
+  0.0331,
+  0.0171,
+  0.0491
+ ],
+ "order_taught_no_sparks": [
+  0.4664,
+  0.3951,
+  0.5377
+ ],
+ "alone_runs_alone_no_sparks": [
+  19.7292,
+  16.0903,
+  23.368
+ ],
+ "hz_alone_no_sparks": [
+  4.9414,
+  4.9094,
+  4.9734
+ ],
+ "new_first_alone_no_sparks": [
+  0.49,
+  0.4499,
+  0.5301
+ ],
+ "old_hits_alone_no_sparks": [
+  0.4415,
+  0.3919,
+  0.491
+ ],
+ "new_hits_alone_no_sparks": [
+  0.4393,
+  0.3856,
+  0.4931
+ ],
+ "sparks_alone_no_sparks": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_alone_no_sparks": [
+  911.9219,
+  899.3719,
+  924.4719
+ ],
+ "own_alone_no_sparks": [
+  0.4931,
+  0.4221,
+  0.5641
+ ],
+ "other_alone_no_sparks": [
+  0.0318,
+  0.0159,
+  0.0476
+ ],
+ "order_alone_no_sparks": [
+  0.4613,
+  0.3884,
+  0.5343
+ ],
+ "alone_runs_new16_no_sparks": [
+  19.6667,
+  16.303,
+  23.0303
+ ],
+ "hz_new16_no_sparks": [
+  4.8231,
+  4.7875,
+  4.8586
+ ],
+ "new_first_new16_no_sparks": [
+  0.5013,
+  0.461,
+  0.5416
+ ],
+ "old_hits_new16_no_sparks": [
+  0.487,
+  0.4371,
+  0.5369
+ ],
+ "new_hits_new16_no_sparks": [
+  0.4942,
+  0.4428,
+  0.5456
+ ],
+ "sparks_new16_no_sparks": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_new16_no_sparks": [
+  930.099,
+  918.43,
+  941.7679
+ ],
+ "own_new16_no_sparks": [
+  0.493,
+  0.422,
+  0.5639
+ ],
+ "other_new16_no_sparks": [
+  0.0607,
+  0.0352,
+  0.0861
+ ],
+ "order_new16_no_sparks": [
+  0.4323,
+  0.3585,
+  0.5061
+ ],
+ "alone_runs_new32_no_sparks": [
+  21.6927,
+  18.141,
+  25.2444
+ ],
+ "hz_new32_no_sparks": [
+  4.8161,
+  4.783,
+  4.8492
+ ],
+ "new_first_new32_no_sparks": [
+  0.5234,
+  0.4853,
+  0.5616
+ ],
+ "old_hits_new32_no_sparks": [
+  0.4835,
+  0.4321,
+  0.5349
+ ],
+ "new_hits_new32_no_sparks": [
+  0.4978,
+  0.4444,
+  0.5513
+ ],
+ "sparks_new32_no_sparks": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_new32_no_sparks": [
+  938.8464,
+  927.6416,
+  950.0512
+ ],
+ "own_new32_no_sparks": [
+  0.5184,
+  0.4534,
+  0.5833
+ ],
+ "other_new32_no_sparks": [
+  0.0779,
+  0.0492,
+  0.1065
+ ],
+ "order_new32_no_sparks": [
+  0.4405,
+  0.3719,
+  0.5091
+ ],
+ "alone_runs_new16_same_rule": [
+  19.3542,
+  15.841,
+  22.8673
+ ],
+ "hz_new16_same_rule": [
+  4.9311,
+  4.9011,
+  4.9611
+ ],
+ "new_first_new16_same_rule": [
+  0.0842,
+  0.0614,
+  0.107
+ ],
+ "old_hits_new16_same_rule": [
+  0.8755,
+  0.8348,
+  0.9162
+ ],
+ "new_hits_new16_same_rule": [
+  0.4007,
+  0.3634,
+  0.438
+ ],
+ "sparks_new16_same_rule": [
+  3.0026,
+  2.9958,
+  3.0094
+ ],
+ "grown_new16_same_rule": [
+  906.6094,
+  894.0958,
+  919.1229
+ ],
+ "own_new16_same_rule": [
+  0.5055,
+  0.4315,
+  0.5795
+ ],
+ "other_new16_same_rule": [
+  0.0237,
+  0.0098,
+  0.0376
+ ],
+ "order_new16_same_rule": [
+  0.4818,
+  0.4065,
+  0.5571
+ ],
+ "alone_runs_new32_same_rule": [
+  19.2682,
+  15.79,
+  22.7465
+ ],
+ "hz_new32_same_rule": [
+  4.9349,
+  4.8995,
+  4.9702
+ ],
+ "new_first_new32_same_rule": [
+  0.1037,
+  0.0777,
+  0.1298
+ ],
+ "old_hits_new32_same_rule": [
+  0.8464,
+  0.8041,
+  0.8886
+ ],
+ "new_hits_new32_same_rule": [
+  0.3913,
+  0.3544,
+  0.4281
+ ],
+ "sparks_new32_same_rule": [
+  3.0026,
+  2.9958,
+  3.0094
+ ],
+ "grown_new32_same_rule": [
+  906.6094,
+  894.0958,
+  919.1229
+ ],
+ "own_new32_same_rule": [
+  0.5009,
+  0.4275,
+  0.5744
+ ],
+ "other_new32_same_rule": [
+  0.025,
+  0.0112,
+  0.0388
+ ],
+ "order_new32_same_rule": [
+  0.4759,
+  0.4006,
+  0.5512
+ ],
+ "alone_runs_alone_neither": [
+  10.8984,
+  8.4721,
+  13.3248
+ ],
+ "hz_alone_neither": [
+  2.7231,
+  2.6352,
+  2.811
+ ],
+ "new_first_alone_neither": [
+  0.5004,
+  0.4642,
+  0.5367
+ ],
+ "old_hits_alone_neither": [
+  0.1253,
+  0.0989,
+  0.1517
+ ],
+ "new_hits_alone_neither": [
+  0.1242,
+  0.0977,
+  0.1507
+ ],
+ "sparks_alone_neither": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_alone_neither": [
+  911.9219,
+  899.3719,
+  924.4719
+ ],
+ "own_alone_neither": [
+  0.3298,
+  0.2639,
+  0.3958
+ ],
+ "other_alone_neither": [
+  0.0217,
+  0.0098,
+  0.0337
+ ],
+ "order_alone_neither": [
+  0.3081,
+  0.2412,
+  0.3749
+ ],
+ "alone_runs_new32_neither": [
+  19.9844,
+  16.5418,
+  23.4269
+ ],
+ "hz_new32_neither": [
+  4.7472,
+  4.7074,
+  4.787
+ ],
+ "new_first_new32_neither": [
+  0.5104,
+  0.4711,
+  0.5497
+ ],
+ "old_hits_new32_neither": [
+  0.5041,
+  0.4509,
+  0.5573
+ ],
+ "new_hits_new32_neither": [
+  0.5184,
+  0.4626,
+  0.5742
+ ],
+ "sparks_new32_neither": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "grown_new32_neither": [
+  938.3047,
+  927.6625,
+  948.9468
+ ],
+ "own_new32_neither": [
+  0.4909,
+  0.4223,
+  0.5595
+ ],
+ "other_new32_neither": [
+  0.0698,
+  0.0437,
+  0.0959
+ ],
+ "order_new32_neither": [
+  0.4211,
+  0.3485,
+  0.4937
+ ],
+ "kept": [
+  0.2094,
+  0.1559,
+  0.2629
+ ],
+ "up_kept": 77,
+ "down_kept": 14,
+ "relearned": [
+  0.4267,
+  0.3875,
+  0.4658
+ ],
+ "up_relearned": 96,
+ "down_relearned": 0,
+ "cost": [
+  -0.0401,
+  -0.0755,
+  -0.0047
+ ],
+ "up_cost": 30,
+ "down_cost": 60,
+ "hindered": [
+  -0.0009,
+  -0.0198,
+  0.0181
+ ],
+ "up_hindered": 19,
+ "down_hindered": 25,
+ "by_sparks": [
+  -0.0047,
+  -0.0475,
+  0.0381
+ ],
+ "up_by_sparks": 43,
+ "down_by_sparks": 48,
+ "lasting": [
+  0.0276,
+  -0.003,
+  0.0582
+ ],
+ "up_lasting": 53,
+ "down_lasting": 37,
+ "half": [
+  0.1979,
+  0.1585,
+  0.2372
+ ],
+ "up_half": 86,
+ "down_half": 8,
+ "verdict": {
+  "kept": true,
+  "relearned": true,
+  "known": true,
+  "still_there": true,
+  "not_hindered": true,
+  "both": true,
+  "costs": true,
+  "half_lost": false,
+  "lasting": false,
+  "sparks_cost": false
+ }
+}
