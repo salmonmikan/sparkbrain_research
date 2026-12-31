@@ -90,11 +90,11 @@
       0.0,
       0.0
      ],
-     "alone_runs": 1.0,
-     "hz": 4.487890625,
+     "alone_runs": 0.0,
+     "hz": 4.526953125,
      "new_first": 1.0,
-     "old_hits": 0.611111111111111,
-     "new_hits": 1.1574074074074072,
+     "old_hits": 0.6296296296296295,
+     "new_hits": 1.3425925925925926,
      "sparks": 6,
      "grown": 829
     },
@@ -104,13 +104,13 @@
       0.0,
       0.0
      ],
-     "alone_runs": 2.0,
-     "hz": 4.572265625,
+     "alone_runs": 1.0,
+     "hz": 4.694140625,
      "new_first": 1.0,
-     "old_hits": 0.5370370370370371,
+     "old_hits": 0.5833333333333334,
      "new_hits": 1.2499999999999998,
      "sparks": 6,
-     "grown": 833
+     "grown": 829
     }
    }
   },
@@ -238,12 +238,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.805078125,
+     "hz": 4.749609375,
      "new_first": 0.0,
-     "old_hits": 0.7685185185185185,
-     "new_hits": 0.6759259259259259,
+     "old_hits": 0.7777777777777778,
+     "new_hits": 0.5833333333333334,
      "sparks": 0,
-     "grown": 831
+     "grown": 802
     }
    }
   },
@@ -336,12 +336,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.9265625,
+     "hz": 4.717578125,
      "new_first": 1.0,
-     "old_hits": 0.5833333333333334,
-     "new_hits": 1.5092592592592593,
+     "old_hits": 0.5092592592592593,
+     "new_hits": 1.4074074074074072,
      "sparks": 6,
-     "grown": 958
+     "grown": 959
     },
     "new32": {
      "t_ms": 191522,
@@ -350,12 +350,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.5296875,
+     "hz": 4.5890625,
      "new_first": 1.0,
-     "old_hits": 0.4259259259259259,
-     "new_hits": 1.2314814814814816,
+     "old_hits": 0.6481481481481483,
+     "new_hits": 1.5925925925925926,
      "sparks": 6,
-     "grown": 966
+     "grown": 965
     }
    }
   },
@@ -483,9 +483,9 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.430078125,
+     "hz": 4.181640625,
      "new_first": 0.6666666666666666,
-     "old_hits": 0.7037037037037037,
+     "old_hits": 0.5925925925925926,
      "new_hits": 1.25,
      "sparks": 0,
      "grown": 943
@@ -581,12 +581,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.8359375,
+     "hz": 4.942578125,
      "new_first": 1.0,
-     "old_hits": 0.7037037037037037,
-     "new_hits": 1.4351851851851853,
+     "old_hits": 0.6851851851851851,
+     "new_hits": 1.3240740740740742,
      "sparks": 6,
-     "grown": 954
+     "grown": 961
     },
     "new32": {
      "t_ms": 190431,
@@ -595,12 +595,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.556640625,
+     "hz": 4.37265625,
      "new_first": 1.0,
-     "old_hits": 0.5648148148148149,
-     "new_hits": 1.361111111111111,
+     "old_hits": 0.6666666666666665,
+     "new_hits": 1.462962962962963,
      "sparks": 6,
-     "grown": 957
+     "grown": 970
     }
    }
   },
@@ -728,12 +728,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.528125,
+     "hz": 4.66484375,
      "new_first": 0.3333333333333333,
-     "old_hits": 0.537037037037037,
-     "new_hits": 0.34259259259259256,
+     "old_hits": 0.49074074074074076,
+     "new_hits": 0.4444444444444445,
      "sparks": 0,
-     "grown": 949
+     "grown": 956
     }
    }
   },
@@ -826,12 +826,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.674609375,
+     "hz": 4.76328125,
      "new_first": 0.6666666666666666,
-     "old_hits": 0.5555555555555556,
-     "new_hits": 1.2314814814814816,
+     "old_hits": 0.6481481481481481,
+     "new_hits": 1.3148148148148149,
      "sparks": 6,
-     "grown": 930
+     "grown": 937
     },
     "new32": {
      "t_ms": 190431,
@@ -840,12 +840,12 @@
       0.0
      ],
      "alone_runs": 0.0,
-     "hz": 4.722265625,
+     "hz": 4.828515625,
      "new_first": 1.0,
-     "old_hits": 0.45370370370370366,
-     "new_hits": 1.212962962962963,
+     "old_hits": 0.47222222222222215,
+     "new_hits": 1.2129629629629628,
      "sparks": 6,
-     "grown": 931
+     "grown": 939
     }
    }
   },
@@ -970,15 +970,15 @@
      "t_ms": 190431,
      "runs_on": [
       0.0,
-      0.9
+      0.8
      ],
-     "alone_runs": 14.0,
-     "hz": 4.909765625,
-     "new_first": 0.0,
-     "old_hits": 0.425925925925926,
-     "new_hits": 0.4351851851851852,
+     "alone_runs": 18.0,
+     "hz": 4.801953125,
+     "new_first": 0.6666666666666666,
+     "old_hits": 0.3981481481481482,
+     "new_hits": 0.5185185185185186,
      "sparks": 0,
-     "grown": 935
+     "grown": 933
     }
    }
   }
@@ -1033,23 +1033,23 @@
  "own_alone_silent": 0.0,
  "other_alone_silent": 0.0,
  "order_alone_silent": 0.0,
- "alone_runs_new16_silent": 0.25,
- "hz_new16_silent": 4.7313,
+ "alone_runs_new16_silent": 0.0,
+ "hz_new16_silent": 4.7376,
  "new_first_new16_silent": 0.9167,
- "old_hits_new16_silent": 0.6134,
- "new_hits_new16_silent": 1.3333,
+ "old_hits_new16_silent": 0.6181,
+ "new_hits_new16_silent": 1.3472,
  "sparks_new16_silent": 6.0,
- "grown_new16_silent": 917.75,
+ "grown_new16_silent": 921.5,
  "own_new16_silent": 0.0,
  "other_new16_silent": 0.0,
  "order_new16_silent": 0.0,
- "alone_runs_new32_silent": 0.5,
- "hz_new32_silent": 4.5952,
+ "alone_runs_new32_silent": 0.25,
+ "hz_new32_silent": 4.6211,
  "new_first_new32_silent": 1.0,
- "old_hits_new32_silent": 0.4954,
- "new_hits_new32_silent": 1.2639,
+ "old_hits_new32_silent": 0.5926,
+ "new_hits_new32_silent": 1.3796,
  "sparks_new32_silent": 6.0,
- "grown_new32_silent": 921.75,
+ "grown_new32_silent": 925.75,
  "own_new32_silent": 0.0,
  "other_new32_silent": 0.0,
  "order_new32_silent": 0.0,
@@ -1123,16 +1123,16 @@
  "own_alone_neither": 0.0,
  "other_alone_neither": 0.0,
  "order_alone_neither": 0.0,
- "alone_runs_new32_neither": 3.5,
- "hz_new32_neither": 4.6683,
- "new_first_new32_neither": 0.25,
- "old_hits_new32_neither": 0.6088,
- "new_hits_new32_neither": 0.6759,
+ "alone_runs_new32_neither": 4.5,
+ "hz_new32_neither": 4.5995,
+ "new_first_new32_neither": 0.4167,
+ "old_hits_new32_neither": 0.5648,
+ "new_hits_new32_neither": 0.6991,
  "sparks_new32_neither": 0.0,
- "grown_new32_neither": 914.5,
- "own_new32_neither": 0.225,
+ "grown_new32_neither": 908.5,
+ "own_new32_neither": 0.2,
  "other_new32_neither": 0.0,
- "order_new32_neither": 0.225,
+ "order_new32_neither": 0.2,
  "kept": -0.0125,
  "relearned": 0.5417,
  "cost": 0.0,
