@@ -144,4 +144,4 @@ def test_the_old_count_is_kept_beside_the_new_one():
         rows[0][f"part1_grow_{arm}"] = part | {"order_null": 1.0}
     got = both.over_wirings(rows)
     assert got["both_grow"] == 4 and got["both_swap_grow"] == 3 and got["both_swap_even"] == 0
-    assert "both_swap_grow" not in both.over_wirings([_row((1, 1), (0, 0))])
+    assert "both_swap_grow" not in both.over_wirings([_row((1, 1), (0, 0))] * 2)
