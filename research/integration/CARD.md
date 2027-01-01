@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5"]
-prs = [379, 386, 396, 411]
+prs = [379, 386, 396, 411, 430]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
