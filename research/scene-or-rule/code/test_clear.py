@@ -124,6 +124,17 @@ def test_a_spark_holds_back_every_place_it_does_not_speak_to() -> None:
     assert {much for *_, much in asked} == {0.5 * life.birth.threshold}
 
 
+def test_ears_hold_each_other_back_only_where_it_is_asked_for() -> None:
+    """``hush`` is also context-in-field's name for what an ear does to the others: as experiments 5
+    to 10 were run, ears urged each other on. ``among`` says it by a name of its own."""
+    for name, much in (("firm", 2.0), ("firm11", -6.0), ("twice", 0.5), ("twice11", -6.0)):
+        life = outgrow.Twice(3, outgrow.WAYS[name], 5000, 3)
+        g, ears = life.g.state(), np.array(list(life.ears))
+        other = np.isin(g["src"], ears) & np.isin(g["dst"], ears) & (g["src"] != g["dst"])
+        assert other.sum() == len(ears) * (len(ears) - 1)
+        assert np.allclose(g["w"][other], much * life.birth.threshold)
+
+
 def test_clear_can_be_read() -> None:
     outgrow.PLANS["tiny"] = outgrow.Away(8, 4, 8, 2, ("clear",), 5, 6, odd=0.1)
     try:

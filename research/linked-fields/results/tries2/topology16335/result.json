@@ -1,0 +1,34 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "linked-fields",
+ "agent": "claude-duet",
+ "commit": "2e3f465e9",
+ "metrics": {
+  "topology": 16335
+ },
+ "created": "2027-01-02T01:27:07+09:00",
+ "command": "python research/linked-fields/code/alone.py --out research/linked-fields/results/tries2/topology16335 --from research/memory-to-memory/results/exp3/topology16335 --arms foe4 odd4 all1",
+ "raw": [
+  "research/linked-fields/results/tries2/topology16335/raw.npz"
+ ],
+ "seeds": [
+  9930,
+  9931,
+  9932,
+  9933,
+  9934,
+  9935
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   120
+  ],
+  "gap_ms": 40,
+  "arms": [
+   "foe4",
+   "odd4",
+   "all1"
+  ]
+ }
+}

@@ -1040,3 +1040,217 @@ tolerance = 0.082
 command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
 result = "research/outer-worlds/results/exp7/result.json"
 explore = true
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、A を多く経験した場は A へ、B を多く経験した場は B へ寄る（取り分で数えた好みの寄りの A8 − B8 は 0.21 [0.09, 0.33]。線 Q1 を通った）"
+metric = "lean_share__today__A8_minus_B8"
+value = 0.2101
+tolerance = 0.13
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q1_the_world_leaves_its_kind"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、入口を混ぜても、多く出会った種類が細胞を多く取る（A 好き − B 好きの数の A8 − B8 は 12.8 個 [1.6, 23.6]。線 Q2 を通った。下の端は 0 に近い）"
+metric = "territory_share__today__A8_minus_B8"
+value = 12.8438
+tolerance = 11.0
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q2_the_kind_met_more_gets_more_cells"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、種類のある世界の場の好みのはっきりさは、種類のない世界と区別がつかない（T − X は −0.07 [−0.16, 0.01]。線 Q3 は通らず）"
+metric = "sharpness_share__today__T_minus_X"
+value = -0.0709
+tolerance = 0.082
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q3_kinds_make_the_cells_choosier"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、半々の世界の場は、種類好きの集団 8 個を止めるとその種類への答えが多く落ちる（自分 − もう一方 は 1.90 [0.11, 5.43]。線 Q4 を通った）。この平均は配線 1 本（17648。止めないときの答えがほとんどなく、割合が −64 や −120 になる）に引きずられている。外した数字は C087"
+metric = "drop_own_minus_other__today__T"
+value = 1.8978
+tolerance = 2.66
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q4_silencing_costs_its_own_kind"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、その分かれ方は生まれたての場より大きい（T − 0 は 1.85 [0.07, 5.37]。T − N とあわせて線 Q5 を通った）。平均は配線 17648 に引きずられている。外した数字は C088"
+metric = "drop_own_minus_other__today__T_minus_0"
+value = 1.8529
+tolerance = 2.66
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q5_that_division_grew_with_the_touching"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、その分かれ方は種類のない世界の場と区別がつかない（T − X は 1.74 [−0.07, 5.28]。線 Q6 は通らず）。平均は配線 17648 に引きずられている。外した数字は C089"
+metric = "drop_own_minus_other__today__T_minus_X"
+value = 1.7385
+tolerance = 2.68
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q6_the_kinds_of_the_world_grew_it"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、止めた集団が、同じくらい活動する対照の細胞より、その種類の答えを多く支えているとは言えない（T の 自分 − 対照 は −2.02 [−6.06, 0.02]。線 Q7 は通らず）。平均は配線 17648 に引きずられている。外すと −0.02 [−0.08, 0.04]"
+metric = "drop_own_minus_control__today__T"
+value = -2.0247
+tolerance = 3.04
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.Q7_the_group_matters_more_than_equally_active_cells"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2027-01-02
+statement = "入口を混ぜると、生まれたての場は種類でほとんど分かれていない（今の規則の測定で、自分 0.11、もう一方 0.07、差 0.04 [0.02, 0.07]。自分が もう一方の 2 倍に届かず、線 B は通らず）"
+metric = "drop_own_minus_other__today__0"
+value = 0.0449
+tolerance = 0.025
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.B_the_field_is_divided_by_kind_at_birth"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、種類のない世界で触られた場にも、同じ分かれ方が育つ（X − 0 は 0.11 [0.05, 0.18]。線 U を通った）"
+metric = "drop_own_minus_other__today__X_minus_0"
+value = 0.1144
+tolerance = 0.067
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.today.U_touching_without_kinds_also_grows_it"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2027-01-02
+statement = "first30 でも、多く出会った種類が細胞を多く取る（A 好き − B 好きの数の A8 − B8 は 35.8 個 [24.3, 46.0]。線 Q2 を通った）"
+metric = "territory_share__first30__A8_minus_B8"
+value = 35.8438
+tolerance = 10.9
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.first30.Q2_the_kind_met_more_gets_more_cells"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2027-01-02
+statement = "first30 では、止めたときの分かれ方は生まれたての場より大きいとは言えない（T − 0 は 0.02 [−0.03, 0.07]。線 Q5 は通らず）"
+metric = "drop_own_minus_other__first30__T_minus_0"
+value = 0.0176
+tolerance = 0.049
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+plan = "research/outer-worlds/notes/exp8_plan_20270102.md"
+judged = "research/outer-worlds/results/exp8/judged.json"
+line = "lines.first30.Q5_that_division_grew_with_the_touching"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、止めないときの答えがほとんどない配線 1 本（17648）を外すと、半々の世界の場の 自分 − もう一方 は 0.15 [0.09, 0.20]（31 配線。自分 0.18、もう一方 0.03）。外す決まりは本番のあとに決めた"
+metric = "drop_own_minus_other__today__T"
+value = 0.1472
+tolerance = 0.056
+command = "python research/outer-worlds/code/mixed_after.py --out {out}"
+result = "research/outer-worlds/results/exp8_after/result.json"
+explore = true
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じく配線 17648 を外すと、T − 0 は 0.10 [0.06, 0.16]。生まれたての場より大きい、は外しても変わらない"
+metric = "drop_own_minus_other__today__T_minus_0"
+value = 0.1041
+tolerance = 0.05
+command = "python research/outer-worlds/code/mixed_after.py --out {out}"
+result = "research/outer-worlds/results/exp8_after/result.json"
+explore = true
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じく配線 17648 を外すと、T − X は −0.01 [−0.09, 0.07]。種類のない世界と区別がつかない、は外しても変わらない"
+metric = "drop_own_minus_other__today__T_minus_X"
+value = -0.0118
+tolerance = 0.08
+command = "python research/outer-worlds/code/mixed_after.py --out {out}"
+result = "research/outer-worlds/results/exp8_after/result.json"
+explore = true
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、受け口から内側へのつながりは、多く出会った種類の側で強く残る（A の受け口 − B の受け口の A8 − B8 は 0.15 [0.08, 0.23]）。線なし"
+metric = "links_from_a_minus_b__today__A8_minus_B8"
+value = 0.1513
+tolerance = 0.078
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+explore = true
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2027-01-02
+statement = "今の規則で、触られた場は種類があってもなくても、どちらかの種類を好む細胞が増える（T で 43 個 [35, 52]。X は 50 個、生まれたては 19 個、触らない場は 5 個。内側 112 個のうち）。線なし"
+metric = "prefer_any_share__today__T"
+value = 43.4062
+tolerance = 8.7
+command = "python research/outer-worlds/code/mixed.py --out {out} --seeds 17632 17664"
+result = "research/outer-worlds/results/exp8/result.json"
+explore = true

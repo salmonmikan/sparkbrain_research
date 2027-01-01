@@ -31,6 +31,11 @@ typedef struct {
     double used, refill, refill_ms, *rate; /* used: what counts as use while no input comes */
     Draw draw; void *rng; double nk_p, nk_cur; /* the noise of LiveField.step, drawn as it goes */
     Spike *sp; int spn, spcap;
+    double wary, wary_from, wary_till; /* for how long after an ``apart`` unit spoke the others */
+    double *more;                      /* need this many times their threshold */
+    double hush, spoke, spoke_before;  /* with fewer than all its places an ``apart`` unit waits */
+    double *later;                     /* and this much longer, its own; */
+    double *ready;                     /* so long, and is silent if another spoke; 0: speaks now */
 } Sim;
 
 static void *dup(const void *p, size_t used, size_t room) {
@@ -89,6 +94,8 @@ Sim *sim_new(int n, int m, int cap_n, int cap_m, const double *phys, const doubl
     s->pot = calloc(cap_n, 8); s->rate = calloc(cap_n, 8); s->adapt = calloc(cap_n, 8);
     s->refr = calloc(cap_n, 8); s->upd = calloc(cap_n, 8); s->hcount = calloc(cap_n, 8);
     s->budget = calloc(cap_n, 8); s->last = calloc(cap_n, 8); s->fade = calloc(cap_n, 8);
+    s->more = calloc(cap_n, 8); s->ready = calloc(cap_n, 8); s->later = calloc(cap_n, 8);
+    s->wary_till = -1.0; s->spoke = s->spoke_before = -INFINITY;
     s->base = dup(base, 8 * n, 8 * cap_n);
     s->alive = calloc(cap_n, 1); s->apart = calloc(cap_n, 1); s->homeo = calloc(cap_n, 1);
     s->src = dup(src, 4 * m, 4 * cap_m); s->dst = dup(dst, 4 * m, 4 * cap_m);
@@ -116,7 +123,7 @@ Sim *sim_clone(const Sim *o) {
     size_t n = o->cap_n, m = o->cap_m;
 #define D(f, b) s->f = dup(o->f, b, b)
     D(pot, 8*n); D(rate, 8*n); D(base, 8*n); D(adapt, 8*n); D(refr, 8*n); D(upd, 8*n);
-    D(hcount, 8*n); D(last, 8*n); D(budget, 8*n); D(fade, 8*n); D(alive, n); D(homeo, n); D(apart, n);
+    D(hcount, 8*n); D(last, 8*n); D(budget, 8*n); D(fade, 8*n); D(more, 8*n); D(ready, 8*n); D(later, 8*n); D(alive, n); D(homeo, n); D(apart, n);
     D(src, 4*m); D(dst, 4*m); D(born, m); D(w, 8*m); D(w0, 8*m); D(delay, 8*m); D(use, 8*m);
     D(out, sizeof(List)*n); D(in, sizeof(List)*n);
 #undef D
@@ -131,7 +138,7 @@ Sim *sim_clone(const Sim *o) {
 void sim_free(Sim *s) {
     for (int u = 0; u < s->cap_n; u++) { free(s->out[u].e); free(s->in[u].e); }
     void *all[] = {s->pot, s->rate, s->base, s->adapt, s->refr, s->upd, s->hcount, s->last,
-                   s->budget, s->fade, s->alive, s->homeo, s->apart, s->src, s->dst, s->born, s->w, s->w0, s->delay,
+                   s->budget, s->fade, s->more, s->ready, s->later, s->alive, s->homeo, s->apart, s->src, s->dst, s->born, s->w, s->w0, s->delay,
                    s->use, s->out, s->in, s->q, s->sp, s};
     for (size_t i = 0; i < sizeof all / sizeof *all; i++) free(all[i]);
 }
@@ -175,6 +182,7 @@ int sim_birth(Sim *s, double threshold, double fade, int homeo, int apart, int k
     s->pot[u] = s->adapt[u] = s->hcount[u] = s->budget[u] = 0;
     s->refr[u] = 0; s->upd[u] = s->t; s->last[u] = -INFINITY;
     s->base[u] = threshold; s->fade[u] = fade; s->alive[u] = 1; s->homeo[u] = homeo; s->apart[u] = apart;
+    s->more[u] = 1.0; s->ready[u] = s->later[u] = 0;
     int e = 0;
     e = s->m0;
     for (int i = 0; i < ki + ko; i++) {
@@ -225,11 +233,34 @@ static void meet(Sim *s, double t, int u, double net) {
     if (t < s->refr[u]) { s->pot[u] += net < 0 ? net : 0.0; return; }
     s->pot[u] += net;
     double thr = s->base[u] + (s->adapt[u] > 0 ? s->adapt[u] : 0.0);
-    if (s->pot[u] + 1e-12 < thr) return;
+    double waited = 0; /* made up for: what it calls up comes as if it had spoken at once */
+    if (s->apart[u] && (s->wary > 0 || s->hush > 0)) {
+        int all = s->pot[u] + 1e-12 >= thr * s->more[u];
+        int after = t >= s->wary_from && t <= s->wary_till;
+        if (!all && s->wary > 0 && after) { s->ready[u] = 0; return; }
+        if (!all && s->hush > 0) {
+            if (s->ready[u] <= 0 || t < s->ready[u]) {
+                if (s->pot[u] + 1e-12 >= thr && s->ready[u] <= 0) {
+                    s->ready[u] = t + s->hush + s->later[u];
+                    push(s, s->ready[u], u, 0.0);
+                }
+                return;
+            }
+            double since = t - 2.0 * s->hush - s->later[u];
+            s->ready[u] = 0; waited = s->hush + s->later[u];
+            if ((s->spoke >= since && s->spoke < t - 0.5)
+                || (s->spoke_before >= since && s->spoke_before < t - 0.5)) { s->pot[u] = 0; return; }
+        } else if (s->pot[u] + 1e-12 < thr) return;
+        s->ready[u] = 0;
+        if (t > s->spoke + 0.5) { s->spoke_before = s->spoke; s->spoke = t; }
+        /* what it calls up comes no sooner than 10 ms from now */
+        if (t > s->wary_till) s->wary_from = t + 10.0;
+        s->wary_till = t + s->wary;
+    } else if (s->pot[u] + 1e-12 < thr) return;
     if (s->spn == s->spcap) { s->spcap *= 2; s->sp = realloc(s->sp, sizeof(Spike) * s->spcap); }
     s->sp[s->spn++] = (Spike){t, u};
     s->pot[u] = 0; s->adapt[u] += s->fat_inc; s->refr[u] = t + 3.0;
-    for (int j = 0; j < s->out[u].n; j++) { int e = s->out[u].e[j]; push(s, t + s->delay[e], s->dst[e], s->w[e]); }
+    for (int j = 0; j < s->out[u].n; j++) { int e = s->out[u].e[j]; push(s, t + (s->delay[e] > waited ? s->delay[e] - waited : 0.0), s->dst[e], s->w[e]); }
 }
 /* k events of one time, at most one of them for every unit */
 static void deliver(Sim *s, double t, Ev *g, int k) {
@@ -283,6 +314,10 @@ int sim_rewire(Sim *s, int u, int ki, const int *from, const double *win, const 
     for (int j = 0; j < s->out[u].n; j++) s->delay[s->out[u].e[j]] = lag;
     return 0;
 }
+void sim_wary(Sim *s, double ms) { s->wary = ms; }
+void sim_hush(Sim *s, double ms) { s->hush = ms; }
+void sim_later(Sim *s, int u, double ms) { s->later[u] = ms; }
+void sim_more(Sim *s, int u, double times) { s->more[u] = times; }
 void sim_slower(Sim *s, double times) { s->slower = times; }
 void sim_by_hit(Sim *s, int on) { s->by_hit = on; }
 static void learn_use(Sim *s, double t, int u, double much, double used) {

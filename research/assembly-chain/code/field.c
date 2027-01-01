@@ -84,6 +84,7 @@ void sim_free(Sim *s) {
 void sim_noise(Sim *s, int nk_ms, const int *p, const int *u, const double *t) {
     s->nk_ms = nk_ms; s->nk_ptr = p; s->nk_unit = u; s->nk_t = t;
 }
+void sim_fatigue(Sim *s, double per_spike) { s->fat_inc = per_spike; }
 void sim_weights(Sim *s, const double *w) { memcpy(s->w, w, 8 * s->m); }
 void sim_inject(Sim *s, int k, const double *off, const int *unit, const double *cur) {
     for (int i = 0; i < k; i++) push(s, s->t + off[i], unit[i], cur[i]);

@@ -34,6 +34,7 @@ import hashlib
 import os
 import tempfile
 from dataclasses import dataclass
+from itertools import permutations
 from pathlib import Path
 from typing import Any
 
@@ -94,6 +95,10 @@ class Clearing(Steadying):
     after: int = 1  # how many other cues must fit the seat after a pair for or against it
     pace: float = 0.0  # what a seat stands for moves by a bend alone (0.1 before: by every touch)
     known: bool = True  # a pair does not count against a seat where all three are another seat's
+    # What an ear that fires does to the other ears, times the threshold. None: what ``hush`` above
+    # says, as it was run in experiments 5 to 10. That was a mistake: context-in-field's seats call
+    # this ``hush`` too (-6), so the ears urged each other on. See notes/ears_20270102.md.
+    among: float | None = None
 
 
 def beating(life: Steady) -> list[int]:
@@ -113,6 +118,9 @@ class Clear(Steady):
         self.cue: tuple[int, ...] = ()  # while the units of a new pair are being made
         super().__init__(seed, shape, total_ms, topology)
         self.g.lib.sim_alone(self.g.ptr, int(shape.alone))
+        if shape.among is not None:
+            for a, b in permutations(self.ears, 2):
+                self.link(a, b, shape.among * self.birth.threshold, 0.5)
         rings, after = list(self.rings), np.arange(1.0, shape.lull, 2.0)
         w, k = 3.0 * self.birth.threshold, len(after)
         out = [self.full.unit] * k, [-2.0] * k, after

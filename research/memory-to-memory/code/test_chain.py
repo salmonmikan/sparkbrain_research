@@ -37,3 +37,18 @@ def test_firing_after_the_window_does_not_count():
     on = chain.came_on(t, u, groups)
     assert on.shape == (2, chain.WINDOW[1] - chain.WINDOW[0])
     assert on.any(1).tolist() == [True, False]
+
+
+def test_more_rounds_begin_with_the_same_ones():
+    one, four = chain.lessons("turns", "X", 3), chain.lessons("turns*4", "X", 3)
+    assert four[: len(one)] == one and len(four) == 4 * len(one)
+    assert {four.count(x) for x in set(four)} == {80}
+
+
+def test_after_the_teaching_only_the_starts_or_nothing():
+    for after, what in (("recall", {"A": 20, "C": 20}), ("rest", {"-": 40})):
+        taught, all_ = chain.lessons("turns", "X", 3), chain.lessons(f"turns+{after}", "X", 3)
+        more = all_[len(taught) :]
+        assert all_[: len(taught)] == taught
+        assert {x: more.count(x) for x in set(more)} == what
+    assert chain.base.stroke("-", {}) == []

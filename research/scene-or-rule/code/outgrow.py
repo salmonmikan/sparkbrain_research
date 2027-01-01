@@ -14,6 +14,7 @@ import datetime as dt
 import gzip
 import json
 import subprocess
+import zlib
 from dataclasses import asdict, dataclass
 from multiprocessing import Pool
 from pathlib import Path
@@ -32,6 +33,7 @@ from seats import NEAR
 from shed import Shed, Shedding
 from spare import Spare, Sparing
 from steady import Steady, Steadying
+from still import Still, Stilling
 from twice import Doubling, Twice
 
 
@@ -66,6 +68,8 @@ PLANS = {
     "short9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40),
     "long9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40, away=1200),
     "unmet9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40, away=1200, unmet=True),
+    # experiment 10: three hours again; what is only away is kept
+    "long10": Away(160, 60, 4, 20, ("firm", "kind"), odd=0.1, back=40, away=1200),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
@@ -74,6 +78,13 @@ WAYS: dict[str, Shedding] = {
     "spare": Sparing(),  # experiment 6
     "twice": Doubling(),  # experiment 7
     "firm": Doubling(hush=2.0),  # experiment 8
+    "kind": Stilling(hush=2.0),  # experiment 10
+    "still": Stilling(hush=2.0, mercy=0.0), "pardon": Stilling(hush=2.0, still=1.0),
+    "slow": Stilling(hush=2.0, mercy=0.0, all=True),
+    # the ears hold each other back, as they were meant to (after experiment 10)
+    "clear11": Clearing(among=-6.0), "twice11": Doubling(among=-6.0),
+    "firm11": Doubling(hush=2.0, among=-6.0), "kind11": Stilling(hush=2.0, among=-6.0),
+    "kin11": Stilling(hush=2.0, among=-6.0, seated=True),
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -152,8 +163,8 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     odd = lot.random((n, 6)) < plan.odd
     other = lot.integers(1, 3, (n, 6))
     way = WAYS[name.split("_")[0]]
-    kinds = ((Doubling, Twice), (Sparing, Spare), (Clearing, Clear), (Steadying, Steady),
-             (Shedding, Shed))  # fmt: skip
+    kinds = ((Stilling, Still), (Doubling, Twice), (Sparing, Spare), (Clearing, Clear),
+             (Steadying, Steady), (Shedding, Shed))  # fmt: skip
     kind = next(k for shape, k in kinds if isinstance(way, shape))
     life = kind(seed, way, total, seed)
     ears = list(life.ears)
@@ -162,6 +173,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     stood: list[int] = []
     knew: list[int] = []  # the ring at the last touch is of a seat that has the rules of now
     alive: list[int] = []
+    bare: list[int] = []  # of them, those that hear no ring
     began: list[int] = []  # when each visit did
     reads: list[dict[str, Any]] = []
     held: list[list[float]] = []
@@ -205,6 +217,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
             life.touch(rests[i][rest], f"{s}{i}")
             life.run(int(wait[v, k + 1]))
         alive.append(len(life.at))
+        bare.append(sum(not set(x.source.tolist()) & set(life.rings) for x in life.at.values()))
         if v == end - 1 or since == plan.back - 1 or back(plan, v + 1) == 0:
             seats.append([[ears.index(e), sorted(which[life.witness[u][1:]]
                                                  for u, w in life.says.items() if w[e] > 0)]
@@ -216,12 +229,14 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
         "gone_scene": gone[0], "gone_scenes": gone, "began": began, "held": held, "asked": asked,
         "order": order, "stood": stood, "knew": knew, "reads": reads,
         "seats": seats,
-        "alive": alive, "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
+        "alive": alive, "bare": bare,
+        "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
         "taken": [[round(t), ears.index(e), [said[u] for u in on]] for t, e, on in life.taken],
         "gone": [[round(t), ears.index(e)] for t, e in life.gone],
         "bent": [[round(t), ears.index(e), said.get(a), said[b]] for t, e, a, b in life.bent],
         "old": [[t, b, died[b], n] for t, b, n in life.olds],
         "lost": [list(x) for x in life.lost],
+        **({"pardons": [list(x) for x in life.pardons]} if isinstance(life, Still) else {}),
         "end": life.g.t, "hz": seconds(life.rate),
     }  # fmt: skip
 
@@ -310,7 +325,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     instead of one that its scene still has, neither
     From experiment 7 on: unseated: share of the changes after which, at the end of the stretch, no
     seat has exactly the three rules that the changed scene has now
-    With one round only: regain_: see regained()"""
+    With one round only: regain_: see regained()
+    alive_more: Sparks more alive just before the scene comes back than just before it went"""
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
     turn, start = ends[-1], ends[-1] + plan.away
@@ -319,6 +335,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
         q[f"alive_{k}"] = float(row["alive"][ends[k] - 1])
     q["grew"] = q[f"alive_{plan.times}"] - q["alive_0"]
     q["alive_away"] = float(row["alive"][start - 1])
+    q["alive_more"] = q["alive_away"] - float(row["alive"][turn - 1])
     sets = [[{(i, r) for i, r in enumerate(x)} for x in y] for y in row["lives"]]
     at = [[(e, {tuple(p) for p in on}) for e, on in x] for x in row["seats"]]
     q["many"] = float(len(at[plan.times]))
@@ -423,6 +440,12 @@ def holds(new: Any, old: Any) -> bool:
     return isinstance(new, dict) and all(k in new and holds(new[k], x) for k, x in old.items())
 
 
+def begun(file: Path) -> list[dict[str, Any]]:
+    """The whole lives in a file that may have been cut off while it was written."""
+    text = zlib.decompressobj(31).decompress(file.read_bytes()).decode()
+    return [json.loads(x) for x in text.split("\n")[:-1]]
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawTextHelpFormatter)  # fmt: skip
@@ -452,12 +475,22 @@ def main() -> None:
         if [(r["seed"], r["arm"]) for r in rows] != [(x, arm) for x in seeds for arm in arms]:
             raise SystemExit("the raw rows are of other seeds or arms")
     else:
-        with Pool(a.jobs) as pool:
-            for got in pool.imap(job, [(x, arm, a.part) for x in seeds for arm in arms]):
+        sofar, todo = a.out / "sofar.jsonl.gz", [(x, arm, a.part) for x in seeds for arm in arms]
+        if sofar.exists():  # stopped halfway: the lives that had ended are not lived again
+            rows = begun(sofar)
+            if [(r["seed"], r["arm"], r["part"]) for r in rows] != todo[: len(rows)]:
+                raise SystemExit("the lives so far are of other seeds or arms")
+        with Pool(a.jobs) as pool, gzip.open(sofar, "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+            f.flush()
+            for got in pool.imap(job, todo[len(rows) :]):
                 rows.append(got)
+                f.write(json.dumps(got) + "\n")  # so that a stop does not lose the lives before it
+                f.flush()
                 print(f"seed {got['seed']} {got['arm']} done", flush=True)
         with gzip.open(raw_file, "wt") as f:
             f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
+        sofar.unlink()
     summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), whole)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]
