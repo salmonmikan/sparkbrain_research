@@ -138,7 +138,7 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
             for arm, wiring, back, chance in todo:
                 ran.append((arm, wiring, back, chance))
                 name = chain.named(arm, chance)
-                yield {"arm": name, "wiring": wiring, "back": back, "took_s": 0.0}
+                yield {"arm": name, "wiring": wiring, "back": back, "took_s": 0.0, "chance": chance}
 
     monkeypatch.setattr(chain, "Pool", Here)
     for chance in ("0", "1", "1"):
@@ -146,5 +146,8 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
         monkeypatch.setattr("sys.argv", its.split())
         chain.main()
     assert len(ran) == 4
+    monkeypatch.setattr("sys.argv", its.replace("--chance 1", "--chance 0.5").split())
+    with pytest.raises(SystemExit, match="chance was 1.0"):
+        chain.main()
     names = sorted(p.name for p in (tmp_path / "lives").iterdir())
     assert names == [f"any{m}_{w}_3.json.gz" for m in ("-more", "") for w in ("back", "on")]

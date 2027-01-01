@@ -1,7 +1,9 @@
 """Experiments 7 and 8 summed up: result.json, summary.json, judged.json. As judge6.py, but
 every word is asked of what follows what (``pairs``) and of three touches in a row (``orders``).
 
-    python research/runtime-endurance/code/judge7.py research/runtime-endurance/results/exp7
+    python research/runtime-endurance/code/judge7.py OUT [exp7|exp8]
+
+The second word is the script whose lives are in OUT, for the command that result.json keeps.
 
 A wiring lives twice, with all orders the other way round; what counts is the mean of the two.
 Of an order: the share that runs through in the taught way minus that in the other way.
@@ -129,7 +131,7 @@ def everything(one: dict[str, Any], at: int) -> bool:
 
 
 def main() -> None:
-    out = Path(sys.argv[1])
+    out, script = Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else "exp7"
     got = read(out)
     summary: dict[str, Any] = {}
     metrics: dict[str, float] = {}
@@ -168,8 +170,8 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "runtime-endurance",
         "agent": "claude-duet",
-        "command": f"bash research/runtime-endurance/code/{out.name}.sh {where} && "
-                   f"python research/runtime-endurance/code/judge7.py {where}",
+        "command": f"bash research/runtime-endurance/code/{script}.sh {where} && "
+                   f"python research/runtime-endurance/code/judge7.py {where} {script}",
         "commit": commit,
         "seeds": sorted({w for per in got.values() for w in per}),
         "config": {"arms": sorted(got)},

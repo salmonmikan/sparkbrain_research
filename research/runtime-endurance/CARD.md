@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues"]
-prs = [382, 390, 394, 399, 402, 416, 427]
+prs = [382, 390, 394, 399, 402, 416, 427, 433]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -51,5 +51,5 @@ updated = 2027-01-01
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6、`chain.py`、`exp7.sh`、`judge7.py` が実験7）
+- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6、`chain.py`、`exp7.sh`、`judge7.py` が実験7、`exp8.sh` が実験8）
 - 結果: `results/`

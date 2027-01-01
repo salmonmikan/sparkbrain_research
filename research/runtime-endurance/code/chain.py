@@ -286,6 +286,12 @@ def main() -> None:
     def at(name: str, back: bool, wiring: int) -> Path:
         return lives / f"{name}_{'back' if back else 'on'}_{wiring}.json.gz"
 
+    for path in (at(named(arm, a.chance), b, w)
+                 for w in a.wirings for arm in a.arms for b in (False, True)):  # fmt: skip
+        if path.exists():  # the name does not say how often a cue came changed
+            was = json.loads(gzip.decompress(path.read_bytes())).get("chance", 0.0)
+            if was != a.chance:
+                raise SystemExit(f"{path.name}: --chance was {was}, not {a.chance}")
     todo = [(arm, w, b, a.chance)
             for w in a.wirings for arm in a.arms for b in (False, True)
             if not at(named(arm, a.chance), b, w).exists()]  # fmt: skip

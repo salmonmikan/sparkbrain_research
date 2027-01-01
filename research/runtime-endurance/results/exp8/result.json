@@ -2,8 +2,8 @@
  "schema": "sparkbrain-result/1",
  "theme": "runtime-endurance",
  "agent": "claude-duet",
- "command": "bash research/runtime-endurance/code/exp8.sh research/runtime-endurance/results/exp8 && python research/runtime-endurance/code/judge7.py research/runtime-endurance/results/exp8",
- "commit": "88f03383f",
+ "command": "bash research/runtime-endurance/code/exp8.sh research/runtime-endurance/results/exp8 && python research/runtime-endurance/code/judge7.py research/runtime-endurance/results/exp8 exp8",
+ "commit": "c95f2bece",
  "seeds": [
   12740,
   12741,
@@ -1883,5 +1883,5 @@
  "raw": [
   "research/runtime-endurance/results/exp8/lives"
  ],
- "created": "2027-01-01T14:33:25+09:00"
+ "created": "2027-01-01T14:38:36+09:00"
 }
