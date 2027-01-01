@@ -1,0 +1,5583 @@
+{
+ "rules_in_force_stay_and_changed_ones_are_still_learned": true,
+ "final": {
+  "L1_fewer_rules_in_force_are_overwritten": true,
+  "L2_a_changed_scene_gets_its_seat_as_often": true,
+  "L3_the_changed_rule_is_learned_no_worse": true,
+  "L4_the_scene_is_known_no_worse": true,
+  "L5_a_scene_away_keeps_its_seat": true,
+  "L6_the_mend_is_what_does_it": true,
+  "L7_the_right_rest_no_worse": true,
+  "L8_known_when_it_comes_back": true,
+  "L9_the_sparks_do_not_pile_up": true
+ },
+ "numbers": {
+  "clear_alive_0": [
+   12.6667,
+   12.3958,
+   13.0208
+  ],
+  "clear_alive_4": [
+   13.4583,
+   13.0417,
+   13.8958
+  ],
+  "clear_alive_8": [
+   14.0625,
+   13.5417,
+   14.6042
+  ],
+  "clear_grew": [
+   1.3958,
+   0.8333,
+   1.9792
+  ],
+  "clear_alive_away": [
+   13.4167,
+   12.9375,
+   13.9583
+  ],
+  "clear_many": [
+   4.5833,
+   4.4167,
+   4.75
+  ],
+  "clear_all": [
+   0.9167,
+   0.8333,
+   0.9792
+  ],
+  "clear_soon": [
+   0.2525,
+   0.2314,
+   0.2755
+  ],
+  "clear_soon_new": [
+   0.2552,
+   0.2322,
+   0.2795
+  ],
+  "clear_then": [
+   0.5303,
+   0.4992,
+   0.5612
+  ],
+  "clear_then_new": [
+   0.5294,
+   0.4974,
+   0.5614
+  ],
+  "clear_late": [
+   0.6416,
+   0.6058,
+   0.6757
+  ],
+  "clear_late_new": [
+   0.6453,
+   0.6026,
+   0.6861
+  ],
+  "clear_soon_back": [
+   0.2292,
+   0.1514,
+   0.3167
+  ],
+  "clear_then_back": [
+   0.5197,
+   0.412,
+   0.6206
+  ],
+  "clear_third": [
+   0.5313,
+   0.511,
+   0.551
+  ],
+  "clear_stands": [
+   0.8823,
+   0.868,
+   0.8951
+  ],
+  "clear_knows": [
+   0.8792,
+   0.8656,
+   0.8919
+  ],
+  "clear_first": [
+   0.6657,
+   0.6431,
+   0.6879
+  ],
+  "clear_late_back": [
+   0.5484,
+   0.4474,
+   0.6486
+  ],
+  "clear_away_third": [
+   0.4388,
+   0.3876,
+   0.49
+  ],
+  "clear_away_first": [
+   0.6403,
+   0.6055,
+   0.6735
+  ],
+  "clear_away_stands": [
+   0.8464,
+   0.7995,
+   0.8906
+  ],
+  "clear_away_knows": [
+   0.7865,
+   0.7318,
+   0.8359
+  ],
+  "clear_stay_third": [
+   0.5269,
+   0.4766,
+   0.5768
+  ],
+  "clear_stay_first": [
+   0.6638,
+   0.6227,
+   0.7044
+  ],
+  "clear_stay_stands": [
+   0.8698,
+   0.8307,
+   0.9062
+  ],
+  "clear_stay_knows": [
+   0.8568,
+   0.8151,
+   0.8932
+  ],
+  "clear_after_first": [
+   0.654,
+   0.6303,
+   0.6772
+  ],
+  "clear_away_held": [
+   0.7102,
+   0.6622,
+   0.7517
+  ],
+  "clear_away_lives": [
+   0.8663,
+   0.809,
+   0.9149
+  ],
+  "clear_away_seat": [
+   0.9062,
+   0.8542,
+   0.9479
+  ],
+  "clear_away_had": [
+   0.9948,
+   0.9844,
+   1.0
+  ],
+  "clear_away_lost": [
+   0.0885,
+   0.0469,
+   0.1406
+  ],
+  "clear_knows_all": [
+   0.8237,
+   0.8165,
+   0.831
+  ],
+  "clear_knows_after": [
+   0.8692,
+   0.8593,
+   0.8785
+  ],
+  "clear_kept": [
+   0.9974,
+   0.993,
+   1.0
+  ],
+  "clear_unseated": [
+   0.0286,
+   0.013,
+   0.0469
+  ],
+  "clear_bends_to": [
+   9.1875,
+   8.7708,
+   9.6042
+  ],
+  "clear_bends_off": [
+   3.7083,
+   3.0833,
+   4.3542
+  ],
+  "clear_bends_else": [
+   0.2292,
+   0.125,
+   0.3542
+  ],
+  "clear_old_left": [
+   0.3204,
+   0.2791,
+   0.3638
+  ],
+  "clear_old_right": [
+   2.8467,
+   2.4311,
+   3.2892
+  ],
+  "clear_bent": [
+   13.125,
+   12.3333,
+   13.9375
+  ],
+  "clear_max_hz": [
+   19.4581,
+   17.8062,
+   21.189
+  ],
+  "clear_given": [
+   0.0208,
+   0.0,
+   0.0625
+  ],
+  "spare_alive_0": [
+   12.4792,
+   12.2917,
+   12.6875
+  ],
+  "spare_alive_4": [
+   13.5208,
+   13.125,
+   13.9583
+  ],
+  "spare_alive_8": [
+   13.9167,
+   13.4375,
+   14.4167
+  ],
+  "spare_grew": [
+   1.4375,
+   0.9375,
+   1.9583
+  ],
+  "spare_alive_away": [
+   13.0833,
+   12.6667,
+   13.5417
+  ],
+  "spare_many": [
+   4.5417,
+   4.3542,
+   4.75
+  ],
+  "spare_all": [
+   0.8958,
+   0.7917,
+   0.9792
+  ],
+  "spare_soon": [
+   0.2619,
+   0.2371,
+   0.2871
+  ],
+  "spare_soon_new": [
+   0.2612,
+   0.2366,
+   0.2867
+  ],
+  "spare_then": [
+   0.5154,
+   0.4861,
+   0.5449
+  ],
+  "spare_then_new": [
+   0.5204,
+   0.4893,
+   0.5506
+  ],
+  "spare_late": [
+   0.6277,
+   0.5905,
+   0.6634
+  ],
+  "spare_late_new": [
+   0.6288,
+   0.5865,
+   0.6679
+  ],
+  "spare_soon_back": [
+   0.2769,
+   0.188,
+   0.3718
+  ],
+  "spare_then_back": [
+   0.4868,
+   0.3847,
+   0.5889
+  ],
+  "spare_third": [
+   0.5277,
+   0.5079,
+   0.5475
+  ],
+  "spare_stands": [
+   0.8771,
+   0.8578,
+   0.8943
+  ],
+  "spare_knows": [
+   0.8747,
+   0.8547,
+   0.893
+  ],
+  "spare_first": [
+   0.6544,
+   0.6328,
+   0.6752
+  ],
+  "spare_late_back": [
+   0.5589,
+   0.4586,
+   0.6551
+  ],
+  "spare_away_third": [
+   0.4692,
+   0.4175,
+   0.5208
+  ],
+  "spare_away_first": [
+   0.6549,
+   0.6154,
+   0.6917
+  ],
+  "spare_away_stands": [
+   0.8672,
+   0.8281,
+   0.9036
+  ],
+  "spare_away_knows": [
+   0.8672,
+   0.8281,
+   0.9036
+  ],
+  "spare_stay_third": [
+   0.5239,
+   0.4787,
+   0.5712
+  ],
+  "spare_stay_first": [
+   0.6765,
+   0.6376,
+   0.712
+  ],
+  "spare_stay_stands": [
+   0.8906,
+   0.8593,
+   0.9219
+  ],
+  "spare_stay_knows": [
+   0.888,
+   0.8542,
+   0.9193
+  ],
+  "spare_after_first": [
+   0.6565,
+   0.6335,
+   0.6782
+  ],
+  "spare_away_held": [
+   0.77,
+   0.7393,
+   0.7987
+  ],
+  "spare_away_lives": [
+   0.941,
+   0.9149,
+   0.9635
+  ],
+  "spare_away_seat": [
+   0.9896,
+   0.974,
+   1.0
+  ],
+  "spare_away_had": [
+   0.9896,
+   0.974,
+   1.0
+  ],
+  "spare_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "spare_knows_all": [
+   0.8194,
+   0.8079,
+   0.8303
+  ],
+  "spare_knows_after": [
+   0.8812,
+   0.8703,
+   0.8906
+  ],
+  "spare_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "spare_unseated": [
+   0.0625,
+   0.0365,
+   0.0938
+  ],
+  "spare_bends_to": [
+   8.0,
+   7.7292,
+   8.25
+  ],
+  "spare_bends_off": [
+   0.5,
+   0.3125,
+   0.6875
+  ],
+  "spare_bends_else": [
+   0.0417,
+   0.0,
+   0.1042
+  ],
+  "spare_old_left": [
+   0.189,
+   0.1435,
+   0.2357
+  ],
+  "spare_old_right": [
+   2.3104,
+   1.8262,
+   2.8574
+  ],
+  "spare_bent": [
+   8.5417,
+   8.1667,
+   8.9167
+  ],
+  "spare_max_hz": [
+   19.4008,
+   17.7308,
+   21.1502
+  ],
+  "spare_given": [
+   0.0208,
+   0.0,
+   0.0625
+  ],
+  "twice_alive_0": [
+   12.4792,
+   12.2917,
+   12.6875
+  ],
+  "twice_alive_4": [
+   13.375,
+   12.9792,
+   13.7917
+  ],
+  "twice_alive_8": [
+   13.8125,
+   13.3542,
+   14.3125
+  ],
+  "twice_grew": [
+   1.3333,
+   0.8333,
+   1.875
+  ],
+  "twice_alive_away": [
+   12.9167,
+   12.5625,
+   13.3125
+  ],
+  "twice_many": [
+   4.4583,
+   4.3125,
+   4.6042
+  ],
+  "twice_all": [
+   0.9583,
+   0.8958,
+   1.0
+  ],
+  "twice_soon": [
+   0.2591,
+   0.2351,
+   0.2833
+  ],
+  "twice_soon_new": [
+   0.2596,
+   0.2359,
+   0.2839
+  ],
+  "twice_then": [
+   0.5154,
+   0.4854,
+   0.5451
+  ],
+  "twice_then_new": [
+   0.5199,
+   0.4893,
+   0.5503
+  ],
+  "twice_late": [
+   0.6354,
+   0.5971,
+   0.6709
+  ],
+  "twice_late_new": [
+   0.6333,
+   0.5903,
+   0.6726
+  ],
+  "twice_soon_back": [
+   0.2588,
+   0.1773,
+   0.3495
+  ],
+  "twice_then_back": [
+   0.4924,
+   0.3743,
+   0.6097
+  ],
+  "twice_third": [
+   0.5281,
+   0.5077,
+   0.5482
+  ],
+  "twice_stands": [
+   0.8891,
+   0.876,
+   0.9013
+  ],
+  "twice_knows": [
+   0.8898,
+   0.8773,
+   0.9016
+  ],
+  "twice_first": [
+   0.6582,
+   0.6369,
+   0.6788
+  ],
+  "twice_late_back": [
+   0.5943,
+   0.4906,
+   0.6884
+  ],
+  "twice_away_third": [
+   0.4618,
+   0.4123,
+   0.513
+  ],
+  "twice_away_first": [
+   0.6347,
+   0.5976,
+   0.671
+  ],
+  "twice_away_stands": [
+   0.875,
+   0.8385,
+   0.9089
+  ],
+  "twice_away_knows": [
+   0.875,
+   0.8385,
+   0.9089
+  ],
+  "twice_stay_third": [
+   0.5347,
+   0.49,
+   0.5816
+  ],
+  "twice_stay_first": [
+   0.6541,
+   0.6137,
+   0.6926
+  ],
+  "twice_stay_stands": [
+   0.8854,
+   0.849,
+   0.9193
+  ],
+  "twice_stay_knows": [
+   0.8828,
+   0.8464,
+   0.9193
+  ],
+  "twice_after_first": [
+   0.6586,
+   0.6363,
+   0.68
+  ],
+  "twice_away_held": [
+   0.7838,
+   0.7584,
+   0.8068
+  ],
+  "twice_away_lives": [
+   0.9549,
+   0.9358,
+   0.9722
+  ],
+  "twice_away_seat": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_had": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_knows_all": [
+   0.8273,
+   0.8193,
+   0.8351
+  ],
+  "twice_knows_after": [
+   0.8863,
+   0.88,
+   0.8925
+  ],
+  "twice_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_unseated": [
+   0.0339,
+   0.0182,
+   0.0547
+  ],
+  "twice_bends_to": [
+   8.2292,
+   8.0,
+   8.4583
+  ],
+  "twice_bends_off": [
+   0.5,
+   0.3125,
+   0.6875
+  ],
+  "twice_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_old_left": [
+   0.2126,
+   0.1671,
+   0.2623
+  ],
+  "twice_old_right": [
+   2.4709,
+   1.9776,
+   3.0142
+  ],
+  "twice_bent": [
+   8.7292,
+   8.4167,
+   9.0417
+  ],
+  "twice_max_hz": [
+   19.4083,
+   17.74,
+   21.1596
+  ],
+  "twice_given": [
+   0.0208,
+   0.0,
+   0.0625
+  ],
+  "alive_0_twice-clear": [
+   -0.1875,
+   -0.5208,
+   0.0417
+  ],
+  "alive_4_twice-clear": [
+   -0.0833,
+   -0.4583,
+   0.2917
+  ],
+  "alive_8_twice-clear": [
+   -0.25,
+   -0.6464,
+   0.1042
+  ],
+  "grew_twice-clear": [
+   -0.0625,
+   -0.5208,
+   0.3958
+  ],
+  "alive_away_twice-clear": [
+   -0.5,
+   -0.9375,
+   -0.1453
+  ],
+  "many_twice-clear": [
+   -0.125,
+   -0.2708,
+   0.0
+  ],
+  "all_twice-clear": [
+   0.0417,
+   -0.0417,
+   0.125
+  ],
+  "soon_twice-clear": [
+   0.0066,
+   -0.0099,
+   0.023
+  ],
+  "soon_new_twice-clear": [
+   0.0044,
+   -0.0132,
+   0.0217
+  ],
+  "then_twice-clear": [
+   -0.0149,
+   -0.0324,
+   0.0024
+  ],
+  "then_new_twice-clear": [
+   -0.0095,
+   -0.028,
+   0.0091
+  ],
+  "late_twice-clear": [
+   -0.0062,
+   -0.0276,
+   0.015
+  ],
+  "late_new_twice-clear": [
+   -0.0121,
+   -0.0389,
+   0.0158
+  ],
+  "soon_back_twice-clear": [
+   0.0296,
+   -0.0107,
+   0.0718
+  ],
+  "then_back_twice-clear": [
+   -0.0273,
+   -0.0884,
+   0.0317
+  ],
+  "third_twice-clear": [
+   -0.0032,
+   -0.0175,
+   0.011
+  ],
+  "stands_twice-clear": [
+   0.0068,
+   -0.0044,
+   0.0182
+  ],
+  "knows_twice-clear": [
+   0.0107,
+   0.0003,
+   0.0211
+  ],
+  "first_twice-clear": [
+   -0.0075,
+   -0.0181,
+   0.0033
+  ],
+  "late_back_twice-clear": [
+   0.0459,
+   -0.0135,
+   0.1116
+  ],
+  "away_third_twice-clear": [
+   0.023,
+   -0.0234,
+   0.0707
+  ],
+  "away_first_twice-clear": [
+   -0.0056,
+   -0.0411,
+   0.0313
+  ],
+  "away_stands_twice-clear": [
+   0.0286,
+   -0.0156,
+   0.0729
+  ],
+  "away_knows_twice-clear": [
+   0.0885,
+   0.0339,
+   0.1458
+  ],
+  "stay_third_twice-clear": [
+   0.0078,
+   -0.0425,
+   0.0603
+  ],
+  "stay_first_twice-clear": [
+   -0.0097,
+   -0.0498,
+   0.0304
+  ],
+  "stay_stands_twice-clear": [
+   0.0156,
+   -0.0235,
+   0.0547
+  ],
+  "stay_knows_twice-clear": [
+   0.026,
+   -0.0156,
+   0.0651
+  ],
+  "after_first_twice-clear": [
+   0.0046,
+   -0.0063,
+   0.0154
+  ],
+  "away_held_twice-clear": [
+   0.0736,
+   0.0297,
+   0.1243
+  ],
+  "away_lives_twice-clear": [
+   0.0885,
+   0.0417,
+   0.1424
+  ],
+  "away_seat_twice-clear": [
+   0.0938,
+   0.0521,
+   0.1458
+  ],
+  "away_had_twice-clear": [
+   0.0052,
+   0.0,
+   0.0156
+  ],
+  "away_lost_twice-clear": [
+   -0.0885,
+   -0.1406,
+   -0.0469
+  ],
+  "knows_all_twice-clear": [
+   0.0036,
+   -0.0017,
+   0.009
+  ],
+  "knows_after_twice-clear": [
+   0.0171,
+   0.0097,
+   0.0248
+  ],
+  "kept_twice-clear": [
+   0.0026,
+   0.0,
+   0.007
+  ],
+  "unseated_twice-clear": [
+   0.0052,
+   -0.013,
+   0.0234
+  ],
+  "bends_to_twice-clear": [
+   -0.9583,
+   -1.3333,
+   -0.5833
+  ],
+  "bends_off_twice-clear": [
+   -3.2083,
+   -3.8958,
+   -2.6042
+  ],
+  "bends_else_twice-clear": [
+   -0.2292,
+   -0.3542,
+   -0.125
+  ],
+  "old_left_twice-clear": [
+   -0.1078,
+   -0.1543,
+   -0.0605
+  ],
+  "old_right_twice-clear": [
+   -0.3758,
+   -0.8832,
+   0.1446
+  ],
+  "bent_twice-clear": [
+   -4.3958,
+   -5.1667,
+   -3.6667
+  ],
+  "max_hz_twice-clear": [
+   -0.0498,
+   -0.1525,
+   0.0237
+  ],
+  "given_twice-clear": [
+   0.0,
+   -0.0625,
+   0.0625
+  ],
+  "alive_0_twice-spare": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "alive_4_twice-spare": [
+   -0.1458,
+   -0.375,
+   0.0417
+  ],
+  "alive_8_twice-spare": [
+   -0.1042,
+   -0.3333,
+   0.1042
+  ],
+  "grew_twice-spare": [
+   -0.1042,
+   -0.3333,
+   0.1042
+  ],
+  "alive_away_twice-spare": [
+   -0.1667,
+   -0.4375,
+   0.0833
+  ],
+  "many_twice-spare": [
+   -0.0833,
+   -0.1875,
+   0.0
+  ],
+  "all_twice-spare": [
+   0.0625,
+   0.0,
+   0.1458
+  ],
+  "soon_twice-spare": [
+   -0.0028,
+   -0.0164,
+   0.0093
+  ],
+  "soon_new_twice-spare": [
+   -0.0016,
+   -0.0115,
+   0.0077
+  ],
+  "then_twice-spare": [
+   -0.0,
+   -0.0119,
+   0.0101
+  ],
+  "then_new_twice-spare": [
+   -0.0005,
+   -0.0112,
+   0.0089
+  ],
+  "late_twice-spare": [
+   0.0076,
+   -0.0029,
+   0.0206
+  ],
+  "late_new_twice-spare": [
+   0.0045,
+   -0.0055,
+   0.0153
+  ],
+  "soon_back_twice-spare": [
+   -0.0181,
+   -0.0972,
+   0.0473
+  ],
+  "then_back_twice-spare": [
+   0.0056,
+   -0.0361,
+   0.0417
+  ],
+  "third_twice-spare": [
+   0.0004,
+   -0.006,
+   0.0069
+  ],
+  "stands_twice-spare": [
+   0.012,
+   0.0021,
+   0.0237
+  ],
+  "knows_twice-spare": [
+   0.0151,
+   0.0034,
+   0.0292
+  ],
+  "first_twice-spare": [
+   0.0038,
+   -0.001,
+   0.0099
+  ],
+  "late_back_twice-spare": [
+   0.0353,
+   -0.023,
+   0.1177
+  ],
+  "away_third_twice-spare": [
+   -0.0074,
+   -0.0469,
+   0.0299
+  ],
+  "away_first_twice-spare": [
+   -0.0203,
+   -0.047,
+   0.0019
+  ],
+  "away_stands_twice-spare": [
+   0.0078,
+   -0.0078,
+   0.026
+  ],
+  "away_knows_twice-spare": [
+   0.0078,
+   -0.0078,
+   0.026
+  ],
+  "stay_third_twice-spare": [
+   0.0109,
+   -0.0152,
+   0.0399
+  ],
+  "stay_first_twice-spare": [
+   -0.0224,
+   -0.0479,
+   0.0004
+  ],
+  "stay_stands_twice-spare": [
+   -0.0052,
+   -0.0286,
+   0.013
+  ],
+  "stay_knows_twice-spare": [
+   -0.0052,
+   -0.0286,
+   0.013
+  ],
+  "after_first_twice-spare": [
+   0.0021,
+   -0.0041,
+   0.008
+  ],
+  "away_held_twice-spare": [
+   0.0138,
+   0.0023,
+   0.0261
+  ],
+  "away_lives_twice-spare": [
+   0.0139,
+   0.0017,
+   0.0278
+  ],
+  "away_seat_twice-spare": [
+   0.0104,
+   0.0,
+   0.026
+  ],
+  "away_had_twice-spare": [
+   0.0104,
+   0.0,
+   0.026
+  ],
+  "away_lost_twice-spare": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "knows_all_twice-spare": [
+   0.0078,
+   0.0027,
+   0.0139
+  ],
+  "knows_after_twice-spare": [
+   0.0051,
+   -0.0008,
+   0.0129
+  ],
+  "kept_twice-spare": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unseated_twice-spare": [
+   -0.0286,
+   -0.0495,
+   -0.0104
+  ],
+  "bends_to_twice-spare": [
+   0.2292,
+   0.0417,
+   0.4792
+  ],
+  "bends_off_twice-spare": [
+   0.0,
+   -0.125,
+   0.125
+  ],
+  "bends_else_twice-spare": [
+   -0.0417,
+   -0.1042,
+   0.0
+  ],
+  "old_left_twice-spare": [
+   0.0236,
+   0.0031,
+   0.0489
+  ],
+  "old_right_twice-spare": [
+   0.1605,
+   -0.068,
+   0.4379
+  ],
+  "bent_twice-spare": [
+   0.1875,
+   -0.0208,
+   0.4375
+  ],
+  "max_hz_twice-spare": [
+   0.0075,
+   0.0,
+   0.0175
+  ],
+  "given_twice-spare": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "alive_0_spare-clear": [
+   -0.1875,
+   -0.5208,
+   0.0417
+  ],
+  "alive_4_spare-clear": [
+   0.0625,
+   -0.3542,
+   0.4583
+  ],
+  "alive_8_spare-clear": [
+   -0.1458,
+   -0.6458,
+   0.2917
+  ],
+  "grew_spare-clear": [
+   0.0417,
+   -0.5,
+   0.5625
+  ],
+  "alive_away_spare-clear": [
+   -0.3333,
+   -0.8333,
+   0.125
+  ],
+  "many_spare-clear": [
+   -0.0417,
+   -0.2292,
+   0.125
+  ],
+  "all_spare-clear": [
+   -0.0208,
+   -0.125,
+   0.0833
+  ],
+  "soon_spare-clear": [
+   0.0094,
+   -0.0116,
+   0.0305
+  ],
+  "soon_new_spare-clear": [
+   0.006,
+   -0.0137,
+   0.0259
+  ],
+  "then_spare-clear": [
+   -0.0149,
+   -0.0322,
+   0.0025
+  ],
+  "then_new_spare-clear": [
+   -0.009,
+   -0.0277,
+   0.0098
+  ],
+  "late_spare-clear": [
+   -0.0139,
+   -0.0382,
+   0.0106
+  ],
+  "late_new_spare-clear": [
+   -0.0165,
+   -0.0457,
+   0.0134
+  ],
+  "soon_back_spare-clear": [
+   0.0477,
+   -0.0153,
+   0.1227
+  ],
+  "then_back_spare-clear": [
+   -0.0329,
+   -0.0836,
+   0.0188
+  ],
+  "third_spare-clear": [
+   -0.0036,
+   -0.0182,
+   0.0113
+  ],
+  "stands_spare-clear": [
+   -0.0052,
+   -0.0232,
+   0.0109
+  ],
+  "knows_spare-clear": [
+   -0.0044,
+   -0.0234,
+   0.0117
+  ],
+  "first_spare-clear": [
+   -0.0113,
+   -0.0219,
+   -0.0006
+  ],
+  "late_back_spare-clear": [
+   0.0106,
+   -0.0679,
+   0.0878
+  ],
+  "away_third_spare-clear": [
+   0.0304,
+   -0.0239,
+   0.0864
+  ],
+  "away_first_spare-clear": [
+   0.0146,
+   -0.0243,
+   0.0538
+  ],
+  "away_stands_spare-clear": [
+   0.0208,
+   -0.0286,
+   0.0677
+  ],
+  "away_knows_spare-clear": [
+   0.0807,
+   0.026,
+   0.1406
+  ],
+  "stay_third_spare-clear": [
+   -0.003,
+   -0.0603,
+   0.0564
+  ],
+  "stay_first_spare-clear": [
+   0.0127,
+   -0.0284,
+   0.0531
+  ],
+  "stay_stands_spare-clear": [
+   0.0208,
+   -0.0156,
+   0.0573
+  ],
+  "stay_knows_spare-clear": [
+   0.0312,
+   -0.0052,
+   0.0677
+  ],
+  "after_first_spare-clear": [
+   0.0025,
+   -0.0092,
+   0.0139
+  ],
+  "away_held_spare-clear": [
+   0.0598,
+   0.0123,
+   0.113
+  ],
+  "away_lives_spare-clear": [
+   0.0747,
+   0.0226,
+   0.1319
+  ],
+  "away_seat_spare-clear": [
+   0.0833,
+   0.0365,
+   0.1354
+  ],
+  "away_had_spare-clear": [
+   -0.0052,
+   -0.026,
+   0.0104
+  ],
+  "away_lost_spare-clear": [
+   -0.0885,
+   -0.1406,
+   -0.0469
+  ],
+  "knows_all_spare-clear": [
+   -0.0043,
+   -0.014,
+   0.0043
+  ],
+  "knows_after_spare-clear": [
+   0.012,
+   0.0026,
+   0.0214
+  ],
+  "kept_spare-clear": [
+   0.0026,
+   0.0,
+   0.007
+  ],
+  "unseated_spare-clear": [
+   0.0339,
+   0.0104,
+   0.0599
+  ],
+  "bends_to_spare-clear": [
+   -1.1875,
+   -1.5839,
+   -0.7708
+  ],
+  "bends_off_spare-clear": [
+   -3.2083,
+   -3.875,
+   -2.6042
+  ],
+  "bends_else_spare-clear": [
+   -0.1875,
+   -0.3125,
+   -0.0625
+  ],
+  "old_left_spare-clear": [
+   -0.1314,
+   -0.1754,
+   -0.0884
+  ],
+  "old_right_spare-clear": [
+   -0.5363,
+   -1.0671,
+   0.0184
+  ],
+  "bent_spare-clear": [
+   -4.5833,
+   -5.4172,
+   -3.8333
+  ],
+  "max_hz_spare-clear": [
+   -0.0573,
+   -0.1631,
+   0.0187
+  ],
+  "given_spare-clear": [
+   0.0,
+   -0.0625,
+   0.0625
+  ]
+ },
+ "blocks": {
+  "a": {
+   "lines": {
+    "L1_fewer_rules_in_force_are_overwritten": true,
+    "L2_a_changed_scene_gets_its_seat_as_often": true,
+    "L3_the_changed_rule_is_learned_no_worse": true,
+    "L4_the_scene_is_known_no_worse": true,
+    "L5_a_scene_away_keeps_its_seat": true,
+    "L6_the_mend_is_what_does_it": false,
+    "L7_the_right_rest_no_worse": true,
+    "L8_known_when_it_comes_back": true,
+    "L9_the_sparks_do_not_pile_up": true
+   },
+   "numbers": {
+    "clear_alive_0": [
+     12.5,
+     12.1875,
+     12.875
+    ],
+    "clear_alive_4": [
+     13.0,
+     12.375,
+     13.75
+    ],
+    "clear_alive_8": [
+     13.375,
+     12.5625,
+     14.375
+    ],
+    "clear_grew": [
+     0.875,
+     0.0625,
+     1.8125
+    ],
+    "clear_alive_away": [
+     13.0,
+     12.25,
+     14.0
+    ],
+    "clear_many": [
+     4.4375,
+     4.1875,
+     4.75
+    ],
+    "clear_all": [
+     0.9375,
+     0.8125,
+     1.0
+    ],
+    "clear_soon": [
+     0.2673,
+     0.2334,
+     0.3063
+    ],
+    "clear_soon_new": [
+     0.2722,
+     0.2265,
+     0.3244
+    ],
+    "clear_then": [
+     0.5319,
+     0.4798,
+     0.5843
+    ],
+    "clear_then_new": [
+     0.5278,
+     0.4772,
+     0.5793
+    ],
+    "clear_late": [
+     0.6839,
+     0.6323,
+     0.7319
+    ],
+    "clear_late_new": [
+     0.6942,
+     0.6327,
+     0.7524
+    ],
+    "clear_soon_back": [
+     0.2865,
+     0.125,
+     0.474
+    ],
+    "clear_then_back": [
+     0.6102,
+     0.3889,
+     0.809
+    ],
+    "clear_third": [
+     0.537,
+     0.4993,
+     0.5725
+    ],
+    "clear_stands": [
+     0.8789,
+     0.8609,
+     0.8953
+    ],
+    "clear_knows": [
+     0.8773,
+     0.8586,
+     0.8938
+    ],
+    "clear_first": [
+     0.6681,
+     0.6277,
+     0.7093
+    ],
+    "clear_late_back": [
+     0.6264,
+     0.4102,
+     0.8186
+    ],
+    "clear_away_third": [
+     0.4583,
+     0.3594,
+     0.5573
+    ],
+    "clear_away_first": [
+     0.6337,
+     0.5755,
+     0.6927
+    ],
+    "clear_away_stands": [
+     0.7969,
+     0.7109,
+     0.8828
+    ],
+    "clear_away_knows": [
+     0.7422,
+     0.6484,
+     0.8359
+    ],
+    "clear_stay_third": [
+     0.5182,
+     0.4167,
+     0.6133
+    ],
+    "clear_stay_first": [
+     0.7075,
+     0.6367,
+     0.7752
+    ],
+    "clear_stay_stands": [
+     0.9062,
+     0.8594,
+     0.9531
+    ],
+    "clear_stay_knows": [
+     0.8984,
+     0.8516,
+     0.9453
+    ],
+    "clear_after_first": [
+     0.659,
+     0.6303,
+     0.6895
+    ],
+    "clear_away_held": [
+     0.6967,
+     0.6124,
+     0.7726
+    ],
+    "clear_away_lives": [
+     0.849,
+     0.75,
+     0.9375
+    ],
+    "clear_away_seat": [
+     0.8906,
+     0.7969,
+     0.9688
+    ],
+    "clear_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clear_away_lost": [
+     0.1094,
+     0.0312,
+     0.2031
+    ],
+    "clear_knows_all": [
+     0.8288,
+     0.815,
+     0.843
+    ],
+    "clear_knows_after": [
+     0.8675,
+     0.851,
+     0.8814
+    ],
+    "clear_kept": [
+     0.9921,
+     0.9789,
+     1.0
+    ],
+    "clear_unseated": [
+     0.0078,
+     0.0,
+     0.0234
+    ],
+    "clear_bends_to": [
+     9.4375,
+     8.375,
+     10.375
+    ],
+    "clear_bends_off": [
+     3.6875,
+     2.8125,
+     4.5
+    ],
+    "clear_bends_else": [
+     0.25,
+     0.0625,
+     0.4375
+    ],
+    "clear_old_left": [
+     0.2845,
+     0.2028,
+     0.3694
+    ],
+    "clear_old_right": [
+     2.2677,
+     1.7457,
+     2.8061
+    ],
+    "clear_bent": [
+     13.375,
+     11.8125,
+     14.7516
+    ],
+    "clear_max_hz": [
+     20.9375,
+     17.7881,
+     23.9563
+    ],
+    "clear_given": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "spare_alive_0": [
+     12.5625,
+     12.1875,
+     13.0
+    ],
+    "spare_alive_4": [
+     13.0625,
+     12.5625,
+     13.625
+    ],
+    "spare_alive_8": [
+     13.25,
+     12.6875,
+     13.875
+    ],
+    "spare_grew": [
+     0.6875,
+     0.0625,
+     1.3125
+    ],
+    "spare_alive_away": [
+     12.875,
+     12.1875,
+     13.6875
+    ],
+    "spare_many": [
+     4.3125,
+     4.0,
+     4.6875
+    ],
+    "spare_all": [
+     0.9375,
+     0.8125,
+     1.0
+    ],
+    "spare_soon": [
+     0.2979,
+     0.2529,
+     0.3425
+    ],
+    "spare_soon_new": [
+     0.2982,
+     0.249,
+     0.3482
+    ],
+    "spare_then": [
+     0.5071,
+     0.4567,
+     0.5589
+    ],
+    "spare_then_new": [
+     0.5233,
+     0.4696,
+     0.5778
+    ],
+    "spare_late": [
+     0.6567,
+     0.6038,
+     0.7053
+    ],
+    "spare_late_new": [
+     0.661,
+     0.6048,
+     0.7138
+    ],
+    "spare_soon_back": [
+     0.3976,
+     0.191,
+     0.6337
+    ],
+    "spare_then_back": [
+     0.4896,
+     0.2917,
+     0.6927
+    ],
+    "spare_third": [
+     0.5333,
+     0.4969,
+     0.5654
+    ],
+    "spare_stands": [
+     0.8898,
+     0.8711,
+     0.9062
+    ],
+    "spare_knows": [
+     0.8898,
+     0.8711,
+     0.9062
+    ],
+    "spare_first": [
+     0.6534,
+     0.62,
+     0.6847
+    ],
+    "spare_late_back": [
+     0.6188,
+     0.41,
+     0.7977
+    ],
+    "spare_away_third": [
+     0.3997,
+     0.3203,
+     0.4844
+    ],
+    "spare_away_first": [
+     0.6589,
+     0.6037,
+     0.7075
+    ],
+    "spare_away_stands": [
+     0.8438,
+     0.7812,
+     0.8984
+    ],
+    "spare_away_knows": [
+     0.8438,
+     0.7812,
+     0.8984
+    ],
+    "spare_stay_third": [
+     0.5365,
+     0.4583,
+     0.6133
+    ],
+    "spare_stay_first": [
+     0.6641,
+     0.5964,
+     0.7253
+    ],
+    "spare_stay_stands": [
+     0.875,
+     0.8047,
+     0.9297
+    ],
+    "spare_stay_knows": [
+     0.875,
+     0.8047,
+     0.9297
+    ],
+    "spare_after_first": [
+     0.6727,
+     0.644,
+     0.7032
+    ],
+    "spare_away_held": [
+     0.7991,
+     0.7648,
+     0.8289
+    ],
+    "spare_away_lives": [
+     0.9635,
+     0.9427,
+     0.9844
+    ],
+    "spare_away_seat": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_knows_all": [
+     0.8344,
+     0.8197,
+     0.8482
+    ],
+    "spare_knows_after": [
+     0.8823,
+     0.8576,
+     0.8997
+    ],
+    "spare_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_unseated": [
+     0.0234,
+     0.0,
+     0.0469
+    ],
+    "spare_bends_to": [
+     8.3125,
+     8.0,
+     8.6875
+    ],
+    "spare_bends_off": [
+     0.5,
+     0.1875,
+     0.875
+    ],
+    "spare_bends_else": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "spare_old_left": [
+     0.1758,
+     0.0889,
+     0.2668
+    ],
+    "spare_old_right": [
+     1.8428,
+     1.1956,
+     2.5757
+    ],
+    "spare_bent": [
+     8.875,
+     8.25,
+     9.5625
+    ],
+    "spare_max_hz": [
+     20.9375,
+     17.7881,
+     23.9563
+    ],
+    "spare_given": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "twice_alive_0": [
+     12.5625,
+     12.1875,
+     13.0
+    ],
+    "twice_alive_4": [
+     12.875,
+     12.375,
+     13.5
+    ],
+    "twice_alive_8": [
+     12.9375,
+     12.5,
+     13.5
+    ],
+    "twice_grew": [
+     0.375,
+     -0.1875,
+     1.0
+    ],
+    "twice_alive_away": [
+     12.5,
+     12.0,
+     13.125
+    ],
+    "twice_many": [
+     4.1875,
+     4.0,
+     4.375
+    ],
+    "twice_all": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_soon": [
+     0.2887,
+     0.2412,
+     0.3372
+    ],
+    "twice_soon_new": [
+     0.2962,
+     0.2465,
+     0.3473
+    ],
+    "twice_then": [
+     0.5172,
+     0.4619,
+     0.5726
+    ],
+    "twice_then_new": [
+     0.5302,
+     0.474,
+     0.5853
+    ],
+    "twice_late": [
+     0.6683,
+     0.615,
+     0.7142
+    ],
+    "twice_late_new": [
+     0.6709,
+     0.614,
+     0.7212
+    ],
+    "twice_soon_back": [
+     0.2778,
+     0.1146,
+     0.474
+    ],
+    "twice_then_back": [
+     0.5521,
+     0.3073,
+     0.8021
+    ],
+    "twice_third": [
+     0.5309,
+     0.4927,
+     0.5655
+    ],
+    "twice_stands": [
+     0.893,
+     0.8773,
+     0.907
+    ],
+    "twice_knows": [
+     0.8938,
+     0.8781,
+     0.9078
+    ],
+    "twice_first": [
+     0.6503,
+     0.6146,
+     0.6836
+    ],
+    "twice_late_back": [
+     0.6223,
+     0.4093,
+     0.8005
+    ],
+    "twice_away_third": [
+     0.4401,
+     0.3555,
+     0.5208
+    ],
+    "twice_away_first": [
+     0.6454,
+     0.5859,
+     0.7036
+    ],
+    "twice_away_stands": [
+     0.8516,
+     0.7891,
+     0.9141
+    ],
+    "twice_away_knows": [
+     0.8516,
+     0.7891,
+     0.9141
+    ],
+    "twice_stay_third": [
+     0.5508,
+     0.4609,
+     0.6432
+    ],
+    "twice_stay_first": [
+     0.6289,
+     0.5625,
+     0.694
+    ],
+    "twice_stay_stands": [
+     0.8672,
+     0.7812,
+     0.9375
+    ],
+    "twice_stay_knows": [
+     0.8672,
+     0.7812,
+     0.9375
+    ],
+    "twice_after_first": [
+     0.6738,
+     0.6427,
+     0.7047
+    ],
+    "twice_away_held": [
+     0.8048,
+     0.7772,
+     0.8317
+    ],
+    "twice_away_lives": [
+     0.974,
+     0.9531,
+     0.9896
+    ],
+    "twice_away_seat": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_knows_all": [
+     0.8375,
+     0.8253,
+     0.849
+    ],
+    "twice_knows_after": [
+     0.892,
+     0.8817,
+     0.9006
+    ],
+    "twice_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_unseated": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_bends_to": [
+     8.5,
+     8.1875,
+     8.875
+    ],
+    "twice_bends_off": [
+     0.375,
+     0.125,
+     0.625
+    ],
+    "twice_bends_else": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_old_left": [
+     0.17,
+     0.0878,
+     0.2589
+    ],
+    "twice_old_right": [
+     1.7272,
+     1.1147,
+     2.4363
+    ],
+    "twice_bent": [
+     8.875,
+     8.3125,
+     9.5
+    ],
+    "twice_max_hz": [
+     20.9375,
+     17.7881,
+     23.9563
+    ],
+    "twice_given": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "alive_0_twice-clear": [
+     0.0625,
+     -0.125,
+     0.25
+    ],
+    "alive_4_twice-clear": [
+     -0.125,
+     -1.0,
+     0.625
+    ],
+    "alive_8_twice-clear": [
+     -0.4375,
+     -1.1875,
+     0.0625
+    ],
+    "grew_twice-clear": [
+     -0.5,
+     -1.25,
+     0.0625
+    ],
+    "alive_away_twice-clear": [
+     -0.5,
+     -1.25,
+     0.125
+    ],
+    "many_twice-clear": [
+     -0.25,
+     -0.5625,
+     0.0
+    ],
+    "all_twice-clear": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "soon_twice-clear": [
+     0.0215,
+     -0.0075,
+     0.0563
+    ],
+    "soon_new_twice-clear": [
+     0.024,
+     -0.0036,
+     0.0583
+    ],
+    "then_twice-clear": [
+     -0.0146,
+     -0.0462,
+     0.016
+    ],
+    "then_new_twice-clear": [
+     0.0025,
+     -0.0282,
+     0.0328
+    ],
+    "late_twice-clear": [
+     -0.0155,
+     -0.0454,
+     0.0119
+    ],
+    "late_new_twice-clear": [
+     -0.0233,
+     -0.0694,
+     0.0177
+    ],
+    "soon_back_twice-clear": [
+     -0.0087,
+     -0.0781,
+     0.0417
+    ],
+    "then_back_twice-clear": [
+     -0.0582,
+     -0.1884,
+     0.0642
+    ],
+    "third_twice-clear": [
+     -0.0061,
+     -0.0276,
+     0.0168
+    ],
+    "stands_twice-clear": [
+     0.0141,
+     0.0016,
+     0.0281
+    ],
+    "knows_twice-clear": [
+     0.0164,
+     0.0047,
+     0.0297
+    ],
+    "first_twice-clear": [
+     -0.0178,
+     -0.037,
+     0.0003
+    ],
+    "late_back_twice-clear": [
+     -0.0041,
+     -0.0948,
+     0.0724
+    ],
+    "away_third_twice-clear": [
+     -0.0182,
+     -0.1016,
+     0.0625
+    ],
+    "away_first_twice-clear": [
+     0.0117,
+     -0.0569,
+     0.0803
+    ],
+    "away_stands_twice-clear": [
+     0.0547,
+     -0.0156,
+     0.1328
+    ],
+    "away_knows_twice-clear": [
+     0.1094,
+     0.0234,
+     0.2031
+    ],
+    "stay_third_twice-clear": [
+     0.0326,
+     -0.0638,
+     0.1367
+    ],
+    "stay_first_twice-clear": [
+     -0.0786,
+     -0.1493,
+     -0.0043
+    ],
+    "stay_stands_twice-clear": [
+     -0.0391,
+     -0.1328,
+     0.0391
+    ],
+    "stay_knows_twice-clear": [
+     -0.0312,
+     -0.125,
+     0.0469
+    ],
+    "after_first_twice-clear": [
+     0.0148,
+     -0.0061,
+     0.035
+    ],
+    "away_held_twice-clear": [
+     0.1081,
+     0.0439,
+     0.1821
+    ],
+    "away_lives_twice-clear": [
+     0.125,
+     0.0469,
+     0.2135
+    ],
+    "away_seat_twice-clear": [
+     0.1094,
+     0.0312,
+     0.2031
+    ],
+    "away_had_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_twice-clear": [
+     -0.1094,
+     -0.2031,
+     -0.0312
+    ],
+    "knows_all_twice-clear": [
+     0.0087,
+     0.0013,
+     0.0184
+    ],
+    "knows_after_twice-clear": [
+     0.0245,
+     0.0112,
+     0.0402
+    ],
+    "kept_twice-clear": [
+     0.0079,
+     0.0,
+     0.0211
+    ],
+    "unseated_twice-clear": [
+     -0.0078,
+     -0.0234,
+     0.0
+    ],
+    "bends_to_twice-clear": [
+     -0.9375,
+     -1.75,
+     0.0
+    ],
+    "bends_off_twice-clear": [
+     -3.3125,
+     -4.0625,
+     -2.5625
+    ],
+    "bends_else_twice-clear": [
+     -0.25,
+     -0.4375,
+     -0.0625
+    ],
+    "old_left_twice-clear": [
+     -0.1145,
+     -0.2075,
+     -0.032
+    ],
+    "old_right_twice-clear": [
+     -0.5405,
+     -0.9581,
+     -0.1405
+    ],
+    "bent_twice-clear": [
+     -4.5,
+     -5.625,
+     -3.3125
+    ],
+    "max_hz_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "given_twice-clear": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "alive_0_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive_4_twice-spare": [
+     -0.1875,
+     -0.5625,
+     0.125
+    ],
+    "alive_8_twice-spare": [
+     -0.3125,
+     -0.9375,
+     0.25
+    ],
+    "grew_twice-spare": [
+     -0.3125,
+     -0.9375,
+     0.25
+    ],
+    "alive_away_twice-spare": [
+     -0.375,
+     -1.0,
+     0.125
+    ],
+    "many_twice-spare": [
+     -0.125,
+     -0.3125,
+     0.0
+    ],
+    "all_twice-spare": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "soon_twice-spare": [
+     -0.0091,
+     -0.0368,
+     0.0078
+    ],
+    "soon_new_twice-spare": [
+     -0.002,
+     -0.0189,
+     0.0113
+    ],
+    "then_twice-spare": [
+     0.0101,
+     -0.0111,
+     0.0319
+    ],
+    "then_new_twice-spare": [
+     0.007,
+     -0.0117,
+     0.0273
+    ],
+    "late_twice-spare": [
+     0.0116,
+     -0.0039,
+     0.0328
+    ],
+    "late_new_twice-spare": [
+     0.0099,
+     -0.0014,
+     0.0282
+    ],
+    "soon_back_twice-spare": [
+     -0.1198,
+     -0.3281,
+     0.0
+    ],
+    "then_back_twice-spare": [
+     0.0625,
+     0.0,
+     0.125
+    ],
+    "third_twice-spare": [
+     -0.0025,
+     -0.0155,
+     0.007
+    ],
+    "stands_twice-spare": [
+     0.0031,
+     -0.0125,
+     0.0203
+    ],
+    "knows_twice-spare": [
+     0.0039,
+     -0.0117,
+     0.0227
+    ],
+    "first_twice-spare": [
+     -0.0031,
+     -0.0118,
+     0.0026
+    ],
+    "late_back_twice-spare": [
+     0.0035,
+     -0.0938,
+     0.1042
+    ],
+    "away_third_twice-spare": [
+     0.0404,
+     -0.0117,
+     0.1133
+    ],
+    "away_first_twice-spare": [
+     -0.0135,
+     -0.0421,
+     0.0117
+    ],
+    "away_stands_twice-spare": [
+     0.0078,
+     -0.0234,
+     0.0469
+    ],
+    "away_knows_twice-spare": [
+     0.0078,
+     -0.0234,
+     0.0469
+    ],
+    "stay_third_twice-spare": [
+     0.0143,
+     -0.0182,
+     0.0521
+    ],
+    "stay_first_twice-spare": [
+     -0.0352,
+     -0.0781,
+     0.0
+    ],
+    "stay_stands_twice-spare": [
+     -0.0078,
+     -0.0625,
+     0.0312
+    ],
+    "stay_knows_twice-spare": [
+     -0.0078,
+     -0.0625,
+     0.0312
+    ],
+    "after_first_twice-spare": [
+     0.001,
+     -0.0065,
+     0.0087
+    ],
+    "away_held_twice-spare": [
+     0.0057,
+     -0.0106,
+     0.0263
+    ],
+    "away_lives_twice-spare": [
+     0.0104,
+     0.0,
+     0.026
+    ],
+    "away_seat_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_had_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knows_all_twice-spare": [
+     0.0031,
+     -0.0008,
+     0.0081
+    ],
+    "knows_after_twice-spare": [
+     0.0097,
+     -0.0012,
+     0.0289
+    ],
+    "kept_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_twice-spare": [
+     -0.0234,
+     -0.0469,
+     0.0
+    ],
+    "bends_to_twice-spare": [
+     0.1875,
+     0.0,
+     0.375
+    ],
+    "bends_off_twice-spare": [
+     -0.125,
+     -0.3125,
+     0.0
+    ],
+    "bends_else_twice-spare": [
+     -0.0625,
+     -0.1875,
+     0.0
+    ],
+    "old_left_twice-spare": [
+     -0.0057,
+     -0.0298,
+     0.0126
+    ],
+    "old_right_twice-spare": [
+     -0.1156,
+     -0.2751,
+     -0.002
+    ],
+    "bent_twice-spare": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "max_hz_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "given_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive_0_spare-clear": [
+     0.0625,
+     -0.125,
+     0.25
+    ],
+    "alive_4_spare-clear": [
+     0.0625,
+     -0.875,
+     0.875
+    ],
+    "alive_8_spare-clear": [
+     -0.125,
+     -1.0625,
+     0.75
+    ],
+    "grew_spare-clear": [
+     -0.1875,
+     -1.125,
+     0.75
+    ],
+    "alive_away_spare-clear": [
+     -0.125,
+     -1.1875,
+     0.875
+    ],
+    "many_spare-clear": [
+     -0.125,
+     -0.5,
+     0.1875
+    ],
+    "all_spare-clear": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "soon_spare-clear": [
+     0.0306,
+     -0.0039,
+     0.0703
+    ],
+    "soon_new_spare-clear": [
+     0.026,
+     -0.0019,
+     0.0597
+    ],
+    "then_spare-clear": [
+     -0.0247,
+     -0.0618,
+     0.0107
+    ],
+    "then_new_spare-clear": [
+     -0.0045,
+     -0.0415,
+     0.0315
+    ],
+    "late_spare-clear": [
+     -0.0272,
+     -0.0647,
+     0.0065
+    ],
+    "late_new_spare-clear": [
+     -0.0332,
+     -0.0801,
+     0.0102
+    ],
+    "soon_back_spare-clear": [
+     0.1111,
+     -0.0503,
+     0.3316
+    ],
+    "then_back_spare-clear": [
+     -0.1207,
+     -0.2283,
+     -0.0208
+    ],
+    "third_spare-clear": [
+     -0.0036,
+     -0.0237,
+     0.0171
+    ],
+    "stands_spare-clear": [
+     0.0109,
+     -0.0094,
+     0.0289
+    ],
+    "knows_spare-clear": [
+     0.0125,
+     -0.0062,
+     0.0289
+    ],
+    "first_spare-clear": [
+     -0.0148,
+     -0.0317,
+     0.0012
+    ],
+    "late_back_spare-clear": [
+     -0.0075,
+     -0.102,
+     0.0769
+    ],
+    "away_third_spare-clear": [
+     -0.0586,
+     -0.1563,
+     0.0326
+    ],
+    "away_first_spare-clear": [
+     0.0252,
+     -0.0373,
+     0.0868
+    ],
+    "away_stands_spare-clear": [
+     0.0469,
+     -0.0312,
+     0.1328
+    ],
+    "away_knows_spare-clear": [
+     0.1016,
+     0.0156,
+     0.1953
+    ],
+    "stay_third_spare-clear": [
+     0.0182,
+     -0.0795,
+     0.1276
+    ],
+    "stay_first_spare-clear": [
+     -0.0434,
+     -0.1024,
+     0.0217
+    ],
+    "stay_stands_spare-clear": [
+     -0.0312,
+     -0.0938,
+     0.0234
+    ],
+    "stay_knows_spare-clear": [
+     -0.0234,
+     -0.0938,
+     0.0391
+    ],
+    "after_first_spare-clear": [
+     0.0138,
+     -0.0054,
+     0.0329
+    ],
+    "away_held_spare-clear": [
+     0.1024,
+     0.0315,
+     0.18
+    ],
+    "away_lives_spare-clear": [
+     0.1146,
+     0.0365,
+     0.2031
+    ],
+    "away_seat_spare-clear": [
+     0.1094,
+     0.0312,
+     0.2031
+    ],
+    "away_had_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_spare-clear": [
+     -0.1094,
+     -0.2031,
+     -0.0312
+    ],
+    "knows_all_spare-clear": [
+     0.0056,
+     -0.0036,
+     0.0163
+    ],
+    "knows_after_spare-clear": [
+     0.0148,
+     -0.0032,
+     0.033
+    ],
+    "kept_spare-clear": [
+     0.0079,
+     0.0,
+     0.0211
+    ],
+    "unseated_spare-clear": [
+     0.0156,
+     -0.0156,
+     0.0469
+    ],
+    "bends_to_spare-clear": [
+     -1.125,
+     -1.9375,
+     -0.1875
+    ],
+    "bends_off_spare-clear": [
+     -3.1875,
+     -3.875,
+     -2.4375
+    ],
+    "bends_else_spare-clear": [
+     -0.1875,
+     -0.375,
+     0.0
+    ],
+    "old_left_spare-clear": [
+     -0.1087,
+     -0.2006,
+     -0.026
+    ],
+    "old_right_spare-clear": [
+     -0.4249,
+     -0.8799,
+     0.0063
+    ],
+    "bent_spare-clear": [
+     -4.5,
+     -5.5625,
+     -3.3125
+    ],
+    "max_hz_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "given_spare-clear": [
+     0.0,
+     -0.1875,
+     0.1875
+    ]
+   }
+  },
+  "b": {
+   "lines": {
+    "L1_fewer_rules_in_force_are_overwritten": true,
+    "L2_a_changed_scene_gets_its_seat_as_often": false,
+    "L3_the_changed_rule_is_learned_no_worse": true,
+    "L4_the_scene_is_known_no_worse": true,
+    "L5_a_scene_away_keeps_its_seat": true,
+    "L6_the_mend_is_what_does_it": false,
+    "L7_the_right_rest_no_worse": true,
+    "L8_known_when_it_comes_back": false,
+    "L9_the_sparks_do_not_pile_up": true
+   },
+   "numbers": {
+    "clear_alive_0": [
+     12.875,
+     12.25,
+     13.8125
+    ],
+    "clear_alive_4": [
+     13.75,
+     13.0,
+     14.5625
+    ],
+    "clear_alive_8": [
+     14.6875,
+     13.875,
+     15.5
+    ],
+    "clear_grew": [
+     1.8125,
+     0.75,
+     2.6875
+    ],
+    "clear_alive_away": [
+     13.875,
+     12.875,
+     14.9375
+    ],
+    "clear_many": [
+     4.75,
+     4.5,
+     5.0
+    ],
+    "clear_all": [
+     0.9375,
+     0.8125,
+     1.0
+    ],
+    "clear_soon": [
+     0.2715,
+     0.252,
+     0.2923
+    ],
+    "clear_soon_new": [
+     0.2762,
+     0.2575,
+     0.2961
+    ],
+    "clear_then": [
+     0.5522,
+     0.4908,
+     0.6095
+    ],
+    "clear_then_new": [
+     0.5588,
+     0.4988,
+     0.6188
+    ],
+    "clear_late": [
+     0.6559,
+     0.6041,
+     0.704
+    ],
+    "clear_late_new": [
+     0.6625,
+     0.6064,
+     0.7142
+    ],
+    "clear_third": [
+     0.5436,
+     0.5152,
+     0.5741
+    ],
+    "clear_stands": [
+     0.8891,
+     0.8703,
+     0.9078
+    ],
+    "clear_knows": [
+     0.8812,
+     0.8586,
+     0.9031
+    ],
+    "clear_first": [
+     0.6771,
+     0.6403,
+     0.7118
+    ],
+    "clear_away_third": [
+     0.4271,
+     0.3464,
+     0.5052
+    ],
+    "clear_away_first": [
+     0.6558,
+     0.5829,
+     0.7283
+    ],
+    "clear_away_stands": [
+     0.8359,
+     0.75,
+     0.9143
+    ],
+    "clear_away_knows": [
+     0.7656,
+     0.6875,
+     0.8438
+    ],
+    "clear_stay_third": [
+     0.5482,
+     0.474,
+     0.6224
+    ],
+    "clear_stay_first": [
+     0.6784,
+     0.6059,
+     0.7539
+    ],
+    "clear_stay_stands": [
+     0.8438,
+     0.7578,
+     0.9219
+    ],
+    "clear_stay_knows": [
+     0.8281,
+     0.7422,
+     0.8984
+    ],
+    "clear_after_first": [
+     0.6592,
+     0.6132,
+     0.7049
+    ],
+    "clear_away_held": [
+     0.6959,
+     0.6294,
+     0.7601
+    ],
+    "clear_away_lives": [
+     0.8438,
+     0.7656,
+     0.9219
+    ],
+    "clear_away_seat": [
+     0.8906,
+     0.8281,
+     0.9531
+    ],
+    "clear_away_had": [
+     0.9844,
+     0.9531,
+     1.0
+    ],
+    "clear_away_lost": [
+     0.0938,
+     0.0312,
+     0.1562
+    ],
+    "clear_knows_all": [
+     0.8167,
+     0.8055,
+     0.827
+    ],
+    "clear_knows_after": [
+     0.8651,
+     0.8483,
+     0.881
+    ],
+    "clear_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clear_unseated": [
+     0.0391,
+     0.0078,
+     0.0781
+    ],
+    "clear_bends_to": [
+     8.875,
+     8.375,
+     9.375
+    ],
+    "clear_bends_off": [
+     4.0,
+     3.0625,
+     4.9375
+    ],
+    "clear_bends_else": [
+     0.3125,
+     0.0625,
+     0.5625
+    ],
+    "clear_old_left": [
+     0.3498,
+     0.2826,
+     0.4163
+    ],
+    "clear_old_right": [
+     3.4225,
+     2.6685,
+     4.2404
+    ],
+    "clear_bent": [
+     13.1875,
+     12.125,
+     14.25
+    ],
+    "clear_max_hz": [
+     17.935,
+     15.4368,
+     20.7884
+    ],
+    "clear_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear_soon_back": [
+     0.2311,
+     0.1401,
+     0.3523
+    ],
+    "clear_then_back": [
+     0.4621,
+     0.25,
+     0.678
+    ],
+    "clear_late_back": [
+     0.5536,
+     0.3707,
+     0.7394
+    ],
+    "spare_alive_0": [
+     12.375,
+     12.125,
+     12.6875
+    ],
+    "spare_alive_4": [
+     13.5,
+     12.8125,
+     14.25
+    ],
+    "spare_alive_8": [
+     14.6875,
+     13.875,
+     15.6875
+    ],
+    "spare_grew": [
+     2.3125,
+     1.5,
+     3.125
+    ],
+    "spare_alive_away": [
+     13.625,
+     12.8125,
+     14.625
+    ],
+    "spare_many": [
+     4.625,
+     4.3125,
+     4.9375
+    ],
+    "spare_all": [
+     0.75,
+     0.5625,
+     0.9375
+    ],
+    "spare_soon": [
+     0.2689,
+     0.2363,
+     0.3001
+    ],
+    "spare_soon_new": [
+     0.2646,
+     0.2372,
+     0.2914
+    ],
+    "spare_then": [
+     0.5424,
+     0.4883,
+     0.599
+    ],
+    "spare_then_new": [
+     0.5432,
+     0.4847,
+     0.6038
+    ],
+    "spare_late": [
+     0.6246,
+     0.5523,
+     0.6935
+    ],
+    "spare_late_new": [
+     0.6221,
+     0.5458,
+     0.6967
+    ],
+    "spare_third": [
+     0.5533,
+     0.5174,
+     0.5902
+    ],
+    "spare_stands": [
+     0.8625,
+     0.8219,
+     0.9
+    ],
+    "spare_knows": [
+     0.8656,
+     0.8265,
+     0.9016
+    ],
+    "spare_first": [
+     0.6664,
+     0.6265,
+     0.7024
+    ],
+    "spare_away_third": [
+     0.5,
+     0.4023,
+     0.5951
+    ],
+    "spare_away_first": [
+     0.645,
+     0.5686,
+     0.7183
+    ],
+    "spare_away_stands": [
+     0.8281,
+     0.7578,
+     0.8984
+    ],
+    "spare_away_knows": [
+     0.8281,
+     0.7578,
+     0.8984
+    ],
+    "spare_stay_third": [
+     0.4922,
+     0.4297,
+     0.5573
+    ],
+    "spare_stay_first": [
+     0.6819,
+     0.618,
+     0.7513
+    ],
+    "spare_stay_stands": [
+     0.8906,
+     0.8359,
+     0.9453
+    ],
+    "spare_stay_knows": [
+     0.8906,
+     0.8359,
+     0.9453
+    ],
+    "spare_after_first": [
+     0.6614,
+     0.6221,
+     0.7017
+    ],
+    "spare_away_held": [
+     0.7551,
+     0.6951,
+     0.8056
+    ],
+    "spare_away_lives": [
+     0.9115,
+     0.849,
+     0.9635
+    ],
+    "spare_away_seat": [
+     0.9688,
+     0.9219,
+     1.0
+    ],
+    "spare_away_had": [
+     0.9688,
+     0.9219,
+     1.0
+    ],
+    "spare_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_knows_all": [
+     0.8051,
+     0.782,
+     0.8266
+    ],
+    "spare_knows_after": [
+     0.8751,
+     0.8568,
+     0.8908
+    ],
+    "spare_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_unseated": [
+     0.0781,
+     0.0312,
+     0.125
+    ],
+    "spare_bends_to": [
+     7.9375,
+     7.375,
+     8.4375
+    ],
+    "spare_bends_off": [
+     0.5625,
+     0.3125,
+     0.875
+    ],
+    "spare_bends_else": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_old_left": [
+     0.2003,
+     0.1297,
+     0.2733
+    ],
+    "spare_old_right": [
+     2.8693,
+     1.8849,
+     3.9958
+    ],
+    "spare_bent": [
+     8.5,
+     7.9375,
+     9.0625
+    ],
+    "spare_max_hz": [
+     17.8481,
+     15.2874,
+     20.78
+    ],
+    "spare_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_soon_back": [
+     0.303,
+     0.1742,
+     0.4356
+    ],
+    "spare_then_back": [
+     0.5152,
+     0.3182,
+     0.7121
+    ],
+    "spare_late_back": [
+     0.6051,
+     0.4183,
+     0.7753
+    ],
+    "twice_alive_0": [
+     12.375,
+     12.125,
+     12.6875
+    ],
+    "twice_alive_4": [
+     13.5625,
+     12.875,
+     14.375
+    ],
+    "twice_alive_8": [
+     14.6875,
+     13.875,
+     15.5625
+    ],
+    "twice_grew": [
+     2.3125,
+     1.5,
+     3.125
+    ],
+    "twice_alive_away": [
+     13.25,
+     12.625,
+     14.0
+    ],
+    "twice_many": [
+     4.625,
+     4.3125,
+     4.9375
+    ],
+    "twice_all": [
+     0.875,
+     0.6875,
+     1.0
+    ],
+    "twice_soon": [
+     0.2679,
+     0.2373,
+     0.2966
+    ],
+    "twice_soon_new": [
+     0.2628,
+     0.2369,
+     0.2875
+    ],
+    "twice_then": [
+     0.5433,
+     0.4902,
+     0.599
+    ],
+    "twice_then_new": [
+     0.5465,
+     0.4912,
+     0.604
+    ],
+    "twice_late": [
+     0.6378,
+     0.5664,
+     0.7041
+    ],
+    "twice_late_new": [
+     0.6305,
+     0.5541,
+     0.7038
+    ],
+    "twice_third": [
+     0.5523,
+     0.5167,
+     0.5883
+    ],
+    "twice_stands": [
+     0.8789,
+     0.8523,
+     0.9047
+    ],
+    "twice_knows": [
+     0.8828,
+     0.8586,
+     0.9062
+    ],
+    "twice_first": [
+     0.6704,
+     0.6311,
+     0.7062
+    ],
+    "twice_away_third": [
+     0.5156,
+     0.4232,
+     0.6094
+    ],
+    "twice_away_first": [
+     0.6359,
+     0.5725,
+     0.7031
+    ],
+    "twice_away_stands": [
+     0.8516,
+     0.7969,
+     0.9062
+    ],
+    "twice_away_knows": [
+     0.8516,
+     0.7969,
+     0.9062
+    ],
+    "twice_stay_third": [
+     0.5,
+     0.4375,
+     0.5586
+    ],
+    "twice_stay_first": [
+     0.674,
+     0.6002,
+     0.7504
+    ],
+    "twice_stay_stands": [
+     0.8984,
+     0.8359,
+     0.9531
+    ],
+    "twice_stay_knows": [
+     0.8984,
+     0.8359,
+     0.9531
+    ],
+    "twice_after_first": [
+     0.6702,
+     0.6332,
+     0.7076
+    ],
+    "twice_away_held": [
+     0.7793,
+     0.7398,
+     0.8155
+    ],
+    "twice_away_lives": [
+     0.9323,
+     0.8958,
+     0.9635
+    ],
+    "twice_away_seat": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_knows_all": [
+     0.8172,
+     0.8031,
+     0.8305
+    ],
+    "twice_knows_after": [
+     0.8799,
+     0.8698,
+     0.8913
+    ],
+    "twice_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_unseated": [
+     0.0547,
+     0.0234,
+     0.0938
+    ],
+    "twice_bends_to": [
+     8.125,
+     7.6859,
+     8.5625
+    ],
+    "twice_bends_off": [
+     0.5625,
+     0.25,
+     0.9375
+    ],
+    "twice_bends_else": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_old_left": [
+     0.2466,
+     0.1679,
+     0.3252
+    ],
+    "twice_old_right": [
+     3.0792,
+     2.1104,
+     4.1795
+    ],
+    "twice_bent": [
+     8.6875,
+     8.125,
+     9.25
+    ],
+    "twice_max_hz": [
+     17.8513,
+     15.2905,
+     20.7806
+    ],
+    "twice_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_soon_back": [
+     0.3106,
+     0.1894,
+     0.4432
+    ],
+    "twice_then_back": [
+     0.4924,
+     0.2955,
+     0.6894
+    ],
+    "twice_late_back": [
+     0.686,
+     0.5108,
+     0.839
+    ],
+    "alive_0_twice-clear": [
+     -0.5,
+     -1.5,
+     0.125
+    ],
+    "alive_4_twice-clear": [
+     -0.1875,
+     -0.6875,
+     0.25
+    ],
+    "alive_8_twice-clear": [
+     0.0,
+     -0.625,
+     0.5625
+    ],
+    "grew_twice-clear": [
+     0.5,
+     -0.375,
+     1.5
+    ],
+    "alive_away_twice-clear": [
+     -0.625,
+     -1.4375,
+     0.125
+    ],
+    "many_twice-clear": [
+     -0.125,
+     -0.375,
+     0.125
+    ],
+    "all_twice-clear": [
+     -0.0625,
+     -0.1875,
+     0.0
+    ],
+    "soon_twice-clear": [
+     -0.0036,
+     -0.0293,
+     0.0195
+    ],
+    "soon_new_twice-clear": [
+     -0.0135,
+     -0.0395,
+     0.0077
+    ],
+    "then_twice-clear": [
+     -0.0089,
+     -0.0372,
+     0.0214
+    ],
+    "then_new_twice-clear": [
+     -0.0122,
+     -0.0439,
+     0.0188
+    ],
+    "late_twice-clear": [
+     -0.0181,
+     -0.0551,
+     0.0231
+    ],
+    "late_new_twice-clear": [
+     -0.032,
+     -0.0718,
+     0.0089
+    ],
+    "third_twice-clear": [
+     0.0087,
+     -0.0125,
+     0.0322
+    ],
+    "stands_twice-clear": [
+     -0.0102,
+     -0.0297,
+     0.0109
+    ],
+    "knows_twice-clear": [
+     0.0016,
+     -0.0172,
+     0.0211
+    ],
+    "first_twice-clear": [
+     -0.0067,
+     -0.0236,
+     0.0112
+    ],
+    "away_third_twice-clear": [
+     0.0885,
+     0.0104,
+     0.1628
+    ],
+    "away_first_twice-clear": [
+     -0.02,
+     -0.0716,
+     0.0317
+    ],
+    "away_stands_twice-clear": [
+     0.0156,
+     -0.0781,
+     0.1094
+    ],
+    "away_knows_twice-clear": [
+     0.0859,
+     -0.0156,
+     0.1875
+    ],
+    "stay_third_twice-clear": [
+     -0.0482,
+     -0.1406,
+     0.0547
+    ],
+    "stay_first_twice-clear": [
+     -0.0043,
+     -0.0725,
+     0.0608
+    ],
+    "stay_stands_twice-clear": [
+     0.0547,
+     -0.0156,
+     0.125
+    ],
+    "stay_knows_twice-clear": [
+     0.0703,
+     0.0,
+     0.1406
+    ],
+    "after_first_twice-clear": [
+     0.011,
+     -0.0066,
+     0.0293
+    ],
+    "away_held_twice-clear": [
+     0.0834,
+     0.0085,
+     0.1589
+    ],
+    "away_lives_twice-clear": [
+     0.0885,
+     0.0104,
+     0.1667
+    ],
+    "away_seat_twice-clear": [
+     0.1094,
+     0.0469,
+     0.1719
+    ],
+    "away_had_twice-clear": [
+     0.0156,
+     0.0,
+     0.0469
+    ],
+    "away_lost_twice-clear": [
+     -0.0938,
+     -0.1562,
+     -0.0312
+    ],
+    "knows_all_twice-clear": [
+     0.0005,
+     -0.01,
+     0.0102
+    ],
+    "knows_after_twice-clear": [
+     0.0148,
+     0.0011,
+     0.0277
+    ],
+    "kept_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_twice-clear": [
+     0.0156,
+     -0.0234,
+     0.0625
+    ],
+    "bends_to_twice-clear": [
+     -0.75,
+     -1.1875,
+     -0.375
+    ],
+    "bends_off_twice-clear": [
+     -3.4375,
+     -4.4375,
+     -2.5
+    ],
+    "bends_else_twice-clear": [
+     -0.3125,
+     -0.5625,
+     -0.0625
+    ],
+    "old_left_twice-clear": [
+     -0.1032,
+     -0.1928,
+     -0.0013
+    ],
+    "old_right_twice-clear": [
+     -0.3433,
+     -1.6281,
+     1.0264
+    ],
+    "bent_twice-clear": [
+     -4.5,
+     -5.6875,
+     -3.375
+    ],
+    "max_hz_twice-clear": [
+     -0.0838,
+     -0.3125,
+     0.0656
+    ],
+    "given_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_twice-clear": [
+     0.0795,
+     -0.0,
+     0.1629
+    ],
+    "then_back_twice-clear": [
+     0.0303,
+     -0.0303,
+     0.0947
+    ],
+    "late_back_twice-clear": [
+     0.1323,
+     0.0152,
+     0.2606
+    ],
+    "alive_0_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive_4_twice-spare": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "alive_8_twice-spare": [
+     0.0,
+     -0.25,
+     0.25
+    ],
+    "grew_twice-spare": [
+     0.0,
+     -0.25,
+     0.25
+    ],
+    "alive_away_twice-spare": [
+     -0.375,
+     -0.75,
+     -0.0625
+    ],
+    "many_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all_twice-spare": [
+     0.125,
+     0.0,
+     0.3125
+    ],
+    "soon_twice-spare": [
+     -0.001,
+     -0.0234,
+     0.0169
+    ],
+    "soon_new_twice-spare": [
+     -0.0019,
+     -0.0156,
+     0.01
+    ],
+    "then_twice-spare": [
+     0.001,
+     0.0,
+     0.0029
+    ],
+    "then_new_twice-spare": [
+     0.0033,
+     -0.0,
+     0.0089
+    ],
+    "late_twice-spare": [
+     0.0131,
+     -0.0045,
+     0.0418
+    ],
+    "late_new_twice-spare": [
+     0.0083,
+     -0.0036,
+     0.0274
+    ],
+    "third_twice-spare": [
+     -0.0009,
+     -0.01,
+     0.0074
+    ],
+    "stands_twice-spare": [
+     0.0164,
+     -0.0016,
+     0.043
+    ],
+    "knows_twice-spare": [
+     0.0172,
+     -0.0016,
+     0.0453
+    ],
+    "first_twice-spare": [
+     0.004,
+     -0.0004,
+     0.0104
+    ],
+    "away_third_twice-spare": [
+     0.0156,
+     -0.026,
+     0.0599
+    ],
+    "away_first_twice-spare": [
+     -0.0091,
+     -0.0456,
+     0.0286
+    ],
+    "away_stands_twice-spare": [
+     0.0234,
+     -0.0156,
+     0.0625
+    ],
+    "away_knows_twice-spare": [
+     0.0234,
+     -0.0156,
+     0.0625
+    ],
+    "stay_third_twice-spare": [
+     0.0078,
+     -0.0352,
+     0.0508
+    ],
+    "stay_first_twice-spare": [
+     -0.0078,
+     -0.0482,
+     0.0326
+    ],
+    "stay_stands_twice-spare": [
+     0.0078,
+     -0.0156,
+     0.0312
+    ],
+    "stay_knows_twice-spare": [
+     0.0078,
+     -0.0156,
+     0.0312
+    ],
+    "after_first_twice-spare": [
+     0.0088,
+     0.0,
+     0.0194
+    ],
+    "away_held_twice-spare": [
+     0.0242,
+     0.0021,
+     0.0512
+    ],
+    "away_lives_twice-spare": [
+     0.0208,
+     -0.0052,
+     0.0625
+    ],
+    "away_seat_twice-spare": [
+     0.0312,
+     0.0,
+     0.0781
+    ],
+    "away_had_twice-spare": [
+     0.0312,
+     0.0,
+     0.0781
+    ],
+    "away_lost_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knows_all_twice-spare": [
+     0.0121,
+     0.0016,
+     0.0262
+    ],
+    "knows_after_twice-spare": [
+     0.0048,
+     -0.0033,
+     0.0171
+    ],
+    "kept_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_twice-spare": [
+     -0.0234,
+     -0.0625,
+     0.0
+    ],
+    "bends_to_twice-spare": [
+     0.1875,
+     -0.1875,
+     0.6875
+    ],
+    "bends_off_twice-spare": [
+     0.0,
+     -0.25,
+     0.25
+    ],
+    "bends_else_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "old_left_twice-spare": [
+     0.0463,
+     0.0022,
+     0.1027
+    ],
+    "old_right_twice-spare": [
+     0.2099,
+     -0.3056,
+     0.8909
+    ],
+    "bent_twice-spare": [
+     0.1875,
+     -0.125,
+     0.5625
+    ],
+    "max_hz_twice-spare": [
+     0.0031,
+     0.0,
+     0.0094
+    ],
+    "given_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_twice-spare": [
+     0.0076,
+     -0.1136,
+     0.1136
+    ],
+    "then_back_twice-spare": [
+     -0.0227,
+     -0.0682,
+     0.0
+    ],
+    "late_back_twice-spare": [
+     0.0808,
+     -0.0455,
+     0.2854
+    ],
+    "alive_0_spare-clear": [
+     -0.5,
+     -1.5,
+     0.125
+    ],
+    "alive_4_spare-clear": [
+     -0.25,
+     -0.75,
+     0.125
+    ],
+    "alive_8_spare-clear": [
+     0.0,
+     -0.6875,
+     0.6875
+    ],
+    "grew_spare-clear": [
+     0.5,
+     -0.4375,
+     1.5625
+    ],
+    "alive_away_spare-clear": [
+     -0.25,
+     -1.1875,
+     0.5625
+    ],
+    "many_spare-clear": [
+     -0.125,
+     -0.375,
+     0.125
+    ],
+    "all_spare-clear": [
+     -0.1875,
+     -0.375,
+     0.0
+    ],
+    "soon_spare-clear": [
+     -0.0026,
+     -0.0296,
+     0.0218
+    ],
+    "soon_new_spare-clear": [
+     -0.0116,
+     -0.0391,
+     0.0102
+    ],
+    "then_spare-clear": [
+     -0.0098,
+     -0.0375,
+     0.0195
+    ],
+    "then_new_spare-clear": [
+     -0.0156,
+     -0.0472,
+     0.0154
+    ],
+    "late_spare-clear": [
+     -0.0313,
+     -0.0759,
+     0.0154
+    ],
+    "late_new_spare-clear": [
+     -0.0404,
+     -0.0821,
+     0.0033
+    ],
+    "third_spare-clear": [
+     0.0096,
+     -0.015,
+     0.0358
+    ],
+    "stands_spare-clear": [
+     -0.0266,
+     -0.0633,
+     0.007
+    ],
+    "knows_spare-clear": [
+     -0.0156,
+     -0.0555,
+     0.0172
+    ],
+    "first_spare-clear": [
+     -0.0108,
+     -0.0273,
+     0.0066
+    ],
+    "away_third_spare-clear": [
+     0.0729,
+     -0.0104,
+     0.151
+    ],
+    "away_first_spare-clear": [
+     -0.0109,
+     -0.0781,
+     0.0477
+    ],
+    "away_stands_spare-clear": [
+     -0.0078,
+     -0.1094,
+     0.0938
+    ],
+    "away_knows_spare-clear": [
+     0.0625,
+     -0.0469,
+     0.1719
+    ],
+    "stay_third_spare-clear": [
+     -0.056,
+     -0.1615,
+     0.0521
+    ],
+    "stay_first_spare-clear": [
+     0.0035,
+     -0.0699,
+     0.0729
+    ],
+    "stay_stands_spare-clear": [
+     0.0469,
+     -0.0234,
+     0.1172
+    ],
+    "stay_knows_spare-clear": [
+     0.0625,
+     -0.0078,
+     0.1328
+    ],
+    "after_first_spare-clear": [
+     0.0022,
+     -0.0214,
+     0.0239
+    ],
+    "away_held_spare-clear": [
+     0.0592,
+     -0.0298,
+     0.1409
+    ],
+    "away_lives_spare-clear": [
+     0.0677,
+     -0.0313,
+     0.1562
+    ],
+    "away_seat_spare-clear": [
+     0.0781,
+     -0.0156,
+     0.1562
+    ],
+    "away_had_spare-clear": [
+     -0.0156,
+     -0.0625,
+     0.0312
+    ],
+    "away_lost_spare-clear": [
+     -0.0938,
+     -0.1562,
+     -0.0312
+    ],
+    "knows_all_spare-clear": [
+     -0.0116,
+     -0.0319,
+     0.0062
+    ],
+    "knows_after_spare-clear": [
+     0.01,
+     -0.0081,
+     0.0265
+    ],
+    "kept_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_spare-clear": [
+     0.0391,
+     0.0,
+     0.0859
+    ],
+    "bends_to_spare-clear": [
+     -0.9375,
+     -1.4375,
+     -0.4375
+    ],
+    "bends_off_spare-clear": [
+     -3.4375,
+     -4.375,
+     -2.5
+    ],
+    "bends_else_spare-clear": [
+     -0.3125,
+     -0.5625,
+     -0.0625
+    ],
+    "old_left_spare-clear": [
+     -0.1495,
+     -0.217,
+     -0.0864
+    ],
+    "old_right_spare-clear": [
+     -0.5533,
+     -1.8362,
+     0.8976
+    ],
+    "bent_spare-clear": [
+     -4.6875,
+     -5.75,
+     -3.6875
+    ],
+    "max_hz_spare-clear": [
+     -0.0869,
+     -0.3175,
+     0.0656
+    ],
+    "given_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_spare-clear": [
+     0.072,
+     0.0038,
+     0.1515
+    ],
+    "then_back_spare-clear": [
+     0.053,
+     -0.0152,
+     0.1251
+    ],
+    "late_back_spare-clear": [
+     0.0515,
+     -0.1465,
+     0.2359
+    ]
+   }
+  },
+  "c": {
+   "lines": {
+    "L1_fewer_rules_in_force_are_overwritten": true,
+    "L2_a_changed_scene_gets_its_seat_as_often": true,
+    "L3_the_changed_rule_is_learned_no_worse": true,
+    "L4_the_scene_is_known_no_worse": true,
+    "L5_a_scene_away_keeps_its_seat": true,
+    "L6_the_mend_is_what_does_it": false,
+    "L7_the_right_rest_no_worse": true,
+    "L8_known_when_it_comes_back": false,
+    "L9_the_sparks_do_not_pile_up": true
+   },
+   "numbers": {
+    "clear_alive_0": [
+     12.625,
+     12.3125,
+     12.9375
+    ],
+    "clear_alive_4": [
+     13.625,
+     12.9375,
+     14.3125
+    ],
+    "clear_alive_8": [
+     14.125,
+     13.25,
+     15.0625
+    ],
+    "clear_grew": [
+     1.5,
+     0.5625,
+     2.5625
+    ],
+    "clear_alive_away": [
+     13.375,
+     12.8125,
+     13.9375
+    ],
+    "clear_many": [
+     4.5625,
+     4.25,
+     4.875
+    ],
+    "clear_all": [
+     0.875,
+     0.6875,
+     1.0
+    ],
+    "clear_soon": [
+     0.2188,
+     0.1755,
+     0.2699
+    ],
+    "clear_soon_new": [
+     0.2173,
+     0.1768,
+     0.2632
+    ],
+    "clear_then": [
+     0.5068,
+     0.4619,
+     0.5513
+    ],
+    "clear_then_new": [
+     0.5016,
+     0.4532,
+     0.5487
+    ],
+    "clear_late": [
+     0.585,
+     0.5203,
+     0.6527
+    ],
+    "clear_late_new": [
+     0.5792,
+     0.4937,
+     0.6653
+    ],
+    "clear_third": [
+     0.5133,
+     0.4813,
+     0.5464
+    ],
+    "clear_stands": [
+     0.8789,
+     0.8445,
+     0.9086
+    ],
+    "clear_knows": [
+     0.8789,
+     0.8516,
+     0.9055
+    ],
+    "clear_first": [
+     0.652,
+     0.6136,
+     0.6862
+    ],
+    "clear_away_third": [
+     0.431,
+     0.3411,
+     0.5195
+    ],
+    "clear_away_first": [
+     0.6315,
+     0.5881,
+     0.6714
+    ],
+    "clear_away_stands": [
+     0.9062,
+     0.8516,
+     0.9531
+    ],
+    "clear_away_knows": [
+     0.8516,
+     0.75,
+     0.9375
+    ],
+    "clear_stay_third": [
+     0.5143,
+     0.431,
+     0.5977
+    ],
+    "clear_stay_first": [
+     0.6055,
+     0.549,
+     0.6667
+    ],
+    "clear_stay_stands": [
+     0.8594,
+     0.7969,
+     0.9141
+    ],
+    "clear_stay_knows": [
+     0.8438,
+     0.7812,
+     0.9062
+    ],
+    "clear_after_first": [
+     0.6438,
+     0.6038,
+     0.6808
+    ],
+    "clear_away_held": [
+     0.738,
+     0.6436,
+     0.8147
+    ],
+    "clear_away_lives": [
+     0.9062,
+     0.7969,
+     0.9844
+    ],
+    "clear_away_seat": [
+     0.9375,
+     0.8281,
+     1.0
+    ],
+    "clear_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clear_away_lost": [
+     0.0625,
+     0.0,
+     0.1719
+    ],
+    "clear_knows_all": [
+     0.8257,
+     0.8129,
+     0.838
+    ],
+    "clear_knows_after": [
+     0.875,
+     0.8559,
+     0.8931
+    ],
+    "clear_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "clear_unseated": [
+     0.0391,
+     0.0078,
+     0.0781
+    ],
+    "clear_bends_to": [
+     9.25,
+     8.6875,
+     9.8125
+    ],
+    "clear_bends_off": [
+     3.4375,
+     2.1875,
+     4.8125
+    ],
+    "clear_bends_else": [
+     0.125,
+     0.0,
+     0.3125
+    ],
+    "clear_old_left": [
+     0.3268,
+     0.2673,
+     0.3893
+    ],
+    "clear_old_right": [
+     2.8497,
+     2.1204,
+     3.6548
+    ],
+    "clear_bent": [
+     12.8125,
+     11.25,
+     14.5
+    ],
+    "clear_max_hz": [
+     19.5019,
+     16.9655,
+     22.3476
+    ],
+    "clear_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "clear_soon_back": [
+     0.1856,
+     0.053,
+     0.3447
+    ],
+    "clear_then_back": [
+     0.5114,
+     0.4014,
+     0.6023
+    ],
+    "clear_late_back": [
+     0.4864,
+     0.3559,
+     0.6016
+    ],
+    "spare_alive_0": [
+     12.5,
+     12.1875,
+     12.8125
+    ],
+    "spare_alive_4": [
+     14.0,
+     13.1875,
+     14.875
+    ],
+    "spare_alive_8": [
+     13.8125,
+     13.0,
+     14.6875
+    ],
+    "spare_grew": [
+     1.3125,
+     0.4375,
+     2.3125
+    ],
+    "spare_alive_away": [
+     12.75,
+     12.25,
+     13.1875
+    ],
+    "spare_many": [
+     4.6875,
+     4.375,
+     5.0625
+    ],
+    "spare_all": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_soon": [
+     0.2191,
+     0.1777,
+     0.2643
+    ],
+    "spare_soon_new": [
+     0.2209,
+     0.1823,
+     0.2636
+    ],
+    "spare_then": [
+     0.4967,
+     0.4583,
+     0.5306
+    ],
+    "spare_then_new": [
+     0.4947,
+     0.4489,
+     0.5354
+    ],
+    "spare_late": [
+     0.6019,
+     0.5386,
+     0.6623
+    ],
+    "spare_late_new": [
+     0.6033,
+     0.5312,
+     0.6721
+    ],
+    "spare_third": [
+     0.4965,
+     0.4754,
+     0.5234
+    ],
+    "spare_stands": [
+     0.8789,
+     0.8453,
+     0.9109
+    ],
+    "spare_knows": [
+     0.8687,
+     0.8281,
+     0.9062
+    ],
+    "spare_first": [
+     0.6435,
+     0.6046,
+     0.6792
+    ],
+    "spare_away_third": [
+     0.5078,
+     0.4349,
+     0.5833
+    ],
+    "spare_away_first": [
+     0.661,
+     0.6007,
+     0.7214
+    ],
+    "spare_away_stands": [
+     0.9297,
+     0.8826,
+     0.9766
+    ],
+    "spare_away_knows": [
+     0.9297,
+     0.8826,
+     0.9766
+    ],
+    "spare_stay_third": [
+     0.543,
+     0.4518,
+     0.6419
+    ],
+    "spare_stay_first": [
+     0.6836,
+     0.6228,
+     0.7418
+    ],
+    "spare_stay_stands": [
+     0.9062,
+     0.8594,
+     0.9531
+    ],
+    "spare_stay_knows": [
+     0.8984,
+     0.8438,
+     0.9531
+    ],
+    "spare_after_first": [
+     0.6354,
+     0.5928,
+     0.6761
+    ],
+    "spare_away_held": [
+     0.7557,
+     0.6959,
+     0.8104
+    ],
+    "spare_away_lives": [
+     0.9479,
+     0.9062,
+     0.9793
+    ],
+    "spare_away_seat": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_knows_all": [
+     0.8189,
+     0.7997,
+     0.8366
+    ],
+    "spare_knows_after": [
+     0.8862,
+     0.8723,
+     0.8997
+    ],
+    "spare_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "spare_unseated": [
+     0.0859,
+     0.0311,
+     0.1562
+    ],
+    "spare_bends_to": [
+     7.75,
+     7.25,
+     8.125
+    ],
+    "spare_bends_off": [
+     0.4375,
+     0.125,
+     0.8125
+    ],
+    "spare_bends_else": [
+     0.0625,
+     0.0,
+     0.1875
+    ],
+    "spare_old_left": [
+     0.1909,
+     0.1141,
+     0.2668
+    ],
+    "spare_old_right": [
+     2.219,
+     1.5229,
+     3.0255
+    ],
+    "spare_bent": [
+     8.25,
+     7.5625,
+     8.9375
+    ],
+    "spare_max_hz": [
+     19.4169,
+     16.8444,
+     22.2646
+    ],
+    "spare_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spare_soon_back": [
+     0.1629,
+     0.0644,
+     0.2689
+    ],
+    "spare_then_back": [
+     0.4564,
+     0.3201,
+     0.5814
+    ],
+    "spare_late_back": [
+     0.4692,
+     0.348,
+     0.5876
+    ],
+    "twice_alive_0": [
+     12.5,
+     12.1875,
+     12.8125
+    ],
+    "twice_alive_4": [
+     13.6875,
+     13.0,
+     14.5
+    ],
+    "twice_alive_8": [
+     13.8125,
+     13.0,
+     14.6875
+    ],
+    "twice_grew": [
+     1.3125,
+     0.4375,
+     2.3125
+    ],
+    "twice_alive_away": [
+     13.0,
+     12.375,
+     13.6875
+    ],
+    "twice_many": [
+     4.5625,
+     4.3125,
+     4.8125
+    ],
+    "twice_all": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_soon": [
+     0.2207,
+     0.1803,
+     0.2607
+    ],
+    "twice_soon_new": [
+     0.2199,
+     0.1828,
+     0.2544
+    ],
+    "twice_then": [
+     0.4856,
+     0.4446,
+     0.5247
+    ],
+    "twice_then_new": [
+     0.4828,
+     0.4383,
+     0.524
+    ],
+    "twice_late": [
+     0.6,
+     0.5357,
+     0.6617
+    ],
+    "twice_late_new": [
+     0.5984,
+     0.5208,
+     0.6737
+    ],
+    "twice_third": [
+     0.501,
+     0.4785,
+     0.5283
+    ],
+    "twice_stands": [
+     0.8953,
+     0.8703,
+     0.9195
+    ],
+    "twice_knows": [
+     0.893,
+     0.8672,
+     0.918
+    ],
+    "twice_first": [
+     0.654,
+     0.6182,
+     0.6856
+    ],
+    "twice_away_third": [
+     0.4297,
+     0.3607,
+     0.5052
+    ],
+    "twice_away_first": [
+     0.6228,
+     0.5581,
+     0.6884
+    ],
+    "twice_away_stands": [
+     0.9219,
+     0.875,
+     0.9688
+    ],
+    "twice_away_knows": [
+     0.9219,
+     0.875,
+     0.9688
+    ],
+    "twice_stay_third": [
+     0.5534,
+     0.4753,
+     0.6354
+    ],
+    "twice_stay_first": [
+     0.6593,
+     0.5951,
+     0.7174
+    ],
+    "twice_stay_stands": [
+     0.8906,
+     0.8438,
+     0.9375
+    ],
+    "twice_stay_knows": [
+     0.8828,
+     0.8281,
+     0.9375
+    ],
+    "twice_after_first": [
+     0.6319,
+     0.5927,
+     0.6703
+    ],
+    "twice_away_held": [
+     0.7672,
+     0.7102,
+     0.8152
+    ],
+    "twice_away_lives": [
+     0.9583,
+     0.9167,
+     0.9896
+    ],
+    "twice_away_seat": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_had": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_away_lost": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_knows_all": [
+     0.8271,
+     0.8135,
+     0.8406
+    ],
+    "twice_knows_after": [
+     0.8869,
+     0.8754,
+     0.8986
+    ],
+    "twice_kept": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "twice_unseated": [
+     0.0469,
+     0.0156,
+     0.0859
+    ],
+    "twice_bends_to": [
+     8.0625,
+     7.75,
+     8.375
+    ],
+    "twice_bends_off": [
+     0.5625,
+     0.25,
+     0.9375
+    ],
+    "twice_bends_else": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_old_left": [
+     0.2211,
+     0.1479,
+     0.2921
+    ],
+    "twice_old_right": [
+     2.6062,
+     1.8343,
+     3.4141
+    ],
+    "twice_bent": [
+     8.625,
+     8.0625,
+     9.1875
+    ],
+    "twice_max_hz": [
+     19.4363,
+     16.8896,
+     22.2801
+    ],
+    "twice_given": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "twice_soon_back": [
+     0.1932,
+     0.0682,
+     0.3561
+    ],
+    "twice_then_back": [
+     0.4489,
+     0.2727,
+     0.6193
+    ],
+    "twice_late_back": [
+     0.4822,
+     0.3522,
+     0.6121
+    ],
+    "alive_0_twice-clear": [
+     -0.125,
+     -0.3125,
+     0.0
+    ],
+    "alive_4_twice-clear": [
+     0.0625,
+     -0.4375,
+     0.6875
+    ],
+    "alive_8_twice-clear": [
+     -0.3125,
+     -1.0,
+     0.3125
+    ],
+    "grew_twice-clear": [
+     -0.1875,
+     -0.875,
+     0.4375
+    ],
+    "alive_away_twice-clear": [
+     -0.375,
+     -0.8125,
+     0.0625
+    ],
+    "many_twice-clear": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "all_twice-clear": [
+     0.125,
+     0.0,
+     0.3125
+    ],
+    "soon_twice-clear": [
+     0.002,
+     -0.028,
+     0.029
+    ],
+    "soon_new_twice-clear": [
+     0.0026,
+     -0.0325,
+     0.034
+    ],
+    "then_twice-clear": [
+     -0.0212,
+     -0.0508,
+     0.0052
+    ],
+    "then_new_twice-clear": [
+     -0.0188,
+     -0.0549,
+     0.0118
+    ],
+    "late_twice-clear": [
+     0.015,
+     -0.0219,
+     0.0531
+    ],
+    "late_new_twice-clear": [
+     0.0192,
+     -0.0288,
+     0.0707
+    ],
+    "third_twice-clear": [
+     -0.0122,
+     -0.0379,
+     0.0129
+    ],
+    "stands_twice-clear": [
+     0.0164,
+     -0.0031,
+     0.0375
+    ],
+    "knows_twice-clear": [
+     0.0141,
+     -0.0055,
+     0.0336
+    ],
+    "first_twice-clear": [
+     0.0021,
+     -0.0145,
+     0.0214
+    ],
+    "away_third_twice-clear": [
+     -0.0013,
+     -0.0729,
+     0.0781
+    ],
+    "away_first_twice-clear": [
+     -0.0087,
+     -0.072,
+     0.0569
+    ],
+    "away_stands_twice-clear": [
+     0.0156,
+     -0.0391,
+     0.0625
+    ],
+    "away_knows_twice-clear": [
+     0.0703,
+     -0.0234,
+     0.1797
+    ],
+    "stay_third_twice-clear": [
+     0.0391,
+     -0.0312,
+     0.1081
+    ],
+    "stay_first_twice-clear": [
+     0.0538,
+     -0.0048,
+     0.1111
+    ],
+    "stay_stands_twice-clear": [
+     0.0312,
+     -0.0078,
+     0.0703
+    ],
+    "stay_knows_twice-clear": [
+     0.0391,
+     0.0,
+     0.0781
+    ],
+    "after_first_twice-clear": [
+     -0.0119,
+     -0.0266,
+     0.002
+    ],
+    "away_held_twice-clear": [
+     0.0292,
+     -0.0445,
+     0.1352
+    ],
+    "away_lives_twice-clear": [
+     0.0521,
+     -0.026,
+     0.1615
+    ],
+    "away_seat_twice-clear": [
+     0.0625,
+     0.0,
+     0.1719
+    ],
+    "away_had_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_twice-clear": [
+     -0.0625,
+     -0.1719,
+     0.0
+    ],
+    "knows_all_twice-clear": [
+     0.0014,
+     -0.0065,
+     0.0094
+    ],
+    "knows_after_twice-clear": [
+     0.0119,
+     0.0014,
+     0.0233
+    ],
+    "kept_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_twice-clear": [
+     0.0078,
+     -0.0156,
+     0.0312
+    ],
+    "bends_to_twice-clear": [
+     -1.1875,
+     -1.75,
+     -0.6875
+    ],
+    "bends_off_twice-clear": [
+     -2.875,
+     -4.375,
+     -1.5625
+    ],
+    "bends_else_twice-clear": [
+     -0.125,
+     -0.3125,
+     0.0
+    ],
+    "old_left_twice-clear": [
+     -0.1057,
+     -0.1619,
+     -0.0534
+    ],
+    "old_right_twice-clear": [
+     -0.2436,
+     -1.0169,
+     0.4517
+    ],
+    "bent_twice-clear": [
+     -4.1875,
+     -5.875,
+     -2.6875
+    ],
+    "max_hz_twice-clear": [
+     -0.0656,
+     -0.2631,
+     0.0556
+    ],
+    "given_twice-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_twice-clear": [
+     0.0076,
+     -0.0379,
+     0.0682
+    ],
+    "then_back_twice-clear": [
+     -0.0625,
+     -0.1837,
+     0.0436
+    ],
+    "late_back_twice-clear": [
+     -0.0042,
+     -0.0751,
+     0.0675
+    ],
+    "alive_0_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "alive_4_twice-spare": [
+     -0.3125,
+     -0.875,
+     0.0
+    ],
+    "alive_8_twice-spare": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "grew_twice-spare": [
+     0.0,
+     -0.1875,
+     0.1875
+    ],
+    "alive_away_twice-spare": [
+     0.25,
+     0.0,
+     0.5625
+    ],
+    "many_twice-spare": [
+     -0.125,
+     -0.375,
+     0.0
+    ],
+    "all_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_twice-spare": [
+     0.0016,
+     -0.0208,
+     0.0241
+    ],
+    "soon_new_twice-spare": [
+     -0.001,
+     -0.0222,
+     0.0198
+    ],
+    "then_twice-spare": [
+     -0.0111,
+     -0.0371,
+     0.0065
+    ],
+    "then_new_twice-spare": [
+     -0.012,
+     -0.0353,
+     0.0046
+    ],
+    "late_twice-spare": [
+     -0.0019,
+     -0.0175,
+     0.0117
+    ],
+    "late_new_twice-spare": [
+     -0.0048,
+     -0.0246,
+     0.0133
+    ],
+    "third_twice-spare": [
+     0.0046,
+     -0.0072,
+     0.0178
+    ],
+    "stands_twice-spare": [
+     0.0164,
+     0.0031,
+     0.0352
+    ],
+    "knows_twice-spare": [
+     0.0242,
+     0.0047,
+     0.0523
+    ],
+    "first_twice-spare": [
+     0.0105,
+     0.0013,
+     0.0245
+    ],
+    "away_third_twice-spare": [
+     -0.0781,
+     -0.1562,
+     -0.0156
+    ],
+    "away_first_twice-spare": [
+     -0.0382,
+     -0.0998,
+     0.0061
+    ],
+    "away_stands_twice-spare": [
+     -0.0078,
+     -0.0234,
+     0.0
+    ],
+    "away_knows_twice-spare": [
+     -0.0078,
+     -0.0234,
+     0.0
+    ],
+    "stay_third_twice-spare": [
+     0.0104,
+     -0.0469,
+     0.073
+    ],
+    "stay_first_twice-spare": [
+     -0.0243,
+     -0.079,
+     0.0143
+    ],
+    "stay_stands_twice-spare": [
+     -0.0156,
+     -0.0469,
+     0.0
+    ],
+    "stay_knows_twice-spare": [
+     -0.0156,
+     -0.0469,
+     0.0
+    ],
+    "after_first_twice-spare": [
+     -0.0035,
+     -0.0168,
+     0.0076
+    ],
+    "away_held_twice-spare": [
+     0.0115,
+     -0.0049,
+     0.0305
+    ],
+    "away_lives_twice-spare": [
+     0.0104,
+     0.0,
+     0.026
+    ],
+    "away_seat_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_had_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knows_all_twice-spare": [
+     0.0082,
+     0.0008,
+     0.0202
+    ],
+    "knows_after_twice-spare": [
+     0.0007,
+     -0.0047,
+     0.0069
+    ],
+    "kept_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_twice-spare": [
+     -0.0391,
+     -0.0859,
+     0.0
+    ],
+    "bends_to_twice-spare": [
+     0.3125,
+     0.0,
+     0.875
+    ],
+    "bends_off_twice-spare": [
+     0.125,
+     0.0,
+     0.3125
+    ],
+    "bends_else_twice-spare": [
+     -0.0625,
+     -0.1875,
+     0.0
+    ],
+    "old_left_twice-spare": [
+     0.0302,
+     -0.0009,
+     0.075
+    ],
+    "old_right_twice-spare": [
+     0.3872,
+     0.0126,
+     0.858
+    ],
+    "bent_twice-spare": [
+     0.375,
+     -0.0625,
+     1.0
+    ],
+    "max_hz_twice-spare": [
+     0.0194,
+     0.0,
+     0.0475
+    ],
+    "given_twice-spare": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_twice-spare": [
+     0.0303,
+     0.0,
+     0.0909
+    ],
+    "then_back_twice-spare": [
+     -0.0076,
+     -0.0909,
+     0.0682
+    ],
+    "late_back_twice-spare": [
+     0.013,
+     0.0,
+     0.039
+    ],
+    "alive_0_spare-clear": [
+     -0.125,
+     -0.3125,
+     0.0
+    ],
+    "alive_4_spare-clear": [
+     0.375,
+     -0.1875,
+     1.0625
+    ],
+    "alive_8_spare-clear": [
+     -0.3125,
+     -1.125,
+     0.375
+    ],
+    "grew_spare-clear": [
+     -0.1875,
+     -1.0,
+     0.5
+    ],
+    "alive_away_spare-clear": [
+     -0.625,
+     -1.0625,
+     -0.25
+    ],
+    "many_spare-clear": [
+     0.125,
+     -0.125,
+     0.4375
+    ],
+    "all_spare-clear": [
+     0.125,
+     0.0,
+     0.3125
+    ],
+    "soon_spare-clear": [
+     0.0003,
+     -0.043,
+     0.0417
+    ],
+    "soon_new_spare-clear": [
+     0.0036,
+     -0.04,
+     0.0458
+    ],
+    "then_spare-clear": [
+     -0.0101,
+     -0.0348,
+     0.0104
+    ],
+    "then_new_spare-clear": [
+     -0.0069,
+     -0.038,
+     0.0196
+    ],
+    "late_spare-clear": [
+     0.0168,
+     -0.0226,
+     0.0582
+    ],
+    "late_new_spare-clear": [
+     0.024,
+     -0.0292,
+     0.0806
+    ],
+    "third_spare-clear": [
+     -0.0168,
+     -0.0431,
+     0.0087
+    ],
+    "stands_spare-clear": [
+     0.0,
+     -0.032,
+     0.0273
+    ],
+    "knows_spare-clear": [
+     -0.0102,
+     -0.0484,
+     0.0188
+    ],
+    "first_spare-clear": [
+     -0.0085,
+     -0.0291,
+     0.0135
+    ],
+    "away_third_spare-clear": [
+     0.0768,
+     -0.0143,
+     0.1693
+    ],
+    "away_first_spare-clear": [
+     0.0295,
+     -0.0438,
+     0.1037
+    ],
+    "away_stands_spare-clear": [
+     0.0234,
+     -0.0312,
+     0.0703
+    ],
+    "away_knows_spare-clear": [
+     0.0781,
+     -0.0156,
+     0.1875
+    ],
+    "stay_third_spare-clear": [
+     0.0286,
+     -0.0573,
+     0.1224
+    ],
+    "stay_first_spare-clear": [
+     0.0781,
+     0.0178,
+     0.1385
+    ],
+    "stay_stands_spare-clear": [
+     0.0469,
+     0.0,
+     0.0938
+    ],
+    "stay_knows_spare-clear": [
+     0.0547,
+     0.0078,
+     0.1016
+    ],
+    "after_first_spare-clear": [
+     -0.0085,
+     -0.0259,
+     0.0094
+    ],
+    "away_held_spare-clear": [
+     0.0177,
+     -0.0582,
+     0.1276
+    ],
+    "away_lives_spare-clear": [
+     0.0417,
+     -0.0417,
+     0.1562
+    ],
+    "away_seat_spare-clear": [
+     0.0625,
+     0.0,
+     0.1719
+    ],
+    "away_had_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "away_lost_spare-clear": [
+     -0.0625,
+     -0.1719,
+     0.0
+    ],
+    "knows_all_spare-clear": [
+     -0.0068,
+     -0.0254,
+     0.0061
+    ],
+    "knows_after_spare-clear": [
+     0.0112,
+     0.0014,
+     0.0233
+    ],
+    "kept_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unseated_spare-clear": [
+     0.0469,
+     0.0,
+     0.1016
+    ],
+    "bends_to_spare-clear": [
+     -1.5,
+     -2.25,
+     -0.875
+    ],
+    "bends_off_spare-clear": [
+     -3.0,
+     -4.4375,
+     -1.6875
+    ],
+    "bends_else_spare-clear": [
+     -0.0625,
+     -0.25,
+     0.125
+    ],
+    "old_left_spare-clear": [
+     -0.1359,
+     -0.2018,
+     -0.0713
+    ],
+    "old_right_spare-clear": [
+     -0.6308,
+     -1.4658,
+     0.1818
+    ],
+    "bent_spare-clear": [
+     -4.5625,
+     -6.5625,
+     -2.875
+    ],
+    "max_hz_spare-clear": [
+     -0.085,
+     -0.3,
+     0.045
+    ],
+    "given_spare-clear": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "soon_back_spare-clear": [
+     -0.0227,
+     -0.0985,
+     0.053
+    ],
+    "then_back_spare-clear": [
+     -0.0549,
+     -0.1193,
+     0.0076
+    ],
+    "late_back_spare-clear": [
+     -0.0172,
+     -0.0823,
+     0.0499
+    ]
+   }
+  }
+ }
+}

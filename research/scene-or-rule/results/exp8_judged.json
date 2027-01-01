@@ -1,0 +1,2784 @@
+{
+ "the_right_rest_comes_first_and_changed_rules_are_still_learned": true,
+ "final": {
+  "L1_the_right_rest_comes_first_more_often": true,
+  "L2_the_changed_rule_is_learned_no_worse": true,
+  "L3_a_changed_scene_gets_its_seat_as_often": true,
+  "L4_the_scene_is_known_no_worse": true,
+  "L5_a_scene_away_keeps_its_seat": true,
+  "L6_not_much_slower_right_after_the_change": true,
+  "L7_few_rules_in_force_are_overwritten": true,
+  "L8_the_sparks_do_not_pile_up": true,
+  "L9_also_without_exceptions": true
+ },
+ "numbers": {
+  "twice_alive_0": [
+   12.3438,
+   12.125,
+   12.5938
+  ],
+  "twice_alive_4": [
+   12.9375,
+   12.5312,
+   13.3438
+  ],
+  "twice_alive_8": [
+   13.9062,
+   13.4062,
+   14.5
+  ],
+  "twice_grew": [
+   1.5625,
+   1.0,
+   2.1875
+  ],
+  "twice_alive_away": [
+   13.0938,
+   12.6562,
+   13.5312
+  ],
+  "twice_many": [
+   4.5938,
+   4.4062,
+   4.7812
+  ],
+  "twice_all": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "twice_soon": [
+   0.234,
+   0.2069,
+   0.262
+  ],
+  "twice_soon_new": [
+   0.2317,
+   0.1927,
+   0.2706
+  ],
+  "twice_then": [
+   0.5047,
+   0.4631,
+   0.5458
+  ],
+  "twice_then_new": [
+   0.5062,
+   0.4553,
+   0.5547
+  ],
+  "twice_late": [
+   0.6596,
+   0.6143,
+   0.6988
+  ],
+  "twice_late_new": [
+   0.6583,
+   0.6083,
+   0.7028
+  ],
+  "twice_soon_back": [
+   0.2443,
+   0.1699,
+   0.3383
+  ],
+  "twice_then_back": [
+   0.4985,
+   0.4251,
+   0.5734
+  ],
+  "twice_late_back": [
+   0.6602,
+   0.5665,
+   0.7498
+  ],
+  "twice_third": [
+   0.5623,
+   0.5399,
+   0.5841
+  ],
+  "twice_stands": [
+   0.8895,
+   0.8746,
+   0.9039
+  ],
+  "twice_knows": [
+   0.8863,
+   0.8723,
+   0.9004
+  ],
+  "twice_first": [
+   0.6877,
+   0.6643,
+   0.7099
+  ],
+  "twice_away_third": [
+   0.4538,
+   0.3809,
+   0.5273
+  ],
+  "twice_away_first": [
+   0.6547,
+   0.6107,
+   0.6979
+  ],
+  "twice_away_stands": [
+   0.8789,
+   0.8398,
+   0.9141
+  ],
+  "twice_away_knows": [
+   0.8789,
+   0.8398,
+   0.9141
+  ],
+  "twice_stay_third": [
+   0.5104,
+   0.4427,
+   0.5768
+  ],
+  "twice_stay_first": [
+   0.6684,
+   0.6146,
+   0.7216
+  ],
+  "twice_stay_stands": [
+   0.8867,
+   0.8477,
+   0.9258
+  ],
+  "twice_stay_knows": [
+   0.8867,
+   0.8477,
+   0.9258
+  ],
+  "twice_after_first": [
+   0.674,
+   0.6487,
+   0.6984
+  ],
+  "twice_away_held": [
+   0.8014,
+   0.7722,
+   0.8279
+  ],
+  "twice_away_lives": [
+   0.9635,
+   0.9427,
+   0.9818
+  ],
+  "twice_away_seat": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_had": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_knows_all": [
+   0.8257,
+   0.8171,
+   0.834
+  ],
+  "twice_knows_after": [
+   0.8832,
+   0.8738,
+   0.8927
+  ],
+  "twice_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_unseated": [
+   0.0117,
+   0.0,
+   0.0273
+  ],
+  "twice_bends_to": [
+   7.9688,
+   7.7188,
+   8.1875
+  ],
+  "twice_bends_off": [
+   0.2812,
+   0.0625,
+   0.5938
+  ],
+  "twice_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_old_left": [
+   0.126,
+   0.0869,
+   0.1651
+  ],
+  "twice_old_right": [
+   1.5516,
+   1.1886,
+   1.9768
+  ],
+  "twice_bent": [
+   8.25,
+   7.9375,
+   8.5938
+  ],
+  "twice_max_hz": [
+   19.0675,
+   16.7844,
+   21.5442
+  ],
+  "twice_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_alive_0": [
+   15.4375,
+   14.2812,
+   16.6883
+  ],
+  "firm_alive_4": [
+   13.8125,
+   13.1875,
+   14.5
+  ],
+  "firm_alive_8": [
+   13.8438,
+   13.3438,
+   14.4062
+  ],
+  "firm_grew": [
+   -1.5938,
+   -2.8125,
+   -0.4688
+  ],
+  "firm_alive_away": [
+   13.0,
+   12.4375,
+   13.5938
+  ],
+  "firm_many": [
+   4.1562,
+   4.0312,
+   4.3125
+  ],
+  "firm_all": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "firm_soon": [
+   0.2231,
+   0.1981,
+   0.2484
+  ],
+  "firm_soon_new": [
+   0.2086,
+   0.1793,
+   0.2366
+  ],
+  "firm_then": [
+   0.5635,
+   0.529,
+   0.5971
+  ],
+  "firm_then_new": [
+   0.5757,
+   0.5299,
+   0.6187
+  ],
+  "firm_late": [
+   0.7385,
+   0.7005,
+   0.7717
+  ],
+  "firm_late_new": [
+   0.7394,
+   0.693,
+   0.7825
+  ],
+  "firm_soon_back": [
+   0.2562,
+   0.1907,
+   0.3309
+  ],
+  "firm_then_back": [
+   0.5364,
+   0.46,
+   0.6145
+  ],
+  "firm_late_back": [
+   0.7137,
+   0.6262,
+   0.7912
+  ],
+  "firm_third": [
+   0.5958,
+   0.5727,
+   0.6162
+  ],
+  "firm_stands": [
+   0.9039,
+   0.8883,
+   0.918
+  ],
+  "firm_knows": [
+   0.902,
+   0.8855,
+   0.9168
+  ],
+  "firm_first": [
+   0.7542,
+   0.7371,
+   0.7702
+  ],
+  "firm_away_third": [
+   0.513,
+   0.4564,
+   0.569
+  ],
+  "firm_away_first": [
+   0.6981,
+   0.6638,
+   0.7311
+  ],
+  "firm_away_stands": [
+   0.8633,
+   0.8203,
+   0.9062
+  ],
+  "firm_away_knows": [
+   0.8672,
+   0.8242,
+   0.9062
+  ],
+  "firm_stay_third": [
+   0.5443,
+   0.4922,
+   0.599
+  ],
+  "firm_stay_first": [
+   0.7459,
+   0.7014,
+   0.7891
+  ],
+  "firm_stay_stands": [
+   0.8867,
+   0.8477,
+   0.9219
+  ],
+  "firm_stay_knows": [
+   0.8906,
+   0.8516,
+   0.9258
+  ],
+  "firm_after_first": [
+   0.7417,
+   0.7172,
+   0.7639
+  ],
+  "firm_away_held": [
+   0.7969,
+   0.7723,
+   0.82
+  ],
+  "firm_away_lives": [
+   0.9453,
+   0.9219,
+   0.9661
+  ],
+  "firm_away_seat": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_away_had": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_knows_all": [
+   0.8322,
+   0.8259,
+   0.8383
+  ],
+  "firm_knows_after": [
+   0.8946,
+   0.8848,
+   0.9029
+  ],
+  "firm_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_unseated": [
+   0.0156,
+   0.0,
+   0.043
+  ],
+  "firm_bends_to": [
+   8.0625,
+   7.8438,
+   8.2812
+  ],
+  "firm_bends_off": [
+   0.5312,
+   0.2812,
+   0.8125
+  ],
+  "firm_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_old_left": [
+   0.1707,
+   0.1314,
+   0.2137
+  ],
+  "firm_old_right": [
+   1.9135,
+   1.4345,
+   2.4699
+  ],
+  "firm_bent": [
+   8.5938,
+   8.25,
+   8.9688
+  ],
+  "firm_max_hz": [
+   18.8987,
+   16.6143,
+   21.4105
+  ],
+  "firm_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "alive_0_firm-twice": [
+   3.0938,
+   2.0,
+   4.3125
+  ],
+  "alive_4_firm-twice": [
+   0.875,
+   0.25,
+   1.5312
+  ],
+  "alive_8_firm-twice": [
+   -0.0625,
+   -0.8125,
+   0.6875
+  ],
+  "grew_firm-twice": [
+   -3.1562,
+   -4.5,
+   -1.9688
+  ],
+  "alive_away_firm-twice": [
+   -0.0938,
+   -0.7188,
+   0.5312
+  ],
+  "many_firm-twice": [
+   -0.4375,
+   -0.625,
+   -0.2188
+  ],
+  "all_firm-twice": [
+   0.0,
+   -0.0938,
+   0.0938
+  ],
+  "soon_firm-twice": [
+   -0.0109,
+   -0.0392,
+   0.0173
+  ],
+  "soon_new_firm-twice": [
+   -0.0231,
+   -0.0611,
+   0.0142
+  ],
+  "then_firm-twice": [
+   0.0588,
+   0.0195,
+   0.0984
+  ],
+  "then_new_firm-twice": [
+   0.0695,
+   0.0238,
+   0.1157
+  ],
+  "late_firm-twice": [
+   0.0789,
+   0.0462,
+   0.1154
+  ],
+  "late_new_firm-twice": [
+   0.0811,
+   0.0459,
+   0.1181
+  ],
+  "soon_back_firm-twice": [
+   0.0119,
+   -0.0551,
+   0.0719
+  ],
+  "then_back_firm-twice": [
+   0.0379,
+   -0.0288,
+   0.1155
+  ],
+  "late_back_firm-twice": [
+   0.0535,
+   -0.0276,
+   0.1321
+  ],
+  "third_firm-twice": [
+   0.0335,
+   0.0049,
+   0.0632
+  ],
+  "stands_firm-twice": [
+   0.0145,
+   -0.002,
+   0.0297
+  ],
+  "knows_firm-twice": [
+   0.0156,
+   -0.0004,
+   0.0301
+  ],
+  "first_firm-twice": [
+   0.0666,
+   0.0426,
+   0.0912
+  ],
+  "away_third_firm-twice": [
+   0.0592,
+   -0.0293,
+   0.1471
+  ],
+  "away_first_firm-twice": [
+   0.0434,
+   -0.0004,
+   0.0894
+  ],
+  "away_stands_firm-twice": [
+   -0.0156,
+   -0.043,
+   0.0117
+  ],
+  "away_knows_firm-twice": [
+   -0.0117,
+   -0.0391,
+   0.0156
+  ],
+  "stay_third_firm-twice": [
+   0.0339,
+   -0.0326,
+   0.0996
+  ],
+  "stay_first_firm-twice": [
+   0.0775,
+   0.0304,
+   0.1265
+  ],
+  "stay_stands_firm-twice": [
+   0.0,
+   -0.0312,
+   0.0312
+  ],
+  "stay_knows_firm-twice": [
+   0.0039,
+   -0.0234,
+   0.0352
+  ],
+  "after_first_firm-twice": [
+   0.0676,
+   0.0451,
+   0.0893
+  ],
+  "away_held_firm-twice": [
+   -0.0046,
+   -0.0253,
+   0.0179
+  ],
+  "away_lives_firm-twice": [
+   -0.0182,
+   -0.0391,
+   -0.0
+  ],
+  "away_seat_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "away_had_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "away_lost_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "knows_all_firm-twice": [
+   0.0065,
+   -0.0014,
+   0.0147
+  ],
+  "knows_after_firm-twice": [
+   0.0114,
+   0.0019,
+   0.0207
+  ],
+  "kept_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unseated_firm-twice": [
+   0.0039,
+   -0.0156,
+   0.0234
+  ],
+  "bends_to_firm-twice": [
+   0.0938,
+   -0.1562,
+   0.3438
+  ],
+  "bends_off_firm-twice": [
+   0.25,
+   0.0,
+   0.5
+  ],
+  "bends_else_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "old_left_firm-twice": [
+   0.0447,
+   -0.0077,
+   0.099
+  ],
+  "old_right_firm-twice": [
+   0.3618,
+   -0.0336,
+   0.8546
+  ],
+  "bent_firm-twice": [
+   0.3438,
+   0.0,
+   0.7188
+  ],
+  "max_hz_firm-twice": [
+   -0.1688,
+   -0.4425,
+   0.075
+  ],
+  "given_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "without_exceptions": {
+  "twice_alive_0": [
+   12.5,
+   12.0833,
+   13.0833
+  ],
+  "twice_alive_4": [
+   12.75,
+   12.3333,
+   13.1667
+  ],
+  "twice_alive_8": [
+   13.25,
+   12.5,
+   14.0833
+  ],
+  "twice_grew": [
+   0.75,
+   -0.0833,
+   1.6667
+  ],
+  "twice_alive_away": [
+   13.0833,
+   12.3333,
+   14.0
+  ],
+  "twice_many": [
+   4.1667,
+   4.0,
+   4.4167
+  ],
+  "twice_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_soon": [
+   0.3073,
+   0.2648,
+   0.3546
+  ],
+  "twice_soon_new": [
+   0.3071,
+   0.2541,
+   0.3698
+  ],
+  "twice_then": [
+   0.6684,
+   0.6202,
+   0.7279
+  ],
+  "twice_then_new": [
+   0.6761,
+   0.6079,
+   0.7508
+  ],
+  "twice_late": [
+   0.7135,
+   0.6571,
+   0.7633
+  ],
+  "twice_late_new": [
+   0.7205,
+   0.6554,
+   0.7736
+  ],
+  "twice_third": [
+   0.5991,
+   0.5637,
+   0.6323
+  ],
+  "twice_stands": [
+   0.999,
+   0.9969,
+   1.0
+  ],
+  "twice_knows": [
+   0.999,
+   0.9969,
+   1.0
+  ],
+  "twice_first": [
+   0.7194,
+   0.6673,
+   0.7618
+  ],
+  "twice_soon_back": [
+   0.3233,
+   0.2083,
+   0.4329
+  ],
+  "twice_then_back": [
+   0.6327,
+   0.5231,
+   0.7423
+  ],
+  "twice_late_back": [
+   0.6602,
+   0.507,
+   0.7953
+  ],
+  "twice_away_third": [
+   0.5521,
+   0.4844,
+   0.6198
+  ],
+  "twice_away_first": [
+   0.7662,
+   0.6881,
+   0.8287
+  ],
+  "twice_away_stands": [
+   0.9896,
+   0.9688,
+   1.0
+  ],
+  "twice_away_knows": [
+   0.9896,
+   0.9688,
+   1.0
+  ],
+  "twice_stay_third": [
+   0.6319,
+   0.5,
+   0.7552
+  ],
+  "twice_stay_first": [
+   0.7066,
+   0.625,
+   0.783
+  ],
+  "twice_stay_stands": [
+   0.9896,
+   0.9688,
+   1.0
+  ],
+  "twice_stay_knows": [
+   0.9896,
+   0.9688,
+   1.0
+  ],
+  "twice_after_first": [
+   0.7215,
+   0.6716,
+   0.7625
+  ],
+  "twice_away_held": [
+   0.7806,
+   0.7638,
+   0.7977
+  ],
+  "twice_away_lives": [
+   0.9861,
+   0.9653,
+   1.0
+  ],
+  "twice_away_seat": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_had": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_knows_all": [
+   0.9568,
+   0.9523,
+   0.9608
+  ],
+  "twice_knows_after": [
+   0.9963,
+   0.9909,
+   0.9996
+  ],
+  "twice_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "twice_unseated": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_bends_to": [
+   7.8333,
+   7.5833,
+   8.0
+  ],
+  "twice_bends_off": [
+   0.0833,
+   0.0,
+   0.25
+  ],
+  "twice_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "twice_old_left": [
+   0.0799,
+   0.0394,
+   0.1227
+  ],
+  "twice_old_right": [
+   0.6607,
+   0.4694,
+   0.8565
+  ],
+  "twice_bent": [
+   7.9167,
+   7.6667,
+   8.1667
+  ],
+  "twice_max_hz": [
+   22.5875,
+   19.7758,
+   25.8992
+  ],
+  "twice_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_alive_0": [
+   14.0,
+   12.5833,
+   15.9167
+  ],
+  "firm_alive_4": [
+   13.4167,
+   12.75,
+   14.0833
+  ],
+  "firm_alive_8": [
+   13.3333,
+   12.5833,
+   14.1667
+  ],
+  "firm_grew": [
+   -0.6667,
+   -2.0833,
+   0.4167
+  ],
+  "firm_alive_away": [
+   13.0,
+   12.25,
+   13.9167
+  ],
+  "firm_many": [
+   4.1667,
+   4.0,
+   4.4167
+  ],
+  "firm_all": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_soon": [
+   0.2921,
+   0.2561,
+   0.3273
+  ],
+  "firm_soon_new": [
+   0.2934,
+   0.2634,
+   0.3203
+  ],
+  "firm_then": [
+   0.7526,
+   0.7201,
+   0.7843
+  ],
+  "firm_then_new": [
+   0.7624,
+   0.7178,
+   0.8051
+  ],
+  "firm_late": [
+   0.7811,
+   0.7383,
+   0.8197
+  ],
+  "firm_late_new": [
+   0.7791,
+   0.7389,
+   0.8147
+  ],
+  "firm_third": [
+   0.6384,
+   0.6167,
+   0.6585
+  ],
+  "firm_stands": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_knows": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_first": [
+   0.8177,
+   0.7911,
+   0.8422
+  ],
+  "firm_soon_back": [
+   0.311,
+   0.2083,
+   0.4005
+  ],
+  "firm_then_back": [
+   0.6968,
+   0.6157,
+   0.7708
+  ],
+  "firm_late_back": [
+   0.7947,
+   0.677,
+   0.8987
+  ],
+  "firm_away_third": [
+   0.6128,
+   0.5017,
+   0.7223
+  ],
+  "firm_away_first": [
+   0.7541,
+   0.6782,
+   0.82
+  ],
+  "firm_away_stands": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_away_knows": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_stay_third": [
+   0.6997,
+   0.6146,
+   0.7812
+  ],
+  "firm_stay_first": [
+   0.7477,
+   0.6817,
+   0.8125
+  ],
+  "firm_stay_stands": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_stay_knows": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_after_first": [
+   0.8107,
+   0.7758,
+   0.8395
+  ],
+  "firm_away_held": [
+   0.7762,
+   0.7549,
+   0.7964
+  ],
+  "firm_away_lives": [
+   0.9861,
+   0.9653,
+   1.0
+  ],
+  "firm_away_seat": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_away_had": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_knows_all": [
+   0.9502,
+   0.9337,
+   0.9608
+  ],
+  "firm_knows_after": [
+   0.9954,
+   0.9901,
+   0.9995
+  ],
+  "firm_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "firm_unseated": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "firm_bends_to": [
+   7.6667,
+   7.25,
+   8.0
+  ],
+  "firm_bends_off": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "firm_old_left": [
+   0.0831,
+   0.0301,
+   0.1426
+  ],
+  "firm_old_right": [
+   0.7053,
+   0.4803,
+   0.944
+  ],
+  "firm_bent": [
+   7.6667,
+   7.25,
+   8.0
+  ],
+  "firm_max_hz": [
+   22.5875,
+   19.7758,
+   25.8992
+  ],
+  "firm_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "alive_0_firm-twice": [
+   1.5,
+   -0.0833,
+   3.3333
+  ],
+  "alive_4_firm-twice": [
+   0.6667,
+   0.0,
+   1.4167
+  ],
+  "alive_8_firm-twice": [
+   0.0833,
+   -0.9167,
+   1.0833
+  ],
+  "grew_firm-twice": [
+   -1.4167,
+   -3.3333,
+   0.0833
+  ],
+  "alive_away_firm-twice": [
+   -0.0833,
+   -0.9187,
+   0.9167
+  ],
+  "many_firm-twice": [
+   0.0,
+   -0.25,
+   0.25
+  ],
+  "all_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "soon_firm-twice": [
+   -0.0152,
+   -0.069,
+   0.0382
+  ],
+  "soon_new_firm-twice": [
+   -0.0137,
+   -0.076,
+   0.0466
+  ],
+  "then_firm-twice": [
+   0.0842,
+   0.0026,
+   0.1471
+  ],
+  "then_new_firm-twice": [
+   0.0863,
+   -0.0086,
+   0.1678
+  ],
+  "late_firm-twice": [
+   0.0676,
+   0.003,
+   0.1329
+  ],
+  "late_new_firm-twice": [
+   0.0586,
+   -0.0039,
+   0.1287
+  ],
+  "third_firm-twice": [
+   0.0392,
+   0.0082,
+   0.0729
+  ],
+  "stands_firm-twice": [
+   0.001,
+   0.0,
+   0.0031
+  ],
+  "knows_firm-twice": [
+   0.001,
+   0.0,
+   0.0031
+  ],
+  "first_firm-twice": [
+   0.0983,
+   0.0623,
+   0.1385
+  ],
+  "soon_back_firm-twice": [
+   -0.0123,
+   -0.1728,
+   0.1543
+  ],
+  "then_back_firm-twice": [
+   0.064,
+   -0.044,
+   0.169
+  ],
+  "late_back_firm-twice": [
+   0.1345,
+   -0.0372,
+   0.3158
+  ],
+  "away_third_firm-twice": [
+   0.0608,
+   -0.0729,
+   0.2083
+  ],
+  "away_first_firm-twice": [
+   -0.0122,
+   -0.1134,
+   0.0735
+  ],
+  "away_stands_firm-twice": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "away_knows_firm-twice": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "stay_third_firm-twice": [
+   0.0677,
+   -0.0591,
+   0.2014
+  ],
+  "stay_first_firm-twice": [
+   0.0411,
+   -0.0365,
+   0.1094
+  ],
+  "stay_stands_firm-twice": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "stay_knows_firm-twice": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "after_first_firm-twice": [
+   0.0892,
+   0.0531,
+   0.1207
+  ],
+  "away_held_firm-twice": [
+   -0.0045,
+   -0.0186,
+   0.0055
+  ],
+  "away_lives_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "away_seat_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "away_had_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "away_lost_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "knows_all_firm-twice": [
+   -0.0066,
+   -0.0236,
+   0.0035
+  ],
+  "knows_after_firm-twice": [
+   -0.0009,
+   -0.004,
+   0.0015
+  ],
+  "kept_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unseated_firm-twice": [
+   0.0104,
+   0.0,
+   0.0312
+  ],
+  "bends_to_firm-twice": [
+   -0.1667,
+   -0.5833,
+   0.1667
+  ],
+  "bends_off_firm-twice": [
+   -0.0833,
+   -0.25,
+   0.0
+  ],
+  "bends_else_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "old_left_firm-twice": [
+   0.0032,
+   -0.0324,
+   0.0451
+  ],
+  "old_right_firm-twice": [
+   0.0446,
+   -0.0885,
+   0.194
+  ],
+  "bent_firm-twice": [
+   -0.25,
+   -0.8333,
+   0.1667
+  ],
+  "max_hz_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "given_firm-twice": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "blocks": {
+  "a": {
+   "twice_alive_0": [
+    12.25,
+    12.0625,
+    12.5
+   ],
+   "twice_alive_4": [
+    12.875,
+    12.4375,
+    13.375
+   ],
+   "twice_alive_8": [
+    14.0,
+    13.1875,
+    15.0
+   ],
+   "twice_grew": [
+    1.75,
+    0.875,
+    2.8125
+   ],
+   "twice_alive_away": [
+    13.3125,
+    12.6875,
+    13.9375
+   ],
+   "twice_many": [
+    4.625,
+    4.3125,
+    5.0
+   ],
+   "twice_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_soon": [
+    0.2227,
+    0.1872,
+    0.2572
+   ],
+   "twice_soon_new": [
+    0.2087,
+    0.1625,
+    0.2598
+   ],
+   "twice_then": [
+    0.4884,
+    0.4314,
+    0.5445
+   ],
+   "twice_then_new": [
+    0.4882,
+    0.4161,
+    0.5591
+   ],
+   "twice_late": [
+    0.6577,
+    0.592,
+    0.7145
+   ],
+   "twice_late_new": [
+    0.6614,
+    0.5803,
+    0.7333
+   ],
+   "twice_soon_back": [
+    0.2875,
+    0.1569,
+    0.4403
+   ],
+   "twice_then_back": [
+    0.4917,
+    0.3792,
+    0.6069
+   ],
+   "twice_late_back": [
+    0.6608,
+    0.5068,
+    0.8041
+   ],
+   "twice_third": [
+    0.5672,
+    0.5372,
+    0.5957
+   ],
+   "twice_stands": [
+    0.8914,
+    0.8703,
+    0.9141
+   ],
+   "twice_knows": [
+    0.8898,
+    0.8672,
+    0.9133
+   ],
+   "twice_first": [
+    0.7009,
+    0.6663,
+    0.7314
+   ],
+   "twice_away_third": [
+    0.4258,
+    0.3385,
+    0.5235
+   ],
+   "twice_away_first": [
+    0.6684,
+    0.6089,
+    0.7253
+   ],
+   "twice_away_stands": [
+    0.8984,
+    0.8516,
+    0.9375
+   ],
+   "twice_away_knows": [
+    0.8984,
+    0.8516,
+    0.9375
+   ],
+   "twice_stay_third": [
+    0.5456,
+    0.4583,
+    0.6315
+   ],
+   "twice_stay_first": [
+    0.684,
+    0.6072,
+    0.76
+   ],
+   "twice_stay_stands": [
+    0.9219,
+    0.875,
+    0.9688
+   ],
+   "twice_stay_knows": [
+    0.9219,
+    0.875,
+    0.9688
+   ],
+   "twice_after_first": [
+    0.6935,
+    0.652,
+    0.7314
+   ],
+   "twice_away_held": [
+    0.8104,
+    0.7815,
+    0.8392
+   ],
+   "twice_away_lives": [
+    0.9792,
+    0.9583,
+    0.9948
+   ],
+   "twice_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_away_had": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_away_lost": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "twice_knows_all": [
+    0.824,
+    0.8146,
+    0.8328
+   ],
+   "twice_knows_after": [
+    0.8771,
+    0.8617,
+    0.8925
+   ],
+   "twice_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_unseated": [
+    0.0078,
+    0.0,
+    0.0234
+   ],
+   "twice_bends_to": [
+    8.0625,
+    7.8125,
+    8.3125
+   ],
+   "twice_bends_off": [
+    0.1875,
+    0.0,
+    0.375
+   ],
+   "twice_bends_else": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "twice_old_left": [
+    0.1497,
+    0.0911,
+    0.2101
+   ],
+   "twice_old_right": [
+    1.5238,
+    1.1406,
+    1.8967
+   ],
+   "twice_bent": [
+    8.25,
+    7.9375,
+    8.625
+   ],
+   "twice_max_hz": [
+    17.9919,
+    15.8987,
+    20.3119
+   ],
+   "twice_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_alive_0": [
+    15.9375,
+    14.5625,
+    17.4375
+   ],
+   "firm_alive_4": [
+    13.625,
+    13.0625,
+    14.125
+   ],
+   "firm_alive_8": [
+    13.8125,
+    13.125,
+    14.75
+   ],
+   "firm_grew": [
+    -2.125,
+    -3.75,
+    -0.625
+   ],
+   "firm_alive_away": [
+    13.25,
+    12.625,
+    13.9375
+   ],
+   "firm_many": [
+    4.25,
+    4.0,
+    4.5625
+   ],
+   "firm_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_soon": [
+    0.2295,
+    0.1895,
+    0.2708
+   ],
+   "firm_soon_new": [
+    0.2058,
+    0.163,
+    0.2473
+   ],
+   "firm_then": [
+    0.5628,
+    0.5123,
+    0.6141
+   ],
+   "firm_then_new": [
+    0.5687,
+    0.4999,
+    0.6302
+   ],
+   "firm_late": [
+    0.7195,
+    0.6577,
+    0.7727
+   ],
+   "firm_late_new": [
+    0.7129,
+    0.6326,
+    0.7874
+   ],
+   "firm_soon_back": [
+    0.3097,
+    0.2056,
+    0.4223
+   ],
+   "firm_then_back": [
+    0.5384,
+    0.4167,
+    0.6704
+   ],
+   "firm_late_back": [
+    0.7542,
+    0.6569,
+    0.8434
+   ],
+   "firm_third": [
+    0.5986,
+    0.5757,
+    0.6238
+   ],
+   "firm_stands": [
+    0.907,
+    0.8859,
+    0.9258
+   ],
+   "firm_knows": [
+    0.9055,
+    0.8828,
+    0.9258
+   ],
+   "firm_first": [
+    0.761,
+    0.7424,
+    0.7796
+   ],
+   "firm_away_third": [
+    0.582,
+    0.5117,
+    0.6562
+   ],
+   "firm_away_first": [
+    0.7174,
+    0.6766,
+    0.76
+   ],
+   "firm_away_stands": [
+    0.8828,
+    0.8281,
+    0.9375
+   ],
+   "firm_away_knows": [
+    0.8906,
+    0.8438,
+    0.9375
+   ],
+   "firm_stay_third": [
+    0.5573,
+    0.4779,
+    0.6432
+   ],
+   "firm_stay_first": [
+    0.7561,
+    0.6975,
+    0.8134
+   ],
+   "firm_stay_stands": [
+    0.9141,
+    0.875,
+    0.9531
+   ],
+   "firm_stay_knows": [
+    0.9141,
+    0.875,
+    0.9531
+   ],
+   "firm_after_first": [
+    0.7339,
+    0.6999,
+    0.7638
+   ],
+   "firm_away_held": [
+    0.8124,
+    0.787,
+    0.8371
+   ],
+   "firm_away_lives": [
+    0.9583,
+    0.9323,
+    0.9844
+   ],
+   "firm_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_away_had": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_away_lost": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_knows_all": [
+    0.8336,
+    0.8254,
+    0.8422
+   ],
+   "firm_knows_after": [
+    0.893,
+    0.8761,
+    0.9057
+   ],
+   "firm_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_unseated": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_bends_to": [
+    8.0625,
+    7.875,
+    8.25
+   ],
+   "firm_bends_off": [
+    0.4375,
+    0.125,
+    0.8125
+   ],
+   "firm_bends_else": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_old_left": [
+    0.1475,
+    0.0934,
+    0.2035
+   ],
+   "firm_old_right": [
+    1.4821,
+    1.1077,
+    1.8683
+   ],
+   "firm_bent": [
+    8.5,
+    8.125,
+    8.9375
+   ],
+   "firm_max_hz": [
+    17.5506,
+    15.225,
+    20.0582
+   ],
+   "firm_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_0_firm-twice": [
+    3.6875,
+    2.375,
+    5.125
+   ],
+   "alive_4_firm-twice": [
+    0.75,
+    -0.0625,
+    1.5
+   ],
+   "alive_8_firm-twice": [
+    -0.1875,
+    -1.5,
+    0.9375
+   ],
+   "grew_firm-twice": [
+    -3.875,
+    -5.9375,
+    -2.1875
+   ],
+   "alive_away_firm-twice": [
+    -0.0625,
+    -1.0,
+    0.8125
+   ],
+   "many_firm-twice": [
+    -0.375,
+    -0.75,
+    -0.0625
+   ],
+   "all_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soon_firm-twice": [
+    0.0068,
+    -0.0309,
+    0.0479
+   ],
+   "soon_new_firm-twice": [
+    -0.0029,
+    -0.0564,
+    0.0565
+   ],
+   "then_firm-twice": [
+    0.0745,
+    0.028,
+    0.1227
+   ],
+   "then_new_firm-twice": [
+    0.0805,
+    0.0155,
+    0.1444
+   ],
+   "late_firm-twice": [
+    0.0618,
+    0.0141,
+    0.116
+   ],
+   "late_new_firm-twice": [
+    0.0515,
+    0.0006,
+    0.1012
+   ],
+   "soon_back_firm-twice": [
+    0.0222,
+    -0.0903,
+    0.1194
+   ],
+   "then_back_firm-twice": [
+    0.0468,
+    -0.0537,
+    0.1671
+   ],
+   "late_back_firm-twice": [
+    0.0934,
+    -0.0211,
+    0.2144
+   ],
+   "third_firm-twice": [
+    0.0314,
+    -0.0087,
+    0.0759
+   ],
+   "stands_firm-twice": [
+    0.0156,
+    -0.0047,
+    0.0352
+   ],
+   "knows_firm-twice": [
+    0.0156,
+    -0.0055,
+    0.0352
+   ],
+   "first_firm-twice": [
+    0.0601,
+    0.0264,
+    0.0985
+   ],
+   "away_third_firm-twice": [
+    0.1562,
+    0.0507,
+    0.2656
+   ],
+   "away_first_firm-twice": [
+    0.049,
+    0.003,
+    0.099
+   ],
+   "away_stands_firm-twice": [
+    -0.0156,
+    -0.0547,
+    0.0234
+   ],
+   "away_knows_firm-twice": [
+    -0.0078,
+    -0.0391,
+    0.0234
+   ],
+   "stay_third_firm-twice": [
+    0.0117,
+    -0.0755,
+    0.1029
+   ],
+   "stay_first_firm-twice": [
+    0.072,
+    0.013,
+    0.1324
+   ],
+   "stay_stands_firm-twice": [
+    -0.0078,
+    -0.0469,
+    0.0312
+   ],
+   "stay_knows_firm-twice": [
+    -0.0078,
+    -0.0469,
+    0.0312
+   ],
+   "after_first_firm-twice": [
+    0.0405,
+    0.0112,
+    0.0693
+   ],
+   "away_held_firm-twice": [
+    0.002,
+    -0.0255,
+    0.0254
+   ],
+   "away_lives_firm-twice": [
+    -0.0208,
+    -0.0469,
+    0.0
+   ],
+   "away_seat_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_had_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_lost_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "knows_all_firm-twice": [
+    0.0096,
+    0.0009,
+    0.019
+   ],
+   "knows_after_firm-twice": [
+    0.0159,
+    -0.0,
+    0.0313
+   ],
+   "kept_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unseated_firm-twice": [
+    -0.0078,
+    -0.0234,
+    0.0
+   ],
+   "bends_to_firm-twice": [
+    0.0,
+    -0.3125,
+    0.3125
+   ],
+   "bends_off_firm-twice": [
+    0.25,
+    -0.0625,
+    0.625
+   ],
+   "bends_else_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_left_firm-twice": [
+    -0.0023,
+    -0.0816,
+    0.0792
+   ],
+   "old_right_firm-twice": [
+    -0.0417,
+    -0.4483,
+    0.4009
+   ],
+   "bent_firm-twice": [
+    0.25,
+    -0.25,
+    0.75
+   ],
+   "max_hz_firm-twice": [
+    -0.4413,
+    -0.885,
+    -0.0631
+   ],
+   "given_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "b": {
+   "twice_alive_0": [
+    12.4375,
+    12.0625,
+    12.875
+   ],
+   "twice_alive_4": [
+    13.0,
+    12.375,
+    13.6875
+   ],
+   "twice_alive_8": [
+    13.8125,
+    13.25,
+    14.4375
+   ],
+   "twice_grew": [
+    1.375,
+    0.6875,
+    2.125
+   ],
+   "twice_alive_away": [
+    12.875,
+    12.25,
+    13.5
+   ],
+   "twice_many": [
+    4.5625,
+    4.3125,
+    4.8125
+   ],
+   "twice_all": [
+    0.9375,
+    0.8125,
+    1.0
+   ],
+   "twice_soon": [
+    0.2454,
+    0.1995,
+    0.29
+   ],
+   "twice_soon_new": [
+    0.2547,
+    0.1957,
+    0.3109
+   ],
+   "twice_then": [
+    0.5211,
+    0.4619,
+    0.5815
+   ],
+   "twice_then_new": [
+    0.5242,
+    0.4564,
+    0.5948
+   ],
+   "twice_late": [
+    0.6615,
+    0.5989,
+    0.7164
+   ],
+   "twice_late_new": [
+    0.6552,
+    0.5934,
+    0.71
+   ],
+   "twice_third": [
+    0.5574,
+    0.5241,
+    0.5915
+   ],
+   "twice_stands": [
+    0.8875,
+    0.8672,
+    0.9055
+   ],
+   "twice_knows": [
+    0.8828,
+    0.8641,
+    0.8984
+   ],
+   "twice_first": [
+    0.6744,
+    0.6423,
+    0.7065
+   ],
+   "twice_away_third": [
+    0.4818,
+    0.3815,
+    0.5794
+   ],
+   "twice_away_first": [
+    0.6411,
+    0.5768,
+    0.7075
+   ],
+   "twice_away_stands": [
+    0.8594,
+    0.7969,
+    0.9219
+   ],
+   "twice_away_knows": [
+    0.8594,
+    0.7969,
+    0.9219
+   ],
+   "twice_stay_third": [
+    0.4753,
+    0.3828,
+    0.5729
+   ],
+   "twice_stay_first": [
+    0.6528,
+    0.5864,
+    0.7283
+   ],
+   "twice_stay_stands": [
+    0.8516,
+    0.7969,
+    0.9062
+   ],
+   "twice_stay_knows": [
+    0.8516,
+    0.7969,
+    0.9062
+   ],
+   "twice_after_first": [
+    0.6546,
+    0.6255,
+    0.6841
+   ],
+   "twice_away_held": [
+    0.7925,
+    0.741,
+    0.8349
+   ],
+   "twice_away_lives": [
+    0.9479,
+    0.9115,
+    0.974
+   ],
+   "twice_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_away_had": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_away_lost": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "twice_knows_all": [
+    0.8273,
+    0.8134,
+    0.8418
+   ],
+   "twice_knows_after": [
+    0.8894,
+    0.8797,
+    0.8991
+   ],
+   "twice_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "twice_unseated": [
+    0.0156,
+    0.0,
+    0.0391
+   ],
+   "twice_bends_to": [
+    7.875,
+    7.4375,
+    8.25
+   ],
+   "twice_bends_off": [
+    0.375,
+    0.0,
+    0.9375
+   ],
+   "twice_bends_else": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "twice_old_left": [
+    0.1023,
+    0.0549,
+    0.1545
+   ],
+   "twice_old_right": [
+    1.5794,
+    0.9887,
+    2.4081
+   ],
+   "twice_bent": [
+    8.25,
+    7.75,
+    8.8125
+   ],
+   "twice_max_hz": [
+    20.1431,
+    16.2535,
+    24.6032
+   ],
+   "twice_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "twice_soon_back": [
+    0.1944,
+    0.1282,
+    0.2607
+   ],
+   "twice_then_back": [
+    0.5064,
+    0.406,
+    0.6026
+   ],
+   "twice_late_back": [
+    0.6594,
+    0.5658,
+    0.7474
+   ],
+   "firm_alive_0": [
+    14.9375,
+    13.1875,
+    16.9375
+   ],
+   "firm_alive_4": [
+    14.0,
+    12.875,
+    15.25
+   ],
+   "firm_alive_8": [
+    13.875,
+    13.1875,
+    14.5625
+   ],
+   "firm_grew": [
+    -1.0625,
+    -2.875,
+    0.5625
+   ],
+   "firm_alive_away": [
+    12.75,
+    11.9359,
+    13.6875
+   ],
+   "firm_many": [
+    4.0625,
+    4.0,
+    4.1875
+   ],
+   "firm_all": [
+    0.9375,
+    0.8125,
+    1.0
+   ],
+   "firm_soon": [
+    0.2168,
+    0.1865,
+    0.2467
+   ],
+   "firm_soon_new": [
+    0.2115,
+    0.1723,
+    0.2471
+   ],
+   "firm_then": [
+    0.5642,
+    0.5189,
+    0.6108
+   ],
+   "firm_then_new": [
+    0.5828,
+    0.522,
+    0.6462
+   ],
+   "firm_late": [
+    0.7576,
+    0.7116,
+    0.7978
+   ],
+   "firm_late_new": [
+    0.7658,
+    0.7131,
+    0.8146
+   ],
+   "firm_third": [
+    0.593,
+    0.5548,
+    0.6271
+   ],
+   "firm_stands": [
+    0.9008,
+    0.875,
+    0.9211
+   ],
+   "firm_knows": [
+    0.8984,
+    0.8727,
+    0.9187
+   ],
+   "firm_first": [
+    0.7474,
+    0.7187,
+    0.7735
+   ],
+   "firm_away_third": [
+    0.444,
+    0.375,
+    0.5182
+   ],
+   "firm_away_first": [
+    0.6788,
+    0.625,
+    0.73
+   ],
+   "firm_away_stands": [
+    0.8438,
+    0.7812,
+    0.9062
+   ],
+   "firm_away_knows": [
+    0.8438,
+    0.7812,
+    0.9062
+   ],
+   "firm_stay_third": [
+    0.5312,
+    0.4635,
+    0.6016
+   ],
+   "firm_stay_first": [
+    0.7357,
+    0.668,
+    0.8038
+   ],
+   "firm_stay_stands": [
+    0.8594,
+    0.8047,
+    0.9141
+   ],
+   "firm_stay_knows": [
+    0.8672,
+    0.8047,
+    0.9219
+   ],
+   "firm_after_first": [
+    0.7494,
+    0.7158,
+    0.781
+   ],
+   "firm_away_held": [
+    0.7813,
+    0.742,
+    0.8178
+   ],
+   "firm_away_lives": [
+    0.9323,
+    0.8958,
+    0.9688
+   ],
+   "firm_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_away_had": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_away_lost": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_knows_all": [
+    0.8307,
+    0.8207,
+    0.8397
+   ],
+   "firm_knows_after": [
+    0.8962,
+    0.884,
+    0.9063
+   ],
+   "firm_kept": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "firm_unseated": [
+    0.0312,
+    0.0,
+    0.0859
+   ],
+   "firm_bends_to": [
+    8.0625,
+    7.6875,
+    8.4375
+   ],
+   "firm_bends_off": [
+    0.625,
+    0.25,
+    1.125
+   ],
+   "firm_bends_else": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_old_left": [
+    0.194,
+    0.1407,
+    0.2592
+   ],
+   "firm_old_right": [
+    2.3448,
+    1.4985,
+    3.3737
+   ],
+   "firm_bent": [
+    8.6875,
+    8.125,
+    9.3125
+   ],
+   "firm_max_hz": [
+    20.2469,
+    16.4717,
+    24.6565
+   ],
+   "firm_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "firm_soon_back": [
+    0.1944,
+    0.1357,
+    0.2511
+   ],
+   "firm_then_back": [
+    0.5341,
+    0.4503,
+    0.6136
+   ],
+   "firm_late_back": [
+    0.667,
+    0.5276,
+    0.7819
+   ],
+   "alive_0_firm-twice": [
+    2.5,
+    0.8125,
+    4.4375
+   ],
+   "alive_4_firm-twice": [
+    1.0,
+    0.0625,
+    2.0625
+   ],
+   "alive_8_firm-twice": [
+    0.0625,
+    -0.875,
+    1.0625
+   ],
+   "grew_firm-twice": [
+    -2.4375,
+    -4.1875,
+    -0.9375
+   ],
+   "alive_away_firm-twice": [
+    -0.125,
+    -0.9375,
+    0.75
+   ],
+   "many_firm-twice": [
+    -0.5,
+    -0.75,
+    -0.25
+   ],
+   "all_firm-twice": [
+    0.0,
+    -0.1875,
+    0.1875
+   ],
+   "soon_firm-twice": [
+    -0.0286,
+    -0.0684,
+    0.0107
+   ],
+   "soon_new_firm-twice": [
+    -0.0432,
+    -0.0891,
+    0.0023
+   ],
+   "then_firm-twice": [
+    0.0431,
+    -0.016,
+    0.1021
+   ],
+   "then_new_firm-twice": [
+    0.0586,
+    -0.005,
+    0.1191
+   ],
+   "late_firm-twice": [
+    0.0961,
+    0.0538,
+    0.1446
+   ],
+   "late_new_firm-twice": [
+    0.1106,
+    0.0648,
+    0.1611
+   ],
+   "third_firm-twice": [
+    0.0355,
+    -0.0059,
+    0.0751
+   ],
+   "stands_firm-twice": [
+    0.0133,
+    -0.0125,
+    0.0352
+   ],
+   "knows_firm-twice": [
+    0.0156,
+    -0.0086,
+    0.0359
+   ],
+   "first_firm-twice": [
+    0.073,
+    0.0382,
+    0.104
+   ],
+   "away_third_firm-twice": [
+    -0.0378,
+    -0.1537,
+    0.0794
+   ],
+   "away_first_firm-twice": [
+    0.0378,
+    -0.0421,
+    0.1155
+   ],
+   "away_stands_firm-twice": [
+    -0.0156,
+    -0.0547,
+    0.0312
+   ],
+   "away_knows_firm-twice": [
+    -0.0156,
+    -0.0547,
+    0.0312
+   ],
+   "stay_third_firm-twice": [
+    0.056,
+    -0.0365,
+    0.1549
+   ],
+   "stay_first_firm-twice": [
+    0.0829,
+    0.0074,
+    0.1619
+   ],
+   "stay_stands_firm-twice": [
+    0.0078,
+    -0.0312,
+    0.0547
+   ],
+   "stay_knows_firm-twice": [
+    0.0156,
+    -0.0234,
+    0.0625
+   ],
+   "after_first_firm-twice": [
+    0.0948,
+    0.0687,
+    0.1222
+   ],
+   "away_held_firm-twice": [
+    -0.0112,
+    -0.0426,
+    0.0284
+   ],
+   "away_lives_firm-twice": [
+    -0.0156,
+    -0.0469,
+    0.0156
+   ],
+   "away_seat_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_had_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_lost_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "knows_all_firm-twice": [
+    0.0034,
+    -0.0089,
+    0.0164
+   ],
+   "knows_after_firm-twice": [
+    0.0069,
+    -0.0043,
+    0.017
+   ],
+   "kept_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unseated_firm-twice": [
+    0.0156,
+    -0.0156,
+    0.0547
+   ],
+   "bends_to_firm-twice": [
+    0.1875,
+    -0.1875,
+    0.625
+   ],
+   "bends_off_firm-twice": [
+    0.25,
+    -0.0625,
+    0.625
+   ],
+   "bends_else_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "old_left_firm-twice": [
+    0.0917,
+    0.0333,
+    0.1592
+   ],
+   "old_right_firm-twice": [
+    0.7654,
+    0.236,
+    1.5955
+   ],
+   "bent_firm-twice": [
+    0.4375,
+    -0.0625,
+    0.9375
+   ],
+   "max_hz_firm-twice": [
+    0.1037,
+    -0.1575,
+    0.3894
+   ],
+   "given_firm-twice": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soon_back_firm-twice": [
+    -0.0,
+    -0.0705,
+    0.0673
+   ],
+   "then_back_firm-twice": [
+    0.0277,
+    -0.0524,
+    0.1109
+   ],
+   "late_back_firm-twice": [
+    0.0076,
+    -0.0996,
+    0.0913
+   ]
+  }
+ }
+}

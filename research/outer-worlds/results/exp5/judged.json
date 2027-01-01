@@ -1,0 +1,2682 @@
+{
+ "lines": {
+  "age240": {
+   "P0_the_measure_is_sound": true,
+   "P1_the_world_leaves_a_mark": true,
+   "P2_two_preferences_grow_in_one_field": false,
+   "P3_each_side_takes_its_own_direction": true,
+   "P4_silencing_costs_its_own_direction_B": false,
+   "P5_silencing_costs_its_own_direction_H": false
+  },
+  "age960": {
+   "P0_the_measure_is_sound": true,
+   "P1_the_world_leaves_a_mark": true,
+   "P2_two_preferences_grow_in_one_field": false,
+   "P3_each_side_takes_its_own_direction": false,
+   "P4_silencing_costs_its_own_direction_B": false,
+   "P5_silencing_costs_its_own_direction_H": false
+  },
+  "age3840": {
+   "P0_the_measure_is_sound": true,
+   "P1_the_world_leaves_a_mark": true,
+   "P2_two_preferences_grow_in_one_field": false,
+   "P3_each_side_takes_its_own_direction": false,
+   "P4_silencing_costs_its_own_direction_B": false,
+   "P5_silencing_costs_its_own_direction_H": false
+  },
+  "growth": {
+   "T1_the_mark_grows": false,
+   "T2_the_sides_grow_apart": false,
+   "T3_silencing_grows_more_specific_B": false,
+   "T4_silencing_grows_more_specific_H": false
+  }
+ },
+ "judged": true,
+ "mean_low_high": {
+  "age240__answer_right_minus_left__first30__R": [
+   -0.0029,
+   -0.0618,
+   0.0544
+  ],
+  "age240__apart_minus_together__first30__R": [
+   2.847,
+   2.261,
+   3.4535
+  ],
+  "age240__drop__no_control__left__first30__R": [
+   0.0472,
+   0.0051,
+   0.0887
+  ],
+  "age240__drop__no_control__right__first30__R": [
+   0.0429,
+   0.0021,
+   0.0841
+  ],
+  "age240__drop__no_left__left__first30__R": [
+   0.0232,
+   -0.0077,
+   0.0548
+  ],
+  "age240__drop__no_left__right__first30__R": [
+   0.0205,
+   -0.0044,
+   0.0478
+  ],
+  "age240__drop__no_right__left__first30__R": [
+   0.0433,
+   0.0086,
+   0.0791
+  ],
+  "age240__drop__no_right__right__first30__R": [
+   0.0613,
+   0.0184,
+   0.1067
+  ],
+  "age240__drop_control__first30__R": [
+   0.045,
+   0.0052,
+   0.0836
+  ],
+  "age240__drop_other__first30__R": [
+   0.0319,
+   0.009,
+   0.0554
+  ],
+  "age240__drop_own__first30__R": [
+   0.0422,
+   0.0166,
+   0.0678
+  ],
+  "age240__drop_own_minus_other__first30__R": [
+   0.0103,
+   -0.0005,
+   0.0223
+  ],
+  "age240__lean__first30__R": [
+   0.0664,
+   -0.0155,
+   0.1498
+  ],
+  "age240__lean_left_minus_right_side__first30__R": [
+   -0.0011,
+   -0.1933,
+   0.2006
+  ],
+  "age240__links_right_minus_left__first30__R": [
+   0.1784,
+   0.0822,
+   0.2754
+  ],
+  "age240__order_read__first30__R": [
+   0.743,
+   0.7195,
+   0.7669
+  ],
+  "age240__order_read_far__first30__R": [
+   0.4816,
+   0.4671,
+   0.4949
+  ],
+  "age240__order_shuffled__first30__R": [
+   0.4967,
+   0.4916,
+   0.5017
+  ],
+  "age240__prefer_any__first30__R": [
+   29.1875,
+   24.9688,
+   33.5312
+  ],
+  "age240__prefer_both__first30__R": [
+   6.1562,
+   3.875,
+   8.5938
+  ],
+  "age240__prefer_left__first30__R": [
+   12.1562,
+   8.4062,
+   16.125
+  ],
+  "age240__prefer_right__first30__R": [
+   17.0312,
+   12.7188,
+   21.4383
+  ],
+  "age240__right_group_minus_left_group_column__first30__R": [
+   0.4297,
+   -1.3047,
+   2.0781
+  ],
+  "age240__same_in_both_halves__first30__R": [
+   0.9528,
+   0.9385,
+   0.9649
+  ],
+  "age240__side_links__first30__R": [
+   -0.4435,
+   -0.6874,
+   -0.2139
+  ],
+  "age240__spikes__first30__R": [
+   110.0123,
+   104.0676,
+   115.8562
+  ],
+  "age240__answer_right_minus_left__first30__L": [
+   0.0063,
+   -0.0514,
+   0.0674
+  ],
+  "age240__apart_minus_together__first30__L": [
+   1.924,
+   1.4774,
+   2.4091
+  ],
+  "age240__drop__no_control__left__first30__L": [
+   0.1032,
+   0.0307,
+   0.1756
+  ],
+  "age240__drop__no_control__right__first30__L": [
+   0.098,
+   0.0313,
+   0.1656
+  ],
+  "age240__drop__no_left__left__first30__L": [
+   0.0568,
+   0.0181,
+   0.0986
+  ],
+  "age240__drop__no_left__right__first30__L": [
+   0.0359,
+   -0.004,
+   0.0789
+  ],
+  "age240__drop__no_right__left__first30__L": [
+   0.0298,
+   -0.0183,
+   0.0738
+  ],
+  "age240__drop__no_right__right__first30__L": [
+   0.0242,
+   -0.0245,
+   0.0691
+  ],
+  "age240__drop_control__first30__L": [
+   0.1006,
+   0.0319,
+   0.1692
+  ],
+  "age240__drop_other__first30__L": [
+   0.0328,
+   -0.0013,
+   0.0676
+  ],
+  "age240__drop_own__first30__L": [
+   0.0405,
+   0.0028,
+   0.0778
+  ],
+  "age240__drop_own_minus_other__first30__L": [
+   0.0076,
+   -0.0058,
+   0.0225
+  ],
+  "age240__lean__first30__L": [
+   -0.0419,
+   -0.1453,
+   0.0605
+  ],
+  "age240__lean_left_minus_right_side__first30__L": [
+   -0.0895,
+   -0.2362,
+   0.0672
+  ],
+  "age240__links_right_minus_left__first30__L": [
+   -0.0981,
+   -0.2029,
+   0.0039
+  ],
+  "age240__order_read__first30__L": [
+   0.7702,
+   0.739,
+   0.7993
+  ],
+  "age240__order_read_far__first30__L": [
+   0.4881,
+   0.4689,
+   0.5079
+  ],
+  "age240__order_shuffled__first30__L": [
+   0.5027,
+   0.4981,
+   0.5072
+  ],
+  "age240__prefer_any__first30__L": [
+   32.2812,
+   26.3117,
+   38.2812
+  ],
+  "age240__prefer_both__first30__L": [
+   6.3125,
+   4.1875,
+   8.625
+  ],
+  "age240__prefer_left__first30__L": [
+   17.2812,
+   12.3125,
+   22.8125
+  ],
+  "age240__prefer_right__first30__L": [
+   15.0,
+   10.0625,
+   20.1883
+  ],
+  "age240__right_group_minus_left_group_column__first30__L": [
+   1.8164,
+   0.5429,
+   3.0117
+  ],
+  "age240__same_in_both_halves__first30__L": [
+   0.9196,
+   0.8749,
+   0.9531
+  ],
+  "age240__side_links__first30__L": [
+   -0.7505,
+   -0.9824,
+   -0.5291
+  ],
+  "age240__spikes__first30__L": [
+   109.9848,
+   103.9295,
+   116.3871
+  ],
+  "age240__answer_right_minus_left__first30__B": [
+   0.0162,
+   -0.0368,
+   0.072
+  ],
+  "age240__apart_minus_together__first30__B": [
+   2.4437,
+   1.9522,
+   2.9722
+  ],
+  "age240__drop__no_control__left__first30__B": [
+   0.1465,
+   0.0903,
+   0.2052
+  ],
+  "age240__drop__no_control__right__first30__B": [
+   0.136,
+   0.086,
+   0.1875
+  ],
+  "age240__drop__no_left__left__first30__B": [
+   0.0525,
+   0.0172,
+   0.0909
+  ],
+  "age240__drop__no_left__right__first30__B": [
+   0.0573,
+   0.0265,
+   0.0918
+  ],
+  "age240__drop__no_right__left__first30__B": [
+   0.0255,
+   -0.0062,
+   0.0585
+  ],
+  "age240__drop__no_right__right__first30__B": [
+   0.0376,
+   0.005,
+   0.0725
+  ],
+  "age240__drop_control__first30__B": [
+   0.1412,
+   0.0893,
+   0.1959
+  ],
+  "age240__drop_other__first30__B": [
+   0.0414,
+   0.0187,
+   0.0648
+  ],
+  "age240__drop_own__first30__B": [
+   0.045,
+   0.0182,
+   0.0736
+  ],
+  "age240__drop_own_minus_other__first30__B": [
+   0.0037,
+   -0.0086,
+   0.0163
+  ],
+  "age240__lean__first30__B": [
+   0.0571,
+   -0.0289,
+   0.1486
+  ],
+  "age240__lean_left_minus_right_side__first30__B": [
+   0.0468,
+   -0.1161,
+   0.2085
+  ],
+  "age240__links_right_minus_left__first30__B": [
+   0.0181,
+   -0.1161,
+   0.1486
+  ],
+  "age240__order_read__first30__B": [
+   0.7231,
+   0.6962,
+   0.7486
+  ],
+  "age240__order_read_far__first30__B": [
+   0.5031,
+   0.4898,
+   0.5163
+  ],
+  "age240__order_shuffled__first30__B": [
+   0.4973,
+   0.4918,
+   0.5026
+  ],
+  "age240__prefer_any__first30__B": [
+   30.75,
+   25.0312,
+   36.4375
+  ],
+  "age240__prefer_both__first30__B": [
+   6.75,
+   4.5,
+   9.1875
+  ],
+  "age240__prefer_left__first30__B": [
+   12.4062,
+   8.3438,
+   16.907
+  ],
+  "age240__prefer_right__first30__B": [
+   18.3438,
+   13.625,
+   23.4062
+  ],
+  "age240__right_group_minus_left_group_column__first30__B": [
+   0.7266,
+   -0.8164,
+   2.2501
+  ],
+  "age240__same_in_both_halves__first30__B": [
+   0.9501,
+   0.9298,
+   0.9661
+  ],
+  "age240__side_links__first30__B": [
+   -0.716,
+   -0.9017,
+   -0.5375
+  ],
+  "age240__spikes__first30__B": [
+   107.8872,
+   101.4905,
+   113.7438
+  ],
+  "age240__answer_right_minus_left__first30__H": [
+   0.0037,
+   -0.0502,
+   0.0551
+  ],
+  "age240__apart_minus_together__first30__H": [
+   2.6763,
+   2.1164,
+   3.2464
+  ],
+  "age240__drop__no_control__left__first30__H": [
+   0.0889,
+   0.0319,
+   0.1539
+  ],
+  "age240__drop__no_control__right__first30__H": [
+   0.0831,
+   0.0167,
+   0.154
+  ],
+  "age240__drop__no_left__left__first30__H": [
+   0.0218,
+   -0.0108,
+   0.054
+  ],
+  "age240__drop__no_left__right__first30__H": [
+   0.0096,
+   -0.0229,
+   0.0411
+  ],
+  "age240__drop__no_right__left__first30__H": [
+   0.0454,
+   0.0086,
+   0.0896
+  ],
+  "age240__drop__no_right__right__first30__H": [
+   0.0534,
+   0.0034,
+   0.1074
+  ],
+  "age240__drop_control__first30__H": [
+   0.086,
+   0.0269,
+   0.1525
+  ],
+  "age240__drop_other__first30__H": [
+   0.0275,
+   0.0047,
+   0.0524
+  ],
+  "age240__drop_own__first30__H": [
+   0.0376,
+   0.0121,
+   0.066
+  ],
+  "age240__drop_own_minus_other__first30__H": [
+   0.0101,
+   -0.0021,
+   0.0207
+  ],
+  "age240__lean__first30__H": [
+   -0.0133,
+   -0.1116,
+   0.0785
+  ],
+  "age240__lean_left_minus_right_side__first30__H": [
+   0.2349,
+   0.0404,
+   0.4417
+  ],
+  "age240__links_right_minus_left__first30__H": [
+   -0.0083,
+   -0.1284,
+   0.1193
+  ],
+  "age240__order_read__first30__H": [
+   0.7443,
+   0.7148,
+   0.7741
+  ],
+  "age240__order_read_far__first30__H": [
+   0.4894,
+   0.4748,
+   0.5031
+  ],
+  "age240__order_shuffled__first30__H": [
+   0.4986,
+   0.4936,
+   0.5036
+  ],
+  "age240__prefer_any__first30__H": [
+   29.6562,
+   24.1562,
+   35.1875
+  ],
+  "age240__prefer_both__first30__H": [
+   6.3125,
+   3.875,
+   9.125
+  ],
+  "age240__prefer_left__first30__H": [
+   14.5312,
+   10.0617,
+   19.3438
+  ],
+  "age240__prefer_right__first30__H": [
+   15.125,
+   10.7812,
+   19.7188
+  ],
+  "age240__right_group_minus_left_group_column__first30__H": [
+   -1.1562,
+   -2.6953,
+   0.4454
+  ],
+  "age240__same_in_both_halves__first30__H": [
+   0.9525,
+   0.9333,
+   0.9682
+  ],
+  "age240__side_links__first30__H": [
+   -0.3354,
+   -0.5693,
+   -0.1076
+  ],
+  "age240__spikes__first30__H": [
+   103.9894,
+   98.2502,
+   109.6654
+  ],
+  "age240__answer_right_minus_left__first30__S": [
+   -0.0028,
+   -0.0576,
+   0.0478
+  ],
+  "age240__apart_minus_together__first30__S": [
+   1.7374,
+   1.2256,
+   2.2993
+  ],
+  "age240__drop__no_control__left__first30__S": [
+   0.1264,
+   0.0668,
+   0.1873
+  ],
+  "age240__drop__no_control__right__first30__S": [
+   0.1254,
+   0.0681,
+   0.183
+  ],
+  "age240__drop__no_left__left__first30__S": [
+   0.1035,
+   0.0591,
+   0.1498
+  ],
+  "age240__drop__no_left__right__first30__S": [
+   0.0896,
+   0.0447,
+   0.1382
+  ],
+  "age240__drop__no_right__left__first30__S": [
+   0.0368,
+   0.0036,
+   0.0713
+  ],
+  "age240__drop__no_right__right__first30__S": [
+   0.0303,
+   -0.0136,
+   0.073
+  ],
+  "age240__drop_control__first30__S": [
+   0.1259,
+   0.0687,
+   0.1846
+  ],
+  "age240__drop_other__first30__S": [
+   0.0632,
+   0.032,
+   0.0966
+  ],
+  "age240__drop_own__first30__S": [
+   0.0669,
+   0.0322,
+   0.1018
+  ],
+  "age240__drop_own_minus_other__first30__S": [
+   0.0037,
+   -0.0124,
+   0.0208
+  ],
+  "age240__lean__first30__S": [
+   0.0049,
+   -0.118,
+   0.1163
+  ],
+  "age240__lean_left_minus_right_side__first30__S": [
+   -0.0245,
+   -0.1836,
+   0.1413
+  ],
+  "age240__links_right_minus_left__first30__S": [
+   -0.0619,
+   -0.1921,
+   0.0662
+  ],
+  "age240__order_read__first30__S": [
+   0.7431,
+   0.7153,
+   0.7691
+  ],
+  "age240__order_read_far__first30__S": [
+   0.4869,
+   0.4727,
+   0.5014
+  ],
+  "age240__order_shuffled__first30__S": [
+   0.4997,
+   0.4929,
+   0.5063
+  ],
+  "age240__prefer_any__first30__S": [
+   33.7188,
+   27.6562,
+   39.6875
+  ],
+  "age240__prefer_both__first30__S": [
+   6.3125,
+   4.2812,
+   8.5625
+  ],
+  "age240__prefer_left__first30__S": [
+   16.9375,
+   11.4375,
+   23.2508
+  ],
+  "age240__prefer_right__first30__S": [
+   16.7812,
+   11.75,
+   22.0312
+  ],
+  "age240__right_group_minus_left_group_column__first30__S": [
+   0.8203,
+   -0.4102,
+   2.0742
+  ],
+  "age240__same_in_both_halves__first30__S": [
+   0.9427,
+   0.9169,
+   0.9639
+  ],
+  "age240__side_links__first30__S": [
+   -0.9372,
+   -1.1741,
+   -0.6904
+  ],
+  "age240__spikes__first30__S": [
+   108.8777,
+   99.1702,
+   117.781
+  ],
+  "age240__answer_right_minus_left__first30__N": [
+   -0.0015,
+   -0.0067,
+   0.0035
+  ],
+  "age240__apart_minus_together__first30__N": [
+   1.1582,
+   0.7813,
+   1.579
+  ],
+  "age240__drop__no_control__left__first30__N": [
+   0.0367,
+   0.0224,
+   0.0521
+  ],
+  "age240__drop__no_control__right__first30__N": [
+   0.0404,
+   0.0248,
+   0.0562
+  ],
+  "age240__drop__no_left__left__first30__N": [
+   0.0033,
+   -0.0071,
+   0.0134
+  ],
+  "age240__drop__no_left__right__first30__N": [
+   0.0013,
+   -0.0094,
+   0.0115
+  ],
+  "age240__drop__no_right__left__first30__N": [
+   0.0157,
+   0.0059,
+   0.0257
+  ],
+  "age240__drop__no_right__right__first30__N": [
+   0.0171,
+   0.0078,
+   0.0266
+  ],
+  "age240__drop_control__first30__N": [
+   0.0386,
+   0.0246,
+   0.0533
+  ],
+  "age240__drop_other__first30__N": [
+   0.0085,
+   0.0014,
+   0.0154
+  ],
+  "age240__drop_own__first30__N": [
+   0.0102,
+   0.0029,
+   0.0178
+  ],
+  "age240__drop_own_minus_other__first30__N": [
+   0.0016,
+   -0.0041,
+   0.0073
+  ],
+  "age240__lean__first30__N": [
+   -0.002,
+   -0.0095,
+   0.0057
+  ],
+  "age240__lean_left_minus_right_side__first30__N": [
+   0.0027,
+   -0.0166,
+   0.0212
+  ],
+  "age240__links_right_minus_left__first30__N": [
+   -0.0008,
+   -0.005,
+   0.0034
+  ],
+  "age240__order_read__first30__N": [
+   0.5409,
+   0.5328,
+   0.5491
+  ],
+  "age240__order_read_far__first30__N": [
+   0.5032,
+   0.4974,
+   0.5092
+  ],
+  "age240__order_shuffled__first30__N": [
+   0.4965,
+   0.4913,
+   0.5017
+  ],
+  "age240__prefer_any__first30__N": [
+   0.0938,
+   0.0,
+   0.2188
+  ],
+  "age240__prefer_both__first30__N": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "age240__prefer_left__first30__N": [
+   0.0312,
+   0.0,
+   0.0938
+  ],
+  "age240__prefer_right__first30__N": [
+   0.0625,
+   0.0,
+   0.1562
+  ],
+  "age240__right_group_minus_left_group_column__first30__N": [
+   -0.3047,
+   -1.293,
+   0.7032
+  ],
+  "age240__same_in_both_halves__first30__N": [
+   0.1707,
+   0.09,
+   0.2489
+  ],
+  "age240__side_links__first30__N": [
+   -0.0232,
+   -0.0343,
+   -0.0128
+  ],
+  "age240__spikes__first30__N": [
+   45.4528,
+   44.3189,
+   46.5416
+  ],
+  "age240__lean__first30__R_minus_L": [
+   0.1083,
+   0.0116,
+   0.2096
+  ],
+  "age240__answer_right_minus_left__first30__R_minus_L": [
+   -0.0092,
+   -0.0711,
+   0.0557
+  ],
+  "age240__links_right_minus_left__first30__R_minus_L": [
+   0.2765,
+   0.1662,
+   0.39
+  ],
+  "age240__prefer_both__first30__B_minus_S": [
+   0.4375,
+   -2.5008,
+   3.375
+  ],
+  "age240__prefer_both__first30__H_minus_S": [
+   0.0,
+   -2.7188,
+   2.7188
+  ],
+  "age240__prefer_both__first30__B_minus_N": [
+   6.75,
+   4.5,
+   9.1875
+  ],
+  "age240__drop_own_minus_other__first30__B_minus_S": [
+   -0.0001,
+   -0.0184,
+   0.0179
+  ],
+  "age240__drop_own_minus_other__first30__H_minus_S": [
+   0.0063,
+   -0.01,
+   0.0223
+  ],
+  "age240__drop_own_minus_other__first30__R_minus_S": [
+   0.0066,
+   -0.0137,
+   0.0262
+  ],
+  "age240__lean_left_minus_right_side__first30__H_minus_B": [
+   0.1881,
+   0.0467,
+   0.3369
+  ],
+  "age240__lean_left_minus_right_side__first30__H_minus_S": [
+   0.2594,
+   0.0339,
+   0.4775
+  ],
+  "age240__order_read__first30__B_minus_S": [
+   -0.02,
+   -0.0476,
+   0.0072
+  ],
+  "age240__order_read_far__first30__B_minus_S": [
+   0.0162,
+   -0.0005,
+   0.0333
+  ],
+  "age960__answer_right_minus_left__first30__R": [
+   0.0175,
+   -0.0389,
+   0.0747
+  ],
+  "age960__apart_minus_together__first30__R": [
+   2.9205,
+   2.2974,
+   3.5827
+  ],
+  "age960__drop__no_control__left__first30__R": [
+   0.1043,
+   0.0375,
+   0.1713
+  ],
+  "age960__drop__no_control__right__first30__R": [
+   0.0906,
+   0.0283,
+   0.1522
+  ],
+  "age960__drop__no_left__left__first30__R": [
+   0.0668,
+   0.0276,
+   0.1073
+  ],
+  "age960__drop__no_left__right__first30__R": [
+   0.0666,
+   0.0327,
+   0.1018
+  ],
+  "age960__drop__no_right__left__first30__R": [
+   0.0516,
+   0.001,
+   0.1053
+  ],
+  "age960__drop__no_right__right__first30__R": [
+   0.0822,
+   0.0256,
+   0.1415
+  ],
+  "age960__drop_control__first30__R": [
+   0.0974,
+   0.0338,
+   0.1606
+  ],
+  "age960__drop_other__first30__R": [
+   0.0591,
+   0.0329,
+   0.0864
+  ],
+  "age960__drop_own__first30__R": [
+   0.0745,
+   0.043,
+   0.1064
+  ],
+  "age960__drop_own_minus_other__first30__R": [
+   0.0154,
+   0.0051,
+   0.0255
+  ],
+  "age960__lean__first30__R": [
+   0.0737,
+   -0.0168,
+   0.1659
+  ],
+  "age960__lean_left_minus_right_side__first30__R": [
+   -0.0193,
+   -0.2151,
+   0.1795
+  ],
+  "age960__links_right_minus_left__first30__R": [
+   0.1855,
+   0.0843,
+   0.2856
+  ],
+  "age960__order_read__first30__R": [
+   0.7178,
+   0.6899,
+   0.7471
+  ],
+  "age960__order_read_far__first30__R": [
+   0.4759,
+   0.46,
+   0.4914
+  ],
+  "age960__order_shuffled__first30__R": [
+   0.496,
+   0.4903,
+   0.5018
+  ],
+  "age960__prefer_any__first30__R": [
+   25.8438,
+   20.25,
+   31.5938
+  ],
+  "age960__prefer_both__first30__R": [
+   5.75,
+   3.5312,
+   8.4062
+  ],
+  "age960__prefer_left__first30__R": [
+   11.2812,
+   7.0938,
+   16.1258
+  ],
+  "age960__prefer_right__first30__R": [
+   14.5625,
+   10.1875,
+   19.157
+  ],
+  "age960__right_group_minus_left_group_column__first30__R": [
+   0.2305,
+   -1.5118,
+   1.957
+  ],
+  "age960__same_in_both_halves__first30__R": [
+   0.9201,
+   0.8818,
+   0.9511
+  ],
+  "age960__side_links__first30__R": [
+   -0.4318,
+   -0.6925,
+   -0.1829
+  ],
+  "age960__spikes__first30__R": [
+   102.9819,
+   96.0778,
+   109.542
+  ],
+  "age960__answer_right_minus_left__first30__L": [
+   -0.0172,
+   -0.0619,
+   0.0275
+  ],
+  "age960__apart_minus_together__first30__L": [
+   2.3744,
+   1.9029,
+   2.8537
+  ],
+  "age960__drop__no_control__left__first30__L": [
+   0.1281,
+   0.0549,
+   0.2028
+  ],
+  "age960__drop__no_control__right__first30__L": [
+   0.1379,
+   0.0603,
+   0.2134
+  ],
+  "age960__drop__no_left__left__first30__L": [
+   0.0835,
+   0.0226,
+   0.1498
+  ],
+  "age960__drop__no_left__right__first30__L": [
+   0.0817,
+   0.0257,
+   0.1437
+  ],
+  "age960__drop__no_right__left__first30__L": [
+   0.0467,
+   0.0056,
+   0.0875
+  ],
+  "age960__drop__no_right__right__first30__L": [
+   0.089,
+   0.0383,
+   0.1407
+  ],
+  "age960__drop_control__first30__L": [
+   0.133,
+   0.0594,
+   0.2074
+  ],
+  "age960__drop_other__first30__L": [
+   0.0642,
+   0.0261,
+   0.1065
+  ],
+  "age960__drop_own__first30__L": [
+   0.0862,
+   0.0401,
+   0.1366
+  ],
+  "age960__drop_own_minus_other__first30__L": [
+   0.0221,
+   0.0077,
+   0.0374
+  ],
+  "age960__lean__first30__L": [
+   -0.076,
+   -0.1811,
+   0.0253
+  ],
+  "age960__lean_left_minus_right_side__first30__L": [
+   0.1098,
+   -0.0608,
+   0.3004
+  ],
+  "age960__links_right_minus_left__first30__L": [
+   -0.1236,
+   -0.2463,
+   -0.0027
+  ],
+  "age960__order_read__first30__L": [
+   0.7387,
+   0.7112,
+   0.7667
+  ],
+  "age960__order_read_far__first30__L": [
+   0.4955,
+   0.4838,
+   0.5074
+  ],
+  "age960__order_shuffled__first30__L": [
+   0.4994,
+   0.495,
+   0.5038
+  ],
+  "age960__prefer_any__first30__L": [
+   31.0,
+   24.6562,
+   37.375
+  ],
+  "age960__prefer_both__first30__L": [
+   5.375,
+   3.6562,
+   7.25
+  ],
+  "age960__prefer_left__first30__L": [
+   18.4375,
+   13.0312,
+   24.4383
+  ],
+  "age960__prefer_right__first30__L": [
+   12.5625,
+   7.9055,
+   17.6562
+  ],
+  "age960__right_group_minus_left_group_column__first30__L": [
+   -0.6602,
+   -2.1406,
+   0.8711
+  ],
+  "age960__same_in_both_halves__first30__L": [
+   0.9262,
+   0.8969,
+   0.9513
+  ],
+  "age960__side_links__first30__L": [
+   -0.7603,
+   -1.0067,
+   -0.5251
+  ],
+  "age960__spikes__first30__L": [
+   108.226,
+   103.4332,
+   113.108
+  ],
+  "age960__answer_right_minus_left__first30__B": [
+   0.0033,
+   -0.0618,
+   0.0664
+  ],
+  "age960__apart_minus_together__first30__B": [
+   2.814,
+   2.1901,
+   3.4564
+  ],
+  "age960__drop__no_control__left__first30__B": [
+   0.139,
+   0.0763,
+   0.2032
+  ],
+  "age960__drop__no_control__right__first30__B": [
+   0.1628,
+   0.0884,
+   0.241
+  ],
+  "age960__drop__no_left__left__first30__B": [
+   0.0589,
+   0.0173,
+   0.1019
+  ],
+  "age960__drop__no_left__right__first30__B": [
+   0.0598,
+   0.0155,
+   0.1085
+  ],
+  "age960__drop__no_right__left__first30__B": [
+   0.092,
+   0.0489,
+   0.1379
+  ],
+  "age960__drop__no_right__right__first30__B": [
+   0.1218,
+   0.0728,
+   0.1727
+  ],
+  "age960__drop_control__first30__B": [
+   0.1509,
+   0.083,
+   0.2206
+  ],
+  "age960__drop_other__first30__B": [
+   0.0759,
+   0.0431,
+   0.1105
+  ],
+  "age960__drop_own__first30__B": [
+   0.0903,
+   0.0572,
+   0.1242
+  ],
+  "age960__drop_own_minus_other__first30__B": [
+   0.0145,
+   -0.0011,
+   0.0282
+  ],
+  "age960__lean__first30__B": [
+   0.0014,
+   -0.1307,
+   0.1284
+  ],
+  "age960__lean_left_minus_right_side__first30__B": [
+   -0.1055,
+   -0.3001,
+   0.0924
+  ],
+  "age960__links_right_minus_left__first30__B": [
+   -0.0033,
+   -0.1445,
+   0.1329
+  ],
+  "age960__order_read__first30__B": [
+   0.7139,
+   0.6821,
+   0.7465
+  ],
+  "age960__order_read_far__first30__B": [
+   0.4923,
+   0.479,
+   0.5049
+  ],
+  "age960__order_shuffled__first30__B": [
+   0.497,
+   0.4907,
+   0.5034
+  ],
+  "age960__prefer_any__first30__B": [
+   26.6562,
+   20.6875,
+   32.5625
+  ],
+  "age960__prefer_both__first30__B": [
+   4.0312,
+   2.4062,
+   5.875
+  ],
+  "age960__prefer_left__first30__B": [
+   13.25,
+   7.9375,
+   18.9688
+  ],
+  "age960__prefer_right__first30__B": [
+   13.4062,
+   8.8438,
+   18.0938
+  ],
+  "age960__right_group_minus_left_group_column__first30__B": [
+   1.1484,
+   -0.5469,
+   2.8047
+  ],
+  "age960__same_in_both_halves__first30__B": [
+   0.881,
+   0.7806,
+   0.9521
+  ],
+  "age960__side_links__first30__B": [
+   -0.8182,
+   -1.0262,
+   -0.6098
+  ],
+  "age960__spikes__first30__B": [
+   108.8487,
+   100.7322,
+   116.6714
+  ],
+  "age960__answer_right_minus_left__first30__H": [
+   0.0139,
+   -0.0394,
+   0.063
+  ],
+  "age960__apart_minus_together__first30__H": [
+   2.2932,
+   1.7208,
+   2.9077
+  ],
+  "age960__drop__no_control__left__first30__H": [
+   0.1714,
+   0.1195,
+   0.2234
+  ],
+  "age960__drop__no_control__right__first30__H": [
+   0.1771,
+   0.1239,
+   0.2313
+  ],
+  "age960__drop__no_left__left__first30__H": [
+   0.0063,
+   -0.0367,
+   0.0499
+  ],
+  "age960__drop__no_left__right__first30__H": [
+   0.0115,
+   -0.0327,
+   0.0548
+  ],
+  "age960__drop__no_right__left__first30__H": [
+   0.0483,
+   0.0002,
+   0.0923
+  ],
+  "age960__drop__no_right__right__first30__H": [
+   0.0637,
+   0.0117,
+   0.1097
+  ],
+  "age960__drop_control__first30__H": [
+   0.1742,
+   0.1232,
+   0.2268
+  ],
+  "age960__drop_other__first30__H": [
+   0.0299,
+   -0.0111,
+   0.0649
+  ],
+  "age960__drop_own__first30__H": [
+   0.035,
+   -0.0062,
+   0.0702
+  ],
+  "age960__drop_own_minus_other__first30__H": [
+   0.0051,
+   -0.0081,
+   0.0188
+  ],
+  "age960__lean__first30__H": [
+   0.053,
+   -0.0381,
+   0.1412
+  ],
+  "age960__lean_left_minus_right_side__first30__H": [
+   0.1644,
+   -0.0235,
+   0.3678
+  ],
+  "age960__links_right_minus_left__first30__H": [
+   -0.0115,
+   -0.1377,
+   0.1208
+  ],
+  "age960__order_read__first30__H": [
+   0.727,
+   0.6989,
+   0.7549
+  ],
+  "age960__order_read_far__first30__H": [
+   0.488,
+   0.4726,
+   0.5034
+  ],
+  "age960__order_shuffled__first30__H": [
+   0.4989,
+   0.493,
+   0.5047
+  ],
+  "age960__prefer_any__first30__H": [
+   27.125,
+   20.718,
+   33.5625
+  ],
+  "age960__prefer_both__first30__H": [
+   5.0625,
+   2.7188,
+   7.75
+  ],
+  "age960__prefer_left__first30__H": [
+   11.6875,
+   7.1875,
+   16.75
+  ],
+  "age960__prefer_right__first30__H": [
+   15.4375,
+   10.375,
+   20.6562
+  ],
+  "age960__right_group_minus_left_group_column__first30__H": [
+   -0.7383,
+   -2.1836,
+   0.7267
+  ],
+  "age960__same_in_both_halves__first30__H": [
+   0.8778,
+   0.7983,
+   0.9394
+  ],
+  "age960__side_links__first30__H": [
+   -0.3877,
+   -0.6197,
+   -0.1598
+  ],
+  "age960__spikes__first30__H": [
+   109.6843,
+   102.606,
+   116.5266
+  ],
+  "age960__answer_right_minus_left__first30__S": [
+   -0.0442,
+   -0.0922,
+   -0.0003
+  ],
+  "age960__apart_minus_together__first30__S": [
+   2.2899,
+   1.7591,
+   2.8402
+  ],
+  "age960__drop__no_control__left__first30__S": [
+   0.2191,
+   0.1555,
+   0.2854
+  ],
+  "age960__drop__no_control__right__first30__S": [
+   0.1909,
+   0.1262,
+   0.2575
+  ],
+  "age960__drop__no_left__left__first30__S": [
+   0.0874,
+   0.0302,
+   0.1481
+  ],
+  "age960__drop__no_left__right__first30__S": [
+   0.0697,
+   0.0253,
+   0.1224
+  ],
+  "age960__drop__no_right__left__first30__S": [
+   0.0746,
+   0.0276,
+   0.1298
+  ],
+  "age960__drop__no_right__right__first30__S": [
+   0.0803,
+   0.0213,
+   0.1446
+  ],
+  "age960__drop_control__first30__S": [
+   0.205,
+   0.1417,
+   0.2705
+  ],
+  "age960__drop_other__first30__S": [
+   0.0722,
+   0.0362,
+   0.1218
+  ],
+  "age960__drop_own__first30__S": [
+   0.0838,
+   0.0444,
+   0.1329
+  ],
+  "age960__drop_own_minus_other__first30__S": [
+   0.0117,
+   -0.0055,
+   0.0304
+  ],
+  "age960__lean__first30__S": [
+   -0.0494,
+   -0.1504,
+   0.0444
+  ],
+  "age960__lean_left_minus_right_side__first30__S": [
+   0.0076,
+   -0.1596,
+   0.2006
+  ],
+  "age960__links_right_minus_left__first30__S": [
+   -0.0768,
+   -0.2192,
+   0.0664
+  ],
+  "age960__order_read__first30__S": [
+   0.7219,
+   0.6879,
+   0.7559
+  ],
+  "age960__order_read_far__first30__S": [
+   0.4978,
+   0.4851,
+   0.5101
+  ],
+  "age960__order_shuffled__first30__S": [
+   0.5024,
+   0.4976,
+   0.5076
+  ],
+  "age960__prefer_any__first30__S": [
+   26.3438,
+   20.7188,
+   32.0938
+  ],
+  "age960__prefer_both__first30__S": [
+   5.6562,
+   3.5312,
+   8.0625
+  ],
+  "age960__prefer_left__first30__S": [
+   14.7188,
+   10.5,
+   19.5
+  ],
+  "age960__prefer_right__first30__S": [
+   11.625,
+   7.5625,
+   15.907
+  ],
+  "age960__right_group_minus_left_group_column__first30__S": [
+   0.3047,
+   -1.1603,
+   1.7812
+  ],
+  "age960__same_in_both_halves__first30__S": [
+   0.8815,
+   0.7755,
+   0.9463
+  ],
+  "age960__side_links__first30__S": [
+   -0.9554,
+   -1.2015,
+   -0.6956
+  ],
+  "age960__spikes__first30__S": [
+   108.2155,
+   101.4358,
+   114.6403
+  ],
+  "age960__answer_right_minus_left__first30__N": [
+   -0.0033,
+   -0.0086,
+   0.0022
+  ],
+  "age960__apart_minus_together__first30__N": [
+   1.424,
+   1.036,
+   1.8689
+  ],
+  "age960__drop__no_control__left__first30__N": [
+   0.0602,
+   0.0414,
+   0.0779
+  ],
+  "age960__drop__no_control__right__first30__N": [
+   0.0575,
+   0.0357,
+   0.0786
+  ],
+  "age960__drop__no_left__left__first30__N": [
+   0.0075,
+   -0.0058,
+   0.0203
+  ],
+  "age960__drop__no_left__right__first30__N": [
+   0.0071,
+   -0.0083,
+   0.0226
+  ],
+  "age960__drop__no_right__left__first30__N": [
+   0.0172,
+   0.001,
+   0.0317
+  ],
+  "age960__drop__no_right__right__first30__N": [
+   0.0074,
+   -0.0127,
+   0.0239
+  ],
+  "age960__drop_control__first30__N": [
+   0.0588,
+   0.0395,
+   0.0775
+  ],
+  "age960__drop_other__first30__N": [
+   0.0122,
+   0.0003,
+   0.0234
+  ],
+  "age960__drop_own__first30__N": [
+   0.0075,
+   -0.0055,
+   0.0187
+  ],
+  "age960__drop_own_minus_other__first30__N": [
+   -0.0047,
+   -0.0111,
+   0.0014
+  ],
+  "age960__lean__first30__N": [
+   0.0017,
+   -0.0065,
+   0.01
+  ],
+  "age960__lean_left_minus_right_side__first30__N": [
+   -0.0008,
+   -0.0192,
+   0.0172
+  ],
+  "age960__links_right_minus_left__first30__N": [
+   -0.0096,
+   -0.0283,
+   0.0089
+  ],
+  "age960__order_read__first30__N": [
+   0.5482,
+   0.5383,
+   0.5578
+  ],
+  "age960__order_read_far__first30__N": [
+   0.5017,
+   0.4958,
+   0.5074
+  ],
+  "age960__order_shuffled__first30__N": [
+   0.498,
+   0.4931,
+   0.5028
+  ],
+  "age960__prefer_any__first30__N": [
+   0.4062,
+   0.25,
+   0.5625
+  ],
+  "age960__prefer_both__first30__N": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "age960__prefer_left__first30__N": [
+   0.1875,
+   0.0625,
+   0.3133
+  ],
+  "age960__prefer_right__first30__N": [
+   0.2188,
+   0.0938,
+   0.375
+  ],
+  "age960__right_group_minus_left_group_column__first30__N": [
+   0.2031,
+   -0.8867,
+   1.3126
+  ],
+  "age960__same_in_both_halves__first30__N": [
+   0.128,
+   0.0355,
+   0.2176
+  ],
+  "age960__side_links__first30__N": [
+   -0.0121,
+   -0.057,
+   0.0309
+  ],
+  "age960__spikes__first30__N": [
+   46.993,
+   45.7608,
+   48.2406
+  ],
+  "age960__lean__first30__R_minus_L": [
+   0.1497,
+   0.0619,
+   0.2428
+  ],
+  "age960__answer_right_minus_left__first30__R_minus_L": [
+   0.0347,
+   -0.017,
+   0.0891
+  ],
+  "age960__links_right_minus_left__first30__R_minus_L": [
+   0.3091,
+   0.1928,
+   0.4352
+  ],
+  "age960__prefer_both__first30__B_minus_S": [
+   -1.625,
+   -4.5312,
+   1.0938
+  ],
+  "age960__prefer_both__first30__H_minus_S": [
+   -0.5938,
+   -4.0625,
+   2.9062
+  ],
+  "age960__prefer_both__first30__B_minus_N": [
+   4.0312,
+   2.4062,
+   5.875
+  ],
+  "age960__drop_own_minus_other__first30__B_minus_S": [
+   0.0028,
+   -0.0174,
+   0.0221
+  ],
+  "age960__drop_own_minus_other__first30__H_minus_S": [
+   -0.0066,
+   -0.025,
+   0.0109
+  ],
+  "age960__drop_own_minus_other__first30__R_minus_S": [
+   0.0037,
+   -0.0193,
+   0.0259
+  ],
+  "age960__lean_left_minus_right_side__first30__H_minus_B": [
+   0.2699,
+   0.0969,
+   0.4521
+  ],
+  "age960__lean_left_minus_right_side__first30__H_minus_S": [
+   0.1568,
+   -0.1204,
+   0.4098
+  ],
+  "age960__order_read__first30__B_minus_S": [
+   -0.008,
+   -0.0424,
+   0.026
+  ],
+  "age960__order_read_far__first30__B_minus_S": [
+   -0.0055,
+   -0.022,
+   0.0113
+  ],
+  "age3840__answer_right_minus_left__first30__R": [
+   0.0146,
+   -0.0299,
+   0.0593
+  ],
+  "age3840__apart_minus_together__first30__R": [
+   2.8015,
+   2.2029,
+   3.431
+  ],
+  "age3840__drop__no_control__left__first30__R": [
+   0.1485,
+   0.0973,
+   0.2028
+  ],
+  "age3840__drop__no_control__right__first30__R": [
+   0.1671,
+   0.1087,
+   0.2282
+  ],
+  "age3840__drop__no_left__left__first30__R": [
+   0.0408,
+   0.0035,
+   0.0813
+  ],
+  "age3840__drop__no_left__right__first30__R": [
+   0.0514,
+   0.0204,
+   0.086
+  ],
+  "age3840__drop__no_right__left__first30__R": [
+   0.0847,
+   0.0397,
+   0.1337
+  ],
+  "age3840__drop__no_right__right__first30__R": [
+   0.113,
+   0.0609,
+   0.1713
+  ],
+  "age3840__drop_control__first30__R": [
+   0.1578,
+   0.1069,
+   0.2127
+  ],
+  "age3840__drop_other__first30__R": [
+   0.068,
+   0.0391,
+   0.0991
+  ],
+  "age3840__drop_own__first30__R": [
+   0.0769,
+   0.0422,
+   0.1127
+  ],
+  "age3840__drop_own_minus_other__first30__R": [
+   0.0089,
+   -0.0008,
+   0.0183
+  ],
+  "age3840__lean__first30__R": [
+   0.0533,
+   -0.0111,
+   0.1206
+  ],
+  "age3840__lean_left_minus_right_side__first30__R": [
+   -0.0933,
+   -0.2739,
+   0.0788
+  ],
+  "age3840__links_right_minus_left__first30__R": [
+   0.173,
+   0.0687,
+   0.2787
+  ],
+  "age3840__order_read__first30__R": [
+   0.7072,
+   0.6792,
+   0.736
+  ],
+  "age3840__order_read_far__first30__R": [
+   0.4814,
+   0.465,
+   0.4977
+  ],
+  "age3840__order_shuffled__first30__R": [
+   0.4928,
+   0.4874,
+   0.4984
+  ],
+  "age3840__prefer_any__first30__R": [
+   20.5938,
+   16.4375,
+   24.7188
+  ],
+  "age3840__prefer_both__first30__R": [
+   4.4375,
+   2.875,
+   6.125
+  ],
+  "age3840__prefer_left__first30__R": [
+   8.625,
+   5.9688,
+   11.5938
+  ],
+  "age3840__prefer_right__first30__R": [
+   11.9688,
+   8.4062,
+   15.6562
+  ],
+  "age3840__right_group_minus_left_group_column__first30__R": [
+   0.4727,
+   -1.2071,
+   2.1681
+  ],
+  "age3840__same_in_both_halves__first30__R": [
+   0.9078,
+   0.8489,
+   0.9521
+  ],
+  "age3840__side_links__first30__R": [
+   -0.4266,
+   -0.7174,
+   -0.1513
+  ],
+  "age3840__spikes__first30__R": [
+   107.3673,
+   100.5965,
+   114.3244
+  ],
+  "age3840__answer_right_minus_left__first30__L": [
+   -0.06,
+   -0.1053,
+   -0.0162
+  ],
+  "age3840__apart_minus_together__first30__L": [
+   2.6909,
+   2.1823,
+   3.2316
+  ],
+  "age3840__drop__no_control__left__first30__L": [
+   0.2019,
+   0.1459,
+   0.2607
+  ],
+  "age3840__drop__no_control__right__first30__L": [
+   0.2016,
+   0.1345,
+   0.2708
+  ],
+  "age3840__drop__no_left__left__first30__L": [
+   0.0646,
+   0.0082,
+   0.1199
+  ],
+  "age3840__drop__no_left__right__first30__L": [
+   0.0387,
+   -0.016,
+   0.0943
+  ],
+  "age3840__drop__no_right__left__first30__L": [
+   0.0412,
+   0.0019,
+   0.0836
+  ],
+  "age3840__drop__no_right__right__first30__L": [
+   0.0626,
+   0.0204,
+   0.1079
+  ],
+  "age3840__drop_control__first30__L": [
+   0.2018,
+   0.1419,
+   0.2642
+  ],
+  "age3840__drop_other__first30__L": [
+   0.0399,
+   0.0088,
+   0.0738
+  ],
+  "age3840__drop_own__first30__L": [
+   0.0636,
+   0.0323,
+   0.097
+  ],
+  "age3840__drop_own_minus_other__first30__L": [
+   0.0236,
+   0.0087,
+   0.039
+  ],
+  "age3840__lean__first30__L": [
+   -0.1221,
+   -0.2098,
+   -0.0362
+  ],
+  "age3840__lean_left_minus_right_side__first30__L": [
+   0.14,
+   -0.0124,
+   0.2924
+  ],
+  "age3840__links_right_minus_left__first30__L": [
+   -0.1117,
+   -0.2451,
+   0.0217
+  ],
+  "age3840__order_read__first30__L": [
+   0.722,
+   0.6913,
+   0.7536
+  ],
+  "age3840__order_read_far__first30__L": [
+   0.4952,
+   0.482,
+   0.5085
+  ],
+  "age3840__order_shuffled__first30__L": [
+   0.5022,
+   0.4976,
+   0.5066
+  ],
+  "age3840__prefer_any__first30__L": [
+   27.375,
+   21.093,
+   33.625
+  ],
+  "age3840__prefer_both__first30__L": [
+   4.8125,
+   2.9375,
+   6.8125
+  ],
+  "age3840__prefer_left__first30__L": [
+   17.9688,
+   13.0,
+   23.282
+  ],
+  "age3840__prefer_right__first30__L": [
+   9.4062,
+   5.2812,
+   14.0938
+  ],
+  "age3840__right_group_minus_left_group_column__first30__L": [
+   -1.0352,
+   -2.6641,
+   0.6484
+  ],
+  "age3840__same_in_both_halves__first30__L": [
+   0.8994,
+   0.8518,
+   0.9389
+  ],
+  "age3840__side_links__first30__L": [
+   -0.7749,
+   -1.0238,
+   -0.5398
+  ],
+  "age3840__spikes__first30__L": [
+   107.1227,
+   100.5168,
+   113.8062
+  ],
+  "age3840__answer_right_minus_left__first30__B": [
+   -0.041,
+   -0.1069,
+   0.0295
+  ],
+  "age3840__apart_minus_together__first30__B": [
+   2.4512,
+   1.9604,
+   2.9555
+  ],
+  "age3840__drop__no_control__left__first30__B": [
+   0.21,
+   0.157,
+   0.2637
+  ],
+  "age3840__drop__no_control__right__first30__B": [
+   0.199,
+   0.1453,
+   0.253
+  ],
+  "age3840__drop__no_left__left__first30__B": [
+   0.0343,
+   -0.0142,
+   0.0849
+  ],
+  "age3840__drop__no_left__right__first30__B": [
+   0.0265,
+   -0.0138,
+   0.0721
+  ],
+  "age3840__drop__no_right__left__first30__B": [
+   0.0638,
+   0.0286,
+   0.1055
+  ],
+  "age3840__drop__no_right__right__first30__B": [
+   0.1033,
+   0.059,
+   0.1521
+  ],
+  "age3840__drop_control__first30__B": [
+   0.2045,
+   0.1522,
+   0.2578
+  ],
+  "age3840__drop_other__first30__B": [
+   0.0452,
+   0.0185,
+   0.074
+  ],
+  "age3840__drop_own__first30__B": [
+   0.0688,
+   0.0352,
+   0.1035
+  ],
+  "age3840__drop_own_minus_other__first30__B": [
+   0.0236,
+   0.0095,
+   0.0383
+  ],
+  "age3840__lean__first30__B": [
+   -0.0416,
+   -0.1463,
+   0.0652
+  ],
+  "age3840__lean_left_minus_right_side__first30__B": [
+   0.1456,
+   -0.0075,
+   0.3101
+  ],
+  "age3840__links_right_minus_left__first30__B": [
+   0.0012,
+   -0.1416,
+   0.139
+  ],
+  "age3840__order_read__first30__B": [
+   0.7195,
+   0.6931,
+   0.7458
+  ],
+  "age3840__order_read_far__first30__B": [
+   0.4941,
+   0.4799,
+   0.5079
+  ],
+  "age3840__order_shuffled__first30__B": [
+   0.4991,
+   0.4932,
+   0.5052
+  ],
+  "age3840__prefer_any__first30__B": [
+   29.25,
+   22.75,
+   35.7188
+  ],
+  "age3840__prefer_both__first30__B": [
+   5.875,
+   3.375,
+   8.5938
+  ],
+  "age3840__prefer_left__first30__B": [
+   17.375,
+   12.5625,
+   22.3125
+  ],
+  "age3840__prefer_right__first30__B": [
+   11.875,
+   6.9375,
+   17.4375
+  ],
+  "age3840__right_group_minus_left_group_column__first30__B": [
+   -1.1094,
+   -2.5078,
+   0.3828
+  ],
+  "age3840__same_in_both_halves__first30__B": [
+   0.9066,
+   0.8725,
+   0.9373
+  ],
+  "age3840__side_links__first30__B": [
+   -0.8561,
+   -1.0583,
+   -0.6493
+  ],
+  "age3840__spikes__first30__B": [
+   104.174,
+   97.1338,
+   110.9402
+  ],
+  "age3840__answer_right_minus_left__first30__H": [
+   -0.0353,
+   -0.0875,
+   0.0206
+  ],
+  "age3840__apart_minus_together__first30__H": [
+   2.9696,
+   2.4535,
+   3.4857
+  ],
+  "age3840__drop__no_control__left__first30__H": [
+   0.1617,
+   0.1005,
+   0.222
+  ],
+  "age3840__drop__no_control__right__first30__H": [
+   0.1563,
+   0.0958,
+   0.2161
+  ],
+  "age3840__drop__no_left__left__first30__H": [
+   0.0679,
+   0.0239,
+   0.1117
+  ],
+  "age3840__drop__no_left__right__first30__H": [
+   0.0453,
+   0.0046,
+   0.0872
+  ],
+  "age3840__drop__no_right__left__first30__H": [
+   0.0852,
+   0.046,
+   0.131
+  ],
+  "age3840__drop__no_right__right__first30__H": [
+   0.0964,
+   0.0524,
+   0.1468
+  ],
+  "age3840__drop_control__first30__H": [
+   0.159,
+   0.0995,
+   0.2175
+  ],
+  "age3840__drop_other__first30__H": [
+   0.0653,
+   0.04,
+   0.0903
+  ],
+  "age3840__drop_own__first30__H": [
+   0.0822,
+   0.0519,
+   0.1124
+  ],
+  "age3840__drop_own_minus_other__first30__H": [
+   0.0169,
+   0.0038,
+   0.0315
+  ],
+  "age3840__lean__first30__H": [
+   -0.0446,
+   -0.1157,
+   0.0283
+  ],
+  "age3840__lean_left_minus_right_side__first30__H": [
+   0.2097,
+   -0.0053,
+   0.4278
+  ],
+  "age3840__links_right_minus_left__first30__H": [
+   -0.0043,
+   -0.1388,
+   0.1326
+  ],
+  "age3840__order_read__first30__H": [
+   0.7126,
+   0.682,
+   0.7413
+  ],
+  "age3840__order_read_far__first30__H": [
+   0.4924,
+   0.4727,
+   0.5125
+  ],
+  "age3840__order_shuffled__first30__H": [
+   0.5003,
+   0.4948,
+   0.5056
+  ],
+  "age3840__prefer_any__first30__H": [
+   22.75,
+   17.4055,
+   28.25
+  ],
+  "age3840__prefer_both__first30__H": [
+   4.5625,
+   2.5,
+   6.9062
+  ],
+  "age3840__prefer_left__first30__H": [
+   13.7188,
+   9.5938,
+   18.0938
+  ],
+  "age3840__prefer_right__first30__H": [
+   9.0312,
+   5.4375,
+   13.0
+  ],
+  "age3840__right_group_minus_left_group_column__first30__H": [
+   -1.8828,
+   -3.4767,
+   -0.1875
+  ],
+  "age3840__same_in_both_halves__first30__H": [
+   0.8774,
+   0.8253,
+   0.923
+  ],
+  "age3840__side_links__first30__H": [
+   -0.4334,
+   -0.6766,
+   -0.1957
+  ],
+  "age3840__spikes__first30__H": [
+   107.5267,
+   98.6434,
+   116.4328
+  ],
+  "age3840__answer_right_minus_left__first30__S": [
+   -0.0514,
+   -0.0898,
+   -0.0179
+  ],
+  "age3840__apart_minus_together__first30__S": [
+   2.067,
+   1.4677,
+   2.7175
+  ],
+  "age3840__drop__no_control__left__first30__S": [
+   0.21,
+   0.1296,
+   0.2944
+  ],
+  "age3840__drop__no_control__right__first30__S": [
+   0.1709,
+   0.0658,
+   0.2726
+  ],
+  "age3840__drop__no_left__left__first30__S": [
+   0.1472,
+   0.0725,
+   0.2236
+  ],
+  "age3840__drop__no_left__right__first30__S": [
+   0.112,
+   0.0378,
+   0.1919
+  ],
+  "age3840__drop__no_right__left__first30__S": [
+   0.1233,
+   0.0444,
+   0.2108
+  ],
+  "age3840__drop__no_right__right__first30__S": [
+   0.1191,
+   0.0299,
+   0.2143
+  ],
+  "age3840__drop_control__first30__S": [
+   0.1905,
+   0.0992,
+   0.2824
+  ],
+  "age3840__drop_other__first30__S": [
+   0.1176,
+   0.0556,
+   0.1897
+  ],
+  "age3840__drop_own__first30__S": [
+   0.1332,
+   0.0675,
+   0.2058
+  ],
+  "age3840__drop_own_minus_other__first30__S": [
+   0.0156,
+   -0.0029,
+   0.0337
+  ],
+  "age3840__lean__first30__S": [
+   -0.0492,
+   -0.1197,
+   0.0267
+  ],
+  "age3840__lean_left_minus_right_side__first30__S": [
+   0.0366,
+   -0.1125,
+   0.1787
+  ],
+  "age3840__links_right_minus_left__first30__S": [
+   -0.0862,
+   -0.2508,
+   0.0747
+  ],
+  "age3840__order_read__first30__S": [
+   0.7058,
+   0.6687,
+   0.7411
+  ],
+  "age3840__order_read_far__first30__S": [
+   0.4948,
+   0.4827,
+   0.5069
+  ],
+  "age3840__order_shuffled__first30__S": [
+   0.5003,
+   0.4947,
+   0.5062
+  ],
+  "age3840__prefer_any__first30__S": [
+   20.4062,
+   15.125,
+   25.75
+  ],
+  "age3840__prefer_both__first30__S": [
+   5.0,
+   3.25,
+   6.8125
+  ],
+  "age3840__prefer_left__first30__S": [
+   12.9062,
+   9.4062,
+   16.5938
+  ],
+  "age3840__prefer_right__first30__S": [
+   7.5,
+   4.25,
+   11.25
+  ],
+  "age3840__right_group_minus_left_group_column__first30__S": [
+   -0.1523,
+   -1.5977,
+   1.254
+  ],
+  "age3840__same_in_both_halves__first30__S": [
+   0.8304,
+   0.717,
+   0.9212
+  ],
+  "age3840__side_links__first30__S": [
+   -0.9819,
+   -1.2482,
+   -0.703
+  ],
+  "age3840__spikes__first30__S": [
+   114.4566,
+   102.1321,
+   130.6175
+  ],
+  "age3840__answer_right_minus_left__first30__N": [
+   -0.0012,
+   -0.0094,
+   0.0067
+  ],
+  "age3840__apart_minus_together__first30__N": [
+   1.5854,
+   1.1279,
+   2.085
+  ],
+  "age3840__drop__no_control__left__first30__N": [
+   0.0539,
+   0.0282,
+   0.0815
+  ],
+  "age3840__drop__no_control__right__first30__N": [
+   0.0485,
+   0.0206,
+   0.078
+  ],
+  "age3840__drop__no_left__left__first30__N": [
+   0.011,
+   -0.0091,
+   0.0315
+  ],
+  "age3840__drop__no_left__right__first30__N": [
+   0.0064,
+   -0.0154,
+   0.0285
+  ],
+  "age3840__drop__no_right__left__first30__N": [
+   0.0087,
+   -0.0066,
+   0.0238
+  ],
+  "age3840__drop__no_right__right__first30__N": [
+   0.0035,
+   -0.0124,
+   0.019
+  ],
+  "age3840__drop_control__first30__N": [
+   0.0512,
+   0.025,
+   0.079
+  ],
+  "age3840__drop_other__first30__N": [
+   0.0076,
+   -0.0035,
+   0.0186
+  ],
+  "age3840__drop_own__first30__N": [
+   0.0072,
+   -0.0049,
+   0.0191
+  ],
+  "age3840__drop_own_minus_other__first30__N": [
+   -0.0003,
+   -0.0059,
+   0.0053
+  ],
+  "age3840__lean__first30__N": [
+   -0.0024,
+   -0.0126,
+   0.0074
+  ],
+  "age3840__lean_left_minus_right_side__first30__N": [
+   -0.0077,
+   -0.0294,
+   0.0138
+  ],
+  "age3840__links_right_minus_left__first30__N": [
+   -0.0197,
+   -0.0549,
+   0.0145
+  ],
+  "age3840__order_read__first30__N": [
+   0.5518,
+   0.5396,
+   0.5641
+  ],
+  "age3840__order_read_far__first30__N": [
+   0.4989,
+   0.4917,
+   0.5061
+  ],
+  "age3840__order_shuffled__first30__N": [
+   0.5021,
+   0.497,
+   0.5074
+  ],
+  "age3840__prefer_any__first30__N": [
+   0.5312,
+   0.1875,
+   0.9688
+  ],
+  "age3840__prefer_both__first30__N": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "age3840__prefer_left__first30__N": [
+   0.25,
+   0.0312,
+   0.5312
+  ],
+  "age3840__prefer_right__first30__N": [
+   0.2812,
+   0.0312,
+   0.6562
+  ],
+  "age3840__right_group_minus_left_group_column__first30__N": [
+   0.3164,
+   -0.9102,
+   1.5117
+  ],
+  "age3840__same_in_both_halves__first30__N": [
+   0.3056,
+   0.1902,
+   0.4145
+  ],
+  "age3840__side_links__first30__N": [
+   -0.0465,
+   -0.1335,
+   0.0368
+  ],
+  "age3840__spikes__first30__N": [
+   48.024,
+   46.348,
+   49.8273
+  ],
+  "age3840__lean__first30__R_minus_L": [
+   0.1753,
+   0.091,
+   0.2606
+  ],
+  "age3840__answer_right_minus_left__first30__R_minus_L": [
+   0.0746,
+   0.0173,
+   0.1344
+  ],
+  "age3840__links_right_minus_left__first30__R_minus_L": [
+   0.2847,
+   0.1554,
+   0.4249
+  ],
+  "age3840__prefer_both__first30__B_minus_S": [
+   0.875,
+   -1.9688,
+   4.0312
+  ],
+  "age3840__prefer_both__first30__H_minus_S": [
+   -0.4375,
+   -2.8125,
+   2.0
+  ],
+  "age3840__prefer_both__first30__B_minus_N": [
+   5.875,
+   3.375,
+   8.5938
+  ],
+  "age3840__drop_own_minus_other__first30__B_minus_S": [
+   0.008,
+   -0.0133,
+   0.0294
+  ],
+  "age3840__drop_own_minus_other__first30__H_minus_S": [
+   0.0013,
+   -0.0198,
+   0.0215
+  ],
+  "age3840__drop_own_minus_other__first30__R_minus_S": [
+   -0.0067,
+   -0.0284,
+   0.0152
+  ],
+  "age3840__lean_left_minus_right_side__first30__H_minus_B": [
+   0.0641,
+   -0.0873,
+   0.2151
+  ],
+  "age3840__lean_left_minus_right_side__first30__H_minus_S": [
+   0.1732,
+   -0.0581,
+   0.3899
+  ],
+  "age3840__order_read__first30__B_minus_S": [
+   0.0136,
+   -0.0181,
+   0.046
+  ],
+  "age3840__order_read_far__first30__B_minus_S": [
+   -0.0007,
+   -0.02,
+   0.0184
+  ],
+  "age240__side_links__first30__H_minus_S": [
+   0.6018,
+   0.3832,
+   0.8224
+  ],
+  "age960__side_links__first30__H_minus_S": [
+   0.5677,
+   0.364,
+   0.7588
+  ],
+  "age3840__side_links__first30__H_minus_S": [
+   0.5485,
+   0.3295,
+   0.7567
+  ],
+  "age240__side_links__first30__H_minus_B": [
+   0.3806,
+   0.1583,
+   0.5989
+  ],
+  "age960__side_links__first30__H_minus_B": [
+   0.4305,
+   0.2083,
+   0.6564
+  ],
+  "age3840__side_links__first30__H_minus_B": [
+   0.4227,
+   0.1866,
+   0.6661
+  ],
+  "grow__lean__first30__R_minus_L__age960_minus_age240": [
+   0.0415,
+   -0.0806,
+   0.174
+  ],
+  "grow__lean__first30__R_minus_L__age3840_minus_age240": [
+   0.067,
+   -0.0427,
+   0.1756
+  ],
+  "grow__lean_left_minus_right_side__first30__H_minus_S__age960_minus_age240": [
+   -0.1026,
+   -0.2767,
+   0.057
+  ],
+  "grow__lean_left_minus_right_side__first30__H_minus_S__age3840_minus_age240": [
+   -0.0863,
+   -0.2593,
+   0.0787
+  ],
+  "grow__drop_own_minus_other__first30__B_minus_S__age960_minus_age240": [
+   0.0029,
+   -0.0203,
+   0.0258
+  ],
+  "grow__drop_own_minus_other__first30__B_minus_S__age3840_minus_age240": [
+   0.0081,
+   -0.0156,
+   0.0309
+  ],
+  "grow__drop_own_minus_other__first30__H_minus_S__age960_minus_age240": [
+   -0.0129,
+   -0.0363,
+   0.01
+  ],
+  "grow__drop_own_minus_other__first30__H_minus_S__age3840_minus_age240": [
+   -0.005,
+   -0.0287,
+   0.0185
+  ],
+  "grow__prefer_both__first30__B_minus_S__age960_minus_age240": [
+   -2.0625,
+   -5.7812,
+   1.5625
+  ],
+  "grow__prefer_both__first30__B_minus_S__age3840_minus_age240": [
+   0.4375,
+   -2.3125,
+   3.25
+  ],
+  "grow__links_right_minus_left__first30__R_minus_L__age960_minus_age240": [
+   0.0326,
+   -0.0305,
+   0.1022
+  ],
+  "grow__links_right_minus_left__first30__R_minus_L__age3840_minus_age240": [
+   0.0082,
+   -0.0817,
+   0.1031
+  ],
+  "grow__side_links__first30__H_minus_S__age960_minus_age240": [
+   -0.0341,
+   -0.1456,
+   0.0696
+  ],
+  "grow__side_links__first30__H_minus_S__age3840_minus_age240": [
+   -0.0533,
+   -0.2255,
+   0.1056
+  ],
+  "grow__side_links__first30__H_minus_B__age960_minus_age240": [
+   0.0499,
+   -0.025,
+   0.1268
+  ],
+  "grow__side_links__first30__H_minus_B__age3840_minus_age240": [
+   0.0421,
+   -0.0566,
+   0.1421
+  ]
+ }
+}

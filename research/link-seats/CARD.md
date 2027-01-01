@@ -5,8 +5,8 @@ question = "新しい順を教え続けても、場はつながりを生やし�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6"]
-prs = [374, 378, 388, 398, 422]
+branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6", "claude-duet/link-seats-exp7"]
+prs = [374, 378, 388, 398, 422, 429]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -30,7 +30,9 @@ updated = 2027-01-01
 
 9. **場所を取り合うと、戻ってくる順は残り、戻らない順は消える。新しい順が十分に入り続けるかは、決まらない。** 新しい順が最初の順の場所を 1 つ使うとき、1 度だけ教えた順は 15 → 0 ポイント。約 7 分ごとに教え直した順は、1 時間後、次に戻る直前にも 15 残る。新しい順は 11 入る（生まれたての場は 16）が、半分より多いとは言いきれない（C026〜C029）。
 
-くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)、実験6の[報告](notes/exp6_20270101.md)と[計画](notes/exp6_plan_20270101.md)。次は、戻る間隔を延ばすとどれだけ残るかを、小さく試す。
+10. **戻る間隔が約 20 分まで広がると、残るとは言えない。薄れにくくする決まりを足しても、決まらない。** 教え直した順は、約 20 分のあいだの後ろ半分で 17 → 4 ポイント。「間をあけて教え直されたつながりは薄れにくくなる」決まりを足すと 7 で、差ははっきりしない（C030〜C033）。そのかわり、新しい順の入る量は 13 → 6 に減った（C034。線は決めていなかった）。
+
+くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)、実験6の[報告](notes/exp6_20270101.md)と[計画](notes/exp6_plan_20270101.md)、実験7の[報告](notes/exp7_20270101.md)と[計画](notes/exp7_plan_20270101.md)。次は、全部のつながりをゆっくり薄れさせるとどうなるかを、小さく試す。
 
 目標「初期化なしで24時間、学習・記憶・忘却・適応を続ける」（ゆうきさん、2026-12-31）に向けた、ロードマップからの研究の 1 つ。
 

@@ -1,0 +1,906 @@
+{
+ "exp4__spread_of_preferences__R": [
+  0.3813,
+  0.3185,
+  0.4474
+ ],
+ "exp4__spread_of_link_direction__R": [
+  2.8854,
+  2.7943,
+  2.9732
+ ],
+ "exp4__links_predict_preference_r__R": [
+  0.145,
+  0.0638,
+  0.2231
+ ],
+ "exp4__side_swing_between_fields__R": 0.3818,
+ "exp4__spread_of_preferences__L": [
+  0.4156,
+  0.3573,
+  0.4789
+ ],
+ "exp4__spread_of_link_direction__L": [
+  2.8841,
+  2.792,
+  2.9711
+ ],
+ "exp4__links_predict_preference_r__L": [
+  0.1389,
+  0.0391,
+  0.2359
+ ],
+ "exp4__side_swing_between_fields__L": 0.4559,
+ "exp4__spread_of_preferences__B": [
+  0.4391,
+  0.3526,
+  0.5301
+ ],
+ "exp4__spread_of_link_direction__B": [
+  2.839,
+  2.7531,
+  2.9248
+ ],
+ "exp4__links_predict_preference_r__B": [
+  0.1912,
+  0.1065,
+  0.28
+ ],
+ "exp4__side_swing_between_fields__B": 0.5669,
+ "exp4__spread_of_preferences__H": [
+  0.3996,
+  0.3173,
+  0.4899
+ ],
+ "exp4__spread_of_link_direction__H": [
+  2.9326,
+  2.841,
+  3.0261
+ ],
+ "exp4__links_predict_preference_r__H": [
+  0.1405,
+  0.0295,
+  0.2489
+ ],
+ "exp4__side_swing_between_fields__H": 0.5125,
+ "exp4__spread_of_preferences__S": [
+  0.4111,
+  0.339,
+  0.4924
+ ],
+ "exp4__spread_of_link_direction__S": [
+  2.8995,
+  2.8062,
+  2.9919
+ ],
+ "exp4__links_predict_preference_r__S": [
+  0.2074,
+  0.1381,
+  0.2772
+ ],
+ "exp4__side_swing_between_fields__S": 0.4359,
+ "exp4__spread_of_preferences__N": [
+  0.0849,
+  0.0796,
+  0.0901
+ ],
+ "exp4__spread_of_link_direction__N": [
+  0.4482,
+  0.4234,
+  0.4749
+ ],
+ "exp4__links_predict_preference_r__N": [
+  -0.0188,
+  -0.0632,
+  0.0287
+ ],
+ "exp4__side_swing_between_fields__N": 0.0501,
+ "exp4__maps_alike_r__R_L": [
+  0.1282,
+  0.0003,
+  0.2515
+ ],
+ "exp4__link_direction__R_minus_L": [
+  0.6706,
+  0.2603,
+  1.0519
+ ],
+ "exp4__preference__R_minus_L": [
+  0.2304,
+  0.1306,
+  0.3343
+ ],
+ "exp4__preference_per_link_direction__R_L": [
+  0.0431,
+  0.0209,
+  0.0676
+ ],
+ "exp4__side__R_minus_L": [
+  0.184,
+  -0.0003,
+  0.3487
+ ],
+ "exp4__side_swing_of_the_difference__R_minus_L": 0.5143,
+ "exp4__maps_alike_r__B_S": [
+  0.3808,
+  0.2535,
+  0.4991
+ ],
+ "exp4__link_direction__B_minus_S": [
+  0.201,
+  -0.1519,
+  0.566
+ ],
+ "exp4__preference__B_minus_S": [
+  0.0178,
+  -0.0697,
+  0.1076
+ ],
+ "exp4__preference_per_link_direction__B_S": [
+  0.0372,
+  0.018,
+  0.0569
+ ],
+ "exp4__side__B_minus_S": [
+  -0.0658,
+  -0.2167,
+  0.0744
+ ],
+ "exp4__side_swing_of_the_difference__B_minus_S": 0.4255,
+ "exp4__maps_alike_r__H_B": [
+  0.2164,
+  0.0913,
+  0.342
+ ],
+ "exp4__link_direction__H_minus_B": [
+  -0.2149,
+  -0.5555,
+  0.0997
+ ],
+ "exp4__preference__H_minus_B": [
+  0.014,
+  -0.0703,
+  0.0983
+ ],
+ "exp4__preference_per_link_direction__H_B": [
+  0.0287,
+  0.003,
+  0.0576
+ ],
+ "exp4__side__H_minus_B": [
+  0.0086,
+  -0.1871,
+  0.1993
+ ],
+ "exp4__side_swing_of_the_difference__H_minus_B": 0.5595,
+ "exp4__maps_alike_r__H_S": [
+  0.259,
+  0.1061,
+  0.402
+ ],
+ "exp4__link_direction__H_minus_S": [
+  -0.0139,
+  -0.3347,
+  0.3022
+ ],
+ "exp4__preference__H_minus_S": [
+  0.0318,
+  -0.0411,
+  0.1031
+ ],
+ "exp4__preference_per_link_direction__H_S": [
+  0.0143,
+  -0.0005,
+  0.0306
+ ],
+ "exp4__side__H_minus_S": [
+  -0.0572,
+  -0.1935,
+  0.0835
+ ],
+ "exp4__side_swing_of_the_difference__H_minus_S": 0.4056,
+ "exp4__maps_alike_r__S_N": [
+  -0.0061,
+  -0.0914,
+  0.078
+ ],
+ "exp4__link_direction__S_minus_N": [
+  0.0102,
+  -0.3415,
+  0.3713
+ ],
+ "exp4__preference__S_minus_N": [
+  -0.0185,
+  -0.0979,
+  0.0623
+ ],
+ "exp4__preference_per_link_direction__S_N": [
+  0.0346,
+  0.0191,
+  0.0525
+ ],
+ "exp4__side__S_minus_N": [
+  0.0071,
+  -0.1445,
+  0.1571
+ ],
+ "exp4__side_swing_of_the_difference__S_minus_N": 0.4404,
+ "exp5_age240__spread_of_preferences__R": [
+  0.4515,
+  0.387,
+  0.5244
+ ],
+ "exp5_age240__spread_of_link_direction__R": [
+  3.0047,
+  2.926,
+  3.0852
+ ],
+ "exp5_age240__links_predict_preference_r__R": [
+  0.2327,
+  0.1458,
+  0.3169
+ ],
+ "exp5_age240__side_swing_between_fields__R": 0.5892,
+ "exp5_age240__spread_of_preferences__L": [
+  0.4475,
+  0.3822,
+  0.515
+ ],
+ "exp5_age240__spread_of_link_direction__L": [
+  2.951,
+  2.8539,
+  3.0501
+ ],
+ "exp5_age240__links_predict_preference_r__L": [
+  0.2389,
+  0.1691,
+  0.3075
+ ],
+ "exp5_age240__side_swing_between_fields__L": 0.445,
+ "exp5_age240__spread_of_preferences__B": [
+  0.4457,
+  0.3912,
+  0.5013
+ ],
+ "exp5_age240__spread_of_link_direction__B": [
+  2.9279,
+  2.8236,
+  3.0369
+ ],
+ "exp5_age240__links_predict_preference_r__B": [
+  0.1979,
+  0.1324,
+  0.2639
+ ],
+ "exp5_age240__side_swing_between_fields__B": 0.4723,
+ "exp5_age240__spread_of_preferences__H": [
+  0.4521,
+  0.3826,
+  0.5254
+ ],
+ "exp5_age240__spread_of_link_direction__H": [
+  2.9421,
+  2.8548,
+  3.0301
+ ],
+ "exp5_age240__links_predict_preference_r__H": [
+  0.1523,
+  0.0774,
+  0.2258
+ ],
+ "exp5_age240__side_swing_between_fields__H": 0.5884,
+ "exp5_age240__spread_of_preferences__S": [
+  0.4508,
+  0.3811,
+  0.5214
+ ],
+ "exp5_age240__spread_of_link_direction__S": [
+  2.8858,
+  2.7835,
+  2.9898
+ ],
+ "exp5_age240__links_predict_preference_r__S": [
+  0.249,
+  0.1743,
+  0.3232
+ ],
+ "exp5_age240__side_swing_between_fields__S": 0.4788,
+ "exp5_age240__spread_of_preferences__N": [
+  0.0822,
+  0.0771,
+  0.0876
+ ],
+ "exp5_age240__spread_of_link_direction__N": [
+  0.4398,
+  0.4126,
+  0.4663
+ ],
+ "exp5_age240__links_predict_preference_r__N": [
+  0.0244,
+  -0.0158,
+  0.0654
+ ],
+ "exp5_age240__side_swing_between_fields__N": 0.0555,
+ "exp5_age240__maps_alike_r__R_L": [
+  0.2418,
+  0.1151,
+  0.3647
+ ],
+ "exp5_age240__link_direction__R_minus_L": [
+  0.6834,
+  0.394,
+  0.9761
+ ],
+ "exp5_age240__preference__R_minus_L": [
+  0.1083,
+  0.0116,
+  0.2096
+ ],
+ "exp5_age240__preference_per_link_direction__R_L": [
+  0.0513,
+  0.0301,
+  0.0735
+ ],
+ "exp5_age240__side__R_minus_L": [
+  0.0884,
+  -0.1344,
+  0.3238
+ ],
+ "exp5_age240__side_swing_of_the_difference__R_minus_L": 0.6794,
+ "exp5_age240__maps_alike_r__B_S": [
+  0.3648,
+  0.2169,
+  0.5089
+ ],
+ "exp5_age240__link_direction__B_minus_S": [
+  0.2241,
+  -0.1451,
+  0.6318
+ ],
+ "exp5_age240__preference__B_minus_S": [
+  0.0522,
+  -0.0796,
+  0.2166
+ ],
+ "exp5_age240__preference_per_link_direction__B_S": [
+  0.04,
+  0.0193,
+  0.0605
+ ],
+ "exp5_age240__side__B_minus_S": [
+  0.0713,
+  -0.1212,
+  0.2527
+ ],
+ "exp5_age240__side_swing_of_the_difference__B_minus_S": 0.5547,
+ "exp5_age240__maps_alike_r__H_B": [
+  0.3448,
+  0.2043,
+  0.4795
+ ],
+ "exp5_age240__link_direction__H_minus_B": [
+  -0.11,
+  -0.5813,
+  0.3318
+ ],
+ "exp5_age240__preference__H_minus_B": [
+  -0.0704,
+  -0.1999,
+  0.0511
+ ],
+ "exp5_age240__preference_per_link_direction__H_B": [
+  0.0369,
+  0.0186,
+  0.0549
+ ],
+ "exp5_age240__side__H_minus_B": [
+  0.1881,
+  0.0467,
+  0.3369
+ ],
+ "exp5_age240__side_swing_of_the_difference__H_minus_B": 0.4213,
+ "exp5_age240__maps_alike_r__H_S": [
+  0.2374,
+  0.1091,
+  0.3714
+ ],
+ "exp5_age240__link_direction__H_minus_S": [
+  0.1141,
+  -0.2856,
+  0.5227
+ ],
+ "exp5_age240__preference__H_minus_S": [
+  -0.0182,
+  -0.1161,
+  0.0916
+ ],
+ "exp5_age240__preference_per_link_direction__H_S": [
+  0.0441,
+  0.0248,
+  0.0637
+ ],
+ "exp5_age240__side__H_minus_S": [
+  0.2594,
+  0.0339,
+  0.4775
+ ],
+ "exp5_age240__side_swing_of_the_difference__H_minus_S": 0.6504,
+ "exp5_age240__maps_alike_r__S_N": [
+  0.0056,
+  -0.0896,
+  0.1049
+ ],
+ "exp5_age240__link_direction__S_minus_N": [
+  -0.1915,
+  -0.5291,
+  0.1464
+ ],
+ "exp5_age240__preference__S_minus_N": [
+  0.0069,
+  -0.1191,
+  0.1217
+ ],
+ "exp5_age240__preference_per_link_direction__S_N": [
+  0.0421,
+  0.0278,
+  0.0571
+ ],
+ "exp5_age240__side__S_minus_N": [
+  -0.0273,
+  -0.1947,
+  0.149
+ ],
+ "exp5_age240__side_swing_of_the_difference__S_minus_N": 0.5054,
+ "exp5_age960__spread_of_preferences__R": [
+  0.4283,
+  0.3502,
+  0.5233
+ ],
+ "exp5_age960__spread_of_link_direction__R": [
+  3.0377,
+  2.9498,
+  3.1241
+ ],
+ "exp5_age960__links_predict_preference_r__R": [
+  0.173,
+  0.085,
+  0.2589
+ ],
+ "exp5_age960__side_swing_between_fields__R": 0.5773,
+ "exp5_age960__spread_of_preferences__L": [
+  0.4165,
+  0.3393,
+  0.5073
+ ],
+ "exp5_age960__spread_of_link_direction__L": [
+  2.9524,
+  2.845,
+  3.0616
+ ],
+ "exp5_age960__links_predict_preference_r__L": [
+  0.1899,
+  0.085,
+  0.2925
+ ],
+ "exp5_age960__side_swing_between_fields__L": 0.5229,
+ "exp5_age960__spread_of_preferences__B": [
+  0.4411,
+  0.3593,
+  0.5281
+ ],
+ "exp5_age960__spread_of_link_direction__B": [
+  2.9549,
+  2.8553,
+  3.0548
+ ],
+ "exp5_age960__links_predict_preference_r__B": [
+  0.1957,
+  0.1015,
+  0.2876
+ ],
+ "exp5_age960__side_swing_between_fields__B": 0.5769,
+ "exp5_age960__spread_of_preferences__H": [
+  0.3991,
+  0.3178,
+  0.4858
+ ],
+ "exp5_age960__spread_of_link_direction__H": [
+  2.9646,
+  2.8702,
+  3.0605
+ ],
+ "exp5_age960__links_predict_preference_r__H": [
+  0.1365,
+  0.0627,
+  0.2076
+ ],
+ "exp5_age960__side_swing_between_fields__H": 0.5702,
+ "exp5_age960__spread_of_preferences__S": [
+  0.4139,
+  0.3298,
+  0.5048
+ ],
+ "exp5_age960__spread_of_link_direction__S": [
+  2.8768,
+  2.7763,
+  2.9783
+ ],
+ "exp5_age960__links_predict_preference_r__S": [
+  0.1907,
+  0.0843,
+  0.2901
+ ],
+ "exp5_age960__side_swing_between_fields__S": 0.5289,
+ "exp5_age960__spread_of_preferences__N": [
+  0.0817,
+  0.0753,
+  0.0883
+ ],
+ "exp5_age960__spread_of_link_direction__N": [
+  0.722,
+  0.6968,
+  0.7482
+ ],
+ "exp5_age960__links_predict_preference_r__N": [
+  0.0482,
+  -0.0185,
+  0.1133
+ ],
+ "exp5_age960__side_swing_between_fields__N": 0.0533,
+ "exp5_age960__maps_alike_r__R_L": [
+  0.146,
+  -0.0008,
+  0.2909
+ ],
+ "exp5_age960__link_direction__R_minus_L": [
+  0.774,
+  0.4743,
+  1.0973
+ ],
+ "exp5_age960__preference__R_minus_L": [
+  0.1497,
+  0.0619,
+  0.2428
+ ],
+ "exp5_age960__preference_per_link_direction__R_L": [
+  0.034,
+  0.0173,
+  0.0524
+ ],
+ "exp5_age960__side__R_minus_L": [
+  -0.1291,
+  -0.3917,
+  0.1229
+ ],
+ "exp5_age960__side_swing_of_the_difference__R_minus_L": 0.7556,
+ "exp5_age960__maps_alike_r__B_S": [
+  0.3197,
+  0.1798,
+  0.4539
+ ],
+ "exp5_age960__link_direction__B_minus_S": [
+  0.2351,
+  -0.1258,
+  0.6331
+ ],
+ "exp5_age960__preference__B_minus_S": [
+  0.0508,
+  -0.074,
+  0.1824
+ ],
+ "exp5_age960__preference_per_link_direction__B_S": [
+  0.0338,
+  0.0114,
+  0.0601
+ ],
+ "exp5_age960__side__B_minus_S": [
+  -0.1131,
+  -0.3488,
+  0.1062
+ ],
+ "exp5_age960__side_swing_of_the_difference__B_minus_S": 0.6715,
+ "exp5_age960__maps_alike_r__H_B": [
+  0.297,
+  0.1511,
+  0.4399
+ ],
+ "exp5_age960__link_direction__H_minus_B": [
+  -0.0806,
+  -0.5551,
+  0.3616
+ ],
+ "exp5_age960__preference__H_minus_B": [
+  0.0516,
+  -0.0863,
+  0.19
+ ],
+ "exp5_age960__preference_per_link_direction__H_B": [
+  0.0292,
+  0.0104,
+  0.0489
+ ],
+ "exp5_age960__side__H_minus_B": [
+  0.2699,
+  0.0969,
+  0.4521
+ ],
+ "exp5_age960__side_swing_of_the_difference__H_minus_B": 0.5109,
+ "exp5_age960__maps_alike_r__H_S": [
+  0.1979,
+  0.0751,
+  0.3188
+ ],
+ "exp5_age960__link_direction__H_minus_S": [
+  0.1545,
+  -0.2535,
+  0.563
+ ],
+ "exp5_age960__preference__H_minus_S": [
+  0.1024,
+  0.0209,
+  0.1825
+ ],
+ "exp5_age960__preference_per_link_direction__H_S": [
+  0.0415,
+  0.0228,
+  0.0618
+ ],
+ "exp5_age960__side__H_minus_S": [
+  0.1568,
+  -0.1204,
+  0.4098
+ ],
+ "exp5_age960__side_swing_of_the_difference__H_minus_S": 0.7738,
+ "exp5_age960__maps_alike_r__S_N": [
+  -0.0224,
+  -0.1124,
+  0.0684
+ ],
+ "exp5_age960__link_direction__S_minus_N": [
+  -0.2447,
+  -0.6122,
+  0.1215
+ ],
+ "exp5_age960__preference__S_minus_N": [
+  -0.0511,
+  -0.1531,
+  0.0435
+ ],
+ "exp5_age960__preference_per_link_direction__S_N": [
+  0.0301,
+  0.0041,
+  0.0542
+ ],
+ "exp5_age960__side__S_minus_N": [
+  0.0084,
+  -0.1595,
+  0.2067
+ ],
+ "exp5_age960__side_swing_of_the_difference__S_minus_N": 0.5392,
+ "exp5_age3840__spread_of_preferences__R": [
+  0.3956,
+  0.3328,
+  0.4604
+ ],
+ "exp5_age3840__spread_of_link_direction__R": [
+  3.0321,
+  2.927,
+  3.1328
+ ],
+ "exp5_age3840__links_predict_preference_r__R": [
+  0.2036,
+  0.131,
+  0.2702
+ ],
+ "exp5_age3840__side_swing_between_fields__R": 0.5219,
+ "exp5_age3840__spread_of_preferences__L": [
+  0.3871,
+  0.3097,
+  0.4728
+ ],
+ "exp5_age3840__spread_of_link_direction__L": [
+  2.9429,
+  2.8204,
+  3.0679
+ ],
+ "exp5_age3840__links_predict_preference_r__L": [
+  0.1583,
+  0.0514,
+  0.2559
+ ],
+ "exp5_age3840__side_swing_between_fields__L": 0.4444,
+ "exp5_age3840__spread_of_preferences__B": [
+  0.4093,
+  0.3279,
+  0.499
+ ],
+ "exp5_age3840__spread_of_link_direction__B": [
+  2.9513,
+  2.8464,
+  3.0538
+ ],
+ "exp5_age3840__links_predict_preference_r__B": [
+  0.0957,
+  -0.0109,
+  0.1977
+ ],
+ "exp5_age3840__side_swing_between_fields__B": 0.4663,
+ "exp5_age3840__spread_of_preferences__H": [
+  0.3724,
+  0.2944,
+  0.4599
+ ],
+ "exp5_age3840__spread_of_link_direction__H": [
+  2.9543,
+  2.8496,
+  3.0595
+ ],
+ "exp5_age3840__links_predict_preference_r__H": [
+  0.0607,
+  -0.0235,
+  0.1432
+ ],
+ "exp5_age3840__side_swing_between_fields__H": 0.6223,
+ "exp5_age3840__spread_of_preferences__S": [
+  0.3665,
+  0.2808,
+  0.4658
+ ],
+ "exp5_age3840__spread_of_link_direction__S": [
+  2.879,
+  2.7712,
+  2.9898
+ ],
+ "exp5_age3840__links_predict_preference_r__S": [
+  0.1873,
+  0.0985,
+  0.2701
+ ],
+ "exp5_age3840__side_swing_between_fields__S": 0.4273,
+ "exp5_age3840__spread_of_preferences__N": [
+  0.089,
+  0.0801,
+  0.098
+ ],
+ "exp5_age3840__spread_of_link_direction__N": [
+  1.0023,
+  0.9721,
+  1.0318
+ ],
+ "exp5_age3840__links_predict_preference_r__N": [
+  -0.0437,
+  -0.119,
+  0.0293
+ ],
+ "exp5_age3840__side_swing_between_fields__N": 0.0649,
+ "exp5_age3840__maps_alike_r__R_L": [
+  0.0876,
+  -0.0695,
+  0.2393
+ ],
+ "exp5_age3840__link_direction__R_minus_L": [
+  0.7128,
+  0.378,
+  1.0768
+ ],
+ "exp5_age3840__preference__R_minus_L": [
+  0.1753,
+  0.091,
+  0.2606
+ ],
+ "exp5_age3840__preference_per_link_direction__R_L": [
+  0.0251,
+  0.0079,
+  0.0419
+ ],
+ "exp5_age3840__side__R_minus_L": [
+  -0.2334,
+  -0.4595,
+  -0.0125
+ ],
+ "exp5_age3840__side_swing_of_the_difference__R_minus_L": 0.6632,
+ "exp5_age3840__maps_alike_r__B_S": [
+  0.247,
+  0.1306,
+  0.3657
+ ],
+ "exp5_age3840__link_direction__B_minus_S": [
+  0.2575,
+  -0.1326,
+  0.6694
+ ],
+ "exp5_age3840__preference__B_minus_S": [
+  0.0076,
+  -0.1058,
+  0.1308
+ ],
+ "exp5_age3840__preference_per_link_direction__B_S": [
+  0.0402,
+  0.017,
+  0.0675
+ ],
+ "exp5_age3840__side__B_minus_S": [
+  0.1091,
+  -0.0698,
+  0.2795
+ ],
+ "exp5_age3840__side_swing_of_the_difference__B_minus_S": 0.5084,
+ "exp5_age3840__maps_alike_r__H_B": [
+  0.284,
+  0.1494,
+  0.4127
+ ],
+ "exp5_age3840__link_direction__H_minus_B": [
+  -0.1009,
+  -0.56,
+  0.3356
+ ],
+ "exp5_age3840__preference__H_minus_B": [
+  -0.003,
+  -0.1203,
+  0.1068
+ ],
+ "exp5_age3840__preference_per_link_direction__H_B": [
+  0.0297,
+  0.0076,
+  0.0539
+ ],
+ "exp5_age3840__side__H_minus_B": [
+  0.0641,
+  -0.0873,
+  0.2151
+ ],
+ "exp5_age3840__side_swing_of_the_difference__H_minus_B": 0.4433,
+ "exp5_age3840__maps_alike_r__H_S": [
+  0.1684,
+  0.0589,
+  0.2788
+ ],
+ "exp5_age3840__link_direction__H_minus_S": [
+  0.1565,
+  -0.2515,
+  0.5688
+ ],
+ "exp5_age3840__preference__H_minus_S": [
+  0.0046,
+  -0.0767,
+  0.0824
+ ],
+ "exp5_age3840__preference_per_link_direction__H_S": [
+  0.0289,
+  0.0097,
+  0.0522
+ ],
+ "exp5_age3840__side__H_minus_S": [
+  0.1732,
+  -0.0581,
+  0.3899
+ ],
+ "exp5_age3840__side_swing_of_the_difference__H_minus_S": 0.6527,
+ "exp5_age3840__maps_alike_r__S_N": [
+  -0.0133,
+  -0.1181,
+  0.0841
+ ],
+ "exp5_age3840__link_direction__S_minus_N": [
+  -0.2094,
+  -0.6467,
+  0.2216
+ ],
+ "exp5_age3840__preference__S_minus_N": [
+  -0.0468,
+  -0.1169,
+  0.0286
+ ],
+ "exp5_age3840__preference_per_link_direction__S_N": [
+  0.03,
+  0.0135,
+  0.0477
+ ],
+ "exp5_age3840__side__S_minus_N": [
+  0.0443,
+  -0.1092,
+  0.1925
+ ],
+ "exp5_age3840__side_swing_of_the_difference__S_minus_N": 0.4459
+}

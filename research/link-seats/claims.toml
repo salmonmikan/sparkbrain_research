@@ -385,3 +385,71 @@ result = "research/link-seats/results/exp6/main/result.json"
 plan = "research/link-seats/notes/exp6_plan_20270101.md"
 judged = "research/link-seats/results/exp6/main/judged.json"
 line = "remembers"
+
+[[claim]]
+id = "C030"
+by = "claude-duet"
+date = 2027-01-01
+statement = "新しい順が、最初の順の場所を 1 つ使い続ける場（直接の発火から学ぶ。どれが直接かはプログラムが教える）で、最初の順の戻る間隔が約 20 分まで広がると、そのあいだの後ろ半分に、教えた直後の半分より少なくなるかは、決まらない（17 → 4 ポイント。半分との差 −4.1、98.75% 区間 [−8.8, 0.6]、60 配線）"
+metric = "remembers_plain"
+value = -0.0412
+tolerance = 0.05
+command = "python research/link-seats/code/wider.py --out {out} --needed 60"
+result = "research/link-seats/results/exp7/main/result.json"
+plan = "research/link-seats/notes/exp7_plan_20270101.md"
+judged = "research/link-seats/results/exp7/main/judged.json"
+line = "plain_loses"
+
+[[claim]]
+id = "C031"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場に「間をあけて教え直されたつながりは、4 分の 1 の速さで薄れる」決まりを足すと、最初の順が、足さないときより多く残るかは、決まらない（7 と 4 ポイント。差 +3.0、98.75% 区間 [−3.1, 9.2]、60 配線）"
+metric = "rule_matters"
+value = 0.0302
+tolerance = 0.065
+command = "python research/link-seats/code/wider.py --out {out} --needed 60"
+result = "research/link-seats/results/exp7/main/result.json"
+plan = "research/link-seats/notes/exp7_plan_20270101.md"
+judged = "research/link-seats/results/exp7/main/judged.json"
+line = "rule_matters"
+
+[[claim]]
+id = "C032"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その決まりを足した場で、最初の順が、約 20 分のあいだの後ろ半分にも、教えた直後の半分より多く残るかは、決まらない（17 → 7 ポイント。半分との差 −1.1、98.75% 区間 [−6.9, 4.8]、60 配線）"
+metric = "remembers_again"
+value = -0.0109
+tolerance = 0.06
+command = "python research/link-seats/code/wider.py --out {out} --needed 60"
+result = "research/link-seats/results/exp7/main/result.json"
+plan = "research/link-seats/notes/exp7_plan_20270101.md"
+judged = "research/link-seats/results/exp7/main/judged.json"
+line = "remembers"
+
+[[claim]]
+id = "C033"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その決まりを足した場に、1 時間の終わりにも、新しい順が、生まれたての場の半分より多く入るかは、決まらない（6 と 18 ポイント。半分との差 −2.5、98.75% 区間 [−5.2, 0.3]、60 配線）"
+metric = "learns_again"
+value = -0.0246
+tolerance = 0.03
+command = "python research/link-seats/code/wider.py --out {out} --needed 60"
+result = "research/link-seats/results/exp7/main/result.json"
+plan = "research/link-seats/notes/exp7_plan_20270101.md"
+judged = "research/link-seats/results/exp7/main/judged.json"
+line = "learns"
+
+[[claim]]
+id = "C034"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その決まりを足すと、1 時間の終わりに新しい順の入る量が減る（13 → 6 ポイント。差 −7.0、98.75% 区間 [−11.0, −2.9]、60 配線。線は決めていなかった）"
+metric = "rule_costs"
+value = -0.0695
+tolerance = 0.045
+command = "python research/link-seats/code/wider.py --out {out} --needed 60"
+result = "research/link-seats/results/exp7/main/result.json"
+explore = true
