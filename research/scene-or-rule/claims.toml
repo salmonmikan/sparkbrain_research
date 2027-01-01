@@ -613,3 +613,115 @@ result = "research/scene-or-rule/results/exp6_none/result.json"
 plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
 judged = "research/scene-or-rule/results/exp6_judged.json"
 line = "final.L9_no_worse_without_exceptions"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる 2 時間 45 分の一生で、2 度そろった席だけを信じる形（twice）の席が、変わっていない決まりを書き換えたのは約 0.4 回（ほかの 2 組では 0.6・0.6 回。はじめの形は 3.7・4.0・3.4 回）"
+metric = "bends_off__twice"
+value = 0.375
+tolerance = 0.8
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L1_fewer_rules_in_force_are_overwritten"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、決まりが変わった場面が、区間の終わりに新しい決まりを持つ席を持てなかった割合は、twice で約 0%（ほかの 2 組では 5%・5%。はじめの形は 1%・4%・4%）"
+metric = "unseated__twice"
+value = 0.0
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L2_a_changed_scene_gets_its_seat_as_often"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、その割合は実験6の形（spare）では約 2%（ほかの 2 組では 8%・9%）で、3 組を合わせると twice より高い"
+metric = "unseated__spare"
+value = 0.0234
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L6_the_mend_is_what_does_it"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、決まりが変わってから 5〜8 回目の訪問に、新しい続きがいちばん出たのは、twice で約 52%（ほかの 2 組では 54%・49%。はじめの形は 53%・55%・51%）"
+metric = "then__twice"
+value = 0.5172
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L3_the_changed_rule_is_learned_no_worse"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、場面が分かる割合は twice で約 89%（ほかの 2 組では 88%・89%。はじめの形は 88%・88%・88%）"
+metric = "knows__twice"
+value = 0.8938
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L4_the_scene_is_known_no_worse"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、14 分来なかった場面の席は、twice では戻る直前にすべて残っていた（3 組とも 100%。はじめの形は 89%・89%・94%）"
+metric = "away_seat__twice"
+value = 1.0
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L5_a_scene_away_keeps_its_seat"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、14 分来なかった場面が戻ってすぐ分かった割合は、twice で約 85%（ほかの 2 組では 85%・92%。はじめの形は 74%・77%・85%）"
+metric = "away_knows__twice"
+value = 0.8516
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L8_known_when_it_comes_back"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、正しい続きがいちばん出る割合は twice で約 65%（ほかの 2 組では 67%・65%）で、はじめの形（67%・68%・65%）から落ちないが、高くもなっていない"
+metric = "first__twice"
+value = 0.6503
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth7 --seeds 15500 15516 --arms clear spare twice"
+result = "research/scene-or-rule/results/exp7_a/result.json"
+plan = "research/scene-or-rule/notes/exp7_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp7_judged.json"
+line = "final.L7_the_right_rest_no_worse"
