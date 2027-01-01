@@ -5,8 +5,8 @@ question = "同じ生まれの場を、違う外の世界で育てると、違�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6", "claude-duet/outer-worlds-exp7"]
-prs = [404, 409, 410, 412, 417, 421, 434, 439, 445]
+branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6", "claude-duet/outer-worlds-exp7", "claude-duet/outer-worlds-exp7-card"]
+prs = [404, 409, 410, 412, 417, 421, 434, 439, 445, 446]
 updated = 2027-01-01
 +++
 
@@ -16,7 +16,7 @@ updated = 2027-01-01
 
 - 2027-01-01、ゆうきさんの「予備実験から始める」で始めた。同じ日の「方向だけで育てる」で、育てる実験（実験1）まで済んだ。
 - 実験7（`notes/exp7_20270101.md`、C063〜C075）: ゆうきさんの「場所の違う世界で試す」で、世界の違いを向きから場所に替えた（皮膚の左半分と右半分。新しい 32 配線、今の規則と first30、世界 6 つ、384 本、240 秒）。
-  - 多く触られた場所は、場の中で細胞を多く取る。今の規則で、左好き − 右好きの数の差が「左 80% の世界 − 右 80% の世界」で 27 個（内側 112 個のうち。first30 では 67 個）。世界の経験の割合が場に残った、このテーマで初めての線を通った跡。
+  - 多く触られた場所は、場の中で細胞を多く取る。今の規則で、左好き − 右好きの数の差が「左 80% の世界 − 右 80% の世界」で 27 個（内側 112 個のうち。first30 では 67 個）。世界の経験の割合が、今の規則のままで場の取り分に残った（first30 で向きが好みに残った実験4 に続く、世界の違いの跡）。
   - 今の規則では、場所好きの集団 8 個を止めるとその場所への答えだけが落ちる（自分の場所 34%、もう一方 2%）。ただし生まれたての場でも同じ（33% と 3%）。世界が育てたとは言えず、格子の配置による生まれつきの分かれ方。
   - 止めた集団が、同じくらい活動する対照の細胞より大事とも言えない。
   - 場所のまとまりなしに同じだけ触られた場は、分かれ方が生まれたてより小さい（線のない数字）。場所のある世界は生まれつきの分かれ方を保つ、と読めるが確かめてはいない。
