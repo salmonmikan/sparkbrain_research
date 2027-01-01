@@ -1,0 +1,830 @@
+{
+ "topology": 16432,
+ "assemblies": 32,
+ "usable": true,
+ "at": {
+  "A": 1,
+  "M": 7,
+  "B": 18,
+  "E": 13,
+  "C": 39,
+  "N": 44,
+  "D": 33,
+  "F": 23
+ },
+ "place_assembly": {
+  "A": 4,
+  "M": 2,
+  "B": 11,
+  "E": 24,
+  "C": 3,
+  "N": 13,
+  "D": 17,
+  "F": 26
+ },
+ "clear": 0.2917,
+ "own_turns_none": [
+  0.1458,
+  0.0958,
+  0.2063
+ ],
+ "other_turns_none": [
+  0.1458,
+  0.0958,
+  0.2063
+ ],
+ "first_turns_none": [
+  0.1375,
+  0.0958,
+  0.175
+ ],
+ "second_turns_none": [
+  0.0917,
+  0.0562,
+  0.1333
+ ],
+ "lead_turns_none": [
+  -0.0,
+  -0.0,
+  0.0
+ ],
+ "own_turns_start": [
+  0.2229,
+  0.1229,
+  0.3355
+ ],
+ "other_turns_start": [
+  0.1083,
+  0.05,
+  0.2
+ ],
+ "first_turns_start": [
+  0.4833,
+  0.3729,
+  0.6229
+ ],
+ "second_turns_start": [
+  0.2437,
+  0.1417,
+  0.35
+ ],
+ "lead_turns_start": [
+  0.1146,
+  -0.0396,
+  0.275
+ ],
+ "own_turns_cut_first": [
+  0.1813,
+  0.1292,
+  0.2354
+ ],
+ "other_turns_cut_first": [
+  0.125,
+  0.0583,
+  0.225
+ ],
+ "first_turns_cut_first": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "second_turns_cut_first": [
+  0.2208,
+  0.1292,
+  0.3
+ ],
+ "lead_turns_cut_first": [
+  0.0563,
+  -0.0667,
+  0.1667
+ ],
+ "own_turns_else_first": [
+  0.2292,
+  0.1312,
+  0.3376
+ ],
+ "other_turns_else_first": [
+  0.1083,
+  0.0479,
+  0.2042
+ ],
+ "first_turns_else_first": [
+  0.4917,
+  0.3854,
+  0.6229
+ ],
+ "second_turns_else_first": [
+  0.2479,
+  0.1375,
+  0.3626
+ ],
+ "lead_turns_else_first": [
+  0.1208,
+  -0.0312,
+  0.2792
+ ],
+ "own_turns_cut_second": [
+  0.1292,
+  0.0479,
+  0.2563
+ ],
+ "other_turns_cut_second": [
+  0.0646,
+  0.0396,
+  0.0875
+ ],
+ "first_turns_cut_second": [
+  0.4708,
+  0.3479,
+  0.6187
+ ],
+ "second_turns_cut_second": [
+  0.0229,
+  0.0042,
+  0.0458
+ ],
+ "lead_turns_cut_second": [
+  0.0646,
+  -0.0271,
+  0.2063
+ ],
+ "own_turns_else_second": [
+  0.2146,
+  0.1063,
+  0.3354
+ ],
+ "other_turns_else_second": [
+  0.0854,
+  0.0188,
+  0.1917
+ ],
+ "first_turns_else_second": [
+  0.4896,
+  0.3813,
+  0.625
+ ],
+ "second_turns_else_second": [
+  0.2375,
+  0.125,
+  0.35
+ ],
+ "lead_turns_else_second": [
+  0.1292,
+  -0.0458,
+  0.2979
+ ],
+ "own_turns_second": [
+  0.3521,
+  0.2521,
+  0.4375
+ ],
+ "other_turns_second": [
+  0.1333,
+  0.0646,
+  0.2042
+ ],
+ "first_turns_second": [
+  0.3188,
+  0.2188,
+  0.4187
+ ],
+ "second_turns_second": [
+  0.2979,
+  0.1896,
+  0.3917
+ ],
+ "lead_turns_second": [
+  0.2188,
+  0.0625,
+  0.3604
+ ],
+ "own_turns_third": [
+  0.45,
+  0.3207,
+  0.5979
+ ],
+ "other_turns_third": [
+  0.2187,
+  0.0604,
+  0.3771
+ ],
+ "first_turns_third": [
+  0.3479,
+  0.2,
+  0.4917
+ ],
+ "second_turns_third": [
+  0.2083,
+  0.125,
+  0.2917
+ ],
+ "lead_turns_third": [
+  0.2312,
+  0.0042,
+  0.4812
+ ],
+ "new_turns": 565.8,
+ "own_back_none": [
+  0.1271,
+  0.0792,
+  0.1833
+ ],
+ "other_back_none": [
+  0.1271,
+  0.0792,
+  0.1833
+ ],
+ "first_back_none": [
+  0.1292,
+  0.0833,
+  0.1834
+ ],
+ "second_back_none": [
+  0.0979,
+  0.0583,
+  0.1375
+ ],
+ "lead_back_none": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "own_back_start": [
+  0.1521,
+  0.0833,
+  0.2208
+ ],
+ "other_back_start": [
+  0.1479,
+  0.0792,
+  0.2292
+ ],
+ "first_back_start": [
+  0.3458,
+  0.2104,
+  0.5333
+ ],
+ "second_back_start": [
+  0.2,
+  0.0896,
+  0.3312
+ ],
+ "lead_back_start": [
+  0.0042,
+  -0.0542,
+  0.0646
+ ],
+ "own_back_cut_first": [
+  0.1458,
+  0.0813,
+  0.2125
+ ],
+ "other_back_cut_first": [
+  0.1438,
+  0.075,
+  0.223
+ ],
+ "first_back_cut_first": [
+  0.0042,
+  0.0,
+  0.0125
+ ],
+ "second_back_cut_first": [
+  0.1917,
+  0.0854,
+  0.3001
+ ],
+ "lead_back_cut_first": [
+  0.0021,
+  -0.0542,
+  0.0584
+ ],
+ "own_back_else_first": [
+  0.1479,
+  0.0771,
+  0.2271
+ ],
+ "other_back_else_first": [
+  0.15,
+  0.0771,
+  0.2292
+ ],
+ "first_back_else_first": [
+  0.3458,
+  0.2103,
+  0.5312
+ ],
+ "second_back_else_first": [
+  0.2042,
+  0.0916,
+  0.3354
+ ],
+ "lead_back_else_first": [
+  -0.0021,
+  -0.0604,
+  0.0604
+ ],
+ "own_back_cut_second": [
+  0.1479,
+  0.0771,
+  0.2208
+ ],
+ "other_back_cut_second": [
+  0.0833,
+  0.0624,
+  0.1083
+ ],
+ "first_back_cut_second": [
+  0.35,
+  0.2104,
+  0.5333
+ ],
+ "second_back_cut_second": [
+  0.0104,
+  0.0021,
+  0.0209
+ ],
+ "lead_back_cut_second": [
+  0.0646,
+  0.0,
+  0.1458
+ ],
+ "own_back_else_second": [
+  0.1458,
+  0.0687,
+  0.225
+ ],
+ "other_back_else_second": [
+  0.1437,
+  0.0729,
+  0.2271
+ ],
+ "first_back_else_second": [
+  0.3479,
+  0.2083,
+  0.5292
+ ],
+ "second_back_else_second": [
+  0.2104,
+  0.0937,
+  0.3396
+ ],
+ "lead_back_else_second": [
+  0.0021,
+  -0.0605,
+  0.0729
+ ],
+ "own_back_second": [
+  0.1396,
+  0.0833,
+  0.1917
+ ],
+ "other_back_second": [
+  0.1938,
+  0.1313,
+  0.2563
+ ],
+ "first_back_second": [
+  0.2479,
+  0.2042,
+  0.2833
+ ],
+ "second_back_second": [
+  0.3042,
+  0.1708,
+  0.423
+ ],
+ "lead_back_second": [
+  -0.0542,
+  -0.1229,
+  0.0146
+ ],
+ "own_back_third": [
+  0.1917,
+  0.0833,
+  0.3438
+ ],
+ "other_back_third": [
+  0.15,
+  0.0646,
+  0.2979
+ ],
+ "first_back_third": [
+  0.1896,
+  0.0625,
+  0.3833
+ ],
+ "second_back_third": [
+  0.0938,
+  0.0604,
+  0.1292
+ ],
+ "lead_back_third": [
+  0.0417,
+  -0.0062,
+  0.1042
+ ],
+ "new_back": 540.8,
+ "own_gap_none": [
+  0.125,
+  0.0958,
+  0.1563
+ ],
+ "other_gap_none": [
+  0.125,
+  0.0958,
+  0.1562
+ ],
+ "first_gap_none": [
+  0.0979,
+  0.0688,
+  0.1271
+ ],
+ "second_gap_none": [
+  0.1083,
+  0.0813,
+  0.1355
+ ],
+ "lead_gap_none": [
+  0.0,
+  -0.0,
+  0.0
+ ],
+ "own_gap_start": [
+  0.1562,
+  0.0542,
+  0.2939
+ ],
+ "other_gap_start": [
+  0.0813,
+  0.0479,
+  0.1333
+ ],
+ "first_gap_start": [
+  0.4125,
+  0.25,
+  0.5625
+ ],
+ "second_gap_start": [
+  0.1375,
+  0.0667,
+  0.2167
+ ],
+ "lead_gap_start": [
+  0.075,
+  0.0,
+  0.2083
+ ],
+ "own_gap_cut_first": [
+  0.1583,
+  0.0521,
+  0.2959
+ ],
+ "other_gap_cut_first": [
+  0.0813,
+  0.0438,
+  0.1375
+ ],
+ "first_gap_cut_first": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "second_gap_cut_first": [
+  0.15,
+  0.0812,
+  0.225
+ ],
+ "lead_gap_cut_first": [
+  0.0771,
+  -0.0021,
+  0.2146
+ ],
+ "own_gap_else_first": [
+  0.1604,
+  0.0563,
+  0.2979
+ ],
+ "other_gap_else_first": [
+  0.0833,
+  0.0438,
+  0.1458
+ ],
+ "first_gap_else_first": [
+  0.4125,
+  0.25,
+  0.5625
+ ],
+ "second_gap_else_first": [
+  0.1354,
+  0.0687,
+  0.2125
+ ],
+ "lead_gap_else_first": [
+  0.0771,
+  0.0021,
+  0.2146
+ ],
+ "own_gap_cut_second": [
+  0.1354,
+  0.0333,
+  0.2688
+ ],
+ "other_gap_cut_second": [
+  0.0729,
+  0.0312,
+  0.1292
+ ],
+ "first_gap_cut_second": [
+  0.4104,
+  0.2729,
+  0.5563
+ ],
+ "second_gap_cut_second": [
+  0.0104,
+  0.0042,
+  0.0167
+ ],
+ "lead_gap_cut_second": [
+  0.0625,
+  -0.0042,
+  0.1771
+ ],
+ "own_gap_else_second": [
+  0.1417,
+  0.0375,
+  0.2812
+ ],
+ "other_gap_else_second": [
+  0.0688,
+  0.0333,
+  0.1208
+ ],
+ "first_gap_else_second": [
+  0.4146,
+  0.2521,
+  0.5646
+ ],
+ "second_gap_else_second": [
+  0.125,
+  0.0542,
+  0.2
+ ],
+ "lead_gap_else_second": [
+  0.0729,
+  0.0021,
+  0.2
+ ],
+ "own_gap_second": [
+  0.1625,
+  0.1062,
+  0.2208
+ ],
+ "other_gap_second": [
+  0.1521,
+  0.1083,
+  0.1938
+ ],
+ "first_gap_second": [
+  0.2167,
+  0.1479,
+  0.3
+ ],
+ "second_gap_second": [
+  0.0979,
+  0.0521,
+  0.15
+ ],
+ "lead_gap_second": [
+  0.0104,
+  -0.0333,
+  0.05
+ ],
+ "own_gap_third": [
+  0.3563,
+  0.2125,
+  0.5062
+ ],
+ "other_gap_third": [
+  0.2646,
+  0.1562,
+  0.3583
+ ],
+ "first_gap_third": [
+  0.3292,
+  0.1479,
+  0.5146
+ ],
+ "second_gap_third": [
+  0.1312,
+  0.0854,
+  0.175
+ ],
+ "lead_gap_third": [
+  0.0917,
+  -0.0917,
+  0.3189
+ ],
+ "new_gap": 567.4,
+ "own_whole_none": [
+  0.1542,
+  0.1167,
+  0.1833
+ ],
+ "other_whole_none": [
+  0.1542,
+  0.1167,
+  0.1833
+ ],
+ "first_whole_none": [
+  0.0854,
+  0.0604,
+  0.1062
+ ],
+ "second_whole_none": [
+  0.1146,
+  0.0771,
+  0.1458
+ ],
+ "lead_whole_none": [
+  -0.0,
+  -0.0,
+  0.0
+ ],
+ "own_whole_start": [
+  0.3271,
+  0.2021,
+  0.4542
+ ],
+ "other_whole_start": [
+  0.2437,
+  0.1479,
+  0.3354
+ ],
+ "first_whole_start": [
+  0.4021,
+  0.2958,
+  0.5104
+ ],
+ "second_whole_start": [
+  0.4083,
+  0.3271,
+  0.5167
+ ],
+ "lead_whole_start": [
+  0.0833,
+  -0.0542,
+  0.2146
+ ],
+ "own_whole_cut_first": [
+  0.3375,
+  0.1979,
+  0.5042
+ ],
+ "other_whole_cut_first": [
+  0.2729,
+  0.1625,
+  0.375
+ ],
+ "first_whole_cut_first": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "second_whole_cut_first": [
+  0.4062,
+  0.3229,
+  0.5187
+ ],
+ "lead_whole_cut_first": [
+  0.0646,
+  -0.0854,
+  0.2021
+ ],
+ "own_whole_else_first": [
+  0.3333,
+  0.1979,
+  0.4688
+ ],
+ "other_whole_else_first": [
+  0.2375,
+  0.1417,
+  0.3292
+ ],
+ "first_whole_else_first": [
+  0.4062,
+  0.2979,
+  0.5146
+ ],
+ "second_whole_else_first": [
+  0.4104,
+  0.3271,
+  0.525
+ ],
+ "lead_whole_else_first": [
+  0.0958,
+  -0.0646,
+  0.2417
+ ],
+ "own_whole_cut_second": [
+  0.3021,
+  0.1625,
+  0.4333
+ ],
+ "other_whole_cut_second": [
+  0.2063,
+  0.1083,
+  0.3042
+ ],
+ "first_whole_cut_second": [
+  0.3813,
+  0.2875,
+  0.475
+ ],
+ "second_whole_cut_second": [
+  0.1,
+  0.025,
+  0.1833
+ ],
+ "lead_whole_cut_second": [
+  0.0958,
+  -0.0688,
+  0.2209
+ ],
+ "own_whole_else_second": [
+  0.2625,
+  0.1313,
+  0.4313
+ ],
+ "other_whole_else_second": [
+  0.1625,
+  0.0936,
+  0.2375
+ ],
+ "first_whole_else_second": [
+  0.4104,
+  0.3042,
+  0.5188
+ ],
+ "second_whole_else_second": [
+  0.3625,
+  0.2145,
+  0.5208
+ ],
+ "lead_whole_else_second": [
+  0.1,
+  -0.0125,
+  0.2292
+ ],
+ "own_whole_second": [
+  0.2312,
+  0.1521,
+  0.3104
+ ],
+ "other_whole_second": [
+  0.1938,
+  0.1292,
+  0.2771
+ ],
+ "first_whole_second": [
+  0.1708,
+  0.1146,
+  0.2292
+ ],
+ "second_whole_second": [
+  0.1854,
+  0.1167,
+  0.2875
+ ],
+ "lead_whole_second": [
+  0.0375,
+  -0.0708,
+  0.1376
+ ],
+ "own_whole_third": [
+  0.3604,
+  0.3021,
+  0.4188
+ ],
+ "other_whole_third": [
+  0.3375,
+  0.2375,
+  0.425
+ ],
+ "first_whole_third": [
+  0.1979,
+  0.0999,
+  0.3063
+ ],
+ "second_whole_third": [
+  0.1812,
+  0.0938,
+  0.2563
+ ],
+ "lead_whole_third": [
+  0.0229,
+  -0.0938,
+  0.1271
+ ],
+ "new_whole": 490.4
+}
