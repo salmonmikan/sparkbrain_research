@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5", "claude-duet/shared-middle-back", "claude-duet/shared-middle-exp6", "claude-duet/shared-middle-exceptions", "claude-duet/shared-middle-exp7"]
-prs = [375, 377, 383, 389, 391, 395, 397, 401, 424, 425]
+prs = [375, 377, 383, 389, 391, 395, 397, 401, 424, 425, 428]
 updated = 2027-01-01
 +++
 
