@@ -35,6 +35,11 @@ link harder to push aside. Without ``use``, or with share 0, a life is what grow
   awake       without input, links go on being born from any firing, counted ``idle`` times, as in
               the field without ``touched``. Experiment 4 was meant to be so but ran without it:
               there no link is born at rest (links that are there do go on learning).
+  tells       who says that a firing was caused directly (experiment 5). "told": the program, which
+              knows the units it poked. "felt": the unit, from what reaches it: the one signal the
+              whole field gets (something came in) and, within 10 ms before, a spike from one
+              receptor that fired at that signal (../../assembly-chain/code/nerve.py). A share:
+              nobody; while input arrives, that share of all firings, drawn by lot, teaches instead.
 """
 
 from __future__ import annotations
@@ -56,6 +61,7 @@ import caused  # noqa: E402
 import give  # noqa: E402
 import grow  # noqa: E402
 import keep  # noqa: E402
+import nerve  # noqa: E402
 import split  # noqa: E402
 
 FIELD = "    int kind;                 /* 0 none"
@@ -67,6 +73,8 @@ FIELDS = """    double yields;             /* share of taught use that does not 
                                   on whatever caused the firing); whether this one is */
     double *tick, tick_ms;     /* such firings of a unit since the last fading; NULL: time */
     double *shared;            /* of those, the ones link e had a part in; NULL: all age it */
+    double by_lot;             /* > 0: this share of the firings during input teaches instead */
+    unsigned long long pick; int teaching[2];
 """
 FULL = "    s->spent[e] = 1;\n    if (s->births[u] >= s->most) return;\n"
 STAYS = """    if (s->births[u] >= s->most) { s->refused++; s->spent[e] = s->fade_to <= 0;
@@ -113,6 +121,11 @@ CODE += """void sim_touched(Sim *s, double tick_ms, int spares, int awake) {
     if (isfinite(tick_ms)) s->tick = calloc(s->n, 8);
     if (isfinite(tick_ms) && spares) s->shared = calloc(s->m, 8);
 }
+void sim_by_lot(Sim *s, double share, unsigned long long pick) {
+    s->by_lot = share;
+    s->pick = pick;
+}
+void sim_teaching(const Sim *s, int *two) { memcpy(two, s->teaching, 2 * sizeof(int)); }
 /* how far link e has aged since the last fading */
 static double aged(const Sim *s, int e) {
     if (!s->tick) return s->since_fade;
@@ -153,12 +166,22 @@ ONLY = """if (s->direct && busy && !s->by_now) continue;
         """
 LEARNS = "            if (learn && s->kind == 2) learn_use("
 TOLD = """            s->by_now = by;
+            if (s->direct && s->t <= s->busy_until) { s->teaching[0]++; s->teaching[1] += by > 0; }
             if (s->tick && learn && by && s->t <= s->busy_until) s->tick[u] += 1.0;
 """
 # caused.py's gate on births holds at rest too, where no firing is direct; ``awake`` lifts it there
 GATE = "if (s->marks && !counts_(s, v, by)) continue;"
 AWAKE = "if (s->marks && !(s->direct == 2 && s->t > s->busy_until) && !counts_(s, v, by)) continue;"
 SLOWS = "for (int u = 0; u < s->n; u++) s->rate[u] *= exp(-s->since_fade / RATE_TAU_MS);"
+# which firing teaches, when it is drawn by lot; what a receptor was poked by stays as it is
+WHY = caused.BY.replace("int by =", "int why =")
+WHY += """            int by = why;
+            if (s->by_lot > 0 && s->t <= s->busy_until) {
+                s->pick = s->pick * 6364136223846793005ULL + 1442695040888963407ULL;
+                by = (s->pick >> 33) < s->by_lot * 2147483648.0 ? 2 : 0;
+            }
+"""
+BY_WHY = caused.MARK.replace("= by", "= why").replace("by == 1", "why == 1")
 CLEARS = "\n                if (s->tick) memset(s->tick, 0, 8 * s->n);"
 CLEARS += "\n                if (s->shared) memset(s->shared, 0, 8 * s->m);"
 
@@ -166,7 +189,7 @@ CLEARS += "\n                if (s->shared) memset(s->shared, 0, 8 * s->m);"
 def install() -> None:
     """The library of replay-consolidation's give.py, with places that can come back."""
     edits, plain = [], grow.EDITS
-    grow.EDITS = caused.EDITS  # keep.edits() builds on whatever stands there
+    grow.EDITS = nerve._edits()  # keep.edits() builds on whatever stands there
     try:
         base = keep.edits()
     finally:
@@ -180,6 +203,9 @@ def install() -> None:
     edits = [(o, n.replace(SKIPS, awake)) for o, n in edits]
     if sum(n.count(STAYS) + n.count("s->asked = calloc") for _, n in edits) != 2:
         raise RuntimeError("grow.py changed")
+    if sum(n.count(caused.BY) + n.count(caused.MARK) for _, n in edits) != 2:
+        raise RuntimeError("caused.py changed")
+    edits = [(o, n.replace(caused.BY, WHY).replace(caused.MARK, BY_WHY)) for o, n in edits]
     if sum(n.count(GATE) for _, n in edits) != 1:
         raise RuntimeError("caused.py changed")
     edits = [(o, n.replace(GATE, AWAKE)) for o, n in edits]
@@ -226,13 +252,33 @@ def reopen(live: Any, home: bool, use_tau_ms: float, hold_tau_ms: float = math.i
 
 
 def touched(
-    live: Any, tick_ms: float, seed: int, spares: bool = False, awake: bool = False
+    live: Any,
+    tick_ms: float,
+    seed: int,
+    spares: bool = False,
+    awake: bool = False,
+    tells: str | float = "told",
 ) -> None:
     """Call after ``reopen`` and before the field runs."""
     if math.isfinite(tick_ms) and not live.homes:
         raise ValueError("a unit's own clock is only looked after together with home")
     caused.use(live, caused.Caused("target", kept=True), seed)
     live.lib.sim_touched(live.ptr, ct.c_double(tick_ms), int(spares), int(awake))
+    if tells == "felt":
+        n = nerve.Nerve()
+        live.lib.sim_nerves(
+            live.ptr, n.receptors, 1, ct.c_double(n.open_ms), ct.c_double(0.0), n.lines
+        )
+    elif tells != "told":
+        pick = (2 * seed + 1) * 2862933555777941757 % 2**64
+        live.lib.sim_by_lot(live.ptr, ct.c_double(float(tells)), ct.c_ulonglong(pick))
+
+
+def teaching(live: Any) -> float:
+    """Share of all firings while input arrived that taught, so far."""
+    two = np.zeros(2, np.int32)
+    live.lib.sim_teaching(live.ptr, two.ctypes.data_as(ct.c_void_p))
+    return float(two[1] / max(two[0], 1))
 
 
 def seen(live: Any) -> tuple[np.ndarray, int, int]:

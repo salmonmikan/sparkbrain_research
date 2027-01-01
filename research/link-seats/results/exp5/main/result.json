@@ -1,0 +1,79 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "317512ba",
+ "metrics": {
+  "wirings": 60,
+  "tried": 100,
+  "late_told": 0.1599,
+  "young_told": 0.18,
+  "learns_told": 0.0699,
+  "just_after_told": 0.1457,
+  "at_end_told": 0.1902,
+  "remembers_told": 0.1173,
+  "both_met_in_told": 32,
+  "full_told": 0.0116,
+  "late_felt": 0.125,
+  "young_felt": 0.1959,
+  "learns_felt": 0.027,
+  "just_after_felt": 0.1493,
+  "at_end_felt": 0.1366,
+  "remembers_felt": 0.062,
+  "both_met_in_felt": 24,
+  "full_felt": 0.0142,
+  "young_lot": 0.0051,
+  "more_than_lot": 0.1908,
+  "teaching_told": 0.0454,
+  "teaching_felt": 0.0589
+ },
+ "created": "2027-01-01T05:49:17+09:00",
+ "command": "python research/link-seats/code/knows.py --out research/link-seats/results/exp5/main --topologies 14801 14981 --seed 5800 --needed 60 --rounds 27",
+ "seeds": [
+  5800
+ ],
+ "config": {
+  "arms": {
+   "told": [
+    true,
+    "10000.0",
+    "inf"
+   ],
+   "felt": [
+    true,
+    "10000.0",
+    "inf"
+   ]
+  },
+  "rounds": 27,
+  "late": 8,
+  "cycles": 20,
+  "level": 0.99,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0,
+  "touch": {
+   "told": [
+    "30000.0",
+    "True",
+    "True",
+    "told"
+   ],
+   "felt": [
+    "30000.0",
+    "True",
+    "True",
+    "felt"
+   ],
+   "lot": [
+    "30000.0",
+    "True",
+    "True",
+    "0.06"
+   ]
+  }
+ },
+ "raw": [
+  "research/link-seats/results/exp5/main/raw.npz"
+ ]
+}

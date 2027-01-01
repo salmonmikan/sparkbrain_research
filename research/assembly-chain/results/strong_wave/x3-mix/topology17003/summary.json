@@ -1,0 +1,216 @@
+{
+ "assemblies": 11,
+ "place_assembly": {
+  "L": 3,
+  "M": 9,
+  "R": 8
+ },
+ "place_clear": {
+  "L": 0.8562,
+  "M": 0.2688,
+  "R": 0.8
+ },
+ "usable": true,
+ "inhibition": 2.0,
+ "runaway_before": 0,
+ "taught_even": [
+  0.275,
+  0.1812,
+  0.3688
+ ],
+ "taught_LR_even": [
+  0.0563,
+  0.025,
+  0.0875
+ ],
+ "taught_RL_even": [
+  0.4937,
+  0.2812,
+  0.7002
+ ],
+ "reverse_even": [
+  0.1094,
+  0.0719,
+  0.1562
+ ],
+ "shuffled_even": [
+  0.2313,
+  0.1375,
+  0.3157
+ ],
+ "over_reverse_even": [
+  0.1656,
+  0.0781,
+  0.2469
+ ],
+ "calm_over_reverse_even": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "over_shuffled_even": [
+  0.0437,
+  -0.075,
+  0.1656
+ ],
+ "calm_over_shuffled_even": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "null_even": 0.082,
+ "null_max_even": 0.1094,
+ "runaway_even": 24,
+ "burst_even": 1.0,
+ "passes_even": false,
+ "topology": 17003,
+ "half": true,
+ "part1_before": {
+  "beyond": [
+   5.9187,
+   5.3812,
+   6.4282
+  ],
+  "beyond_cut": [
+   0.1782,
+   0.1219,
+   0.2312
+  ],
+  "chain": [
+   6.0,
+   5.2687,
+   6.8002
+  ],
+  "order": [
+   0.7026,
+   0.6819,
+   0.7243
+  ],
+  "chain_null": 3.2756,
+  "order_null": 0.5847,
+  "chain_p": 0.005,
+  "tells": [
+   0.7812,
+   0.7438,
+   0.8125
+  ],
+  "met": {
+   "beyond": true,
+   "chained": true,
+   "ordered": true,
+   "depends": true
+  }
+ },
+ "part1_even_LMR": {
+  "beyond": [
+   0.2562,
+   0.0813,
+   0.4625
+  ],
+  "beyond_cut": [
+   0.05,
+   0.0188,
+   0.0875
+  ],
+  "chain": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "order": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "chain_null": 0.0,
+  "order_null": NaN,
+  "chain_p": 1.0,
+  "tells": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "met": {
+   "beyond": false,
+   "chained": false,
+   "ordered": false,
+   "depends": false
+  }
+ },
+ "part1_even_RML": {
+  "beyond": [
+   1.7625,
+   0.8809,
+   2.8064
+  ],
+  "beyond_cut": [
+   1.0125,
+   0.275,
+   2.0566
+  ],
+  "chain": [
+   2.0188,
+   0.025,
+   5.8377
+  ],
+  "order": [
+   0.5167,
+   0.5,
+   0.5471
+  ],
+  "chain_null": 2.9083,
+  "order_null": 0.4942,
+  "chain_p": 1.0,
+  "tells": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "met": {
+   "beyond": false,
+   "chained": false,
+   "ordered": false,
+   "depends": false
+  }
+ },
+ "part1_even_shuffled": {
+  "beyond": [
+   3.35,
+   2.3593,
+   4.4595
+  ],
+  "beyond_cut": [
+   0.3437,
+   0.0157,
+   0.925
+  ],
+  "chain": [
+   3.675,
+   0.5437,
+   9.2969
+  ],
+  "order": [
+   0.5086,
+   0.4896,
+   0.5224
+  ],
+  "chain_null": 4.2128,
+  "order_null": 0.4984,
+  "chain_p": 1.0,
+  "tells": [
+   0.4844,
+   0.4594,
+   0.5063
+  ],
+  "met": {
+   "beyond": true,
+   "chained": false,
+   "ordered": false,
+   "depends": false
+  }
+ },
+ "first_even": false,
+ "second_even": false,
+ "both_even": false,
+ "new_even": 1294.3
+}
