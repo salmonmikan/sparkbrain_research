@@ -817,3 +817,265 @@ value = 21.5625
 tolerance = 1.0
 command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
 result = "research/integration/results/exp6/main/result.json"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2027-01-02
+statement = "初期化なしの 24 時間のあとも、当たった回数だけ長くもつ場には、新しい順が生まれたての半分より約 32 ポイント多く入る（98.75% 区間 23〜41）"
+metric = "learn_order_24_lasting"
+value = 0.3216
+tolerance = 0.1
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.learn_order_24"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ 24 時間のあとも、新しい続きは生まれたての半分より約 31 ポイント多く入る（26〜35）"
+metric = "learn_cont_24_lasting"
+value = 0.3057
+tolerance = 0.05
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.learn_cont_24"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2027-01-02
+statement = "23 時間目に教えた順は、1 時間後に半分より約 32 ポイント多く残る（24〜40）"
+metric = "memory1_order_24_lasting"
+value = 0.3214
+tolerance = 0.09
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.memory1_order_24"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2027-01-02
+statement = "23 時間目に教えた続きは、1 時間後に半分より約 32 ポイント多く残る（28〜37）"
+metric = "memory1_cont_24_lasting"
+value = 0.3236
+tolerance = 0.05
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.memory1_cont_24"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2027-01-02
+statement = "18 時間目に教えた順は、6 時間後に約 65 ポイント残る（58〜73）"
+metric = "memory6_order_24_lasting"
+value = 0.6519
+tolerance = 0.08
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.memory6_order_24"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2027-01-02
+statement = "18 時間目に教えた続きは、6 時間後に約 64 ポイント残る（60〜68）"
+metric = "memory6_cont_24_lasting"
+value = 0.6405
+tolerance = 0.04
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.memory6_cont_24"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2027-01-02
+statement = "10 分の 1 だけ触れた順は、6 時間後に、くり返した順の半分より約 32 ポイント少ない（28〜36）"
+metric = "forget_order_24_lasting"
+value = 0.3225
+tolerance = 0.04
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.forget_order_24"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2027-01-02
+statement = "10 秒だけ触れた続きは、6 時間後に、くり返した続きの半分より約 31 ポイント少ない（28〜33）"
+metric = "forget_cont_24_lasting"
+value = 0.3077
+tolerance = 0.03
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.forget_cont_24"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2027-01-02
+statement = "つながりの数は増えつづけない（18〜24 時間 ÷ 6〜12 時間 は 1.10 より約 14 ポイント下、12〜15）"
+metric = "steady_links_24_lasting"
+value = 0.1364
+tolerance = 0.02
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.steady_links_24"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2027-01-02
+statement = "Spark の数は増えつづけない（同じ比が 1.10 より約 58 ポイント下、57〜59。あいだに刺激のない 6 時間がある）"
+metric = "steady_sparks_24_lasting"
+value = 0.5763
+tolerance = 0.01
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.steady_sparks_24"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間のあとも、変わった規則に 10 分で合わせる（新しい続き − 古い続きが約 26 ポイント、19〜33）"
+metric = "adapt_24_lasting"
+value = 0.2623
+tolerance = 0.07
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.adapt_24"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間のあとも、規則をもとに戻すと 10 分で戻る（約 42 ポイント、35〜50）"
+metric = "adapt_back_24_lasting"
+value = 0.4222
+tolerance = 0.08
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_24.adapt_back_24"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2027-01-02
+statement = "12 時間目に教えた順は、刺激の来ない 6 時間のあとも約 67 ポイント残る（60〜74）"
+metric = "memory6_order_18_lasting"
+value = 0.6675
+tolerance = 0.08
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_18.memory6_order_18"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2027-01-02
+statement = "12 時間目に教えた続きは、刺激の来ない 6 時間のあとも約 65 ポイント残る（61〜69）"
+metric = "memory6_cont_18_lasting"
+value = 0.6534
+tolerance = 0.05
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+plan = "research/integration/notes/exp7_plan_20270101.md"
+judged = "research/integration/results/exp7/judged.json"
+line = "lasting_18.memory6_cont_18"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2027-01-02
+statement = "寿命の決まりがない場では、18 時間目に教えた順は 6 時間後に残らない（約 0 ポイント、−2〜2。12 配線）"
+metric = "memory6_order_24_brief"
+value = 0.0035
+tolerance = 0.03
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2027-01-02
+statement = "寿命の決まりがない場では、18 時間目に教えた続きは 6 時間後に残らない（約 −1 ポイント、−3〜1。12 配線）"
+metric = "memory6_cont_24_brief"
+value = -0.0073
+tolerance = 0.03
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2027-01-02
+statement = "寿命の決まりがあると、Spark の数の比（18〜24 時間 ÷ 6〜12 時間）が、実験6 の場より約 111 ポイント低い（103〜118。12 配線）"
+metric = "steady_sparks_24_lasting_less_meek"
+value = 1.1088
+tolerance = 0.08
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間のあと、規則をもとに戻したときに合わせる量は、実験6 の場より約 20 ポイント小さい（差は −32〜−8。12 配線）"
+metric = "adapt_back_24_lasting_less_meek"
+value = -0.1976
+tolerance = 0.13
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間の場に入る順の量には、PR #373 の 2 つの切り替えを外した場との差が見えない（約 14 ポイント、−9〜38。12 配線）"
+metric = "learn_order_24_lasting_less_off"
+value = 0.1432
+tolerance = 0.24
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間の場に入る続きの量には、PR #373 の 2 つの切り替えを外した場との差が見えない（約 8 ポイント、−7〜22。12 配線）"
+metric = "learn_cont_24_lasting_less_off"
+value = 0.076
+tolerance = 0.15
+command = "python research/integration/code/whole.py --out {out} --across research/integration/results/exp7/main --others research/integration/results/exp7/beside"
+result = "research/integration/results/exp7/main/result.json"

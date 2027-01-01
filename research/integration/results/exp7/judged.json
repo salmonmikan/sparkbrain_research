@@ -1,0 +1,62 @@
+{
+ "lasting_1": {
+  "goes_on": true,
+  "learn_order_1": true,
+  "learn_cont_1": true,
+  "adapt_1": true,
+  "adapt_back_1": true
+ },
+ "lasting_2": {
+  "goes_on": true,
+  "learn_order_2": true,
+  "learn_cont_2": true,
+  "memory1_order_2": true,
+  "memory1_cont_2": true,
+  "adapt_2": true,
+  "adapt_back_2": true
+ },
+ "lasting_6": {
+  "goes_on": true,
+  "learn_order_6": true,
+  "learn_cont_6": true,
+  "memory1_order_6": true,
+  "memory1_cont_6": true,
+  "adapt_6": true,
+  "adapt_back_6": true
+ },
+ "lasting_12": {
+  "goes_on": true,
+  "learn_order_12": true,
+  "learn_cont_12": true,
+  "memory1_order_12": true,
+  "memory1_cont_12": true,
+  "memory6_order_12": true,
+  "memory6_cont_12": true,
+  "forget_order_12": true,
+  "forget_cont_12": true,
+  "adapt_12": true,
+  "adapt_back_12": true
+ },
+ "lasting_18": {
+  "goes_on": true,
+  "memory6_order_18": true,
+  "memory6_cont_18": true,
+  "forget_order_18": true,
+  "forget_cont_18": true
+ },
+ "lasting_24": {
+  "goes_on": true,
+  "learn_order_24": true,
+  "learn_cont_24": true,
+  "memory1_order_24": true,
+  "memory1_cont_24": true,
+  "memory6_order_24": true,
+  "memory6_cont_24": true,
+  "forget_order_24": true,
+  "forget_cont_24": true,
+  "steady_links_24": true,
+  "steady_sparks_24": true,
+  "adapt_24": true,
+  "adapt_back_24": true
+ }
+}
