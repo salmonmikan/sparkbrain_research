@@ -406,7 +406,10 @@ SOME = {"back", "new", "old"}  # what these name need not happen in every life
 
 
 def whole(row: dict[str, Any]) -> dict[str, float]:
-    return {k: x for k, x in quantities(row).items() if not SOME & set(k.split("_"))}
+    """... nor, where a scene never comes before the end, a change that the field meets: all of them
+    can be in that scene."""
+    some = SOME | ({"soon", "then", "late"} if PLANS[row["part"]].unmet else set())
+    return {k: x for k, x in quantities(row).items() if not some & set(k.split("_"))}
 
 
 def holds(new: Any, old: Any) -> bool:
