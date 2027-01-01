@@ -40,6 +40,9 @@ link harder to push aside. Without ``use``, or with share 0, a life is what grow
               whole field gets (something came in) and, within 10 ms before, a spike from one
               receptor that fired at that signal (../../assembly-chain/code/nerve.py). A share:
               nobody; while input arrives, that share of all firings, drawn by lot, teaches instead.
+  again       the weight of a link that is taught again, more than AGAIN_MS after it was last
+              taught, goes back to what it was at birth this many times as fast from then on
+              (experiment 7). 1: as before.
 """
 
 from __future__ import annotations
@@ -64,6 +67,7 @@ import keep  # noqa: E402
 import nerve  # noqa: E402
 import split  # noqa: E402
 
+AGAIN_MS = 60_000.0  # longer than an order is taught, shorter than the rest between two
 FIELD = "    int kind;                 /* 0 none"
 FIELDS = """    double yields;             /* share of taught use that does not hold the ground */
     double fade_to;            /* a new link below this share of its first weight goes */
@@ -75,6 +79,7 @@ FIELDS = """    double yields;             /* share of taught use that does not 
     double *shared;            /* of those, the ones link e had a part in; NULL: all age it */
     double by_lot;             /* > 0: this share of the firings during input teaches instead */
     unsigned long long pick; int teaching[2];
+    double again, gap, *taught; /* a link taught anew after gap ms fades again x as fast */
 """
 FULL = "    s->spent[e] = 1;\n    if (s->births[u] >= s->most) return;\n"
 STAYS = """    if (s->births[u] >= s->most) { s->refused++; s->spent[e] = s->fade_to <= 0;
@@ -88,6 +93,7 @@ static void leave(Sim *s, int e) {
     s->births[s->dst[e]]--; s->given_back++;
     s->w[e] = s->w0[e] = s->use[e] = s->count[e] = 0; s->spent[e] = 0; s->asked[e] = 0;
     if (s->own) s->own[e] = 0;
+    if (s->taught) { s->taught[e] = 0; s->fadex[e] = 1.0; }
 }
 static void give_back(Sim *s) {
     for (int e = s->old; e < s->m; e++) {
@@ -120,6 +126,9 @@ CODE += """void sim_touched(Sim *s, double tick_ms, int spares, int awake) {
     s->direct = 1 + awake; s->tick_ms = tick_ms;
     if (isfinite(tick_ms)) s->tick = calloc(s->n, 8);
     if (isfinite(tick_ms) && spares) s->shared = calloc(s->m, 8);
+}
+void sim_again(Sim *s, double again, double gap) {
+    s->again = again; s->gap = gap; s->taught = calloc(s->m, 8);
 }
 void sim_by_lot(Sim *s, double share, unsigned long long pick) {
     s->by_lot = share;
@@ -163,6 +172,10 @@ BOTH = """if (isfinite(s->use_tau)) {
 MUCH = "double much = busy ? 1.0 : s->idle * s->grow[e], was = s->w[e], part = 1.0;"
 ONLY = """if (s->direct && busy && !s->by_now) continue;
         if (s->shared && busy) s->shared[e] += 1.0;
+        if (s->taught && busy) {
+            if (s->taught[e] > 0 && t - s->taught[e] > s->gap) s->fadex[e] *= s->again;
+            s->taught[e] = t;
+        }
         """
 LEARNS = "            if (learn && s->kind == 2) learn_use("
 TOLD = """            s->by_now = by;
@@ -222,7 +235,8 @@ def install() -> None:
         (SLOWS, SLOWS + CLEARS),
         (
             grow.END,
-            "    free(s->asked); free(s->own); free(s->tick); free(s->shared);\n" + grow.END,
+            "    free(s->asked); free(s->own); free(s->tick); free(s->shared); free(s->taught);\n"
+            + grow.END,
         ),
     ]
     split.install(edits, "seats")
@@ -258,12 +272,15 @@ def touched(
     spares: bool = False,
     awake: bool = False,
     tells: str | float = "told",
+    again: float = 1.0,
 ) -> None:
     """Call after ``reopen`` and before the field runs."""
     if math.isfinite(tick_ms) and not live.homes:
         raise ValueError("a unit's own clock is only looked after together with home")
     caused.use(live, caused.Caused("target", kept=True), seed)
     live.lib.sim_touched(live.ptr, ct.c_double(tick_ms), int(spares), int(awake))
+    if again != 1:
+        live.lib.sim_again(live.ptr, ct.c_double(again), ct.c_double(AGAIN_MS))
     if tells == "felt":
         n = nerve.Nerve()
         live.lib.sim_nerves(

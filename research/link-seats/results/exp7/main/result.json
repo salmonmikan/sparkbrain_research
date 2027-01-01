@@ -1,0 +1,79 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "a2dcadce4",
+ "metrics": {
+  "wirings": 60,
+  "tried": 90,
+  "young": 0.176,
+  "late_plain": 0.1329,
+  "learns_plain": 0.0449,
+  "just_after_plain": 0.1684,
+  "left_plain": 0.043,
+  "remembers_plain": -0.0412,
+  "both_met_in_plain": 16,
+  "full_plain": 0.0189,
+  "late_again": 0.0634,
+  "learns_again": -0.0246,
+  "just_after_again": 0.1684,
+  "left_again": 0.0733,
+  "remembers_again": -0.0109,
+  "both_met_in_again": 10,
+  "full_again": 0.027,
+  "rule_matters": 0.0302,
+  "rule_costs": -0.0695
+ },
+ "created": "2027-01-01T16:46:08+09:00",
+ "command": "python research/link-seats/code/wider.py --out research/link-seats/results/exp7/main --topologies 15161 15361 --seed 6000 --needed 60",
+ "seeds": [
+  6000
+ ],
+ "config": {
+  "field": [
+   "30000.0",
+   "True",
+   "True",
+   "told"
+  ],
+  "slower": 0.25,
+  "gap_ms": 60000.0,
+  "returns": [
+   3,
+   8,
+   17,
+   26
+  ],
+  "rounds": 27,
+  "long": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "new": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "cycles": 20,
+  "level": 0.9875,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0
+ },
+ "raw": [
+  "research/link-seats/results/exp7/main/raw.npz"
+ ]
+}
