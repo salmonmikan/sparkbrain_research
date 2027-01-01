@@ -275,3 +275,47 @@ value = -0.0066
 tolerance = 0.022
 command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
 result = "research/shared-middle/results/exp6/across/result.json"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが変わらない間、2 割の回でもう一方の続きが来ても、外れた相手を手放す決まりの場は、覚えた続きのほうを多く鳴らす（はじめの続き − もう一方 = +14.6 ポイント、98.75% 区間 [10.5, 18.7]。手放さない決まりでも +14.9 なので、これだけでは決まりの効果ではない）"
+metric = "lead_both_movex1"
+value = 0.1461
+tolerance = 0.042
+command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
+result = "research/shared-middle/results/exp7/across/result.json"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 割の例外を混ぜても、覚えた続きへの傾きは例外なしのときより弱らない（例外あり − なし = +0.2 ポイント、98.75% 区間 [−1.1, 1.4]、線は下の端が −5 より上。3 回続けて外れることが 80 回のうち 0〜2 回と少ないので、形からほぼ予想できる）"
+metric = "movex1_minus_move1"
+value = 0.0015
+tolerance = 0.013
+command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
+result = "research/shared-middle/results/exp7/across/result.json"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 割の例外があるまま続きが変わったときの動き方は、外れた相手を手放す決まりのほうが、手放さない決まりより大きい（差 16.2 ポイント、98.75% 区間 [10.7, 21.6]。手放さない決まりの動きは 0.4）"
+metric = "swing_movex_minus_keepx"
+value = 0.1618
+tolerance = 0.055
+command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
+result = "research/shared-middle/results/exp7/across/result.json"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 割の例外があるまま続きが変わったあと、新しい続きのほうが多く鳴るとは言えない（はじめの続き − 新しい続き = −1.9 ポイント、98.75% 区間 [−5.3, 1.4]、線は区間が 0 より下。例外なしでも −2.6 [−5.8, 0.6] なので、例外のせいとは言えない）"
+metric = "lead_both_movex2"
+value = -0.0191
+tolerance = 0.034
+command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
+result = "research/shared-middle/results/exp7/across/result.json"
