@@ -45,6 +45,12 @@ Small try 6: self1, self4: the rule of ``link1``, but looked at anew before ever
 teaching, and kept for the reading. A field where nothing has grown yet has no rivals. selfodd1,
 selfodd4: with the eight fields dealt anew by lot.
 
+Small try 7: first taught, then looked at, then taught again. two/X: the whole teaching as ``weak``,
+then the same teaching once more with the quieting of X (weak, foe4, link4, linkodd4; the links are
+looked at once, in between), kept for the reading. new/X: X is read from the links of a first life
+taught as ``weak``, and a second, untaught field of the same wiring is taught with it from the
+start.
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -131,6 +137,40 @@ def rivals(arm: str, mine: pools.Pools | None, col: np.ndarray, seed: int) -> An
     return watch
 
 
+def found(arm: str, new: np.ndarray, col: np.ndarray, seed: int) -> pools.Pools:
+    """link1, link4, linkodd4: who quiets whom, read from the connections that grew."""
+    pairs = strangers(new, col)
+    if arm.startswith("linkodd"):
+        pairs = dealt_anew(pairs, seed)
+    return quiet(pairs, float(arm.removeprefix("linkodd").removeprefix("link")), col)
+
+
+def taught_twice(arm: str, at: dict[str, int], seed: int, pair: str, topology: int) -> Any:
+    """Small try 7. Returns what was learned, the grown connections and who quiets whom."""
+    how, _, second = arm.partition("/")
+    col, mine = columns(at), share_out("weak", at, seed, pair)
+    once = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
+
+    def then(new: np.ndarray) -> pools.Pools:
+        if second.startswith("link"):
+            return found(second, new, col, seed)
+        return share_out(second, at, seed, pair)
+
+    if how == "new":
+        mine = then(pools.teach(seed, topology, once, mine)[1])
+        return *pools.teach(seed, topology, once, mine), mine
+    twice, seen = [base.stroke(x, at) for x in chain.lessons("turns*2", pair, seed)], []
+    if twice[: len(once)] != once or len(twice) != 2 * len(once):
+        raise RuntimeError("the second teaching must follow the whole first one")
+
+    def watch(new: np.ndarray) -> None:
+        if len(seen) == len(once):
+            mine.mix[:] = then(new).mix
+        seen.append(len(new))
+
+    return *pools.teach(seed, topology, twice, mine, watch), mine
+
+
 def share_out(arm: str, at: dict[str, int], seed: int, pair: str = "X") -> pools.Pools | None:
     """Who quiets whom. ``seed`` draws the lot."""
     if arm == "one":
@@ -177,18 +217,18 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, float, int]:
     from the start of the window, NEVER if not before its end. And the resting rate, and how many
     connections grew."""
     seed, arm, pair, topology, owner, at, who = args
-    from_links = arm.startswith("link")
-    plain = from_links or arm.startswith("self")
-    mine = share_out("weak" if plain else arm.split(">")[0], at, seed, pair)
-    taught = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
-    learned, new = pools.teach(seed, topology, taught, mine, rivals(arm, mine, columns(at), seed))
-    if from_links:
-        pairs = strangers(new, columns(at))
-        if arm.startswith("linkodd"):
-            pairs = dealt_anew(pairs, seed)
-        mine = quiet(pairs, float(arm.removeprefix("linkodd").removeprefix("link")), columns(at))
-    if ">" in arm:
-        mine = share_out(arm.split(">")[1], at, seed, pair)
+    if "/" in arm:
+        learned, new, mine = taught_twice(arm, at, seed, pair, topology)
+    else:
+        plain = arm.startswith(("link", "self"))
+        mine = share_out("weak" if plain else arm.split(">")[0], at, seed, pair)
+        taught = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
+        watch = rivals(arm, mine, columns(at), seed)
+        learned, new = pools.teach(seed, topology, taught, mine, watch)
+        if arm.startswith("link"):
+            mine = found(arm, new, columns(at), seed)
+        if ">" in arm:
+            mine = share_out(arm.split(">")[1], at, seed, pair)
     f = pools.Reader(3_000_000 + seed, topology, learned, new, order.BRANCHES, mine)
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     seen = [who[p] for p in chain.NAMES]
