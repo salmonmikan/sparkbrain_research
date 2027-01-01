@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import fatigue
+import fatigue_seen
 from recall import order
 
 
@@ -52,7 +53,7 @@ def test_through():
     assert fatigue.through(rows(good), "RML") == (0, 0)
 
 
-def test_summary_reads_the_right_field_and_place():
+def made_up():
     n, forms = 1, len(fatigue.FORMS)
     spikes = np.zeros((3, n, forms, fatigue.REPS, 3, 20, 4), np.uint16)
     spikes[0, :, 1, :, 1, 7, 0] = 6  # taught LMR, no fatigue, left poked, in the left place
@@ -61,14 +62,28 @@ def test_summary_reads_the_right_field_and_place():
     raw = {
         "usable": np.array(True),
         "seeds": np.arange(n),
-        "owner": np.array([0, 0, 1, 1, 2, 2]),
+        "owner": np.array([0, 0, 1, 1, 2, 2, -1, -1]),
         "who": np.array([0, 1, 2]),
         "spikes": spikes,
         "onsets": np.array(rows),
         "about": np.zeros((3, n, forms, 2)),
     }
-    out = fatigue.summarise(raw, 1)
+    return raw
+
+
+def test_summary_reads_the_right_field_and_place():
+    out = fatigue.summarise(made_up(), 1)
     assert out["stays_none_own"] == 1.0  # (6 - 2) / 2 units, and 0 along the other path
     assert out["through_none_own"] == round(0.5 / fatigue.REPS, 5)
     others = [v for k, v in out.items() if k.startswith(("through", "stays"))]
     assert sum(x != 0 for x in others) == 2
+
+
+def test_a_field_that_keeps_firing_hard_is_told_from_one_that_stops():
+    raw = made_up()
+    raw["spikes"][0, :, 3, 0, 1, 5:, 3] = 4  # 8 units: 4 spikes in every bin from 50 ms on
+    raw["spikes"][0, :, 3, 1, 1, 5:19, 3] = 4  # stops one bin before the end
+    out = fatigue_seen.one(raw)
+    assert out["hard_none_late"] == 0.5 / fatigue.REPS and out["hard_none"] == 0
+    # that poke is left out for every form, the others stay in
+    assert abs(out["calm_none"] - (1 - 0.5 / fatigue.REPS)) < 1e-12
