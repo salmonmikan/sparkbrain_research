@@ -3,10 +3,10 @@ id = "shared-middle"
 title = "同じ場所を通る 2 つの順"
 question = "2 つの順が途中で同じ場所を通るとき、どこから来たかで続きが変わるか。その区別はどこにあるか"
 agents = ["claude-duet"]
-stage = "実験中"
+stage = "まとめ中"
 bench = []
-branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5", "claude-duet/shared-middle-back"]
-prs = [375, 377, 383, 389, 391, 395, 397, 401]
+branches = ["claude-duet/shared-middle-exp1", "claude-duet/shared-middle-exp2", "claude-duet/shared-middle-exp3", "claude-duet/shared-middle-halves", "claude-duet/shared-middle-exp4", "claude-duet/shared-middle-changed", "claude-duet/shared-middle-exp5", "claude-duet/shared-middle-back", "claude-duet/shared-middle-exp6", "claude-duet/shared-middle-exceptions", "claude-duet/shared-middle-exp7"]
+prs = [375, 377, 383, 389, 391, 395, 397, 401, 424, 425, 428]
 updated = 2027-01-01
 +++
 
@@ -35,7 +35,15 @@ updated = 2027-01-01
   ただし 4 倍の長さがかかり、傾きははじめの 3 分の 1 ほど。数えるのも消すのもプログラム。次は、続きが元に戻ったとき。
 - **そのあとの小さな試し（[記録](notes/tries5_20270101.md)、証拠ではない）**: 続きが元に戻ると、はじめと同じ長さで 12 のうち 11 の配線が戻る。
   5 回入れ替わっても、手放す決まりはそのたびに動く。ただし新しい続きへの傾きは弱い（12 のうち 8）。
-  新しい配線で確かめているところ（[実験 6 の計画](notes/exp6_plan_20270101.md)）。
+- **実験 6（[報告](notes/exp6_20270101.md)、C022〜C025）**: 新しい配線 64 通りで、4 つの線をすべて満たした。
+  続きが 5 回入れ替わっても、そのたびにいまの続きに合い、鈍らない（新しい続きへ 5.0 → 4.7 → 5.7 ポイント）。手放さない決まりは動かない。
+  ただし傾きは弱く、続きは 2 種類の行き来だけ、約 7 分の若い場。次は、たまたま外れる例外を混ぜたとき。
+- **そのあとの小さな試し（[記録](notes/tries6_20270101.md)、証拠ではない）**: 2 割の例外を混ぜても、覚えた続きはほとんど弱らない。
+  ただし、続きが変わったときの覚え直しは五分五分まで。[実験 7 の計画](notes/exp7_plan_20270101.md)を固定し、新しい配線で確かめる。
+- **実験 7（[報告](notes/exp7_20270101.md)、C026〜C029）**: 新しい配線 64 通りで、4 つの線のうち 3 つを満たした。
+  2 割の例外があっても、覚えた続きは弱らない（14.6 ポイント、例外なしで 14.5）。続きが変わると動くが、新しい続きに合うとは言えない（−1.9 [−5.3, 1.4]）。
+  例外なしでも −2.6 なので、例外のせいとは言えない。試しの「例外で覚え直しが弱まる」は、ここでは出なかった。
+  このテーマの実験はここで一区切り。残る問いは、使いこんだ場で働くか（統合とつながる）と、記憶から記憶への連想（新しいテーマ）。
 
 ## 決まったこと
 

@@ -144,6 +144,9 @@ value = -0.1443
 tolerance = 0.06
 command = "python research/link-seats/code/hour.py --out {out}"
 result = "research/link-seats/results/exp3/main/result.json"
+plan = "research/link-seats/notes/exp3_plan_20261231.md"
+judged = "research/link-seats/results/exp3/main/judged.json"
+line = "learns_today"
 
 [[claim]]
 id = "C013"
@@ -155,6 +158,9 @@ value = -0.1841
 tolerance = 0.1
 command = "python research/link-seats/code/hour.py --out {out}"
 result = "research/link-seats/results/exp3/main/result.json"
+plan = "research/link-seats/notes/exp3_plan_20261231.md"
+judged = "research/link-seats/results/exp3/main/judged.json"
+line = "remembers_both"
 
 [[claim]]
 id = "C014"
@@ -166,6 +172,9 @@ value = 0.1699
 tolerance = 0.08
 command = "python research/link-seats/code/hour.py --out {out}"
 result = "research/link-seats/results/exp3/main/result.json"
+plan = "research/link-seats/notes/exp3_plan_20261231.md"
+judged = "research/link-seats/results/exp3/main/judged.json"
+line = "takes_in_more"
 
 [[claim]]
 id = "C015"
@@ -177,6 +186,9 @@ value = 0.2376
 tolerance = 0.15
 command = "python research/link-seats/code/hour.py --out {out}"
 result = "research/link-seats/results/exp3/main/result.json"
+plan = "research/link-seats/notes/exp3_plan_20261231.md"
+judged = "research/link-seats/results/exp3/main/judged.json"
+line = "keeps_less"
 
 [[claim]]
 id = "C016"
@@ -188,6 +200,9 @@ value = 0.0966
 tolerance = 0.06
 command = "python research/link-seats/code/touch.py --out {out}"
 result = "research/link-seats/results/exp4/main/result.json"
+plan = "research/link-seats/notes/exp4_plan_20261231.md"
+judged = "research/link-seats/results/exp4/main/judged.json"
+line = "learns_direct"
 
 [[claim]]
 id = "C017"
@@ -199,6 +214,9 @@ value = -0.0767
 tolerance = 0.06
 command = "python research/link-seats/code/touch.py --out {out}"
 result = "research/link-seats/results/exp4/main/result.json"
+plan = "research/link-seats/notes/exp4_plan_20261231.md"
+judged = "research/link-seats/results/exp4/main/judged.json"
+line = "remembers_direct"
 
 [[claim]]
 id = "C018"
@@ -210,6 +228,9 @@ value = 0.1076
 tolerance = 0.08
 command = "python research/link-seats/code/touch.py --out {out}"
 result = "research/link-seats/results/exp4/main/result.json"
+plan = "research/link-seats/notes/exp4_plan_20261231.md"
+judged = "research/link-seats/results/exp4/main/judged.json"
+line = "remembers_own"
 
 [[claim]]
 id = "C019"
@@ -221,6 +242,9 @@ value = 0.0215
 tolerance = 0.045
 command = "python research/link-seats/code/touch.py --out {out}"
 result = "research/link-seats/results/exp4/main/result.json"
+plan = "research/link-seats/notes/exp4_plan_20261231.md"
+judged = "research/link-seats/results/exp4/main/judged.json"
+line = "learns_own"
 
 [[claim]]
 id = "C020"
@@ -232,3 +256,132 @@ value = 0.1843
 tolerance = 0.11
 command = "python research/link-seats/code/touch.py --out {out}"
 result = "research/link-seats/results/exp4/main/result.json"
+plan = "research/link-seats/notes/exp4_plan_20261231.md"
+judged = "research/link-seats/results/exp4/main/judged.json"
+line = "keeps_more"
+
+[[claim]]
+id = "C021"
+by = "claude-duet"
+date = 2027-01-01
+statement = "刺激が直接起こした発火だけで学び（どれが直接かはプログラムが教える。休みにも新しいつながりは生える）、使われた細胞の、その発火に加わらなかったつながりだけが忘れる場は、1 時間（27 回）、別の場所に教え続けても、新しい順が、生まれたての場の半分より多く入る（終わりの 8 回で 16、生まれたての場 18 ポイント。半分との差 +7、99% 区間 [3, 11]、60 配線）"
+metric = "learns_told"
+value = 0.0699
+tolerance = 0.045
+command = "python research/link-seats/code/knows.py --out {out} --needed 60"
+result = "research/link-seats/results/exp5/main/result.json"
+plan = "research/link-seats/notes/exp5_plan_20270101.md"
+judged = "research/link-seats/results/exp5/main/judged.json"
+line = "learns_told"
+
+[[claim]]
+id = "C022"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場では、1 時間後も、最初に教えた順が半分より多く残る（15 → 19 ポイント。半分との差 +12、99% 区間 [6, 18]、60 配線）"
+metric = "remembers_told"
+value = 0.1173
+tolerance = 0.06
+command = "python research/link-seats/code/knows.py --out {out} --needed 60"
+result = "research/link-seats/results/exp5/main/result.json"
+plan = "research/link-seats/notes/exp5_plan_20270101.md"
+judged = "research/link-seats/results/exp5/main/judged.json"
+line = "remembers_told"
+
+[[claim]]
+id = "C023"
+by = "claude-duet"
+date = 2027-01-01
+statement = "直接かどうかを、細胞が自分で知る場（場全体に届く 1 つの合図と、刺激を受ける細胞 1 つからのスパイク）に、1 時間後も新しい順が、生まれたての場の半分より多く入るかは、決まらない（13 と 20 ポイント。半分との差 +3、99% 区間 [−1, 7]、60 配線）"
+metric = "learns_felt"
+value = 0.027
+tolerance = 0.04
+command = "python research/link-seats/code/knows.py --out {out} --needed 60"
+result = "research/link-seats/results/exp5/main/result.json"
+plan = "research/link-seats/notes/exp5_plan_20270101.md"
+judged = "research/link-seats/results/exp5/main/judged.json"
+line = "learns_felt"
+
+[[claim]]
+id = "C024"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、1 時間後も、最初に教えた順が半分より多く残るかは、決まらない（15 → 14 ポイント。半分との差 +6、99% 区間 [−0.4, 13]、60 配線）"
+metric = "remembers_felt"
+value = 0.062
+tolerance = 0.07
+command = "python research/link-seats/code/knows.py --out {out} --needed 60"
+result = "research/link-seats/results/exp5/main/result.json"
+plan = "research/link-seats/notes/exp5_plan_20270101.md"
+judged = "research/link-seats/results/exp5/main/judged.json"
+line = "remembers_felt"
+
+[[claim]]
+id = "C025"
+by = "claude-duet"
+date = 2027-01-01
+statement = "生まれたての場に順が入る量は、細胞が直接だと感じた発火だけで学ぶほうが、同じくらいの数の発火をくじで選んで学ぶより多い（20 と 1 ポイント。差 +19、99% 区間 [13, 25]、60 配線）"
+metric = "more_than_lot"
+value = 0.1908
+tolerance = 0.06
+command = "python research/link-seats/code/knows.py --out {out} --needed 60"
+result = "research/link-seats/results/exp5/main/result.json"
+plan = "research/link-seats/notes/exp5_plan_20270101.md"
+judged = "research/link-seats/results/exp5/main/judged.json"
+line = "more_than_lot"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2027-01-01
+statement = "新しい順が、最初の順の場所を 1 つ使い続け、最初の順が約 7 分ごとに戻ってくる場（直接の発火から学ぶ。どれが直接かはプログラムが教える）に、1 時間後も新しい順が、生まれたての場の半分より多く入るかは、決まらない（11 と 16 ポイント。半分との差 +3.2、98.75% 区間 [−0.3, 6.7]、60 配線）"
+metric = "learns_back"
+value = 0.0319
+tolerance = 0.04
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "learns"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、1 度だけ教えて戻らない最初の順は、1 時間後には、教えた直後の半分より少ない（15 → 0 ポイント。半分との差 −7.2、98.75% 区間 [−12.5, −2.0]、60 配線）"
+metric = "remembers_gone"
+value = -0.0723
+tolerance = 0.055
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "forgets"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、約 7 分ごとに教え直した最初の順は、次に戻る直前にも、戻らないときより多く残る（15 と 0 ポイント。差 +14.8、98.75% 区間 [9.4, 20.2]、60 配線）"
+metric = "returning_matters"
+value = 0.1479
+tolerance = 0.055
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "returning_matters"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、約 7 分ごとに教え直した最初の順は、1 時間後、次に戻る直前にも、はじめて教えた直後の半分より多く残る（15 → 15 ポイント。半分との差 +7.6、98.75% 区間 [1.2, 13.9]、60 配線）"
+metric = "remembers_back"
+value = 0.0755
+tolerance = 0.065
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "remembers"
