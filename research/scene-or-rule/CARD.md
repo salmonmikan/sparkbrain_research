@@ -5,7 +5,7 @@ question = "合図がないまま何かが変わったとき、場は「別の�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/scene-or-rule-exp1", "claude-duet/scene-or-rule-exp2", "claude-duet/scene-or-rule-exp3", "claude-duet/scene-or-rule-exp4", "claude-duet/scene-or-rule-exp5", "claude-duet/scene-or-rule-exp6", "claude-duet/scene-or-rule-exp7", "claude-duet/scene-or-rule-exp8", "claude-duet/scene-or-rule-exp9", "claude-duet/scene-or-rule-exp10"]
+branches = ["claude-duet/scene-or-rule-exp1", "claude-duet/scene-or-rule-exp2", "claude-duet/scene-or-rule-exp3", "claude-duet/scene-or-rule-exp4", "claude-duet/scene-or-rule-exp5", "claude-duet/scene-or-rule-exp6", "claude-duet/scene-or-rule-exp7", "claude-duet/scene-or-rule-exp8", "claude-duet/scene-or-rule-exp9", "claude-duet/scene-or-rule-exp10", "claude-duet/scene-or-rule-exp11"]
 prs = [380, 385, 392, 400, 423, 426, 431, 437, 447, 455]
 updated = 2027-01-02
 +++
