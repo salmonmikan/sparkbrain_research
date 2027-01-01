@@ -1,0 +1,35 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "linked-fields",
+ "agent": "claude-duet",
+ "commit": "44bb107cc",
+ "metrics": {
+  "topology": 16321
+ },
+ "created": "2027-01-02T02:58:18+09:00",
+ "command": "python research/linked-fields/code/alone.py --out research/linked-fields/results/pick5/topology16321 --from research/memory-to-memory/results/exp3/topology16321 --arms weak foe4 foe4>weak weak>foe4",
+ "raw": [
+  "research/linked-fields/results/pick5/topology16321/raw.npz"
+ ],
+ "seeds": [
+  9930,
+  9931,
+  9932,
+  9933,
+  9934,
+  9935
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   120
+  ],
+  "gap_ms": 40,
+  "arms": [
+   "weak",
+   "foe4",
+   "foe4>weak",
+   "weak>foe4"
+  ]
+ }
+}
