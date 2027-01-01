@@ -4,12 +4,14 @@ import sys
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import both
+import days
 import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
@@ -416,3 +418,71 @@ def test_the_values_of_the_gate():
             "adapt_back_2": 0.3, "unchanged_1": -0.4, "hz_low_2": 1.0, "order_alone_1": 0.25,
             "untaught_order_1": -0.2, "untaught_cont_2": -0.1}  # fmt: skip
     assert {k: v[f"{k}_kept"] for k in want} == pytest.approx(want)
+
+
+# ---- experiment 5: six hours, and new things every hour
+
+
+class Heard:
+    """Stands in for a life: only keeps what touched it, and when."""
+
+    def __init__(self, t):
+        self.g, self.came = SimpleNamespace(t=t), []
+
+    def run(self, ms):
+        self.g.t += ms
+
+    def touch(self, places, label):
+        self.came.append((self.g.t, places))
+        self.g.t += 2
+
+
+def test_every_hour_has_cues_of_its_own():
+    u = days.Days(23002, 11204, regate.READY, None, None, True)
+    whose = {}
+    for at in (0, 1, 5):
+        life = Heard(at * used.HOUR)
+        u.everyday(life, 6)
+        assert life.g.t == (at + 1) * used.HOUR
+        for t, places in life.came:
+            minute = t % used.BLOCK_MS / 60_000
+            assert minute < 4
+            of = [k for k, s in enumerate(u.sets) if places in [x for p in s[:3] for x in p]]
+            whose.setdefault((at, minute < 2), []).append(set(of))
+    for (at, early), sets in whose.items():
+        assert set.intersection(*sets) == {0 if early else 3 + at}
+        assert len(sets) > 200
+    changed = Heard(0)
+    u.everyday(changed, 1, new=True)
+    rests = {p for t, p in changed.came if t < 120_000}
+    assert {tuple(x) for _, x in u.sets[0][3:]} <= rests and u.sets[0][0][1] not in rests
+
+
+def test_what_is_read_at_six_hours():
+    exp = days.SIX
+    assert exp.hours == (1, 2, 6) and exp.taught == [1, 2, 5, 6] and gate.GATE.taught == [1, 2]
+    lines = gate.lines_at(exp.hours)
+    assert "memory" not in lines[1] and lines[6]["memory"] == ("memory_order_6", "memory_cont_6")
+    assert gate.must_fail(exp.hours)["memory_cont_6"] == "unused_cont_6"
+    look = {"runs_on": [0.4, 0.0], "old": 0.5, "new": 0.0, "bare_old": 0.0, "bare_new": 0.0}
+    seen = {f"{at}_{w}": dict(look) for w in used.WAYS for at in
+            ("young", *(f"{x}_{h}" for x in ("taught", "before_taught") for h in exp.taught),
+             *(f"{x}_{h}" for x in ("silent", "hour") for h in (1, 5)))}  # fmt: skip
+    for h in exp.hours:
+        seen |= {f"{at}_{h}": dict(look) for at in ("everyday", "changed", "back")}
+    seen |= {f"field_{h}": {"sparks": h} for h in exp.taught}
+    for w in used.WAYS:
+        seen[f"taught_5_{w}"]["old"], seen[f"hour_5_{w}"]["old"] = 0.6, 0.4
+    v = gate.summarise({"ready": seen}, exp)
+    assert v["memory_cont_6_ready"] == pytest.approx(0.1) and "memory_cont_1_ready" not in v
+    assert v["sparks_6_ready"] == 6 and "adapt_5_ready" not in v and "learn_cont_5_ready" in v
+
+
+def test_the_forms_of_six_hours():
+    a = days.ARMS
+    assert a["ready"] == a["same"] == regate.READY and dict(days.SIX.days).keys() == {
+        "ready",
+        "off",
+    }
+    assert not a["off"].grows and a["off"].arm.counted == 0
+    assert replace(a["off"], grows=True, arm=regate.READY.arm) == regate.READY
