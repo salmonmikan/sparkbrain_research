@@ -1,0 +1,4241 @@
+{
+ "the_scene_is_not_lost_and_the_changed_rule_is_learned": false,
+ "final": {
+  "L1_the_scene_is_known_more_often": true,
+  "L2_in_three_of_four_visits": true,
+  "L3_the_changed_rule_is_learned_no_worse": true,
+  "L4_the_scene_away_is_kept_no_worse": false,
+  "L5_the_right_rest_no_worse": true,
+  "L6_the_right_rest_more_often": true,
+  "L7_no_scene_is_taken_for_new": false,
+  "L8_the_sparks_do_not_pile_up": true,
+  "L9_no_worse_without_exceptions": true,
+  "L10_better_with_twice_as_many": true
+ },
+ "blocks": {
+  "a": {
+   "L1_the_scene_is_known_more_often": true,
+   "L2_in_three_of_four_visits": true,
+   "L3_the_changed_rule_is_learned_no_worse": true,
+   "L4_the_scene_away_is_kept_no_worse": false,
+   "L5_the_right_rest_no_worse": true,
+   "L6_the_right_rest_more_often": true,
+   "L7_no_scene_is_taken_for_new": false,
+   "L8_the_sparks_do_not_pile_up": true
+  },
+  "b": {
+   "L1_the_scene_is_known_more_often": true,
+   "L2_in_three_of_four_visits": true,
+   "L3_the_changed_rule_is_learned_no_worse": true,
+   "L4_the_scene_away_is_kept_no_worse": false,
+   "L5_the_right_rest_no_worse": true,
+   "L6_the_right_rest_more_often": false,
+   "L7_no_scene_is_taken_for_new": false,
+   "L8_the_sparks_do_not_pile_up": true
+  },
+  "both": {
+   "L1_the_scene_is_known_more_often": true,
+   "L2_in_three_of_four_visits": true,
+   "L3_the_changed_rule_is_learned_no_worse": true,
+   "L4_the_scene_away_is_kept_no_worse": false,
+   "L5_the_right_rest_no_worse": true,
+   "L6_the_right_rest_more_often": true,
+   "L7_no_scene_is_taken_for_new": false,
+   "L8_the_sparks_do_not_pile_up": true
+  }
+ },
+ "numbers": {
+  "a": {
+   "shed_alive_0": [
+    17.8125,
+    16.2484,
+    19.3125
+   ],
+   "shed_alive_4": [
+    22.125,
+    20.5,
+    23.625
+   ],
+   "shed_alive_8": [
+    24.875,
+    22.6875,
+    26.9375
+   ],
+   "shed_grew": [
+    7.0625,
+    5.25,
+    8.875
+   ],
+   "shed_alive_away": [
+    24.9375,
+    23.0625,
+    26.875
+   ],
+   "shed_many": [
+    4.6875,
+    4.3125,
+    5.125
+   ],
+   "shed_all": [
+    0.6875,
+    0.4375,
+    0.875
+   ],
+   "shed_away_seat": [
+    0.8125,
+    0.625,
+    1.0
+   ],
+   "shed_soon": [
+    0.3268,
+    0.2917,
+    0.3665
+   ],
+   "shed_soon_new": [
+    0.3364,
+    0.295,
+    0.3797
+   ],
+   "shed_then": [
+    0.4036,
+    0.3544,
+    0.455
+   ],
+   "shed_then_new": [
+    0.3975,
+    0.3484,
+    0.4497
+   ],
+   "shed_late": [
+    0.5056,
+    0.4494,
+    0.5663
+   ],
+   "shed_late_new": [
+    0.4843,
+    0.4219,
+    0.5499
+   ],
+   "shed_soon_back": [
+    0.2348,
+    0.125,
+    0.3636
+   ],
+   "shed_then_back": [
+    0.4407,
+    0.3106,
+    0.577
+   ],
+   "shed_late_back": [
+    0.5774,
+    0.3861,
+    0.7532
+   ],
+   "shed_third": [
+    0.4659,
+    0.4319,
+    0.4967
+   ],
+   "shed_stands": [
+    0.6531,
+    0.6031,
+    0.7039
+   ],
+   "shed_knows": [
+    0.6555,
+    0.607,
+    0.7055
+   ],
+   "shed_first": [
+    0.574,
+    0.5247,
+    0.6245
+   ],
+   "shed_away_third": [
+    0.3958,
+    0.2604,
+    0.5365
+   ],
+   "shed_away_first": [
+    0.5243,
+    0.4062,
+    0.6545
+   ],
+   "shed_away_stands": [
+    0.6562,
+    0.4375,
+    0.8438
+   ],
+   "shed_away_knows": [
+    0.6562,
+    0.4375,
+    0.8438
+   ],
+   "shed_stay_third": [
+    0.2865,
+    0.1719,
+    0.4115
+   ],
+   "shed_stay_first": [
+    0.5781,
+    0.4688,
+    0.6875
+   ],
+   "shed_stay_stands": [
+    0.75,
+    0.5938,
+    0.9062
+   ],
+   "shed_stay_knows": [
+    0.75,
+    0.5938,
+    0.9062
+   ],
+   "shed_after_first": [
+    0.5918,
+    0.5351,
+    0.651
+   ],
+   "shed_stay_before": [
+    0.559,
+    0.4583,
+    0.6668
+   ],
+   "shed_away_before": [
+    0.5208,
+    0.4167,
+    0.6458
+   ],
+   "shed_stay_told": [
+    0.5637,
+    0.4861,
+    0.6389
+   ],
+   "shed_away_told": [
+    0.3958,
+    0.2292,
+    0.5625
+   ],
+   "shed_stay_held": [
+    0.978,
+    0.9691,
+    0.9847
+   ],
+   "shed_stay_lives": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_away_held": [
+    0.6468,
+    0.47,
+    0.8046
+   ],
+   "shed_away_lives": [
+    0.75,
+    0.5417,
+    0.9167
+   ],
+   "shed_knows_all": [
+    0.6344,
+    0.6057,
+    0.6645
+   ],
+   "shed_old_left": [
+    0.5141,
+    0.4024,
+    0.6272
+   ],
+   "shed_old_right": [
+    13.7604,
+    9.7857,
+    17.823
+   ],
+   "shed_bent": [
+    6.375,
+    5.4375,
+    7.3125
+   ],
+   "shed_max_hz": [
+    20.7319,
+    18.1118,
+    23.1851
+   ],
+   "shed_given": [
+    5.0,
+    4.0625,
+    5.875
+   ],
+   "clear_alive_0": [
+    12.75,
+    12.25,
+    13.25
+   ],
+   "clear_alive_4": [
+    13.5625,
+    12.875,
+    14.3125
+   ],
+   "clear_alive_8": [
+    14.3125,
+    13.5,
+    15.125
+   ],
+   "clear_grew": [
+    1.5625,
+    0.4375,
+    2.5625
+   ],
+   "clear_alive_away": [
+    14.125,
+    13.0625,
+    15.4375
+   ],
+   "clear_many": [
+    4.75,
+    4.4375,
+    5.0625
+   ],
+   "clear_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_away_seat": [
+    0.75,
+    0.5,
+    0.9375
+   ],
+   "clear_soon": [
+    0.3304,
+    0.2852,
+    0.376
+   ],
+   "clear_soon_new": [
+    0.3289,
+    0.2737,
+    0.385
+   ],
+   "clear_then": [
+    0.5781,
+    0.5462,
+    0.612
+   ],
+   "clear_then_new": [
+    0.5701,
+    0.5374,
+    0.6052
+   ],
+   "clear_late": [
+    0.6483,
+    0.5883,
+    0.7096
+   ],
+   "clear_late_new": [
+    0.638,
+    0.5659,
+    0.7117
+   ],
+   "clear_soon_back": [
+    0.3264,
+    0.2052,
+    0.4508
+   ],
+   "clear_then_back": [
+    0.6212,
+    0.5114,
+    0.7462
+   ],
+   "clear_late_back": [
+    0.6186,
+    0.4756,
+    0.755
+   ],
+   "clear_third": [
+    0.5448,
+    0.5116,
+    0.5771
+   ],
+   "clear_stands": [
+    0.8758,
+    0.8562,
+    0.8945
+   ],
+   "clear_knows": [
+    0.8742,
+    0.8516,
+    0.8953
+   ],
+   "clear_first": [
+    0.6483,
+    0.6008,
+    0.696
+   ],
+   "clear_away_third": [
+    0.375,
+    0.2188,
+    0.5312
+   ],
+   "clear_away_first": [
+    0.6562,
+    0.5365,
+    0.771
+   ],
+   "clear_away_stands": [
+    0.8125,
+    0.625,
+    0.9688
+   ],
+   "clear_away_knows": [
+    0.6875,
+    0.4688,
+    0.875
+   ],
+   "clear_stay_third": [
+    0.4688,
+    0.3438,
+    0.5833
+   ],
+   "clear_stay_first": [
+    0.651,
+    0.5417,
+    0.7656
+   ],
+   "clear_stay_stands": [
+    0.875,
+    0.75,
+    0.9688
+   ],
+   "clear_stay_knows": [
+    0.875,
+    0.75,
+    0.9688
+   ],
+   "clear_after_first": [
+    0.6618,
+    0.6059,
+    0.7113
+   ],
+   "clear_stay_before": [
+    0.7431,
+    0.6285,
+    0.8403
+   ],
+   "clear_away_before": [
+    0.7708,
+    0.625,
+    0.8958
+   ],
+   "clear_stay_told": [
+    0.5833,
+    0.4548,
+    0.7188
+   ],
+   "clear_away_told": [
+    0.4757,
+    0.375,
+    0.5903
+   ],
+   "clear_stay_held": [
+    0.9656,
+    0.9209,
+    0.989
+   ],
+   "clear_stay_lives": [
+    0.9792,
+    0.9375,
+    1.0
+   ],
+   "clear_away_held": [
+    0.5385,
+    0.3636,
+    0.7044
+   ],
+   "clear_away_lives": [
+    0.6875,
+    0.4792,
+    0.875
+   ],
+   "clear_knows_all": [
+    0.8267,
+    0.8151,
+    0.8383
+   ],
+   "clear_old_left": [
+    0.2829,
+    0.2371,
+    0.3295
+   ],
+   "clear_old_right": [
+    2.7999,
+    2.0151,
+    3.8889
+   ],
+   "clear_bent": [
+    11.1875,
+    10.25,
+    12.1875
+   ],
+   "clear_max_hz": [
+    20.6844,
+    18.1425,
+    23.0932
+   ],
+   "clear_given": [
+    0.0625,
+    0.0,
+    0.1875
+   ],
+   "alive_0_clear-shed": [
+    -5.0625,
+    -6.5625,
+    -3.5
+   ],
+   "alive_4_clear-shed": [
+    -8.5625,
+    -9.9375,
+    -7.125
+   ],
+   "alive_8_clear-shed": [
+    -10.5625,
+    -12.5625,
+    -8.5
+   ],
+   "grew_clear-shed": [
+    -5.5,
+    -6.875,
+    -4.1859
+   ],
+   "alive_away_clear-shed": [
+    -10.8125,
+    -12.875,
+    -8.625
+   ],
+   "many_clear-shed": [
+    0.0625,
+    -0.3125,
+    0.4375
+   ],
+   "all_clear-shed": [
+    0.3125,
+    0.125,
+    0.5625
+   ],
+   "away_seat_clear-shed": [
+    -0.0625,
+    -0.3125,
+    0.1875
+   ],
+   "soon_clear-shed": [
+    0.0036,
+    -0.0501,
+    0.0579
+   ],
+   "soon_new_clear-shed": [
+    -0.0075,
+    -0.0788,
+    0.0669
+   ],
+   "then_clear-shed": [
+    0.1745,
+    0.1361,
+    0.2172
+   ],
+   "then_new_clear-shed": [
+    0.1726,
+    0.1323,
+    0.2146
+   ],
+   "late_clear-shed": [
+    0.1426,
+    0.0846,
+    0.2091
+   ],
+   "late_new_clear-shed": [
+    0.1537,
+    0.0878,
+    0.2222
+   ],
+   "soon_back_clear-shed": [
+    0.0915,
+    -0.0259,
+    0.1976
+   ],
+   "then_back_clear-shed": [
+    0.1806,
+    0.0013,
+    0.3636
+   ],
+   "late_back_clear-shed": [
+    0.0412,
+    -0.1151,
+    0.1992
+   ],
+   "third_clear-shed": [
+    0.0789,
+    0.048,
+    0.1147
+   ],
+   "stands_clear-shed": [
+    0.2227,
+    0.1734,
+    0.2719
+   ],
+   "knows_clear-shed": [
+    0.2188,
+    0.168,
+    0.2695
+   ],
+   "first_clear-shed": [
+    0.0743,
+    0.0359,
+    0.1135
+   ],
+   "away_third_clear-shed": [
+    -0.0208,
+    -0.1719,
+    0.125
+   ],
+   "away_first_clear-shed": [
+    0.1319,
+    -0.0243,
+    0.2743
+   ],
+   "away_stands_clear-shed": [
+    0.1562,
+    -0.0312,
+    0.3438
+   ],
+   "away_knows_clear-shed": [
+    0.0312,
+    -0.25,
+    0.2812
+   ],
+   "stay_third_clear-shed": [
+    0.1823,
+    0.0104,
+    0.3385
+   ],
+   "stay_first_clear-shed": [
+    0.0729,
+    -0.0573,
+    0.2083
+   ],
+   "stay_stands_clear-shed": [
+    0.125,
+    -0.0312,
+    0.2812
+   ],
+   "stay_knows_clear-shed": [
+    0.125,
+    -0.0312,
+    0.2812
+   ],
+   "after_first_clear-shed": [
+    0.07,
+    0.0174,
+    0.13
+   ],
+   "stay_before_clear-shed": [
+    0.184,
+    0.0556,
+    0.3021
+   ],
+   "away_before_clear-shed": [
+    0.25,
+    0.0833,
+    0.4062
+   ],
+   "stay_told_clear-shed": [
+    0.0197,
+    -0.1562,
+    0.2037
+   ],
+   "away_told_clear-shed": [
+    0.0799,
+    -0.0938,
+    0.25
+   ],
+   "stay_held_clear-shed": [
+    -0.0124,
+    -0.0602,
+    0.0158
+   ],
+   "stay_lives_clear-shed": [
+    -0.0208,
+    -0.0625,
+    0.0
+   ],
+   "away_held_clear-shed": [
+    -0.1084,
+    -0.3037,
+    0.0711
+   ],
+   "away_lives_clear-shed": [
+    -0.0625,
+    -0.3125,
+    0.1667
+   ],
+   "knows_all_clear-shed": [
+    0.1923,
+    0.1617,
+    0.2214
+   ],
+   "old_left_clear-shed": [
+    -0.2313,
+    -0.3587,
+    -0.1086
+   ],
+   "old_right_clear-shed": [
+    -10.9604,
+    -14.8908,
+    -7.0783
+   ],
+   "bent_clear-shed": [
+    4.8125,
+    3.625,
+    6.125
+   ],
+   "max_hz_clear-shed": [
+    -0.0475,
+    -0.2157,
+    0.1194
+   ],
+   "given_clear-shed": [
+    -4.9375,
+    -5.8125,
+    -4.0625
+   ]
+  },
+  "b": {
+   "shed_alive_0": [
+    18.125,
+    17.4375,
+    18.8125
+   ],
+   "shed_alive_4": [
+    22.6875,
+    20.6875,
+    24.375
+   ],
+   "shed_alive_8": [
+    26.5,
+    24.5,
+    28.375
+   ],
+   "shed_grew": [
+    8.375,
+    6.5625,
+    10.0625
+   ],
+   "shed_alive_away": [
+    26.375,
+    24.75,
+    28.0625
+   ],
+   "shed_many": [
+    4.8125,
+    4.125,
+    5.5
+   ],
+   "shed_all": [
+    0.625,
+    0.375,
+    0.875
+   ],
+   "shed_away_seat": [
+    0.8125,
+    0.625,
+    1.0
+   ],
+   "shed_soon": [
+    0.3115,
+    0.2643,
+    0.363
+   ],
+   "shed_soon_new": [
+    0.2946,
+    0.2299,
+    0.3724
+   ],
+   "shed_then": [
+    0.4076,
+    0.3506,
+    0.4701
+   ],
+   "shed_then_new": [
+    0.4027,
+    0.343,
+    0.4711
+   ],
+   "shed_late": [
+    0.5179,
+    0.4504,
+    0.5821
+   ],
+   "shed_late_new": [
+    0.472,
+    0.3929,
+    0.5483
+   ],
+   "shed_third": [
+    0.4831,
+    0.453,
+    0.5109
+   ],
+   "shed_stands": [
+    0.657,
+    0.5523,
+    0.7352
+   ],
+   "shed_knows": [
+    0.6594,
+    0.5531,
+    0.7383
+   ],
+   "shed_first": [
+    0.6111,
+    0.5722,
+    0.6505
+   ],
+   "shed_away_third": [
+    0.349,
+    0.1719,
+    0.5365
+   ],
+   "shed_away_first": [
+    0.6719,
+    0.5573,
+    0.7812
+   ],
+   "shed_away_stands": [
+    0.6875,
+    0.5312,
+    0.8438
+   ],
+   "shed_away_knows": [
+    0.6562,
+    0.4688,
+    0.8438
+   ],
+   "shed_stay_third": [
+    0.4792,
+    0.3125,
+    0.6458
+   ],
+   "shed_stay_first": [
+    0.6493,
+    0.5017,
+    0.7847
+   ],
+   "shed_stay_stands": [
+    0.7188,
+    0.5625,
+    0.8438
+   ],
+   "shed_stay_knows": [
+    0.7188,
+    0.5625,
+    0.8438
+   ],
+   "shed_after_first": [
+    0.6241,
+    0.5786,
+    0.6684
+   ],
+   "shed_away_before": [
+    0.6146,
+    0.4583,
+    0.7604
+   ],
+   "shed_stay_before": [
+    0.5868,
+    0.4965,
+    0.684
+   ],
+   "shed_away_told": [
+    0.625,
+    0.4583,
+    0.7917
+   ],
+   "shed_stay_told": [
+    0.5243,
+    0.4306,
+    0.6181
+   ],
+   "shed_away_held": [
+    0.6456,
+    0.459,
+    0.8173
+   ],
+   "shed_away_lives": [
+    0.7708,
+    0.5833,
+    0.9375
+   ],
+   "shed_stay_held": [
+    0.8994,
+    0.7983,
+    0.9788
+   ],
+   "shed_stay_lives": [
+    0.9167,
+    0.8125,
+    1.0
+   ],
+   "shed_knows_all": [
+    0.6285,
+    0.5516,
+    0.6869
+   ],
+   "shed_old_left": [
+    0.4876,
+    0.3888,
+    0.5981
+   ],
+   "shed_old_right": [
+    22.6031,
+    7.9166,
+    48.5033
+   ],
+   "shed_bent": [
+    6.0625,
+    4.9375,
+    7.1875
+   ],
+   "shed_max_hz": [
+    18.8619,
+    16.0599,
+    22.0696
+   ],
+   "shed_given": [
+    6.375,
+    5.125,
+    7.75
+   ],
+   "shed_soon_back": [
+    0.4111,
+    0.2556,
+    0.5842
+   ],
+   "shed_then_back": [
+    0.4082,
+    0.2842,
+    0.5327
+   ],
+   "shed_late_back": [
+    0.6509,
+    0.5127,
+    0.7722
+   ],
+   "clear_alive_0": [
+    12.6875,
+    12.25,
+    13.1266
+   ],
+   "clear_alive_4": [
+    13.75,
+    12.9375,
+    14.75
+   ],
+   "clear_alive_8": [
+    14.5,
+    13.375,
+    15.75
+   ],
+   "clear_grew": [
+    1.8125,
+    0.75,
+    3.0
+   ],
+   "clear_alive_away": [
+    13.625,
+    12.5625,
+    14.75
+   ],
+   "clear_many": [
+    4.875,
+    4.5625,
+    5.1875
+   ],
+   "clear_all": [
+    0.875,
+    0.6875,
+    1.0
+   ],
+   "clear_away_seat": [
+    0.8125,
+    0.625,
+    1.0
+   ],
+   "clear_soon": [
+    0.2624,
+    0.2253,
+    0.3018
+   ],
+   "clear_soon_new": [
+    0.2172,
+    0.1737,
+    0.2573
+   ],
+   "clear_then": [
+    0.5107,
+    0.4681,
+    0.5527
+   ],
+   "clear_then_new": [
+    0.4806,
+    0.4293,
+    0.5343
+   ],
+   "clear_late": [
+    0.6209,
+    0.5507,
+    0.6871
+   ],
+   "clear_late_new": [
+    0.5896,
+    0.5036,
+    0.6715
+   ],
+   "clear_third": [
+    0.5199,
+    0.4861,
+    0.5512
+   ],
+   "clear_stands": [
+    0.8531,
+    0.8313,
+    0.875
+   ],
+   "clear_knows": [
+    0.85,
+    0.8266,
+    0.8734
+   ],
+   "clear_first": [
+    0.6541,
+    0.6171,
+    0.6914
+   ],
+   "clear_away_third": [
+    0.401,
+    0.2604,
+    0.5521
+   ],
+   "clear_away_first": [
+    0.5851,
+    0.4878,
+    0.6858
+   ],
+   "clear_away_stands": [
+    0.8438,
+    0.6562,
+    1.0
+   ],
+   "clear_away_knows": [
+    0.7812,
+    0.5625,
+    0.9375
+   ],
+   "clear_stay_third": [
+    0.2969,
+    0.151,
+    0.4479
+   ],
+   "clear_stay_first": [
+    0.5608,
+    0.4635,
+    0.6493
+   ],
+   "clear_stay_stands": [
+    0.875,
+    0.7812,
+    0.9688
+   ],
+   "clear_stay_knows": [
+    0.875,
+    0.7812,
+    0.9688
+   ],
+   "clear_after_first": [
+    0.6431,
+    0.576,
+    0.7097
+   ],
+   "clear_away_before": [
+    0.6632,
+    0.5139,
+    0.8021
+   ],
+   "clear_stay_before": [
+    0.647,
+    0.5544,
+    0.7442
+   ],
+   "clear_away_told": [
+    0.4062,
+    0.2812,
+    0.5417
+   ],
+   "clear_stay_told": [
+    0.6493,
+    0.5347,
+    0.7604
+   ],
+   "clear_away_held": [
+    0.5524,
+    0.3974,
+    0.6932
+   ],
+   "clear_away_lives": [
+    0.7292,
+    0.5208,
+    0.9167
+   ],
+   "clear_stay_held": [
+    0.989,
+    0.9867,
+    0.9911
+   ],
+   "clear_stay_lives": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_knows_all": [
+    0.8034,
+    0.7875,
+    0.8176
+   ],
+   "clear_old_left": [
+    0.3281,
+    0.2555,
+    0.4013
+   ],
+   "clear_old_right": [
+    2.6514,
+    2.0034,
+    3.428
+   ],
+   "clear_bent": [
+    13.0625,
+    11.6875,
+    14.4375
+   ],
+   "clear_max_hz": [
+    18.3219,
+    15.2598,
+    21.701
+   ],
+   "clear_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clear_soon_back": [
+    0.4126,
+    0.2925,
+    0.5318
+   ],
+   "clear_then_back": [
+    0.6547,
+    0.541,
+    0.7635
+   ],
+   "clear_late_back": [
+    0.6931,
+    0.5904,
+    0.7898
+   ],
+   "alive_0_clear-shed": [
+    -5.4375,
+    -6.125,
+    -4.6875
+   ],
+   "alive_4_clear-shed": [
+    -8.9375,
+    -10.5625,
+    -7.125
+   ],
+   "alive_8_clear-shed": [
+    -12.0,
+    -14.125,
+    -10.0
+   ],
+   "grew_clear-shed": [
+    -6.5625,
+    -8.625,
+    -4.625
+   ],
+   "alive_away_clear-shed": [
+    -12.75,
+    -14.9391,
+    -10.625
+   ],
+   "many_clear-shed": [
+    0.0625,
+    -0.6875,
+    0.6875
+   ],
+   "all_clear-shed": [
+    0.25,
+    0.0,
+    0.5
+   ],
+   "away_seat_clear-shed": [
+    0.0,
+    -0.3125,
+    0.3125
+   ],
+   "soon_clear-shed": [
+    -0.0492,
+    -0.1221,
+    0.0208
+   ],
+   "soon_new_clear-shed": [
+    -0.0774,
+    -0.1607,
+    -0.0115
+   ],
+   "then_clear-shed": [
+    0.1032,
+    0.0465,
+    0.1562
+   ],
+   "then_new_clear-shed": [
+    0.0779,
+    0.0049,
+    0.1437
+   ],
+   "late_clear-shed": [
+    0.103,
+    0.0461,
+    0.165
+   ],
+   "late_new_clear-shed": [
+    0.1176,
+    0.0565,
+    0.1824
+   ],
+   "third_clear-shed": [
+    0.0368,
+    -0.0165,
+    0.0859
+   ],
+   "stands_clear-shed": [
+    0.1961,
+    0.118,
+    0.3039
+   ],
+   "knows_clear-shed": [
+    0.1906,
+    0.1141,
+    0.2969
+   ],
+   "first_clear-shed": [
+    0.0431,
+    -0.0032,
+    0.0875
+   ],
+   "away_third_clear-shed": [
+    0.0521,
+    -0.1458,
+    0.2396
+   ],
+   "away_first_clear-shed": [
+    -0.0868,
+    -0.2361,
+    0.0729
+   ],
+   "away_stands_clear-shed": [
+    0.1562,
+    -0.0938,
+    0.4062
+   ],
+   "away_knows_clear-shed": [
+    0.125,
+    -0.1875,
+    0.4062
+   ],
+   "stay_third_clear-shed": [
+    -0.1823,
+    -0.4012,
+    0.0156
+   ],
+   "stay_first_clear-shed": [
+    -0.0885,
+    -0.2431,
+    0.066
+   ],
+   "stay_stands_clear-shed": [
+    0.1562,
+    -0.0312,
+    0.3438
+   ],
+   "stay_knows_clear-shed": [
+    0.1562,
+    -0.0312,
+    0.3438
+   ],
+   "after_first_clear-shed": [
+    0.0189,
+    -0.0384,
+    0.0734
+   ],
+   "away_before_clear-shed": [
+    0.0486,
+    -0.1667,
+    0.2396
+   ],
+   "stay_before_clear-shed": [
+    0.0602,
+    -0.0903,
+    0.2049
+   ],
+   "away_told_clear-shed": [
+    -0.2188,
+    -0.4062,
+    -0.0208
+   ],
+   "stay_told_clear-shed": [
+    0.125,
+    -0.0139,
+    0.2536
+   ],
+   "away_held_clear-shed": [
+    -0.0932,
+    -0.3433,
+    0.1448
+   ],
+   "away_lives_clear-shed": [
+    -0.0417,
+    -0.3333,
+    0.2292
+   ],
+   "stay_held_clear-shed": [
+    0.0896,
+    0.0101,
+    0.1912
+   ],
+   "stay_lives_clear-shed": [
+    0.0833,
+    0.0,
+    0.1875
+   ],
+   "knows_all_clear-shed": [
+    0.1749,
+    0.1221,
+    0.2516
+   ],
+   "old_left_clear-shed": [
+    -0.1595,
+    -0.2747,
+    -0.0488
+   ],
+   "old_right_clear-shed": [
+    -19.9517,
+    -45.871,
+    -5.1355
+   ],
+   "bent_clear-shed": [
+    7.0,
+    5.1875,
+    8.875
+   ],
+   "max_hz_clear-shed": [
+    -0.54,
+    -1.025,
+    -0.1331
+   ],
+   "given_clear-shed": [
+    -6.375,
+    -7.75,
+    -5.125
+   ],
+   "soon_back_clear-shed": [
+    0.0015,
+    -0.1894,
+    0.1934
+   ],
+   "then_back_clear-shed": [
+    0.2465,
+    0.0756,
+    0.4215
+   ],
+   "late_back_clear-shed": [
+    0.0423,
+    -0.0946,
+    0.1948
+   ]
+  },
+  "both": {
+   "shed_alive_0": [
+    17.9688,
+    17.0938,
+    18.8438
+   ],
+   "shed_alive_4": [
+    22.4062,
+    21.125,
+    23.5938
+   ],
+   "shed_alive_8": [
+    25.6875,
+    24.2188,
+    27.0938
+   ],
+   "shed_grew": [
+    7.7188,
+    6.4375,
+    8.9688
+   ],
+   "shed_alive_away": [
+    25.6562,
+    24.4055,
+    26.9062
+   ],
+   "shed_many": [
+    4.75,
+    4.3438,
+    5.1562
+   ],
+   "shed_all": [
+    0.6562,
+    0.5,
+    0.8125
+   ],
+   "shed_away_seat": [
+    0.8125,
+    0.6562,
+    0.9375
+   ],
+   "shed_soon": [
+    0.3192,
+    0.2894,
+    0.3517
+   ],
+   "shed_soon_new": [
+    0.3155,
+    0.276,
+    0.3603
+   ],
+   "shed_then": [
+    0.4056,
+    0.368,
+    0.4448
+   ],
+   "shed_then_new": [
+    0.4001,
+    0.3607,
+    0.4418
+   ],
+   "shed_late": [
+    0.5117,
+    0.4679,
+    0.5556
+   ],
+   "shed_late_new": [
+    0.4781,
+    0.4274,
+    0.5271
+   ],
+   "shed_soon_back": [
+    0.3303,
+    0.2244,
+    0.4471
+   ],
+   "shed_then_back": [
+    0.4231,
+    0.3314,
+    0.5151
+   ],
+   "shed_late_back": [
+    0.6172,
+    0.5022,
+    0.7237
+   ],
+   "shed_third": [
+    0.4745,
+    0.4516,
+    0.4962
+   ],
+   "shed_stands": [
+    0.6551,
+    0.5969,
+    0.7039
+   ],
+   "shed_knows": [
+    0.6574,
+    0.5992,
+    0.7066
+   ],
+   "shed_first": [
+    0.5925,
+    0.5589,
+    0.6238
+   ],
+   "shed_away_third": [
+    0.3724,
+    0.263,
+    0.4896
+   ],
+   "shed_away_first": [
+    0.5981,
+    0.5095,
+    0.6849
+   ],
+   "shed_away_stands": [
+    0.6719,
+    0.5312,
+    0.7969
+   ],
+   "shed_away_knows": [
+    0.6562,
+    0.5156,
+    0.7812
+   ],
+   "shed_stay_third": [
+    0.3828,
+    0.2734,
+    0.4896
+   ],
+   "shed_stay_first": [
+    0.6137,
+    0.5165,
+    0.704
+   ],
+   "shed_stay_stands": [
+    0.7344,
+    0.625,
+    0.8438
+   ],
+   "shed_stay_knows": [
+    0.7344,
+    0.625,
+    0.8438
+   ],
+   "shed_after_first": [
+    0.608,
+    0.5687,
+    0.6441
+   ],
+   "shed_stay_before": [
+    0.5729,
+    0.5017,
+    0.6441
+   ],
+   "shed_away_before": [
+    0.5677,
+    0.474,
+    0.6667
+   ],
+   "shed_stay_told": [
+    0.544,
+    0.4832,
+    0.6047
+   ],
+   "shed_away_told": [
+    0.5104,
+    0.3958,
+    0.6354
+   ],
+   "shed_stay_held": [
+    0.9387,
+    0.8843,
+    0.9788
+   ],
+   "shed_stay_lives": [
+    0.9583,
+    0.9062,
+    1.0
+   ],
+   "shed_away_held": [
+    0.6462,
+    0.5201,
+    0.7607
+   ],
+   "shed_away_lives": [
+    0.7604,
+    0.625,
+    0.8854
+   ],
+   "shed_knows_all": [
+    0.6314,
+    0.5893,
+    0.665
+   ],
+   "shed_old_left": [
+    0.5009,
+    0.4276,
+    0.576
+   ],
+   "shed_old_right": [
+    18.1817,
+    10.021,
+    31.9177
+   ],
+   "shed_bent": [
+    6.2188,
+    5.4992,
+    6.9375
+   ],
+   "shed_max_hz": [
+    19.7969,
+    17.8238,
+    21.8104
+   ],
+   "shed_given": [
+    5.6875,
+    4.875,
+    6.5312
+   ],
+   "clear_alive_0": [
+    12.7188,
+    12.4062,
+    13.0938
+   ],
+   "clear_alive_4": [
+    13.6562,
+    13.0938,
+    14.2812
+   ],
+   "clear_alive_8": [
+    14.4062,
+    13.75,
+    15.1875
+   ],
+   "clear_grew": [
+    1.6875,
+    0.9062,
+    2.5
+   ],
+   "clear_alive_away": [
+    13.875,
+    13.125,
+    14.7188
+   ],
+   "clear_many": [
+    4.8125,
+    4.5938,
+    5.0625
+   ],
+   "clear_all": [
+    0.9375,
+    0.8438,
+    1.0
+   ],
+   "clear_away_seat": [
+    0.7812,
+    0.625,
+    0.9062
+   ],
+   "clear_soon": [
+    0.2964,
+    0.2651,
+    0.3298
+   ],
+   "clear_soon_new": [
+    0.273,
+    0.234,
+    0.3142
+   ],
+   "clear_then": [
+    0.5444,
+    0.5143,
+    0.5739
+   ],
+   "clear_then_new": [
+    0.5254,
+    0.4906,
+    0.5599
+   ],
+   "clear_late": [
+    0.6346,
+    0.5871,
+    0.6808
+   ],
+   "clear_late_new": [
+    0.6138,
+    0.5562,
+    0.6692
+   ],
+   "clear_soon_back": [
+    0.3731,
+    0.2878,
+    0.4578
+   ],
+   "clear_then_back": [
+    0.6394,
+    0.5583,
+    0.7205
+   ],
+   "clear_late_back": [
+    0.659,
+    0.5709,
+    0.7409
+   ],
+   "clear_third": [
+    0.5324,
+    0.5084,
+    0.5549
+   ],
+   "clear_stands": [
+    0.8645,
+    0.8492,
+    0.8789
+   ],
+   "clear_knows": [
+    0.8621,
+    0.8453,
+    0.8789
+   ],
+   "clear_first": [
+    0.6512,
+    0.6216,
+    0.6806
+   ],
+   "clear_away_third": [
+    0.388,
+    0.2812,
+    0.5
+   ],
+   "clear_away_first": [
+    0.6207,
+    0.539,
+    0.6979
+   ],
+   "clear_away_stands": [
+    0.8281,
+    0.7031,
+    0.9375
+   ],
+   "clear_away_knows": [
+    0.7344,
+    0.5781,
+    0.8594
+   ],
+   "clear_stay_third": [
+    0.3828,
+    0.2786,
+    0.4818
+   ],
+   "clear_stay_first": [
+    0.6059,
+    0.5304,
+    0.6788
+   ],
+   "clear_stay_stands": [
+    0.875,
+    0.7969,
+    0.9375
+   ],
+   "clear_stay_knows": [
+    0.875,
+    0.7969,
+    0.9375
+   ],
+   "clear_after_first": [
+    0.6524,
+    0.6101,
+    0.6939
+   ],
+   "clear_stay_before": [
+    0.695,
+    0.6227,
+    0.765
+   ],
+   "clear_away_before": [
+    0.717,
+    0.6145,
+    0.816
+   ],
+   "clear_stay_told": [
+    0.6163,
+    0.5295,
+    0.7049
+   ],
+   "clear_away_told": [
+    0.441,
+    0.3576,
+    0.5295
+   ],
+   "clear_stay_held": [
+    0.9773,
+    0.9546,
+    0.9895
+   ],
+   "clear_stay_lives": [
+    0.9896,
+    0.9688,
+    1.0
+   ],
+   "clear_away_held": [
+    0.5454,
+    0.4273,
+    0.6568
+   ],
+   "clear_away_lives": [
+    0.7083,
+    0.5625,
+    0.8438
+   ],
+   "clear_knows_all": [
+    0.815,
+    0.804,
+    0.8248
+   ],
+   "clear_old_left": [
+    0.3055,
+    0.2609,
+    0.3503
+   ],
+   "clear_old_right": [
+    2.7257,
+    2.1881,
+    3.3833
+   ],
+   "clear_bent": [
+    12.125,
+    11.25,
+    13.0312
+   ],
+   "clear_max_hz": [
+    19.5031,
+    17.4719,
+    21.6238
+   ],
+   "clear_given": [
+    0.0312,
+    0.0,
+    0.0938
+   ],
+   "alive_0_clear-shed": [
+    -5.25,
+    -6.0938,
+    -4.375
+   ],
+   "alive_4_clear-shed": [
+    -8.75,
+    -9.875,
+    -7.5938
+   ],
+   "alive_8_clear-shed": [
+    -11.2812,
+    -12.75,
+    -9.8438
+   ],
+   "grew_clear-shed": [
+    -6.0312,
+    -7.25,
+    -4.8438
+   ],
+   "alive_away_clear-shed": [
+    -11.7812,
+    -13.2812,
+    -10.2188
+   ],
+   "many_clear-shed": [
+    0.0625,
+    -0.3438,
+    0.4375
+   ],
+   "all_clear-shed": [
+    0.2812,
+    0.0938,
+    0.4688
+   ],
+   "away_seat_clear-shed": [
+    -0.0312,
+    -0.2188,
+    0.1562
+   ],
+   "soon_clear-shed": [
+    -0.0228,
+    -0.0692,
+    0.0239
+   ],
+   "soon_new_clear-shed": [
+    -0.0425,
+    -0.0997,
+    0.0095
+   ],
+   "then_clear-shed": [
+    0.1388,
+    0.1024,
+    0.1757
+   ],
+   "then_new_clear-shed": [
+    0.1252,
+    0.0805,
+    0.1673
+   ],
+   "late_clear-shed": [
+    0.1228,
+    0.0799,
+    0.1681
+   ],
+   "late_new_clear-shed": [
+    0.1356,
+    0.0903,
+    0.1839
+   ],
+   "soon_back_clear-shed": [
+    0.0428,
+    -0.084,
+    0.1612
+   ],
+   "then_back_clear-shed": [
+    0.2163,
+    0.0884,
+    0.3404
+   ],
+   "late_back_clear-shed": [
+    0.0418,
+    -0.0658,
+    0.1461
+   ],
+   "third_clear-shed": [
+    0.0579,
+    0.026,
+    0.0889
+   ],
+   "stands_clear-shed": [
+    0.2094,
+    0.159,
+    0.2684
+   ],
+   "knows_clear-shed": [
+    0.2047,
+    0.1547,
+    0.2629
+   ],
+   "first_clear-shed": [
+    0.0587,
+    0.028,
+    0.0899
+   ],
+   "away_third_clear-shed": [
+    0.0156,
+    -0.1094,
+    0.1406
+   ],
+   "away_first_clear-shed": [
+    0.0226,
+    -0.092,
+    0.1398
+   ],
+   "away_stands_clear-shed": [
+    0.1562,
+    0.0,
+    0.3125
+   ],
+   "away_knows_clear-shed": [
+    0.0781,
+    -0.1098,
+    0.2812
+   ],
+   "stay_third_clear-shed": [
+    0.0,
+    -0.151,
+    0.1432
+   ],
+   "stay_first_clear-shed": [
+    -0.0078,
+    -0.1163,
+    0.0981
+   ],
+   "stay_stands_clear-shed": [
+    0.1406,
+    0.0156,
+    0.2656
+   ],
+   "stay_knows_clear-shed": [
+    0.1406,
+    0.0156,
+    0.2656
+   ],
+   "after_first_clear-shed": [
+    0.0444,
+    0.0052,
+    0.0869
+   ],
+   "stay_before_clear-shed": [
+    0.1221,
+    0.0226,
+    0.2193
+   ],
+   "away_before_clear-shed": [
+    0.1493,
+    0.0087,
+    0.2743
+   ],
+   "stay_told_clear-shed": [
+    0.0723,
+    -0.0382,
+    0.1852
+   ],
+   "away_told_clear-shed": [
+    -0.0694,
+    -0.2101,
+    0.0712
+   ],
+   "stay_held_clear-shed": [
+    0.0386,
+    -0.008,
+    0.0986
+   ],
+   "stay_lives_clear-shed": [
+    0.0312,
+    -0.0208,
+    0.0938
+   ],
+   "away_held_clear-shed": [
+    -0.1008,
+    -0.2526,
+    0.0528
+   ],
+   "away_lives_clear-shed": [
+    -0.0521,
+    -0.2396,
+    0.1354
+   ],
+   "knows_all_clear-shed": [
+    0.1836,
+    0.1515,
+    0.2248
+   ],
+   "old_left_clear-shed": [
+    -0.1954,
+    -0.28,
+    -0.1101
+   ],
+   "old_right_clear-shed": [
+    -15.4561,
+    -29.2448,
+    -7.3007
+   ],
+   "bent_clear-shed": [
+    5.9062,
+    4.75,
+    7.125
+   ],
+   "max_hz_clear-shed": [
+    -0.2938,
+    -0.5675,
+    -0.0637
+   ],
+   "given_clear-shed": [
+    -5.6562,
+    -6.5,
+    -4.8438
+   ]
+  }
+ },
+ "dose": {
+  "none": {
+   "shed_alive_0": [
+    14.4167,
+    13.6667,
+    15.1667
+   ],
+   "shed_alive_4": [
+    15.6667,
+    14.6667,
+    16.6667
+   ],
+   "shed_alive_8": [
+    15.75,
+    14.75,
+    17.1667
+   ],
+   "shed_grew": [
+    1.3333,
+    0.5,
+    2.3333
+   ],
+   "shed_alive_away": [
+    14.6667,
+    13.5833,
+    16.0833
+   ],
+   "shed_many": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "shed_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_soon": [
+    0.3733,
+    0.3173,
+    0.4197
+   ],
+   "shed_soon_new": [
+    0.3919,
+    0.3313,
+    0.4453
+   ],
+   "shed_then": [
+    0.58,
+    0.5066,
+    0.6529
+   ],
+   "shed_then_new": [
+    0.5905,
+    0.5109,
+    0.6679
+   ],
+   "shed_late": [
+    0.6441,
+    0.5691,
+    0.7232
+   ],
+   "shed_late_new": [
+    0.6446,
+    0.5565,
+    0.7334
+   ],
+   "shed_soon_back": [
+    0.1845,
+    0.1011,
+    0.2649
+   ],
+   "shed_then_back": [
+    0.5,
+    0.3929,
+    0.631
+   ],
+   "shed_late_back": [
+    0.6125,
+    0.4196,
+    0.7798
+   ],
+   "shed_third": [
+    0.5286,
+    0.4783,
+    0.5821
+   ],
+   "shed_stands": [
+    0.9792,
+    0.9594,
+    0.9927
+   ],
+   "shed_knows": [
+    0.9771,
+    0.9573,
+    0.9917
+   ],
+   "shed_first": [
+    0.6759,
+    0.6098,
+    0.7425
+   ],
+   "shed_away_third": [
+    0.4444,
+    0.3054,
+    0.5972
+   ],
+   "shed_away_first": [
+    0.6574,
+    0.4653,
+    0.831
+   ],
+   "shed_away_stands": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_away_knows": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_stay_third": [
+    0.3958,
+    0.2222,
+    0.5833
+   ],
+   "shed_stay_first": [
+    0.6898,
+    0.5671,
+    0.8102
+   ],
+   "shed_stay_stands": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_stay_knows": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_after_first": [
+    0.6954,
+    0.6046,
+    0.7792
+   ],
+   "shed_stay_before": [
+    0.5556,
+    0.412,
+    0.6991
+   ],
+   "shed_away_before": [
+    0.8056,
+    0.6667,
+    0.9167
+   ],
+   "shed_stay_told": [
+    0.5864,
+    0.4814,
+    0.6975
+   ],
+   "shed_away_told": [
+    0.5417,
+    0.3611,
+    0.7222
+   ],
+   "shed_stay_held": [
+    0.9906,
+    0.9883,
+    0.9929
+   ],
+   "shed_stay_lives": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shed_away_held": [
+    0.7714,
+    0.6884,
+    0.8402
+   ],
+   "shed_away_lives": [
+    0.9722,
+    0.9167,
+    1.0
+   ],
+   "shed_knows_all": [
+    0.9052,
+    0.8762,
+    0.9297
+   ],
+   "shed_old_left": [
+    0.2983,
+    0.2292,
+    0.357
+   ],
+   "shed_old_right": [
+    3.9883,
+    2.8444,
+    5.125
+   ],
+   "shed_bent": [
+    8.0833,
+    7.25,
+    9.0
+   ],
+   "shed_max_hz": [
+    20.7225,
+    17.605,
+    23.7476
+   ],
+   "shed_given": [
+    0.5833,
+    0.0833,
+    1.1667
+   ],
+   "clear_alive_0": [
+    12.5,
+    12.1667,
+    12.9167
+   ],
+   "clear_alive_4": [
+    13.25,
+    12.5,
+    14.1667
+   ],
+   "clear_alive_8": [
+    13.5833,
+    12.8333,
+    14.3333
+   ],
+   "clear_grew": [
+    1.0833,
+    0.25,
+    2.0
+   ],
+   "clear_alive_away": [
+    13.25,
+    12.5833,
+    14.0
+   ],
+   "clear_many": [
+    4.25,
+    4.0,
+    4.5
+   ],
+   "clear_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_away_seat": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_soon": [
+    0.2839,
+    0.2296,
+    0.3381
+   ],
+   "clear_soon_new": [
+    0.2759,
+    0.218,
+    0.3338
+   ],
+   "clear_then": [
+    0.6895,
+    0.635,
+    0.7436
+   ],
+   "clear_then_new": [
+    0.6948,
+    0.6447,
+    0.7455
+   ],
+   "clear_late": [
+    0.674,
+    0.5979,
+    0.7435
+   ],
+   "clear_late_new": [
+    0.6754,
+    0.5846,
+    0.7498
+   ],
+   "clear_soon_back": [
+    0.2857,
+    0.1667,
+    0.4048
+   ],
+   "clear_then_back": [
+    0.6071,
+    0.4286,
+    0.7976
+   ],
+   "clear_late_back": [
+    0.6185,
+    0.4218,
+    0.7947
+   ],
+   "clear_third": [
+    0.5845,
+    0.541,
+    0.6323
+   ],
+   "clear_stands": [
+    0.9958,
+    0.9927,
+    0.999
+   ],
+   "clear_knows": [
+    0.9958,
+    0.9927,
+    0.999
+   ],
+   "clear_first": [
+    0.6843,
+    0.6241,
+    0.7443
+   ],
+   "clear_away_third": [
+    0.6389,
+    0.5278,
+    0.7639
+   ],
+   "clear_away_first": [
+    0.7662,
+    0.6343,
+    0.8936
+   ],
+   "clear_away_stands": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_away_knows": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_stay_third": [
+    0.5625,
+    0.375,
+    0.75
+   ],
+   "clear_stay_first": [
+    0.7245,
+    0.6088,
+    0.8333
+   ],
+   "clear_stay_stands": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_stay_knows": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_after_first": [
+    0.6574,
+    0.5905,
+    0.7222
+   ],
+   "clear_stay_before": [
+    0.713,
+    0.5787,
+    0.838
+   ],
+   "clear_away_before": [
+    0.75,
+    0.5,
+    0.9444
+   ],
+   "clear_stay_told": [
+    0.6065,
+    0.463,
+    0.75
+   ],
+   "clear_away_told": [
+    0.6806,
+    0.5,
+    0.8472
+   ],
+   "clear_stay_held": [
+    0.9902,
+    0.9879,
+    0.9925
+   ],
+   "clear_stay_lives": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "clear_away_held": [
+    0.6683,
+    0.5824,
+    0.7488
+   ],
+   "clear_away_lives": [
+    0.9722,
+    0.9167,
+    1.0
+   ],
+   "clear_knows_all": [
+    0.9576,
+    0.9549,
+    0.9608
+   ],
+   "clear_old_left": [
+    0.1175,
+    0.0683,
+    0.1709
+   ],
+   "clear_old_right": [
+    0.9847,
+    0.7437,
+    1.3113
+   ],
+   "clear_bent": [
+    7.6667,
+    7.25,
+    8.0
+   ],
+   "clear_max_hz": [
+    20.4325,
+    17.1699,
+    23.5659
+   ],
+   "clear_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_0_clear-shed": [
+    -1.9167,
+    -2.6667,
+    -1.1667
+   ],
+   "alive_4_clear-shed": [
+    -2.4167,
+    -3.25,
+    -1.5833
+   ],
+   "alive_8_clear-shed": [
+    -2.1667,
+    -3.5833,
+    -0.9167
+   ],
+   "grew_clear-shed": [
+    -0.25,
+    -1.4167,
+    0.8333
+   ],
+   "alive_away_clear-shed": [
+    -1.4167,
+    -2.8333,
+    -0.25
+   ],
+   "many_clear-shed": [
+    0.25,
+    0.0,
+    0.5
+   ],
+   "all_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_seat_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soon_clear-shed": [
+    -0.0894,
+    -0.151,
+    -0.0243
+   ],
+   "soon_new_clear-shed": [
+    -0.116,
+    -0.1821,
+    -0.0495
+   ],
+   "then_clear-shed": [
+    0.1095,
+    0.0117,
+    0.2059
+   ],
+   "then_new_clear-shed": [
+    0.1043,
+    0.0165,
+    0.193
+   ],
+   "late_clear-shed": [
+    0.0299,
+    -0.03,
+    0.0904
+   ],
+   "late_new_clear-shed": [
+    0.0308,
+    -0.0296,
+    0.0908
+   ],
+   "soon_back_clear-shed": [
+    0.1012,
+    -0.0179,
+    0.2262
+   ],
+   "then_back_clear-shed": [
+    0.1071,
+    -0.1607,
+    0.3929
+   ],
+   "late_back_clear-shed": [
+    0.006,
+    -0.1505,
+    0.1506
+   ],
+   "third_clear-shed": [
+    0.0559,
+    0.0099,
+    0.101
+   ],
+   "stands_clear-shed": [
+    0.0167,
+    0.0021,
+    0.0365
+   ],
+   "knows_clear-shed": [
+    0.0188,
+    0.0042,
+    0.0386
+   ],
+   "first_clear-shed": [
+    0.0084,
+    -0.0256,
+    0.0436
+   ],
+   "away_third_clear-shed": [
+    0.1944,
+    0.0278,
+    0.3403
+   ],
+   "away_first_clear-shed": [
+    0.1088,
+    -0.0139,
+    0.25
+   ],
+   "away_stands_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_knows_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_third_clear-shed": [
+    0.1667,
+    -0.1042,
+    0.4444
+   ],
+   "stay_first_clear-shed": [
+    0.0347,
+    -0.1088,
+    0.1875
+   ],
+   "stay_stands_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stay_knows_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "after_first_clear-shed": [
+    -0.038,
+    -0.1146,
+    0.0347
+   ],
+   "stay_before_clear-shed": [
+    0.1574,
+    -0.0139,
+    0.3241
+   ],
+   "away_before_clear-shed": [
+    -0.0556,
+    -0.2222,
+    0.0833
+   ],
+   "stay_told_clear-shed": [
+    0.0201,
+    -0.1991,
+    0.23
+   ],
+   "away_told_clear-shed": [
+    0.1389,
+    -0.1111,
+    0.3611
+   ],
+   "stay_held_clear-shed": [
+    -0.0004,
+    -0.001,
+    0.0001
+   ],
+   "stay_lives_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "away_held_clear-shed": [
+    -0.1031,
+    -0.1664,
+    -0.0476
+   ],
+   "away_lives_clear-shed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "knows_all_clear-shed": [
+    0.0524,
+    0.0276,
+    0.0819
+   ],
+   "old_left_clear-shed": [
+    -0.1808,
+    -0.2558,
+    -0.0954
+   ],
+   "old_right_clear-shed": [
+    -3.0036,
+    -4.1075,
+    -1.8996
+   ],
+   "bent_clear-shed": [
+    -0.4167,
+    -1.3333,
+    0.4167
+   ],
+   "max_hz_clear-shed": [
+    -0.29,
+    -0.5483,
+    -0.0658
+   ],
+   "given_clear-shed": [
+    -0.5833,
+    -1.1667,
+    -0.0833
+   ],
+   "shed_alive_0_minus_tenth": [
+    -3.0833,
+    -4.6667,
+    -1.5
+   ],
+   "shed_alive_4_minus_tenth": [
+    -5.75,
+    -7.4167,
+    -4.0
+   ],
+   "shed_alive_8_minus_tenth": [
+    -8.6667,
+    -11.4167,
+    -6.0
+   ],
+   "shed_grew_minus_tenth": [
+    -5.5833,
+    -8.0833,
+    -3.0
+   ],
+   "shed_alive_away_minus_tenth": [
+    -9.6667,
+    -12.0,
+    -7.5833
+   ],
+   "shed_many_minus_tenth": [
+    -0.6667,
+    -1.25,
+    -0.25
+   ],
+   "shed_all_minus_tenth": [
+    0.3333,
+    0.0833,
+    0.5833
+   ],
+   "shed_away_seat_minus_tenth": [
+    0.25,
+    0.0,
+    0.5
+   ],
+   "shed_soon_minus_tenth": [
+    0.0551,
+    -0.0109,
+    0.1198
+   ],
+   "shed_soon_new_minus_tenth": [
+    0.0575,
+    -0.0247,
+    0.1357
+   ],
+   "shed_then_minus_tenth": [
+    0.176,
+    0.0935,
+    0.2604
+   ],
+   "shed_then_new_minus_tenth": [
+    0.1825,
+    0.1049,
+    0.2616
+   ],
+   "shed_late_minus_tenth": [
+    0.1434,
+    0.1032,
+    0.1861
+   ],
+   "shed_late_new_minus_tenth": [
+    0.1586,
+    0.1155,
+    0.202
+   ],
+   "shed_soon_back_minus_tenth": [
+    0.0119,
+    -0.0863,
+    0.119
+   ],
+   "shed_then_back_minus_tenth": [
+    0.1429,
+    -0.0655,
+    0.375
+   ],
+   "shed_late_back_minus_tenth": [
+    0.0326,
+    -0.1565,
+    0.2605
+   ],
+   "shed_third_minus_tenth": [
+    0.0582,
+    0.0269,
+    0.0912
+   ],
+   "shed_stands_minus_tenth": [
+    0.3198,
+    0.2594,
+    0.3844
+   ],
+   "shed_knows_minus_tenth": [
+    0.3177,
+    0.2563,
+    0.3833
+   ],
+   "shed_first_minus_tenth": [
+    0.106,
+    0.0781,
+    0.1351
+   ],
+   "shed_away_third_minus_tenth": [
+    0.0903,
+    -0.1458,
+    0.3057
+   ],
+   "shed_away_first_minus_tenth": [
+    0.1597,
+    -0.0532,
+    0.3565
+   ],
+   "shed_away_stands_minus_tenth": [
+    0.4167,
+    0.1667,
+    0.6667
+   ],
+   "shed_away_knows_minus_tenth": [
+    0.4167,
+    0.1667,
+    0.6667
+   ],
+   "shed_stay_third_minus_tenth": [
+    0.0972,
+    -0.1597,
+    0.3403
+   ],
+   "shed_stay_first_minus_tenth": [
+    0.1551,
+    0.0139,
+    0.3195
+   ],
+   "shed_stay_stands_minus_tenth": [
+    0.2917,
+    0.125,
+    0.4583
+   ],
+   "shed_stay_knows_minus_tenth": [
+    0.2917,
+    0.125,
+    0.4583
+   ],
+   "shed_after_first_minus_tenth": [
+    0.116,
+    0.0519,
+    0.1833
+   ],
+   "shed_stay_before_minus_tenth": [
+    -0.0046,
+    -0.2176,
+    0.1944
+   ],
+   "shed_away_before_minus_tenth": [
+    0.3056,
+    0.1389,
+    0.4722
+   ],
+   "shed_stay_told_minus_tenth": [
+    0.0432,
+    -0.0756,
+    0.1682
+   ],
+   "shed_away_told_minus_tenth": [
+    0.2083,
+    0.0972,
+    0.3333
+   ],
+   "shed_stay_held_minus_tenth": [
+    0.0158,
+    0.0082,
+    0.0261
+   ],
+   "shed_stay_lives_minus_tenth": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shed_away_held_minus_tenth": [
+    0.1785,
+    0.0226,
+    0.3612
+   ],
+   "shed_away_lives_minus_tenth": [
+    0.2778,
+    0.0833,
+    0.5
+   ],
+   "shed_knows_all_minus_tenth": [
+    0.2601,
+    0.2302,
+    0.2889
+   ],
+   "shed_old_left_minus_tenth": [
+    -0.2211,
+    -0.3638,
+    -0.0833
+   ],
+   "shed_old_right_minus_tenth": [
+    -9.7797,
+    -14.7698,
+    -4.9835
+   ],
+   "shed_bent_minus_tenth": [
+    1.8333,
+    0.9167,
+    2.75
+   ],
+   "shed_max_hz_minus_tenth": [
+    0.1858,
+    -0.0383,
+    0.4917
+   ],
+   "shed_given_minus_tenth": [
+    -4.1667,
+    -4.9167,
+    -3.3333
+   ],
+   "clear_alive_0_minus_tenth": [
+    0.0,
+    -0.6667,
+    0.5833
+   ],
+   "clear_alive_4_minus_tenth": [
+    -0.4167,
+    -1.4167,
+    0.4167
+   ],
+   "clear_alive_8_minus_tenth": [
+    -0.5833,
+    -1.6667,
+    0.3354
+   ],
+   "clear_grew_minus_tenth": [
+    -0.5833,
+    -2.0833,
+    0.8333
+   ],
+   "clear_alive_away_minus_tenth": [
+    -0.9167,
+    -2.3333,
+    0.3333
+   ],
+   "clear_many_minus_tenth": [
+    -0.5,
+    -0.9167,
+    -0.0833
+   ],
+   "clear_all_minus_tenth": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "clear_away_seat_minus_tenth": [
+    0.1667,
+    0.0,
+    0.4167
+   ],
+   "clear_soon_minus_tenth": [
+    -0.0503,
+    -0.1129,
+    0.0213
+   ],
+   "clear_soon_new_minus_tenth": [
+    -0.0659,
+    -0.1304,
+    0.0075
+   ],
+   "clear_then_minus_tenth": [
+    0.1075,
+    0.0582,
+    0.158
+   ],
+   "clear_then_new_minus_tenth": [
+    0.1266,
+    0.078,
+    0.1776
+   ],
+   "clear_late_minus_tenth": [
+    0.0287,
+    -0.0153,
+    0.0732
+   ],
+   "clear_late_new_minus_tenth": [
+    0.0459,
+    0.0001,
+    0.0912
+   ],
+   "clear_soon_back_minus_tenth": [
+    0.0506,
+    -0.1488,
+    0.253
+   ],
+   "clear_then_back_minus_tenth": [
+    -0.0952,
+    -0.3036,
+    0.0714
+   ],
+   "clear_late_back_minus_tenth": [
+    -0.074,
+    -0.2972,
+    0.0861
+   ],
+   "clear_third_minus_tenth": [
+    0.0361,
+    0.004,
+    0.0688
+   ],
+   "clear_stands_minus_tenth": [
+    0.1219,
+    0.0979,
+    0.1469
+   ],
+   "clear_knows_minus_tenth": [
+    0.1229,
+    0.0979,
+    0.151
+   ],
+   "clear_first_minus_tenth": [
+    0.0497,
+    0.027,
+    0.0757
+   ],
+   "clear_away_third_minus_tenth": [
+    0.2222,
+    0.0833,
+    0.375
+   ],
+   "clear_away_first_minus_tenth": [
+    0.0995,
+    -0.0509,
+    0.2731
+   ],
+   "clear_away_stands_minus_tenth": [
+    0.2083,
+    0.0,
+    0.4583
+   ],
+   "clear_away_knows_minus_tenth": [
+    0.25,
+    0.0,
+    0.5
+   ],
+   "clear_stay_third_minus_tenth": [
+    0.0972,
+    -0.1181,
+    0.3333
+   ],
+   "clear_stay_first_minus_tenth": [
+    0.0648,
+    -0.0949,
+    0.2245
+   ],
+   "clear_stay_stands_minus_tenth": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "clear_stay_knows_minus_tenth": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "clear_after_first_minus_tenth": [
+    0.0192,
+    -0.009,
+    0.0468
+   ],
+   "clear_stay_before_minus_tenth": [
+    0.0,
+    -0.1111,
+    0.1111
+   ],
+   "clear_away_before_minus_tenth": [
+    0.0139,
+    -0.2083,
+    0.25
+   ],
+   "clear_stay_told_minus_tenth": [
+    0.0324,
+    -0.1204,
+    0.1898
+   ],
+   "clear_away_told_minus_tenth": [
+    0.2269,
+    0.0648,
+    0.3935
+   ],
+   "clear_stay_held_minus_tenth": [
+    0.0323,
+    0.0021,
+    0.0904
+   ],
+   "clear_stay_lives_minus_tenth": [
+    0.0278,
+    0.0,
+    0.0833
+   ],
+   "clear_away_held_minus_tenth": [
+    0.1007,
+    -0.003,
+    0.2183
+   ],
+   "clear_away_lives_minus_tenth": [
+    0.2222,
+    0.0278,
+    0.4444
+   ],
+   "clear_knows_all_minus_tenth": [
+    0.1321,
+    0.1201,
+    0.1444
+   ],
+   "clear_old_left_minus_tenth": [
+    -0.152,
+    -0.2276,
+    -0.0842
+   ],
+   "clear_old_right_minus_tenth": [
+    -1.7396,
+    -3.11,
+    -0.7916
+   ],
+   "clear_bent_minus_tenth": [
+    -2.8333,
+    -3.5833,
+    -2.1667
+   ],
+   "clear_max_hz_minus_tenth": [
+    -0.0408,
+    -0.1225,
+    0.0
+   ],
+   "clear_given_minus_tenth": [
+    -0.0833,
+    -0.25,
+    0.0
+   ]
+  },
+  "fifth": {
+   "shed_alive_0": [
+    17.25,
+    15.4167,
+    19.0
+   ],
+   "shed_alive_4": [
+    21.75,
+    19.6667,
+    24.25
+   ],
+   "shed_alive_8": [
+    26.1667,
+    24.0,
+    28.5833
+   ],
+   "shed_grew": [
+    8.9167,
+    6.5813,
+    11.25
+   ],
+   "shed_alive_away": [
+    25.8333,
+    23.5,
+    28.0
+   ],
+   "shed_many": [
+    3.9167,
+    3.4167,
+    4.4167
+   ],
+   "shed_all": [
+    0.3333,
+    0.0833,
+    0.5833
+   ],
+   "shed_away_seat": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "shed_soon": [
+    0.3611,
+    0.3103,
+    0.411
+   ],
+   "shed_soon_new": [
+    0.3655,
+    0.3115,
+    0.4181
+   ],
+   "shed_then": [
+    0.3866,
+    0.3514,
+    0.4193
+   ],
+   "shed_then_new": [
+    0.389,
+    0.3479,
+    0.4302
+   ],
+   "shed_late": [
+    0.4493,
+    0.3949,
+    0.5022
+   ],
+   "shed_late_new": [
+    0.4534,
+    0.3981,
+    0.5067
+   ],
+   "shed_soon_back": [
+    0.2976,
+    0.131,
+    0.5
+   ],
+   "shed_then_back": [
+    0.3839,
+    0.2738,
+    0.494
+   ],
+   "shed_late_back": [
+    0.4938,
+    0.2971,
+    0.7054
+   ],
+   "shed_third": [
+    0.4179,
+    0.3734,
+    0.4646
+   ],
+   "shed_stands": [
+    0.4104,
+    0.3302,
+    0.4844
+   ],
+   "shed_knows": [
+    0.4094,
+    0.3302,
+    0.4823
+   ],
+   "shed_first": [
+    0.4807,
+    0.4361,
+    0.5221
+   ],
+   "shed_away_third": [
+    0.3403,
+    0.1875,
+    0.5139
+   ],
+   "shed_away_first": [
+    0.3565,
+    0.2222,
+    0.4861
+   ],
+   "shed_away_stands": [
+    0.3333,
+    0.125,
+    0.5417
+   ],
+   "shed_away_knows": [
+    0.3333,
+    0.125,
+    0.5417
+   ],
+   "shed_stay_third": [
+    0.3958,
+    0.2431,
+    0.5557
+   ],
+   "shed_stay_first": [
+    0.6319,
+    0.4722,
+    0.7778
+   ],
+   "shed_stay_stands": [
+    0.7083,
+    0.5417,
+    0.875
+   ],
+   "shed_stay_knows": [
+    0.6667,
+    0.5,
+    0.8333
+   ],
+   "shed_after_first": [
+    0.4981,
+    0.447,
+    0.5475
+   ],
+   "shed_stay_before": [
+    0.5046,
+    0.412,
+    0.5972
+   ],
+   "shed_away_before": [
+    0.625,
+    0.4722,
+    0.7778
+   ],
+   "shed_stay_told": [
+    0.5093,
+    0.3981,
+    0.6204
+   ],
+   "shed_away_told": [
+    0.3889,
+    0.2778,
+    0.5278
+   ],
+   "shed_stay_held": [
+    0.8349,
+    0.7381,
+    0.9237
+   ],
+   "shed_stay_lives": [
+    0.8611,
+    0.7778,
+    0.9444
+   ],
+   "shed_away_held": [
+    0.4553,
+    0.2172,
+    0.6968
+   ],
+   "shed_away_lives": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "shed_knows_all": [
+    0.3946,
+    0.345,
+    0.441
+   ],
+   "shed_old_left": [
+    0.7206,
+    0.5278,
+    0.8929
+   ],
+   "shed_old_right": [
+    52.1569,
+    25.7043,
+    81.9445
+   ],
+   "shed_bent": [
+    4.3333,
+    3.0833,
+    5.5
+   ],
+   "shed_max_hz": [
+    20.49,
+    17.298,
+    23.5836
+   ],
+   "shed_given": [
+    6.1667,
+    5.25,
+    7.1667
+   ],
+   "clear_alive_0": [
+    13.9167,
+    13.1667,
+    14.75
+   ],
+   "clear_alive_4": [
+    17.3333,
+    15.6646,
+    18.9167
+   ],
+   "clear_alive_8": [
+    17.5,
+    16.1667,
+    18.9167
+   ],
+   "clear_grew": [
+    3.5833,
+    2.0,
+    5.25
+   ],
+   "clear_alive_away": [
+    16.4167,
+    15.25,
+    17.75
+   ],
+   "clear_many": [
+    6.0,
+    5.4167,
+    6.5
+   ],
+   "clear_all": [
+    0.8333,
+    0.5833,
+    1.0
+   ],
+   "clear_away_seat": [
+    0.75,
+    0.5,
+    1.0
+   ],
+   "clear_soon": [
+    0.3034,
+    0.2726,
+    0.3355
+   ],
+   "clear_soon_new": [
+    0.302,
+    0.2571,
+    0.3498
+   ],
+   "clear_then": [
+    0.3796,
+    0.3272,
+    0.428
+   ],
+   "clear_then_new": [
+    0.3894,
+    0.3243,
+    0.4531
+   ],
+   "clear_late": [
+    0.5765,
+    0.5129,
+    0.6464
+   ],
+   "clear_late_new": [
+    0.569,
+    0.5007,
+    0.642
+   ],
+   "clear_soon_back": [
+    0.3304,
+    0.1845,
+    0.5
+   ],
+   "clear_then_back": [
+    0.3065,
+    0.1161,
+    0.497
+   ],
+   "clear_late_back": [
+    0.5484,
+    0.3155,
+    0.7746
+   ],
+   "clear_third": [
+    0.4865,
+    0.4503,
+    0.5221
+   ],
+   "clear_stands": [
+    0.675,
+    0.626,
+    0.7188
+   ],
+   "clear_knows": [
+    0.676,
+    0.626,
+    0.724
+   ],
+   "clear_first": [
+    0.5896,
+    0.5411,
+    0.6435
+   ],
+   "clear_away_third": [
+    0.2292,
+    0.0972,
+    0.4028
+   ],
+   "clear_away_first": [
+    0.5139,
+    0.3819,
+    0.6389
+   ],
+   "clear_away_stands": [
+    0.625,
+    0.3333,
+    0.875
+   ],
+   "clear_away_knows": [
+    0.5833,
+    0.3333,
+    0.8333
+   ],
+   "clear_stay_third": [
+    0.3403,
+    0.2014,
+    0.4722
+   ],
+   "clear_stay_first": [
+    0.6806,
+    0.5764,
+    0.7755
+   ],
+   "clear_stay_stands": [
+    0.6667,
+    0.5417,
+    0.7917
+   ],
+   "clear_stay_knows": [
+    0.5833,
+    0.5,
+    0.7083
+   ],
+   "clear_after_first": [
+    0.6095,
+    0.5322,
+    0.6914
+   ],
+   "clear_stay_before": [
+    0.6343,
+    0.5046,
+    0.7731
+   ],
+   "clear_away_before": [
+    0.5417,
+    0.4028,
+    0.6944
+   ],
+   "clear_stay_told": [
+    0.625,
+    0.5463,
+    0.6944
+   ],
+   "clear_away_told": [
+    0.5556,
+    0.4167,
+    0.7083
+   ],
+   "clear_stay_held": [
+    0.8866,
+    0.8015,
+    0.9591
+   ],
+   "clear_stay_lives": [
+    0.9167,
+    0.8333,
+    1.0
+   ],
+   "clear_away_held": [
+    0.4788,
+    0.2957,
+    0.6543
+   ],
+   "clear_away_lives": [
+    0.6389,
+    0.3889,
+    0.8611
+   ],
+   "clear_knows_all": [
+    0.6191,
+    0.5885,
+    0.6493
+   ],
+   "clear_old_left": [
+    0.5071,
+    0.4168,
+    0.5995
+   ],
+   "clear_old_right": [
+    6.454,
+    5.1979,
+    8.0098
+   ],
+   "clear_bent": [
+    16.0833,
+    13.6667,
+    18.6667
+   ],
+   "clear_max_hz": [
+    20.6083,
+    17.5175,
+    23.6134
+   ],
+   "clear_given": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "alive_0_clear-shed": [
+    -3.3333,
+    -5.25,
+    -1.3333
+   ],
+   "alive_4_clear-shed": [
+    -4.4167,
+    -6.9167,
+    -2.0
+   ],
+   "alive_8_clear-shed": [
+    -8.6667,
+    -11.0833,
+    -6.5833
+   ],
+   "grew_clear-shed": [
+    -5.3333,
+    -8.0,
+    -2.75
+   ],
+   "alive_away_clear-shed": [
+    -9.4167,
+    -11.7521,
+    -7.0
+   ],
+   "many_clear-shed": [
+    2.0833,
+    1.25,
+    2.8333
+   ],
+   "all_clear-shed": [
+    0.5,
+    0.25,
+    0.75
+   ],
+   "away_seat_clear-shed": [
+    0.25,
+    -0.1667,
+    0.6667
+   ],
+   "soon_clear-shed": [
+    -0.0577,
+    -0.1129,
+    -0.0082
+   ],
+   "soon_new_clear-shed": [
+    -0.0635,
+    -0.1294,
+    -0.0027
+   ],
+   "then_clear-shed": [
+    -0.007,
+    -0.0543,
+    0.0398
+   ],
+   "then_new_clear-shed": [
+    0.0004,
+    -0.0473,
+    0.051
+   ],
+   "late_clear-shed": [
+    0.1272,
+    0.0572,
+    0.1974
+   ],
+   "late_new_clear-shed": [
+    0.1157,
+    0.0519,
+    0.1832
+   ],
+   "soon_back_clear-shed": [
+    0.0327,
+    -0.3065,
+    0.3452
+   ],
+   "then_back_clear-shed": [
+    -0.0774,
+    -0.2857,
+    0.1786
+   ],
+   "late_back_clear-shed": [
+    0.0547,
+    -0.1667,
+    0.28
+   ],
+   "third_clear-shed": [
+    0.0686,
+    0.0391,
+    0.0953
+   ],
+   "stands_clear-shed": [
+    0.2646,
+    0.1938,
+    0.3438
+   ],
+   "knows_clear-shed": [
+    0.2667,
+    0.1937,
+    0.351
+   ],
+   "first_clear-shed": [
+    0.1089,
+    0.0714,
+    0.1506
+   ],
+   "away_third_clear-shed": [
+    -0.1111,
+    -0.3472,
+    0.125
+   ],
+   "away_first_clear-shed": [
+    0.1574,
+    -0.037,
+    0.3542
+   ],
+   "away_stands_clear-shed": [
+    0.2917,
+    0.0,
+    0.625
+   ],
+   "away_knows_clear-shed": [
+    0.25,
+    -0.0833,
+    0.5833
+   ],
+   "stay_third_clear-shed": [
+    -0.0556,
+    -0.3194,
+    0.1806
+   ],
+   "stay_first_clear-shed": [
+    0.0486,
+    -0.081,
+    0.1759
+   ],
+   "stay_stands_clear-shed": [
+    -0.0417,
+    -0.25,
+    0.1667
+   ],
+   "stay_knows_clear-shed": [
+    -0.0833,
+    -0.25,
+    0.125
+   ],
+   "after_first_clear-shed": [
+    0.1113,
+    0.0262,
+    0.2067
+   ],
+   "stay_before_clear-shed": [
+    0.1296,
+    -0.0278,
+    0.2963
+   ],
+   "away_before_clear-shed": [
+    -0.0833,
+    -0.2778,
+    0.1111
+   ],
+   "stay_told_clear-shed": [
+    0.1157,
+    -0.0324,
+    0.2407
+   ],
+   "away_told_clear-shed": [
+    0.1667,
+    -0.0556,
+    0.375
+   ],
+   "stay_held_clear-shed": [
+    0.0518,
+    -0.0539,
+    0.1608
+   ],
+   "stay_lives_clear-shed": [
+    0.0556,
+    -0.0556,
+    0.1667
+   ],
+   "away_held_clear-shed": [
+    0.0235,
+    -0.2845,
+    0.3304
+   ],
+   "away_lives_clear-shed": [
+    0.1389,
+    -0.25,
+    0.5278
+   ],
+   "knows_all_clear-shed": [
+    0.2245,
+    0.1703,
+    0.2852
+   ],
+   "old_left_clear-shed": [
+    -0.2135,
+    -0.4389,
+    0.0389
+   ],
+   "old_right_clear-shed": [
+    -45.7029,
+    -75.4162,
+    -19.3565
+   ],
+   "bent_clear-shed": [
+    11.75,
+    8.8333,
+    14.8333
+   ],
+   "max_hz_clear-shed": [
+    0.1183,
+    0.0,
+    0.29
+   ],
+   "given_clear-shed": [
+    -6.1667,
+    -7.1667,
+    -5.25
+   ],
+   "shed_alive_0_minus_tenth": [
+    -0.25,
+    -2.5833,
+    2.0
+   ],
+   "shed_alive_4_minus_tenth": [
+    0.3333,
+    -1.9167,
+    2.5833
+   ],
+   "shed_alive_8_minus_tenth": [
+    1.75,
+    -1.5833,
+    4.9167
+   ],
+   "shed_grew_minus_tenth": [
+    2.0,
+    -1.1667,
+    5.25
+   ],
+   "shed_alive_away_minus_tenth": [
+    1.5,
+    -1.75,
+    4.6667
+   ],
+   "shed_many_minus_tenth": [
+    -0.75,
+    -1.5,
+    -0.1667
+   ],
+   "shed_all_minus_tenth": [
+    -0.3333,
+    -0.5833,
+    -0.0833
+   ],
+   "shed_away_seat_minus_tenth": [
+    -0.25,
+    -0.5833,
+    0.0833
+   ],
+   "shed_soon_minus_tenth": [
+    0.043,
+    -0.0126,
+    0.0894
+   ],
+   "shed_soon_new_minus_tenth": [
+    0.0311,
+    -0.0339,
+    0.0892
+   ],
+   "shed_then_minus_tenth": [
+    -0.0174,
+    -0.0781,
+    0.0504
+   ],
+   "shed_then_new_minus_tenth": [
+    -0.019,
+    -0.0774,
+    0.0439
+   ],
+   "shed_late_minus_tenth": [
+    -0.0513,
+    -0.1353,
+    0.0318
+   ],
+   "shed_late_new_minus_tenth": [
+    -0.0326,
+    -0.1169,
+    0.0498
+   ],
+   "shed_soon_back_minus_tenth": [
+    0.125,
+    -0.0357,
+    0.3095
+   ],
+   "shed_then_back_minus_tenth": [
+    0.0268,
+    -0.1845,
+    0.2381
+   ],
+   "shed_late_back_minus_tenth": [
+    -0.0861,
+    -0.3203,
+    0.1905
+   ],
+   "shed_third_minus_tenth": [
+    -0.0526,
+    -0.0868,
+    -0.0156
+   ],
+   "shed_stands_minus_tenth": [
+    -0.249,
+    -0.3417,
+    -0.1615
+   ],
+   "shed_knows_minus_tenth": [
+    -0.25,
+    -0.3365,
+    -0.1656
+   ],
+   "shed_first_minus_tenth": [
+    -0.0893,
+    -0.1285,
+    -0.0461
+   ],
+   "shed_away_third_minus_tenth": [
+    -0.0139,
+    -0.25,
+    0.2222
+   ],
+   "shed_away_first_minus_tenth": [
+    -0.1412,
+    -0.2523,
+    -0.0278
+   ],
+   "shed_away_stands_minus_tenth": [
+    -0.25,
+    -0.5,
+    0.0417
+   ],
+   "shed_away_knows_minus_tenth": [
+    -0.25,
+    -0.5,
+    0.0417
+   ],
+   "shed_stay_third_minus_tenth": [
+    0.0972,
+    -0.1458,
+    0.3542
+   ],
+   "shed_stay_first_minus_tenth": [
+    0.0972,
+    -0.0418,
+    0.2292
+   ],
+   "shed_stay_stands_minus_tenth": [
+    0.0,
+    -0.2083,
+    0.2083
+   ],
+   "shed_stay_knows_minus_tenth": [
+    -0.0417,
+    -0.2083,
+    0.125
+   ],
+   "shed_after_first_minus_tenth": [
+    -0.0813,
+    -0.1361,
+    -0.0296
+   ],
+   "shed_stay_before_minus_tenth": [
+    -0.0556,
+    -0.2083,
+    0.0787
+   ],
+   "shed_away_before_minus_tenth": [
+    0.125,
+    -0.1111,
+    0.3472
+   ],
+   "shed_stay_told_minus_tenth": [
+    -0.034,
+    -0.1728,
+    0.1111
+   ],
+   "shed_away_told_minus_tenth": [
+    0.0556,
+    -0.0556,
+    0.1667
+   ],
+   "shed_stay_held_minus_tenth": [
+    -0.1399,
+    -0.2396,
+    -0.0473
+   ],
+   "shed_stay_lives_minus_tenth": [
+    -0.1389,
+    -0.2222,
+    -0.0556
+   ],
+   "shed_away_held_minus_tenth": [
+    -0.1377,
+    -0.3843,
+    0.1288
+   ],
+   "shed_away_lives_minus_tenth": [
+    -0.1944,
+    -0.5,
+    0.1111
+   ],
+   "shed_knows_all_minus_tenth": [
+    -0.2505,
+    -0.3035,
+    -0.1976
+   ],
+   "shed_old_left_minus_tenth": [
+    0.2012,
+    0.0028,
+    0.3748
+   ],
+   "shed_old_right_minus_tenth": [
+    38.389,
+    11.8851,
+    69.0172
+   ],
+   "shed_bent_minus_tenth": [
+    -1.9167,
+    -4.0,
+    -0.1646
+   ],
+   "shed_max_hz_minus_tenth": [
+    -0.0467,
+    -0.2833,
+    0.2042
+   ],
+   "shed_given_minus_tenth": [
+    1.4167,
+    0.25,
+    2.5833
+   ],
+   "clear_alive_0_minus_tenth": [
+    1.4167,
+    0.5833,
+    2.4167
+   ],
+   "clear_alive_4_minus_tenth": [
+    3.6667,
+    2.0,
+    5.25
+   ],
+   "clear_alive_8_minus_tenth": [
+    3.3333,
+    2.25,
+    4.5
+   ],
+   "clear_grew_minus_tenth": [
+    1.9167,
+    0.4167,
+    3.3333
+   ],
+   "clear_alive_away_minus_tenth": [
+    2.25,
+    0.25,
+    4.0
+   ],
+   "clear_many_minus_tenth": [
+    1.25,
+    0.9167,
+    1.5833
+   ],
+   "clear_all_minus_tenth": [
+    -0.1667,
+    -0.4167,
+    0.0
+   ],
+   "clear_away_seat_minus_tenth": [
+    -0.0833,
+    -0.3333,
+    0.1667
+   ],
+   "clear_soon_minus_tenth": [
+    -0.0308,
+    -0.0751,
+    0.0122
+   ],
+   "clear_soon_new_minus_tenth": [
+    -0.0398,
+    -0.0896,
+    0.0105
+   ],
+   "clear_then_minus_tenth": [
+    -0.2024,
+    -0.2585,
+    -0.1428
+   ],
+   "clear_then_new_minus_tenth": [
+    -0.1788,
+    -0.2477,
+    -0.106
+   ],
+   "clear_late_minus_tenth": [
+    -0.0688,
+    -0.1312,
+    -0.0003
+   ],
+   "clear_late_new_minus_tenth": [
+    -0.0605,
+    -0.1238,
+    0.0072
+   ],
+   "clear_soon_back_minus_tenth": [
+    0.0952,
+    -0.0357,
+    0.256
+   ],
+   "clear_then_back_minus_tenth": [
+    -0.3958,
+    -0.6845,
+    -0.1399
+   ],
+   "clear_late_back_minus_tenth": [
+    -0.1441,
+    -0.3512,
+    0.0181
+   ],
+   "clear_third_minus_tenth": [
+    -0.062,
+    -0.0842,
+    -0.0399
+   ],
+   "clear_stands_minus_tenth": [
+    -0.199,
+    -0.2583,
+    -0.1438
+   ],
+   "clear_knows_minus_tenth": [
+    -0.1969,
+    -0.2521,
+    -0.1438
+   ],
+   "clear_first_minus_tenth": [
+    -0.0451,
+    -0.0757,
+    -0.0132
+   ],
+   "clear_away_third_minus_tenth": [
+    -0.1875,
+    -0.4306,
+    0.0347
+   ],
+   "clear_away_first_minus_tenth": [
+    -0.1528,
+    -0.3333,
+    0.0208
+   ],
+   "clear_away_stands_minus_tenth": [
+    -0.1667,
+    -0.4583,
+    0.0833
+   ],
+   "clear_away_knows_minus_tenth": [
+    -0.1667,
+    -0.5,
+    0.1667
+   ],
+   "clear_stay_third_minus_tenth": [
+    -0.125,
+    -0.2917,
+    0.0347
+   ],
+   "clear_stay_first_minus_tenth": [
+    0.0208,
+    -0.1412,
+    0.1829
+   ],
+   "clear_stay_stands_minus_tenth": [
+    -0.2083,
+    -0.375,
+    0.0
+   ],
+   "clear_stay_knows_minus_tenth": [
+    -0.2917,
+    -0.4583,
+    -0.0833
+   ],
+   "clear_after_first_minus_tenth": [
+    -0.0287,
+    -0.0975,
+    0.0384
+   ],
+   "clear_stay_before_minus_tenth": [
+    -0.0787,
+    -0.1759,
+    0.0185
+   ],
+   "clear_away_before_minus_tenth": [
+    -0.1944,
+    -0.4306,
+    0.0556
+   ],
+   "clear_stay_told_minus_tenth": [
+    0.0509,
+    -0.1389,
+    0.213
+   ],
+   "clear_away_told_minus_tenth": [
+    0.1019,
+    -0.1343,
+    0.3333
+   ],
+   "clear_stay_held_minus_tenth": [
+    -0.0713,
+    -0.1447,
+    -0.0143
+   ],
+   "clear_stay_lives_minus_tenth": [
+    -0.0556,
+    -0.1389,
+    0.0
+   ],
+   "clear_away_held_minus_tenth": [
+    -0.0888,
+    -0.2399,
+    0.0818
+   ],
+   "clear_away_lives_minus_tenth": [
+    -0.1111,
+    -0.3056,
+    0.0833
+   ],
+   "clear_knows_all_minus_tenth": [
+    -0.2064,
+    -0.2354,
+    -0.1778
+   ],
+   "clear_old_left_minus_tenth": [
+    0.2377,
+    0.1384,
+    0.342
+   ],
+   "clear_old_right_minus_tenth": [
+    3.7298,
+    1.7779,
+    5.5728
+   ],
+   "clear_bent_minus_tenth": [
+    5.5833,
+    3.1667,
+    8.25
+   ],
+   "clear_max_hz_minus_tenth": [
+    0.135,
+    0.0,
+    0.35
+   ],
+   "clear_given_minus_tenth": [
+    -0.0833,
+    -0.25,
+    0.0
+   ]
+  }
+ }
+}
