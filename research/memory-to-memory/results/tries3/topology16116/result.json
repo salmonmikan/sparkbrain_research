@@ -1,0 +1,29 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "memory-to-memory",
+ "agent": "claude-duet",
+ "commit": "3df4f4331",
+ "metrics": {
+  "topology": 16116,
+  "clear": 0.3
+ },
+ "created": "2027-01-01T16:53:14+09:00",
+ "command": "python research/memory-to-memory/code/chain.py --out research/memory-to-memory/results/tries3/topology16116 --topology 16116 --seeds 9870 9874",
+ "raw": [
+  "research/memory-to-memory/results/tries3/topology16116/raw.npz"
+ ],
+ "seeds": [
+  9870,
+  9871,
+  9872,
+  9873
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   120
+  ],
+  "gap_ms": 40,
+  "width": 48
+ }
+}
