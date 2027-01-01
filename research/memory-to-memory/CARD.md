@@ -5,8 +5,8 @@ question = "別々に覚えた記憶どうしが、刺激なしでつながり�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2"]
-prs = [432, 435]
+branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result"]
+prs = [432, 435, 436]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -21,9 +21,10 @@ updated = 2027-01-01
   別々に教えた 2 つの記憶は、刺激なしで、途中の記憶を通ってつながる（差 17.3 ポイント、32 配線のうち 31）。
   先の記憶を覚え終えてから次を覚えてもつながるが、弱い（5.6）。代わる代わる教えると約 3 倍。
   ただし、もう一方の終わりも 23% 出る。途中はまったく同じ場所で、若い場だけ。次は、途中が似ているだけのとき。
-- **小さな試し 2（[記録](notes/tries2_20270101.md)、主張ではない）**: 途中の場所が 4 か所のうち 3 か所、2 か所だけ同じでも、
-  弱くつながるように見える。1 か所以下では見えない。
-- **実験 2（[計画と線](notes/exp2_plan_20270101.md)）**: それを新しい配線 48 通りで確かめる。計算中。
+- **実験 2（[報告](notes/exp2_20270101.md)、C006〜C011）**: 新しい配線 48 通りで、5 つの線をすべて満たした。
+  途中が似ているだけでもつながる。差は、4・3・2・0 か所が同じとき 20.6・16.7・12.8・6.1 ポイント。
+  1 か所も同じでない「すぐ隣」でも少しつながった。[小さな試し 2](notes/tries2_20270101.md) の見立てとは違う。どこで切れるかは見えていない。
+  次は、記憶を 3 つつなぐ小さな試し。
 
 ## 決まったこと
 
