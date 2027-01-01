@@ -102,6 +102,9 @@ def over_wirings(rows: list[dict[str, Any]]) -> dict[str, Any]:
         out[f"foe4_minus_{arm}"]["right_above_zero"] = int((d["right"] > 0).sum())
     low = {arm: out[f"foe4_minus_{arm}"]["right"][1] > 0 for arm in ("one", "odd4", "weak")}
     enough = out["foe4"]["above_zero"] >= 0.75 * len(rows)
+    # the same numbers once more by a flat name, so that result.json carries them (claims.toml)
+    nested = [(g, d) for g, d in out.items() if isinstance(d, dict)]
+    out |= {f"{k}_{g}": v for g, d in nested for k, v in d.items()}
     return out | {
         "verdict": {
             "narrows": low["one"],

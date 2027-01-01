@@ -163,8 +163,11 @@ class Pools:
         lib.sim_pools(sim, len(self.mix), *at, ct.c_double(self.keep))
 
 
-def teach(seed: int, topology: int, taught: list[Any], pools: Pools | None) -> tuple[Any, Any]:
-    """``base.teach`` in a field with these pools."""
+def teach(
+    seed: int, topology: int, taught: list[Any], pools: Pools | None, watch: Any = None
+) -> tuple[Any, Any]:
+    """``base.teach`` in a field with these pools. ``watch`` gets, before every stimulus, the
+    connections that have grown by then; it may change ``pools.mix`` in place."""
     install()
     p = base.PHYSICS
     ref, lives = order.Field(p, 0, 1, topology), []
@@ -175,6 +178,14 @@ def teach(seed: int, topology: int, taught: list[Any], pools: Pools | None) -> t
         if pools:
             pools.use(live.lib, live.ptr)
         lives.append(live)
+        if watch:
+            inject = live.inject
+
+            def look_first(pokes: Any) -> None:
+                watch(grow.born(live))
+                inject(pokes)
+
+            live.inject = look_first
 
     rule = replace(order.RULE, window_ms=base.RULE[0].reach_ms)
     learned = order.train(seed, topology, taught, p, rule, prepare)

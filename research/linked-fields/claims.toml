@@ -20,3 +20,71 @@
 # line = "final.L1_good_enough"                            # その中の線の名前（入れ子は . でつなぐ）
 #   線を決めずに試した → 探索
 # explore = true
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2027-01-02
+statement = "競い合う場どうしが 4 倍の強さで抑え合うと（相手は外から教える）、A だけを突いて正しい途中だけが出る回が、いまの場より 9.3 ポイント多い（98.75% 区間 [5.2, 13.5]。20.7% → 30.1%）"
+metric = "right_foe4_minus_one"
+value = 0.0933
+tolerance = 0.041
+command = "python research/linked-fields/code/exp1.py --out {out} --across research/linked-fields/results/exp1"
+result = "research/linked-fields/results/exp1/across/result.json"
+plan = "research/linked-fields/notes/exp1_plan_20270102.md"
+judged = "research/linked-fields/results/exp1/across/summary.json"
+line = "verdict.narrows"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2027-01-02
+statement = "増えるのは、抑え合うのがほんとうの相手だから。くじで決めた相手と抑え合う場より、正しい途中だけの回が 10.4 ポイント多い（98.75% 区間 [6.2, 14.5]）"
+metric = "right_foe4_minus_odd4"
+value = 0.1038
+tolerance = 0.042
+command = "python research/linked-fields/code/exp1.py --out {out} --across research/linked-fields/results/exp1"
+result = "research/linked-fields/results/exp1/across/result.json"
+plan = "research/linked-fields/notes/exp1_plan_20270102.md"
+judged = "research/linked-fields/results/exp1/across/summary.json"
+line = "verdict.by_rival"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2027-01-02
+statement = "全体の抑えを弱めただけではない。弱めただけの場より、正しい途中だけの回が 8.4 ポイント多い（98.75% 区間 [3.5, 13.2]）"
+metric = "right_foe4_minus_weak"
+value = 0.0836
+tolerance = 0.048
+command = "python research/linked-fields/code/exp1.py --out {out} --across research/linked-fields/results/exp1"
+result = "research/linked-fields/results/exp1/across/result.json"
+plan = "research/linked-fields/notes/exp1_plan_20270102.md"
+judged = "research/linked-fields/results/exp1/across/summary.json"
+line = "verdict.not_just_weaker"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2027-01-02
+statement = "競い合う場どうしが抑え合う場では、別々に教えた 3 つの記憶の鎖が最後まで届く。正しい終わりが、もう一方の終わりより 11.3 ポイント多い（98.75% 区間 [7.2, 15.4]）。64 配線のうち 55 で 0 より上"
+metric = "lead_foe4"
+value = 0.1133
+tolerance = 0.041
+command = "python research/linked-fields/code/exp1.py --out {out} --across research/linked-fields/results/exp1"
+result = "research/linked-fields/results/exp1/across/result.json"
+plan = "research/linked-fields/notes/exp1_plan_20270102.md"
+judged = "research/linked-fields/results/exp1/across/summary.json"
+line = "verdict.reaches"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2027-01-02
+statement = "最後の終わりの差は、全体の抑えを弱めただけの場と変わらない（1.7 ポイント、98.75% 区間 [−2.5, 5.9]）。届くのは相手どうしの抑えのおかげとは言えない。線は決めていなかった"
+metric = "lead_foe4_minus_weak"
+value = 0.0173
+tolerance = 0.042
+command = "python research/linked-fields/code/exp1.py --out {out} --across research/linked-fields/results/exp1"
+result = "research/linked-fields/results/exp1/across/result.json"
+explore = true
