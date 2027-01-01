@@ -116,3 +116,38 @@ def test_the_lines_can_be_read_from_rows(tmp_path: Path) -> None:
     assert n["kind_alive_more"][0] == rows[1]["alive"][21] - rows[1]["alive"][15]
     n |= {k: [0.0, 0.0, 0.0] for k in ("old_left_kind-firm", "then_kind-firm")}  # too short a life
     assert set(judge10.MAIN) < {k[:2] for k in judge10.lines(n)}
+
+
+def test_a_run_that_stopped_goes_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import gzip
+    import json
+
+    calls: list[Any] = []
+
+    def job(x: tuple[int, str, str]) -> dict[str, Any]:
+        calls.append(x[:2])
+        return {"seed": x[0], "arm": x[1], "part": x[2]}
+
+    class Here:
+        def __init__(self, n: int) -> None: ...
+        def __enter__(self) -> Here:
+            return self
+
+        def __exit__(self, *x: object) -> None: ...
+
+        imap = staticmethod(map)
+
+    monkeypatch.setattr(outgrow, "job", job)
+    monkeypatch.setattr(outgrow, "Pool", Here)
+    monkeypatch.setattr(outgrow, "analyse", lambda rows, whole: {"firm": {"n": len(rows)}})
+    with gzip.open(tmp_path / "sofar.jsonl.gz", "wt") as f:
+        f.write(json.dumps({"seed": 1, "arm": "firm", "part": "long10"}) + "\n")
+        f.flush()
+        f.write('{"seed": 1, "arm": "ki')  # cut off here
+    monkeypatch.setattr("sys.argv", ["outgrow.py", "--out", str(tmp_path), "--part", "long10",
+                                     "--seeds", "1", "3"])  # fmt: skip
+    outgrow.main()
+    assert calls == [(1, "kind"), (2, "firm"), (2, "kind")]
+    with gzip.open(tmp_path / "raw.jsonl.gz", "rt") as f:
+        assert [json.loads(x)["seed"] for x in f] == [1, 1, 2, 2]
+    assert not (tmp_path / "sofar.jsonl.gz").exists()

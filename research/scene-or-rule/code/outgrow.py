@@ -14,6 +14,7 @@ import datetime as dt
 import gzip
 import json
 import subprocess
+import zlib
 from dataclasses import asdict, dataclass
 from multiprocessing import Pool
 from pathlib import Path
@@ -432,6 +433,12 @@ def holds(new: Any, old: Any) -> bool:
     return isinstance(new, dict) and all(k in new and holds(new[k], x) for k, x in old.items())
 
 
+def begun(file: Path) -> list[dict[str, Any]]:
+    """The whole lives in a file that may have been cut off while it was written."""
+    text = zlib.decompressobj(31).decompress(file.read_bytes()).decode()
+    return [json.loads(x) for x in text.split("\n")[:-1]]
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawTextHelpFormatter)  # fmt: skip
@@ -461,15 +468,22 @@ def main() -> None:
         if [(r["seed"], r["arm"]) for r in rows] != [(x, arm) for x in seeds for arm in arms]:
             raise SystemExit("the raw rows are of other seeds or arms")
     else:
-        with Pool(a.jobs) as pool, gzip.open(a.out / "sofar.jsonl.gz", "wt") as f:
-            for got in pool.imap(job, [(x, arm, a.part) for x in seeds for arm in arms]):
+        sofar, todo = a.out / "sofar.jsonl.gz", [(x, arm, a.part) for x in seeds for arm in arms]
+        if sofar.exists():  # stopped halfway: the lives that had ended are not lived again
+            rows = begun(sofar)
+            if [(r["seed"], r["arm"], r["part"]) for r in rows] != todo[: len(rows)]:
+                raise SystemExit("the lives so far are of other seeds or arms")
+        with Pool(a.jobs) as pool, gzip.open(sofar, "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+            f.flush()
+            for got in pool.imap(job, todo[len(rows) :]):
                 rows.append(got)
                 f.write(json.dumps(got) + "\n")  # so that a stop does not lose the lives before it
                 f.flush()
                 print(f"seed {got['seed']} {got['arm']} done", flush=True)
         with gzip.open(raw_file, "wt") as f:
             f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
-        (a.out / "sofar.jsonl.gz").unlink()
+        sofar.unlink()
     summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), whole)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]
