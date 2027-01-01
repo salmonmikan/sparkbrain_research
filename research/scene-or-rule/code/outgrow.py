@@ -81,6 +81,9 @@ WAYS: dict[str, Shedding] = {
     "kind": Stilling(hush=2.0),  # experiment 10
     "still": Stilling(hush=2.0, mercy=0.0), "pardon": Stilling(hush=2.0, still=1.0),
     "slow": Stilling(hush=2.0, mercy=0.0, all=True),
+    # the ears hold each other back, as they were meant to (after experiment 10)
+    "clear11": Clearing(among=-6.0), "twice11": Doubling(among=-6.0),
+    "firm11": Doubling(hush=2.0, among=-6.0), "kind11": Stilling(hush=2.0, among=-6.0),
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
