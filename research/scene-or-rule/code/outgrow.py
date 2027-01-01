@@ -407,7 +407,7 @@ SOME = {"back", "new", "old"}  # what these name need not happen in every life
 
 def whole(row: dict[str, Any]) -> dict[str, float]:
     """... nor, where a scene never comes before the end, a change that the field meets: all of them
-    can be in that scene. And over four changes only, a life may have no seat that could be kept or lost."""
+    can be in that scene. And over four changes only, a life may have no seat to keep or lose."""
     plan, some = PLANS[row["part"]], SOME
     if plan.unmet:
         some = some | {"soon", "then", "late"}
