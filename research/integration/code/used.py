@@ -52,6 +52,7 @@ class Form:
     whole: bool = False  # what a born unit listens to doesn't fade, see shared.whole
     calm_s: float = 0.0  # for so long after an input born units only answer, see shared.calm
     pace: float = 0.0  # Hz a born unit's threshold aims at, see shared.pace; 0: the field's
+    meek: bool = False  # alone, a born unit quiets nobody, see shared.meek
     early: int = 0  # a touched place that had fired up to so many ms before was felt too
 
 
@@ -80,6 +81,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.g.whole(form.whole)
     life.g.calm(form.calm_s * 1000, ALERT)
     life.g.pace(form.pace)
+    life.g.meek(form.meek)
     life.early = form.early
     return life
 

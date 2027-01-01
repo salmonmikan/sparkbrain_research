@@ -664,3 +664,156 @@ value = 21.2639
 tolerance = 1.0
 command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
 result = "research/integration/results/exp5/main/result.json"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあと、答えるときだけまわりを押さえる場では、教えた順が 1 時間後に半分より約 24 ポイント多く残る（98.75% 区間 15〜33）"
+metric = "memory_order_6_meek"
+value = 0.2413
+tolerance = 0.09
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.memory_order_6"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ 6 時間のあと、教えた続きは 1 時間後に半分より約 36 ポイント多く残る（31〜41）"
+metric = "memory_cont_6_meek"
+value = 0.3607
+tolerance = 0.05
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.memory_cont_6"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ 6 時間のあとも、新しい順は生まれたての半分より約 28 ポイント多く入る（18〜37）"
+metric = "learn_order_6_meek"
+value = 0.2767
+tolerance = 0.09
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.learn_order_6"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ 6 時間のあとも、新しい続きは生まれたての半分より約 23 ポイント多く入る（17〜29）"
+metric = "learn_cont_6_meek"
+value = 0.2333
+tolerance = 0.06
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.learn_cont_6"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ 6 時間のあとも、変わった規則に 10 分で合わせる（新しい続き − 古い続きが約 52 ポイント、46〜59）"
+metric = "adapt_6_meek"
+value = 0.5246
+tolerance = 0.07
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.adapt_6"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ 6 時間のあとも、規則をもとに戻すと 10 分で戻る（約 60 ポイント、52〜68）"
+metric = "adapt_back_6_meek"
+value = 0.5988
+tolerance = 0.08
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "meek_6.adapt_back_6"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2027-01-01
+statement = "いつも押さえる前の場では、別の配線でも、6 時間後の順の 1 時間の記憶の線は決まらない（約 −3 ポイント、−11〜6）"
+metric = "memory_order_6_ready"
+value = -0.026
+tolerance = 0.08
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+plan = "research/integration/notes/exp6_plan_20270101.md"
+judged = "research/integration/results/exp6/judged.json"
+line = "ready_6.memory_order_6"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間の順の記憶は、答えるときだけ押さえるほうが約 27 ポイント高い（16〜37）"
+metric = "memory_order_6_meek_less_ready"
+value = 0.2674
+tolerance = 0.1
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間の続きの記憶は、答えるときだけ押さえるほうが約 22 ポイント高い（16〜28）"
+metric = "memory_cont_6_meek_less_ready"
+value = 0.2198
+tolerance = 0.06
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間使った場に入る順の量には、2 つの場で差が見えない（約 −1 ポイント、−12〜10）"
+metric = "learn_order_6_meek_less_ready"
+value = -0.0096
+tolerance = 0.11
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2027-01-01
+statement = "5 時間目に教えた順は、1 時間後に約 53 ポイント残る（45〜61）"
+metric = "order_hour_5_meek"
+value = 0.5273
+tolerance = 0.08
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2027-01-01
+statement = "答えるときだけ押さえても、Spark は 6 時間で約 22 までふえ、減らない"
+metric = "sparks_6_meek"
+value = 21.5625
+tolerance = 1.0
+command = "python research/integration/code/meek.py --out {out} --across research/integration/results/exp6/main --rerun"
+result = "research/integration/results/exp6/main/result.json"
