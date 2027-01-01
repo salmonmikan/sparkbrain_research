@@ -935,3 +935,143 @@ result = "research/runtime-endurance/results/exp8/result.json"
 plan = "research/runtime-endurance/notes/exp8_plan_20270101.md"
 judged = "research/runtime-endurance/results/exp8/judged.json"
 line = "refill_more.hour_pairs.h24"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回欠ける日の24時、使い込んだ場ははじめての順を、生まれたての場の半分より多く覚えるか（線: 下端 > 0。決まらない）。0.02 [−0.07, 0.10]、配線 48 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-less"
+value = 0.0156
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_less.learn_orders.h24"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回入れ替わる日の24時、使い込んだ場ははじめての順を、生まれたての場の半分より多く覚えるか（線: 下端 > 0。決まらない）。0.05 [−0.04, 0.15]、配線 48 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-other"
+value = 0.0542
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_other.learn_orders.h24"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回欠ける日の24時、続きが1時間後に、直後の半分より多く残る（線: 下端 > 0）。0.21 [0.17, 0.24]、配線 48 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-one-hush-turn-less"
+value = 0.2072
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_less.hour_pairs.h24"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回入れ替わる日の24時、続きが1時間後に、直後の半分より多く残る（線: 下端 > 0）。0.21 [0.18, 0.25]、配線 48 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-one-hush-turn-other"
+value = 0.2108
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_other.hour_pairs.h24"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回欠ける日の24時、順が6時間後に残る（線: 下端 > 0）。0.25 [0.18, 0.32]、配線 48 通り"
+metric = "six_orders__24__refill-ear-best-firm-strict-one-hush-turn-less"
+value = 0.25
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_less.six_orders.h24"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回入れ替わる日の24時、順が6時間後に残る（線: 下端 > 0）。0.21 [0.14, 0.28]、配線 48 通り"
+metric = "six_orders__24__refill-ear-best-firm-strict-one-hush-turn-other"
+value = 0.2125
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_other.six_orders.h24"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回欠ける日の24時、続きが変わって10分後に新しいほうが先に出る（線: 下端 > 0）。0.24 [0.19, 0.30]、配線 48 通り"
+metric = "new_ten__24__refill-ear-best-firm-strict-one-hush-turn-less"
+value = 0.2423
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_less.new.h24"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合図の1か所が毎回入れ替わる日の24時、続きが変わって10分後に新しいほうが先に出る（線: 下端 > 0）。0.19 [0.12, 0.26]、配線 48 通り"
+metric = "new_ten__24__refill-ear-best-firm-strict-one-hush-turn-other"
+value = 0.1922
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_other.new.h24"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2027-01-02
+statement = "足した3つの規則を外すと、入れ替わる日の24時、はじめての続きがほとんど入らない（線: 下端 > 0。外した）。−0.24 [−0.35, −0.14]、配線 12 通り"
+metric = "learn_pairs__24__refill-ear-best-firm-strict-other"
+value = -0.2442
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_other.learn_pairs.h24"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2027-01-02
+statement = "「1つだけ鳴る」を外すと、欠ける日の24時、はじめての順が生まれたての場の半分も入らない（線: 下端 > 0。外した）。−0.30 [−0.45, −0.15]、配線 12 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-less"
+value = -0.2969
+tolerance = 0.12
+command = "bash research/runtime-endurance/code/exp9.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp9"
+result = "research/runtime-endurance/results/exp9/result.json"
+plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp9/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_less.learn_orders.h24"

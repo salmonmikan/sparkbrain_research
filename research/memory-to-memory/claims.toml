@@ -172,3 +172,71 @@ tolerance = 0.035
 command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
 result = "research/memory-to-memory/results/exp2/across/result.json"
 explore = true
+
+[[claim]]
+id = "C012"
+by = "claude-duet"
+date = 2027-01-01
+statement = "記憶を 3 つ別々に教えても、最初の 1 つから最後まで届くとは言えない。差は平均では 0 より上（6.6 ポイント、98.75% 区間 [3.7, 9.4]）だが、0 より上の配線は 64 のうち 46 で、線の 48 に足りない"
+metric = "above_zero_turns"
+value = 46
+tolerance = 0.5
+command = "python research/memory-to-memory/code/three.py --out {out} --across research/memory-to-memory/results/exp3"
+result = "research/memory-to-memory/results/exp3/across/result.json"
+plan = "research/memory-to-memory/notes/exp3_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp3/across/summary.json"
+line = "verdict.reaches"
+
+[[claim]]
+id = "C013"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3 つの記憶のつながりは、教えた向きのおかげ。記憶 2 だけを逆に教えた場との違いは 6.2 ポイント（98.75% 区間 [3.3, 9.1]）、記憶 3 だけを逆に教えた場との違いは 5.4 [2.6, 8.3]"
+metric = "turns_minus_gap"
+value = 0.0621
+tolerance = 0.029
+command = "python research/memory-to-memory/code/three.py --out {out} --across research/memory-to-memory/results/exp3"
+result = "research/memory-to-memory/results/exp3/across/result.json"
+plan = "research/memory-to-memory/notes/exp3_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp3/across/summary.json"
+line = "verdict.by_direction"
+
+[[claim]]
+id = "C014"
+by = "claude-duet"
+date = 2027-01-01
+statement = "最初の記憶から最後の終わりへの差は、1 つ目の途中を通る。黙らせると 6.8 ポイント減り（98.75% 区間 [4.2, 9.4]）、もう一方の道の途中を黙らせた場と比べても 9.2 [5.9, 12.5] 減る"
+metric = "first_costs_turns"
+value = 0.0679
+tolerance = 0.026
+command = "python research/memory-to-memory/code/three.py --out {out} --across research/memory-to-memory/results/exp3"
+result = "research/memory-to-memory/results/exp3/across/result.json"
+plan = "research/memory-to-memory/notes/exp3_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp3/across/summary.json"
+line = "verdict.through_first"
+
+[[claim]]
+id = "C015"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 つ目の途中を黙らせると差が 11.4 ポイント減り（98.75% 区間 [8.8, 13.9]）、もう一方の道と比べても 18.2 [14.6, 21.9] 減る。ただし、記憶 2 を逆に教えて届かない場でも 5.3 [3.7, 7.0] 減る"
+metric = "second_costs_turns"
+value = 0.1138
+tolerance = 0.026
+command = "python research/memory-to-memory/code/three.py --out {out} --across research/memory-to-memory/results/exp3"
+result = "research/memory-to-memory/results/exp3/across/result.json"
+plan = "research/memory-to-memory/notes/exp3_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp3/across/summary.json"
+line = "verdict.through_second"
+
+[[claim]]
+id = "C016"
+by = "claude-duet"
+date = 2027-01-01
+statement = "つながりは 1 つ進むごとに弱くなる。最後の終わりへの差は、残りの記憶が 1 つ・2 つ・3 つのとき 20.8・11.7・6.6 ポイント。線は決めていなかった"
+metric = "second_minus_start"
+value = 0.0515
+tolerance = 0.023
+command = "python research/memory-to-memory/code/three.py --out {out} --across research/memory-to-memory/results/exp3"
+result = "research/memory-to-memory/results/exp3/across/result.json"
+explore = true

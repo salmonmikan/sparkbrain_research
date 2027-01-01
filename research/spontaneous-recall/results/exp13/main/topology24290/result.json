@@ -1,0 +1,47 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "6a0ad957",
+ "metrics": {
+  "topology": 24290
+ },
+ "created": "2027-01-01T23:57:09+09:00",
+ "command": "python research/spontaneous-recall/code/fatigue.py --out research/spontaneous-recall/results/exp13/main/topology24290 --topology 24290 --seeds 6600 6608",
+ "seeds": [
+  6600,
+  6601,
+  6602,
+  6603,
+  6604,
+  6605,
+  6606,
+  6607
+ ],
+ "config": {
+  "forms": {
+   "as_is": [
+    0.16,
+    0.16
+   ],
+   "none": [
+    0.0,
+    0.0
+   ],
+   "double": [
+    0.32,
+    0.32
+   ],
+   "none_late": [
+    0.16,
+    0.0
+   ]
+  },
+  "see_ms": 200,
+  "repetitions": 24,
+  "level": 0.99
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp13/main/topology24290/raw.npz"
+ ]
+}

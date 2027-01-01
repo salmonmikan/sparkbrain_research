@@ -115,6 +115,10 @@ class Field:
         """Keep only these connections from now on (bool per connection)."""
         lib().sim_weights(self.ptr, _d(np.where(keep, self.w, 0.0)))
 
+    def fatigue(self, per_spike: float) -> None:
+        """From now on, each spike raises its unit's threshold by this much."""
+        lib().sim_fatigue(self.ptr, ct.c_double(per_spike))
+
     def use_noise(self, noise: tuple[np.ndarray, ...]) -> None:
         """From now on, get another draw of random kicks (from ``draw_kicks``)."""
         ptr, units, times = noise
