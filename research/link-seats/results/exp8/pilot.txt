@@ -1,7 +1,9 @@
-Small tries before experiment 8 (8 used wirings from 14401, seed 5400; not evidence; raw is not kept).
+Small tries before experiment 8 (8 used wirings from 14401, seed 5400; not evidence).
+Raw looks: tries.npz. Tables and a way to compute an arm again: ../../code/tries8.py (added with the
+report; the tries were first run by scripts outside the repo with the same settings).
 Field 'told' of knows.py, births at rest, 27 rounds of 2 min 15 s, first order back in rounds 4, 9, 18
-and 27, orders as in ../exp7/pilot.txt (3). In points. SD: over the 8 wirings. By scripts outside the
-repo; 'left' is rounds 14-18 and 23-27 before teaching, 'late' the new orders of rounds 19-26.
+and 27, orders as in ../exp7/pilot.txt (3). In points. SD: over the 8 wirings.
+'left' is rounds 14-18 and 23-27 before teaching, 'late' the new orders of rounds 19-26.
 A unit's clock moves on by 30 s at each firing the stimulus caused (plain); every unused link of the
 unit fades by that clock, its weight and its record of use alike.
 
