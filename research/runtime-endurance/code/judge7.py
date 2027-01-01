@@ -93,6 +93,15 @@ LINES = {  # name -> (what is read, the line, good above it?)
 }  # fmt: skip
 
 
+# At hour 11 the new sets share some touches with those of hour 5, which are read after them: not
+# as the plan says. What is read then stays in ``means`` and is judged by no line.
+ASIDE = {f"{w}_{k}__12" for w in ("six", "forget") for k in KINDS}
+
+
+def judged_by(one: dict[str, Any], k: str, at: int) -> bool:
+    return f"{k}__{at}" in one["of"] and f"{k}__{at}" not in ASIDE
+
+
 def calm(one: dict[str, Any], at: int) -> bool:
     until = [h for life in one["hz"] for h in life[: 6 * at]]
     return min(until) >= 1 and max(until) <= 20 and one["top_hz"] < 100
@@ -103,7 +112,7 @@ def lines(per: dict[int, dict[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for at in TIMES:
         for name, (k, line, above) in LINES.items():
-            if f"{k}__{at}" in next(iter(per.values()))["of"]:
+            if judged_by(next(iter(per.values())), k, at):
                 v = ci([w["of"][f"{k}__{at}"] for w in per.values()])
                 out.setdefault(name, {})[at] = {"read": v, "is": word(v, line, above=above)}
         fine = sum(calm(w, at) for w in per.values())
@@ -115,7 +124,7 @@ def lines(per: dict[int, dict[str, Any]]) -> dict[str, Any]:
 def everything(one: dict[str, Any], at: int) -> bool:
     """Has this one wiring all that is read at this hour on the good side?"""
     good = [(one["of"][f"{k}__{at}"] > line) == above for k, line, above in LINES.values()
-            if f"{k}__{at}" in one["of"]]  # fmt: skip
+            if judged_by(one, k, at)]  # fmt: skip
     return all(good) and calm(one, at)
 
 

@@ -3,7 +3,7 @@
  "theme": "runtime-endurance",
  "agent": "claude-duet",
  "command": "bash research/runtime-endurance/code/exp7.sh research/runtime-endurance/results/exp7 && python research/runtime-endurance/code/judge7.py research/runtime-endurance/results/exp7",
- "commit": "58b6cab2b",
+ "commit": "3d6babea9",
  "seeds": [
   12700,
   12701,
@@ -409,7 +409,7 @@
   "share_all__1__refill-ear-best-firm-strict": 0.75,
   "share_all__2__refill-ear-best-firm-strict": 0.333,
   "share_all__6__refill-ear-best-firm-strict": 0.778,
-  "share_all__12__refill-ear-best-firm-strict": 0.306,
+  "share_all__12__refill-ear-best-firm-strict": 0.417,
   "share_all__18__refill-ear-best-firm-strict": 0.889,
   "share_all__24__refill-ear-best-firm-strict": 0.444,
   "hz_min__refill-ear-best-firm-strict": 4.8483,
@@ -1135,7 +1135,7 @@
   "share_all__1__refill-ear-best-keeps-strict": 0.917,
   "share_all__2__refill-ear-best-keeps-strict": 0.25,
   "share_all__6__refill-ear-best-keeps-strict": 0.333,
-  "share_all__12__refill-ear-best-keeps-strict": 0.083,
+  "share_all__12__refill-ear-best-keeps-strict": 0.167,
   "share_all__18__refill-ear-best-keeps-strict": 0.167,
   "share_all__24__refill-ear-best-keeps-strict": 0.0,
   "hz_min__refill-ear-best-keeps-strict": 4.8822,
@@ -1498,7 +1498,7 @@
   "share_all__1__refill-ear-best-strict": 1.0,
   "share_all__2__refill-ear-best-strict": 0.0,
   "share_all__6__refill-ear-best-strict": 0.0,
-  "share_all__12__refill-ear-best-strict": 0.0,
+  "share_all__12__refill-ear-best-strict": 0.083,
   "share_all__18__refill-ear-best-strict": 0.083,
   "share_all__24__refill-ear-best-strict": 0.0,
   "hz_min__refill-ear-best-strict": 4.9397,
@@ -1871,5 +1871,5 @@
  "raw": [
   "research/runtime-endurance/results/exp7/lives"
  ],
- "created": "2027-01-01T09:55:57+09:00"
+ "created": "2027-01-01T10:05:12+09:00"
 }
