@@ -1,0 +1,54 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "f902c2d33",
+ "metrics": {
+  "wirings": 60,
+  "tried": 108,
+  "young": 0.1575,
+  "late_gone": 0.118,
+  "learns_gone": 0.0392,
+  "just_after_gone": 0.1461,
+  "left_gone": 0.0007,
+  "remembers_gone": -0.0723,
+  "both_met_in_gone": 14,
+  "full_gone": 0.0202,
+  "late_back": 0.1106,
+  "learns_back": 0.0319,
+  "just_after_back": 0.1461,
+  "left_back": 0.1486,
+  "remembers_back": 0.0755,
+  "both_met_in_back": 23,
+  "full_back": 0.0185,
+  "returning_matters": 0.1479
+ },
+ "created": "2027-01-01T10:01:56+09:00",
+ "command": "python research/link-seats/code/returns.py --out research/link-seats/results/exp6/main --topologies 14981 15161 --seed 5900 --needed 60 --rounds 27",
+ "seeds": [
+  5900
+ ],
+ "config": {
+  "comes_back": {
+   "gone": false,
+   "back": true
+  },
+  "field": [
+   "30000.0",
+   "True",
+   "True",
+   "told"
+  ],
+  "every": 3,
+  "rounds": 27,
+  "late": 9,
+  "cycles": 20,
+  "level": 0.9875,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0
+ },
+ "raw": [
+  "research/link-seats/results/exp6/main/raw.npz"
+ ]
+}
