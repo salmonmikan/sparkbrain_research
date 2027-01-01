@@ -47,7 +47,7 @@ def ask(life: LateLife, sets: list[list[Pair]], seed: int) -> list[list[float]]:
 def _ask(life: Life, sets: list[list[Pair]], seed: int) -> np.ndarray:
     hits: dict[tuple[int, ...], np.ndarray] = {}
     for cue in dict.fromkeys(p[0] for s in sets for p in s):
-        hits[cue] = np.zeros((2, 16))
+        hits[cue] = np.zeros((2, len(life.receptors)))
         for k in range(TRIES):
             noise = int(np.random.SeedSequence([seed, k]).generate_state(1)[0])
             twin = life.copy(noise, learns=False)
