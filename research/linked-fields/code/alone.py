@@ -41,6 +41,10 @@ Small try 4: who is a rival is not told. All as in ``weak``, and on top of that
 Small try 5: foe4>weak is taught as ``foe4`` and read as ``weak``; weak>foe4 the other way round
 (any two of the above).
 
+Small try 6: self1, self4: the rule of ``link1``, but looked at anew before every stimulus of the
+teaching, and kept for the reading. A field where nothing has grown yet has no rivals. selfodd1,
+selfodd4: with the eight fields dealt anew by lot.
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -114,6 +118,19 @@ def quiet(pairs: np.ndarray, strength: float, col: np.ndarray) -> pools.Pools:
     return pools.Pools(pool, np.where(pairs, strength, 1 / 8))
 
 
+def rivals(arm: str, mine: pools.Pools | None, col: np.ndarray, seed: int) -> Any:
+    """``self``: what to do with the connections grown so far, before every stimulus."""
+    if not arm.startswith("self"):
+        return None
+    lot, strength = arm.startswith("selfodd"), float(arm.lstrip("selfod"))
+
+    def watch(new: np.ndarray) -> None:
+        pairs = strangers(new, col)
+        mine.mix[:] = np.where(dealt_anew(pairs, seed) if lot else pairs, strength, 1 / 8)
+
+    return watch
+
+
 def share_out(arm: str, at: dict[str, int], seed: int, pair: str = "X") -> pools.Pools | None:
     """Who quiets whom. ``seed`` draws the lot."""
     if arm == "one":
@@ -161,9 +178,10 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, float, int]:
     connections grew."""
     seed, arm, pair, topology, owner, at, who = args
     from_links = arm.startswith("link")
-    mine = share_out("weak" if from_links else arm.split(">")[0], at, seed, pair)
+    plain = from_links or arm.startswith("self")
+    mine = share_out("weak" if plain else arm.split(">")[0], at, seed, pair)
     taught = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
-    learned, new = pools.teach(seed, topology, taught, mine)
+    learned, new = pools.teach(seed, topology, taught, mine, rivals(arm, mine, columns(at), seed))
     if from_links:
         pairs = strangers(new, columns(at))
         if arm.startswith("linkodd"):
