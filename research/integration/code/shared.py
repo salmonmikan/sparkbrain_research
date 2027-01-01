@@ -40,7 +40,7 @@ COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
     double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
-    int homes, back, whole; double use_tau;  /* reopen; 0: the record of use never fades */
+    int homes, back, whole, meek; double use_tau;  /* reopen; 0: the record of use never fades */
     double calm, alert, pace;               /* 0: born units go on by themselves at any time */
 """
 SPROUT = """
@@ -75,6 +75,8 @@ void sim_whole(Sim *s, int on) { s->whole = on; }
  * their own, a threshold of at least ``alert``, and it doesn't move. After that they are like the
  * field's own units again. */
 void sim_calm(Sim *s, double ms, double alert) { s->calm = ms; s->alert = alert; }
+/* A born unit quiets others only while it answers (CALM), not when it fires by itself. */
+void sim_meek(Sim *s, int on) { s->meek = on; }
 /* v keeps firing just before u: a link of the field's own appears. The lists keep the order the
  * replay family's field has: old links, then new ones by source and target, then born units'. */
 static int after(const Sim *s, int a, int b) {
@@ -183,6 +185,9 @@ EDITS = [  # (what is there, how often, what stands there now)
     ("s->w[e] *= exp(-s->since_fade / (tau * (1.0 + s->hold * s->use[e])));", 1,
      "worn(s, e, s->since_fade, tau);"),
     ("!(s->by_hit && s->apart[u])", 1, "!((s->by_hit || s->whole) && s->apart[u])"),
+    ("            push(s, t + s->delay[e], s->dst[e], s->w[e], INNER);", 1,
+     "            if (s->meek && u >= s->n0 && s->w[e] < 0 && !CALM(s, u)) continue;\n"
+     "            push(s, t + s->delay[e], s->dst[e], s->w[e], INNER);"),
     ("            s->since_fade = 0;\n", 1,
      "            if (s->count && isfinite(s->tau)) {\n"
      "                double by = exp(-s->since_fade / s->tau);\n"
@@ -259,6 +264,10 @@ class Shared(births.Growing):
         """Until ``ms`` after the last input born units only answer: no noise of their own, and a
         threshold of at least ``alert`` that stays where it is. 0: never."""
         self.lib.sim_calm(self.ptr, ct.c_double(ms), ct.c_double(alert))
+
+    def meek(self, on: bool) -> None:
+        """Born units quiet others only until ``calm`` ms after an input, when they answer it."""
+        self.lib.sim_meek(self.ptr, int(on))
 
     def pace(self, hz: float) -> None:
         """The rate a born unit's own threshold regulation aims at. 0: the field's."""

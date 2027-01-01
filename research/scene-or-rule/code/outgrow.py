@@ -42,6 +42,7 @@ class Away(Plan):
     odd: float = 0.0  # experiment 4: this share of the cues is followed by a rest that is not the
     #                   rule's, one of the two others by lot, though no rule has changed
     rounds: int = 1  # experiment 6: so many times a scene goes away and comes back, each in turn
+    unmet: bool = False  # experiment 9: the scene that "comes back" has never come before
 
 
 PLANS = {
@@ -61,6 +62,10 @@ PLANS = {
     # experiment 8: the same worlds; a Spark that fires holds the other rests back harder
     "tenth8": Away(160, 60, 8, 20, ("twice", "firm"), odd=0.1, rounds=4),
     "none8": Away(160, 60, 8, 20, ("twice", "firm"), rounds=4),
+    # experiment 9: one scene does not come for 14 minutes, for 3 hours, or had never come
+    "short9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40),
+    "long9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40, away=1200),
+    "unmet9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40, away=1200, unmet=True),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
@@ -136,6 +141,10 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
         others, v = [x for x in range(4) if x != s], turn + k * (plan.away + plan.back)
         where[v : v + plan.away] = np.array(others)[rng.integers(0, 3, plan.away)]
         where[v + plan.away : v + plan.away + 4] = [s, others[0], s, others[1]]
+    if plan.unmet:
+        s, never = gone[0], np.flatnonzero(where[:turn] == gone[0])
+        others = np.array([x for x in range(4) if x != s])
+        where[never] = others[np.random.default_rng([seed, 216]).integers(0, 3, len(never))]
     order = [[rng.permutation(3).tolist() for _ in range(2)] for _ in range(n)]
     wait = rng.integers(900, 1500, (n, 7))
     total = 3000 + int(wait.sum()) + n * (3 * TAP + 6 * (NEAR + GAP + 2))
@@ -259,6 +268,19 @@ def bends(row: dict[str, Any]) -> tuple[float, ...]:
     return tuple(count)
 
 
+def regained(row: dict[str, Any], visits: int = 5) -> dict[str, float]:
+    """The first visits of the scene that was away: in how many it is known at the last touch, how
+    many pass before the first such one (never: all), how often the rest of now comes most."""
+    plan = PLANS[row["part"]]
+    start, s = plan.first + plan.times * plan.then + plan.away, row["gone_scene"]
+    mine = [v for v in range(start, start + plan.back) if row["where"][v] == s][:visits]
+    hits = {r["v"]: r["hits"] for r in row["reads"] if "third" not in r}
+    knew = [row["knew"][v] for v in mine]
+    first = [float(np.mean(won(row, hits[v], s, plan.times))) for v in mine]
+    return {"regain_knows": float(np.mean(knew)), "regain_first": float(np.mean(first)),
+            "regain_wait": float(knew.index(1) if 1 in knew else len(mine))}  # fmt: skip
+
+
 def quantities(row: dict[str, Any]) -> dict[str, float]:
     """alive_0, _4, _8: Sparks alive at the end of the stretch after so many changes; grew: from
     the first to the last change; many: seats taken after the last change
@@ -287,7 +309,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     bends_to, _off, _else: how often a seat took a pair that its scene has now, took another
     instead of one that its scene still has, neither
     From experiment 7 on: unseated: share of the changes after which, at the end of the stretch, no
-    seat has exactly the three rules that the changed scene has now"""
+    seat has exactly the three rules that the changed scene has now
+    With one round only: regain_: see regained()"""
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
     turn, start = ends[-1], ends[-1] + plan.away
@@ -338,6 +361,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
                 put(f"{who}_knows", float(row["knew"][v]))
         elif since >= 4:
             put("after_first", float(np.mean(w)))
+    if plan.rounds == 1 and "knew" in row:
+        q |= regained(row)
     for when, scenes in zip(("before", "told"), row["asked"], strict=plan.rounds == 1):
         for s, hits in enumerate(scenes):
             who = "away" if s == row["gone_scene"] else "stay"
@@ -367,7 +392,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
             for x in set(range(4)) - {s}:
                 if seated(x, sets[k], k - 1):
                     put("kept", float(seated(x, sets[k], k)))
-        q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated")}
+        q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated") if k in got}
         q |= dict(zip(("bends_to", "bends_off", "bends_else"), bends(row), strict=True))
     ten = 600_000
     old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
@@ -381,7 +406,14 @@ SOME = {"back", "new", "old"}  # what these name need not happen in every life
 
 
 def whole(row: dict[str, Any]) -> dict[str, float]:
-    return {k: x for k, x in quantities(row).items() if not SOME & set(k.split("_"))}
+    """... nor, where a scene never comes before the end, a change that the field meets: all of them
+    can be in that scene. And over four changes only, a life may have no seat to keep or lose."""
+    plan, some = PLANS[row["part"]], SOME
+    if plan.unmet:
+        some = some | {"soon", "then", "late"}
+    if plan.times < 8:
+        some = some | {"kept", "lost"}
+    return {k: x for k, x in quantities(row).items() if not some & set(k.split("_"))}
 
 
 def holds(new: Any, old: Any) -> bool:

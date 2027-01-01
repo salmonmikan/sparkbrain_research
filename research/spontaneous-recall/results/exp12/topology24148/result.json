@@ -1,0 +1,72 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "8988a386",
+ "metrics": {
+  "topology": 24148,
+  "share_100_own": 0.10118,
+  "middle_100_own": -0.09602,
+  "share_200_own": 0.04393,
+  "middle_200_own": 0.10276,
+  "share_300_own": 0.00978,
+  "middle_300_own": -0.09952,
+  "share_500_own": 0.00972,
+  "middle_500_own": 0.00126,
+  "share_1000_own": 0.02125,
+  "middle_1000_own": 0.07083,
+  "ran_middle_own": 24.4635,
+  "ran_end_own": 9.776,
+  "share_100_reverse": 0.01534,
+  "middle_100_reverse": 0.02319,
+  "share_200_reverse": -0.00257,
+  "middle_200_reverse": -0.03365,
+  "share_300_reverse": -0.00315,
+  "middle_300_reverse": -0.03074,
+  "share_500_reverse": -0.0035,
+  "middle_500_reverse": -0.0111,
+  "share_1000_reverse": 0.00556,
+  "middle_1000_reverse": -0.01959,
+  "ran_middle_reverse": -0.1823,
+  "ran_end_reverse": -0.3802,
+  "share_100_shuffled": 0.09377,
+  "middle_100_shuffled": -0.10324,
+  "share_200_shuffled": 0.01095,
+  "middle_200_shuffled": 0.00254,
+  "share_300_shuffled": 0.00091,
+  "middle_300_shuffled": 0.01802,
+  "share_500_shuffled": 0.00481,
+  "middle_500_shuffled": 0.02487,
+  "share_1000_shuffled": -0.00852,
+  "middle_1000_shuffled": -0.02688,
+  "ran_middle_shuffled": 10.3984,
+  "ran_end_shuffled": 2.737
+ },
+ "created": "2027-01-01T18:06:10+09:00",
+ "command": "python research/spontaneous-recall/code/reaction.py --out research/spontaneous-recall/results/exp12/topology24148 --topology 24148 --seeds 6400 6408",
+ "seeds": [
+  6400,
+  6401,
+  6402,
+  6403,
+  6404,
+  6405,
+  6406,
+  6407
+ ],
+ "config": {
+  "delays_ms": [
+   100,
+   200,
+   300,
+   500,
+   1000
+  ],
+  "cut_ms": 40,
+  "repetitions": 24,
+  "level": 0.99
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp12/topology24148/raw.npz"
+ ]
+}

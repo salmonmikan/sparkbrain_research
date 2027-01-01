@@ -1,0 +1,187 @@
+{
+ "run": 55,
+ "usable": 32,
+ "wirings": 32,
+ "on_own": [
+  45.7637,
+  30.4003,
+  61.1272
+ ],
+ "off_own": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "back_own": [
+  51.1867,
+  34.5034,
+  67.87
+ ],
+ "half_own": [
+  40.357,
+  27.2067,
+  53.5072
+ ],
+ "silent_came_own": [
+  0.8365,
+  0.7317,
+  0.9413
+ ],
+ "silent_through_own": [
+  0.4632,
+  0.3148,
+  0.6116
+ ],
+ "noisy_came_own": [
+  0.7433,
+  0.6466,
+  0.8399
+ ],
+ "noisy_through_own": [
+  0.4061,
+  0.2732,
+  0.5389
+ ],
+ "on_reverse": [
+  4.1016,
+  -0.821,
+  9.0241
+ ],
+ "off_reverse": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "back_reverse": [
+  5.1482,
+  -0.6822,
+  10.9785
+ ],
+ "half_reverse": [
+  3.851,
+  -0.6056,
+  8.3076
+ ],
+ "silent_came_reverse": [
+  0.5739,
+  0.4507,
+  0.6971
+ ],
+ "silent_through_reverse": [
+  0.0271,
+  -0.0006,
+  0.0547
+ ],
+ "noisy_came_reverse": [
+  0.2895,
+  0.214,
+  0.3649
+ ],
+ "noisy_through_reverse": [
+  0.0104,
+  0.0022,
+  0.0185
+ ],
+ "on_shuffled": [
+  8.4213,
+  2.9257,
+  13.9169
+ ],
+ "off_shuffled": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "back_shuffled": [
+  10.0013,
+  3.5853,
+  16.4174
+ ],
+ "half_shuffled": [
+  7.9768,
+  2.768,
+  13.1857
+ ],
+ "silent_came_shuffled": [
+  0.7692,
+  0.6686,
+  0.8699
+ ],
+ "silent_through_shuffled": [
+  0.1337,
+  0.0717,
+  0.1956
+ ],
+ "noisy_came_shuffled": [
+  0.587,
+  0.4873,
+  0.6867
+ ],
+ "noisy_through_shuffled": [
+  0.0683,
+  0.0271,
+  0.1095
+ ],
+ "rate_on": [
+  5.5328,
+  5.4538,
+  5.6118
+ ],
+ "rate_off": [
+  0.0086,
+  0.0051,
+  0.0121
+ ],
+ "rate_back": [
+  7.408,
+  7.2406,
+  7.5755
+ ],
+ "runaway_switch": 14,
+ "runaway_half": 1,
+ "runaway_silent": 2,
+ "runaway_noisy": 0,
+ "off_less": [
+  2.2882,
+  1.52,
+  3.0564
+ ],
+ "back_more": [
+  28.3048,
+  19.2064,
+  37.4032
+ ],
+ "back_over_reverse": [
+  46.0385,
+  31.1103,
+  60.9667
+ ],
+ "back_over_shuffled": [
+  41.1853,
+  28.0732,
+  54.2975
+ ],
+ "carried": [
+  0.2602,
+  0.1747,
+  0.3456
+ ],
+ "silent_over_reverse": [
+  0.4361,
+  0.2866,
+  0.5857
+ ],
+ "silent_over_shuffled": [
+  0.3295,
+  0.1993,
+  0.4597
+ ],
+ "lines": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true
+ },
+ "lines_met": 5
+}

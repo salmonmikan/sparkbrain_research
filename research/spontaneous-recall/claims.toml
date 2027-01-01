@@ -809,3 +809,303 @@ value = 0.1957
 tolerance = 0.07
 command = "python research/spontaneous-recall/code/unmixed_where.py --out {out} --root research/spontaneous-recall/results/exp10/main --of topped"
 result = "research/spontaneous-recall/results/exp10/where/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2027-01-01
+statement = "小さなゆらぎ（雑音）を止めると、教えた順はひとりでにはまったく出てこない（32 配線とも 1 分あたり 0 回。ゆらぎがあるときは約 46 回）"
+metric = "off_own"
+value = 0.0
+tolerance = 0.5
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T1"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを戻すと、教えた順がまた出てくる（1 分あたり約 51 回。はじめの半分を約 28 回上回る、99% 区間 [19, 37]）"
+metric = "back_more"
+value = 28.3048
+tolerance = 12.0
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T2"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを戻したあとに出てくるのは教えた順で、ばらばらの順を教えた場より 1 分あたり約 41 回多い（99% 区間 [28, 54]）"
+metric = "back_over_shuffled"
+value = 41.1853
+tolerance = 17.0
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T3"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎがなくても、始まりの場所を短く突けば、教えた順が約 46% で端まで続く（99% 区間 [31, 61]。ゆらぎがあるときは約 41%）"
+metric = "silent_through_own"
+value = 0.4632
+tolerance = 0.2
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T4"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎなしで突いたとき端まで続く割合は、ばらばらの順を教えた場より約 33 ポイント高い（99% 区間 [20, 46]）"
+metric = "silent_over_shuffled"
+value = 0.3295
+tolerance = 0.17
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T5"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを 30 秒止めてから戻すと、768 のうち 14 の場が暴走し、どれも発火がいちばん多いのは戻したあとだった（事後の確認）"
+metric = "runaway_most_in_back"
+value = 14
+tolerance = 14
+command = "python research/spontaneous-recall/code/trigger_seen.py --out {out} --root research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/seen/result.json"
+explore = true
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2027-01-01
+statement = "教えた順の連なりが走った 100 ms 後、次の刺激への反応は変わる（変えた分の 2 乗の和は反応の約 0.23 倍、大きさで約半分。99% 区間 [0.15, 0.31]）"
+metric = "share_100_own"
+value = 0.2322
+tolerance = 0.09
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A1"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2027-01-01
+statement = "連なりが走った 100 ms 後に通り道の中を突くと、反応は約 48% 減る（99% 区間 [34, 62]）"
+metric = "middle_100_own"
+value = -0.4802
+tolerance = 0.15
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A2"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その減り方は、逆の順を教えた場より約 46 ポイント大きい（99% 区間 [32, 60]）"
+metric = "middle_under_reverse"
+value = 0.4598
+tolerance = 0.16
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A3"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その減り方は、ばらばらの順を教えた場より約 28 ポイント大きい（99% 区間 [15, 40]）"
+metric = "middle_under_shuffled"
+value = 0.2759
+tolerance = 0.14
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A3"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2027-01-01
+statement = "300 ms 後も、次の刺激への反応はまだ変わっている（変化の大きさは約 0.016、99% 区間 [0.005, 0.026]。先に決めた線は 0.0025）"
+metric = "share_300_own"
+value = 0.0155
+tolerance = 0.011
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A4"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2027-01-01
+statement = "1 秒後に変化がほぼ消えているかは決まらない（変化の大きさは約 0.003、99% 区間 [-0.001, 0.008]。線は 0.0025 より下）"
+metric = "share_1000_own"
+value = 0.0032
+tolerance = 0.006
+command = "python research/spontaneous-recall/code/reaction.py --out {out} --across research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/across/result.json"
+plan = "research/spontaneous-recall/notes/exp12_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp12/across/summary.json"
+line = "lines.A5"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2027-01-01
+statement = "100 ms 後の変化の大きさを場ぜんたいで見ると、教えた順とばらばらの順の場の差は決まらない（差は約 0.03、99% 区間 [-0.05, 0.11]。事後の確認）"
+metric = "own_over_shuffled"
+value = 0.0279
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/reaction_seen.py --out {out} --root research/spontaneous-recall/results/exp12"
+result = "research/spontaneous-recall/results/exp12/seen/result.json"
+explore = true
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れをずっとなくしても、覚えた順の連なりが端まで進む割合は同じくらい（差は約 −1.4 ポイント、99% 区間 [-3.6, 0.8]。先に決めた幅は ±10）"
+metric = "through_none_minus"
+value = -0.0143
+tolerance = 0.03
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F1"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れがなくても、進むのは教えた順。端まで進む割合は、逆の順を教えた場より約 51 ポイント高い（99% 区間 [39, 63]）"
+metric = "none_over_reverse"
+value = 0.5132
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F2"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れがなくても、端まで進む割合は、ばらばらの順を教えた場より約 45 ポイント高い（99% 区間 [34, 56]）"
+metric = "none_over_shuffled"
+value = 0.4486
+tolerance = 0.11
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F2"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れがないと、突いた場所に発火が残る。50〜150 ms 後の発火が、細胞 1 つあたり約 1.7 回多い（99% 区間 [0.7, 2.7]。先に決めた線は 0.5）"
+metric = "stays_none_minus"
+value = 1.6863
+tolerance = 1.0
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F3"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2027-01-02
+statement = "突いた瞬間に疲れをなくしても、連なりが端まで進む割合は同じくらい（差は約 −0.2 ポイント、99% 区間 [-1.6, 1.2]）"
+metric = "through_none_late_minus"
+value = -0.0019
+tolerance = 0.02
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F4"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2027-01-02
+statement = "突いた瞬間に疲れをなくすと、突いた場所に残る発火は細胞 1 つあたり約 4.0 回多い（99% 区間 [2.4, 5.7]）"
+metric = "stays_none_late_minus"
+value = 4.0275
+tolerance = 1.7
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F4"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れを 2 倍にしても、連なりが端まで進む割合は同じくらい（差は約 −1.3 ポイント、99% 区間 [-2.4, -0.3]。先に決めた幅は ±10）"
+metric = "through_double_minus"
+value = -0.0133
+tolerance = 0.015
+command = "python research/spontaneous-recall/code/fatigue.py --out {out} --across research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/across/result.json"
+plan = "research/spontaneous-recall/notes/exp13_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp13/across/summary.json"
+line = "lines.F5"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2027-01-02
+statement = "突いた瞬間に疲れをなくすと、教えた順の場では突きの約 20% で、場ぜんたいが 50〜200 ms のあいだ 50 Hz 以上で発火し続けた（ふだんは 0%。99% 区間 [10, 30]。事後の確認）"
+metric = "hard_none_late_minus"
+value = 0.1997
+tolerance = 0.1
+command = "python research/spontaneous-recall/code/fatigue_seen.py --out {out} --root research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/seen/result.json"
+explore = true
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2027-01-02
+statement = "疲れがないときに残る発火は、突いた場所だけでなく 3 つの場所の外にも同じくらいある（50〜150 ms 後に細胞 1 つあたり約 1.5 回多い。99% 区間 [0.9, 2.2]。事後の確認）"
+metric = "elsewhere_none_minus"
+value = 1.5457
+tolerance = 0.7
+command = "python research/spontaneous-recall/code/fatigue_seen.py --out {out} --root research/spontaneous-recall/results/exp13/main"
+result = "research/spontaneous-recall/results/exp13/seen/result.json"
+explore = true

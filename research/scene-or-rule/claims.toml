@@ -823,3 +823,101 @@ result = "research/scene-or-rule/results/exp8_none/result.json"
 plan = "research/scene-or-rule/notes/exp8_plan_20270101.md"
 judged = "research/scene-or-rule/results/exp8_judged.json"
 line = "final.L9_also_without_exceptions"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2027-01-01
+statement = "場面 4 つに合図がなく、続きが 1 割外れ、決まりが 4 回変わったあと、1 つの場面が 3 時間ほど来ない一生で、戻る直前にその場面の席が残っている割合は約 91%（14 分来ないときは 97%）"
+metric = "away_seat__firm"
+value = 0.9062
+tolerance = 0.12
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_long/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L1_the_seat_is_still_there"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ一生で、戻ってからはじめの 5 回の訪問のうち、その場面が分かっている割合は約 84%（初めて来る場面では 38%）"
+metric = "regain_knows__firm"
+value = 0.8375
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_long/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L2_the_scene_is_known_sooner_than_a_new_one"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ一生で、戻ってからはじめの 5 回の訪問で、いまの決まりの続きがいちばん出る割合は約 66%（初めて来る場面では 47%）"
+metric = "regain_first__firm"
+value = 0.6569
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_long/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L3_its_rests_come_back_sooner_than_new_ones"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2027-01-01
+statement = "一度も来なかった場面が 3 時間あとに初めて来るとき、はじめの 5 回の訪問で、いまの決まりの続きがいちばん出る割合は約 47%"
+metric = "regain_first__firm"
+value = 0.4653
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part unmet9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_unmet/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L3_its_rests_come_back_sooner_than_new_ones"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2027-01-01
+statement = "来ない時間が 14 分なら、戻ってからはじめの 5 回の訪問で場面が分かっている割合は約 87%（3 時間では 84%）。3 時間でも同じくらいとは言いきれない（差の区間の下端が −0.15 で、線の −0.10 を割る）"
+metric = "regain_knows__firm"
+value = 0.8688
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part short9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_short/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L4_known_as_well_as_after_14_minutes"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3 時間来ないと、戻る直前に席だけを働かせたとき、その場面の続きがいちばん出る割合は約 44%（14 分来ないときは 60%、でたらめなら 33%）"
+metric = "away_told__firm"
+value = 0.4358
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_long/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L5_what_the_seat_says_has_faded"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3 時間来なかった場面が戻ってからの 4 訪問では、ほかの場面が分かっている割合は約 80%（14 分のときは 94%）で、傷まないとは言えない"
+metric = "stay_knows__firm"
+value = 0.7969
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long9 --seeds 15600 15632 --arms firm"
+result = "research/scene-or-rule/results/exp9_long/result.json"
+plan = "research/scene-or-rule/notes/exp9_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp9_judged.json"
+line = "final.L6_the_scenes_that_stayed_are_known_no_worse"

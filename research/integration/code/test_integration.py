@@ -15,6 +15,7 @@ import days
 import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
+import meek
 import pair
 import regate
 import shared
@@ -308,6 +309,22 @@ def test_calm_born_units_only_answer_while_something_came_in_lately():
     assert alone[10, 7000] <= alone[0, 7000] / 4 and alone[10, 60_000] > alone[10, 7000]
 
 
+def test_a_meek_born_unit_quiets_only_while_it_answers():
+    """Ten seconds after the last input its quieting links carry nothing; until then they do."""
+    u, life = used_life(regate.READY)
+    u.rounds(life, 0, False, 8, 0, 0)
+    assert any(life.quiets.values())
+    for late, same in ((0, True), (20_000, False)):
+        rate = []
+        for on in (False, True):
+            twin = used.twin(life)
+            twin.run(late)
+            twin.g.meek(on)
+            twin.run(5000)
+            rate.append(twin.rate[-50:])
+        assert (rate[0] == rate[1]) == same
+
+
 def test_a_born_unit_can_keep_its_ears():
     """With ``whole`` only what a born unit hears by stays; all else fades as before."""
     u, life = used_life(gate.ARMS["kept"])
@@ -486,3 +503,12 @@ def test_the_forms_of_six_hours():
     }
     assert not a["off"].grows and a["off"].arm.counted == 0
     assert replace(a["off"], grows=True, arm=regate.READY.arm) == regate.READY
+
+
+def test_meek_differs_from_ready_in_one_thing_only():
+    exp = meek.MEEK
+    assert exp.arms["ready"] == regate.READY and not regate.READY.meek
+    assert replace(exp.arms["meek"], meek=False) == regate.READY != exp.arms["meek"]
+    assert (exp.hours, exp.touched) == (days.SIX.hours, days.SIX.touched)
+    assert dict(exp.days) == dict.fromkeys(exp.arms, days.Days)
+    assert exp.first > days.SIX.first + 112  # no wiring of experiment 5

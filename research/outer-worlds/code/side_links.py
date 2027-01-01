@@ -14,6 +14,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -26,18 +27,23 @@ from field import net  # noqa: E402
 SIDES = ((0, 6), (9, 15))
 
 
-def side_lean(path: Path, seed: int) -> float:
-    raw = np.load(path)
-    w, col, inner = net(seed), raw["xy"][:, 0], raw["inner"]
+def lean_of(w: Any, weights: np.ndarray, col: np.ndarray, inner: np.ndarray) -> float:
+    """Left side minus right side, of (rightward - leftward link strength): each link's weight
+    as a multiple of its weight at birth, among inner links with both ends on the side."""
     among = np.isin(w.src, inner) & np.isin(w.dst, inner) & (w.w > 0)
     step = col[w.dst] - col[w.src]
-    gain = raw["w"].astype(float) / np.where(w.w > 0, w.w, 1.0)
+    gain = np.asarray(weights, dtype=float) / np.where(w.w > 0, w.w, 1.0)
     lean = []
     for lo, hi in SIDES:
         here = among & (col[w.src] >= lo) & (col[w.src] <= hi) & (col[w.dst] >= lo) & (
             col[w.dst] <= hi)  # fmt: skip
         lean.append(gain[here & (step > 0)].mean() - gain[here & (step < 0)].mean())
     return float(lean[0] - lean[1])
+
+
+def side_lean(path: Path, seed: int) -> float:
+    raw = np.load(path)
+    return lean_of(net(seed), raw["w"], raw["xy"][:, 0], raw["inner"])
 
 
 def main() -> None:
