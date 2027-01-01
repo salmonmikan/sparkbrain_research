@@ -1,0 +1,66 @@
+"""One pool for all is the field as it was; with pools, a spike quiets only whom it should."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).parent))
+import pools
+
+# isort: split
+import alone
+import base
+import chain
+import order
+
+N = base.PHYSICS.n_units
+AT = dict(zip(chain.NAMES, (0, 6, 12, 18, 24, 30, 36, 42), strict=True))
+SAME = pools.Pools(np.arange(N) % 3, np.ones((3, 3)))
+
+
+def test_even_pools_teach_and_read_like_the_field_as_it_was():
+    taught = [base.stroke(x, AT) for x in ("AM", "CN", "MB")]
+    old, new = base.teach(5, 16320, taught)
+    learned, grown = pools.teach(5, 16320, taught, SAME)
+    assert learned == old and np.array_equal(grown, new)
+    a = base.Reader(7, 16320, old, new, 1).read([(base.stroke("A", AT), None)])[0][0]
+    b = pools.Reader(7, 16320, old, new, 1, SAME).read([(base.stroke("A", AT), None)])[0][0]
+    assert len(a[0]) > 20
+    assert all(np.array_equal(x, y) for x, y in zip(a, b, strict=True))
+
+
+def test_pools_change_the_teaching_and_the_reading():
+    taught, own = [base.stroke("AM", AT)], alone.share_out("own", AT, 0)
+    old, new = pools.teach(5, 16320, taught, SAME)
+    assert pools.teach(5, 16320, taught, own)[0] != old
+    a, b = (pools.Reader(7, 16320, old, new, 1, x).read([(None, None)])[0][0] for x in (SAME, own))
+    assert len(a[0]) != len(b[0]) or not np.array_equal(a[1], b[1])
+
+
+def test_only_the_own_field_is_quieted():
+    """Strong inhibition from field 0 to field 1 alone: field 1 falls silent, the rest does not."""
+    half = np.arange(N) % base.PHYSICS.width >= 24
+    f = order.Field(base.PHYSICS, 3, 3000, 16320)
+    pools.install()
+    f = order.Field(base.PHYSICS, 3, 3000, 16320)
+    p = pools.Pools(half, np.array([[0.0, 0.0], [500.0, 0.0]]))
+    p.use(order.lib(), f.ptr)
+    _, u = f.run(3000)
+    count = np.bincount(u, minlength=N)
+    assert count[half].sum() < 0.1 * count[~half].sum()
+
+
+def test_who_quiets_whom():
+    for arm in (*alone.ARMS[1:], *alone.MORE):
+        p = alone.share_out(arm, AT, 1)
+        size = np.bincount(p.pool)
+        total = (size[:, None] * p.mix).sum(0) / N  # what one spike gives to all units together
+        if arm in ("own", "lot", "pair"):
+            assert np.allclose(total, 1)
+        if arm in ("own1", "lot1", "weak"):  # as little in all
+            assert np.isclose(total[p.pool].mean(), 1 / 8, atol=0.02)
+        assert np.allclose(np.diag(p.mix), 1) or arm in ("own", "lot", "pair", "strong2", "weak")
+    pair = alone.share_out("pair", AT, 1)
+    assert pair.pool[AT["M"]] == pair.pool[AT["N"]] != pair.pool[AT["A"]]
+    assert np.array_equal(alone.share_out("own", AT, 1).pool[:48], alone.columns(AT))
