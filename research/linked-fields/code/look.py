@@ -3,8 +3,10 @@
 grown: where the connections that grew go (within one way, across the two ways).
 when: how many fields the rule of ``alone.strangers`` takes for rivals, stimulus by stimulus.
 same: how alike in time two small fields fire after a stimulus.
+found: of the pairs taken for rivals once the teaching is over, how many are of the same step in the
+two ways, of the two ways at all, next places, and how many of these a lot draws (small try 7).
 
-    python look.py grown|when|same --from research/memory-to-memory/results/exp3/topology16321
+    python look.py grown|when|same|found --from research/memory-to-memory/results/exp3/topology16321
 """
 
 from __future__ import annotations
@@ -99,9 +101,27 @@ def same(topology: int, at: Any) -> None:
     print("next places", np.round([alike[x] for x in steps("X")], 2))
 
 
+def found(topology: int, at: Any) -> None:
+    rows = []
+    for pair in "XY":
+        for seed in (9900, 9905, 9910, 9915):
+            pairs = alone.strangers(teach(seed, topology, at, pair, "weak")[1], alone.columns(at))
+            for lot in (False, True):
+                p = alone.dealt_anew(pairs, seed) if lot else pairs
+                one, two = ([I(x) for x in way] for way in chain.ways(pair))
+                same_step = sum(p[a, b] for a, b in zip(one, two, strict=True))
+                ways = [sum(p[x] for x in xs) for xs in (across(pair), steps(pair))]
+                rows.append((lot, p.sum() / 2, same_step, *ways))
+    x = np.array(rows, float)
+    for lot, name in enumerate(("found", "by lot")):
+        m = x[x[:, 0] == lot].mean(0)[1:]
+        print(topology, name, "pairs {:.1f} of 28, same step {:.1f} of 4,".format(*m), end=" ")
+        print("across {:.1f} of 16, next places {:.1f} of 6".format(*m[2:]))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("what", choices=["grown", "when", "same"])
+    ap.add_argument("what", choices=["grown", "when", "same", "found"])
     ap.add_argument("--from", dest="source", type=Path, required=True)
     args = ap.parse_args()
     known = json.loads((args.source / "summary.json").read_text())

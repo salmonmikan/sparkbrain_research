@@ -51,6 +51,11 @@ looked at once, in between), kept for the reading. new/X: X is read from the lin
 taught as ``weak``, and a second, untaught field of the same wiring is taught with it from the
 start.
 
+Small try 8: weaker, since each field finds about three rivals: two/link1, two/linkodd1, new/link1,
+new/linkodd1 (each as strongly as in ``one``), and told from outside
+
+  side1    a spike quiets the four small fields of the other way, as strongly as in ``one``
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -182,6 +187,9 @@ def share_out(arm: str, at: dict[str, int], seed: int, pair: str = "X") -> pools
             x, y = chain.NAMES.index(a), chain.NAMES.index(b)
             met[x, y] = met[y, x] = True
         return quiet(~met, float(arm[5:]), col)
+    if arm.startswith("side"):
+        one = np.isin(np.arange(8), [chain.NAMES.index(x) for x in chain.ways(pair)[0]])
+        return quiet(one[:, None] != one, float(arm[4:]), col)
     if arm in ("lot", "lot1"):
         col = np.random.default_rng(6_000_000 + seed).permutation(col)
     if arm == "pair":
