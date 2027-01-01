@@ -49,6 +49,18 @@ def left_out(raw_dir: Path, at_least: float = ANSWERS_AT_LEAST) -> dict[str, dic
     return out
 
 
+def where(path: Path) -> str:
+    """A place as written in the record: from the top of the repository when it is inside it."""
+    top, full = HERE.parents[2], path.resolve()
+    return full.relative_to(top).as_posix() if full.is_relative_to(top) else str(full)
+
+
+def command_for(main_dir: Path) -> str:
+    """The command that makes this table again, from the same run it was made from."""
+    base = f"python research/{mixed.THEME}/code/mixed_after.py --out {{out}}"
+    return base if main_dir.resolve() == MAIN.resolve() else f"{base} --main {where(main_dir)}"
+
+
 def without(per: dict, out: dict[str, dict[str, float]]) -> dict:
     return {r: {wd: {s: v for s, v in by.items() if s not in out.get(r, {})}
                 for wd, by in worlds.items()} for r, worlds in per.items()}  # fmt: skip
@@ -76,10 +88,10 @@ def main() -> None:
     result = {
         "schema": "sparkbrain-result/1", "theme": mixed.THEME,
         "task": "exp8_without_the_fields_that_hardly_answer", "agent": "claude-duet",
-        "command": f"python research/{mixed.THEME}/code/mixed_after.py --out {{out}}",
+        "command": command_for(main_dir),
         "commit": commit, "seeds": sorted(int(s) for s in per[next(iter(per))]["T"]),
         "config": {"answers_at_least": ANSWERS_AT_LEAST, "left_out": gone,
-                   "kept": judged["kept"], "from": f"research/{mixed.THEME}/results/exp8"},
+                   "kept": judged["kept"], "from": where(main_dir)},
         "metrics": {k: v[0] for k, v in judged["mean_low_high"].items()},
         "raw": json.loads((main_dir / "result.json").read_text())["raw"],
         "created": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds"),
