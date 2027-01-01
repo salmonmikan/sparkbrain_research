@@ -1,0 +1,84 @@
+{
+ "topology": 1304,
+ "usable": true,
+ "mixed_none": {
+  "own": 0.0938,
+  "other": 0.0938,
+  "middle": 0.1531
+ },
+ "mixed_start": {
+  "own": 0.3344,
+  "other": 0.1437,
+  "middle": 0.6125
+ },
+ "mixed_start_cut": {
+  "own": 0.0938,
+  "other": 0.1625,
+  "middle": 0.0312
+ },
+ "mixed_mid": {
+  "own": 0.5813,
+  "other": 0.0875,
+  "middle": 0.5438
+ },
+ "turns_none": {
+  "own": 0.0813,
+  "other": 0.0813,
+  "middle": 0.1313
+ },
+ "turns_start": {
+  "own": 0.2656,
+  "other": 0.1844,
+  "middle": 0.5844
+ },
+ "turns_start_cut": {
+  "own": 0.0906,
+  "other": 0.1281,
+  "middle": 0.0406
+ },
+ "turns_mid": {
+  "own": 0.3219,
+  "other": 0.1031,
+  "middle": 0.5281
+ },
+ "longer_none": {
+  "own": 0.0781,
+  "other": 0.0781,
+  "middle": 0.25
+ },
+ "longer_start": {
+  "own": 0.1625,
+  "other": 0.2531,
+  "middle": 0.6063
+ },
+ "longer_start_cut": {
+  "own": 0.0625,
+  "other": 0.2,
+  "middle": 0.0656
+ },
+ "longer_mid": {
+  "own": 0.3563,
+  "other": 0.2437,
+  "middle": 0.5781
+ },
+ "crossed_none": {
+  "own": 0.0438,
+  "other": 0.0438,
+  "middle": 0.0844
+ },
+ "crossed_start": {
+  "own": 0.1187,
+  "other": 0.1063,
+  "middle": 0.3562
+ },
+ "crossed_start_cut": {
+  "own": 0.1062,
+  "other": 0.0875,
+  "middle": 0.0156
+ },
+ "crossed_mid": {
+  "own": 0.0375,
+  "other": 0.0375,
+  "middle": 0.3656
+ }
+}
