@@ -38,6 +38,9 @@ Small try 4: who is a rival is not told. All as in ``weak``, and on top of that
   apart1   two small fields never touched in the same lesson quiet each other, while teaching too.
            Told from outside
 
+Small try 5: foe4>weak is taught as ``foe4`` and read as ``weak``; weak>foe4 the other way round
+(any two of the above).
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -158,7 +161,7 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, float, int]:
     connections grew."""
     seed, arm, pair, topology, owner, at, who = args
     from_links = arm.startswith("link")
-    mine = share_out("weak" if from_links else arm, at, seed, pair)
+    mine = share_out("weak" if from_links else arm.split(">")[0], at, seed, pair)
     taught = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
     learned, new = pools.teach(seed, topology, taught, mine)
     if from_links:
@@ -166,6 +169,8 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, float, int]:
         if arm.startswith("linkodd"):
             pairs = dealt_anew(pairs, seed)
         mine = quiet(pairs, float(arm.removeprefix("linkodd").removeprefix("link")), columns(at))
+    if ">" in arm:
+        mine = share_out(arm.split(">")[1], at, seed, pair)
     f = pools.Reader(3_000_000 + seed, topology, learned, new, order.BRANCHES, mine)
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     seen = [who[p] for p in chain.NAMES]
