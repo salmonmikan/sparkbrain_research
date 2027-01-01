@@ -30,6 +30,7 @@ from run import analyse, flat, seconds  # research/rule-reversal/code
 from scene import GAP, TAP, stimuli
 from seats import NEAR
 from shed import Shed, Shedding
+from spare import Spare, Sparing
 from steady import Steady, Steadying
 
 
@@ -39,6 +40,7 @@ class Away(Plan):
     back: int = 24  # visits after that; in the first four the scene that was away comes twice
     odd: float = 0.0  # experiment 4: this share of the cues is followed by a rest that is not the
     #                   rule's, one of the two others by lot, though no rule has changed
+    rounds: int = 1  # experiment 6: so many times a scene goes away and comes back, each in turn
 
 
 PLANS = {
@@ -50,11 +52,15 @@ PLANS = {
     "tenth5": Away(160, 60, 8, 20, ("shed", "clear"), odd=0.1),
     "none5": Away(160, 60, 8, 20, ("shed", "clear")),
     "fifth5": Away(160, 60, 8, 20, ("shed", "clear"), odd=0.2),
+    # experiment 6: each of the four scenes goes away once
+    "tenth6": Away(160, 60, 8, 20, ("clear", "spare"), odd=0.1, rounds=4),
+    "none6": Away(160, 60, 8, 20, ("clear", "spare"), rounds=4),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
     "steady": Steadying(), "stay": Steadying(row=0),
     "clear": Clearing(), "plain": Clearing(alone=False),  # experiment 5
+    "spare": Sparing(),  # experiment 6
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -103,17 +109,25 @@ def told(life: Shed, cues: list[Any], rests: list[Any], scenes: Any, seed: int) 
     return out
 
 
+def back(plan: Away, v: int) -> int:
+    """Visits since the scene that was away came back; below zero: it has not, or none was."""
+    turn = plan.first + plan.times * plan.then
+    return (v - turn) % (plan.away + plan.back) - plan.away if v >= turn else -1
+
+
 def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     rests, lives, changes = world(seed, plan, name.endswith("_calm"))
     cues = [p[0] for p in stimuli(seed, 4, True)[0][:3]]
     rng = np.random.default_rng([seed, 214])
     turn = plan.first + plan.times * plan.then  # the scene goes away
-    n = turn + plan.away + plan.back
+    n = turn + plan.rounds * (plan.away + plan.back)
     where = rng.integers(0, 4, n)
-    gone = int(rng.integers(4))
-    others = [s for s in range(4) if s != gone]
-    where[turn : turn + plan.away] = np.array(others)[rng.integers(0, 3, plan.away)]
-    where[turn + plan.away : turn + plan.away + 4] = [gone, others[0], gone, others[1]]
+    first = int(rng.integers(4))
+    gone = [(first + k) % 4 for k in range(plan.rounds)]
+    for k, s in enumerate(gone):
+        others, v = [x for x in range(4) if x != s], turn + k * (plan.away + plan.back)
+        where[v : v + plan.away] = np.array(others)[rng.integers(0, 3, plan.away)]
+        where[v + plan.away : v + plan.away + 4] = [s, others[0], s, others[1]]
     order = [[rng.permutation(3).tolist() for _ in range(2)] for _ in range(n)]
     wait = rng.integers(900, 1500, (n, 7))
     total = 3000 + int(wait.sum()) + n * (3 * TAP + 6 * (NEAR + GAP + 2))
@@ -121,7 +135,8 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     odd = lot.random((n, 6)) < plan.odd
     other = lot.integers(1, 3, (n, 6))
     way = WAYS[name.split("_")[0]]
-    kind = Clear if isinstance(way, Clearing) else Steady if isinstance(way, Steadying) else Shed
+    kinds = ((Sparing, Spare), (Clearing, Clear), (Steadying, Steady), (Shedding, Shed))
+    kind = next(k for shape, k in kinds if isinstance(way, shape))
     life = kind(seed, way, total, seed)
     ears = list(life.ears)
     which = {(tuple(cues[i]), tuple(r)): (i, k) for i in range(3) for k, r in enumerate(rests[i])}
@@ -129,6 +144,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     stood: list[int] = []
     knew: list[int] = []  # the ring at the last touch is of a seat that has the rules of now
     alive: list[int] = []
+    began: list[int] = []  # when each visit did
     reads: list[dict[str, Any]] = []
     held: list[list[float]] = []
     asked: list[Any] = []  # just before the scene goes away, just before it comes back
@@ -137,19 +153,22 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     for v, s in enumerate(where.tolist()):
         part = min(max(0, (v - plan.first) // plan.then + 1), plan.times)
         end = plan.first + part * plan.then
+        since = back(plan, v)
+        began.append(round(life.g.t))
         life.run(3 * TAP + int(wait[v, 0]))
         if v >= plan.first and (v - plan.first) % plan.then == 0 and v < turn:
             seen = 0
         changed = part and s == changes[part - 1][0]
         seen += bool(changed)
-        if v in (turn, turn + plan.away):
+        if plan.rounds == 1 and v in (turn, turn + plan.away):
             asked.append(told(life, cues, rests, lives[part], seed + 2 * 10**6))
-        if v == turn + plan.away:
-            held = strength(life, cues, rests, lives[part])
+        if since == 0:
+            strong = strength(life, cues, rests, lives[part])
+            held = strong if plan.rounds == 1 else [*held, strong[where[v]]]
         for k, i in enumerate(i for cycle in order[v] for i in cycle):
             r = life.stands
             half = end - plan.last <= v < end and part > plan.times // 2
-            if k == 2 and (half or turn + plan.away <= v < turn + plan.away + 4):
+            if k == 2 and (half or 0 <= since < 4):
                 reads.append({"v": v, "third": i, "seen": 0, "late": False,
                               "hits": now(life, cues, seed + 10**6)})  # fmt: skip
             if k == 5:
@@ -159,7 +178,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
                        if len(on) == 1 and w[on[0]] > 0}  # fmt: skip
                 knew.append(int(has == set(enumerate(lives[part][s]))))
                 late = end - plan.last <= v < end
-                if late or (changed and v < end and seen <= 8) or v >= turn + plan.away:
+                if late or (changed and v < end and seen <= 8) or since >= 0:
                     reads.append({"v": v, "seen": seen if changed and v < end else 0,
                                   "late": late, "hits": now(life, cues, seed + 10**6)})  # fmt: skip
             life.touch(cues[i], f"{s}{i}:cue")
@@ -168,7 +187,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
             life.touch(rests[i][rest], f"{s}{i}")
             life.run(int(wait[v, k + 1]))
         alive.append(len(life.at))
-        if v == end - 1 or v in (turn + plan.away - 1, n - 1):
+        if v == end - 1 or since == plan.back - 1 or back(plan, v + 1) == 0:
             seats.append([[ears.index(e), sorted(which[life.witness[u][1:]]
                                                  for u, w in life.says.items() if w[e] > 0)]
                           for e in ears if e not in life.free])  # fmt: skip
@@ -176,7 +195,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     died = {s.t: s.died for s in life.sparks}
     return {
         "cues": cues, "rests": rests, "lives": lives, "changes": changes, "where": where.tolist(),
-        "gone_scene": gone, "held": held, "asked": asked,
+        "gone_scene": gone[0], "gone_scenes": gone, "began": began, "held": held, "asked": asked,
         "order": order, "stood": stood, "knew": knew, "reads": reads,
         "seats": seats,
         "alive": alive, "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
@@ -209,6 +228,28 @@ def won(row: dict[str, Any], hits: Any, here: int, part: int) -> list[float]:
     return out
 
 
+def bends(row: dict[str, Any]) -> tuple[float, ...]:
+    """How often a seat took a pair that its scene has now, took one instead of a pair that its
+    scene still has, neither. A seat has the scene with which it shares most at that moment."""
+    plan, count, seats = PLANS[row["part"]], [0.0, 0.0, 0.0], {}
+    events = [(t, 0, e, dict(on)) for t, e, on in row["taken"]]
+    events += [(t, 1, e, tuple(new)) for t, e, _, new in row["bent"]]
+    events += [(t, 2, e, None) for t, e in row["gone"]]
+    for t, kind, e, what in sorted(events, key=lambda x: x[:3]):
+        if kind == 0:
+            seats[e] = dict(what)
+        elif kind == 2:
+            seats.pop(e, None)
+        elif e in seats:
+            v = int(np.searchsorted(row["began"], t, "right")) - 1
+            rules = row["lives"][min(max(0, (v - plan.first) // plan.then + 1), plan.times)]
+            (i, r), has = what, seats[e]
+            s = max(range(4), key=lambda s: sum(has.get(j) == x for j, x in enumerate(rules[s])))
+            count[0 if rules[s][i] == r else 1 if has.get(i) == rules[s][i] else 2] += 1
+            has[i] = r
+    return tuple(count)
+
+
 def quantities(row: dict[str, Any]) -> dict[str, float]:
     """alive_0, _4, _8: Sparks alive at the end of the stretch after so many changes; grew: from
     the first to the last change; many: seats taken after the last change
@@ -227,10 +268,19 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     just before it went away
     away_seat: just before it comes back, a seat has the three rules of the scene that was away
     old_left: share of the Sparks of rules given up still alive ten minutes later (those given up
-    at least that long before the end)"""
+    at least that long before the end)
+
+    From experiment 6 on: with ``rounds`` every scene goes away in turn; what is said above of the
+    scene that was away is then the mean over the rounds. away_had: right before it went; away_lost:
+    share of the seats it had that are gone when it comes back; knows_after: as knows, in every
+    visit after the last change; kept: at the end of a stretch, share of the scenes that did not
+    change in it, and had a seat with their rules at its beginning, that still have one
+    bends_to, _off, _else: how often a seat took a pair that its scene has now, took another
+    instead of one that its scene still has, neither"""
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
     turn, start = ends[-1], ends[-1] + plan.away
+    gone = row.get("gone_scenes", [row["gone_scene"]])
     for k in (0, plan.times // 2, plan.times):
         q[f"alive_{k}"] = float(row["alive"][ends[k] - 1])
     q["grew"] = q[f"alive_{plan.times}"] - q["alive_0"]
@@ -249,10 +299,12 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
         part = min(max(0, (v - plan.first) // plan.then + 1), plan.times)
         here = row["where"][v]
         w = won(row, r["hits"], here, part)
-        after = at[part] if v < turn else at[-1]
+        since, k = back(plan, v), (v - turn) // (plan.away + plan.back)
+        after = at[part] if v < turn else at[plan.times + 2 + 2 * k]
+        lone = v >= turn and here == gone[k]
         stands = float(any(e == row["stood"][v] and on == sets[part][here] for e, on in after))
         if "third" in r:
-            who = "" if v < turn else "away_" if here == row["gone_scene"] else "stay_"
+            who = "" if v < turn else "away_" if lone else "stay_"
             put(f"{who}third", w[r["third"]])
             continue
         if r["late"] and part > plan.times // 2:
@@ -267,25 +319,44 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
             when = "soon" if r["seen"] <= 4 else "then" if r["seen"] <= 8 else "late"
             put(when, w[i])
             put(f"{when}_{kind}", w[i])
-        if start <= v < start + 4:
-            who = "away" if here == row["gone_scene"] else "stay"
+        if 0 <= since < 4:
+            who = "away" if lone else "stay"
             put(f"{who}_first", float(np.mean(w)))
             put(f"{who}_stands", stands)
             if "knew" in row:
                 put(f"{who}_knows", float(row["knew"][v]))
-        elif v >= start + 4:
+        elif since >= 4:
             put("after_first", float(np.mean(w)))
-    for when, scenes in zip(("before", "told"), row["asked"], strict=True):
+    for when, scenes in zip(("before", "told"), row["asked"], strict=plan.rounds == 1):
         for s, hits in enumerate(scenes):
             who = "away" if s == row["gone_scene"] else "stay"
             put(f"{who}_{when}", float(np.mean(won(row, hits, s, plan.times))))
     for s, x in enumerate(row["held"]):
-        put("away_held" if s == row["gone_scene"] else "stay_held", float(np.mean(x)))
-        put("away_lives" if s == row["gone_scene"] else "stay_lives", np.mean(np.array(x) > 0))
-    q["away_seat"] = float(any(on == sets[-1][row["gone_scene"]] for _, on in at[-2]))
+        who = "away" if plan.rounds > 1 or s == row["gone_scene"] else "stay"
+        put(f"{who}_held", float(np.mean(x)))
+        put(f"{who}_lives", float(np.mean(np.array(x) > 0)))
+
+    def seated(s: int, rules: list[Any], when: int) -> bool:
+        return any(on == rules[s] for _, on in at[when])
+
+    for k, s in enumerate(gone):
+        had, has = (seated(s, sets[-1], plan.times + 2 * k + x) for x in (0, 1))
+        put("away_seat", float(has))
+        if "began" in row:
+            put("away_had", float(had))
+            if had:
+                put("away_lost", float(not has))
     q |= {k: float(np.mean(x)) for k, x in got.items()}
     if "knew" in row:
         q["knows_all"] = float(np.mean(row["knew"][ends[0] : turn]))
+    if "began" in row:
+        q["knows_after"] = float(np.mean(row["knew"][turn:]))
+        for k, (s, *_) in enumerate(row["changes"], 1):
+            for x in set(range(4)) - {s}:
+                if seated(x, sets[k], k - 1):
+                    put("kept", float(seated(x, sets[k], k)))
+        q["kept"] = float(np.mean(got["kept"]))
+        q |= dict(zip(("bends_to", "bends_off", "bends_else"), bends(row), strict=True))
     ten = 600_000
     old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
     if old:
@@ -299,6 +370,13 @@ SOME = {"back", "new", "old"}  # what these name need not happen in every life
 
 def whole(row: dict[str, Any]) -> dict[str, float]:
     return {k: x for k, x in quantities(row).items() if not SOME & set(k.split("_"))}
+
+
+def holds(new: Any, old: Any) -> bool:
+    """Is every number of old in new, unchanged? (Later experiments added quantities.)"""
+    if not isinstance(old, dict):
+        return bool(new == old)
+    return isinstance(new, dict) and all(k in new and holds(new[k], x) for k, x in old.items())
 
 
 def main() -> None:
@@ -317,7 +395,7 @@ def main() -> None:
         with gzip.open(raw_file, "rt") as f:
             rows = [json.loads(x) for x in f]
         again = json.loads(json.dumps(analyse(rows, whole)))
-        if again != json.loads((a.out / "summary.json").read_text()):
+        if not holds(again, json.loads((a.out / "summary.json").read_text())):
             raise SystemExit("summary.json does not match the raw rows")
         print("summary.json matches the raw rows")
         return
