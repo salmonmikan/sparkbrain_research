@@ -809,3 +809,85 @@ value = 0.1957
 tolerance = 0.07
 command = "python research/spontaneous-recall/code/unmixed_where.py --out {out} --root research/spontaneous-recall/results/exp10/main --of topped"
 result = "research/spontaneous-recall/results/exp10/where/result.json"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2027-01-01
+statement = "小さなゆらぎ（雑音）を止めると、教えた順はひとりでにはまったく出てこない（32 配線とも 1 分あたり 0 回。ゆらぎがあるときは約 46 回）"
+metric = "off_own"
+value = 0.0
+tolerance = 0.5
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T1"
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを戻すと、教えた順がまた出てくる（1 分あたり約 51 回。はじめの半分を約 28 回上回る、99% 区間 [19, 37]）"
+metric = "back_more"
+value = 28.3048
+tolerance = 12.0
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T2"
+
+[[claim]]
+id = "C076"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを戻したあとに出てくるのは教えた順で、ばらばらの順を教えた場より 1 分あたり約 41 回多い（99% 区間 [28, 54]）"
+metric = "back_over_shuffled"
+value = 41.1853
+tolerance = 17.0
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T3"
+
+[[claim]]
+id = "C077"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎがなくても、始まりの場所を短く突けば、教えた順が約 46% で端まで続く（99% 区間 [31, 61]。ゆらぎがあるときは約 41%）"
+metric = "silent_through_own"
+value = 0.4632
+tolerance = 0.2
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T4"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎなしで突いたとき端まで続く割合は、ばらばらの順を教えた場より約 33 ポイント高い（99% 区間 [20, 46]）"
+metric = "silent_over_shuffled"
+value = 0.3295
+tolerance = 0.17
+command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T5"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-01
+statement = "ゆらぎを 30 秒止めてから戻すと、768 のうち 14 の場が暴走し、どれも発火がいちばん多いのは戻したあとだった（事後の確認）"
+metric = "runaway_most_in_back"
+value = 14
+tolerance = 14
+command = "python research/spontaneous-recall/code/trigger_seen.py --out {out} --root research/spontaneous-recall/results/exp11/main"
+result = "research/spontaneous-recall/results/exp11/seen/result.json"
+explore = true

@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6"]
-prs = [404, 409, 410, 412, 417, 421, 434]
+prs = [404, 409, 410, 412, 417, 421, 434, 439]
 updated = 2027-01-01
 +++
 
