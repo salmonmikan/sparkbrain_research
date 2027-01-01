@@ -1,0 +1,626 @@
+{
+ "refill_ear_best_firm_strict_less": {
+  "learn_pairs": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": false,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": null,
+   "h6": false,
+   "h12": false,
+   "h24": false
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "new": {
+   "h2": true,
+   "h6": null,
+   "h12": null,
+   "h24": true
+  },
+  "back": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": null
+  },
+  "six_pairs": {
+   "h18": null,
+   "h24": null
+  },
+  "six_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_pairs": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": null,
+   "h2": null,
+   "h6": false,
+   "h12": false,
+   "h18": null,
+   "h24": false
+  }
+ },
+ "refill_ear_best_firm_strict_one_hush_less": {
+  "learn_pairs": {
+   "h1": true,
+   "h2": null,
+   "h6": true,
+   "h12": null,
+   "h24": null
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": null,
+   "h6": false,
+   "h12": null,
+   "h24": false
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": true,
+   "h6": true,
+   "h12": null,
+   "h24": true
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "new": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "back": {
+   "h2": null,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "six_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "six_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": null,
+   "h2": null,
+   "h6": false,
+   "h12": null,
+   "h18": null,
+   "h24": false
+  }
+ },
+ "refill_ear_best_firm_strict_one_hush_other": {
+  "learn_pairs": {
+   "h1": true,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": false,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "new": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "back": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": null
+  },
+  "six_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "six_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": null,
+   "h2": false,
+   "h6": null,
+   "h12": null,
+   "h18": null,
+   "h24": null
+  }
+ },
+ "refill_ear_best_firm_strict_one_hush_turn_less": {
+  "learn_pairs": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "learn_orders": {
+   "h1": true,
+   "h2": null,
+   "h6": true,
+   "h12": true,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "hour_orders": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "new": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "back": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "six_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "six_orders": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": true,
+   "h24": true
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": true,
+   "h2": null,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": null
+  }
+ },
+ "refill_ear_best_firm_strict_one_hush_turn_other": {
+  "learn_pairs": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": null,
+   "h24": true
+  },
+  "learn_orders": {
+   "h1": true,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "hour_orders": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "new": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "back": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "six_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "six_orders": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": true,
+   "h24": true
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": true,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h18": true,
+   "h24": null
+  }
+ },
+ "refill_ear_best_firm_strict_one_hush_turn": {
+  "learn_pairs": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "new": {
+   "h2": null,
+   "h6": null,
+   "h12": true,
+   "h24": true
+  },
+  "back": {
+   "h2": null,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "six_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "six_orders": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_pairs": {
+   "h18": true,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": true,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h18": true,
+   "h24": null
+  }
+ },
+ "refill_ear_best_firm_strict_other": {
+  "learn_pairs": {
+   "h1": false,
+   "h2": false,
+   "h6": false,
+   "h12": false,
+   "h24": false
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": null,
+   "h6": false,
+   "h12": false,
+   "h24": false
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": false
+  },
+  "hour_pairs": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "new": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "back": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "six_pairs": {
+   "h18": null,
+   "h24": null
+  },
+  "six_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_pairs": {
+   "h18": null,
+   "h24": true
+  },
+  "forget_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": false,
+   "h2": false,
+   "h6": false,
+   "h12": false,
+   "h18": null,
+   "h24": false
+  }
+ },
+ "refill_other": {
+  "learn_pairs": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": false,
+   "h24": null
+  },
+  "learn_orders": {
+   "h1": null,
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "active": {
+   "h1": true,
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h18": true,
+   "h24": true
+  },
+  "hour_pairs": {
+   "h2": null,
+   "h6": false,
+   "h12": null,
+   "h24": null
+  },
+  "hour_orders": {
+   "h2": null,
+   "h6": null,
+   "h12": null,
+   "h24": null
+  },
+  "new": {
+   "h2": true,
+   "h6": true,
+   "h12": null,
+   "h24": true
+  },
+  "back": {
+   "h2": true,
+   "h6": true,
+   "h12": true,
+   "h24": true
+  },
+  "six_pairs": {
+   "h18": null,
+   "h24": null
+  },
+  "six_orders": {
+   "h18": null,
+   "h24": true
+  },
+  "forget_pairs": {
+   "h18": null,
+   "h24": null
+  },
+  "forget_orders": {
+   "h18": null,
+   "h24": null
+  },
+  "sparks": {
+   "h24": true
+  },
+  "links": {
+   "h24": true
+  },
+  "goes_on": {
+   "h1": null,
+   "h2": null,
+   "h6": false,
+   "h12": false,
+   "h18": null,
+   "h24": null
+  }
+ }
+}

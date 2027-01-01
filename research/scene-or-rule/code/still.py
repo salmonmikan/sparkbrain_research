@@ -26,6 +26,7 @@ from typing import Any
 
 import clear  # noqa: F401  (makes the library that is changed further here)
 import grow
+import numpy as np
 from twice import Doubling, Twice
 
 ROOM = 4096  # units
@@ -67,6 +68,8 @@ class Stilling(Doubling):
     still: float = 10.0
     all: bool = False  # the control: every Spark, whether its ring goes or not, given up or not
     mercy: float = 12.0  # seconds before the field leaves a seat that are not held against Sparks
+    seated: bool = False  # only Sparks that hear a ring can be away (experiment 10 ran without it:
+    #                       a Spark born while no ring went was held still for good)
 
 
 class Still(Twice):
@@ -116,9 +119,14 @@ class Still(Twice):
 
     def away(self) -> set[int]:
         """The Sparks whose seat's ring does not go, without those whose pair was given up."""
-        going = set(self.going())
+        going, bare = set(self.going()), self.bare() if self.shape.seated else set()
         return {u for u, s in self.at.items()
-                if going.isdisjoint(s.source.tolist()) and u not in self.old}  # fmt: skip
+                if going.isdisjoint(s.source.tolist()) and u not in self.old
+                and u not in bare}  # fmt: skip
+
+    def bare(self) -> set[int]:
+        """The Sparks that hear no ring: born while the field stood in no seat."""
+        return {u for u, s in self.at.items() if not np.isin(s.source, list(self.rings)).any()}
 
     def hold_still(self) -> None:
         away = self.away()

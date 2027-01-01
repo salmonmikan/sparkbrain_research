@@ -84,6 +84,7 @@ WAYS: dict[str, Shedding] = {
     # the ears hold each other back, as they were meant to (after experiment 10)
     "clear11": Clearing(among=-6.0), "twice11": Doubling(among=-6.0),
     "firm11": Doubling(hush=2.0, among=-6.0), "kind11": Stilling(hush=2.0, among=-6.0),
+    "kin11": Stilling(hush=2.0, among=-6.0, seated=True),
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -172,6 +173,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     stood: list[int] = []
     knew: list[int] = []  # the ring at the last touch is of a seat that has the rules of now
     alive: list[int] = []
+    bare: list[int] = []  # of them, those that hear no ring
     began: list[int] = []  # when each visit did
     reads: list[dict[str, Any]] = []
     held: list[list[float]] = []
@@ -215,6 +217,7 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
             life.touch(rests[i][rest], f"{s}{i}")
             life.run(int(wait[v, k + 1]))
         alive.append(len(life.at))
+        bare.append(sum(not set(x.source.tolist()) & set(life.rings) for x in life.at.values()))
         if v == end - 1 or since == plan.back - 1 or back(plan, v + 1) == 0:
             seats.append([[ears.index(e), sorted(which[life.witness[u][1:]]
                                                  for u, w in life.says.items() if w[e] > 0)]
@@ -226,7 +229,8 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
         "gone_scene": gone[0], "gone_scenes": gone, "began": began, "held": held, "asked": asked,
         "order": order, "stood": stood, "knew": knew, "reads": reads,
         "seats": seats,
-        "alive": alive, "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
+        "alive": alive, "bare": bare,
+        "births": [[s.t, s.label, s.died, len(s.fired)] for s in life.sparks],
         "taken": [[round(t), ears.index(e), [said[u] for u in on]] for t, e, on in life.taken],
         "gone": [[round(t), ears.index(e)] for t, e in life.gone],
         "bent": [[round(t), ears.index(e), said.get(a), said[b]] for t, e, a, b in life.bent],

@@ -34,7 +34,7 @@ def grown() -> Any:
 
 def test_kind_is_firm_with_two_things_more() -> None:
     a, b = asdict(WAYS["firm"]), asdict(WAYS["kind"])
-    assert all(b[k] == a[k] for k in a) and set(b) - set(a) == {"still", "all", "mercy"}
+    assert all(b[k] == a[k] for k in a) and set(b) - set(a) == {"still", "all", "mercy", "seated"}
 
 
 def test_without_both_it_is_firm_to_the_bit() -> None:
@@ -44,6 +44,18 @@ def test_without_both_it_is_firm_to_the_bit() -> None:
     finally:
         del outgrow.PLANS["tiny"], outgrow.WAYS["none"]
     assert {k for k in firm if firm[k] != none[k]} == {"arm"}
+
+
+def test_a_spark_born_in_no_seat_is_not_away_once_it_must_have_one() -> None:
+    life = grown()
+    ring = next(iter(life.rings))
+    unit = next(u for u in life.at if u in life.away())
+    spark = life.at[unit]
+    spark.source = spark.source[[int(u) not in life.rings for u in spark.source]]
+    assert len(spark.source) and ring not in spark.source
+    assert unit in life.away() and unit in life.bare()
+    life.shape = replace(life.shape, seated=True)
+    assert unit not in life.away()
 
 
 def test_only_a_spark_that_is_away_fades_slowly() -> None:
