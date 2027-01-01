@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues", "claude-duet/runtime-missing-cues"]
-prs = [382, 390, 394, 399, 402, 416, 427, 433]
+prs = [382, 390, 394, 399, 402, 416, 427, 433, 454]
 runtime = "研究限定"
 updated = 2027-01-02
 +++
