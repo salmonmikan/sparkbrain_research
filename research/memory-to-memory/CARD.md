@@ -5,7 +5,7 @@ question = "別々に覚えた記憶どうしが、刺激なしでつながり�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result"]
+branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result", "claude-duet/memory-to-memory-tries4"]
 prs = [432, 435, 436, 441, 442, 448]
 runtime = "研究限定"
 updated = 2027-01-01
@@ -28,6 +28,7 @@ updated = 2027-01-01
 - **実験 3（[報告](notes/exp3_20270101.md)、C012〜C016）**: 新しい配線 64 通りで、4 つの線のうち 3 つ。**3 つつないで届くとは言えない。**
   平均では自分の道の終わりが 6.6 ポイント多く出るが、0 より上の配線は 46 で、線の 48 に足りない。1 つ進むごとに弱くなる（20.8・11.7・6.6）。
   教えた向きのおかげで、途中を通ることは言える。
+- **小さな試し 4（[記録](notes/tries4_20270101.md)、証拠ではない）**: 途中が離れていて何も共有しない記憶どうしは、はっきりとはつながらなかった（差 1.4 ± 2.2）。
 
 ## 決まったこと
 
