@@ -34,6 +34,7 @@ ARMS, PAIRS = ("turns", "back", "whole"), ("X", "Y")
 READS = ("none", "start", "cut_first", "cut_second", "second", "third")
 WINDOW = (10, 120)
 DRAWS, TRIED = 400_000, 4_000
+AFTER = 40  # turns of half a second
 
 
 def choose(share: np.ndarray, topology: int) -> dict[str, int]:
@@ -57,7 +58,15 @@ def ways(pair: str) -> tuple[str, str]:
 
 
 def lessons(arm: str, pair: str, seed: int) -> list[str]:
+    """``turns*4``: four times as many rounds (small try 5 only). ``turns+recall``, ``turns+rest``:
+    AFTER more turns with only the starts poked, or nothing (small try 6 only)."""
+    arm, _, after = arm.partition("+")
     both = ways(pair)
+    if after:
+        more = {"recall": [w[0] for w in both], "rest": ["-", "-"]}[after]
+        turns = base.turns(seed + 9000, cycles=AFTER // 2)
+        return lessons(arm, pair, seed) + [more[i] for i in turns]
+    arm, _, times = arm.partition("*")
     if arm == "whole":
         return [both[i] for i in base.turns(seed)]
     parts = [[w[i : i + 2] for w in both] for i in range(3)]
@@ -66,7 +75,9 @@ def lessons(arm: str, pair: str, seed: int) -> list[str]:
         parts[turned] = [x[::-1] for x in parts[turned]]
     n = two.CYCLES // 4
     return [
-        part[i] for k, part in enumerate(parts * 4) for i in base.turns(seed + 1000 * k, cycles=n)
+        part[i]
+        for k, part in enumerate(parts * (4 * int(times or 1)))
+        for i in base.turns(seed + 1000 * k, cycles=n)
     ]
 
 
