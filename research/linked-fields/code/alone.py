@@ -30,6 +30,14 @@ Small try 3: the same, lasting longer. late4, late16: as foe4 (foe16), but the q
 alternative is spread over 30 ms instead of coming at once. oddlate4, oddlate16: with the pairs of
 odd4.
 
+Small try 4: who is a rival is not told. All as in ``weak``, and on top of that
+
+  link1    once the teaching is over (taught as ``weak``), two small fields quiet each other, as
+           strongly as in ``one``, unless connections grew between them: read from the field itself
+  linkodd1 the same number of pairs, with the eight fields dealt anew by lot
+  apart1   two small fields never touched in the same lesson quiet each other, while teaching too.
+           Told from outside
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -62,6 +70,7 @@ PAIRED = "AMBECNDF"  # the alternative of a place stands four further on
 POKES = ("-", *chain.NAMES)
 NEVER = 255
 LATE_MS = 30.0
+FEW = 0.1  # of the most that grew between a small field and another: less is none
 
 
 def columns(at: dict[str, int], width: int = two.WIDTH) -> np.ndarray:
@@ -80,11 +89,39 @@ def odd(seed: int) -> list[int]:
             return [to[c] for c in range(8)]
 
 
-def share_out(arm: str, at: dict[str, int], seed: int) -> pools.Pools | None:
+def strangers(new: np.ndarray, col: np.ndarray) -> np.ndarray:
+    """(8, 8) True: hardly any connection grew between the two small fields, either way."""
+    place = np.tile(col, base.PHYSICS.n_units // len(col))
+    grew = np.zeros((8, 8))
+    np.add.at(grew, (place[new[:, 0].astype(int)], place[new[:, 1].astype(int)]), new[:, 2])
+    grew += grew.T
+    np.fill_diagonal(grew, 0)
+    most = grew.max(1)
+    return (grew < FEW * np.minimum.outer(most, most)) & ~np.eye(8, dtype=bool)
+
+
+def dealt_anew(pairs: np.ndarray, seed: int) -> np.ndarray:
+    to = np.random.default_rng(8_000_000 + seed).permutation(len(pairs))
+    return pairs[np.ix_(to, to)]
+
+
+def quiet(pairs: np.ndarray, strength: float, col: np.ndarray) -> pools.Pools:
+    """As ``weak``, and these pairs of small fields quiet each other."""
+    pool = np.tile(col, base.PHYSICS.n_units // len(col))
+    return pools.Pools(pool, np.where(pairs, strength, 1 / 8))
+
+
+def share_out(arm: str, at: dict[str, int], seed: int, pair: str = "X") -> pools.Pools | None:
     """Who quiets whom. ``seed`` draws the lot."""
     if arm == "one":
         return None
     col, n = columns(at), base.PHYSICS.n_units
+    if arm.startswith("apart"):
+        met = np.eye(8, dtype=bool)
+        for a, b in (w[i : i + 2] for w in chain.ways(pair) for i in range(3)):
+            x, y = chain.NAMES.index(a), chain.NAMES.index(b)
+            met[x, y] = met[y, x] = True
+        return quiet(~met, float(arm[5:]), col)
     if arm in ("lot", "lot1"):
         col = np.random.default_rng(6_000_000 + seed).permutation(col)
     if arm == "pair":
@@ -120,9 +157,15 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, float, int]:
     from the start of the window, NEVER if not before its end. And the resting rate, and how many
     connections grew."""
     seed, arm, pair, topology, owner, at, who = args
-    mine = share_out(arm, at, seed)
+    from_links = arm.startswith("link")
+    mine = share_out("weak" if from_links else arm, at, seed, pair)
     taught = [base.stroke(x, at) for x in chain.lessons("turns", pair, seed)]
     learned, new = pools.teach(seed, topology, taught, mine)
+    if from_links:
+        pairs = strangers(new, columns(at))
+        if arm.startswith("linkodd"):
+            pairs = dealt_anew(pairs, seed)
+        mine = quiet(pairs, float(arm.removeprefix("linkodd").removeprefix("link")), columns(at))
     f = pools.Reader(3_000_000 + seed, topology, learned, new, order.BRANCHES, mine)
     groups = [np.flatnonzero(owner == j) for j in range(owner.max() + 1)]
     seen = [who[p] for p in chain.NAMES]

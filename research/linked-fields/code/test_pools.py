@@ -91,3 +91,15 @@ def test_late_quieting_lasts_and_gives_the_same_amount():
     plain.use(order.lib(), f.ptr)
     assert np.array_equal(np.bincount(f.run(3000)[1], minlength=N), count)
     assert np.isclose((1 - p.keep) * (p.keep ** np.arange(2000)).sum(), 1)
+
+
+def test_strangers_are_read_from_what_grew():
+    """Connections grown A -> M and M -> B spare these pairs; the lot keeps the number of pairs."""
+    new = np.array([[AT[a], AT[b], 1.0, 5.0] for a, b in ("AM", "MB", "MB")])
+    pairs, i = alone.strangers(new, alone.columns(AT)), chain.NAMES.index
+    assert np.array_equal(pairs, pairs.T) and not pairs.diagonal().any()
+    assert not pairs[i("A"), i("M")] and not pairs[i("M"), i("B")] and pairs[i("A"), i("B")]
+    again = alone.dealt_anew(pairs, 3)
+    assert again.sum() == pairs.sum() and not again.diagonal().any()
+    mix = alone.share_out("apart1", AT, 0, "Y").mix
+    assert mix[i("B"), i("F")] == 1 / 8 and mix[i("B"), i("E")] == 1 == mix[i("B"), i("D")]
