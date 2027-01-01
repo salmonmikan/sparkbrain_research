@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result", "claude-duet/memory-to-memory-tries4", "claude-duet/memory-to-memory-tries5", "claude-duet/memory-to-memory-tries8"]
-prs = [432, 435, 436, 441, 442, 448, 449, 450]
+prs = [432, 435, 436, 441, 442, 448, 449, 450, 451]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -43,7 +43,7 @@ updated = 2027-01-01
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-次の研究として「小さな場をつなぐ」（行き先を 1 つにしぼる作り）を始めるか。
+なし。「小さな場をつなぐ」（行き先を 1 つにしぼる作り）は、2027-01-01 に別のテーマ `research/linked-fields` として始めた。
 
 ## ファイル
 
