@@ -1,11 +1,17 @@
-"""What is only away fades slowly; what was given up fades as before. Tried for experiment 10.
+"""What is only away is kept: it fades slowly, and a wrong seat is not held against its Sparks.
 
-The links out of a Spark fade with time, whether its scene is there or not. After three hours away
-the seat of a scene is still there, but most of its Sparks are not (experiment 9). New (``Still``):
+After three hours away the seat of a scene is still there, but most of its Sparks are not
+(experiment 9). Two ways they go, looked at in used lives. Their links out fade with time, whether
+the scene is there or not. And when the field stands in that seat by mistake, in another scene,
+they speak, are wrong, and lose what protects them; 75 of 82 times that one of them was counted
+wrong while its scene was away, the ring of its seat went. New (``Still``):
 
 still   while the ring of its seat does not go, a Spark fades this many times more slowly. So it
         ages by the time spent in its scene, hardly by the time spent elsewhere. A Spark whose pair
         the seat has given up is left out: it fades as before, wherever the field is.
+mercy   when the field leaves a seat, and in the last ``mercy`` seconds the Sparks of that seat
+        were wrong at least as often as right, the seat was the wrong one, not they: what they lost
+        in those seconds they get back. Sparks of pairs given up are left out here, too.
 """
 
 from __future__ import annotations
@@ -60,7 +66,7 @@ grow.SOURCE = _source()
 class Stilling(Doubling):
     still: float = 10.0
     all: bool = False  # the control: every Spark, whether its ring goes or not, given up or not
-    mercy: float = 0.0  # seconds before the field leaves a seat that are not held against Sparks
+    mercy: float = 12.0  # seconds before the field leaves a seat that are not held against Sparks
 
 
 class Still(Twice):

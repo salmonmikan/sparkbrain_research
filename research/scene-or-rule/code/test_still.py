@@ -1,0 +1,103 @@
+"""Hand-run checks: python -m pytest research/scene-or-rule/code/test_still.py"""
+
+from __future__ import annotations
+
+import sys
+from dataclasses import asdict, replace
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import outgrow  # noqa: E402
+from outgrow import WAYS  # noqa: E402
+from still import Still  # noqa: E402
+from test_change import World  # noqa: E402
+
+SEED = 5
+TINY = outgrow.Away(8, 4, 2, 2, ("firm", "kind"), 6, 6, odd=0.1)
+
+
+def grown() -> Any:
+    life = Still(SEED, WAYS["kind"], 400_000, SEED)
+    w = World(life)
+    for s in w.rng.integers(0, 3, 40).tolist():
+        w.visit(s)
+        away = life.away()
+        if len(away) > 1 and away < set(life.at):
+            return life
+    pytest.fail("no Spark is away while another one's ring goes")
+
+
+def test_kind_is_firm_with_two_things_more() -> None:
+    a, b = asdict(WAYS["firm"]), asdict(WAYS["kind"])
+    assert all(b[k] == a[k] for k in a) and set(b) - set(a) == {"still", "all", "mercy"}
+
+
+def test_without_both_it_is_firm_to_the_bit() -> None:
+    outgrow.PLANS["tiny"], outgrow.WAYS["none"] = TINY, replace(WAYS["kind"], still=1.0, mercy=0.0)
+    try:
+        firm, none = (outgrow.job((SEED, arm, "tiny")) for arm in ("firm", "none"))
+    finally:
+        del outgrow.PLANS["tiny"], outgrow.WAYS["none"]
+    assert {k for k in firm if firm[k] != none[k]} == {"arm"}
+
+
+def test_only_a_spark_that_is_away_fades_slowly() -> None:
+    life = grown()
+    away = life.away()
+    gave = next(iter(away))
+    life.old[gave] = [life.g.t, life.at[gave].t, 0]  # its seat gives the pair up
+    assert gave not in life.away()
+    life.hold_still()
+    others, before = set(life.at) - away | {gave}, life.g.state()
+    life.run(300_000)
+    after = life.g.state()
+
+    def left(u: int) -> float:
+        on = before["src"] == u
+        return float(after["w"][on].max() / before["w"][on].max()) if u in life.at else 0.0
+
+    assert min(map(left, away - {gave})) > max(0.5, *map(left, others))
+
+
+@pytest.mark.parametrize(("good", "old", "back"), [(1, False, True), (4, False, False),
+                                                   (1, True, False)])  # fmt: skip
+def test_a_wrong_seat_is_not_held_against_its_sparks(good: int, old: bool, back: bool) -> None:
+    life = grown()
+    unit, t = next(iter(life.at)), life.g.t
+    life.ring, life.going = 10**6, lambda: [10**6 + 1]  # the field has just left that seat
+    life.right[unit], life.wrong[unit] = 2.0, 7
+    if old:
+        life.old[unit] = [t, life.at[unit].t, 0]
+    life.said = [(t - 60_000, 10**6, unit, False, 1, 90.0)]  # too long ago
+    life.said += [(t - 9000, 10**6, unit, False, 5, 8.0), (t - 8000, 10**6, unit, False, 6, 4.0)]
+    life.said += [(t - 100, 10**6, unit, True, 7, 2.0)] * good
+    life.leave()
+    assert (life.right[unit], life.wrong[unit]) == ((8.0, 5) if back else (2.0, 7))
+
+
+def test_the_lines_can_be_read_from_rows(tmp_path: Path) -> None:
+    import gzip
+    import json
+
+    import judge10
+
+    outgrow.PLANS["tiny"] = TINY
+    try:
+        rows = [outgrow.job((SEED, arm, "tiny")) for arm in ("firm", "kind")]
+        assert "pardons" in rows[1] and "pardons" not in rows[0]
+        for b in judge10.BLOCKS:
+            (tmp_path / f"exp10_{b}").mkdir()
+            with gzip.open(tmp_path / f"exp10_{b}" / "raw.jsonl.gz", "wt") as f:
+                f.writelines(json.dumps(r) + "\n" for r in rows)
+        sets = {b: judge10.table(tmp_path / f"exp10_{b}", judge10.ARMS) for b in judge10.BLOCKS}
+        n = judge10.count(sets["a"])
+    finally:
+        del outgrow.PLANS["tiny"]
+    assert n["kind_alive_more"][0] == rows[1]["alive"][21] - rows[1]["alive"][15]
+    n |= {k: [0.0, 0.0, 0.0] for k in ("old_left_kind-firm", "then_kind-firm")}  # too short a life
+    assert set(judge10.MAIN) < {k[:2] for k in judge10.lines(n)}
