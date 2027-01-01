@@ -1,0 +1,28 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "memory-to-memory",
+ "agent": "claude-duet",
+ "commit": "678e1300b",
+ "metrics": {
+  "topology": 1320
+ },
+ "created": "2027-01-01T14:24:33+09:00",
+ "command": "python research/memory-to-memory/code/linking.py --out research/memory-to-memory/results/tries1/turns/topology1320 --topology 1320 --seeds 9860 9864 --arms mixed turns longer crossed",
+ "raw": [
+  "research/memory-to-memory/results/tries1/turns/topology1320/raw.npz"
+ ],
+ "seeds": [
+  9860,
+  9861,
+  9862,
+  9863
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   80
+  ],
+  "gap_ms": 40,
+  "width": 48
+ }
+}
