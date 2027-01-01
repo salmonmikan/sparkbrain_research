@@ -102,6 +102,41 @@ def test_just_after_another_spark_a_spark_waits_for_all_its_places() -> None:
     assert spoke[chain.WARY, True, 2] <= 5, spoke
 
 
+def test_of_sparks_that_hear_a_part_the_better_one_speaks_and_only_one() -> None:
+    """Three cues, each sharing two places with the next. Two places come: the two Sparks that hear
+    them both speak, with TURN one. A whole cue comes: with HUSH its neighbours are silent at
+    first. (The young field rings on, and its next round can call them up, so only the first.)"""
+    said = {}
+    for form in ("", chain.HUSH, chain.HUSH + chain.TURN):
+        life = chain.Walker(FORM + chain.STRICT + chain.ONE + form, 7, 1.0, "less")
+        life.run(10_000)
+        half, after = ([int(p) for p in h] for h in chain.World(7).halves)
+        cues = [tuple(half[i : i + 3]) for i in range(3)]
+        nows = [tuple(after[i : i + 3]) for i in (0, 3, 5)]
+        for _ in range(40):
+            for which in zip(cues, nows, strict=True):
+                life.pair(which, "M")
+                life.run(1500)
+        its = [next(s for s in life.sparks if set(s.source) == {life.receptors[p] for p in cue})
+               for cue in cues]  # fmt: skip
+        for name, touch, ms in (("tie", half[1:3], 10), ("whole", half[1:4], 7)):
+            n = np.zeros(4, int)
+            for _ in range(20):
+                at = life.t
+                life.inject([(0.0, p, chain.CURRENT) for p in touch])
+                life.run(ms)
+                spoke = [any(t > at for t in s.fired) for s in its]
+                n += [*spoke, spoke[0] and spoke[1]]
+                life.run(1500)
+            said[form, name] = n.tolist()
+    plain, hush, turn = ("", chain.HUSH, chain.HUSH + chain.TURN)
+    assert min(said[plain, "tie"][3], said[hush, "tie"][3], *said[plain, "whole"][:3]) >= 15, said
+    assert said[turn, "tie"][3] <= 3 and sum(said[turn, "tie"][:2]) >= 15, said
+    for form in (hush, turn):
+        own = said[form, "whole"]
+        assert own[1] >= 15 and max(own[0], own[2]) <= 5, said
+
+
 def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
     good = {f"{k}__24": -0.2 if k.startswith("forget") else 1.0 if "grows" in k else 0.2
             for k, _, _ in judge7.LINES.values()}  # fmt: skip

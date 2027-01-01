@@ -53,21 +53,31 @@ STRICT = "-strict"  # a Spark waits for as many of its places as came in half of
 ONE = "-one"  # one Spark for a cue and what follows it, though a cue never comes the same twice
 WARY = "-wary"  # just after a Spark spoke, a Spark speaks only if all its places come
 WARY_MS = 40.0  # as long as what was called up can take to arrive
+HUSH = "-hush"  # a Spark that hears only a part of its places is silent if a better one speaks
+HUSH_MS = 3.0  # as long as it waits for that
+TURN = "-turn"  # of those that hear only a part, one speaks: each waits a time of its own
 YOUNG = 10  # comings in which a Spark finds out what its cue is
 
 
 class Walker(Day):
     def __init__(self, arm: str, wiring: int, chance: float = 0.0, how: str = "more") -> None:
-        super().__init__(arm.replace(STRICT, "").replace(ONE, "").replace(WARY, ""), wiring, chance)
+        base = arm
+        for its in (STRICT, ONE, WARY, HUSH, TURN):
+            base = base.replace(its, "")
+        super().__init__(base, wiring, chance)
         if STRICT in arm:
             self.birth = replace(self.birth, poor=0.5)
-        self.how, self.one = how, ONE in arm
+        self.how, self.one, self.turn = how, ONE in arm, TURN in arm
         if WARY in arm:
             self.lib.sim_wary(self.ptr, ct.c_double(WARY_MS))
+        if HUSH in arm:
+            self.lib.sim_hush(self.ptr, ct.c_double(HUSH_MS))
 
     def _listen(self, s: Spark, now: int, early: dict[int, float]) -> None:
         super()._listen(s, now, early)
         self.lib.sim_more(self.ptr, s.unit, ct.c_double(len(s.source) / s.enough))
+        if self.turn:
+            self.lib.sim_later(self.ptr, s.unit, ct.c_double(float(s.number * 5 % 8)))
 
     def _whose(self, before: list[int], now: list[int]) -> Spark | None:
         """With ONE a coming is a Spark's own if the same touch came after it and two of its places
