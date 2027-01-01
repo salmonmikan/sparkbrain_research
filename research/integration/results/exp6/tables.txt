@@ -56,33 +56,33 @@ ready_2 yes calm True wirings with all 0.458
 ready_6 undecided calm True wirings with all 0.25
 
 differences
-learn_order_1_meek_less_ready 3 [-8, 14] 
-learn_cont_1_meek_less_ready 2 [-4, 8] 
+learn_order_1_meek_less_ready 3 [-8, 14]
+learn_cont_1_meek_less_ready 2 [-4, 8]
 adapt_1_meek_less_ready 16 [6, 26] clear
 adapt_back_1_meek_less_ready 17 [5, 28] clear
-learn_order_2_meek_less_ready -7 [-17, 4] 
-learn_cont_2_meek_less_ready 0 [-7, 8] 
-memory_order_2_meek_less_ready 8 [-2, 18] 
+learn_order_2_meek_less_ready -7 [-17, 4]
+learn_cont_2_meek_less_ready 0 [-7, 8]
+memory_order_2_meek_less_ready 8 [-2, 18]
 memory_cont_2_meek_less_ready 14 [7, 21] clear
 adapt_2_meek_less_ready 14 [2, 26] clear
 adapt_back_2_meek_less_ready 23 [11, 35] clear
-learn_order_6_meek_less_ready -1 [-12, 10] 
+learn_order_6_meek_less_ready -1 [-12, 10]
 learn_cont_6_meek_less_ready 9 [1, 17] clear
 memory_order_6_meek_less_ready 27 [16, 37] clear
 memory_cont_6_meek_less_ready 22 [16, 28] clear
 adapt_6_meek_less_ready 23 [14, 33] clear
 adapt_back_6_meek_less_ready 34 [22, 47] clear
-order_young_meek_less_ready 0 [0, 0] 
-order_taught_1_meek_less_ready 3 [-8, 14] 
-order_taught_2_meek_less_ready -7 [-17, 4] 
-order_taught_5_meek_less_ready -3 [-15, 9] 
-order_taught_6_meek_less_ready -1 [-12, 10] 
-order_hour_1_meek_less_ready 10 [-0, 19] 
+order_young_meek_less_ready 0 [0, 0]
+order_taught_1_meek_less_ready 3 [-8, 14]
+order_taught_2_meek_less_ready -7 [-17, 4]
+order_taught_5_meek_less_ready -3 [-15, 9]
+order_taught_6_meek_less_ready -1 [-12, 10]
+order_hour_1_meek_less_ready 10 [-0, 19]
 order_hour_5_meek_less_ready 25 [17, 34] clear
-cont_young_meek_less_ready 0 [0, 0] 
-cont_taught_1_meek_less_ready 2 [-4, 8] 
-cont_taught_2_meek_less_ready 0 [-7, 8] 
-cont_taught_5_meek_less_ready 6 [-1, 12] 
+cont_young_meek_less_ready 0 [0, 0]
+cont_taught_1_meek_less_ready 2 [-4, 8]
+cont_taught_2_meek_less_ready 0 [-7, 8]
+cont_taught_5_meek_less_ready 6 [-1, 12]
 cont_taught_6_meek_less_ready 9 [1, 17] clear
 cont_hour_1_meek_less_ready 15 [8, 22] clear
 cont_hour_5_meek_less_ready 25 [18, 31] clear
