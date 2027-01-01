@@ -1,0 +1,1101 @@
+{
+ "run": 90,
+ "usable": 48,
+ "wirings": 48,
+ "order_young_meek": [
+  0.6836,
+  0.6017,
+  0.7654
+ ],
+ "middle_young_meek": [
+  0.7921,
+  0.7237,
+  0.8605
+ ],
+ "links_young_meek": [
+  0.4917,
+  0.3804,
+  0.6029
+ ],
+ "cont_young_meek": [
+  0.6228,
+  0.5819,
+  0.6638
+ ],
+ "order_taught_1_meek": [
+  0.6658,
+  0.5739,
+  0.7577
+ ],
+ "middle_taught_1_meek": [
+  0.7122,
+  0.6309,
+  0.7936
+ ],
+ "links_taught_1_meek": [
+  0.3161,
+  0.2183,
+  0.414
+ ],
+ "cont_taught_1_meek": [
+  0.6313,
+  0.5825,
+  0.6802
+ ],
+ "order_taught_2_meek": [
+  0.6276,
+  0.5495,
+  0.7057
+ ],
+ "middle_taught_2_meek": [
+  0.7313,
+  0.6454,
+  0.8173
+ ],
+ "links_taught_2_meek": [
+  0.3505,
+  0.2418,
+  0.4593
+ ],
+ "cont_taught_2_meek": [
+  0.6015,
+  0.5408,
+  0.6622
+ ],
+ "order_taught_5_meek": [
+  0.5721,
+  0.4754,
+  0.6687
+ ],
+ "middle_taught_5_meek": [
+  0.6875,
+  0.6022,
+  0.7728
+ ],
+ "links_taught_5_meek": [
+  0.3005,
+  0.1924,
+  0.4086
+ ],
+ "cont_taught_5_meek": [
+  0.5902,
+  0.5471,
+  0.6333
+ ],
+ "order_taught_6_meek": [
+  0.6185,
+  0.5292,
+  0.7078
+ ],
+ "middle_taught_6_meek": [
+  0.6697,
+  0.5773,
+  0.7621
+ ],
+ "links_taught_6_meek": [
+  0.3068,
+  0.1955,
+  0.4181
+ ],
+ "cont_taught_6_meek": [
+  0.5447,
+  0.4832,
+  0.6062
+ ],
+ "order_silent_1_meek": [
+  0.0148,
+  -0.0052,
+  0.0348
+ ],
+ "middle_silent_1_meek": [
+  0.092,
+  0.0533,
+  0.1307
+ ],
+ "links_silent_1_meek": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_silent_1_meek": [
+  0.0607,
+  0.0353,
+  0.086
+ ],
+ "order_hour_1_meek": [
+  0.5482,
+  0.4475,
+  0.6489
+ ],
+ "middle_hour_1_meek": [
+  0.7713,
+  0.6902,
+  0.8523
+ ],
+ "links_hour_1_meek": [
+  -0.0062,
+  -0.049,
+  0.0365
+ ],
+ "cont_hour_1_meek": [
+  0.7193,
+  0.6812,
+  0.7574
+ ],
+ "order_silent_5_meek": [
+  0.0139,
+  -0.0043,
+  0.0321
+ ],
+ "middle_silent_5_meek": [
+  0.1007,
+  0.0577,
+  0.1437
+ ],
+ "links_silent_5_meek": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_silent_5_meek": [
+  0.0436,
+  0.018,
+  0.0693
+ ],
+ "order_hour_5_meek": [
+  0.5273,
+  0.4462,
+  0.6085
+ ],
+ "middle_hour_5_meek": [
+  0.7478,
+  0.6819,
+  0.8137
+ ],
+ "links_hour_5_meek": [
+  -0.0031,
+  -0.0316,
+  0.0254
+ ],
+ "cont_hour_5_meek": [
+  0.6558,
+  0.6122,
+  0.6993
+ ],
+ "learn_order_1_meek": [
+  0.324,
+  0.223,
+  0.425
+ ],
+ "untaught_order_1_meek": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_2_meek": [
+  0.2858,
+  0.2055,
+  0.3661
+ ],
+ "untaught_order_2_meek": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_5_meek": [
+  0.2303,
+  0.1283,
+  0.3322
+ ],
+ "untaught_order_5_meek": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_6_meek": [
+  0.2767,
+  0.1839,
+  0.3695
+ ],
+ "untaught_order_6_meek": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "memory_order_2_meek": [
+  0.2153,
+  0.1252,
+  0.3053
+ ],
+ "unused_order_2_meek": [
+  -0.3181,
+  -0.3729,
+  -0.2634
+ ],
+ "memory_order_6_meek": [
+  0.2413,
+  0.1509,
+  0.3317
+ ],
+ "unused_order_6_meek": [
+  -0.2721,
+  -0.3218,
+  -0.2225
+ ],
+ "learn_cont_1_meek": [
+  0.3199,
+  0.2709,
+  0.3689
+ ],
+ "untaught_cont_1_meek": [
+  -0.3072,
+  -0.3332,
+  -0.2812
+ ],
+ "learn_cont_2_meek": [
+  0.2901,
+  0.2315,
+  0.3486
+ ],
+ "untaught_cont_2_meek": [
+  -0.3081,
+  -0.337,
+  -0.2793
+ ],
+ "learn_cont_5_meek": [
+  0.2788,
+  0.2343,
+  0.3233
+ ],
+ "untaught_cont_5_meek": [
+  -0.3186,
+  -0.3464,
+  -0.2908
+ ],
+ "learn_cont_6_meek": [
+  0.2333,
+  0.1725,
+  0.294
+ ],
+ "untaught_cont_6_meek": [
+  -0.3158,
+  -0.342,
+  -0.2896
+ ],
+ "memory_cont_2_meek": [
+  0.4037,
+  0.3637,
+  0.4437
+ ],
+ "unused_cont_2_meek": [
+  -0.255,
+  -0.2879,
+  -0.222
+ ],
+ "memory_cont_6_meek": [
+  0.3607,
+  0.3148,
+  0.4065
+ ],
+ "unused_cont_6_meek": [
+  -0.2515,
+  -0.2844,
+  -0.2185
+ ],
+ "adapt_1_meek": [
+  0.5381,
+  0.4495,
+  0.6267
+ ],
+ "adapt_back_1_meek": [
+  0.5243,
+  0.4344,
+  0.6143
+ ],
+ "unchanged_1_meek": [
+  -0.7315,
+  -0.8194,
+  -0.6436
+ ],
+ "hz_low_1_meek": [
+  4.978,
+  4.9662,
+  4.9898
+ ],
+ "hz_high_1_meek": [
+  5.0853,
+  5.0678,
+  5.1027
+ ],
+ "fullest_1_meek": [
+  56.2655,
+  52.1486,
+  60.3824
+ ],
+ "grown_1_meek": [
+  795.2708,
+  764.2947,
+  826.247
+ ],
+ "use_1_meek": [
+  3.5442,
+  3.4116,
+  3.6768
+ ],
+ "sparks_1_meek": [
+  6.0625,
+  5.9425,
+  6.1825
+ ],
+ "adapt_2_meek": [
+  0.4811,
+  0.3932,
+  0.569
+ ],
+ "adapt_back_2_meek": [
+  0.5575,
+  0.4807,
+  0.6343
+ ],
+ "unchanged_2_meek": [
+  -0.7028,
+  -0.7905,
+  -0.6152
+ ],
+ "hz_low_2_meek": [
+  4.9764,
+  4.9648,
+  4.988
+ ],
+ "hz_high_2_meek": [
+  5.0853,
+  5.0678,
+  5.1027
+ ],
+ "fullest_2_meek": [
+  56.2655,
+  52.1486,
+  60.3824
+ ],
+ "grown_2_meek": [
+  755.4375,
+  718.2853,
+  792.5897
+ ],
+ "use_2_meek": [
+  3.5961,
+  3.4708,
+  3.7215
+ ],
+ "sparks_2_meek": [
+  9.1042,
+  8.9449,
+  9.2634
+ ],
+ "adapt_6_meek": [
+  0.5246,
+  0.4552,
+  0.594
+ ],
+ "adapt_back_6_meek": [
+  0.5988,
+  0.5202,
+  0.6773
+ ],
+ "unchanged_6_meek": [
+  -0.6896,
+  -0.7589,
+  -0.6203
+ ],
+ "hz_low_6_meek": [
+  4.9736,
+  4.962,
+  4.9853
+ ],
+ "hz_high_6_meek": [
+  5.0853,
+  5.0679,
+  5.1028
+ ],
+ "fullest_6_meek": [
+  56.3949,
+  52.3111,
+  60.4786
+ ],
+ "grown_6_meek": [
+  686.1667,
+  646.4248,
+  725.9086
+ ],
+ "use_6_meek": [
+  3.5534,
+  3.4287,
+  3.6781
+ ],
+ "sparks_6_meek": [
+  21.5625,
+  21.1467,
+  21.9783
+ ],
+ "order_young_ready": [
+  0.6836,
+  0.6017,
+  0.7654
+ ],
+ "middle_young_ready": [
+  0.7921,
+  0.7237,
+  0.8605
+ ],
+ "links_young_ready": [
+  0.4917,
+  0.3804,
+  0.6029
+ ],
+ "cont_young_ready": [
+  0.6228,
+  0.5819,
+  0.6638
+ ],
+ "order_taught_1_ready": [
+  0.6384,
+  0.5527,
+  0.7242
+ ],
+ "middle_taught_1_ready": [
+  0.7131,
+  0.6311,
+  0.7951
+ ],
+ "links_taught_1_ready": [
+  0.3625,
+  0.245,
+  0.48
+ ],
+ "cont_taught_1_ready": [
+  0.612,
+  0.5629,
+  0.661
+ ],
+ "order_taught_2_ready": [
+  0.694,
+  0.6109,
+  0.7771
+ ],
+ "middle_taught_2_ready": [
+  0.7786,
+  0.7027,
+  0.8546
+ ],
+ "links_taught_2_ready": [
+  0.3656,
+  0.2612,
+  0.4701
+ ],
+ "cont_taught_2_ready": [
+  0.5968,
+  0.537,
+  0.6566
+ ],
+ "order_taught_5_ready": [
+  0.6007,
+  0.5003,
+  0.7011
+ ],
+ "middle_taught_5_ready": [
+  0.7287,
+  0.6286,
+  0.8289
+ ],
+ "links_taught_5_ready": [
+  0.3068,
+  0.1849,
+  0.4287
+ ],
+ "cont_taught_5_ready": [
+  0.5345,
+  0.4764,
+  0.5926
+ ],
+ "order_taught_6_ready": [
+  0.628,
+  0.5525,
+  0.7035
+ ],
+ "middle_taught_6_ready": [
+  0.7062,
+  0.6232,
+  0.7891
+ ],
+ "links_taught_6_ready": [
+  0.3198,
+  0.218,
+  0.4216
+ ],
+ "cont_taught_6_ready": [
+  0.455,
+  0.3812,
+  0.5289
+ ],
+ "order_silent_1_ready": [
+  0.0469,
+  0.0147,
+  0.0791
+ ],
+ "middle_silent_1_ready": [
+  0.1319,
+  0.0744,
+  0.1895
+ ],
+ "links_silent_1_ready": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_silent_1_ready": [
+  0.0647,
+  0.0384,
+  0.0909
+ ],
+ "order_hour_1_ready": [
+  0.4531,
+  0.3705,
+  0.5358
+ ],
+ "middle_hour_1_ready": [
+  0.6029,
+  0.5344,
+  0.6713
+ ],
+ "links_hour_1_ready": [
+  0.026,
+  -0.0074,
+  0.0595
+ ],
+ "cont_hour_1_ready": [
+  0.5728,
+  0.5092,
+  0.6364
+ ],
+ "order_silent_5_ready": [
+  0.0503,
+  0.0257,
+  0.075
+ ],
+ "middle_silent_5_ready": [
+  0.204,
+  0.1417,
+  0.2663
+ ],
+ "links_silent_5_ready": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_silent_5_ready": [
+  0.0857,
+  0.054,
+  0.1175
+ ],
+ "order_hour_5_ready": [
+  0.2743,
+  0.2073,
+  0.3413
+ ],
+ "middle_hour_5_ready": [
+  0.4102,
+  0.345,
+  0.4753
+ ],
+ "links_hour_5_ready": [
+  0.0109,
+  -0.0258,
+  0.0477
+ ],
+ "cont_hour_5_ready": [
+  0.4081,
+  0.3511,
+  0.465
+ ],
+ "learn_order_1_ready": [
+  0.2967,
+  0.1982,
+  0.3951
+ ],
+ "untaught_order_1_ready": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_2_ready": [
+  0.3522,
+  0.2634,
+  0.441
+ ],
+ "untaught_order_2_ready": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_5_ready": [
+  0.2589,
+  0.1534,
+  0.3644
+ ],
+ "untaught_order_5_ready": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "learn_order_6_ready": [
+  0.2862,
+  0.2045,
+  0.368
+ ],
+ "untaught_order_6_ready": [
+  -0.3418,
+  -0.3827,
+  -0.3009
+ ],
+ "memory_order_2_ready": [
+  0.1339,
+  0.0445,
+  0.2233
+ ],
+ "unused_order_2_ready": [
+  -0.2724,
+  -0.324,
+  -0.2207
+ ],
+ "memory_order_6_ready": [
+  -0.026,
+  -0.108,
+  0.0559
+ ],
+ "unused_order_6_ready": [
+  -0.25,
+  -0.3027,
+  -0.1973
+ ],
+ "learn_cont_1_ready": [
+  0.3006,
+  0.2508,
+  0.3504
+ ],
+ "untaught_cont_1_ready": [
+  -0.3036,
+  -0.3436,
+  -0.2637
+ ],
+ "learn_cont_2_ready": [
+  0.2854,
+  0.227,
+  0.3437
+ ],
+ "untaught_cont_2_ready": [
+  -0.2903,
+  -0.3336,
+  -0.247
+ ],
+ "learn_cont_5_ready": [
+  0.2231,
+  0.1619,
+  0.2843
+ ],
+ "untaught_cont_5_ready": [
+  -0.2701,
+  -0.3137,
+  -0.2265
+ ],
+ "learn_cont_6_ready": [
+  0.1436,
+  0.0717,
+  0.2156
+ ],
+ "untaught_cont_6_ready": [
+  -0.2768,
+  -0.3223,
+  -0.2314
+ ],
+ "memory_cont_2_ready": [
+  0.2668,
+  0.2018,
+  0.3319
+ ],
+ "unused_cont_2_ready": [
+  -0.2413,
+  -0.2748,
+  -0.2078
+ ],
+ "memory_cont_6_ready": [
+  0.1408,
+  0.085,
+  0.1966
+ ],
+ "unused_cont_6_ready": [
+  -0.1815,
+  -0.2186,
+  -0.1445
+ ],
+ "adapt_1_ready": [
+  0.3762,
+  0.2918,
+  0.4605
+ ],
+ "adapt_back_1_ready": [
+  0.3581,
+  0.2491,
+  0.4672
+ ],
+ "unchanged_1_ready": [
+  -0.7498,
+  -0.8572,
+  -0.6424
+ ],
+ "hz_low_1_ready": [
+  4.9774,
+  4.9651,
+  4.9896
+ ],
+ "hz_high_1_ready": [
+  5.0868,
+  5.0692,
+  5.1044
+ ],
+ "fullest_1_ready": [
+  56.2655,
+  52.1486,
+  60.3824
+ ],
+ "grown_1_ready": [
+  805.9167,
+  778.8362,
+  832.9971
+ ],
+ "use_1_ready": [
+  3.4275,
+  3.3286,
+  3.5263
+ ],
+ "sparks_1_ready": [
+  6.0833,
+  5.9786,
+  6.1881
+ ],
+ "adapt_2_ready": [
+  0.3414,
+  0.242,
+  0.4409
+ ],
+ "adapt_back_2_ready": [
+  0.3303,
+  0.2248,
+  0.4359
+ ],
+ "unchanged_2_ready": [
+  -0.575,
+  -0.6619,
+  -0.4882
+ ],
+ "hz_low_2_ready": [
+  4.9748,
+  4.9623,
+  4.9873
+ ],
+ "hz_high_2_ready": [
+  5.0868,
+  5.0692,
+  5.1044
+ ],
+ "fullest_2_ready": [
+  56.2655,
+  52.1486,
+  60.3824
+ ],
+ "grown_2_ready": [
+  746.4792,
+  713.5316,
+  779.4267
+ ],
+ "use_2_ready": [
+  3.384,
+  3.2539,
+  3.514
+ ],
+ "sparks_2_ready": [
+  9.1458,
+  8.9731,
+  9.3186
+ ],
+ "adapt_6_ready": [
+  0.2924,
+  0.2156,
+  0.3693
+ ],
+ "adapt_back_6_ready": [
+  0.2571,
+  0.1346,
+  0.3797
+ ],
+ "unchanged_6_ready": [
+  -0.4339,
+  -0.5482,
+  -0.3197
+ ],
+ "hz_low_6_ready": [
+  4.9707,
+  4.9574,
+  4.984
+ ],
+ "hz_high_6_ready": [
+  5.0869,
+  5.0692,
+  5.1046
+ ],
+ "fullest_6_ready": [
+  56.2655,
+  52.1486,
+  60.3824
+ ],
+ "grown_6_ready": [
+  674.8333,
+  641.892,
+  707.7747
+ ],
+ "use_6_ready": [
+  3.2871,
+  3.1873,
+  3.3868
+ ],
+ "sparks_6_ready": [
+  21.4792,
+  21.1604,
+  21.7979
+ ],
+ "learn_order_1_meek_less_ready": [
+  0.0273,
+  -0.084,
+  0.1387
+ ],
+ "learn_cont_1_meek_less_ready": [
+  0.0193,
+  -0.0407,
+  0.0794
+ ],
+ "adapt_1_meek_less_ready": [
+  0.1619,
+  0.064,
+  0.2599
+ ],
+ "adapt_back_1_meek_less_ready": [
+  0.1662,
+  0.05,
+  0.2824
+ ],
+ "learn_order_2_meek_less_ready": [
+  -0.0664,
+  -0.1707,
+  0.0379
+ ],
+ "learn_cont_2_meek_less_ready": [
+  0.0047,
+  -0.0731,
+  0.0824
+ ],
+ "memory_order_2_meek_less_ready": [
+  0.0814,
+  -0.0218,
+  0.1845
+ ],
+ "memory_cont_2_meek_less_ready": [
+  0.1368,
+  0.0686,
+  0.2051
+ ],
+ "adapt_2_meek_less_ready": [
+  0.1397,
+  0.0226,
+  0.2568
+ ],
+ "adapt_back_2_meek_less_ready": [
+  0.2271,
+  0.1058,
+  0.3485
+ ],
+ "learn_order_6_meek_less_ready": [
+  -0.0096,
+  -0.1199,
+  0.1008
+ ],
+ "learn_cont_6_meek_less_ready": [
+  0.0896,
+  0.0123,
+  0.167
+ ],
+ "memory_order_6_meek_less_ready": [
+  0.2674,
+  0.1646,
+  0.3701
+ ],
+ "memory_cont_6_meek_less_ready": [
+  0.2198,
+  0.1576,
+  0.2821
+ ],
+ "adapt_6_meek_less_ready": [
+  0.2322,
+  0.136,
+  0.3283
+ ],
+ "adapt_back_6_meek_less_ready": [
+  0.3416,
+  0.2153,
+  0.4679
+ ],
+ "order_young_meek_less_ready": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "order_taught_1_meek_less_ready": [
+  0.0273,
+  -0.084,
+  0.1387
+ ],
+ "order_taught_2_meek_less_ready": [
+  -0.0664,
+  -0.1707,
+  0.0379
+ ],
+ "order_taught_5_meek_less_ready": [
+  -0.0286,
+  -0.1467,
+  0.0894
+ ],
+ "order_taught_6_meek_less_ready": [
+  -0.0095,
+  -0.1199,
+  0.1008
+ ],
+ "order_hour_1_meek_less_ready": [
+  0.095,
+  -0.0013,
+  0.1914
+ ],
+ "order_hour_5_meek_less_ready": [
+  0.253,
+  0.1701,
+  0.336
+ ],
+ "cont_young_meek_less_ready": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cont_taught_1_meek_less_ready": [
+  0.0193,
+  -0.0407,
+  0.0794
+ ],
+ "cont_taught_2_meek_less_ready": [
+  0.0047,
+  -0.0731,
+  0.0824
+ ],
+ "cont_taught_5_meek_less_ready": [
+  0.0557,
+  -0.0099,
+  0.1213
+ ],
+ "cont_taught_6_meek_less_ready": [
+  0.0897,
+  0.0123,
+  0.167
+ ],
+ "cont_hour_1_meek_less_ready": [
+  0.1465,
+  0.0775,
+  0.2155
+ ],
+ "cont_hour_5_meek_less_ready": [
+  0.2477,
+  0.1847,
+  0.3107
+ ],
+ "verdict": {
+  "meek_1": {
+   "answer": "yes",
+   "lines": {
+    "learn_order_1": "yes",
+    "learn_cont_1": "yes",
+    "adapt_1": "yes",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.812
+  },
+  "meek_2": {
+   "answer": "yes",
+   "lines": {
+    "learn_order_2": "yes",
+    "learn_cont_2": "yes",
+    "memory_order_2": "yes",
+    "memory_cont_2": "yes",
+    "adapt_2": "yes",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.708
+  },
+  "meek_6": {
+   "answer": "yes",
+   "lines": {
+    "learn_order_6": "yes",
+    "learn_cont_6": "yes",
+    "memory_order_6": "yes",
+    "memory_cont_6": "yes",
+    "adapt_6": "yes",
+    "adapt_back_6": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.667
+  },
+  "ready_1": {
+   "answer": "yes",
+   "lines": {
+    "learn_order_1": "yes",
+    "learn_cont_1": "yes",
+    "adapt_1": "yes",
+    "adapt_back_1": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.729
+  },
+  "ready_2": {
+   "answer": "yes",
+   "lines": {
+    "learn_order_2": "yes",
+    "learn_cont_2": "yes",
+    "memory_order_2": "yes",
+    "memory_cont_2": "yes",
+    "adapt_2": "yes",
+    "adapt_back_2": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.458
+  },
+  "ready_6": {
+   "answer": "undecided",
+   "lines": {
+    "learn_order_6": "yes",
+    "learn_cont_6": "yes",
+    "memory_order_6": "undecided",
+    "memory_cont_6": "yes",
+    "adapt_6": "yes",
+    "adapt_back_6": "yes"
+   },
+   "calm": true,
+   "wirings_with_all": 0.25
+  }
+ }
+}

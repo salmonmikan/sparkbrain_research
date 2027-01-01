@@ -111,7 +111,7 @@ def test_two_fadings():
         assert np.allclose(held, use) if hold_tau == math.inf else held.max() < 1e-3
 
 
-def _touched(tick_ms=None, spares=False, quiet=0, tells="told"):
+def _touched(tick_ms=None, spares=False, quiet=0, tells="told", again=1.0):
     """The first six seconds of teaching where only directly caused firing teaches."""
     seats.install()
     ref = order.Field(PHYSICS, 0, 1, TOP)
@@ -121,7 +121,7 @@ def _touched(tick_ms=None, spares=False, quiet=0, tells="told"):
     seats.use(live, 0.01, False, 3)
     seats.reopen(live, True, 10_000.0)
     if tick_ms is not None:
-        seats.touched(live, tick_ms, 3, spares, tells=tells)
+        seats.touched(live, tick_ms, 3, spares, tells=tells, again=again)
     born = np.array(live._get()[0])
     live.switch(dataclasses.replace(WIDE, idle=0.0))  # only input teaches
     for events in CYCLES:
@@ -156,6 +156,16 @@ def test_who_says_what_was_direct():
     assert abs(by_lot[3] - told[3]) < 0.02  # as much teaches, but not the same firings
     same = np.corrcoef(told[1] > 0, felt[1] > 0)[0, 1]
     assert same > 0.5 > np.corrcoef(told[1] > 0, by_lot[1] > 0)[0, 1]
+
+
+def test_what_is_taught_again_fades_slower(monkeypatch):
+    as_before = _touched(30_000.0)
+    never = _touched(30_000.0, again=0.0)  # nothing is a minute old: no link was taught anew
+    assert np.array_equal(as_before[0], never[0]) and np.array_equal(as_before[1], never[1])
+    monkeypatch.setattr(seats, "AGAIN_MS", 400.0)  # now every cycle but the first teaches anew
+    slower = _touched(30_000.0, again=0.0)
+    moved = [np.abs(w - born).sum() for w, _, born, _ in (as_before, slower)]
+    assert moved[1] > 2 * moved[0]  # what was learnt is still in the weights
 
 
 def test_births_at_rest():
