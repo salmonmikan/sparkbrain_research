@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "spontaneous-recall",
  "agent": "claude-duet",
- "commit": "9ee989b2",
+ "commit": "8988a386",
  "metrics": {
   "wirings_changed": 32,
   "wirings_middle_less": 29,
@@ -19,13 +19,13 @@
   "root_share_1000_own": 0.05668167693355587,
   "near": -0.24224932262643434,
   "middle": -0.48863426868935944,
-  "far": -0.2454339186561063,
+  "far": -0.24543391865610636,
   "own_over_shuffled": 0.0279,
   "gap_low": -0.0507,
   "gap_high": 0.1065,
   "lines_met_without_top2": 4
  },
- "created": "2027-01-01T17:48:02+09:00",
+ "created": "2027-01-01T18:18:31+09:00",
  "command": "python research/spontaneous-recall/code/reaction_seen.py --out research/spontaneous-recall/results/exp12/seen --root research/spontaneous-recall/results/exp12",
  "seeds": [],
  "raw": [

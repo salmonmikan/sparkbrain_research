@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "spontaneous-recall",
  "agent": "claude-duet",
- "commit": "9ee989b2",
+ "commit": "8988a386",
  "metrics": {
   "topology": 24124,
   "share_100_own": 0.26175,
@@ -42,7 +42,7 @@
   "ran_middle_shuffled": 16.474,
   "ran_end_shuffled": 3.5521
  },
- "created": "2027-01-01T17:24:56+09:00",
+ "created": "2027-01-01T17:56:33+09:00",
  "command": "python research/spontaneous-recall/code/reaction.py --out research/spontaneous-recall/results/exp12/topology24124 --topology 24124 --seeds 6400 6408",
  "seeds": [
   6400,
