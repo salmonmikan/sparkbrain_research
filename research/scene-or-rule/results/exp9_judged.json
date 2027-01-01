@@ -1,0 +1,1648 @@
+{
+ "a_scene_away_for_hours_is_regained_sooner_than_a_new_one": true,
+ "final": {
+  "L1_the_seat_is_still_there": true,
+  "L2_the_scene_is_known_sooner_than_a_new_one": true,
+  "L3_its_rests_come_back_sooner_than_new_ones": true,
+  "L4_known_as_well_as_after_14_minutes": false,
+  "L5_what_the_seat_says_has_faded": true,
+  "L6_the_scenes_that_stayed_are_known_no_worse": false
+ },
+ "numbers": {
+  "short_alive_0": [
+   14.875,
+   13.6867,
+   16.25
+  ],
+  "short_alive_2": [
+   14.25,
+   13.3438,
+   15.375
+  ],
+  "short_alive_4": [
+   14.125,
+   13.1562,
+   15.25
+  ],
+  "short_grew": [
+   -0.75,
+   -1.875,
+   0.4375
+  ],
+  "short_alive_away": [
+   13.5938,
+   12.75,
+   14.532
+  ],
+  "short_many": [
+   4.0312,
+   3.8438,
+   4.2188
+  ],
+  "short_all": [
+   0.9375,
+   0.8438,
+   1.0
+  ],
+  "short_regain_knows": [
+   0.8688,
+   0.7875,
+   0.9313
+  ],
+  "short_regain_first": [
+   0.7017,
+   0.6406,
+   0.7625
+  ],
+  "short_regain_wait": [
+   0.2812,
+   0.0312,
+   0.6562
+  ],
+  "short_soon": [
+   0.2845,
+   0.2454,
+   0.3275
+  ],
+  "short_soon_new": [
+   0.289,
+   0.251,
+   0.3313
+  ],
+  "short_then": [
+   0.6012,
+   0.5573,
+   0.6442
+  ],
+  "short_then_new": [
+   0.6002,
+   0.5514,
+   0.648
+  ],
+  "short_late": [
+   0.7494,
+   0.7112,
+   0.7868
+  ],
+  "short_late_new": [
+   0.7529,
+   0.7152,
+   0.7893
+  ],
+  "short_third": [
+   0.5734,
+   0.5428,
+   0.6033
+  ],
+  "short_stands": [
+   0.857,
+   0.818,
+   0.8875
+  ],
+  "short_knows": [
+   0.8609,
+   0.8227,
+   0.8891
+  ],
+  "short_first": [
+   0.7253,
+   0.6986,
+   0.7501
+  ],
+  "short_away_third": [
+   0.4922,
+   0.3594,
+   0.6172
+  ],
+  "short_away_first": [
+   0.6528,
+   0.5573,
+   0.7448
+  ],
+  "short_away_stands": [
+   0.8594,
+   0.75,
+   0.9531
+  ],
+  "short_away_knows": [
+   0.8594,
+   0.75,
+   0.9531
+  ],
+  "short_stay_third": [
+   0.5182,
+   0.3984,
+   0.625
+  ],
+  "short_stay_first": [
+   0.8715,
+   0.8177,
+   0.9219
+  ],
+  "short_stay_stands": [
+   0.9375,
+   0.875,
+   0.9844
+  ],
+  "short_stay_knows": [
+   0.9375,
+   0.875,
+   0.9844
+  ],
+  "short_after_first": [
+   0.738,
+   0.7109,
+   0.7657
+  ],
+  "short_stay_before": [
+   0.5909,
+   0.5023,
+   0.6811
+  ],
+  "short_away_before": [
+   0.6042,
+   0.4896,
+   0.717
+  ],
+  "short_stay_told": [
+   0.636,
+   0.5538,
+   0.7159
+  ],
+  "short_away_told": [
+   0.599,
+   0.4688,
+   0.7188
+  ],
+  "short_stay_held": [
+   0.9676,
+   0.9365,
+   0.989
+  ],
+  "short_stay_lives": [
+   0.9792,
+   0.9479,
+   1.0
+  ],
+  "short_away_held": [
+   0.6437,
+   0.5777,
+   0.7009
+  ],
+  "short_away_lives": [
+   0.8854,
+   0.8021,
+   0.9479
+  ],
+  "short_away_seat": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "short_away_had": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "short_away_lost": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "short_knows_all": [
+   0.8086,
+   0.7638,
+   0.8387
+  ],
+  "short_knows_after": [
+   0.8764,
+   0.8502,
+   0.8962
+  ],
+  "short_kept": [
+   0.9946,
+   0.9863,
+   1.0
+  ],
+  "short_unseated": [
+   0.0234,
+   0.0,
+   0.0625
+  ],
+  "short_bends_to": [
+   3.875,
+   3.5312,
+   4.125
+  ],
+  "short_bends_off": [
+   0.2188,
+   0.0625,
+   0.4062
+  ],
+  "short_bends_else": [
+   0.0312,
+   0.0,
+   0.0938
+  ],
+  "short_old_left": [
+   0.18,
+   0.1062,
+   0.2594
+  ],
+  "short_old_right": [
+   2.5828,
+   1.5394,
+   3.9062
+  ],
+  "short_bent": [
+   4.125,
+   3.75,
+   4.4688
+  ],
+  "short_max_hz": [
+   19.6194,
+   17.6132,
+   21.7336
+  ],
+  "short_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "short_soon_back": [
+   0.1875,
+   0.0417,
+   0.375
+  ],
+  "short_then_back": [
+   0.6389,
+   0.375,
+   0.8194
+  ],
+  "short_late_back": [
+   0.6935,
+   0.4611,
+   0.8695
+  ],
+  "long_alive_0": [
+   15.2188,
+   13.7188,
+   16.875
+  ],
+  "long_alive_2": [
+   14.9688,
+   13.375,
+   16.9688
+  ],
+  "long_alive_4": [
+   15.2188,
+   13.5938,
+   17.125
+  ],
+  "long_grew": [
+   0.0,
+   -1.25,
+   1.125
+  ],
+  "long_alive_away": [
+   12.25,
+   10.7812,
+   14.5312
+  ],
+  "long_many": [
+   4.0312,
+   3.6875,
+   4.3125
+  ],
+  "long_all": [
+   0.9062,
+   0.8125,
+   1.0
+  ],
+  "long_regain_knows": [
+   0.8375,
+   0.75,
+   0.9187
+  ],
+  "long_regain_first": [
+   0.6569,
+   0.5937,
+   0.7215
+  ],
+  "long_regain_wait": [
+   0.4062,
+   0.0312,
+   0.8438
+  ],
+  "long_soon": [
+   0.2526,
+   0.2122,
+   0.292
+  ],
+  "long_soon_new": [
+   0.2553,
+   0.2136,
+   0.2971
+  ],
+  "long_then": [
+   0.5667,
+   0.5072,
+   0.6231
+  ],
+  "long_then_new": [
+   0.5618,
+   0.4984,
+   0.62
+  ],
+  "long_late": [
+   0.719,
+   0.6647,
+   0.7679
+  ],
+  "long_late_new": [
+   0.716,
+   0.6624,
+   0.7651
+  ],
+  "long_third": [
+   0.5383,
+   0.5034,
+   0.5721
+  ],
+  "long_stands": [
+   0.8297,
+   0.7609,
+   0.8828
+  ],
+  "long_knows": [
+   0.8297,
+   0.7602,
+   0.8828
+  ],
+  "long_first": [
+   0.6978,
+   0.6632,
+   0.7293
+  ],
+  "long_away_third": [
+   0.3776,
+   0.2838,
+   0.474
+  ],
+  "long_away_first": [
+   0.5929,
+   0.5043,
+   0.684
+  ],
+  "long_away_stands": [
+   0.8594,
+   0.7656,
+   0.9531
+  ],
+  "long_away_knows": [
+   0.8438,
+   0.7344,
+   0.9375
+  ],
+  "long_stay_third": [
+   0.6354,
+   0.5156,
+   0.7552
+  ],
+  "long_stay_first": [
+   0.6597,
+   0.5859,
+   0.7396
+  ],
+  "long_stay_stands": [
+   0.7969,
+   0.7188,
+   0.875
+  ],
+  "long_stay_knows": [
+   0.7969,
+   0.7188,
+   0.875
+  ],
+  "long_after_first": [
+   0.7238,
+   0.6971,
+   0.7473
+  ],
+  "long_away_before": [
+   0.651,
+   0.5417,
+   0.7552
+  ],
+  "long_stay_before": [
+   0.6181,
+   0.5417,
+   0.6997
+  ],
+  "long_away_told": [
+   0.4358,
+   0.3645,
+   0.5104
+  ],
+  "long_stay_told": [
+   0.6956,
+   0.6296,
+   0.7564
+  ],
+  "long_away_held": [
+   0.1636,
+   0.1191,
+   0.2094
+  ],
+  "long_away_lives": [
+   0.25,
+   0.1875,
+   0.3229
+  ],
+  "long_stay_held": [
+   0.9751,
+   0.9325,
+   0.9974
+  ],
+  "long_stay_lives": [
+   0.9792,
+   0.9375,
+   1.0
+  ],
+  "long_away_seat": [
+   0.9062,
+   0.8125,
+   1.0
+  ],
+  "long_away_had": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "long_away_lost": [
+   0.0645,
+   0.0,
+   0.1613
+  ],
+  "long_knows_all": [
+   0.7691,
+   0.7046,
+   0.8219
+  ],
+  "long_knows_after": [
+   0.8644,
+   0.8166,
+   0.8925
+  ],
+  "long_kept": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "long_unseated": [
+   0.0859,
+   0.0234,
+   0.1641
+  ],
+  "long_bends_to": [
+   3.9375,
+   3.5625,
+   4.2812
+  ],
+  "long_bends_off": [
+   0.7188,
+   0.4375,
+   1.0625
+  ],
+  "long_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "long_old_left": [
+   0.2083,
+   0.1307,
+   0.292
+  ],
+  "long_old_right": [
+   2.5416,
+   1.5845,
+   3.7721
+  ],
+  "long_bent": [
+   4.6562,
+   4.125,
+   5.1875
+  ],
+  "long_max_hz": [
+   19.7513,
+   17.8119,
+   21.7914
+  ],
+  "long_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "long_soon_back": [
+   0.1389,
+   0.0139,
+   0.292
+  ],
+  "long_then_back": [
+   0.5833,
+   0.3611,
+   0.7986
+  ],
+  "long_late_back": [
+   0.7926,
+   0.5889,
+   0.9778
+  ],
+  "unmet_alive_0": [
+   12.4062,
+   10.7188,
+   14.5633
+  ],
+  "unmet_alive_2": [
+   11.9688,
+   10.3438,
+   14.1875
+  ],
+  "unmet_alive_4": [
+   11.6562,
+   10.2188,
+   13.7188
+  ],
+  "unmet_grew": [
+   -0.75,
+   -1.7812,
+   0.125
+  ],
+  "unmet_alive_away": [
+   10.9688,
+   9.875,
+   12.5
+  ],
+  "unmet_many": [
+   3.1562,
+   2.9688,
+   3.3438
+  ],
+  "unmet_all": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_regain_knows": [
+   0.3813,
+   0.2562,
+   0.5062
+  ],
+  "unmet_regain_first": [
+   0.4653,
+   0.4031,
+   0.5299
+  ],
+  "unmet_regain_wait": [
+   3.0625,
+   2.4375,
+   3.6875
+  ],
+  "unmet_soon": [
+   0.2504,
+   0.2131,
+   0.2869
+  ],
+  "unmet_soon_new": [
+   0.2414,
+   0.2007,
+   0.2806
+  ],
+  "unmet_then": [
+   0.5563,
+   0.4915,
+   0.6179
+  ],
+  "unmet_then_new": [
+   0.5628,
+   0.4988,
+   0.6257
+  ],
+  "unmet_late": [
+   0.7609,
+   0.7178,
+   0.8021
+  ],
+  "unmet_late_new": [
+   0.7616,
+   0.7193,
+   0.802
+  ],
+  "unmet_third": [
+   0.621,
+   0.5901,
+   0.6514
+  ],
+  "unmet_stands": [
+   0.9039,
+   0.8711,
+   0.9305
+  ],
+  "unmet_knows": [
+   0.9031,
+   0.8695,
+   0.9312
+  ],
+  "unmet_first": [
+   0.7342,
+   0.7015,
+   0.7642
+  ],
+  "unmet_away_third": [
+   0.25,
+   0.1641,
+   0.336
+  ],
+  "unmet_away_first": [
+   0.3941,
+   0.3177,
+   0.474
+  ],
+  "unmet_away_stands": [
+   0.1875,
+   0.0938,
+   0.2812
+  ],
+  "unmet_away_knows": [
+   0.1875,
+   0.0938,
+   0.2812
+  ],
+  "unmet_stay_third": [
+   0.6589,
+   0.5547,
+   0.7682
+  ],
+  "unmet_stay_first": [
+   0.6936,
+   0.612,
+   0.7726
+  ],
+  "unmet_stay_stands": [
+   0.9375,
+   0.875,
+   0.9844
+  ],
+  "unmet_stay_knows": [
+   0.9375,
+   0.875,
+   0.9844
+  ],
+  "unmet_after_first": [
+   0.6842,
+   0.6615,
+   0.7057
+  ],
+  "unmet_away_before": [
+   0.3333,
+   0.3333,
+   0.3333
+  ],
+  "unmet_stay_before": [
+   0.6487,
+   0.5735,
+   0.7251
+  ],
+  "unmet_away_told": [
+   0.3333,
+   0.3333,
+   0.3333
+  ],
+  "unmet_stay_told": [
+   0.6719,
+   0.5961,
+   0.7402
+  ],
+  "unmet_away_held": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_away_lives": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_stay_held": [
+   0.9868,
+   0.9655,
+   0.9977
+  ],
+  "unmet_stay_lives": [
+   0.9896,
+   0.9688,
+   1.0
+  ],
+  "unmet_away_seat": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_away_had": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_knows_all": [
+   0.831,
+   0.781,
+   0.8677
+  ],
+  "unmet_knows_after": [
+   0.8997,
+   0.8779,
+   0.9139
+  ],
+  "unmet_kept": [
+   0.9961,
+   0.9883,
+   1.0
+  ],
+  "unmet_unseated": [
+   0.25,
+   0.1562,
+   0.3438
+  ],
+  "unmet_bends_to": [
+   3.4688,
+   2.9688,
+   3.9688
+  ],
+  "unmet_bends_off": [
+   0.8438,
+   0.5,
+   1.1875
+  ],
+  "unmet_bends_else": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_old_left": [
+   0.1933,
+   0.1107,
+   0.2837
+  ],
+  "unmet_old_right": [
+   5.195,
+   1.6851,
+   11.038
+  ],
+  "unmet_bent": [
+   4.3125,
+   3.6875,
+   4.9688
+  ],
+  "unmet_max_hz": [
+   19.6959,
+   17.7759,
+   21.7475
+  ],
+  "unmet_given": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "unmet_soon_back": [
+   0.3167,
+   0.1167,
+   0.5
+  ],
+  "unmet_then_back": [
+   0.575,
+   0.275,
+   0.8167
+  ],
+  "unmet_late_back": [
+   0.7987,
+   0.6304,
+   0.96
+  ],
+  "alive_0_long-unmet": [
+   2.8125,
+   0.875,
+   4.5312
+  ],
+  "alive_2_long-unmet": [
+   3.0,
+   0.625,
+   4.8438
+  ],
+  "alive_4_long-unmet": [
+   3.5625,
+   1.1875,
+   5.625
+  ],
+  "grew_long-unmet": [
+   0.75,
+   -0.6875,
+   2.3758
+  ],
+  "alive_away_long-unmet": [
+   1.2812,
+   -0.6562,
+   3.8125
+  ],
+  "many_long-unmet": [
+   0.875,
+   0.5,
+   1.1875
+  ],
+  "all_long-unmet": [
+   0.9062,
+   0.8125,
+   1.0
+  ],
+  "regain_knows_long-unmet": [
+   0.4563,
+   0.3,
+   0.6
+  ],
+  "regain_first_long-unmet": [
+   0.1917,
+   0.1142,
+   0.2694
+  ],
+  "regain_wait_long-unmet": [
+   -2.6562,
+   -3.4688,
+   -1.8117
+  ],
+  "soon_long-unmet": [
+   0.0019,
+   -0.0554,
+   0.0522
+  ],
+  "soon_new_long-unmet": [
+   0.0138,
+   -0.0439,
+   0.0662
+  ],
+  "then_long-unmet": [
+   0.0035,
+   -0.0628,
+   0.0672
+  ],
+  "then_new_long-unmet": [
+   -0.0081,
+   -0.0814,
+   0.0605
+  ],
+  "late_long-unmet": [
+   -0.0441,
+   -0.1202,
+   0.0217
+  ],
+  "late_new_long-unmet": [
+   -0.0479,
+   -0.1262,
+   0.0202
+  ],
+  "third_long-unmet": [
+   -0.0827,
+   -0.1288,
+   -0.0368
+  ],
+  "stands_long-unmet": [
+   -0.0742,
+   -0.1547,
+   -0.0117
+  ],
+  "knows_long-unmet": [
+   -0.0734,
+   -0.1547,
+   -0.0109
+  ],
+  "first_long-unmet": [
+   -0.0365,
+   -0.0797,
+   0.0028
+  ],
+  "away_third_long-unmet": [
+   0.1276,
+   -0.0026,
+   0.2552
+  ],
+  "away_first_long-unmet": [
+   0.1988,
+   0.1007,
+   0.303
+  ],
+  "away_stands_long-unmet": [
+   0.6719,
+   0.5312,
+   0.8125
+  ],
+  "away_knows_long-unmet": [
+   0.6562,
+   0.5,
+   0.7969
+  ],
+  "stay_third_long-unmet": [
+   -0.0234,
+   -0.1536,
+   0.1042
+  ],
+  "stay_first_long-unmet": [
+   -0.0339,
+   -0.1424,
+   0.0842
+  ],
+  "stay_stands_long-unmet": [
+   -0.1406,
+   -0.2188,
+   -0.0625
+  ],
+  "stay_knows_long-unmet": [
+   -0.1406,
+   -0.2188,
+   -0.0625
+  ],
+  "after_first_long-unmet": [
+   0.0396,
+   0.0081,
+   0.0672
+  ],
+  "away_before_long-unmet": [
+   0.3177,
+   0.2083,
+   0.4219
+  ],
+  "stay_before_long-unmet": [
+   -0.0307,
+   -0.1516,
+   0.0851
+  ],
+  "away_told_long-unmet": [
+   0.1024,
+   0.0312,
+   0.1771
+  ],
+  "stay_told_long-unmet": [
+   0.0237,
+   -0.07,
+   0.1273
+  ],
+  "away_held_long-unmet": [
+   0.1636,
+   0.1191,
+   0.2094
+  ],
+  "away_lives_long-unmet": [
+   0.25,
+   0.1875,
+   0.3229
+  ],
+  "stay_held_long-unmet": [
+   -0.0117,
+   -0.0634,
+   0.0293
+  ],
+  "stay_lives_long-unmet": [
+   -0.0104,
+   -0.0625,
+   0.0312
+  ],
+  "away_seat_long-unmet": [
+   0.9062,
+   0.8125,
+   1.0
+  ],
+  "away_had_long-unmet": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "knows_all_long-unmet": [
+   -0.0618,
+   -0.1365,
+   0.0031
+  ],
+  "knows_after_long-unmet": [
+   -0.0353,
+   -0.0906,
+   0.005
+  ],
+  "kept_long-unmet": [
+   0.004,
+   0.0,
+   0.0121
+  ],
+  "unseated_long-unmet": [
+   -0.1641,
+   -0.2891,
+   -0.0312
+  ],
+  "bends_to_long-unmet": [
+   0.4688,
+   -0.0938,
+   1.0312
+  ],
+  "bends_off_long-unmet": [
+   -0.125,
+   -0.5312,
+   0.2812
+  ],
+  "bends_else_long-unmet": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "old_left_long-unmet": [
+   0.015,
+   -0.079,
+   0.1093
+  ],
+  "old_right_long-unmet": [
+   -2.6534,
+   -8.384,
+   0.9476
+  ],
+  "bent_long-unmet": [
+   0.3438,
+   -0.5938,
+   1.2188
+  ],
+  "max_hz_long-unmet": [
+   0.0553,
+   -0.1034,
+   0.211
+  ],
+  "given_long-unmet": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "soon_back_long-unmet": [
+   -0.2,
+   -0.4167,
+   0.0167
+  ],
+  "then_back_long-unmet": [
+   -0.025,
+   -0.2167,
+   0.1667
+  ],
+  "late_back_long-unmet": [
+   -0.0476,
+   -0.1571,
+   0.08
+  ],
+  "alive_0_long-short": [
+   0.3438,
+   -1.0,
+   1.6875
+  ],
+  "alive_2_long-short": [
+   0.7188,
+   -0.9062,
+   2.625
+  ],
+  "alive_4_long-short": [
+   1.0938,
+   -0.407,
+   2.782
+  ],
+  "grew_long-short": [
+   0.75,
+   -0.875,
+   2.4383
+  ],
+  "alive_away_long-short": [
+   -1.3438,
+   -3.0312,
+   0.9688
+  ],
+  "many_long-short": [
+   0.0,
+   -0.375,
+   0.3438
+  ],
+  "all_long-short": [
+   -0.0312,
+   -0.1562,
+   0.0938
+  ],
+  "regain_knows_long-short": [
+   -0.0312,
+   -0.15,
+   0.0938
+  ],
+  "regain_first_long-short": [
+   -0.0448,
+   -0.1326,
+   0.042
+  ],
+  "regain_wait_long-short": [
+   0.125,
+   -0.4062,
+   0.6562
+  ],
+  "soon_long-short": [
+   -0.0319,
+   -0.0915,
+   0.0234
+  ],
+  "soon_new_long-short": [
+   -0.0336,
+   -0.0922,
+   0.0227
+  ],
+  "then_long-short": [
+   -0.0345,
+   -0.1022,
+   0.0303
+  ],
+  "then_new_long-short": [
+   -0.0383,
+   -0.1082,
+   0.0273
+  ],
+  "late_long-short": [
+   -0.0305,
+   -0.0944,
+   0.0276
+  ],
+  "late_new_long-short": [
+   -0.0369,
+   -0.1042,
+   0.026
+  ],
+  "third_long-short": [
+   -0.0352,
+   -0.0814,
+   0.0094
+  ],
+  "stands_long-short": [
+   -0.0273,
+   -0.1047,
+   0.0375
+  ],
+  "knows_long-short": [
+   -0.0312,
+   -0.1071,
+   0.032
+  ],
+  "first_long-short": [
+   -0.0275,
+   -0.0739,
+   0.0138
+  ],
+  "away_third_long-short": [
+   -0.1146,
+   -0.2656,
+   0.0521
+  ],
+  "away_first_long-short": [
+   -0.0599,
+   -0.1884,
+   0.0694
+  ],
+  "away_stands_long-short": [
+   0.0,
+   -0.1406,
+   0.1406
+  ],
+  "away_knows_long-short": [
+   -0.0156,
+   -0.1719,
+   0.1406
+  ],
+  "stay_third_long-short": [
+   0.1172,
+   -0.0703,
+   0.3099
+  ],
+  "stay_first_long-short": [
+   -0.2118,
+   -0.303,
+   -0.1198
+  ],
+  "stay_stands_long-short": [
+   -0.1406,
+   -0.2191,
+   -0.0625
+  ],
+  "stay_knows_long-short": [
+   -0.1406,
+   -0.2191,
+   -0.0625
+  ],
+  "after_first_long-short": [
+   -0.0142,
+   -0.0502,
+   0.0211
+  ],
+  "away_before_long-short": [
+   0.0469,
+   -0.1215,
+   0.217
+  ],
+  "stay_before_long-short": [
+   0.0272,
+   -0.0955,
+   0.1487
+  ],
+  "away_told_long-short": [
+   -0.1632,
+   -0.2865,
+   -0.0278
+  ],
+  "stay_told_long-short": [
+   0.0596,
+   -0.0469,
+   0.1725
+  ],
+  "away_held_long-short": [
+   -0.4801,
+   -0.5446,
+   -0.414
+  ],
+  "away_lives_long-short": [
+   -0.6354,
+   -0.7188,
+   -0.5417
+  ],
+  "stay_held_long-short": [
+   0.0075,
+   -0.0453,
+   0.0501
+  ],
+  "stay_lives_long-short": [
+   0.0,
+   -0.0521,
+   0.0417
+  ],
+  "away_seat_long-short": [
+   -0.0625,
+   -0.1875,
+   0.0625
+  ],
+  "away_had_long-short": [
+   0.0,
+   -0.0938,
+   0.0938
+  ],
+  "away_lost_long-short": [
+   0.0667,
+   0.0,
+   0.1667
+  ],
+  "knows_all_long-short": [
+   -0.0395,
+   -0.1081,
+   0.0159
+  ],
+  "knows_after_long-short": [
+   -0.012,
+   -0.067,
+   0.03
+  ],
+  "kept_long-short": [
+   0.0056,
+   0.0,
+   0.0142
+  ],
+  "unseated_long-short": [
+   0.0625,
+   -0.0078,
+   0.1484
+  ],
+  "bends_to_long-short": [
+   0.0625,
+   -0.3438,
+   0.4688
+  ],
+  "bends_off_long-short": [
+   0.5,
+   0.1875,
+   0.875
+  ],
+  "bends_else_long-short": [
+   -0.0312,
+   -0.0938,
+   0.0
+  ],
+  "old_left_long-short": [
+   0.0135,
+   -0.0679,
+   0.0977
+  ],
+  "old_right_long-short": [
+   -0.1742,
+   -1.7778,
+   1.2408
+  ],
+  "bent_long-short": [
+   0.5312,
+   0.0,
+   1.0938
+  ],
+  "max_hz_long-short": [
+   0.1319,
+   -0.135,
+   0.3903
+  ],
+  "given_long-short": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "soon_back_long-short": [
+   -0.0486,
+   -0.3056,
+   0.2222
+  ],
+  "then_back_long-short": [
+   -0.0556,
+   -0.2361,
+   0.1181
+  ],
+  "late_back_long-short": [
+   0.0991,
+   -0.0769,
+   0.2556
+  ],
+  "alive_0_short-unmet": [
+   2.4688,
+   0.5312,
+   4.375
+  ],
+  "alive_2_short-unmet": [
+   2.2812,
+   -0.2188,
+   4.375
+  ],
+  "alive_4_short-unmet": [
+   2.4688,
+   0.2812,
+   4.2188
+  ],
+  "grew_short-unmet": [
+   0.0,
+   -1.4375,
+   1.4375
+  ],
+  "alive_away_short-unmet": [
+   2.625,
+   1.4062,
+   3.75
+  ],
+  "many_short-unmet": [
+   0.875,
+   0.7188,
+   1.0312
+  ],
+  "all_short-unmet": [
+   0.9375,
+   0.8438,
+   1.0
+  ],
+  "regain_knows_short-unmet": [
+   0.4875,
+   0.35,
+   0.625
+  ],
+  "regain_first_short-unmet": [
+   0.2365,
+   0.1458,
+   0.324
+  ],
+  "regain_wait_short-unmet": [
+   -2.7812,
+   -3.4375,
+   -2.125
+  ],
+  "soon_short-unmet": [
+   0.0295,
+   -0.0218,
+   0.0815
+  ],
+  "soon_new_short-unmet": [
+   0.0431,
+   -0.0105,
+   0.1037
+  ],
+  "then_short-unmet": [
+   0.0371,
+   -0.0349,
+   0.1092
+  ],
+  "then_new_short-unmet": [
+   0.0295,
+   -0.0478,
+   0.1063
+  ],
+  "late_short-unmet": [
+   -0.0076,
+   -0.0554,
+   0.0386
+  ],
+  "late_new_short-unmet": [
+   -0.0047,
+   -0.0551,
+   0.045
+  ],
+  "third_short-unmet": [
+   -0.0475,
+   -0.0814,
+   -0.0134
+  ],
+  "stands_short-unmet": [
+   -0.0469,
+   -0.0773,
+   -0.0164
+  ],
+  "knows_short-unmet": [
+   -0.0422,
+   -0.0711,
+   -0.0133
+  ],
+  "first_short-unmet": [
+   -0.0089,
+   -0.0412,
+   0.0224
+  ],
+  "away_third_short-unmet": [
+   0.2422,
+   0.0781,
+   0.401
+  ],
+  "away_first_short-unmet": [
+   0.2587,
+   0.1241,
+   0.3863
+  ],
+  "away_stands_short-unmet": [
+   0.6719,
+   0.5312,
+   0.7969
+  ],
+  "away_knows_short-unmet": [
+   0.6719,
+   0.5312,
+   0.7969
+  ],
+  "stay_third_short-unmet": [
+   -0.1406,
+   -0.2943,
+   0.013
+  ],
+  "stay_first_short-unmet": [
+   0.178,
+   0.0677,
+   0.2873
+  ],
+  "stay_stands_short-unmet": [
+   0.0,
+   -0.0781,
+   0.0781
+  ],
+  "stay_knows_short-unmet": [
+   0.0,
+   -0.0781,
+   0.0781
+  ],
+  "after_first_short-unmet": [
+   0.0538,
+   0.0243,
+   0.084
+  ],
+  "stay_before_short-unmet": [
+   -0.0579,
+   -0.1632,
+   0.0457
+  ],
+  "away_before_short-unmet": [
+   0.2708,
+   0.1563,
+   0.3837
+  ],
+  "stay_told_short-unmet": [
+   -0.0359,
+   -0.1441,
+   0.0804
+  ],
+  "away_told_short-unmet": [
+   0.2656,
+   0.1354,
+   0.3854
+  ],
+  "stay_held_short-unmet": [
+   -0.0192,
+   -0.041,
+   -0.0076
+  ],
+  "stay_lives_short-unmet": [
+   -0.0104,
+   -0.0312,
+   0.0
+  ],
+  "away_held_short-unmet": [
+   0.6437,
+   0.5777,
+   0.7009
+  ],
+  "away_lives_short-unmet": [
+   0.8854,
+   0.8021,
+   0.9479
+  ],
+  "away_seat_short-unmet": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "away_had_short-unmet": [
+   0.9688,
+   0.9062,
+   1.0
+  ],
+  "knows_all_short-unmet": [
+   -0.0224,
+   -0.0585,
+   0.0247
+  ],
+  "knows_after_short-unmet": [
+   -0.0233,
+   -0.0354,
+   -0.0107
+  ],
+  "kept_short-unmet": [
+   -0.0015,
+   -0.0085,
+   0.0039
+  ],
+  "unseated_short-unmet": [
+   -0.2266,
+   -0.3203,
+   -0.1328
+  ],
+  "bends_to_short-unmet": [
+   0.4062,
+   -0.2188,
+   1.0
+  ],
+  "bends_off_short-unmet": [
+   -0.625,
+   -1.0,
+   -0.25
+  ],
+  "bends_else_short-unmet": [
+   0.0312,
+   0.0,
+   0.0938
+  ],
+  "old_left_short-unmet": [
+   0.0091,
+   -0.0982,
+   0.1101
+  ],
+  "old_right_short-unmet": [
+   0.0088,
+   -1.8145,
+   1.597
+  ],
+  "bent_short-unmet": [
+   -0.1875,
+   -0.9688,
+   0.5625
+  ],
+  "max_hz_short-unmet": [
+   -0.0766,
+   -0.3297,
+   0.1978
+  ],
+  "given_short-unmet": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "soon_back_short-unmet": [
+   -0.1417,
+   -0.4,
+   0.1167
+  ],
+  "then_back_short-unmet": [
+   0.0167,
+   -0.275,
+   0.3417
+  ],
+  "late_back_short-unmet": [
+   -0.122,
+   -0.2317,
+   -0.0124
+  ]
+ }
+}
