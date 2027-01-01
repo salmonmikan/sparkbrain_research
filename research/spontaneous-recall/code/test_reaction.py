@@ -62,3 +62,14 @@ def test_size_is_zero_for_chance_and_right_for_a_change():
     noise[:, :, 0] += 0.5
     got = reaction.size(noise).mean(0)
     assert abs(got[0] - 0.25 * 3 * 2 * 128) < 6 and abs(got[1:]).max() < 6
+
+
+def test_halves_take_the_chain_out_of_single_pokes():
+    rng = np.random.default_rng(1)
+    x = rng.integers(-3, 4, (1, 2, 2, reaction.REPS, 4, 5, 3, 2, 8)).astype(np.int8)
+    changed, rest = reaction.halves(x)
+    assert changed.shape == (1, 2, 2, 2, 5, 3, 2, 8)
+    half = reaction.REPS // 2
+    one = x[0, 1, 0, half:].astype(int).mean(0)  # second half, one life and path
+    assert np.allclose(changed[0, 1, 0, 1], one[0] - one[1] - one[2] + one[3])
+    assert np.allclose(rest[0, 1, 0, 1], one[2])

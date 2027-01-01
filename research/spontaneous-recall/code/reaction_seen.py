@@ -17,11 +17,12 @@ from recall import order
 def by_place(raw: dict[str, Any]) -> np.ndarray:
     """Taught order, 100 ms: whole-field answer of 0-50 ms per poked place (near, middle, far),
     changed part and answer at rest."""
-    x = raw["answers"] / (reaction.REPS / 2)
+    x = reaction.halves(raw["answers"])
     own = [
-        x[reaction.ARMS.index(p), :, i, :, :, 0, :, 0].sum(-1) for i, p in enumerate(reaction.PATHS)
+        x[:, reaction.ARMS.index(p), :, i, :, 0, :, 0].sum(-1).mean((1, 2))
+        for i, p in enumerate(reaction.PATHS)
     ]
-    return np.mean(own, (0, 1, 2))  # changed|rest, place
+    return np.mean(own, 0)  # changed|rest, place
 
 
 def main() -> None:

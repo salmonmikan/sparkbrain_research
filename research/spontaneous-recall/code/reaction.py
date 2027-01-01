@@ -40,8 +40,8 @@ def answers(f: Any, path: str, places: dict[str, range]) -> tuple[np.ndarray, np
     all spikes of the first 150 ms (before, unit) when no second poke comes."""
     first = order.poke(places[path[0]])
     away = ~np.isin(f.src, [f.receptors[r] for _, r, _ in first])
-    out = np.zeros((len(BEFORE), len(DELAYS), 3, len(WINDOWS), f.n), np.int16)
-    ran = np.zeros((len(BEFORE), f.n), np.int16)
+    out = np.zeros((len(BEFORE), len(DELAYS), 3, len(WINDOWS), f.n), int)
+    ran = np.zeros((len(BEFORE), f.n), int)
     for b, before in enumerate(BEFORE):
         g = f.branch()
         if before in ("stopped", "rest_cut"):
@@ -50,10 +50,10 @@ def answers(f: Any, path: str, places: dict[str, range]) -> tuple[np.ndarray, np
             g.inject(first)
         t, u = g.run(CUT_MS)
         g.cut(np.ones(len(f.w), bool))
-        ran[b] += np.bincount(u, minlength=f.n).astype(np.int16)
+        ran[b] += np.bincount(u, minlength=f.n)
         for d, ms in enumerate(DELAYS):
             t, u = g.run(ms - (g.t - f.t))
-            ran[b] += np.bincount(u[t - f.t < SEE_MS], minlength=f.n).astype(np.int16)
+            ran[b] += np.bincount(u[t - f.t < SEE_MS], minlength=f.n)
             seen = []
             for place in (None, *path):
                 h = g.branch()
@@ -69,7 +69,8 @@ def answers(f: Any, path: str, places: dict[str, range]) -> tuple[np.ndarray, np
 
 
 def life(args: tuple[int, str, int]) -> tuple[np.ndarray, np.ndarray]:
-    """Per path and half of the repetitions, summed: (changed by the chain | answer at rest)."""
+    """Every poke: answers (path, repetition, before, delay, place, window, unit) and the spikes
+    without a second poke (path, repetition, before, unit)."""
     seed, arm, topology = args
     physics = order.FieldPhysics(inhibition=recall.INHIBITION)
     _, old, new = recall.teach(seed, arm, topology, physics, 0)
@@ -79,16 +80,23 @@ def life(args: tuple[int, str, int]) -> tuple[np.ndarray, np.ndarray]:
     f.w = np.array([old.get((int(s), int(t)), x) for s, t, x in ends])
     order.lib().sim_weights(f.ptr, order._d(f.w))
     f.run(SETTLE_MS)
-    shape = (len(PATHS), 2, 2, len(DELAYS), 3, len(WINDOWS), f.n)
-    out, ran = np.zeros(shape, np.int16), np.zeros((len(PATHS), len(BEFORE), f.n), np.int16)
-    for k in range(REPS):
-        for p, path in enumerate(PATHS):
-            x, r = answers(f, path, order.PLACES)
-            out[p, 2 * k // REPS, 0] += (x[0] - x[1]) - (x[2] - x[3])
-            out[p, 2 * k // REPS, 1] += x[2]
-            ran[p] += r
+    got = []
+    for _ in range(REPS):
+        got.append([answers(f, path, order.PLACES) for path in PATHS])
         f.run(EVERY_MS)
-    return out, ran
+    out, ran = (np.array([[x[i] for x in rep] for rep in got]).swapaxes(0, 1) for i in (0, 1))
+    if max(np.abs(out).max(), ran.max()) > 127:
+        raise OverflowError("more spikes than int8 holds")
+    return out.astype(np.int8), ran.astype(np.int8)
+
+
+def halves(x: np.ndarray) -> np.ndarray:
+    """Spikes per repetition in the first and the second half of the repetitions.
+    (arm, life, path, repetition, before, delay, place, window, unit) ->
+    (changed by the chain | answer at rest, arm, life, path, half, delay, place, window, unit)"""
+    x = x.reshape(*x.shape[:3], 2, REPS // 2, *x.shape[4:]).sum(4, dtype=int)
+    chain, stopped, rest, rest_cut = np.moveaxis(x, 4, 0)
+    return np.array([(chain - stopped) - (rest - rest_cut), rest]) / (REPS / 2)
 
 
 def collect(seeds: list[int], topology: int, jobs: int) -> dict[str, Any]:
@@ -118,9 +126,8 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
     out: dict[str, Any] = {"topology": topology, "usable": bool(raw["usable"])}
     if not out["usable"]:
         return out
-    x = raw["answers"] / (REPS / 2)  # arm, life, path, half, changed|rest, delay, place, window, u
-    x = np.moveaxis(x, 4, 0)
-    ran = raw["ran"] / REPS
+    x = halves(raw["answers"])
+    ran = raw["ran"].sum(3, dtype=int) / REPS
     groups = [np.flatnonzero(raw["owner"] == j) for j in raw["who"]]
     for kind in KINDS:
         changed, rest, mid, far, here = [], [], [], [], []
