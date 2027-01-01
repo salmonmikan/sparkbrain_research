@@ -1,0 +1,135 @@
+{
+ "what": "post hoc, no lines: 240 s pooled over experiment 4 and 5 (64 wirings); change with age per world",
+ "mean_low_high": {
+  "pooled240__prefer_both__B_minus_S": [
+   1.4375,
+   -0.4219,
+   3.4062
+  ],
+  "pooled240__lean_left_minus_right_side__H_minus_B": [
+   0.0984,
+   -0.0262,
+   0.2162
+  ],
+  "pooled240__lean_left_minus_right_side__H_minus_S": [
+   0.1011,
+   -0.0359,
+   0.2353
+  ],
+  "pooled240__drop_own_minus_other__B_minus_S": [
+   -0.002,
+   -0.0146,
+   0.0106
+  ],
+  "pooled240__drop_own_minus_other__H_minus_S": [
+   0.0052,
+   -0.007,
+   0.0175
+  ],
+  "pooled240__lean__R_minus_L": [
+   0.1693,
+   0.098,
+   0.2423
+  ],
+  "age3840_minus_age240__prefer_any__R": [
+   -8.5938,
+   -13.7188,
+   -3.5938
+  ],
+  "age3840_minus_age240__prefer_any__L": [
+   -4.9062,
+   -11.3438,
+   1.75
+  ],
+  "age3840_minus_age240__prefer_any__B": [
+   -1.5,
+   -7.1875,
+   4.0625
+  ],
+  "age3840_minus_age240__prefer_any__H": [
+   -6.9062,
+   -12.5938,
+   -1.3125
+  ],
+  "age3840_minus_age240__prefer_any__S": [
+   -13.3125,
+   -20.0312,
+   -6.75
+  ],
+  "age3840_minus_age240__prefer_both__R": [
+   -1.7188,
+   -4.2188,
+   0.875
+  ],
+  "age3840_minus_age240__prefer_both__L": [
+   -1.5,
+   -3.6875,
+   0.75
+  ],
+  "age3840_minus_age240__prefer_both__B": [
+   -0.875,
+   -2.9688,
+   1.2812
+  ],
+  "age3840_minus_age240__prefer_both__H": [
+   -1.75,
+   -4.5938,
+   0.8125
+  ],
+  "age3840_minus_age240__prefer_both__S": [
+   -1.3125,
+   -3.5938,
+   0.875
+  ],
+  "age3840_minus_age240__order_read__R": [
+   -0.0358,
+   -0.0589,
+   -0.013
+  ],
+  "age3840_minus_age240__order_read__L": [
+   -0.0482,
+   -0.0759,
+   -0.0211
+  ],
+  "age3840_minus_age240__order_read__B": [
+   -0.0037,
+   -0.0253,
+   0.0163
+  ],
+  "age3840_minus_age240__order_read__H": [
+   -0.0317,
+   -0.0578,
+   -0.0073
+  ],
+  "age3840_minus_age240__order_read__S": [
+   -0.0373,
+   -0.0643,
+   -0.013
+  ],
+  "age3840_minus_age240__drop_control__R": [
+   0.1128,
+   0.0556,
+   0.1731
+  ],
+  "age3840_minus_age240__drop_control__L": [
+   0.1011,
+   0.0172,
+   0.1886
+  ],
+  "age3840_minus_age240__drop_control__B": [
+   0.0633,
+   -0.0003,
+   0.1299
+  ],
+  "age3840_minus_age240__drop_control__H": [
+   0.073,
+   0.0037,
+   0.138
+  ],
+  "age3840_minus_age240__drop_control__S": [
+   0.0646,
+   -0.0178,
+   0.1526
+  ]
+ }
+}

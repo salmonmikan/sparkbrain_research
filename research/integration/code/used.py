@@ -114,6 +114,10 @@ class Used:
             self.rounds(life, 0, new, 10**6, BUSY_MS, life.g.t // BLOCK_MS)
             life.run(BLOCK_MS - BUSY_MS)
 
+    def also(self, life: Any, hour: int) -> dict[str, Any]:
+        """Whatever else is read of the life at this hour."""
+        return {}
+
     def teach(self, life: Any, way: str, which: int) -> None:
         self.order(life, way)
         self.rounds(life, which, False, ROUNDS, 0, 99)
