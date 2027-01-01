@@ -501,3 +501,115 @@ result = "research/scene-or-rule/results/exp5_a/result.json"
 plan = "research/scene-or-rule/notes/exp5_plan_20270101.md"
 judged = "research/scene-or-rule/results/exp5_judged.json"
 line = "final.L7_no_scene_is_taken_for_new"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが 1 割外れる 2 時間 45 分の一生で、直した形（spare）の席が、変わっていない決まりを書き換えたのは約 0.6 回（もう 1 組では 0.3 回。直す前は 4.1・4.4 回）"
+metric = "bends_off__spare"
+value = 0.625
+tolerance = 0.8
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L1_fewer_rules_in_force_are_overwritten"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、14 分来なかった場面の席が戻る直前に残っていたのは、直した形で約 95%（もう 1 組では 98%）"
+metric = "away_seat__spare"
+value = 0.9531
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L2_a_scene_away_keeps_its_seat"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、直す前の形でも、来なかった場面の席は約 95%（もう 1 組では 92%）残っていて、直して増えたとは言えない"
+metric = "away_seat__clear"
+value = 0.9531
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L3_more_often_than_before"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、決まりが変わってから 5〜8 回目の訪問に、新しい続きがいちばん出たのは、直した形で約 51%（もう 1 組では 47%。直す前は 53%・49%）"
+metric = "then__spare"
+value = 0.5117
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L4_the_changed_rule_is_learned_no_worse"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、直した形が場面を分かっていたのは約 86%（もう 1 組では 86%。直す前は 88%・89%で、落ちないとは言いきれない）"
+metric = "knows__spare"
+value = 0.8555
+tolerance = 0.06
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L5_the_scene_is_known_no_worse"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、14 分来なかった場面が戻って 2 回目までに分かったのは、直した形で約 84%（もう 1 組では 91%。直す前は 83%・82%で、増えたとは言いきれない）"
+metric = "away_knows__spare"
+value = 0.8359
+tolerance = 0.1
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L7_known_when_it_comes_back"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2027-01-01
+statement = "同じ世界で、決まりが 8 回変わるあいだに増えた Spark は、直した形で約 1.4（もう 1 組では 1.1）"
+metric = "grew__spare"
+value = 1.4375
+tolerance = 1.0
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part tenth6 --seeds 15340 15356 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_a/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L8_the_sparks_do_not_pile_up"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きが外れない世界では、4 つの場面を順に 14 分ずつ休ませても、場面が分かる割合は直した形でも直す前でも約 100% で、2 つの形は同じ一生になる"
+metric = "knows__spare"
+value = 1.0
+tolerance = 0.03
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part none6 --seeds 15340 15352 --arms clear spare"
+result = "research/scene-or-rule/results/exp6_none/result.json"
+plan = "research/scene-or-rule/notes/exp6_plan_20270101.md"
+judged = "research/scene-or-rule/results/exp6_judged.json"
+line = "final.L9_no_worse_without_exceptions"
