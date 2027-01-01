@@ -497,3 +497,170 @@ value = 0.0286
 tolerance = 0.04
 command = "python research/integration/code/regate.py --out {out} --across research/integration/results/exp4/main --rerun"
 result = "research/integration/results/exp4/main/result.json"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎日が同じ 3 組だけなら、6 時間使った場でも、教えた順は 1 時間後に半分より約 16 ポイント多く残る（98.75% 区間 9〜24）"
+metric = "memory_order_6_same"
+value = 0.1628
+tolerance = 0.08
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "same_6.memory_order_6"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎日が同じ 3 組だけなら、6 時間使った場でも、教えた続きは 1 時間後に半分より約 32 ポイント多く残る（27〜36）"
+metric = "memory_cont_6_same"
+value = 0.3167
+tolerance = 0.05
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "same_6.memory_cont_6"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあと、順の 1 時間の記憶の線は決まらない（約 −6 ポイント、区間 −11〜0）"
+metric = "memory_order_6_ready"
+value = -0.0566
+tolerance = 0.06
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "ready_6.memory_order_6"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあとも、新しい順は生まれたての半分より約 25 ポイント多く入る（17〜33）"
+metric = "learn_order_6_ready"
+value = 0.2512
+tolerance = 0.09
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "ready_6.learn_order_6"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあとも、新しい続きは生まれたての半分より約 16 ポイント多く入る（11〜22）"
+metric = "learn_cont_6_ready"
+value = 0.1612
+tolerance = 0.06
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "ready_6.learn_cont_6"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあとも、続きは 1 時間後に半分より約 8 ポイント多く残る（3〜14）"
+metric = "memory_cont_6_ready"
+value = 0.0838
+tolerance = 0.06
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "ready_6.memory_cont_6"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間のあとも、変わった規則に 10 分で合わせる（新しい続き − 古い続きが約 21 ポイント、13〜28）"
+metric = "adapt_6_ready"
+value = 0.2053
+tolerance = 0.08
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "ready_6.adapt_6"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 つの切り替えをオフにすると、6 時間後の順の学習の線は決まらない（約 5 ポイント、−3〜12）"
+metric = "learn_order_6_off"
+value = 0.0469
+tolerance = 0.08
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+plan = "research/integration/notes/exp5_plan_20270101.md"
+judged = "research/integration/results/exp5/judged.json"
+line = "off_6.learn_order_6"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間の順の記憶は、毎時間ちがう組が来ると、同じ 3 組だけのときより約 22 ポイント低い"
+metric = "memory_order_6_ready_less_same"
+value = -0.2193
+tolerance = 0.08
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間の続きの記憶は、毎時間ちがう組が来ると、同じ 3 組だけのときより約 23 ポイント低い"
+metric = "memory_cont_6_ready_less_same"
+value = -0.2329
+tolerance = 0.06
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2027-01-01
+statement = "6 時間使った場に入る順は、2 つの切り替えがあるほうが約 20 ポイント多い（学習の線で比べて）"
+metric = "learn_order_6_ready_less_off"
+value = 0.2043
+tolerance = 0.12
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2027-01-01
+statement = "5 時間目に教えた順が 1 時間後に残る量には、2 つの切り替えのありなしで差が見えない（約 −2 ポイント、−7〜4）"
+metric = "order_hour_5_ready_less_off"
+value = -0.0156
+tolerance = 0.06
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2027-01-01
+statement = "毎時間ちがう組が来る 6 時間で、Spark は約 21 までふえる"
+metric = "sparks_6_ready"
+value = 21.2639
+tolerance = 1.0
+command = "python research/integration/code/days.py --out {out} --need 72 --across research/integration/results/exp5/main --rerun"
+result = "research/integration/results/exp5/main/result.json"

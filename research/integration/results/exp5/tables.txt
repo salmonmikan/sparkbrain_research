@@ -1,0 +1,213 @@
+72 wirings
+
+order: young, taught_1, taught_2, taught_5, taught_6, hour_1, hour_5, silent_1, silent_5
+| ready | 64 [57, 71] | 69 [63, 76] | 68 [61, 74] | 59 [52, 67] | 57 [49, 65] | 38 [32, 44] | 24 [19, 29] | 3 [1, 5] | 3 [2, 5] |
+| same | 64 [57, 71] | 68 [61, 75] | 72 [65, 78] | 73 [66, 80] | 69 [62, 76] | 52 [45, 59] | 53 [46, 59] | 3 [1, 5] | 3 [1, 5] |
+| off | 63 [56, 70] | 45 [37, 53] | 48 [40, 56] | 37 [29, 45] | 36 [28, 44] | 42 [36, 48] | 26 [21, 30] | 20 [15, 25] | 14 [9, 19] |
+
+middle: young, taught_1, taught_2, taught_5, taught_6, hour_1, hour_5, silent_1, silent_5
+| ready | 81 [76, 85] | 77 [69, 84] | 75 [69, 81] | 71 [64, 78] | 69 [61, 77] | 59 [53, 65] | 42 [36, 47] | 15 [10, 20] | 17 [12, 21] |
+| same | 81 [76, 85] | 76 [70, 82] | 81 [75, 86] | 77 [71, 84] | 77 [71, 83] | 69 [64, 74] | 66 [60, 71] | 16 [11, 20] | 14 [10, 19] |
+| off | 83 [78, 89] | 74 [67, 81] | 75 [67, 82] | 59 [51, 67] | 60 [52, 69] | 56 [50, 63] | 40 [34, 45] | 58 [50, 65] | 44 [36, 52] |
+
+links: young, taught_1, taught_2, taught_5, taught_6, hour_1, hour_5, silent_1, silent_5
+| ready | 53 [43, 62] | 40 [32, 48] | 37 [28, 46] | 35 [26, 44] | 36 [27, 45] | 3 [-0, 6] | 3 [0, 5] | 0 [0, 0] | 0 [0, 0] |
+| same | 53 [43, 62] | 38 [29, 47] | 38 [29, 48] | 39 [30, 48] | 36 [26, 45] | 3 [-1, 7] | 2 [-1, 5] | 0 [0, 0] | 0 [0, 0] |
+| off | 6 [1, 12] | 4 [-1, 9] | 4 [-0, 9] | 4 [-1, 8] | 8 [1, 14] | -0 [-2, 1] | -0 [-1, 1] | 0 [0, 0] | 0 [0, 0] |
+
+cont: young, taught_1, taught_2, taught_5, taught_6, hour_1, hour_5, silent_1, silent_5
+| ready | 65 [61, 68] | 63 [60, 66] | 61 [56, 66] | 58 [53, 64] | 48 [43, 54] | 59 [54, 63] | 37 [32, 43] | 7 [5, 10] | 10 [7, 12] |
+| same | 65 [61, 68] | 64 [59, 68] | 64 [60, 68] | 65 [61, 69] | 65 [61, 69] | 65 [61, 69] | 64 [60, 69] | 10 [8, 13] | 8 [6, 10] |
+| off | 70 [64, 76] | 64 [57, 70] | 52 [45, 58] | 42 [34, 50] | 38 [29, 46] | 59 [54, 64] | 38 [34, 43] | 23 [19, 27] | 17 [13, 21] |
+
+lines
+| learn_order_1 | 37 [31, 44] yes | 36 [28, 43] yes | 13 [6, 21] yes |
+| learn_cont_1 | 31 [27, 34] yes | 31 [27, 35] yes | 29 [22, 35] yes |
+| adapt_1 | 32 [26, 39] yes | 35 [28, 41] yes | 42 [34, 50] yes |
+| adapt_back_1 | 29 [23, 34] yes | 34 [28, 41] yes | 40 [32, 47] yes |
+| learn_order_2 | 36 [29, 42] yes | 39 [33, 46] yes | 16 [8, 25] yes |
+| learn_cont_2 | 28 [24, 33] yes | 32 [28, 36] yes | 17 [10, 24] yes |
+| memory_order_2 | 3 [-3, 10] undecided | 18 [10, 26] yes | 19 [13, 26] no use |
+| memory_cont_2 | 27 [23, 32] yes | 33 [29, 37] yes | 27 [22, 32] yes |
+| adapt_2 | 31 [25, 38] yes | 36 [30, 42] yes | 37 [28, 46] yes |
+| adapt_back_2 | 32 [24, 39] yes | 39 [32, 46] yes | 34 [25, 43] yes |
+| learn_order_6 | 25 [17, 33] yes | 37 [30, 44] yes | 5 [-3, 12] undecided |
+| learn_cont_6 | 16 [11, 22] yes | 33 [29, 36] yes | 3 [-6, 11] undecided |
+| memory_order_6 | -6 [-11, 0] undecided | 16 [9, 24] yes | 7 [2, 12] no use |
+| memory_cont_6 | 8 [3, 14] yes | 32 [27, 36] yes | 17 [13, 22] no use |
+| adapt_6 | 21 [13, 28] yes | 38 [31, 45] yes | 25 [18, 32] yes |
+| adapt_back_6 | 21 [15, 28] yes | 42 [35, 49] yes | 29 [21, 36] yes |
+
+must fail
+| untaught_order_1 | -32 [-36, -29] | -32 [-36, -29] | -32 [-35, -28] |
+| untaught_order_2 | -32 [-36, -29] | -32 [-36, -29] | -32 [-35, -28] |
+| untaught_order_6 | -32 [-36, -29] | -32 [-36, -29] | -32 [-35, -28] |
+| untaught_cont_1 | -32 [-34, -29] | -31 [-34, -29] | -35 [-39, -31] |
+| untaught_cont_2 | -31 [-34, -28] | -32 [-35, -30] | -33 [-37, -29] |
+| untaught_cont_6 | -32 [-35, -30] | -33 [-35, -30] | -34 [-38, -30] |
+| unused_order_2 | -31 [-35, -28] | -31 [-35, -27] | -2 [-8, 3] |
+| unused_order_6 | -26 [-31, -22] | -33 [-37, -29] | -5 [-10, 0] |
+| unused_cont_2 | -24 [-27, -21] | -22 [-25, -19] | -9 [-13, -5] |
+| unused_cont_6 | -20 [-22, -17] | -24 [-27, -22] | -4 [-9, 1] |
+| unchanged_1 | -65 [-72, -57] | -67 [-75, -60] | -66 [-72, -59] |
+| unchanged_2 | -60 [-67, -53] | -70 [-76, -63] | -60 [-69, -51] |
+| unchanged_6 | -41 [-48, -34] | -70 [-78, -63] | -41 [-48, -33] |
+ready_1 yes calm True wirings with all 0.806
+ready_2 undecided calm True wirings with all 0.389
+ready_6 undecided calm True wirings with all 0.097
+same_1 yes calm True wirings with all 0.806
+same_2 yes calm True wirings with all 0.625
+same_6 yes calm True wirings with all 0.722
+off_1 yes calm True wirings with all 0.542
+off_2 undecided calm True wirings with all 0.403
+off_6 undecided calm True wirings with all 0.139
+
+differences
+learn_order_1_ready_less_same 2 [-6, 9] 
+learn_cont_1_ready_less_same -1 [-6, 4] 
+adapt_1_ready_less_same -2 [-8, 4] 
+adapt_back_1_ready_less_same -5 [-12, 1] 
+learn_order_2_ready_less_same -4 [-12, 5] 
+learn_cont_2_ready_less_same -4 [-8, 1] 
+memory_order_2_ready_less_same -15 [-22, -7] clear
+memory_cont_2_ready_less_same -6 [-10, -1] clear
+adapt_2_ready_less_same -5 [-11, 2] 
+adapt_back_2_ready_less_same -7 [-16, 1] 
+learn_order_6_ready_less_same -12 [-20, -3] clear
+learn_cont_6_ready_less_same -17 [-22, -11] clear
+memory_order_6_ready_less_same -22 [-30, -14] clear
+memory_cont_6_ready_less_same -23 [-29, -18] clear
+adapt_6_ready_less_same -17 [-26, -9] clear
+adapt_back_6_ready_less_same -21 [-30, -12] clear
+order_young_ready_less_same 0 [0, 0] 
+order_taught_1_ready_less_same 2 [-6, 9] 
+order_taught_2_ready_less_same -4 [-12, 5] 
+order_taught_5_ready_less_same -13 [-23, -4] clear
+order_taught_6_ready_less_same -12 [-20, -3] clear
+order_hour_1_ready_less_same -14 [-21, -7] clear
+order_hour_5_ready_less_same -29 [-36, -22] clear
+cont_young_ready_less_same 0 [0, 0] 
+cont_taught_1_ready_less_same -1 [-6, 4] 
+cont_taught_2_ready_less_same -4 [-8, 1] 
+cont_taught_5_ready_less_same -7 [-12, -2] clear
+cont_taught_6_ready_less_same -17 [-22, -11] clear
+cont_hour_1_ready_less_same -6 [-11, -2] clear
+cont_hour_5_ready_less_same -27 [-32, -21] clear
+learn_order_1_ready_less_off 24 [14, 34] clear
+learn_cont_1_ready_less_off 2 [-5, 9] 
+adapt_1_ready_less_off -10 [-17, -2] clear
+adapt_back_1_ready_less_off -11 [-18, -4] clear
+learn_order_2_ready_less_off 19 [8, 30] clear
+learn_cont_2_ready_less_off 12 [4, 19] clear
+memory_order_2_ready_less_off -16 [-23, -9] clear
+memory_cont_2_ready_less_off 0 [-4, 5] 
+adapt_2_ready_less_off -6 [-13, 1] 
+adapt_back_2_ready_less_off -2 [-11, 6] 
+learn_order_6_ready_less_off 20 [9, 32] clear
+learn_cont_6_ready_less_off 14 [6, 21] clear
+memory_order_6_ready_less_off -13 [-20, -6] clear
+memory_cont_6_ready_less_off -9 [-16, -2] clear
+adapt_6_ready_less_off -5 [-13, 3] 
+adapt_back_6_ready_less_off -7 [-15, 1] 
+order_young_ready_less_off 1 [-9, 12] 
+order_taught_1_ready_less_off 25 [15, 34] clear
+order_taught_2_ready_less_off 20 [10, 30] clear
+order_taught_5_ready_less_off 22 [11, 34] clear
+order_taught_6_ready_less_off 21 [9, 33] clear
+order_hour_1_ready_less_off -4 [-10, 2] 
+order_hour_5_ready_less_off -2 [-7, 4] 
+cont_young_ready_less_off -5 [-12, 2] 
+cont_taught_1_ready_less_off -1 [-7, 6] 
+cont_taught_2_ready_less_off 9 [2, 16] clear
+cont_taught_5_ready_less_off 16 [8, 24] clear
+cont_taught_6_ready_less_off 11 [3, 19] clear
+cont_hour_1_ready_less_off -0 [-4, 4] 
+cont_hour_5_ready_less_off -1 [-6, 4] 
+
+the field
+ready 1 {'hz_high': 5.09, 'fullest': 56.6, 'grown': 783.25, 'sparks': 6.03}
+ready 2 {'hz_high': 5.09, 'fullest': 56.6, 'grown': 750.69, 'sparks': 9.08}
+ready 6 {'hz_high': 5.09, 'fullest': 56.6, 'grown': 659.39, 'sparks': 21.26}
+same 1 {'hz_high': 5.1, 'fullest': 56.6, 'grown': 796.38, 'sparks': 3.01}
+same 2 {'hz_high': 5.1, 'fullest': 56.6, 'grown': 794.4, 'sparks': 3.03}
+same 6 {'hz_high': 5.1, 'fullest': 56.6, 'grown': 758.75, 'sparks': 3.06}
+off 1 {'hz_high': 5.18, 'fullest': 56.61, 'grown': 0.0, 'sparks': 6.03}
+off 2 {'hz_high': 5.19, 'fullest': 56.61, 'grown': 0.0, 'sparks': 9.14}
+off 6 {'hz_high': 5.19, 'fullest': 56.61, 'grown': 0.0, 'sparks': 21.9}
+
+what is left of each past hour's own pairs
+ready: at 1 h, of hour 1 72 [65, 79]
+ready: at 2 h, of hour 1 69 [63, 75]
+ready: at 2 h, of hour 2 65 [59, 71]
+ready: at 5 h, of hour 1 49 [41, 57]
+ready: at 5 h, of hour 2 49 [43, 55]
+ready: at 5 h, of hour 3 53 [48, 59]
+ready: at 5 h, of hour 4 50 [43, 57]
+ready: at 5 h, of hour 5 48 [41, 54]
+ready: at 6 h, of hour 1 47 [40, 54]
+ready: at 6 h, of hour 2 45 [39, 51]
+ready: at 6 h, of hour 3 48 [42, 54]
+ready: at 6 h, of hour 4 45 [38, 53]
+ready: at 6 h, of hour 5 42 [37, 48]
+ready: at 6 h, of hour 6 43 [38, 49]
+off: at 1 h, of hour 1 66 [60, 71]
+off: at 2 h, of hour 1 68 [62, 74]
+off: at 2 h, of hour 2 67 [60, 74]
+off: at 5 h, of hour 1 46 [39, 54]
+off: at 5 h, of hour 2 47 [41, 53]
+off: at 5 h, of hour 3 51 [44, 58]
+off: at 5 h, of hour 4 50 [44, 57]
+off: at 5 h, of hour 5 43 [36, 50]
+off: at 6 h, of hour 1 37 [31, 42]
+off: at 6 h, of hour 2 42 [35, 49]
+off: at 6 h, of hour 3 40 [34, 46]
+off: at 6 h, of hour 4 41 [35, 47]
+off: at 6 h, of hour 5 44 [37, 51]
+off: at 6 h, of hour 6 43 [37, 49]
+
+afterwards
+ready: order, taught_1 - young 5 [-3, 14]
+ready: cont, taught_1 - young -2 [-6, 3]
+ready: order, taught_2 - young 3 [-5, 12]
+ready: cont, taught_2 - young -4 [-9, 1]
+ready: order, taught_5 - young -5 [-13, 4]
+ready: cont, taught_5 - young -6 [-12, -1]
+ready: order, taught_6 - young -7 [-17, 3]
+ready: cont, taught_6 - young -16 [-22, -10]
+ready: order, taught_6 - taught_1 -12 [-23, -2]
+ready: cont, taught_6 - taught_1 -14 [-20, -9]
+ready: order, hour_1 - taught_1 -32 [-40, -23]
+ready: cont, hour_1 - taught_1 -4 [-9, 1]
+ready: order, hour_5 - taught_5 -35 [-44, -27]
+ready: cont, hour_5 - taught_5 -21 [-27, -14]
+ready: adapt, 6 - 1 -12 [-21, -3]
+same: order, taught_1 - young 4 [-6, 13]
+same: cont, taught_1 - young -1 [-5, 4]
+same: order, taught_2 - young 7 [-1, 15]
+same: cont, taught_2 - young -0 [-5, 4]
+same: order, taught_5 - young 9 [-1, 19]
+same: cont, taught_5 - young 1 [-4, 5]
+same: order, taught_6 - young 5 [-4, 14]
+same: cont, taught_6 - young 0 [-4, 5]
+same: order, taught_6 - taught_1 1 [-7, 9]
+same: cont, taught_6 - taught_1 1 [-3, 6]
+same: order, hour_1 - taught_1 -16 [-26, -6]
+same: cont, hour_1 - taught_1 1 [-4, 7]
+same: order, hour_5 - taught_5 -20 [-30, -10]
+same: cont, hour_5 - taught_5 -1 [-7, 5]
+same: adapt, 6 - 1 3 [-2, 9]
+off: order, taught_1 - young -18 [-27, -10]
+off: cont, taught_1 - young -6 [-14, 1]
+off: order, taught_2 - young -15 [-25, -5]
+off: cont, taught_2 - young -18 [-27, -10]
+off: order, taught_5 - young -26 [-36, -16]
+off: cont, taught_5 - young -28 [-36, -19]
+off: order, taught_6 - young -27 [-36, -18]
+off: cont, taught_6 - young -32 [-42, -23]
+off: order, taught_6 - taught_1 -9 [-19, 2]
+off: cont, taught_6 - taught_1 -26 [-34, -18]
+off: order, hour_1 - taught_1 -3 [-12, 6]
+off: cont, hour_1 - taught_1 -5 [-11, 2]
+off: order, hour_5 - taught_5 -11 [-19, -4]
+off: cont, hour_5 - taught_5 -4 [-11, 4]
+off: adapt, 6 - 1 -16 [-25, -8]
