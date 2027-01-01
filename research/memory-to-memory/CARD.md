@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "実験中"
 bench = []
 branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result"]
-prs = [432, 435, 436, 441, 442]
+prs = [432, 435, 436, 441, 442, 448]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
