@@ -32,6 +32,7 @@ from seats import NEAR
 from shed import Shed, Shedding
 from spare import Spare, Sparing
 from steady import Steady, Steadying
+from twice import Doubling, Twice
 
 
 @dataclass(frozen=True)
@@ -55,12 +56,15 @@ PLANS = {
     # experiment 6: each of the four scenes goes away once
     "tenth6": Away(160, 60, 8, 20, ("clear", "spare"), odd=0.1, rounds=4),
     "none6": Away(160, 60, 8, 20, ("clear", "spare"), rounds=4),
+    # experiment 7: the same world, and the mend of what experiment 6 made worse
+    "tenth7": Away(160, 60, 8, 20, ("clear", "spare", "twice"), odd=0.1, rounds=4),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
     "steady": Steadying(), "stay": Steadying(row=0),
     "clear": Clearing(), "plain": Clearing(alone=False),  # experiment 5
     "spare": Sparing(),  # experiment 6
+    "twice": Doubling(),  # experiment 7
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
@@ -135,7 +139,8 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
     odd = lot.random((n, 6)) < plan.odd
     other = lot.integers(1, 3, (n, 6))
     way = WAYS[name.split("_")[0]]
-    kinds = ((Sparing, Spare), (Clearing, Clear), (Steadying, Steady), (Shedding, Shed))
+    kinds = ((Doubling, Twice), (Sparing, Spare), (Clearing, Clear), (Steadying, Steady),
+             (Shedding, Shed))  # fmt: skip
     kind = next(k for shape, k in kinds if isinstance(way, shape))
     life = kind(seed, way, total, seed)
     ears = list(life.ears)
@@ -276,7 +281,9 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     visit after the last change; kept: at the end of a stretch, share of the scenes that did not
     change in it, and had a seat with their rules at its beginning, that still have one
     bends_to, _off, _else: how often a seat took a pair that its scene has now, took another
-    instead of one that its scene still has, neither"""
+    instead of one that its scene still has, neither
+    From experiment 7 on: unseated: share of the changes after which, at the end of the stretch, no
+    seat has exactly the three rules that the changed scene has now"""
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
     turn, start = ends[-1], ends[-1] + plan.away
@@ -352,10 +359,11 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     if "began" in row:
         q["knows_after"] = float(np.mean(row["knew"][turn:]))
         for k, (s, *_) in enumerate(row["changes"], 1):
+            put("unseated", float(not seated(s, sets[k], k)))
             for x in set(range(4)) - {s}:
                 if seated(x, sets[k], k - 1):
                     put("kept", float(seated(x, sets[k], k)))
-        q["kept"] = float(np.mean(got["kept"]))
+        q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated")}
         q |= dict(zip(("bends_to", "bends_off", "bends_else"), bends(row), strict=True))
     ten = 600_000
     old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
