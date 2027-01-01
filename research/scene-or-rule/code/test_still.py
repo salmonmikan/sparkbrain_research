@@ -84,11 +84,15 @@ def test_a_seat_can_still_be_given_up() -> None:
     """Still must not hide a method of the field below: a seat that is left is open again."""
     below = {k for c in Still.__mro__[1:-1] for k in vars(c) if not k.startswith("__")}
     assert {k for k in vars(Still) if not k.startswith("__")} & below <= {"touch", "shape"}
-    life = grown()
+    life = Still(SEED, WAYS["kind"], 400_000, SEED)
+    w = World(life)
+    while len(life.free) == len(life.ears):
+        w.visit(int(w.rng.integers(0, 3)))
     ear = next(e for e in life.ears if e not in life.free)
     life.leave(ear, list(life.hints).index(ear), life.g.t)
-    life.run(500)
-    assert ear in life.free or life.taken[-1][1] == ear
+    assert ear in life.free and life.gone[-1][1] == ear
+    w.visit(0)
+    w.visit(1)  # and it goes on
 
 
 def test_the_lines_can_be_read_from_rows(tmp_path: Path) -> None:
