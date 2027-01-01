@@ -5,8 +5,8 @@ question = "別々に覚えた記憶どうしが、刺激なしでつながり�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3"]
-prs = [432, 435, 436, 441]
+branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result"]
+prs = [432, 435, 436, 441, 442, 448]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -24,8 +24,10 @@ updated = 2027-01-01
 - **実験 2（[報告](notes/exp2_20270101.md)、C006〜C011）**: 新しい配線 48 通りで、5 つの線をすべて満たした。
   途中が似ているだけでもつながる。差は、4・3・2・0 か所が同じとき 20.6・16.7・12.8・6.1 ポイント。
   1 か所も同じでない「すぐ隣」でも少しつながった。[小さな試し 2](notes/tries2_20270101.md) の見立てとは違う。どこで切れるかは見えていない。
-- **小さな試し 3（[記録](notes/tries3_20270101.md)、証拠ではない）**: 記憶を 3 つ別々に教えても、弱いながら最後まで届くように見えた。
-- **実験 3（[計画と線](notes/exp3_plan_20270101.md)）**: 新しい配線 64 通りで計算中。
+- **小さな試し 3（[記録](notes/tries3_20270101.md)、証拠ではない）**: 記憶を 3 つ別々に教えても、弱いながら最後まで届くように見えた（21 配線のうち 19）。本番では、そこまでそろわなかった。
+- **実験 3（[報告](notes/exp3_20270101.md)、C012〜C016）**: 新しい配線 64 通りで、4 つの線のうち 3 つ。**3 つつないで届くとは言えない。**
+  平均では自分の道の終わりが 6.6 ポイント多く出るが、0 より上の配線は 46 で、線の 48 に足りない。1 つ進むごとに弱くなる（20.8・11.7・6.6）。
+  教えた向きのおかげで、途中を通ることは言える。
 
 ## 決まったこと
 
