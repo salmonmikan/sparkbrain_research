@@ -58,6 +58,9 @@ PLANS = {
     "none6": Away(160, 60, 8, 20, ("clear", "spare"), rounds=4),
     # experiment 7: the same world, and the mend of what experiment 6 made worse
     "tenth7": Away(160, 60, 8, 20, ("clear", "spare", "twice"), odd=0.1, rounds=4),
+    # experiment 8: the same worlds; a Spark that fires holds the other rests back harder
+    "tenth8": Away(160, 60, 8, 20, ("twice", "firm"), odd=0.1, rounds=4),
+    "none8": Away(160, 60, 8, 20, ("twice", "firm"), rounds=4),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
@@ -65,6 +68,7 @@ WAYS: dict[str, Shedding] = {
     "clear": Clearing(), "plain": Clearing(alone=False),  # experiment 5
     "spare": Sparing(),  # experiment 6
     "twice": Doubling(),  # experiment 7
+    "firm": Doubling(hush=2.0),  # experiment 8
 }  # fmt: skip
 ARMS = [*WAYS, *(f"{w}_calm" for w in WAYS)]  # calm: no rule ever changes
 
