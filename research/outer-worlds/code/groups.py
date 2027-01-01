@@ -108,8 +108,8 @@ def give(lab: Field, w: Any, direction: int, start: int) -> np.ndarray:
     return np.minimum(lab.run(EVENT_MS), 255)
 
 
-def one_field(job: tuple[int, str, str, int, int, str]) -> str:
-    seed, world, rule, reps, rear_ms, out = job
+def grow(seed: int, world: str, rule: str, rear_ms: int) -> tuple[Any, Any]:
+    """Live the world under the rule from birth. Returns the wiring and the grown state."""
     w = net(seed)
     life = cause.living(w, seed, rear.SETTLE_MS + rear_ms, rule)
     life.run(rear.SETTLE_MS)
@@ -120,7 +120,29 @@ def one_field(job: tuple[int, str, str, int, int, str]) -> str:
         life.lib.sim_inject(life.ptr, 4, _d([i * float(STEP_MS) for i in range(4)]),
                             _i([w.receptors[r] for r in order]), _d([pilot.CURRENT] * 4))
     life.run(rear_ms - at)
-    grown = life.state()
+    return w, life.state()
+
+
+def one_field(job: tuple[int, str, str, int, int, str]) -> str:
+    seed, world, rule, reps, rear_ms, out = job
+    w, grown = grow(seed, world, rule, rear_ms)
+    path = Path(out) / "raw" / f"{rule}_seed{seed}_{world}.npz"
+    return in_the_lab(w, seed, grown, reps, path)
+
+
+def places(seed: int, n: int) -> np.ndarray:
+    """Where each unit of the wiring sits: (column, row)."""
+    units = LiveField(FieldPhysics(exc_gain=3.0), noise_seed=0, topology_seed=seed).field.units
+    return np.array([(units[u].x, units[u].y) for u in range(n)])
+
+
+def columns(seed: int, n: int) -> np.ndarray:
+    return places(seed, n)[:, 0]
+
+
+def in_the_lab(w: Any, seed: int, grown: Any, reps: int, path: Path) -> str:
+    """Freeze the grown field, give it the strokes, choose the groups on the first half and
+    silence each on the second. Saves the raw counts to ``path``."""
     inner = np.setdiff1d(np.arange(w.n), w.receptors)
 
     def lab(half: int, rests: np.ndarray, mute: Any = ()) -> Field:
@@ -137,8 +159,7 @@ def one_field(job: tuple[int, str, str, int, int, str]) -> str:
     for k, (g, s) in enumerate(rows_a):
         half_a[k] = give(first, w, int(g), int(s))
         first.run(int(rests_a[k]))
-    units = LiveField(FieldPhysics(exc_gain=3.0), noise_seed=0, topology_seed=seed).field.units
-    xy = np.array([(units[u].x, units[u].y) for u in range(w.n)])
+    xy = places(seed, w.n)
     pool = inner[w.excit[inner] & judged(xy[inner, 0])]
     sets = rear.groups(preference(half_a.astype(float), rows_a, xy[:, 0]), half_a.mean(0), inner,
                        pool)
@@ -149,7 +170,6 @@ def one_field(job: tuple[int, str, str, int, int, str]) -> str:
         for i, f in enumerate(labs):
             half_b[i, k] = give(f, w, int(g), int(s))
             f.run(int(rests_b[k]))
-    path = Path(out) / "raw" / f"{rule}_seed{seed}_{world}.npz"
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         path, half_a=half_a, rows_a=rows_a, half_b=half_b, rows_b=rows_b, inner=inner,
