@@ -15,11 +15,13 @@
   "K_h_self_carries_the_worlds_mark": false,
   "K_h_one_part_is_the_main_carrier": false,
   "K_h_main_carrier": "edge",
+  "K_h_comes_only_from_the_parts_together": false,
   "K_s_in_carries_the_fields_own_map": false,
   "K_s_edge_carries_the_fields_own_map": false,
   "K_s_self_carries_the_fields_own_map": false,
   "K_s_one_part_is_the_main_carrier": false,
-  "K_s_main_carrier": "edge"
+  "K_s_main_carrier": "edge",
+  "K_s_comes_only_from_the_parts_together": true
  },
  "judged": true,
  "mean_low_high": {

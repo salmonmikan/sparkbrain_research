@@ -60,6 +60,7 @@ PARTS = ("in", "edge", "self")
 # (name of the move, arm the part is taken from, arm it is put into)
 MOVES = (("h", "nat", "d0"), ("s", "d0", "n0"))
 CARRIES, MAIN = 0.25, 0.5
+TOGETHER = 0.75  # 3 つの部品を足した割合の区間の上がこれより下なら、足し算にならない
 WATCHED = ("lean_left_minus_right_side", "side_links", "drop_own_minus_other", "drop_own",
            "drop_other", "drop_control", "prefer_any", "prefer_both", "order_read", "spikes",
            "same_in_both_halves")  # fmt: skip
@@ -279,6 +280,8 @@ def judge(per: dict[str, dict[str, dict[str, float]]],
         lines[f"K_{name}_one_part_is_the_main_carrier"] = bool(
             table[f"moved__{name}_{best}"][1] > MAIN and all(gap(best, q)[1] > 0 for q in rest))
         lines[f"K_{name}_main_carrier"] = best
+        lines[f"K_{name}_comes_only_from_the_parts_together"] = bool(
+            table[f"moved__{name}_all_three_added"][2] < TOGETHER)
     return {"lines": lines, "judged": bool(lines["M0_the_measure_and_the_hand_are_sound"]
                                            and lines["K0_the_maps_are_apart_enough_to_ask"]),
             "mean_low_high": table}  # fmt: skip
@@ -292,9 +295,17 @@ def main() -> None:
     ap.add_argument("--reps", type=int, default=groups.REPS)
     ap.add_argument("--rear-ms", type=int, default=rear.REAR_MS)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--judge-only", action="store_true",
+                    help="測り直さず、保存済みの summary.json から judged.json だけを書き直す")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.judge_only:
+        saved = json.loads((out / "summary.json").read_text())
+        judged = judge(saved["arms"], saved["parts"])
+        (out / "judged.json").write_text(json.dumps(judged, indent=1) + "\n")
+        print(json.dumps({"lines": judged["lines"]}, indent=1))
+        return
     seeds = list(range(*args.seeds))
     jobs = [(s, args.reps, args.rear_ms, str(out), tuple(args.doses)) for s in seeds]
     with mp.get_context("spawn").Pool(args.jobs, maxtasksperchild=1) as pool:
@@ -324,7 +335,7 @@ def main() -> None:
         "command": command, "commit": commit, "seeds": seeds,
         "config": {"rule": RULE, "base_world": BASE, "natural_world": NATURAL, "unit": UNIT,
                    "doses": sorted(args.doses), "cap": CAP, "small": SMALL, "parts": PARTS,
-                   "moves": MOVES, "carries": CARRIES, "main": MAIN,
+                   "moves": MOVES, "carries": CARRIES, "main": MAIN, "together": TOGETHER,
                    "side_cols": side_links.SIDES, "left_cols": groups.LEFT_COLS,
                    "right_cols": groups.RIGHT_COLS, "rear_ms": args.rear_ms,
                    "reps_per_half": args.reps, "group": rear.GROUP, "prefers": rear.PREFERS},
