@@ -50,6 +50,7 @@ Order = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 ORDERS = 2  # in a set
 STRICT = "-strict"  # a Spark waits for as many of its places as came in half of the comings
 ONE = "-one"  # one Spark for a cue and what follows it, though a cue never comes the same twice
+YOUNG = 10  # comings in which a Spark finds out what its cue is
 
 
 class Walker(Day):
@@ -60,13 +61,20 @@ class Walker(Day):
         self.how, self.one = how, ONE in arm
 
     def _whose(self, before: list[int], now: list[int]) -> Spark | None:
-        """With ONE the same touch after it and one place in common are enough. Else a coming that
-        shares one place of three with a Spark's ear bears another Spark for the same cue."""
+        """With ONE a coming is a Spark's own if the same touch came after it and two of its places
+        are among those that came in a third of the Spark's comings; for a young Spark one place
+        is enough. Else each way to lose a place of three would bear a Spark for the same cue."""
         if not self.one:
             return super()._whose(before, now)
-        those = [(len(set(before) & set(s.source)), s) for s in self.sparks if s.cue.now == now]
-        most, its = max(those, key=lambda x: x[0], default=(0, None))
-        return its if most else None
+        those = []
+        for s in self.sparks:
+            if s.cue.now == now:
+                comings = sum(s.cue.sizes)
+                known = {int(u) for u, n, _ in s.cue.count if 3 * n >= comings}
+                both = len(known & set(before))
+                if both >= (1 if comings < YOUNG else 2):
+                    those.append((both, s))
+        return max(those, key=lambda x: x[0], default=(0, None))[1]
 
     def three(self, order: Order, label: str = "") -> None:
         """The runtime's ``pair`` with one touch more."""
