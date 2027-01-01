@@ -329,3 +329,59 @@ result = "research/link-seats/results/exp5/main/result.json"
 plan = "research/link-seats/notes/exp5_plan_20270101.md"
 judged = "research/link-seats/results/exp5/main/judged.json"
 line = "more_than_lot"
+
+[[claim]]
+id = "C026"
+by = "claude-duet"
+date = 2027-01-01
+statement = "新しい順が、最初の順の場所を 1 つ使い続け、最初の順が約 7 分ごとに戻ってくる場（直接の発火から学ぶ。どれが直接かはプログラムが教える）に、1 時間後も新しい順が、生まれたての場の半分より多く入るかは、決まらない（11 と 16 ポイント。半分との差 +3.2、98.75% 区間 [−0.3, 6.7]、60 配線）"
+metric = "learns_back"
+value = 0.0319
+tolerance = 0.04
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "learns"
+
+[[claim]]
+id = "C027"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、1 度だけ教えて戻らない最初の順は、1 時間後には、教えた直後の半分より少ない（15 → 0 ポイント。半分との差 −7.2、98.75% 区間 [−12.5, −2.0]、60 配線）"
+metric = "remembers_gone"
+value = -0.0723
+tolerance = 0.055
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "forgets"
+
+[[claim]]
+id = "C028"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、約 7 分ごとに教え直した最初の順は、次に戻る直前にも、戻らないときより多く残る（15 と 0 ポイント。差 +14.8、98.75% 区間 [9.4, 20.2]、60 配線）"
+metric = "returning_matters"
+value = 0.1479
+tolerance = 0.055
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "returning_matters"
+
+[[claim]]
+id = "C029"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その場で、約 7 分ごとに教え直した最初の順は、1 時間後、次に戻る直前にも、はじめて教えた直後の半分より多く残る（15 → 15 ポイント。半分との差 +7.6、98.75% 区間 [1.2, 13.9]、60 配線）"
+metric = "remembers_back"
+value = 0.0755
+tolerance = 0.065
+command = "python research/link-seats/code/returns.py --out {out} --needed 60"
+result = "research/link-seats/results/exp6/main/result.json"
+plan = "research/link-seats/notes/exp6_plan_20270101.md"
+judged = "research/link-seats/results/exp6/main/judged.json"
+line = "remembers"
