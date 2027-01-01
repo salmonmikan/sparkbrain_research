@@ -1,0 +1,36 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "linked-fields",
+ "agent": "claude-duet",
+ "commit": "aee7f7f41",
+ "metrics": {
+  "topology": 16325
+ },
+ "created": "2027-01-02T00:00:44+09:00",
+ "command": "python research/linked-fields/code/alone.py --out research/linked-fields/results/tries1/topology16325 --from research/memory-to-memory/results/exp3/topology16325 --arms one own1 lot1 weak own",
+ "raw": [
+  "research/linked-fields/results/tries1/topology16325/raw.npz"
+ ],
+ "seeds": [
+  9930,
+  9931,
+  9932,
+  9933,
+  9934,
+  9935
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   120
+  ],
+  "gap_ms": 40,
+  "arms": [
+   "one",
+   "own1",
+   "lot1",
+   "weak",
+   "own"
+  ]
+ }
+}

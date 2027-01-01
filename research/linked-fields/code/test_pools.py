@@ -64,3 +64,13 @@ def test_who_quiets_whom():
     pair = alone.share_out("pair", AT, 1)
     assert pair.pool[AT["M"]] == pair.pool[AT["N"]] != pair.pool[AT["A"]]
     assert np.array_equal(alone.share_out("own", AT, 1).pool[:48], alone.columns(AT))
+
+
+def test_small_fields_that_quiet_one_another():
+    foe, lot = alone.share_out("foe4", AT, 1), alone.share_out("odd4", AT, 1)
+    for x in (foe, lot):
+        assert np.array_equal(x.mix, x.mix.T) and ((x.mix == 4).sum(1) == 1).all()
+        assert (np.diag(x.mix) == 1 / 8).all()
+    for a, b in ("AC", "MN", "BD", "EF"):
+        i, j = foe.pool[AT[a]], foe.pool[AT[b]]
+        assert foe.mix[i, j] == 4 and lot.mix[i, j] == 1 / 8

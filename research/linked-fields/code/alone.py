@@ -19,6 +19,13 @@ quiets whom differs (pools.py), while teaching and while reading:
   rival4   4 times
   strong2  everything is quieted 2 times as strongly
 
+Small try 2: small fields that quiet one another. All as in ``weak``, and on top of that
+
+  foe4     a spike quiets the small field of the place that is its own place's alternative, 4 times
+           as strongly as in ``one`` (foe1, foe16: 1 and 16 times). Told from outside who that is
+  odd4     the same, with the eight fields paired by lot, never a place with its alternative
+  all1     a spike quiets all seven other small fields, as strongly as in ``one``
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -46,6 +53,7 @@ from chain_across import told
 
 ARMS = ("one", "own1", "lot1", "weak", "own")
 MORE = ("lot", "pair", "rival2", "rival4", "strong2")
+FOES = ("weak", "foe4", "odd4", "all1")
 PAIRED = "AMBECNDF"  # the alternative of a place stands four further on
 POKES = ("-", *chain.NAMES)
 NEVER = 255
@@ -55,6 +63,16 @@ def columns(at: dict[str, int], width: int = two.WIDTH) -> np.ndarray:
     """The place each column is nearest to, as its number in chain.NAMES."""
     middle = np.array([at[p] for p in chain.NAMES]) + (two.SIZE - 1) / 2
     return abs(np.arange(width)[:, None] - middle).argmin(1)
+
+
+def odd(seed: int) -> list[int]:
+    """A partner for each of the eight places by lot, never its alternative."""
+    rng = np.random.default_rng(7_000_000 + seed)
+    while True:
+        pairs = rng.permutation(8).reshape(4, 2).tolist()
+        if all(abs(a - b) != 4 for a, b in pairs):
+            to = {a: b for a, b in pairs} | {b: a for a, b in pairs}
+            return [to[c] for c in range(8)]
 
 
 def share_out(arm: str, at: dict[str, int], seed: int) -> pools.Pools | None:
@@ -73,6 +91,13 @@ def share_out(arm: str, at: dict[str, int], seed: int) -> pools.Pools | None:
         mix = np.diag(n / size)
     elif arm in ("own1", "lot1"):
         mix = np.eye(k)
+    elif arm.startswith(("foe", "odd", "all")):
+        mix = np.full((k, k), 1 / 8)
+        if arm.startswith("all"):
+            mix[~np.eye(k, dtype=bool)] = float(arm[3:])
+        else:
+            foe = [(c + 4) % 8 for c in range(8)] if arm.startswith("foe") else odd(seed)
+            mix[np.arange(k), foe] = float(arm[3:])
     elif arm.startswith("rival"):
         mix = np.full((k, k), float(arm[5:])) - np.eye(k) * (float(arm[5:]) - 1)
     else:
