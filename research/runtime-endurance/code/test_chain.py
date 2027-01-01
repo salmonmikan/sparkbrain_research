@@ -1,0 +1,111 @@
+"""chain.py and judge7.py: orders, the sets of the day, what "through" means, and the lines."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+import chain
+import judge7
+import numpy as np
+import pytest
+from day import MINUTE
+
+FORM = "refill-ear-best-firm"
+
+
+def test_no_touch_is_one_still_to_be_read_and_back_is_the_other_way_round() -> None:
+    on, back = chain.Sets(3, False), chain.Sets(3, True)
+    for sets in (on, back):
+        for name in "MT":
+            sets.pairs(name)
+        for name in "PU":
+            sets.orders(name)
+        touches = [t for name in "RSMTPU" for one in sets.now[name] for t in one]
+        assert len(touches) == len(set(touches)) == 4 * 3 * 2 + 2 * chain.ORDERS * 3
+    assert on.now["M"] == back.now["M"]
+    assert on.now["P"] == [o[::-1] for o in back.now["P"]]
+
+
+def test_the_next_continuation_is_unlike_the_first_and_the_last() -> None:
+    sets = chain.Sets(3, False)
+    for _ in range(3):
+        last, new = sets.r[-1], sets.other()
+        for n, first, was in zip(new, sets.r[0], last, strict=True):
+            assert n[0] == first[0]
+            assert len(set(n[1]) & set(first[1])) <= 1 and len(set(n[1]) & set(was[1])) <= 1
+
+
+def test_an_order_taught_runs_through_the_way_it_was_taught() -> None:
+    shares = []
+    for back in (False, True):
+        life = chain.Walker(FORM + chain.STRICT, 42)
+        life.run(10_000)
+        its = chain.Sets(42, back).orders("O")
+        before = chain.goes(life, its, 1)
+        chain.walk(life, its, "O", 5 * MINUTE, np.random.default_rng(1))
+        shares.append(np.subtract(chain.goes(life, its, 1), before))
+    taught, other = np.mean(shares, axis=0)
+    assert taught - other > 0.2
+
+
+def test_the_stricter_spark_waits_for_what_came_in_half_of_the_comings() -> None:
+    assert chain.Walker(FORM, 7).birth.poor == 0.2
+    assert chain.Walker(FORM + chain.STRICT, 7).birth.poor == 0.5
+
+
+def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
+    good = {f"{k}__24": -0.2 if k.startswith("forget") else 1.0 if "grows" in k else 0.2
+            for k, _, _ in judge7.LINES.values()}  # fmt: skip
+    one = {"of": good, "hz": [[5.0] * 150] * 2, "top_hz": 40.0}
+    assert judge7.everything(one, 24)
+    for k in ("learn_orders", "hour_orders", "six_orders", "new_ten", "back_ten"):
+        assert not judge7.everything(one | {"of": good | {f"{k}__24": -0.1}}, 24)
+    assert not judge7.everything(one | {"of": good | {"sparks_grows__24": 1.4}}, 24)
+    assert not judge7.everything(one | {"hz": [[5.0] * 150, [5.0] * 100 + [0.5] * 50]}, 24)
+
+
+def test_the_value_of_an_order_is_the_difference_of_the_two_ways() -> None:
+    assert judge7.value("orders", [0.75, 0.25]) == 0.5
+    assert judge7.value("pairs", [0.1, 0.4]) == 0.4
+
+
+class Clock:
+    """A field in which nothing happens but time."""
+
+    def __init__(self, *_: Any) -> None:
+        self.t, self.top, self.counts = 0, 0.0, np.zeros(128)
+        self.sparks: list[Any] = []
+        self.held: dict[int, float] = {}
+
+    def run(self, ms: int) -> None:
+        self.t += ms
+
+    def copy(self, *_: Any, **__: Any) -> Clock:
+        return Clock()
+
+
+def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    came: dict[tuple[str, int], Any] = {}
+    read: dict[int, list[Any]] = {}
+
+    def teach(life: Clock, its: Any, label: str, ms: int, _: Any) -> None:
+        came[label, life.t // chain.HOUR] = its
+        life.run(ms)
+
+    def note(what: Callable[[Any], Any]) -> Callable[..., Any]:
+        def look(life: Clock, its: Any, _: int) -> Any:
+            read.setdefault((life.t - 10_001) // chain.HOUR, []).extend(what(its))
+            return [[0.0, 0.0]] * 2
+
+        return look
+
+    monkeypatch.setattr(chain, "Walker", Clock)
+    monkeypatch.setattr(chain, "come", teach)
+    monkeypatch.setattr(chain, "walk", teach)
+    monkeypatch.setattr(chain, "ask", note(lambda its: its))
+    monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
+    monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
+    chain.lived(("any", 3, False))
+    for then in chain.LONG:
+        assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
