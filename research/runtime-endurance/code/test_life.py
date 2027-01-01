@@ -19,7 +19,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import day  # noqa: E402
 from life import ARMS, Life  # noqa: E402
 
-from sparkbrain.runtime import LiveField, pair  # noqa: E402
+from sparkbrain.runtime import FieldPhysics, LiveField, pair  # noqa: E402
 
 SECONDS = int(os.environ.get("SECONDS", "90"))  # of field time, for each arm
 
@@ -36,19 +36,23 @@ class Loud(Life):
 
 @pytest.mark.skipif(sys.version_info < (3, 12), reason="sum() of floats differs before 3.12")
 @pytest.mark.parametrize("name", ARMS)
-@pytest.mark.parametrize(("seed", "topology"), [(3, 41), (4, 7)])
-def test_it_is_the_runtime(name: str, seed: int, topology: int) -> None:
+@pytest.mark.parametrize(("seed", "topology", "width"), [(3, 41, 16), (4, 7, 16), (5, 11, 32)])
+def test_it_is_the_runtime(
+    monkeypatch: pytest.MonkeyPatch, name: str, seed: int, topology: int, width: int
+) -> None:
     arm = ARMS[name]
-    live = LiveField(noise_seed=seed, topology_seed=topology, mechanisms=arm.mechanisms())
+    monkeypatch.setattr(Life, "width", width)
+    live = LiveField(FieldPhysics(width=width), noise_seed=seed, topology_seed=topology,
+                     mechanisms=arm.mechanisms())  # fmt: skip
     life = Loud(arm, seed, topology)
     rng = np.random.default_rng(seed)
-    drawn = [tuple(sorted(rng.choice(16, 3, replace=False).tolist())) for _ in range(24)]
+    drawn = [tuple(sorted(rng.choice(width, 3, replace=False).tolist())) for _ in range(24)]
     pairs = list(zip(drawn[::2], drawn[1::2], strict=True))
     most = 0
 
     def run(ms: int) -> None:
         theirs = [s for _ in range(ms) for s in live.step()]
-        mine = [s for s in life.run(ms, every=True) if s[1] < 128]
+        mine = [s for s in life.run(ms, every=True) if s[1] < 8 * width]
         assert mine == theirs
 
     while live.t < SECONDS * 1000:
@@ -58,7 +62,7 @@ def test_it_is_the_runtime(name: str, seed: int, topology: int) -> None:
             live.inject(pair(*pairs[i]))
             life.got = []
             life.pair(pairs[i])
-            assert [s for s in life.got if s[1] < 128] == [
+            assert [s for s in life.got if s[1] < 8 * width] == [
                 s for _ in range(26) for s in live.step()
             ]
         run(int(rng.integers(300, 1500)))
@@ -67,7 +71,7 @@ def test_it_is_the_runtime(name: str, seed: int, topology: int) -> None:
     w, use, src, dst, base = life.state()
     for i, e in enumerate(live.field.connections.values()):
         assert e.weight == w[i]
-    assert [live.field.units[u].base_threshold for u in range(128)] == base.tolist()
+    assert [live.field.units[u].base_threshold for u in range(8 * width)] == base.tolist()
     if arm.rule:
         its = dict(zip(live.mechanisms[0].keys, live.mechanisms[0].use, strict=True))
         assert all(use[i] == its[k] for i, k in enumerate(life.keys) if k in its)
