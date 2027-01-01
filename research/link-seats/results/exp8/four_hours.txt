@@ -1,0 +1,15 @@
+The 4-hour comparison that was not finished when the plan of experiment 8 was fixed (pilot.txt, 2).
+8 used wirings from 14401, seed 5400, 107 rounds, first order back every 9th round (about 20 min).
+Not evidence. Raw: tries.npz, tables: ../../code/tries8.py. In points. left: the later half of every gap. full: share of units
+that can take no more new links. Both fields were taught exactly the same.
+
+   hour                    1      2      3      4
+   a quarter as fast
+     left                  8.5    3.2    8.1   11.5
+     new                  18.1   12.6   13.4   14.6
+     full                  2.4%   2.8%   2.5%   2.8%
+   plain
+     left                  4.7    2.7    3.8    1.9
+     new                  17.3   13.2   11.0   10.8
+     full                  1.4%   2.1%   1.4%   2.1%
+   left in hour 4, per wiring: a quarter as fast  4 -4 16 -5 33 -1 25 24 ; plain  -2 3 -7 0 5 -2 -7 24
