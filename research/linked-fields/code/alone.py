@@ -26,6 +26,10 @@ Small try 2: small fields that quiet one another. All as in ``weak``, and on top
   odd4     the same, with the eight fields paired by lot, never a place with its alternative
   all1     a spike quiets all seven other small fields, as strongly as in ``one``
 
+Small try 3: the same, lasting longer. late4, late16: as foe4 (foe16), but the quieting of the
+alternative is spread over 30 ms instead of coming at once. oddlate4, oddlate16: with the pairs of
+odd4.
+
 Used wirings, exploration, no lines.
 
     python research/linked-fields/code/alone.py --out DIR --across    # the table
@@ -57,6 +61,7 @@ FOES = ("weak", "foe4", "odd4", "all1")
 PAIRED = "AMBECNDF"  # the alternative of a place stands four further on
 POKES = ("-", *chain.NAMES)
 NEVER = 255
+LATE_MS = 30.0
 
 
 def columns(at: dict[str, int], width: int = two.WIDTH) -> np.ndarray:
@@ -91,6 +96,11 @@ def share_out(arm: str, at: dict[str, int], seed: int) -> pools.Pools | None:
         mix = np.diag(n / size)
     elif arm in ("own1", "lot1"):
         mix = np.eye(k)
+    elif arm.startswith(("late", "oddlate")):
+        foe = odd(seed) if arm.startswith("odd") else [(c + 4) % 8 for c in range(8)]
+        late = np.zeros((k, k))
+        late[np.arange(k), foe] = float(arm.split("late")[1])
+        return pools.Pools(pool, np.full((k, k), 1 / 8), late, LATE_MS)
     elif arm.startswith(("foe", "odd", "all")):
         mix = np.full((k, k), 1 / 8)
         if arm.startswith("all"):

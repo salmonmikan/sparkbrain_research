@@ -74,3 +74,20 @@ def test_small_fields_that_quiet_one_another():
     for a, b in ("AC", "MN", "BD", "EF"):
         i, j = foe.pool[AT[a]], foe.pool[AT[b]]
         assert foe.mix[i, j] == 4 and lot.mix[i, j] == 1 / 8
+
+
+def test_late_quieting_lasts_and_gives_the_same_amount():
+    """Spikes of field 0 quiet field 1 with the whole amount, however it is spread out."""
+    half = np.arange(N) % base.PHYSICS.width >= 24
+    pools.install()
+    zero, hit = np.zeros((2, 2)), np.array([[0.0, 0.0], [500.0, 0.0]])
+    for p in (pools.Pools(half, zero, hit, 30.0), pools.Pools(half, hit, zero, 30.0)):
+        f = order.Field(base.PHYSICS, 3, 3000, 16320)
+        p.use(order.lib(), f.ptr)
+        count = np.bincount(f.run(3000)[1], minlength=N)
+        assert count[half].sum() < 0.1 * count[~half].sum()
+    plain = pools.Pools(half, hit)  # no late table: the very same field as with an empty one
+    f = order.Field(base.PHYSICS, 3, 3000, 16320)
+    plain.use(order.lib(), f.ptr)
+    assert np.array_equal(np.bincount(f.run(3000)[1], minlength=N), count)
+    assert np.isclose((1 - p.keep) * (p.keep ** np.arange(2000)).sum(), 1)
