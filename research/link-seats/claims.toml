@@ -453,3 +453,59 @@ tolerance = 0.045
 command = "python research/link-seats/code/wider.py --out {out} --needed 60"
 result = "research/link-seats/results/exp7/main/result.json"
 explore = true
+
+[[claim]]
+id = "C035"
+by = "claude-duet"
+date = 2027-01-02
+statement = "新しい順が、最初の順の場所を 1 つ使い続ける場（直接の発火から学ぶ。どれが直接かはプログラムが教える）で、使われなかったつながりが 4 倍ゆっくり薄れると、最初の順が、約 20 分のあいだの後ろ半分に、今の場より多く残るかは、決まらない（10 と 7 ポイント。差 +3.3、98.75% 区間 [−1.2, 7.9]、80 配線）"
+metric = "keeps_more"
+value = 0.0334
+tolerance = 0.048
+command = "python research/link-seats/code/slower.py --out {out} --needed 80"
+result = "research/link-seats/results/exp8/main/result.json"
+plan = "research/link-seats/notes/exp8_plan_20270101.md"
+judged = "research/link-seats/results/exp8/main/judged.json"
+line = "keeps_more"
+
+[[claim]]
+id = "C036"
+by = "claude-duet"
+date = 2027-01-02
+statement = "そのとき、1 時間の終わりに新しい順の入る量は、今の場とくらべて 4 ポイントも減らない（12 と 10 ポイント。差 +1.9、差に 4 を足した 98.75% 区間 [2.7, 9.1]、80 配線）"
+metric = "no_less_goes_in"
+value = 0.0591
+tolerance = 0.034
+command = "python research/link-seats/code/slower.py --out {out} --needed 80"
+result = "research/link-seats/results/exp8/main/result.json"
+plan = "research/link-seats/notes/exp8_plan_20270101.md"
+judged = "research/link-seats/results/exp8/main/judged.json"
+line = "no_less_goes_in"
+
+[[claim]]
+id = "C037"
+by = "claude-duet"
+date = 2027-01-02
+statement = "4 倍ゆっくり薄れる場で、最初の順が、約 20 分のあいだの後ろ半分にも、その場で教えた直後の半分より多く残るかは、決まらない（21 → 10 ポイント。半分との差 −0.8、98.75% 区間 [−5.4, 3.7]、80 配線）"
+metric = "remembers_slow"
+value = -0.0081
+tolerance = 0.048
+command = "python research/link-seats/code/slower.py --out {out} --needed 80"
+result = "research/link-seats/results/exp8/main/result.json"
+plan = "research/link-seats/notes/exp8_plan_20270101.md"
+judged = "research/link-seats/results/exp8/main/judged.json"
+line = "remembers"
+
+[[claim]]
+id = "C038"
+by = "claude-duet"
+date = 2027-01-02
+statement = "4 倍ゆっくり薄れる場に、1 時間の終わりにも、新しい順が、生まれたての同じ場の半分より多く入るかは、決まらない（12 と 21 ポイント。半分との差 +1.4、98.75% 区間 [−1.7, 4.5]、80 配線）"
+metric = "learns_slow"
+value = 0.0142
+tolerance = 0.033
+command = "python research/link-seats/code/slower.py --out {out} --needed 80"
+result = "research/link-seats/results/exp8/main/result.json"
+plan = "research/link-seats/notes/exp8_plan_20270101.md"
+judged = "research/link-seats/results/exp8/main/judged.json"
+line = "learns"
