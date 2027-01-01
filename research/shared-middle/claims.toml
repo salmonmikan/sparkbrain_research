@@ -209,6 +209,9 @@ value = -0.0603
 tolerance = 0.041
 command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
 result = "research/shared-middle/results/exp5/across/result.json"
+plan = "research/shared-middle/notes/exp5_plan_20261231.md"
+judged = "research/shared-middle/results/exp5/across/summary.json"
+line = "verdict.learned_anew"
 
 [[claim]]
 id = "C020"
@@ -220,6 +223,9 @@ value = 0.2029
 tolerance = 0.067
 command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
 result = "research/shared-middle/results/exp5/across/result.json"
+plan = "research/shared-middle/notes/exp5_plan_20261231.md"
+judged = "research/shared-middle/results/exp5/across/summary.json"
+line = "verdict.by_letting_go"
 
 [[claim]]
 id = "C021"
@@ -231,6 +237,9 @@ value = 0.0986
 tolerance = 0.033
 command = "python research/shared-middle/code/relearn.py --out {out} --across research/shared-middle/results/exp5"
 result = "research/shared-middle/results/exp5/across/result.json"
+plan = "research/shared-middle/notes/exp5_plan_20261231.md"
+judged = "research/shared-middle/results/exp5/across/summary.json"
+line = "verdict.by_the_sets"
 
 [[claim]]
 id = "C022"
@@ -242,6 +251,9 @@ value = -0.0567
 tolerance = 0.031
 command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
 result = "research/shared-middle/results/exp6/across/result.json"
+plan = "research/shared-middle/notes/exp6_plan_20270101.md"
+judged = "research/shared-middle/results/exp6/across/summary.json"
+line = "verdict.follows"
 
 [[claim]]
 id = "C023"
@@ -253,6 +265,9 @@ value = 0.1426
 tolerance = 0.043
 command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
 result = "research/shared-middle/results/exp6/across/result.json"
+plan = "research/shared-middle/notes/exp6_plan_20270101.md"
+judged = "research/shared-middle/results/exp6/across/summary.json"
+line = "verdict.swings"
 
 [[claim]]
 id = "C024"
@@ -264,6 +279,9 @@ value = 0.1948
 tolerance = 0.052
 command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
 result = "research/shared-middle/results/exp6/across/result.json"
+plan = "research/shared-middle/notes/exp6_plan_20270101.md"
+judged = "research/shared-middle/results/exp6/across/summary.json"
+line = "verdict.by_letting_go"
 
 [[claim]]
 id = "C025"
@@ -275,6 +293,9 @@ value = -0.0066
 tolerance = 0.022
 command = "python research/shared-middle/code/often.py --out {out} --across research/shared-middle/results/exp6"
 result = "research/shared-middle/results/exp6/across/result.json"
+plan = "research/shared-middle/notes/exp6_plan_20270101.md"
+judged = "research/shared-middle/results/exp6/across/summary.json"
+line = "verdict.no_worse"
 
 [[claim]]
 id = "C026"
@@ -286,6 +307,9 @@ value = 0.1461
 tolerance = 0.042
 command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
 result = "research/shared-middle/results/exp7/across/result.json"
+plan = "research/shared-middle/notes/exp7_plan_20270101.md"
+judged = "research/shared-middle/results/exp7/across/summary.json"
+line = "verdict.holds"
 
 [[claim]]
 id = "C027"
@@ -297,6 +321,9 @@ value = 0.0015
 tolerance = 0.013
 command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
 result = "research/shared-middle/results/exp7/across/result.json"
+plan = "research/shared-middle/notes/exp7_plan_20270101.md"
+judged = "research/shared-middle/results/exp7/across/summary.json"
+line = "verdict.loses_little"
 
 [[claim]]
 id = "C028"
@@ -308,6 +335,9 @@ value = 0.1618
 tolerance = 0.055
 command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
 result = "research/shared-middle/results/exp7/across/result.json"
+plan = "research/shared-middle/notes/exp7_plan_20270101.md"
+judged = "research/shared-middle/results/exp7/across/summary.json"
+line = "verdict.by_letting_go"
 
 [[claim]]
 id = "C029"
@@ -319,3 +349,6 @@ value = -0.0191
 tolerance = 0.034
 command = "python research/shared-middle/code/exceptions.py --out {out} --across research/shared-middle/results/exp7"
 result = "research/shared-middle/results/exp7/across/result.json"
+plan = "research/shared-middle/notes/exp7_plan_20270101.md"
+judged = "research/shared-middle/results/exp7/across/summary.json"
+line = "verdict.follows"
