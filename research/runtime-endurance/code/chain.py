@@ -29,6 +29,7 @@ meant.
 from __future__ import annotations
 
 import argparse
+import ctypes as ct
 import gzip
 import json
 import time
@@ -50,15 +51,23 @@ Order = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 ORDERS = 2  # in a set
 STRICT = "-strict"  # a Spark waits for as many of its places as came in half of the comings
 ONE = "-one"  # one Spark for a cue and what follows it, though a cue never comes the same twice
+WARY = "-wary"  # just after a Spark spoke, a Spark speaks only if all its places come
+WARY_MS = 40.0  # as long as what was called up can take to arrive
 YOUNG = 10  # comings in which a Spark finds out what its cue is
 
 
 class Walker(Day):
     def __init__(self, arm: str, wiring: int, chance: float = 0.0, how: str = "more") -> None:
-        super().__init__(arm.replace(STRICT, "").replace(ONE, ""), wiring, chance)
+        super().__init__(arm.replace(STRICT, "").replace(ONE, "").replace(WARY, ""), wiring, chance)
         if STRICT in arm:
             self.birth = replace(self.birth, poor=0.5)
         self.how, self.one = how, ONE in arm
+        if WARY in arm:
+            self.lib.sim_wary(self.ptr, ct.c_double(WARY_MS))
+
+    def _listen(self, s: Spark, now: int, early: dict[int, float]) -> None:
+        super()._listen(s, now, early)
+        self.lib.sim_more(self.ptr, s.unit, ct.c_double(len(s.source) / s.enough))
 
     def _whose(self, before: list[int], now: list[int]) -> Spark | None:
         """With ONE a coming is a Spark's own if the same touch came after it and two of its places

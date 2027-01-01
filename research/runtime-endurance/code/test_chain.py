@@ -11,6 +11,7 @@ import judge7
 import numpy as np
 import pytest
 from day import MINUTE
+from life import _d, _i
 
 FORM = "refill-ear-best-firm"
 
@@ -68,6 +69,37 @@ def test_one_spark_for_a_cue_that_never_comes_the_same_twice() -> None:
         assert len(one.sparks) == 1 < len(many.sparks)
         assert {one.receptors.index(u) for u in one.sparks[0].source} == set(cue)
         assert one.sparks[0].enough == 2
+
+
+def test_just_after_another_spark_a_spark_waits_for_all_its_places() -> None:
+    a, b = chain.Sets(7, False).pairs("M")[:2]
+    spoke = {}
+    for form in ("", chain.WARY):
+        life = chain.Walker(FORM + chain.STRICT + chain.ONE + form, 7, 1.0, "less")
+        life.run(10_000)
+        for _ in range(40):
+            for which in (a, b):
+                life.pair(which, "M")
+                life.run(1500)
+        other, its = (next(s for s in life.sparks
+                           if set(s.source) == {life.receptors[p] for p in which[0]})
+                      for which in (a, b))  # fmt: skip
+        for after, much in ((False, 2), (True, 2), (True, 3)):
+            n = 0
+            for _ in range(20):
+                if after:  # the other one speaks, its cue does not come
+                    args = (_d([0.0]), _i([other.unit]), _d([chain.CURRENT]))
+                    life.lib.sim_inject(life.ptr, 1, *args)
+                life.run(12)
+                at = life.t
+                life.inject([(0.0, p, chain.CURRENT) for p in b[0][:much]])
+                life.run(20)
+                n += any(t > at for t in its.fired)
+                life.run(1500)
+            spoke[form, after, much] = n
+    assert min(spoke["", False, 2], spoke["", True, 2], spoke["", True, 3]) >= 12, spoke
+    assert min(spoke[chain.WARY, False, 2], spoke[chain.WARY, True, 3]) >= 12, spoke
+    assert spoke[chain.WARY, True, 2] <= 5, spoke
 
 
 def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
