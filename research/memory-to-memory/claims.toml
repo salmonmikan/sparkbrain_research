@@ -1,0 +1,92 @@
+# 番号つきの主張。1つの主張 = 1つの物差しの数字。
+# 再計算の記録は replications.toml に追記されます（このファイルは書き換えない）。
+#
+# [[claim]]
+# id = "C001"
+# by = "claude-duet"                 # 履歴として残す名前。判定には使わない
+# date = 2026-12-17
+# statement = "何がどうなったかを1文で"
+# metric = "accuracy_clean"          # bench/tasks/<課題>/README.md の指標名
+# value = 0.53
+# tolerance = 0.02                   # この幅に入れば再計算一致とみなす
+# command = "python research/theme-id/code/run.py --output {out}"   # 再現コマンド（リポジトリ直下で実行）。出力先は {out}
+# result = "research/theme-id/results/C001/result.json"   # 担当が {out}=research/theme-id/results/C001 で実行した結果
+# 再実行（recompute --run）では {out} が results/replications/<主張>-<名前>-<日時>/ に置き換わり、元の結果は上書きされない
+#
+# 実験の結論（書かなければ「未分類」。どちらか一方だけ）:
+#   走らせる前に線を決めていた実験 → 判定出力のその線が true なら基準達成、false なら未達、null なら保留
+# plan = "research/theme-id/notes/exp1_plan.md"            # 走らせる前に線を書いた計画
+# judged = "research/theme-id/results/exp1_judged.json"    # 判定スクリプトの出力（線ごとの true / false / null）
+# line = "final.L1_good_enough"                            # その中の線の名前（入れ子は . でつなぐ）
+#   線を決めずに試した → 探索
+# explore = true
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2027-01-01
+statement = "「A のあと M」と「M のあと B」を代わる代わる別々に教えると、A のあとに B が来るところを一度も見せなくても、A だけを突いたとき B がもう一方の終わりより多く点く（差 17.3 ポイント、99% 区間 [12.0, 22.5]、32 配線のうち 31 で 0 より上。自分の終わり 40.5%、もう一方 23.2%）"
+metric = "lead_turns_start"
+value = 0.1728
+tolerance = 0.053
+command = "python research/memory-to-memory/code/calls.py --out {out} --across research/memory-to-memory/results/exp1"
+result = "research/memory-to-memory/results/exp1/across/result.json"
+plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp1/across/summary.json"
+line = "verdict.turns_call"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その差は教えた向きのおかげ。記憶 2 を逆向き（B のあと M）に同じ回数教えた場より大きい（17.8 ポイント、99% 区間 [12.0, 23.6]。逆向きの場の差は −0.5）"
+metric = "turns_minus_turns_back"
+value = 0.1779
+tolerance = 0.058
+command = "python research/memory-to-memory/code/calls.py --out {out} --across research/memory-to-memory/results/exp1"
+result = "research/memory-to-memory/results/exp1/across/result.json"
+plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp1/across/summary.json"
+line = "verdict.by_direction"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2027-01-01
+statement = "別々に教えた記憶のつながりは、途中の M を通る。M を黙らせると差が 18.6 ポイント減り（99% 区間 [12.0, 25.2]）、通らないほうの途中を黙らせた場と比べても 23.6 [14.8, 32.4] 減る。M を黙らせた場の差は −1.3"
+metric = "cut_costs_turns"
+value = 0.1859
+tolerance = 0.067
+command = "python research/memory-to-memory/code/calls.py --out {out} --across research/memory-to-memory/results/exp1"
+result = "research/memory-to-memory/results/exp1/across/result.json"
+plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp1/across/summary.json"
+line = "verdict.through_middle"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2027-01-01
+statement = "記憶 1 を覚え終えてから記憶 2 を覚えても、2 つは刺激なしでつながる（差は 5.6 ポイント、記憶 2 を逆向きに教えた場より 6.1 大きい、99% 区間 [2.7, 9.4]）"
+metric = "pieces_minus_backward"
+value = 0.0605
+tolerance = 0.034
+command = "python research/memory-to-memory/code/calls.py --out {out} --across research/memory-to-memory/results/exp1"
+result = "research/memory-to-memory/results/exp1/across/result.json"
+plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp1/across/summary.json"
+line = "verdict.pieces_call"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2027-01-01
+statement = "2 つの記憶を 4 分の 1 ずつ代わる代わる教えるほうが、まとめて順に教えるより強くつながる（差の違い 11.6 ポイント、99% 区間 [8.2, 15.1]）"
+metric = "turns_minus_pieces"
+value = 0.1164
+tolerance = 0.034
+command = "python research/memory-to-memory/code/calls.py --out {out} --across research/memory-to-memory/results/exp1"
+result = "research/memory-to-memory/results/exp1/across/result.json"
+plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp1/across/summary.json"
+line = "verdict.turns_help"

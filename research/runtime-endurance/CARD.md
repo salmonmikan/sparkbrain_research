@@ -5,8 +5,8 @@ question = "今日の runtime を初期化せずに 24 時間動かすと、何�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole"]
-prs = [382, 390, 394, 399, 402]
+branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues"]
+prs = [382, 390, 394, 399, 402, 416, 427, 433]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -32,13 +32,17 @@ updated = 2027-01-01
 15. 3 か所のうち 1 つが毎回別の場所になる合図では、まだ足りない（C038）。
 16. **二度と来ない続きは 3〜4 時間で忘れられ、控えはたまらない**（実験5、C039〜C046）。続きが毎時まったく新しいものに変わっても、そのつど覚え直す。10 の線をすべて満たした。忘れるのは runtime がもともと持つ性質で、大事な続きも来なければ同じ速さで消える。
 17. **「続き」の記憶だけなら、1 つの 24 時間で、学習・記憶・忘却・適応の線を全部満たした**（実験6、C047〜C054）。実験4の形に「Spark は死ぬまで同じ大きさで話す」を足したもの。1 つの配線で全部がそろったのは 58%。
-18. **24 時間の目標に届いたとは言わない。** 合格の線の残り半分、「順」は見ていない。
-19. 今の runtime の形では、10 分だけ来た組が 1 時間で消える（C055、C056）。声が、死ぬよりずっと前に小さくなりすぎるため。
-20. これらの規則は実験のコードだけにある。runtime に入れるかは、ゆうきさんの判断。
+18. 今の runtime の形では、10 分だけ来た組が 1 時間で消える（C055、C056）。声が、死ぬよりずっと前に小さくなりすぎるため。
+19. **実験用の場で、先に決めた 24 時間の線を、続きと順の両方で満たした**（実験7、C059〜C066）。配線 36 通りの平均。12 時の「6 時間後の記憶」と「忘却」だけは計画どおりに読めず、判定から外した。また 1 つの配線で全部がそろうのは 44%、日程は 1 種類、合図はぴったり同じ。
+20. **忘れることを切ると、24 時には新しいものがほとんど入らない**（C067）。
+21. 実験7で足した規則（鳴るのに要る場所を厳しく数える）の効き目は、はっきりしない。向きは良いが、差の多くは区間が 0 をまたぐ。
+22. **合図と順のはじまりに、毎回よけいな場所が 1 つ混ざる日でも、続きと順の両方で 24 時間の線を満たした**（実験8、C069〜C074）。配線 48 通りの平均。混ざらない日との差は見えない。1 つの配線で全部がそろうのは 29%。場所が欠ける日、入れ替わる日は見ていない。
+23. 混ざる合図では、合図に共通する所へ耳をしぼる規則が要る（C075）。今の推奨値の形は 1 時間の記憶で落ちる（C076）。
+24. これらの規則は実験のコードだけにある。runtime では 24 時間の線を満たしていない。入れるかは、ゆうきさんの判断。
 
-いま動かしているもの: 小さな試し。続きをつないだ「順」（A → B → C）が、この場で 1 時間残るか。
+いま動かしているもの: 実験9の小さな試し。合図の場所が、毎回 1 つ欠ける日と、1 つ入れ替わる日。
 
-これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`、実験6は `notes/exp6_plan_20270101.md` と `notes/exp6_report_20270101.md`。
+これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`、実験6は `notes/exp6_plan_20270101.md` と `notes/exp6_report_20270101.md`、実験7は `notes/exp7_plan_20270101.md` と `notes/exp7_report_20270101.md`、実験8は `notes/exp8_plan_20270101.md` と `notes/exp8_report_20270101.md`。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
@@ -47,5 +51,5 @@ updated = 2027-01-01
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6）
+- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6、`chain.py`、`exp7.sh`、`judge7.py` が実験7、`exp8.sh` が実験8）
 - 結果: `results/`

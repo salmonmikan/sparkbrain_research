@@ -572,3 +572,153 @@ tolerance = 5.0
 command = "python research/outer-worlds/code/groups.py --out {out} --seeds 17300 17332"
 result = "research/outer-worlds/results/exp4/result.json"
 explore = true
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 で 16 倍長く（3840 秒）育てても、世界の向きは細胞の好みに残る（好みの寄りの R − L）。新しい 32 配線での再現"
+metric = "age3840__lean__first30__R_minus_L"
+value = 0.1753
+tolerance = 0.09
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age3840.P1_the_world_leaves_a_mark"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3840 秒育てても、左右で逆の向きになでた世界（H）で、場の左側と右側の細胞の好みが分かれたとは言えない（H − S。区間が 0 をまたぐ）"
+metric = "age3840__lean_left_minus_right_side__first30__H_minus_S"
+value = 0.1732
+tolerance = 0.22
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age3840.P3_each_side_takes_its_own_direction"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3840 秒育てた場（B）でも、向き好きの集団を止めて、その向きへの答えだけが落ちることはない（自分の向き − 逆の向きの落ち方が、向きのない世界 S と変わらない）"
+metric = "age3840__drop_own_minus_other__first30__B_minus_S"
+value = 0.008
+tolerance = 0.021
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age3840.P4_silencing_costs_its_own_direction_B"
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2027-01-01
+statement = "3840 秒育てた、左右で逆の向きの世界（H）でも同じく、向き好きの集団を止めてその向きだけが落ちることはない（S との差）"
+metric = "age3840__drop_own_minus_other__first30__H_minus_S"
+value = 0.0013
+tolerance = 0.021
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age3840.P5_silencing_costs_its_own_direction_H"
+
+[[claim]]
+id = "C046"
+by = "claude-duet"
+date = 2027-01-01
+statement = "側ごとの好みの分かれ（H − S）は、240 秒から 3840 秒へ育っていない（同じ配線どうしの差）"
+metric = "grow__lean_left_minus_right_side__first30__H_minus_S__age3840_minus_age240"
+value = -0.0863
+tolerance = 0.17
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.growth.T2_the_sides_grow_apart"
+
+[[claim]]
+id = "C047"
+by = "claude-duet"
+date = 2027-01-01
+statement = "止めたときの落ち方が向きごとになっていく、ということも無い（B。自分 − 逆の落ち方の S との差の、3840 秒 − 240 秒）"
+metric = "grow__drop_own_minus_other__first30__B_minus_S__age3840_minus_age240"
+value = 0.0081
+tolerance = 0.024
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.growth.T3_silencing_grows_more_specific_B"
+
+[[claim]]
+id = "C048"
+by = "claude-duet"
+date = 2027-01-01
+statement = "好みの寄り（R − L）は、長く育てても、はっきりとは濃くならない（3840 秒 − 240 秒。区間が 0 をまたぐ）"
+metric = "grow__lean__first30__R_minus_L__age3840_minus_age240"
+value = 0.067
+tolerance = 0.11
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.growth.T1_the_mark_grows"
+
+[[claim]]
+id = "C049"
+by = "claude-duet"
+date = 2027-01-01
+statement = "実験4 でかろうじて通った「両方の向きを経験した場に、両方の好みの細胞が多い」（B − S）は、新しい 32 配線の 240 秒では通らない。頑健ではなかった"
+metric = "age240__prefer_both__first30__B_minus_S"
+value = 0.4375
+tolerance = 2.9
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age240.P2_two_preferences_grow_in_one_field"
+
+[[claim]]
+id = "C050"
+by = "claude-duet"
+date = 2027-01-01
+statement = "側ごとの好みの分かれ（H − S）は、この 32 配線では 240 秒でだけ線を通った。実験4 の配線では通らず、960 秒・3840 秒でも通らず、2 組を合わせた 64 配線では 0 と区別がつかない（0.101 [−0.036, 0.235]）ので、頑健な結果とは読まない"
+metric = "age240__lean_left_minus_right_side__first30__H_minus_S"
+value = 0.2594
+tolerance = 0.22
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+plan = "research/outer-worlds/notes/exp5_plan_20270101.md"
+judged = "research/outer-worlds/results/exp5/judged.json"
+line = "lines.age240.P3_each_side_takes_its_own_direction"
+
+[[claim]]
+id = "C051"
+by = "claude-duet"
+date = 2027-01-01
+statement = "左右で逆の向きの世界（H）が、つながりに書いた側ごとの向きは、3840 秒後も残っている（左側 − 右側の「右向き − 左向きのつながりの強さ」、H − B）。線を決めずに見た数字"
+metric = "age3840__side_links__first30__H_minus_B"
+value = 0.4227
+tolerance = 0.24
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+explore = true
+
+[[claim]]
+id = "C052"
+by = "claude-duet"
+date = 2027-01-01
+statement = "向き好きの細胞の数は、長く育てると増えず、むしろ減る（向きのない世界 S で、240 秒の 33.7 個から 3840 秒の 20.4 個へ）。線を決めずに見た数字"
+metric = "age3840__prefer_any__first30__S"
+value = 20.4062
+tolerance = 6.0
+command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
+result = "research/outer-worlds/results/exp5/result.json"
+explore = true
