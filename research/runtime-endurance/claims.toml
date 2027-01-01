@@ -686,3 +686,143 @@ result = "research/runtime-endurance/results/exp6/result.json"
 plan = "research/runtime-endurance/notes/exp6_plan_20270101.md"
 judged = "research/runtime-endurance/results/exp6/judged.json"
 line = "more.refill_ear_best_firm.back.h24"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2027-01-01
+statement = "続きと順の両方を入れた初期化なしの 24 時間で、主な形は、学習・記憶・忘却・適応の線を 24 時に全部満たす。全部が 1 つの配線でそろうのは 44%（配線 36 通り、実験用の場）"
+metric = "share_all__24__refill-ear-best-firm-strict"
+value = 0.444
+tolerance = 0.15
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.goes_on.h24"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2027-01-01
+statement = "24 時でも、はじめての続きを 2 分で覚える（生まれたての場の半分を引いた差 0.19 [0.11, 0.27]）"
+metric = "learn_pairs__24__refill-ear-best-firm-strict"
+value = 0.1927
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.learn_pairs.h24"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2027-01-01
+statement = "24 時でも、はじめての順（3 つの場所）を 2 分で覚える（生まれたての場の半分を引いた差 0.16 [0.07, 0.24]）"
+metric = "learn_orders__24__refill-ear-best-firm-strict"
+value = 0.1583
+tolerance = 0.09
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.learn_orders.h24"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2027-01-01
+statement = "10 分だけ来た順が、1 時間あとに直後の半分より多く残る（差 0.19 [0.15, 0.23]、24 時）"
+metric = "hour_orders__24__refill-ear-best-firm-strict"
+value = 0.1913
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.hour_orders.h24"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2027-01-01
+statement = "1 時間ほど来た順が、6 時間あとも残る（0.34 [0.24, 0.45]、24 時）"
+metric = "six_orders__24__refill-ear-best-firm-strict"
+value = 0.3444
+tolerance = 0.11
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.six_orders.h24"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2027-01-01
+statement = "10 秒だけ来た順は、6 時間あとには、1 時間ほど来た順の半分より少ない（差 −0.15 [−0.25, −0.06]、24 時）"
+metric = "forget_orders__24__refill-ear-best-firm-strict"
+value = -0.1507
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.forget_orders.h24"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2027-01-01
+statement = "順も覚えながら、続きが変わって 10 分後には新しい続きのほうが多い（0.23 [0.16, 0.30]、24 時）"
+metric = "new_ten__24__refill-ear-best-firm-strict"
+value = 0.2308
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.new.h24"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2027-01-01
+statement = "順も覚えながら、もとの続きへ戻って 10 分後には、もとの続きのほうが多い（0.22 [0.15, 0.29]、24 時）"
+metric = "back_ten__24__refill-ear-best-firm-strict"
+value = 0.2174
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_firm_strict.back.h24"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2027-01-01
+statement = "忘却を切った場は、24 時にははじめての続きをほとんど覚えられない（生まれたての場の半分を引いた差 −0.20 [−0.29, −0.10]、配線 12 通り）"
+metric = "learn_pairs__24__refill-ear-best-keeps-strict"
+value = -0.1963
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_keeps_strict.learn_pairs.h24"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2027-01-01
+statement = "声がだんだん小さくなる形では、順も入れた日でも、10 分だけ来た続きは 1 時間で直後の半分も残らない（差 −0.10 [−0.17, −0.02]、24 時、配線 12 通り）"
+metric = "hour_pairs__24__refill-ear-best-strict"
+value = -0.096
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp7.sh {out} && python research/runtime-endurance/code/judge7.py {out}"
+result = "research/runtime-endurance/results/exp7/result.json"
+plan = "research/runtime-endurance/notes/exp7_plan_20270101.md"
+judged = "research/runtime-endurance/results/exp7/judged.json"
+line = "refill_ear_best_strict.hour_pairs.h24"
