@@ -40,7 +40,7 @@ from typing import Any
 
 import numpy as np
 from day import HOUR, MINUTE, TRIES, World, come, draw, field_links
-from life import CURRENT, GAP, WINDOW, Pair
+from life import CURRENT, GAP, WINDOW, Pair, Spark
 from relearn import ask
 from whole import LEARN, LONG, NOTHING, Day
 from wobble import HOW, wobbled
@@ -49,14 +49,24 @@ HOURS = 25
 Order = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 ORDERS = 2  # in a set
 STRICT = "-strict"  # a Spark waits for as many of its places as came in half of the comings
+ONE = "-one"  # one Spark for a cue and what follows it, though a cue never comes the same twice
 
 
 class Walker(Day):
     def __init__(self, arm: str, wiring: int, chance: float = 0.0, how: str = "more") -> None:
-        super().__init__(arm.replace(STRICT, ""), wiring, chance)
+        super().__init__(arm.replace(STRICT, "").replace(ONE, ""), wiring, chance)
         if STRICT in arm:
             self.birth = replace(self.birth, poor=0.5)
-        self.how = how
+        self.how, self.one = how, ONE in arm
+
+    def _whose(self, before: list[int], now: list[int]) -> Spark | None:
+        """With ONE the same touch after it and one place in common are enough. Else a coming that
+        shares one place of three with a Spark's ear bears another Spark for the same cue."""
+        if not self.one:
+            return super()._whose(before, now)
+        those = [(len(set(before) & set(s.source)), s) for s in self.sparks if s.cue.now == now]
+        most, its = max(those, key=lambda x: x[0], default=(0, None))
+        return its if most else None
 
     def three(self, order: Order, label: str = "") -> None:
         """The runtime's ``pair`` with one touch more."""

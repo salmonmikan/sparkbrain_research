@@ -55,6 +55,21 @@ def test_the_stricter_spark_waits_for_what_came_in_half_of_the_comings() -> None
     assert chain.Walker(FORM + chain.STRICT, 7).birth.poor == 0.5
 
 
+def test_one_spark_for_a_cue_that_never_comes_the_same_twice() -> None:
+    """The ways a cue can lose one of its places would each bear a Spark of their own."""
+    cue, rest = chain.Sets(7, False).pairs("M")[0]
+    for how in ("less", "other"):
+        many, one = (chain.Walker(FORM + chain.STRICT + x, 7, 1.0, how) for x in ("", chain.ONE))
+        for life in (many, one):
+            life.run(10_000)
+            for _ in range(40):
+                life.pair((cue, rest), "M")
+                life.run(1500)
+        assert len(one.sparks) == 1 < len(many.sparks)
+        assert {one.receptors.index(u) for u in one.sparks[0].source} == set(cue)
+        assert one.sparks[0].enough == 2
+
+
 def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
     good = {f"{k}__24": -0.2 if k.startswith("forget") else 1.0 if "grows" in k else 0.2
             for k, _, _ in judge7.LINES.values()}  # fmt: skip
