@@ -722,3 +722,143 @@ tolerance = 6.0
 command = "python research/outer-worlds/code/longer.py --out {out} --seeds 17400 17432"
 result = "research/outer-worlds/results/exp5/result.json"
 explore = true
+
+[[claim]]
+id = "C053"
+by = "claude-duet"
+date = 2027-01-01
+statement = "つながりに側ごとの向きを、左右で逆の世界（H）が書く量の 4 倍、手で書き足しても、側ごとの好みはほとんど動かない（4 倍 − 書き足さない 0.047 [−0.034, 0.128]。線 M1 は通らず）"
+metric = "lean_left_minus_right_side__d4_minus_d0"
+value = 0.0471
+tolerance = 0.09
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.M1_link_direction_reaches_the_preferences"
+
+[[claim]]
+id = "C054"
+by = "claude-duet"
+date = 2027-01-01
+statement = "書き足す量を増やしても、側ごとの好みは増えない（4 倍 − 1 倍 0.001 [−0.070, 0.075]。線 M2 は通らず）"
+metric = "lean_left_minus_right_side__d4_minus_d1"
+value = 0.0007
+tolerance = 0.08
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.M2_more_direction_more_preference"
+
+[[claim]]
+id = "C055"
+by = "claude-duet"
+date = 2027-01-01
+statement = "H が書く量（1 倍）を書き足したときの側ごとの好みの動きは小さい（0.046 [−0.001, 0.098]。見えるという線 M3 はぎりぎり通らず、小さいという線 M4 は通った）"
+metric = "lean_left_minus_right_side__d1_minus_d0"
+value = 0.0464
+tolerance = 0.06
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.M4_the_size_h_writes_is_small"
+
+[[claim]]
+id = "C056"
+by = "claude-duet"
+date = 2027-01-01
+statement = "向きを 4 倍書き足した場でも、向き好きの集団を止めて、その向きの答えだけが落ちることはない（自分の向き − 他の向きの落ち −0.011 [−0.029, 0.008]。線 M6 は通らず）"
+metric = "drop_own_minus_other__d4"
+value = -0.0105
+tolerance = 0.02
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.M6_silencing_costs_its_own_direction_at_the_top"
+
+[[claim]]
+id = "C057"
+by = "claude-duet"
+date = 2027-01-01
+statement = "左右で逆の世界（H）は、新しい 32 配線でも、つながりに側ごとの向きを書いた（H − 向きなし 0.299 [0.015, 0.575]。線 N1）"
+metric = "side_links__nat_minus_d0"
+value = 0.2986
+tolerance = 0.29
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.N1_h_writes_the_sides_into_the_links_again"
+
+[[claim]]
+id = "C058"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その H の場でも、側ごとの好みが向きなしの場より分かれているとは言えない（0.128 [−0.076, 0.347]。線 N2 は通らず）"
+metric = "lean_left_minus_right_side__nat_minus_d0"
+value = 0.128
+tolerance = 0.22
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.N2_h_shows_in_the_preferences"
+
+[[claim]]
+id = "C059"
+by = "claude-duet"
+date = 2027-01-01
+statement = "向きなしの場に、H の場の内側どうしのつながりだけを入れると、好みの地図は H のほうへ 0.48 進む（[0.34, 0.63]。線 K_h_in）。それでも側ごとの好みは動かない（−0.001 [−0.146, 0.152]）"
+metric = "moved__h_in"
+value = 0.4827
+tolerance = 0.15
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.K_h_in_carries_the_worlds_mark"
+
+[[claim]]
+id = "C060"
+by = "claude-duet"
+date = 2027-01-01
+statement = "受容器に触れるつながりだけを入れても、同じくらい進む（0.50 [0.37, 0.63]。線 K_h_edge）"
+metric = "moved__h_edge"
+value = 0.4987
+tolerance = 0.14
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.K_h_edge_carries_the_worlds_mark"
+
+[[claim]]
+id = "C061"
+by = "claude-duet"
+date = 2027-01-01
+statement = "細胞自身の状態だけを入れると 0.36 進む（[0.24, 0.47]。区間の下が 0.25 にわずかに届かず、線 K_h_self は通らず）。3 つのどれかが主に運んでいるとは言えない（線 K_h_one_part_is_the_main_carrier は通らず）"
+metric = "moved__h_self"
+value = 0.3594
+tolerance = 0.12
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.K_h_self_carries_the_worlds_mark"
+
+[[claim]]
+id = "C062"
+by = "claude-duet"
+date = 2027-01-01
+statement = "なでない場に、向きなしで育った場の部品をひとつずつ入れても、好みの地図は動かない。3 つを足しても 0 前後（−0.02 [−0.46, 0.25]。区間の上が 0.75 より下、という計画の読み方の条件を満たす）。場がひとりでに育てる好みの地図は、部品が組み合わさって初めて出る"
+metric = "moved__s_all_three_added"
+value = -0.0158
+tolerance = 0.36
+command = "python research/outer-worlds/code/made_of.py --out {out} --seeds 17500 17532"
+result = "research/outer-worlds/results/exp6/result.json"
+plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
+judged = "research/outer-worlds/results/exp6/judged.json"
+line = "lines.K_s_comes_only_from_the_parts_together"
