@@ -1,0 +1,58 @@
+{
+ "tenth_twice": {
+  "lives": 31.0,
+  "late": 3.0,
+  "two_near": 2.0,
+  "one_near": 1.0,
+  "went": 128.0,
+  "lost": 0.0,
+  "known_late": 0.7333333333333334,
+  "known_other": 0.8867588932806324,
+  "known": 0.7291513637921748,
+  "unknown": 0.3642611683848797,
+  "silent": 0.173046875,
+  "share_known": 0.886328125
+ },
+ "tenth_firm": {
+  "lives": 31.0,
+  "late": 4.0,
+  "two_near": 0.0,
+  "one_near": 1.0,
+  "went": 128.0,
+  "lost": 0.0,
+  "known_late": 0.7,
+  "known_other": 0.9009920634920635,
+  "known": 0.7993118714210096,
+  "unknown": 0.33953076582558656,
+  "silent": 0.17291666666666666,
+  "share_known": 0.901953125
+ },
+ "none_twice": {
+  "lives": 12.0,
+  "late": 0.0,
+  "two_near": 0.0,
+  "one_near": 0.0,
+  "went": 48.0,
+  "lost": 0.0,
+  "known_late": null,
+  "known_other": 0.9994791666666667,
+  "known": 0.7194994786235662,
+  "unknown": 0.6666666666666666,
+  "silent": 0.15381944444444445,
+  "share_known": 0.9989583333333333
+ },
+ "none_firm": {
+  "lives": 12.0,
+  "late": 1.0,
+  "two_near": 0.0,
+  "one_near": 0.0,
+  "went": 48.0,
+  "lost": 0.0,
+  "known_late": 0.65,
+  "known_other": 0.995263157894737,
+  "known": 0.8177083333333334,
+  "unknown": null,
+  "silent": 0.14618055555555556,
+  "share_known": 1.0
+ }
+}

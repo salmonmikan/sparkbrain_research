@@ -125,13 +125,15 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate(rows), rang
 
 
-def places(pool: Any, seeds: list[int], topology: int) -> tuple[dict[str, Any], dict[str, int]]:
+def places(
+    pool: Any, seeds: list[int], topology: int, choose: Any = two.choose
+) -> tuple[dict[str, Any], dict[str, int]]:
     """As in crossing.collect: the Assemblies, the places, and a test of them with fresh seeds."""
     raw = order.exp1.find_assemblies(pool, topology, base.PHYSICS)
     owner = raw["owner"]
     todo = [(s, topology, owner, base.PHYSICS) for s in two.SCREEN]
     raw["screen"] = np.mean(pool.map(two.screen, todo, chunksize=1), 0)
-    at = two.choose(raw["screen"], topology)
+    at = choose(raw["screen"], topology)
     raw |= {"at": np.array(list(at.values()), int), "seeds": np.array(seeds)}
     if at:
         todo = [(s, None, topology, owner, base.PHYSICS, at) for s in seeds]

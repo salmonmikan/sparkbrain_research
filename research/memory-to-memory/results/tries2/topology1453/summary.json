@@ -1,0 +1,156 @@
+{
+ "topology": 1453,
+ "usable": true,
+ "at": {
+  "0": {
+   "A": 5,
+   "M": 24,
+   "B": 43,
+   "C": 38,
+   "N": 29,
+   "D": 15,
+   "m": 24,
+   "n": 29
+  },
+  "1": {
+   "A": 5,
+   "M": 24,
+   "B": 43,
+   "C": 38,
+   "N": 29,
+   "D": 15,
+   "m": 23,
+   "n": 30
+  },
+  "2": {
+   "A": 5,
+   "M": 24,
+   "B": 43,
+   "C": 38,
+   "N": 29,
+   "D": 15,
+   "m": 22,
+   "n": 31
+  },
+  "3": {
+   "A": 5,
+   "M": 24,
+   "B": 43,
+   "C": 38,
+   "N": 29,
+   "D": 15,
+   "m": 21,
+   "n": 32
+  },
+  "4": {
+   "A": 5,
+   "M": 24,
+   "B": 43,
+   "C": 38,
+   "N": 29,
+   "D": 15,
+   "m": 20,
+   "n": 33
+  }
+ },
+ "shift0_none": {
+  "own": 0.0875,
+  "other": 0.0875,
+  "middle": 0.1156
+ },
+ "shift0_start": {
+  "own": 0.225,
+  "other": 0.0594,
+  "middle": 0.4438
+ },
+ "shift0_start_cut": {
+  "own": 0.0594,
+  "other": 0.0594,
+  "middle": 0.0
+ },
+ "shift0_cue": {
+  "own": 0.5719,
+  "other": 0.1906,
+  "middle": 0.2031
+ },
+ "shift1_none": {
+  "own": 0.0625,
+  "other": 0.0625,
+  "middle": 0.1
+ },
+ "shift1_start": {
+  "own": 0.1719,
+  "other": 0.1344,
+  "middle": 0.4156
+ },
+ "shift1_start_cut": {
+  "own": 0.0594,
+  "other": 0.1438,
+  "middle": 0.0
+ },
+ "shift1_cue": {
+  "own": 0.4125,
+  "other": 0.1687,
+  "middle": 0.2156
+ },
+ "shift2_none": {
+  "own": 0.0844,
+  "other": 0.0844,
+  "middle": 0.0938
+ },
+ "shift2_start": {
+  "own": 0.2594,
+  "other": 0.1,
+  "middle": 0.4031
+ },
+ "shift2_start_cut": {
+  "own": 0.05,
+  "other": 0.1063,
+  "middle": 0.0031
+ },
+ "shift2_cue": {
+  "own": 0.525,
+  "other": 0.1594,
+  "middle": 0.2812
+ },
+ "shift3_none": {
+  "own": 0.0531,
+  "other": 0.0531,
+  "middle": 0.1
+ },
+ "shift3_start": {
+  "own": 0.0938,
+  "other": 0.0688,
+  "middle": 0.4406
+ },
+ "shift3_start_cut": {
+  "own": 0.0594,
+  "other": 0.0813,
+  "middle": 0.0031
+ },
+ "shift3_cue": {
+  "own": 0.2875,
+  "other": 0.1219,
+  "middle": 0.2188
+ },
+ "shift4_none": {
+  "own": 0.0375,
+  "other": 0.0375,
+  "middle": 0.0625
+ },
+ "shift4_start": {
+  "own": 0.0906,
+  "other": 0.1156,
+  "middle": 0.4062
+ },
+ "shift4_start_cut": {
+  "own": 0.1,
+  "other": 0.1063,
+  "middle": 0.0031
+ },
+ "shift4_cue": {
+  "own": 0.3844,
+  "other": 0.1844,
+  "middle": 0.2281
+ }
+}
