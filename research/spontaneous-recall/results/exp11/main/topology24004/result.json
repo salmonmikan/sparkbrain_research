@@ -1,0 +1,61 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "fe0700c1",
+ "metrics": {
+  "topology": 24004,
+  "on_own": 6.46552,
+  "off_own": 0.0,
+  "back_own": 9.05172,
+  "half_own": 6.07759,
+  "silent_came_own": 1.0,
+  "silent_through_own": 0.33125,
+  "noisy_came_own": 0.85313,
+  "noisy_through_own": 0.09688,
+  "on_reverse": 0.77586,
+  "off_reverse": 0.0,
+  "back_reverse": 0.51724,
+  "half_reverse": 0.77586,
+  "silent_came_reverse": 0.72188,
+  "silent_through_reverse": 0.025,
+  "noisy_came_reverse": 0.2,
+  "noisy_through_reverse": 0.00313,
+  "on_shuffled": 2.71552,
+  "off_shuffled": 0.0,
+  "back_shuffled": 3.10345,
+  "half_shuffled": 2.71552,
+  "silent_came_shuffled": 1.0,
+  "silent_through_shuffled": 0.14375,
+  "noisy_came_shuffled": 0.74375,
+  "noisy_through_shuffled": 0.0625,
+  "rate_on": 5.5738,
+  "rate_off": 0.0018,
+  "rate_back": 7.3812,
+  "runaway_switch": 0,
+  "runaway_half": 0,
+  "runaway_silent": 0,
+  "runaway_noisy": 0
+ },
+ "created": "2027-01-01T15:47:03+09:00",
+ "command": "python research/spontaneous-recall/code/trigger.py --out research/spontaneous-recall/results/exp11/main/topology24004 --topology 24004 --seeds 6300 6308",
+ "seeds": [
+  6300,
+  6301,
+  6302,
+  6303,
+  6304,
+  6305,
+  6306,
+  6307
+ ],
+ "config": {
+  "phase_ms": 30000,
+  "skip_ms": 1000,
+  "pokes": 40,
+  "level": 0.99
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp11/main/topology24004/raw.npz"
+ ]
+}
