@@ -61,7 +61,8 @@ def test_the_three_conditions_differ_only_in_what_came_before() -> None:
 def test_a_change_need_not_be_met_where_the_scene_never_comes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    got = {"soon": 0.1, "then_new": 0.2, "late": 0.3, "knows": 0.4, "after_first": 0.5}
+    got = {"soon": 0.1, "then_new": 0.2, "late": 0.3, "knows": 0.4, "kept": 0.5}
     monkeypatch.setattr(outgrow, "quantities", lambda row: got)
-    assert set(outgrow.whole({"part": "unmet9"})) == {"knows", "after_first"}
-    assert set(outgrow.whole({"part": "long9"})) == set(got) - {"then_new"}
+    assert set(outgrow.whole({"part": "unmet9"})) == {"knows"}
+    assert set(outgrow.whole({"part": "long9"})) == set(got) - {"then_new", "kept"}
+    assert set(outgrow.whole({"part": "tenth8"})) == set(got) - {"then_new"}
