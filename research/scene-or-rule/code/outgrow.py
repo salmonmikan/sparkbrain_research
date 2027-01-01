@@ -392,7 +392,7 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
             for x in set(range(4)) - {s}:
                 if seated(x, sets[k], k - 1):
                     put("kept", float(seated(x, sets[k], k)))
-        q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated")}
+        q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated") if k in got}
         q |= dict(zip(("bends_to", "bends_off", "bends_else"), bends(row), strict=True))
     ten = 600_000
     old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
@@ -406,7 +406,14 @@ SOME = {"back", "new", "old"}  # what these name need not happen in every life
 
 
 def whole(row: dict[str, Any]) -> dict[str, float]:
-    return {k: x for k, x in quantities(row).items() if not SOME & set(k.split("_"))}
+    """... nor, where a scene never comes before the end, a change that the field meets: all of them
+    can be in that scene. And over four changes only, a life may have no seat to keep or lose."""
+    plan, some = PLANS[row["part"]], SOME
+    if plan.unmet:
+        some = some | {"soon", "then", "late"}
+    if plan.times < 8:
+        some = some | {"kept", "lost"}
+    return {k: x for k, x in quantities(row).items() if not some & set(k.split("_"))}
 
 
 def holds(new: Any, old: Any) -> bool:

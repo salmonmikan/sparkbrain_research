@@ -90,3 +90,85 @@ result = "research/memory-to-memory/results/exp1/across/result.json"
 plan = "research/memory-to-memory/notes/exp1_plan_20270101.md"
 judged = "research/memory-to-memory/results/exp1/across/summary.json"
 line = "verdict.turns_help"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2027-01-01
+statement = "「A のあと M」と「M に似た m（4 つの受容器のうち 3 つが同じ）のあと B」を別々に教えると、A だけを突いたとき B がもう一方の終わりより多く点く（差 16.7 ポイント、99% 区間 [11.2, 22.3]、48 配線のうち 43 で 0 より上）"
+metric = "lead_near_start"
+value = 0.1674
+tolerance = 0.055
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+plan = "research/memory-to-memory/notes/exp2_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp2/across/summary.json"
+line = "verdict.near_call"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中が似ているだけのつながりは、教えた向きのおかげ。記憶 2 を逆向きに同じ回数教えた場より大きい（18.3 ポイント、99% 区間 [12.5, 24.1]）"
+metric = "near_minus_near_back"
+value = 0.183
+tolerance = 0.058
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+plan = "research/memory-to-memory/notes/exp2_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp2/across/summary.json"
+line = "verdict.by_direction"
+
+[[claim]]
+id = "C008"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中が似ているだけのつながりも、途中を通る。M と m を黙らせると差が 18.8 ポイント減り（99% 区間 [13.4, 24.2]）、もう一方の途中を黙らせた場と比べても 23.9 [17.4, 30.3] 減る"
+metric = "cut_costs_near"
+value = 0.1879
+tolerance = 0.054
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+plan = "research/memory-to-memory/notes/exp2_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp2/across/summary.json"
+line = "verdict.through_middle"
+
+[[claim]]
+id = "C009"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中の場所が半分（4 つの受容器のうち 2 つ）だけ同じでも、別々に教えた 2 つの記憶はつながる（差 12.8 ポイント、99% 区間 [7.6, 17.9]）"
+metric = "lead_half_start"
+value = 0.1276
+tolerance = 0.052
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+plan = "research/memory-to-memory/notes/exp2_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp2/across/summary.json"
+line = "verdict.half_call"
+
+[[claim]]
+id = "C010"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中が似ているほうが、つながりは強い。3 か所が同じ場と、1 か所も同じでないすぐ隣の場との違いは 10.6 ポイント（99% 区間 [5.1, 16.2]）"
+metric = "near_minus_apart"
+value = 0.106
+tolerance = 0.056
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+plan = "research/memory-to-memory/notes/exp2_plan_20270101.md"
+judged = "research/memory-to-memory/results/exp2/across/summary.json"
+line = "verdict.by_likeness"
+
+[[claim]]
+id = "C011"
+by = "claude-duet"
+date = 2027-01-01
+statement = "途中の場所が 1 つも受容器を共有しなくても、すぐ隣なら少しつながる（差 6.1 ポイント、99% 区間 [2.7, 9.6]、48 配線のうち 37 で 0 より上）。線は決めていなかった"
+metric = "lead_apart_start"
+value = 0.0614
+tolerance = 0.035
+command = "python research/memory-to-memory/code/like.py --out {out} --across research/memory-to-memory/results/exp2"
+result = "research/memory-to-memory/results/exp2/across/result.json"
+explore = true

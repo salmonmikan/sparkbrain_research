@@ -56,3 +56,13 @@ def test_regained_reads_the_first_visits_of_that_scene(rows: dict[str, Any]) -> 
 def test_the_three_conditions_differ_only_in_what_came_before() -> None:
     short, long, unmet = (outgrow.PLANS[p] for p in ("short9", "long9", "unmet9"))
     assert replace(short, away=long.away) == long and replace(long, unmet=True) == unmet
+
+
+def test_a_change_need_not_be_met_where_the_scene_never_comes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    got = {"soon": 0.1, "then_new": 0.2, "late": 0.3, "knows": 0.4, "kept": 0.5, "away_lost": 0.6}
+    monkeypatch.setattr(outgrow, "quantities", lambda row: got)
+    assert set(outgrow.whole({"part": "unmet9"})) == {"knows"}
+    assert set(outgrow.whole({"part": "long9"})) == set(got) - {"then_new", "kept", "away_lost"}
+    assert set(outgrow.whole({"part": "tenth8"})) == set(got) - {"then_new"}
