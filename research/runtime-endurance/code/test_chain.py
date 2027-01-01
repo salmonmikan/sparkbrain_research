@@ -107,7 +107,7 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(chain, "ask", note(lambda its: its))
     monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
     monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
-    chain.lived(("any", 3, False, 0.0))
+    chain.lived(("any", 3, False, 0.0, "more"))
     for then in chain.LONG:
         assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
 
@@ -125,6 +125,21 @@ def test_only_the_cue_of_an_order_comes_with_a_place_more() -> None:
     assert len(more) == 10 and set(clean[:3]) < set(more[:4]) and more[4:] == clean[3:]
 
 
+@pytest.mark.parametrize("how, n, stay", [("less", 2, 2), ("other", 3, 2)])
+def test_a_place_can_stay_away_or_be_another(how: str, n: int, stay: int) -> None:
+    sets = chain.Sets(5, False)
+    order, pair = sets.orders("O")[0], sets.pairs("N")[0]
+    came: list[list[int]] = []
+    life = chain.Walker(FORM, 5, 1.0, how).copy(7, learns=True)
+    inject = life.inject
+    life.inject = lambda its: (came.append([r for _, r, _ in its]), inject(its))  # type: ignore[method-assign]
+    life.three(order)
+    life.pair(pair)
+    for meant, its in zip((order, pair), came, strict=True):
+        assert len(set(its[:n])) == n and len(set(its[:n]) & set(meant[0])) == stay
+        assert its[n:] == [r for touch in meant[1:] for r in touch]
+
+
 def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     ran: list[Any] = []
 
@@ -135,10 +150,10 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
 
         def __exit__(self, *_: Any) -> None: ...
         def imap_unordered(self, _: Any, todo: list[Any]) -> Any:
-            for arm, wiring, back, chance in todo:
-                ran.append((arm, wiring, back, chance))
-                name = chain.named(arm, chance)
-                yield {"arm": name, "wiring": wiring, "back": back, "took_s": 0.0, "chance": chance}
+            for arm, wiring, back, chance, how in todo:
+                ran.append((arm, wiring, back, chance, how))
+                name = chain.named(arm, chance, how)
+                yield {"arm": name, "wiring": wiring, "back": back, "chance": chance, "took_s": 0}
 
     monkeypatch.setattr(chain, "Pool", Here)
     for chance in ("0", "1", "1"):

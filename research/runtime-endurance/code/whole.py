@@ -51,6 +51,8 @@ FIRM = "-firm"  # the same form, but a Spark speaks as loud as ever until it die
 class Day(LateLife):
     """A life whose cues come with one place more, by the chance ``chance``."""
 
+    how = "more"  # comes one place more than meant, or "less", or "other"
+
     def __init__(self, arm: str, wiring: int, chance: float) -> None:
         form = FORMS[arm.removesuffix(KEEPS).removesuffix(FIRM)]
         self.firm, self.left = arm.endswith(FIRM), dict[int, float]()
@@ -94,7 +96,7 @@ class Day(LateLife):
 
     def pair(self, what: Pair, label: str = "") -> None:
         if self.away.random() < self.chance:
-            what = (wobbled(what[0], self.half, self.away, "more"), what[1])
+            what = (wobbled(what[0], self.half, self.away, self.how), what[1])
         super().pair(what, label)
 
 
