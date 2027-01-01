@@ -1,7 +1,7 @@
 """Experiments 7 and 8 summed up: result.json, summary.json, judged.json. As judge6.py, but
 every word is asked of what follows what (``pairs``) and of three touches in a row (``orders``).
 
-    python research/runtime-endurance/code/judge7.py OUT [exp7|exp8]
+    python research/runtime-endurance/code/judge7.py OUT [exp7|exp8|exp9]
 
 The second word is the script whose lives are in OUT, for the command that result.json keeps.
 

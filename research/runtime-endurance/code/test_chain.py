@@ -11,6 +11,7 @@ import judge7
 import numpy as np
 import pytest
 from day import MINUTE
+from life import _d, _i
 
 FORM = "refill-ear-best-firm"
 
@@ -53,6 +54,87 @@ def test_an_order_taught_runs_through_the_way_it_was_taught() -> None:
 def test_the_stricter_spark_waits_for_what_came_in_half_of_the_comings() -> None:
     assert chain.Walker(FORM, 7).birth.poor == 0.2
     assert chain.Walker(FORM + chain.STRICT, 7).birth.poor == 0.5
+
+
+def test_one_spark_for_a_cue_that_never_comes_the_same_twice() -> None:
+    """The ways a cue can lose one of its places would each bear a Spark of their own."""
+    cue, rest = chain.Sets(7, False).pairs("M")[0]
+    for how in ("less", "other"):
+        many, one = (chain.Walker(FORM + chain.STRICT + x, 7, 1.0, how) for x in ("", chain.ONE))
+        for life in (many, one):
+            life.run(10_000)
+            for _ in range(40):
+                life.pair((cue, rest), "M")
+                life.run(1500)
+        assert len(one.sparks) == 1 < len(many.sparks)
+        assert {one.receptors.index(u) for u in one.sparks[0].source} == set(cue)
+        assert one.sparks[0].enough == 2
+
+
+def test_just_after_another_spark_a_spark_waits_for_all_its_places() -> None:
+    a, b = chain.Sets(7, False).pairs("M")[:2]
+    spoke = {}
+    for form in ("", chain.WARY):
+        life = chain.Walker(FORM + chain.STRICT + chain.ONE + form, 7, 1.0, "less")
+        life.run(10_000)
+        for _ in range(40):
+            for which in (a, b):
+                life.pair(which, "M")
+                life.run(1500)
+        other, its = (next(s for s in life.sparks
+                           if set(s.source) == {life.receptors[p] for p in which[0]})
+                      for which in (a, b))  # fmt: skip
+        for after, much in ((False, 2), (True, 2), (True, 3)):
+            n = 0
+            for _ in range(20):
+                if after:  # the other one speaks, its cue does not come
+                    args = (_d([0.0]), _i([other.unit]), _d([chain.CURRENT]))
+                    life.lib.sim_inject(life.ptr, 1, *args)
+                life.run(12)
+                at = life.t
+                life.inject([(0.0, p, chain.CURRENT) for p in b[0][:much]])
+                life.run(20)
+                n += any(t > at for t in its.fired)
+                life.run(1500)
+            spoke[form, after, much] = n
+    assert min(spoke["", False, 2], spoke["", True, 2], spoke["", True, 3]) >= 12, spoke
+    assert min(spoke[chain.WARY, False, 2], spoke[chain.WARY, True, 3]) >= 12, spoke
+    assert spoke[chain.WARY, True, 2] <= 5, spoke
+
+
+def test_of_sparks_that_hear_a_part_the_better_one_speaks_and_only_one() -> None:
+    """Three cues, each sharing two places with the next. Two places come: the two Sparks that hear
+    them both speak, with TURN one. A whole cue comes: with HUSH its neighbours are silent at
+    first. (The young field rings on, and its next round can call them up, so only the first.)"""
+    said = {}
+    for form in ("", chain.HUSH, chain.HUSH + chain.TURN):
+        life = chain.Walker(FORM + chain.STRICT + chain.ONE + form, 7, 1.0, "less")
+        life.run(10_000)
+        half, after = ([int(p) for p in h] for h in chain.World(7).halves)
+        cues = [tuple(half[i : i + 3]) for i in range(3)]
+        nows = [tuple(after[i : i + 3]) for i in (0, 3, 5)]
+        for _ in range(40):
+            for which in zip(cues, nows, strict=True):
+                life.pair(which, "M")
+                life.run(1500)
+        its = [next(s for s in life.sparks if set(s.source) == {life.receptors[p] for p in cue})
+               for cue in cues]  # fmt: skip
+        for name, touch, ms in (("tie", half[1:3], 10), ("whole", half[1:4], 7)):
+            n = np.zeros(4, int)
+            for _ in range(20):
+                at = life.t
+                life.inject([(0.0, p, chain.CURRENT) for p in touch])
+                life.run(ms)
+                spoke = [any(t > at for t in s.fired) for s in its]
+                n += [*spoke, spoke[0] and spoke[1]]
+                life.run(1500)
+            said[form, name] = n.tolist()
+    plain, hush, turn = ("", chain.HUSH, chain.HUSH + chain.TURN)
+    assert min(said[plain, "tie"][3], said[hush, "tie"][3], *said[plain, "whole"][:3]) >= 15, said
+    assert said[turn, "tie"][3] <= 3 and sum(said[turn, "tie"][:2]) >= 15, said
+    for form in (hush, turn):
+        own = said[form, "whole"]
+        assert own[1] >= 15 and max(own[0], own[2]) <= 5, said
 
 
 def test_a_word_needs_both_kinds_and_the_count_and_the_firing() -> None:
@@ -107,7 +189,7 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(chain, "ask", note(lambda its: its))
     monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
     monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
-    chain.lived(("any", 3, False, 0.0))
+    chain.lived(("any", 3, False, 0.0, "more"))
     for then in chain.LONG:
         assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
 
@@ -125,6 +207,21 @@ def test_only_the_cue_of_an_order_comes_with_a_place_more() -> None:
     assert len(more) == 10 and set(clean[:3]) < set(more[:4]) and more[4:] == clean[3:]
 
 
+@pytest.mark.parametrize("how, n, stay", [("less", 2, 2), ("other", 3, 2)])
+def test_a_place_can_stay_away_or_be_another(how: str, n: int, stay: int) -> None:
+    sets = chain.Sets(5, False)
+    order, pair = sets.orders("O")[0], sets.pairs("N")[0]
+    came: list[list[int]] = []
+    life = chain.Walker(FORM, 5, 1.0, how).copy(7, learns=True)
+    inject = life.inject
+    life.inject = lambda its: (came.append([r for _, r, _ in its]), inject(its))  # type: ignore[method-assign]
+    life.three(order)
+    life.pair(pair)
+    for meant, its in zip((order, pair), came, strict=True):
+        assert len(set(its[:n])) == n and len(set(its[:n]) & set(meant[0])) == stay
+        assert its[n:] == [r for touch in meant[1:] for r in touch]
+
+
 def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     ran: list[Any] = []
 
@@ -135,10 +232,10 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
 
         def __exit__(self, *_: Any) -> None: ...
         def imap_unordered(self, _: Any, todo: list[Any]) -> Any:
-            for arm, wiring, back, chance in todo:
-                ran.append((arm, wiring, back, chance))
-                name = chain.named(arm, chance)
-                yield {"arm": name, "wiring": wiring, "back": back, "took_s": 0.0, "chance": chance}
+            for arm, wiring, back, chance, how in todo:
+                ran.append((arm, wiring, back, chance, how))
+                name = chain.named(arm, chance, how)
+                yield {"arm": name, "wiring": wiring, "back": back, "chance": chance, "took_s": 0}
 
     monkeypatch.setattr(chain, "Pool", Here)
     for chance in ("0", "1", "1"):

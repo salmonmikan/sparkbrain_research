@@ -21,12 +21,15 @@ or a little more; R before and after 10 minutes of each visit; a set never seen 
 copy, in a newborn field of the same wiring, and untaught.
 
 With ``--chance`` a cue, and the first touch of an order, comes with one place more of the same
-half, drawn anew at every touch (experiment 8). It is asked with the cues as they are meant.
+half, drawn anew at every touch (experiment 8); with ``--how less`` one of its places stays away,
+with ``--how other`` one is another one of the same half. It is asked with the cues as they are
+meant.
 """
 
 from __future__ import annotations
 
 import argparse
+import ctypes as ct
 import gzip
 import json
 import time
@@ -38,28 +41,64 @@ from typing import Any
 
 import numpy as np
 from day import HOUR, MINUTE, TRIES, World, come, draw, field_links
-from life import CURRENT, GAP, WINDOW, Pair
+from life import CURRENT, GAP, WINDOW, Pair, Spark
 from relearn import ask
 from whole import LEARN, LONG, NOTHING, Day
-from wobble import wobbled
+from wobble import HOW, wobbled
 
 HOURS = 25
 Order = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 ORDERS = 2  # in a set
-MORE = "-more"  # as its results are called when cues come with a place more
 STRICT = "-strict"  # a Spark waits for as many of its places as came in half of the comings
+ONE = "-one"  # one Spark for a cue and what follows it, though a cue never comes the same twice
+WARY = "-wary"  # just after a Spark spoke, a Spark speaks only if all its places come
+WARY_MS = 40.0  # as long as what was called up can take to arrive
+HUSH = "-hush"  # a Spark that hears only a part of its places is silent if a better one speaks
+HUSH_MS = 3.0  # as long as it waits for that
+TURN = "-turn"  # of those that hear only a part, one speaks: each waits a time of its own
+YOUNG = 10  # comings in which a Spark finds out what its cue is
 
 
 class Walker(Day):
-    def __init__(self, arm: str, wiring: int, chance: float = 0.0) -> None:
-        super().__init__(arm.replace(STRICT, ""), wiring, chance)
+    def __init__(self, arm: str, wiring: int, chance: float = 0.0, how: str = "more") -> None:
+        base = arm
+        for its in (STRICT, ONE, WARY, HUSH, TURN):
+            base = base.replace(its, "")
+        super().__init__(base, wiring, chance)
         if STRICT in arm:
             self.birth = replace(self.birth, poor=0.5)
+        self.how, self.one, self.turn = how, ONE in arm, TURN in arm
+        if WARY in arm:
+            self.lib.sim_wary(self.ptr, ct.c_double(WARY_MS))
+        if HUSH in arm:
+            self.lib.sim_hush(self.ptr, ct.c_double(HUSH_MS))
+
+    def _listen(self, s: Spark, now: int, early: dict[int, float]) -> None:
+        super()._listen(s, now, early)
+        self.lib.sim_more(self.ptr, s.unit, ct.c_double(len(s.source) / s.enough))
+        if self.turn:
+            self.lib.sim_later(self.ptr, s.unit, ct.c_double(float(s.number * 5 % 8)))
+
+    def _whose(self, before: list[int], now: list[int]) -> Spark | None:
+        """With ONE a coming is a Spark's own if the same touch came after it and two of its places
+        are among those that came in a third of the Spark's comings; for a young Spark one place
+        is enough. Else each way to lose a place of three would bear a Spark for the same cue."""
+        if not self.one:
+            return super()._whose(before, now)
+        those = []
+        for s in self.sparks:
+            if s.cue.now == now:
+                comings = sum(s.cue.sizes)
+                known = {int(u) for u, n, _ in s.cue.count if 3 * n >= comings}
+                both = len(known & set(before))
+                if both >= (1 if comings < YOUNG else 2):
+                    those.append((both, s))
+        return max(those, key=lambda x: x[0], default=(0, None))[1]
 
     def three(self, order: Order, label: str = "") -> None:
         """The runtime's ``pair`` with one touch more."""
         if self.away.random() < self.chance:
-            order = (wobbled(order[0], self.half, self.away, "more"), *order[1:])
+            order = (wobbled(order[0], self.half, self.away, self.how), *order[1:])
         self.inject([(i * GAP, r, CURRENT) for i, o in enumerate(order) for r in o])
         self._meet(order[0], label + ":first")
         for i, places in enumerate(order[1:]):
@@ -147,15 +186,15 @@ class Sets:
                 return self.r[-1]
 
 
-def named(arm: str, chance: float) -> str:
-    return arm + (MORE if chance else "")
+def named(arm: str, chance: float, how: str = "more") -> str:
+    return arm + (f"-{how}" if chance else "")
 
 
-def lived(args: tuple[str, int, bool, float]) -> dict[str, Any]:
-    arm, wiring, back, chance = args
+def lived(args: tuple[str, int, bool, float, str]) -> dict[str, Any]:
+    arm, wiring, back, chance, kind = args
     began = time.time()
     sets, rng = Sets(wiring, back), np.random.default_rng([wiring, 4])
-    life = Walker(arm, wiring, chance)
+    life = Walker(arm, wiring, chance, kind)
     life.run(10_000)
     life.counts[:] = 0
     rows: list[dict[str, Any]] = []
@@ -194,7 +233,8 @@ def lived(args: tuple[str, int, bool, float]) -> dict[str, Any]:
         ):
             seed = wiring * 1000 + 500 + hour
             got = []
-            for twin in (life.copy(wiring * 1000 + hour, learns=True), Walker(arm, wiring, chance)):
+            newborn = Walker(arm, wiring, chance, kind)
+            for twin in (life.copy(wiring * 1000 + hour, learns=True), newborn):
                 if twin.t == 0:
                     twin.run(10_000)
                 how(twin, its, "new", 2 * MINUTE, np.random.default_rng([wiring, 5, hour]))
@@ -267,7 +307,7 @@ def lived(args: tuple[str, int, bool, float]) -> dict[str, Any]:
                 "links": round(float((rel >= 0.01).mean()), 4)}  # fmt: skip
         rows.append(row)
     assert life.t == 10_000 + HOURS * HOUR
-    return {"arm": named(arm, chance), "wiring": wiring, "back": back, "chance": chance,
+    return {"arm": named(arm, chance, kind), "wiring": wiring, "back": back, "chance": chance,
             "hours": rows, "hz": hz, "top_hz": life.top / 128 * 1000 / WINDOW,
             "took_s": time.time() - began}  # fmt: skip
 
@@ -278,7 +318,8 @@ def main() -> None:
     ap.add_argument("--arms", nargs="+", default=["refill-ear-best-firm"])
     ap.add_argument("--wirings", type=int, nargs="+", required=True)
     ap.add_argument("--jobs", type=int, default=3)
-    ap.add_argument("--chance", type=float, default=0.0, help="that a cue comes with a place more")
+    ap.add_argument("--chance", type=float, default=0.0, help="that a cue comes changed")
+    ap.add_argument("--how", default="more", choices=HOW, help="a place other, less or more")
     a = ap.parse_args()
     lives = a.out / "lives"
     lives.mkdir(parents=True, exist_ok=True)
@@ -286,15 +327,15 @@ def main() -> None:
     def at(name: str, back: bool, wiring: int) -> Path:
         return lives / f"{name}_{'back' if back else 'on'}_{wiring}.json.gz"
 
-    for path in (at(named(arm, a.chance), b, w)
+    for path in (at(named(arm, a.chance, a.how), b, w)
                  for w in a.wirings for arm in a.arms for b in (False, True)):  # fmt: skip
         if path.exists():  # the name does not say how often a cue came changed
             was = json.loads(gzip.decompress(path.read_bytes())).get("chance", 0.0)
             if was != a.chance:
                 raise SystemExit(f"{path.name}: --chance was {was}, not {a.chance}")
-    todo = [(arm, w, b, a.chance)
+    todo = [(arm, w, b, a.chance, a.how)
             for w in a.wirings for arm in a.arms for b in (False, True)
-            if not at(named(arm, a.chance), b, w).exists()]  # fmt: skip
+            if not at(named(arm, a.chance, a.how), b, w).exists()]  # fmt: skip
     with Pool(a.jobs, maxtasksperchild=1) as pool:
         for r in pool.imap_unordered(lived, todo):
             path = at(r["arm"], r["back"], r["wiring"])

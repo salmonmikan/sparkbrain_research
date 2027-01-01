@@ -130,7 +130,8 @@ class LateLife(Life):
         """It listens only to what fired in ``often`` of the comings, and as many of those must
         come as came in all but the share ``poor`` (the runtime counts any place)."""
         r, comings = self.birth, sum(s.cue.sizes)
-        s.source = [int(u) for u, n, _ in s.cue.count if n >= self.arm.often * comings]
+        least = min(self.arm.often * comings, max(n for _, n, _ in s.cue.count))
+        s.source = [int(u) for u, n, _ in s.cue.count if n >= least]
         its = self.heard[s.number] = [*self.heard.get(s.number, [])[-49:], set(early)]
         came = sorted(len(x & set(s.source)) for x in its)
         enough = max(came[int(r.poor * len(came))], 1)
