@@ -3,10 +3,10 @@ id = "memory-to-memory"
 title = "記憶から記憶への連想"
 question = "別々に覚えた記憶どうしが、刺激なしでつながり、1 つの記憶が次の記憶を呼び起こすか"
 agents = ["claude-duet"]
-stage = "実験中"
+stage = "まとめ中"
 bench = []
-branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result", "claude-duet/memory-to-memory-tries4", "claude-duet/memory-to-memory-tries5"]
-prs = [432, 435, 436, 441, 442, 448, 449]
+branches = ["claude-duet/memory-to-memory-tries", "claude-duet/memory-to-memory-exp1", "claude-duet/memory-to-memory-exp2", "claude-duet/memory-to-memory-exp2-result", "claude-duet/memory-to-memory-exp3", "claude-duet/memory-to-memory-exp3-result", "claude-duet/memory-to-memory-tries4", "claude-duet/memory-to-memory-tries5", "claude-duet/memory-to-memory-tries8"]
+prs = [432, 435, 436, 441, 442, 448, 449, 450]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -33,6 +33,9 @@ updated = 2027-01-01
   教えたあと始まりだけを何度も突いても、3 つ目の記憶まで届きやすくはならなかった。
 - **小さな試し 7（[記録](notes/tries7_20270101.md)、証拠ではない）**: 正しい途中を順にたどれた回は、最後まではっきり届いている（差 31.2 ± 7.7）。
   ただし、そうなるのは 5 回に 1 回。渡す力が薄まるのではなく、次の場所が出たり出なかったりするために途切れるように見える。
+- **小さな試し 8（[記録](notes/tries8_20270101.md)、証拠ではない）**: つながりや抑えを手で強めても、はっきりとは良くならなかった。
+  強めると「次が出ない」回は減るが、「両方の行き先が出る」回が増える。足りないのは強さより、行き先を 1 つにしぼるしくみに見える。
+- **ここで一区切り。** 2 つの記憶は途中を通ってつながる（途中が似ているだけでも）。3 つつないで最後まで届くとは言えない。
 
 ## 決まったこと
 
@@ -40,7 +43,7 @@ updated = 2027-01-01
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-なし。
+次の研究として「小さな場をつなぐ」（行き先を 1 つにしぼる作り）を始めるか。
 
 ## ファイル
 
