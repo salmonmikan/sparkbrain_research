@@ -1,0 +1,30 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "memory-to-memory",
+ "agent": "claude-duet",
+ "commit": "4e321e8be",
+ "metrics": {
+  "topology": 16357
+ },
+ "created": "2027-01-01T20:22:51+09:00",
+ "command": "python research/memory-to-memory/code/practice.py --out research/memory-to-memory/results/tries6/topology16357 --from research/memory-to-memory/results/exp3/topology16357",
+ "raw": [
+  "research/memory-to-memory/results/tries6/topology16357/raw.npz"
+ ],
+ "seeds": [
+  9930,
+  9931,
+  9932,
+  9933,
+  9934,
+  9935
+ ],
+ "config": {
+  "window_ms": [
+   10,
+   120
+  ],
+  "gap_ms": 40,
+  "turns_after": 40
+ }
+}
