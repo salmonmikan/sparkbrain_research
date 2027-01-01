@@ -80,7 +80,7 @@ class Still(Twice):
 
     def touch(self, places: tuple[int, ...], label: str) -> dict[str, Any]:
         if self.shape.mercy:
-            self.leave()
+            self.excuse()
         wrong, right = dict(self.wrong), dict(self.right)
         ev = super().touch(places, label)
         for u, n in self.wrong.items() if self.shape.mercy else ():
@@ -91,7 +91,7 @@ class Still(Twice):
         self.hold_still()
         return ev
 
-    def leave(self) -> None:
+    def excuse(self) -> None:
         """The field left a seat. If its Sparks were more often wrong than right just before, the
         seat was the wrong one, not they: what they lost by it they get back."""
         going = self.going()

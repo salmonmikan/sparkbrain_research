@@ -461,12 +461,15 @@ def main() -> None:
         if [(r["seed"], r["arm"]) for r in rows] != [(x, arm) for x in seeds for arm in arms]:
             raise SystemExit("the raw rows are of other seeds or arms")
     else:
-        with Pool(a.jobs) as pool:
+        with Pool(a.jobs) as pool, gzip.open(a.out / "sofar.jsonl.gz", "wt") as f:
             for got in pool.imap(job, [(x, arm, a.part) for x in seeds for arm in arms]):
                 rows.append(got)
+                f.write(json.dumps(got) + "\n")  # so that a stop does not lose the lives before it
+                f.flush()
                 print(f"seed {got['seed']} {got['arm']} done", flush=True)
         with gzip.open(raw_file, "wt") as f:
             f.writelines(json.dumps(r, separators=(",", ":")) + "\n" for r in rows)
+        (a.out / "sofar.jsonl.gz").unlink()
     summary = json.loads(json.dumps(analyse(json.loads(json.dumps(rows)), whole)))
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     git = ["git", "rev-parse", "--short", "HEAD"]

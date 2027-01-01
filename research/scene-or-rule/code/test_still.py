@@ -76,8 +76,19 @@ def test_a_wrong_seat_is_not_held_against_its_sparks(good: int, old: bool, back:
     life.said = [(t - 60_000, 10**6, unit, False, 1, 90.0)]  # too long ago
     life.said += [(t - 9000, 10**6, unit, False, 5, 8.0), (t - 8000, 10**6, unit, False, 6, 4.0)]
     life.said += [(t - 100, 10**6, unit, True, 7, 2.0)] * good
-    life.leave()
+    life.excuse()
     assert (life.right[unit], life.wrong[unit]) == ((8.0, 5) if back else (2.0, 7))
+
+
+def test_a_seat_can_still_be_given_up() -> None:
+    """Still must not hide a method of the field below: a seat that is left is open again."""
+    below = {k for c in Still.__mro__[1:-1] for k in vars(c) if not k.startswith("__")}
+    assert {k for k in vars(Still) if not k.startswith("__")} & below <= {"touch", "shape"}
+    life = grown()
+    ear = next(e for e in life.ears if e not in life.free)
+    life.leave(ear, list(life.hints).index(ear), life.g.t)
+    life.run(500)
+    assert ear in life.free or life.taken[-1][1] == ear
 
 
 def test_the_lines_can_be_read_from_rows(tmp_path: Path) -> None:
