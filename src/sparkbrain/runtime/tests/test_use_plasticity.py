@@ -6,7 +6,7 @@ import importlib.util
 import io
 import json
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from types import ModuleType
 
@@ -19,6 +19,7 @@ from sparkbrain.runtime import (  # noqa: E402
     AppliedInput,
     LiveField,
     Stimulus,
+    SurpriseBirth,
     UsePlasticity,
     UseRule,
     poke,
@@ -492,6 +493,184 @@ def test_snapshots_and_logs_from_before_the_refill_setting_still_work() -> None:
     assert c.field.state_hash() == a.field.state_hash()
 
 
+GROWING = replace(RECOMMENDED, grow=3, grow_need=3.0)  # soon enough for a test
+
+
+def _touch_in_order(live: LiveField, times: int) -> None:
+    """Left, then middle, then right."""
+    for _ in range(times):
+        places = ((0.0, 0), (40.0, 6), (80.0, 12))
+        live.inject([(at, r, 1.2) for at, first in places for r in range(first, first + 4)])
+        live.run(300)
+
+
+def test_own_firing_slows_fading_and_nothing_else() -> None:
+    lives = []
+    for own in (0.0, 0.1):
+        mech = UsePlasticity(replace(RECOMMENDED, own=own))
+        live = LiveField(noise_seed=6, mechanisms=[mech])
+        live.run(1000)  # no input: ``use`` counts nothing
+        lives.append(mech)
+        assert mech.use == [0.0] * len(mech.keys)
+    without, with_ = lives
+    assert set(without.own_use) == {0.0} and sum(with_.own_use) > 0
+    # fading: slower in proportion to 1 + own_use
+    i = int(np.argmax(with_.own_use))
+    before = with_.edges[i].weight = without.edges[i].weight = 0.5
+    for mech in lives:
+        mech._rule = replace(mech.rule, refill=0.0)
+        mech._fade(50.0)
+    tau = 10_000.0
+    slow = np.exp(-50.0 / (tau * (1.0 + with_.own_use[i])))
+    assert without.edges[i].weight == pytest.approx(before * np.exp(-50.0 / tau))
+    assert with_.edges[i].weight == pytest.approx(before * slow)
+    # giving way: the same whatever ``own_use`` is
+    rows = with_.incoming[with_.keys[i][1]]
+    for mech in lives:
+        for j in rows:
+            mech.edges[j].weight = 1.0 + 0.1 * j
+        mech._keep_budget(rows, 1.0)
+    assert [with_.edges[j].weight for j in rows] == [without.edges[j].weight for j in rows]
+
+
+def test_own_does_not_count_while_input_arrives() -> None:
+    mech = UsePlasticity(replace(RECOMMENDED, own=0.1))
+    live = LiveField(noise_seed=6, mechanisms=[mech])
+    for _ in range(10):
+        live.inject(stroke("forward"))
+        live.run(100)
+    assert sum(mech.use) > 0 and set(mech.own_use) == {0.0}
+
+
+def test_connections_grow_between_units_that_fire_in_order() -> None:
+    mech = UsePlasticity(GROWING)
+    live = LiveField(noise_seed=6, mechanisms=[mech])
+    there, total = set(live.field.connections), dict(mech.budget)
+    _touch_in_order(live, 10)
+    new = mech.grown()
+    assert len(new) > 20 and len(set(new)) == len(new) and not there & set(new)
+    assert set(live.field.connections) == there | set(new)
+    assert all(live.field.units[s].excitatory and s != t for s, t in new)
+    assert np.bincount([t for _, t in new]).max() == 3
+    onward = sum(s % 16 < 5 and 5 <= t % 16 < 11 for s, t in new)
+    back = sum(5 <= s % 16 < 11 and t % 16 < 5 for s, t in new)
+    assert onward > back
+    assert mech.budget == total  # the new ones share what the old ones had
+    for unit, rows in mech.incoming.items():
+        assert sum(mech.edges[i].weight for i in rows) <= max(total[unit], 0.0) + 0.663 * 3
+    for s, t in new:
+        edge = live.field.connections[s, t]
+        assert edge in live.field.outgoing[s] and edge in live.field.incoming[t]
+
+
+def test_growth_off_is_the_default_and_leaves_what_has_grown() -> None:
+    assert (UseRule().grow, UseRule().own, RECOMMENDED.grow, RECOMMENDED.own) == (0, 0.0, 0, 0.0)
+    mech = UsePlasticity(replace(GROWING, grow=0))
+    live = LiveField(noise_seed=6, mechanisms=[mech])
+    _touch_in_order(live, 5)
+    assert not mech.grown() and not mech.counts.any()
+    mech.grow = 3
+    _touch_in_order(live, 6)
+    new = mech.grown()
+    assert new and mech.counts.any()
+    mech.grow = 0
+    _touch_in_order(live, 3)
+    assert mech.grown() == new and not mech.counts.any()
+    assert set(new) <= set(live.field.connections)
+    for bad in (-1, 1.5, float("inf"), "x"):
+        with pytest.raises(ValueError):
+            mech.grow = bad
+    for bad in (-0.1, 1.5):
+        with pytest.raises(ValueError):
+            mech.own = bad
+    assert (mech.grow, mech.own) == (0, 0.0)
+
+
+@pytest.mark.parametrize("sparks", [False, True])
+def test_snapshot_and_replay_keep_growth_and_own_use(sparks: bool) -> None:
+    def more() -> list:
+        return [SurpriseBirth()] if sparks else []
+
+    a_mech = UsePlasticity(replace(GROWING, grow=0))
+    a = LiveField(noise_seed=4, mechanisms=[a_mech, *more()])
+    _touch_in_order(a, 1)
+    a_mech.grow = 3
+    a_mech.own = 0.1
+    _touch_in_order(a, 6)
+    snap = json.loads(json.dumps(a.state_dict()))
+    b_mech = UsePlasticity()
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech, *more()])
+    assert b_mech.grown() == a_mech.grown() != [] and b_mech.own_use == a_mech.own_use
+    assert json.loads(json.dumps(b.state_dict())) == snap
+    for live, mech in ((a, a_mech), (b, b_mech)):
+        live.run(400)
+        _touch_in_order(live, 3)
+        mech.grow = 0
+        mech.own = 0
+        live.run(200)
+    assert len(a_mech.grown()) > len(snap["mechanisms"]["use_dependent"]["w0"]) - a_mech.at_start
+    assert a.state_dict() == b.state_dict()
+
+    c_mech = UsePlasticity.from_settings(json.loads(json.dumps(b_mech.settings_log)))
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech, *more()])
+    assert c.field.state_hash() == a.field.state_hash() and c_mech.grown() == a_mech.grown()
+    assert [row["grow"] for row in c_mech.settings_log if "grow" in row] == [0, 3, 0]
+
+
+def test_snapshots_and_logs_from_before_growth_and_own_use_still_work() -> None:
+    a_mech = UsePlasticity(RECOMMENDED)
+    a = LiveField(noise_seed=4, mechanisms=[a_mech])
+    a.inject(stroke("forward"))
+    a.run(600)
+    snap = json.loads(json.dumps(a.state_dict()))
+    old = snap["mechanisms"]["use_dependent"]
+    del old["own_use"], old["at_start"], old["counts"]
+    for row in (old["rule"], old["settings_log"][0]):
+        for name in ("own", "grow", "grow_reach_ms", "grow_need", "grow_weight"):
+            del row[name]
+    b_mech = UsePlasticity(GROWING)  # the snapshot decides
+    b = LiveField.from_state_dict(snap, mechanisms=[b_mech])
+    assert (b_mech.grow, b_mech.own, b_mech.grown()) == (0, 0.0, [])
+    a.run(300)
+    b.run(300)
+    assert a.field.state_hash() == b.field.state_hash() and a_mech.use == b_mech.use
+    c_mech = UsePlasticity.from_settings(old["settings_log"])
+    c = replay(a.physics, a.input_log, a.t, noise_seed=4, mechanisms=[c_mech])
+    assert c.field.state_hash() == a.field.state_hash()
+
+
+def test_command_line_growth_and_own_use(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    first, second = tmp_path / "a.json", tmp_path / "b.json"
+
+    def run(typed: str, *args: str) -> str:
+        monkeypatch.setattr(sys, "stdin", io.StringIO(typed))
+        full = ["--speed", "0", "--learn", "use", "--report-every", "0", *args]
+        assert main(full) == 0
+        return capsys.readouterr().out
+
+    def kept(path: Path) -> dict:
+        return json.loads(path.read_text(encoding="utf-8"))["mechanisms"]["use_dependent"]
+
+    typed = f"f\ngrow 0\ngrow 1.5\ngrow 8\nown 0\nown 2\nown 0.1\nsave {first}\nq\n"
+    out = run(typed, "--grow", "8", "--own", "0.1")
+    assert "own 0.1, grow 8" in out and "grow = 0" in out and "grow = 8" in out
+    assert "? grow must be" in out and "? own must be" in out and "own = 0.1" in out
+    rule = kept(first)["rule"]
+    assert rule == json.loads(json.dumps(asdict(RECOMMENDED) | {"use_tau_ms": None})) | {
+        "grow": 8,
+        "own": 0.1,
+    }
+    run(f"save {second}\nq\n", "--load", str(first))
+    assert kept(second)["rule"] == rule  # kept without saying it again
+    run(f"save {second}\nq\n", "--load", str(first), "--grow", "0", "--own", "0")
+    assert kept(second)["rule"] == rule | {"grow": 0, "own": 0.0}
+    for bad in (["--grow", "8"], ["--own", "0.1"], ["--learn", "use", "--grow", "-1"]):
+        with pytest.raises(SystemExit):
+            main(bad)
+
+
 def test_command_line_refill(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
 ) -> None:
@@ -617,7 +796,8 @@ def test_command_line_learn_use_starts_with_the_recommended_set(
     assert UseRule(idle=0.01, forget=0.5, count="input", refill=4.0) == RECOMMENDED
     capsys.readouterr()
     assert rule(*use) == rule(*use, *four) == RECOMMENDED
-    assert "learning: idle 0.01, forget 0.5, count input, refill 4" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "learning: idle 0.01, forget 0.5, count input, refill 4, own 0, grow 0" in out
     assert rule(*use, *old) == UseRule()
     for flag, value in zip(old[::2], old[1::2], strict=True):  # one given replaces only itself
         name = flag[2:]

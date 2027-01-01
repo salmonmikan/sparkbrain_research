@@ -45,7 +45,7 @@ from .plasticity import CoFiringPlasticity
 STATIC = Path(__file__).with_name("static")
 WEIGHT_MS = 200  # field ms between two looks at the weights
 WEIGHT_STEP = 1 / 80  # one unit of a weight byte, as a share of the starting weight
-SETTINGS = ("gate", "idle", "forget", "count", "refill", "birth", "reuse")
+SETTINGS = ("gate", "idle", "forget", "count", "refill", "own", "grow", "birth", "reuse")
 WORDS = ("gate", "count", "birth", "reuse")  # settings that are not numbers
 PAIR = ((1, 2, 3), (10, 11, 12))  # what the page's buttons teach
 KEEP_MS = 60_000  # how much of the past the live tape holds

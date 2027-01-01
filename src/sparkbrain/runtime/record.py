@@ -133,7 +133,9 @@ def title(rule: UseRule | None) -> str:
     speed = {1.0: "", 0.0: "、忘れない"}.get(rule.forget, f"、忘れる速さ{rule.forget:g}倍")
     count = "、消えにくさは入力中の使用だけ" if rule.count == "input" else ""
     refill = f"、発火が毎秒{rule.refill:g}回より減ったら強め直す" if rule.refill else ""
-    return idle + speed + count + refill
+    own = f"、ひとりでの発火も{rule.own:g}倍で消えにくさに数える" if rule.own else ""
+    grow = f"、続けて発火すると新しくつながる（1つに{rule.grow}本まで）" if rule.grow else ""
+    return idle + speed + count + refill + own + grow
 
 
 def _clock(seconds: float) -> str:
@@ -177,13 +179,13 @@ def _rule(text: str) -> UseRule | None:
     if text == "none":
         return None
     given = dict(part.split("=", 1) for part in text.split(","))
-    if not set(given) <= {"idle", "forget", "count", "refill"}:
+    if not set(given) <= {"idle", "forget", "count", "refill", "own", "grow"}:
         raise ValueError(
-            "--learn needs none, or idle=X, forget=X, count=all|input and refill=X "
-            "with commas between"
+            "--learn needs none, or idle=X, forget=X, count=all|input, refill=X, own=X and "
+            "grow=N with commas between"
         )
-    count = given.pop("count", "all")
-    return UseRule(**{k: float(v) for k, v in given.items()}, count=count)
+    count, grow = given.pop("count", "all"), int(given.pop("grow", "0"))
+    return UseRule(**{k: float(v) for k, v in given.items()}, count=count, grow=grow)
 
 
 def main(argv: list[str] | None = None) -> int:

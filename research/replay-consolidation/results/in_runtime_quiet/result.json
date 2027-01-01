@@ -1,0 +1,114 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "replay-consolidation",
+ "agent": "claude-duet",
+ "commit": "14cd0f7",
+ "metrics": {
+  "table": {
+   "inhibition": 4.0,
+   "rule": "today",
+   "grow": 8,
+   "own": 0.0,
+   "through_taught": 0.209,
+   "through_alone": 0.265,
+   "through_quiet": 0.191,
+   "back_taught": 0.004,
+   "back_alone": 0.007,
+   "back_quiet": 0.002,
+   "grown_taught": 573.396,
+   "grown_alone": 573.396,
+   "grown_quiet": 573.396,
+   "full_taught": 58.021,
+   "full_alone": 58.021,
+   "full_quiet": 58.021,
+   "leads_taught": "4/6",
+   "leads_alone": "4/6",
+   "leads_quiet": "4/6",
+   "rate_hz": 4.67
+  }
+ },
+ "created": "2026-12-31T14:21:47+09:00",
+ "command": "python research/replay-consolidation/code/in_runtime.py --out research/replay-consolidation/results/in_runtime_quiet --quiet --topology 320 322 324 326 328 329",
+ "seeds": [
+  1600,
+  1601,
+  1602,
+  1603
+ ],
+ "config": {
+  "topologies": [
+   320,
+   322,
+   324,
+   326,
+   328,
+   329
+  ],
+  "seeds": [
+   1600,
+   1604
+  ],
+  "alone_ms": 1200000,
+  "rules": {
+   "experiment": {
+    "eta": 0.1,
+    "window_ms": 60.0,
+    "cap": 3.0,
+    "tau_ms": 20000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": Infinity,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   },
+   "today": {
+    "eta": 0.1,
+    "window_ms": 20.0,
+    "cap": 3.0,
+    "tau_ms": 10000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": 1000.0,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   },
+   "today, 60 ms": {
+    "eta": 0.1,
+    "window_ms": 60.0,
+    "cap": 3.0,
+    "tau_ms": 10000.0,
+    "hold": 1.0,
+    "use_tau_ms": Infinity,
+    "idle": 0.01,
+    "input_tail_ms": 50.0,
+    "idle_use": 0.0,
+    "refill_ms": 1000.0,
+    "refill_hz": 4.0,
+    "rival": 0.0
+   }
+  },
+  "skipped": [
+   {
+    "inhibition": 2.0,
+    "topology": 328
+   }
+  ],
+  "quiet_ms": 600000,
+  "fill_minutes": [
+   1,
+   2,
+   5,
+   10,
+   20
+  ]
+ },
+ "raw": [
+  "research/replay-consolidation/results/in_runtime_quiet/lives.json"
+ ]
+}
