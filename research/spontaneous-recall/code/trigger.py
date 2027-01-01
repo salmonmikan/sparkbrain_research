@@ -28,7 +28,7 @@ PHASE_MS, SKIP_MS, SETTLE_MS = 30_000, 1000, recall.SETTLE_MS
 POKES, POKE_EVERY_MS = 40, 1000
 WAYS = ("switch", "half", "silent", "noisy")
 FIRST, NEEDED, LAST, LEVEL = 24_000, 32, 24_119, 0.99
-LOST, BACK, STARTS, CARRIED = 0.05, 0.5, 2.0, 0.5  # the plan's lines
+LOST, BACK, CARRIED = 0.05, 0.5, 0.5  # the plan's lines
 OWN = {"LMR": ("L", "M", "R"), "RML": ("R", "M", "L")}
 
 
