@@ -108,13 +108,14 @@ def give(lab: Field, w: Any, direction: int, start: int) -> np.ndarray:
     return np.minimum(lab.run(EVENT_MS), 255)
 
 
-def grow(seed: int, world: str, rule: str, rear_ms: int) -> tuple[Any, Any]:
-    """Live the world under the rule from birth. Returns the wiring and the grown state."""
+def grow(seed: int, world: str, rule: str, rear_ms: int, made: Any = None) -> tuple[Any, Any]:
+    """Live the world under the rule from birth. Returns the wiring and the grown state.
+    ``made``: another maker of the world's strokes (experiment 7's worlds of places)."""
     w = net(seed)
     life = cause.living(w, seed, rear.SETTLE_MS + rear_ms, rule)
     life.run(rear.SETTLE_MS)
     at = 0
-    for t, order in strokes(seed, world, rear_ms):
+    for t, order in (made or strokes)(seed, world, rear_ms):
         life.run(t - at)
         at = t
         life.lib.sim_inject(life.ptr, 4, _d([i * float(STEP_MS) for i in range(4)]),
