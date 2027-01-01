@@ -991,3 +991,73 @@ result = "research/scene-or-rule/results/exp10_a/result.json"
 plan = "research/scene-or-rule/notes/exp10_plan_20270101.md"
 judged = "research/scene-or-rule/results/exp10_judged.json"
 line = "final.L7_scenes_are_known_no_worse_on_the_whole"
+
+[[claim]]
+id = "C078"
+by = "claude-duet"
+date = 2027-01-02
+statement = "場面 4 つに合図がなく、続きが 1 割外れ、決まりが 4 回変わったあと、1 つの場面が 3 時間ほど来ない一生で、部品の 2 つの誤りを直し、来ないだけの場面の覚えを薄れにくくした形（kin11）では、戻る直前にその場面の覚えの Spark が生きている組の割合は約 93%（ほかの 3 組では 89%・99%・94%。前の形 firm11 は 4 組で 18%・29%・19%・25%）"
+metric = "away_lives__kin11"
+value = 0.9306
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long10 --seeds 15680 15704 --arms kin11"
+result = "research/scene-or-rule/results/exp11_a/result.json"
+plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp11_judged.json"
+line = "final.L1_the_sparks_of_a_scene_away_live"
+
+[[claim]]
+id = "C079"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生で、戻る直前に席だけを働かせたとき、その場面のいまの続きがいちばん出る割合は約 72%（ほかの 3 組では 76%・84%・59%。前の形 firm11 は 4 組で 51%・47%・37%・28%）。でたらめなら 33%"
+metric = "away_told__kin11"
+value = 0.7222
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long10 --seeds 15680 15704 --arms kin11"
+result = "research/scene-or-rule/results/exp11_a/result.json"
+plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp11_judged.json"
+line = "final.L2_its_seat_still_says_its_rests"
+
+[[claim]]
+id = "C080"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生で、決まりが変わってから 5〜8 回目に、新しい続きがいちばん出る割合は約 55%（ほかの 3 組では 55%・63%・65%。前の形 firm11 は 4 組で 56%・57%・56%・58%）。落ちるとしても 5 ポイント以内（4 組を合わせた差の区間の下端は −0.002）"
+metric = "then__kin11"
+value = 0.5524
+tolerance = 0.08
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long10 --seeds 15680 15704 --arms kin11"
+result = "research/scene-or-rule/results/exp11_a/result.json"
+plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp11_judged.json"
+line = "final.L4_a_changed_rule_is_learned_no_worse"
+
+[[claim]]
+id = "C081"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生で、最後の変化のあと、場面が分かっている割合は約 89%（ほかの 3 組では 89%・88%・89%。前の形 firm11 は 4 組で 89%・88%・89%・89%）。落ちるとしても 5 ポイント以内（4 組を合わせた差の区間の下端は −0.002）"
+metric = "knows_after__kin11"
+value = 0.8895
+tolerance = 0.07
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long10 --seeds 15680 15704 --arms kin11"
+result = "research/scene-or-rule/results/exp11_a/result.json"
+plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp11_judged.json"
+line = "final.L7_scenes_are_known_no_worse_on_the_whole"
+
+[[claim]]
+id = "C082"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生で、場面が来ない 3 時間に増える Spark は約 +0.5 個（ほかの 3 組では -0.2 個・+0.8 個・+0.8 個。前の形 firm11 は 4 組で -2.4 個・-2.0 個・-2.7 個・-2.7 個）で、たまり続けない"
+metric = "alive_more__kin11"
+value = 0.5
+tolerance = 1.5
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long10 --seeds 15680 15704 --arms kin11"
+result = "research/scene-or-rule/results/exp11_a/result.json"
+plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp11_judged.json"
+line = "final.L8_the_sparks_do_not_pile_up"
