@@ -16,6 +16,7 @@ from families import births, hush, turn
 order, relay = pair.order, pair.relay
 BLOCK_MS, BUSY_MS, HOUR = 600_000, 120_000, 3_600_000
 CYCLES, ROUNDS, TRIES = 20, 16, 12
+ENOUGH = 16  # times right, and a born unit is as well kept as it will ever be
 WAYS = ("LMR", "RML")
 ALERT = 0.8  # the threshold a born unit is born with
 STEP, NEXT = 22, 450  # ms between the touches of an order, and to its next round
@@ -27,7 +28,17 @@ def twin(life: Any) -> Any:
     g = object.__new__(type(life.g))
     g.__dict__.update(life.g.__dict__)
     g.ptr = births.ct.c_void_p(g.lib.sim_clone(life.g.ptr))
-    return copy.deepcopy(life, {id(life.g): g, id(life.way): life.way, id(life.birth): life.birth})
+    same = {id(x): x for x in (life.way, life.birth)}
+    same |= {id(x): x[:] for x in (life.rate, life.alive)}  # only numbers, and many
+    return copy.deepcopy(life, {id(life.g): g} | same)
+
+
+def trim(life: Any) -> None:
+    """Drop what a life only keeps for who wants to look back: nothing it does hangs on it, and
+    after hours every copy would carry it along."""
+    life.touches, life.seen, life.sparks = [], [], []
+    for spark in life.at.values():
+        del spark.fired[:-60]
 
 
 def bare(life: Any) -> Any:
@@ -53,6 +64,7 @@ class Form:
     calm_s: float = 0.0  # for so long after an input born units only answer, see shared.calm
     pace: float = 0.0  # Hz a born unit's threshold aims at, see shared.pace; 0: the field's
     meek: bool = False  # alone, a born unit quiets nobody, see shared.meek
+    lives_h: float = 0.0  # how long a born unit lives that was right ENOUGH times, see shared
     early: int = 0  # a touched place that had fired up to so many ms before was felt too
 
 
@@ -82,6 +94,8 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.g.calm(form.calm_s * 1000, ALERT)
     life.g.pace(form.pace)
     life.g.meek(form.meek)
+    if form.lives_h:
+        life.g.lasting(form.lives_h * HOUR, ENOUGH)
     life.early = form.early
     return life
 

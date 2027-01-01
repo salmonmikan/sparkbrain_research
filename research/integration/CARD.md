@@ -5,7 +5,7 @@ question = "別々の場で確かめた仕組みは、1つの場で同時に働�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5", "claude-duet/integration-exp6"]
+branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5", "claude-duet/integration-exp6", "claude-duet/integration-exp7"]
 prs = [379, 386, 396, 411, 430, 443]
 runtime = "研究限定"
 updated = 2027-01-01
@@ -42,7 +42,7 @@ updated = 2027-01-01
 - runtime の 2 つの切り替え（PR #373）は、使いこんだ場に新しいことが入る量を増やす。1 時間後に残る量は増やさない。
 - **直した場は、毎時間ちがうことが来る 6 時間を続けられた**（[実験6](notes/exp6_20270101.md)、C056〜C067）。Spark が、刺激に答えるときだけまわりを押さえる場。6 時間の線を 6 本とも満たし、教えた順は 1 時間後も 57 のうち 53 残る（前の場は同じ配線で 60 のうち 27）。6 本とも満たした配線は 67%（前の場は 25%）。
 - 弱いところ: 3 つに 1 つの配線は、どれかの線を落とす。6 時間のあいだ何も忘れず、Spark は 1 時間に 3 つずつ増えつづける。6 時間の記憶は読んでいない。
-- 次: 24 時間の前に、「忘れる」ことと「6 時間の記憶」を使用済みの配線で小さく試す。両方の形が決まったら、24 時間の計画と線を公開してから動かす。
+- 次: **24 時間**（[実験7 の計画](notes/exp7_plan_20270101.md)）。Spark の寿命が、当たった回数で決まる場。12〜18 時間は刺激なし。6 時間の記憶と、忘却の線も読む。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
