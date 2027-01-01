@@ -316,6 +316,9 @@ def judge(per: dict[str, dict[str, dict[str, dict[str, float]]]]) -> dict[str, A
             "U_touching_without_places_also_grows_it": bool(
                 got("drop_own_minus_other", "M", "0")[1] > 0),
         }
+        if not lines[r]["Q0_the_measure_is_sound"]:
+            # The plan: when the measure is not sound, nothing is judged. The numbers stay.
+            lines[r] = {k: (v if k.startswith("Q0_") else None) for k, v in lines[r].items()}
     sound = all(v["Q0_the_measure_is_sound"] for v in lines.values())
     return {"lines": lines, "judged": sound, "mean_low_high": table}
 

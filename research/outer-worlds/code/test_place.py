@@ -73,3 +73,23 @@ def test_the_drop_is_counted_per_silenced_group_and_place() -> None:
     drop = place.silenced_drop(half, rows, np.arange(3))
     assert drop["no_left__left"] == 0.5 and drop["no_left__right"] == 0.0
     assert drop["no_right__left"] == 0.0 and drop["no_control__right"] == 0.0
+
+
+def test_nothing_is_judged_when_the_measure_is_not_sound() -> None:
+    keys = [k for k, _, _ in place.PAIRS] + [
+        "prefer_any_shuffled", "drop_own", "drop_other", "drop_own_minus_control"]  # fmt: skip
+    rng = np.random.default_rng(3)
+
+    def per(shuffled: float) -> dict:
+        one = {k: 0.0 for k in keys}
+        return {"today": {w: {s: {**{k: float(rng.normal()) for k in one},
+                                  "prefer_any_shuffled": shuffled}
+                              for s in range(6)} for w in place.WORLDS}}  # fmt: skip
+
+    sound = place.judge(per(0.0))
+    assert sound["judged"] and all(isinstance(v, bool) for v in sound["lines"]["today"].values())
+    unsound = place.judge(per(5.0))
+    lines = unsound["lines"]["today"]
+    assert unsound["judged"] is False and lines["Q0_the_measure_is_sound"] is False
+    assert all(v is None for k, v in lines.items() if not k.startswith("Q0_"))
+    assert unsound["mean_low_high"]
