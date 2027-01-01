@@ -19,6 +19,9 @@ the others        20 minutes R, 10 S, 10 N (pairs never seen), 10 O (orders neve
 Read: N and O right after they came and an hour later; M, P, T, U right after and 6 hours later
 or a little more; R before and after 10 minutes of each visit; a set never seen for 2 minutes, on a
 copy, in a newborn field of the same wiring, and untaught.
+
+With ``--chance`` a cue, and the first touch of an order, comes with one place more of the same
+half, drawn anew at every touch (experiment 8). It is asked with the cues as they are meant.
 """
 
 from __future__ import annotations
@@ -38,21 +41,25 @@ from day import HOUR, MINUTE, TRIES, World, come, draw, field_links
 from life import CURRENT, GAP, WINDOW, Pair
 from relearn import ask
 from whole import LEARN, LONG, NOTHING, Day
+from wobble import wobbled
 
 HOURS = 25
 Order = tuple[tuple[int, ...], tuple[int, ...], tuple[int, ...]]
 ORDERS = 2  # in a set
+MORE = "-more"  # as its results are called when cues come with a place more
 STRICT = "-strict"  # a Spark waits for as many of its places as came in half of the comings
 
 
 class Walker(Day):
-    def __init__(self, arm: str, wiring: int) -> None:
-        super().__init__(arm.replace(STRICT, ""), wiring, 0.0)
+    def __init__(self, arm: str, wiring: int, chance: float = 0.0) -> None:
+        super().__init__(arm.replace(STRICT, ""), wiring, chance)
         if STRICT in arm:
             self.birth = replace(self.birth, poor=0.5)
 
     def three(self, order: Order, label: str = "") -> None:
         """The runtime's ``pair`` with one touch more."""
+        if self.away.random() < self.chance:
+            order = (wobbled(order[0], self.half, self.away, "more"), *order[1:])
         self.inject([(i * GAP, r, CURRENT) for i, o in enumerate(order) for r in o])
         self._meet(order[0], label + ":first")
         for i, places in enumerate(order[1:]):
@@ -140,11 +147,15 @@ class Sets:
                 return self.r[-1]
 
 
-def lived(args: tuple[str, int, bool]) -> dict[str, Any]:
-    arm, wiring, back = args
+def named(arm: str, chance: float) -> str:
+    return arm + (MORE if chance else "")
+
+
+def lived(args: tuple[str, int, bool, float]) -> dict[str, Any]:
+    arm, wiring, back, chance = args
     began = time.time()
     sets, rng = Sets(wiring, back), np.random.default_rng([wiring, 4])
-    life = Walker(arm, wiring)
+    life = Walker(arm, wiring, chance)
     life.run(10_000)
     life.counts[:] = 0
     rows: list[dict[str, Any]] = []
@@ -183,7 +194,7 @@ def lived(args: tuple[str, int, bool]) -> dict[str, Any]:
         ):
             seed = wiring * 1000 + 500 + hour
             got = []
-            for twin in (life.copy(wiring * 1000 + hour, learns=True), Walker(arm, wiring)):
+            for twin in (life.copy(wiring * 1000 + hour, learns=True), Walker(arm, wiring, chance)):
                 if twin.t == 0:
                     twin.run(10_000)
                 how(twin, its, "new", 2 * MINUTE, np.random.default_rng([wiring, 5, hour]))
@@ -256,8 +267,9 @@ def lived(args: tuple[str, int, bool]) -> dict[str, Any]:
                 "links": round(float((rel >= 0.01).mean()), 4)}  # fmt: skip
         rows.append(row)
     assert life.t == 10_000 + HOURS * HOUR
-    return {"arm": arm, "wiring": wiring, "back": back, "hours": rows, "hz": hz,
-            "top_hz": life.top / 128 * 1000 / WINDOW, "took_s": time.time() - began}  # fmt: skip
+    return {"arm": named(arm, chance), "wiring": wiring, "back": back, "chance": chance,
+            "hours": rows, "hz": hz, "top_hz": life.top / 128 * 1000 / WINDOW,
+            "took_s": time.time() - began}  # fmt: skip
 
 
 def main() -> None:
@@ -266,15 +278,17 @@ def main() -> None:
     ap.add_argument("--arms", nargs="+", default=["refill-ear-best-firm"])
     ap.add_argument("--wirings", type=int, nargs="+", required=True)
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--chance", type=float, default=0.0, help="that a cue comes with a place more")
     a = ap.parse_args()
     lives = a.out / "lives"
     lives.mkdir(parents=True, exist_ok=True)
 
-    def at(arm: str, back: bool, wiring: int) -> Path:
-        return lives / f"{arm}_{'back' if back else 'on'}_{wiring}.json.gz"
+    def at(name: str, back: bool, wiring: int) -> Path:
+        return lives / f"{name}_{'back' if back else 'on'}_{wiring}.json.gz"
 
-    todo = [(arm, w, b) for w in a.wirings for arm in a.arms for b in (False, True)
-            if not at(arm, b, w).exists()]  # fmt: skip
+    todo = [(arm, w, b, a.chance)
+            for w in a.wirings for arm in a.arms for b in (False, True)
+            if not at(named(arm, a.chance), b, w).exists()]  # fmt: skip
     with Pool(a.jobs, maxtasksperchild=1) as pool:
         for r in pool.imap_unordered(lived, todo):
             path = at(r["arm"], r["back"], r["wiring"])

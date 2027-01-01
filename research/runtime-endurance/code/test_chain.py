@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import chain
@@ -106,6 +107,44 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(chain, "ask", note(lambda its: its))
     monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
     monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
-    chain.lived(("any", 3, False))
+    chain.lived(("any", 3, False, 0.0))
     for then in chain.LONG:
         assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
+
+
+def test_only_the_cue_of_an_order_comes_with_a_place_more() -> None:
+    order = chain.Sets(5, False).orders("O")[0]
+    came: list[list[int]] = []
+    for chance in (0.0, 1.0):
+        life = chain.Walker(FORM, 5, chance)
+        inject = life.inject
+        life.inject = lambda its, inject=inject: (came.append([r for _, r, _ in its]), inject(its))  # type: ignore[method-assign]
+        life.three(order)
+    clean, more = came
+    assert clean == [r for touch in order for r in touch]
+    assert len(more) == 10 and set(clean[:3]) < set(more[:4]) and more[4:] == clean[3:]
+
+
+def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    ran: list[Any] = []
+
+    class Here:
+        def __init__(self, *_: Any, **__: Any) -> None: ...
+        def __enter__(self) -> Here:
+            return self
+
+        def __exit__(self, *_: Any) -> None: ...
+        def imap_unordered(self, _: Any, todo: list[Any]) -> Any:
+            for arm, wiring, back, chance in todo:
+                ran.append((arm, wiring, back, chance))
+                name = chain.named(arm, chance)
+                yield {"arm": name, "wiring": wiring, "back": back, "took_s": 0.0}
+
+    monkeypatch.setattr(chain, "Pool", Here)
+    for chance in ("0", "1", "1"):
+        its = f"chain.py --out {tmp_path} --arms any --wirings 3 --chance {chance}"
+        monkeypatch.setattr("sys.argv", its.split())
+        chain.main()
+    assert len(ran) == 4
+    names = sorted(p.name for p in (tmp_path / "lives").iterdir())
+    assert names == [f"any{m}_{w}_3.json.gz" for m in ("-more", "") for w in ("back", "on")]

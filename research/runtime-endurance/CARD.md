@@ -5,8 +5,8 @@ question = "今日の runtime を初期化せずに 24 時間動かすと、何�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders"]
-prs = [382, 390, 394, 399, 402, 416]
+branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues"]
+prs = [382, 390, 394, 399, 402, 416, 427]
 runtime = "研究限定"
 updated = 2027-01-01
 +++
@@ -38,7 +38,7 @@ updated = 2027-01-01
 21. 実験7で足した規則（鳴るのに要る場所を厳しく数える）の効き目は、はっきりしない。向きは良いが、差の多くは区間が 0 をまたぐ。
 22. これらの規則は実験のコードだけにある。runtime では 24 時間の線を満たしていない。入れるかは、ゆうきさんの判断。
 
-いま動かしているもの: 実験8の小さな試し。合図と順のはじまりに、毎回ほかの場所が 1 つ混ざる日でも、24 時間の線を満たすか。
+いま動かしているもの: 実験8。合図と順のはじまりに、毎回ほかの場所が 1 つ混ざる日でも、24 時間の線を満たすか。計画と線は `notes/exp8_plan_20270101.md`。
 
 これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`、実験6は `notes/exp6_plan_20270101.md` と `notes/exp6_report_20270101.md`、実験7は `notes/exp7_plan_20270101.md` と `notes/exp7_report_20270101.md`。
 

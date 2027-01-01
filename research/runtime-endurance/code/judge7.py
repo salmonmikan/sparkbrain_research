@@ -1,5 +1,5 @@
-"""Experiment 7 summed up: result.json, summary.json, judged.json. As judge6.py, but every word
-is asked of what follows what (``pairs``) and of three touches in a row (``orders``).
+"""Experiments 7 and 8 summed up: result.json, summary.json, judged.json. As judge6.py, but
+every word is asked of what follows what (``pairs``) and of three touches in a row (``orders``).
 
     python research/runtime-endurance/code/judge7.py research/runtime-endurance/results/exp7
 
@@ -168,7 +168,7 @@ def main() -> None:
         "schema": "sparkbrain-result/1",
         "theme": "runtime-endurance",
         "agent": "claude-duet",
-        "command": f"bash research/runtime-endurance/code/exp7.sh {where} && "
+        "command": f"bash research/runtime-endurance/code/{out.name}.sh {where} && "
                    f"python research/runtime-endurance/code/judge7.py {where}",
         "commit": commit,
         "seeds": sorted({w for per in got.values() for w in per}),
