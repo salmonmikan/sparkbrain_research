@@ -88,7 +88,7 @@ def collect(seeds: list[int], topology: int, jobs: int) -> dict[str, Any]:
     return raw
 
 
-def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
+def summarise(raw: dict[str, Any], topology: int, arms: tuple[str, ...] = ARMS) -> dict[str, Any]:
     boot = order.exp1.boot
     out: dict[str, Any] = {"topology": topology, "assemblies": int(raw["owner"].max()) + 1}
     out |= two.held_out(raw) if "before_events" in raw else {"usable": False}
@@ -96,7 +96,7 @@ def summarise(raw: dict[str, Any], topology: int) -> dict[str, Any]:
         return out
     on = raw["first"] != NEVER
     share = on.mean(5).mean((1, 3))  # arm, life, read, which
-    for a, arm in enumerate(ARMS):
+    for a, arm in enumerate(arms):
         for r, read in enumerate(READS):
             own, other, mid = share[a, :, r].T
             out[f"own_{arm}_{read}"], out[f"other_{arm}_{read}"] = boot(own), boot(other)
