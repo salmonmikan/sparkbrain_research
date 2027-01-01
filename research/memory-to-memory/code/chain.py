@@ -70,6 +70,12 @@ def lessons(arm: str, pair: str, seed: int) -> list[str]:
     ]
 
 
+def came_on(t: np.ndarray, u: np.ndarray, groups: list[np.ndarray]) -> np.ndarray:
+    """(Assembly, ms in the window) onsets. The raster must hold the whole run: it puts any later
+    spike in its last ms, which would then count as an onset."""
+    return base.onsets(t, u, groups, base.RUN_MS)[:, slice(*WINDOW)]
+
+
 def life(args: tuple[Any, ...]) -> np.ndarray:
     """(way, read, what): share of branches in which it came on: own last end, other last end,
     first middle, own second middle."""
@@ -90,7 +96,7 @@ def life(args: tuple[Any, ...]) -> np.ndarray:
     for row in f.read(todo):
         for k, (t, u) in enumerate(row):
             i, r = divmod(k, len(READS))
-            on = base.onsets(t, u, groups, WINDOW[1])[:, slice(*WINDOW)].any(1)
+            on = came_on(t, u, groups).any(1)
             w, x = both[i], both[1 - i]
             out[i, r] += [on[who[p]] for p in (w[3], x[3], w[1], w[2])]
     return out / order.BRANCHES

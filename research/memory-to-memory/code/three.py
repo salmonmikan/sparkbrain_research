@@ -81,7 +81,7 @@ def life(args: tuple[Any, ...]) -> tuple[np.ndarray, int]:
     for b, row in enumerate(f.read(todo)):
         for k, (t, u) in enumerate(row):
             i, r = divmod(k, len(READS))
-            on = base.onsets(t, u, groups, WINDOW[1])[:, slice(*WINDOW)]
+            on = chain.came_on(t, u, groups)
             w, x = ways[i], ways[1 - i]
             for j, name in enumerate((w[3], x[3], w[1], w[2])):
                 y = on[who[name]]

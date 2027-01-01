@@ -2,12 +2,12 @@
  "schema": "sparkbrain-result/1",
  "theme": "memory-to-memory",
  "agent": "claude-duet",
- "commit": "93a99e48d",
+ "commit": "4d84a96ad",
  "metrics": {
   "topology": 16101,
   "clear": 0.3375
  },
- "created": "2027-01-01T16:51:05+09:00",
+ "created": "2027-01-01T17:21:56+09:00",
  "command": "python research/memory-to-memory/code/chain.py --out research/memory-to-memory/results/tries3/topology16101 --topology 16101 --seeds 9870 9874",
  "raw": [
   "research/memory-to-memory/results/tries3/topology16101/raw.npz"

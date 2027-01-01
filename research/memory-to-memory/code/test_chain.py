@@ -28,3 +28,12 @@ def test_eight_places_differ():
     assert len({x // 3 for x in at.values()}) == 8
     assert all(abs(at[a] - at[b]) <= 20 for a, b in chain.STEPS)
     assert chain.choose(share * 0.1, 1) == {}
+
+
+def test_firing_after_the_window_does_not_count():
+    groups = [np.arange(4), np.arange(4, 8)]
+    u = np.arange(8)
+    t = np.array([60.5] * 4 + [140.5] * 4)  # the second Assembly fires only after the window
+    on = chain.came_on(t, u, groups)
+    assert on.shape == (2, chain.WINDOW[1] - chain.WINDOW[0])
+    assert on.any(1).tolist() == [True, False]
