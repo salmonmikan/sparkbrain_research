@@ -5,7 +5,7 @@ question = "別々の場で確かめた仕組みは、1つの場で同時に働�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5"]
+branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5", "claude-duet/integration-exp6"]
 prs = [379, 386, 396, 411, 430]
 runtime = "研究限定"
 updated = 2027-01-01
@@ -40,7 +40,7 @@ updated = 2027-01-01
 - 弱いところ: 毎日の経験が同じ 3 組だけで、2 時間たっても Spark は 3 つほど。たくさん覚えた場ではまだ見ていない。
 - **毎時間ちがうことが来る 6 時間は「決まらない」**（[実験5](notes/exp5_20270101.md)、C043〜C055）。配線 72 で、線 6 本のうち 5 本は満たしたが、順の 1 時間の記憶だけが決まらない（59 入って 24 残る）。同じ場でも、毎日が同じ 3 組だけなら 6 時間続いた。弱るのは時間ではなく、来たものの多さのほう。24 時間へはまだ進まない。
 - runtime の 2 つの切り替え（PR #373）は、使いこんだ場に新しいことが入る量を増やす。1 時間後に残る量は増やさない。
-- 次: 順が 1 時間で薄れるわけと直し方を、使用済みの配線で小さく試す。
+- 次: 使用済みの配線の試しでは、Spark がひとりで鳴るたびに全体を押さえることが、順を崩していた（証拠ではない）。刺激に答えるときだけ押さえる場で、同じ 6 時間をもう一度読む（[実験6の計画](notes/exp6_plan_20270101.md)）。
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
