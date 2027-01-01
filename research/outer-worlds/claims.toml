@@ -862,3 +862,181 @@ result = "research/outer-worlds/results/exp6/result.json"
 plan = "research/outer-worlds/notes/exp6_plan_20270101.md"
 judged = "research/outer-worlds/results/exp6/judged.json"
 line = "lines.K_s_comes_only_from_the_parts_together"
+
+[[claim]]
+id = "C063"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、左を多く触られた場は左へ、右を多く触られた場は右へ寄る（取り分で数えた好みの寄りの L8 − R8 は 0.26 [0.10, 0.41]。線 Q1 を通った）"
+metric = "lean_share__today__L8_minus_R8"
+value = 0.2566
+tolerance = 0.16
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q1_the_world_leaves_its_place"
+
+[[claim]]
+id = "C064"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、多く触られた場所が細胞を多く取る（左好き − 右好きの数の L8 − R8 は 27.0 個 [17.9, 36.0]。線 Q2 を通った）"
+metric = "territory_share__today__L8_minus_R8"
+value = 26.9688
+tolerance = 9.1
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q2_the_place_touched_more_gets_more_cells"
+
+[[claim]]
+id = "C065"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、場所のある世界の好みのはっきりさは、場所のまとまりがない世界と区別がつかない（T − M は 0.09 [−0.06, 0.26]。線 Q3 は通らず）"
+metric = "sharpness_share__today__T_minus_M"
+value = 0.0925
+tolerance = 0.17
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q3_places_make_the_division_sharper"
+
+[[claim]]
+id = "C066"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、左右半々の世界で育った場は、場所好きの集団 8 個を止めるとその場所への答えだけが落ちる（自分の場所 − もう一方は 0.32 [0.24, 0.41]。線 Q4 を通った）"
+metric = "drop_own_minus_other__today__T"
+value = 0.3216
+tolerance = 0.085
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q4_silencing_costs_its_own_place"
+
+[[claim]]
+id = "C067"
+by = "claude-duet"
+date = 2027-01-01
+statement = "その分かれ方は生まれたての場と変わらず、世界が育てたとは言えない（T − 生まれたて は 0.02 [−0.08, 0.12]。線 Q5 は通らず）"
+metric = "drop_own_minus_other__today__T_minus_0"
+value = 0.0172
+tolerance = 0.1
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q5_that_division_is_grown_by_the_places"
+
+[[claim]]
+id = "C068"
+by = "claude-duet"
+date = 2027-01-01
+statement = "止めた集団が、同じくらい活動する対照の細胞より大事とは言えない（自分の場所 − 対照は −0.01 [−0.08, 0.05]。線 Q6 は通らず）"
+metric = "drop_own_minus_control__today__T"
+value = -0.0135
+tolerance = 0.065
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.Q6_the_group_matters_more_than_equally_active_cells"
+
+[[claim]]
+id = "C069"
+by = "claude-duet"
+date = 2027-01-01
+statement = "生まれたての場は、すでに場所で分かれている（集団を止めたときの 自分の場所 − もう一方は 0.30 [0.23, 0.38]。線 B を通った）"
+metric = "drop_own_minus_other__today__0"
+value = 0.3045
+tolerance = 0.076
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.B_the_field_is_divided_by_place_at_birth"
+
+[[claim]]
+id = "C070"
+by = "claude-duet"
+date = 2027-01-01
+statement = "場所のまとまりなしに触るだけでは、その分かれ方は育たない（M − 生まれたて は −0.10 [−0.19, −0.02]。線 U は通らず）"
+metric = "drop_own_minus_other__today__M_minus_0"
+value = -0.1035
+tolerance = 0.09
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.today.U_touching_without_places_also_grows_it"
+
+[[claim]]
+id = "C071"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 の規則でも、多く触られた場所が細胞を多く取る。今の規則より大きい（L8 − R8 は 67.2 個 [57.7, 76.8]。線 Q2 を通った）"
+metric = "territory_share__first30__L8_minus_R8"
+value = 67.1562
+tolerance = 9.6
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.first30.Q2_the_place_touched_more_gets_more_cells"
+
+[[claim]]
+id = "C072"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 の規則で育った場は、場所好きの集団を止めても、その場所の答えだけが落ちるとは言えない（0.06 [−0.00, 0.11]。線 Q4 は通らず）"
+metric = "drop_own_minus_other__first30__T"
+value = 0.0556
+tolerance = 0.056
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.first30.Q4_silencing_costs_its_own_place"
+
+[[claim]]
+id = "C073"
+by = "claude-duet"
+date = 2027-01-01
+statement = "first30 の規則では、育ったあとの分かれ方は生まれたてより小さい（T − 生まれたて は −0.17 [−0.26, −0.09]。線 Q5 は通らず）"
+metric = "drop_own_minus_other__first30__T_minus_0"
+value = -0.1715
+tolerance = 0.085
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+plan = "research/outer-worlds/notes/exp7_plan_20270101.md"
+judged = "research/outer-worlds/results/exp7/judged.json"
+line = "lines.first30.Q5_that_division_is_grown_by_the_places"
+
+[[claim]]
+id = "C074"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、場所のある世界の場は、場所のまとまりなしに触られた場より、止めたときの分かれ方が大きい（T − M は 0.12 [0.04, 0.21]）。線 Q5 の一部で、これだけの線は置いていない"
+metric = "drop_own_minus_other__today__T_minus_M"
+value = 0.1207
+tolerance = 0.087
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+explore = true
+
+[[claim]]
+id = "C075"
+by = "claude-duet"
+date = 2027-01-01
+statement = "今の規則で、受け口から内側へのつながりは多く触られた側で強く残る（左の受け口 − 右の受け口の L8 − R8 は 0.34 [0.26, 0.42]）。線なし"
+metric = "links_from_left_minus_right__today__L8_minus_R8"
+value = 0.3402
+tolerance = 0.082
+command = "python research/outer-worlds/code/place.py --out {out} --seeds 17600 17632"
+result = "research/outer-worlds/results/exp7/result.json"
+explore = true
