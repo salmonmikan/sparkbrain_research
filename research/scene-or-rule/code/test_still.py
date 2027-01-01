@@ -163,3 +163,33 @@ def test_a_run_that_stopped_goes_on(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     with gzip.open(tmp_path / "raw.jsonl.gz", "rt") as f:
         assert [json.loads(x)["seed"] for x in f] == [1, 1, 2, 2]
     assert not (tmp_path / "sofar.jsonl.gz").exists()
+
+
+def test_the_lines_of_experiment_11(tmp_path: Path) -> None:
+    import gzip
+    import json
+
+    import judge11
+
+    outgrow.PLANS["tiny"] = TINY
+    try:
+        rows = [outgrow.job((SEED, arm, "tiny")) for arm in judge11.ARMS]
+        end = rows[0]["end"]
+        rows[0]["old"] = rows[1]["old"] = []
+        for r, died in zip(rows, (600_001, 1_200_001), strict=True):  # given up at 0, then died
+            r["end"], r["old"] = 1_300_000, [[0, 0, died, 0], [1, 1, 1, 0], [200_000, 2, None, 0]]
+            r["taken"] = []
+        (tmp_path / "exp11_a").mkdir()
+        with gzip.open(tmp_path / "exp11_a" / "raw.jsonl.gz", "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+        n = judge11.count(judge11.table(tmp_path / "exp11_a", judge11.ARMS))
+    finally:
+        del outgrow.PLANS["tiny"]
+    assert end < 1_300_000
+    assert n["firm11_old_left"][0] == n["kin11_old_left"][0] == 0.6667
+    assert n["firm11_old_left_20"][0] == 0 and n["kin11_old_left_20"][0] == 0.5
+    assert n["late_seats"][0] == 1.0  # no seat ever
+    n |= {"then_kin11-firm11": [0.0, 0.0, 0.0]}  # too short a life
+    got = judge11.lines(n)
+    assert set(judge11.MAIN) < {k[:2] for k in got}
+    assert not got["L3_what_was_given_up_is_gone_after_20_min"] and not got["L9_seats_come_soon"]
