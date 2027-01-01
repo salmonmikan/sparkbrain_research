@@ -820,6 +820,9 @@ value = 0.0
 tolerance = 0.5
 command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T1"
 
 [[claim]]
 id = "C075"
@@ -831,6 +834,9 @@ value = 28.3048
 tolerance = 12.0
 command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T2"
 
 [[claim]]
 id = "C076"
@@ -842,6 +848,9 @@ value = 41.1853
 tolerance = 17.0
 command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T3"
 
 [[claim]]
 id = "C077"
@@ -853,6 +862,9 @@ value = 0.4632
 tolerance = 0.2
 command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T4"
 
 [[claim]]
 id = "C078"
@@ -864,6 +876,9 @@ value = 0.3295
 tolerance = 0.17
 command = "python research/spontaneous-recall/code/trigger.py --out {out} --across research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/main/across/result.json"
+plan = "research/spontaneous-recall/notes/exp11_plan_20270101.md"
+judged = "research/spontaneous-recall/results/exp11/main/across/summary.json"
+line = "lines.T5"
 
 [[claim]]
 id = "C079"
@@ -875,3 +890,4 @@ value = 14
 tolerance = 14
 command = "python research/spontaneous-recall/code/trigger_seen.py --out {out} --root research/spontaneous-recall/results/exp11/main"
 result = "research/spontaneous-recall/results/exp11/seen/result.json"
+explore = true
