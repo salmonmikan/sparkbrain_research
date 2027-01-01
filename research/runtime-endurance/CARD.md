@@ -40,7 +40,7 @@ updated = 2027-01-01
 23. 混ざる合図では、合図に共通する所へ耳をしぼる規則が要る（C075）。今の推奨値の形は 1 時間の記憶で落ちる（C076）。
 24. これらの規則は実験のコードだけにある。runtime では 24 時間の線を満たしていない。入れるかは、ゆうきさんの判断。
 
-いま動かしているもの: 実験9の小さな試し。合図の場所が、毎回 1 つ欠ける日と、1 つ入れ替わる日。
+いま動かしているもの: 実験9の本番（計画と線は `notes/exp9_plan_20270101.md`）。合図の場所が、毎回 1 つ欠ける日と、1 つ入れ替わる日。いちばん合う Spark 1 つだけが鳴る規則を足した。
 
 これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`、実験6は `notes/exp6_plan_20270101.md` と `notes/exp6_report_20270101.md`、実験7は `notes/exp7_plan_20270101.md` と `notes/exp7_report_20270101.md`、実験8は `notes/exp8_plan_20270101.md` と `notes/exp8_report_20270101.md`。
 
