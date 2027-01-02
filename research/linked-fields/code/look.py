@@ -5,14 +5,16 @@ when: how many fields the rule of ``alone.strangers`` takes for rivals, stimulus
 same: how alike in time two small fields fire after a stimulus.
 found: of the pairs taken for rivals once the teaching is over, how many are of the same step in the
 two ways, of the two ways at all, next places, and how many of these a lot draws (small try 7).
+ways: whether any simple rule tells the small fields of the other way from what grew.
 
-    python look.py grown|when|same|found --from research/memory-to-memory/results/exp3/topology16321
+    python look.py grown|when|same|found|ways --from DIR  # DIR: .../exp3/topology16321
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -119,9 +121,54 @@ def found(topology: int, at: Any) -> None:
         print("across {:.1f} of 16, next places {:.1f} of 6".format(*m[2:]))
 
 
+def reach(near: np.ndarray) -> np.ndarray:
+    """(8, 8) True: one can be reached from the other, step by step."""
+    far = near | np.eye(8, dtype=bool)
+    for _ in range(3):
+        far = far.astype(int) @ far.astype(int) > 0
+    return far
+
+
+def halves(grew: np.ndarray) -> np.ndarray:
+    """(8, 8) True: on the other side of the split into two fours that cuts the fewest. It is told
+    from outside that there are two ways of four."""
+    sides = [np.isin(np.arange(8), (0, *x)) for x in combinations(range(1, 8), 3)]
+    cuts = [one[:, None] != one for one in sides]
+    return min(cuts, key=lambda cut: grew[cut].sum())
+
+
+def ways(topology: int, at: Any) -> None:
+    """Can the small fields of the other way be told from what grew, by any simple rule?"""
+    col, rows = alone.columns(at), {}
+    place = np.tile(col, base.PHYSICS.n_units // len(col))
+    for pair in "XY":
+        one = np.isin(np.arange(8), [I(x) for x in chain.ways(pair)[0]])
+        other = one[:, None] != one
+        for seed in (9900, 9905, 9910, 9915):
+            new = teach(seed, topology, at, pair, "weak")[1]
+            grew = np.zeros((8, 8))
+            ends = (place[new[:, 0].astype(int)], place[new[:, 1].astype(int)])
+            np.add.at(grew, ends, new[:, 2])
+            grew += grew.T
+            np.fill_diagonal(grew, 0)
+            most = grew.max(1)
+            best = grew == most[:, None]
+            rules = {"hardly any": alone.strangers(new, col), "best partner": ~reach(best | best.T)}
+            rules["two fours"] = halves(grew)
+            for f in (0.3, 0.5, 0.7):
+                rules[f"chains over {f}"] = ~reach(grew > f * np.maximum.outer(most, most))
+            for name, p in rules.items():
+                hit, miss = p[other].sum() / 2, p[~other].sum() / 2
+                rows.setdefault(name, []).append((hit, miss, hit == 16 and miss == 0))
+    for name, x in rows.items():
+        m = np.mean(x, 0)
+        print(f"{topology} {name}: {m[0]:.1f} of 16 across, {m[1]:.1f} of 12 within", end="")
+        print(f", all right {m[2]:.3f}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("what", choices=["grown", "when", "same", "found"])
+    ap.add_argument("what", choices=["grown", "when", "same", "found", "ways"])
     ap.add_argument("--from", dest="source", type=Path, required=True)
     args = ap.parse_args()
     known = json.loads((args.source / "summary.json").read_text())
