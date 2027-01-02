@@ -72,9 +72,10 @@ def draw(rng: np.random.Generator, halves: np.ndarray) -> list[Pair]:
 class World:
     """Every set of one seed, in the same order whatever the arm."""
 
-    def __init__(self, seed: int) -> None:
+    def __init__(self, seed: int, width: int = 16, places: int = 0) -> None:
+        """``places``: only so many of the ``width`` places are ever touched (0: all)"""
         self.rng = np.random.default_rng([seed, 1])
-        self.halves = self.rng.permutation(16).reshape(2, 8)
+        self.halves = self.rng.permutation(width)[: places or width].reshape(2, -1)
         self.sets = {k: draw(self.rng, self.halves) for k in "EABC"}
         self.sets["A2"] = self.other(self.sets["A"], self.rng)
         for h in range(12, 24):

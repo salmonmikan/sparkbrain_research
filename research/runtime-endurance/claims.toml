@@ -1075,3 +1075,171 @@ result = "research/runtime-endurance/results/exp9/result.json"
 plan = "research/runtime-endurance/notes/exp9_plan_20270101.md"
 judged = "research/runtime-endurance/results/exp9/judged.json"
 line = "refill_ear_best_firm_strict_one_hush_less.learn_orders.h24"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回欠ける日の24時、使い込んだ場がはじめての順を、生まれたての場の半分より多く覚える（線: 下端 > 0）。0.28 [0.21, 0.35]、配線 48 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32-less"
+value = 0.2776
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_less.learn_orders.h24"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回入れ替わる日の24時、使い込んだ場がはじめての順を、生まれたての場の半分より多く覚える（線: 下端 > 0）。0.25 [0.19, 0.31]、配線 48 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32-other"
+value = 0.2508
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_other.learn_orders.h24"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回欠ける日の24時、続きが1時間後に、直後の半分より多く残る（線: 下端 > 0）。0.39 [0.34, 0.44]、配線 48 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-one-hush-turn-w32-less"
+value = 0.3891
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_less.hour_pairs.h24"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回入れ替わる日の24時、続きが1時間後に、直後の半分より多く残る（線: 下端 > 0）。0.33 [0.29, 0.37]、配線 48 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-one-hush-turn-w32-other"
+value = 0.3316
+tolerance = 0.05
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_other.hour_pairs.h24"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回欠ける日の24時、順が6時間後に残る（線: 下端 > 0）。0.61 [0.55, 0.68]、配線 48 通り"
+metric = "six_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32-less"
+value = 0.6146
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_less.six_orders.h24"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回入れ替わる日の24時、順が6時間後に残る（線: 下端 > 0）。0.48 [0.39, 0.56]、配線 48 通り"
+metric = "six_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32-other"
+value = 0.4792
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_other.six_orders.h24"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回欠ける日の24時、続きが変わって10分後に新しいほうが先に出る（線: 下端 > 0）。0.40 [0.32, 0.47]、配線 48 通り"
+metric = "new_ten__24__refill-ear-best-firm-strict-one-hush-turn-w32-less"
+value = 0.3971
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_less.new.h24"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場で、合図の1か所が毎回入れ替わる日の24時、続きが変わって10分後に新しいほうが先に出る（線: 下端 > 0）。0.36 [0.29, 0.43]、配線 48 通り"
+metric = "new_ten__24__refill-ear-best-firm-strict-one-hush-turn-w32-other"
+value = 0.3586
+tolerance = 0.08
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32_other.new.h24"
+
+[[claim]]
+id = "C095"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場でも、使う場所を16か所に絞ると、合図の1か所が毎回欠ける日の24時、使い込んだ場がはじめての順を、生まれたての場の半分より多く覚えるか（線: 下端 > 0。決まらない）。−0.14 [−0.34, 0.05]、配線 12 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32p16-less"
+value = -0.1437
+tolerance = 0.15
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32p16_less.learn_orders.h24"
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場でも、使う場所を16か所に絞ると、合図の1か所が毎回入れ替わる日の24時、使い込んだ場がはじめての順を、生まれたての場の半分より多く覚えるか（線: 下端 > 0。決まらない）。−0.10 [−0.37, 0.17]、配線 12 通り"
+metric = "learn_orders__24__refill-ear-best-firm-strict-one-hush-turn-w32p16-other"
+value = -0.1021
+tolerance = 0.15
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_one_hush_turn_w32p16_other.learn_orders.h24"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場でも、足した3つの規則を外すと、合図の1か所が毎回欠ける日の24時、続きが1時間後に、直後の半分も残らない（線: 下端 > 0。外した）。−0.46 [−0.57, −0.35]、配線 12 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-w32-less"
+value = -0.4606
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_w32_less.hour_pairs.h24"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2倍の広さの場でも、足した3つの規則を外すと、合図の1か所が毎回入れ替わる日の24時、続きが1時間後に、直後の半分も残らない（線: 下端 > 0。外した）。−0.31 [−0.46, −0.17]、配線 12 通り"
+metric = "hour_pairs__24__refill-ear-best-firm-strict-w32-other"
+value = -0.3128
+tolerance = 0.1
+command = "bash research/runtime-endurance/code/exp10.sh {out} && python research/runtime-endurance/code/judge7.py {out} exp10"
+result = "research/runtime-endurance/results/exp10/result.json"
+plan = "research/runtime-endurance/notes/exp10_plan_20270102.md"
+judged = "research/runtime-endurance/results/exp10/judged.json"
+line = "refill_ear_best_firm_strict_w32_other.hour_pairs.h24"

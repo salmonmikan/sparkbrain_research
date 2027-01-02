@@ -225,10 +225,19 @@ static int by_time(const void *a, const void *b) {
     return x->u - y->u;
 }
 
+/* exp(-el / tau), not worked out again when it is what was asked for just before: inhibition
+ * comes to all units at one time, and most of them were last met at one time too */
+static double fell(double el, double tau, int which) {
+    static __thread double was[2][3] = {{-1, -1, 0}, {-1, -1, 0}};
+    double *w = was[which];
+    if (el != w[0] || tau != w[1]) { w[0] = el; w[1] = tau; w[2] = exp(-el / tau); }
+    return w[2];
+}
+
 static void meet(Sim *s, double t, int u, double net) {
     double el = t - s->upd[u];
     if (el > 0) {
-        s->pot[u] *= exp(-el / s->fade[u]); s->adapt[u] *= exp(-el / s->fat_tau); s->upd[u] = t;
+        s->pot[u] *= fell(el, s->fade[u], 0); s->adapt[u] *= fell(el, s->fat_tau, 1); s->upd[u] = t;
     }
     if (t < s->refr[u]) { s->pot[u] += net < 0 ? net : 0.0; return; }
     s->pot[u] += net;

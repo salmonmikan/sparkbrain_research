@@ -157,7 +157,7 @@ class Clock:
     """A field in which nothing happens but time."""
 
     def __init__(self, *_: Any) -> None:
-        self.t, self.top, self.counts = 0, 0.0, np.zeros(128)
+        self.n, self.t, self.top, self.counts = 128, 0, 0.0, np.zeros(128)
         self.sparks: list[Any] = []
         self.held: dict[int, float] = {}
 
@@ -189,7 +189,7 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(chain, "ask", note(lambda its: its))
     monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
     monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
-    chain.lived(("any", 3, False, 0.0, "more"))
+    chain.lived(("any", 3, False, 0.0, "more", 16, 0))
     for then in chain.LONG:
         assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
 
@@ -205,6 +205,23 @@ def test_only_the_cue_of_an_order_comes_with_a_place_more() -> None:
     clean, more = came
     assert clean == [r for touch in order for r in touch]
     assert len(more) == 10 and set(clean[:3]) < set(more[:4]) and more[4:] == clean[3:]
+
+
+def test_a_wider_field_has_more_places_and_the_old_one_is_as_it_was() -> None:
+    old, wide = chain.Walker(FORM, 5), chain.Walker(FORM, 5, width=32)
+    few = chain.Walker(FORM, 5, width=32, places=16)
+    assert (old.n, wide.n, few.n) == (128, 256, 256)
+    assert [len(x.receptors) for x in (old, wide, few)] == [16, 32, 32]
+    assert [len(x.half) for x in (old, wide, few)] == [8, 16, 8]
+    assert set(few.half) < set(wide.half) | set(chain.World(5, 32).halves[1])
+    for life, places in ((wide, 0), (few, 16)):
+        halves = chain.World(5, 32, places).halves
+        assert list(life.half) == list(halves[0]) and not set(halves[0]) & set(halves[1])
+        sets = chain.Sets(5, False, 32, places)
+        for order in (sets.orders("O")[0], sets.orders("P")[1]):
+            assert set(order[0]) <= set(halves[0]) and set(order[1]) <= set(halves[1])
+    assert chain.named("a", 1.0, "less", 32, 16) == "a-w32p16-less"
+    assert chain.named("a", 1.0, "less") == "a-less"
 
 
 @pytest.mark.parametrize("how, n, stay", [("less", 2, 2), ("other", 3, 2)])
@@ -232,9 +249,10 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
 
         def __exit__(self, *_: Any) -> None: ...
         def imap_unordered(self, _: Any, todo: list[Any]) -> Any:
-            for arm, wiring, back, chance, how in todo:
-                ran.append((arm, wiring, back, chance, how))
-                name = chain.named(arm, chance, how)
+            for one in todo:
+                arm, wiring, back, chance, *_ = one
+                ran.append(one)
+                name = chain.named(arm, *one[3:])
                 yield {"arm": name, "wiring": wiring, "back": back, "chance": chance, "took_s": 0}
 
     monkeypatch.setattr(chain, "Pool", Here)
@@ -248,3 +266,6 @@ def test_what_is_there_is_not_run_again(monkeypatch: pytest.MonkeyPatch, tmp_pat
         chain.main()
     names = sorted(p.name for p in (tmp_path / "lives").iterdir())
     assert names == [f"any{m}_{w}_3.json.gz" for m in ("-more", "") for w in ("back", "on")]
+    monkeypatch.setattr("sys.argv", [*its.split(), "--width", "32", "--places", "16"])
+    chain.main()  # a field of another size is another life
+    assert len(ran) == 6 and (tmp_path / "lives" / "any-w32p16-more_on_3.json.gz").exists()
