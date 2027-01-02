@@ -105,6 +105,14 @@ def test_strangers_are_read_from_what_grew():
     assert mix[i("B"), i("F")] == 1 / 8 and mix[i("B"), i("E")] == 1 == mix[i("B"), i("D")]
 
 
+def test_the_two_ways_quiet_each_other():
+    i = chain.NAMES.index
+    for pair, rival, mate in (("X", "F", "E"), ("Y", "E", "F")):
+        mix = alone.share_out("side1", AT, 0, pair).mix
+        assert np.array_equal(mix, mix.T) and (mix == 1).sum() == 32
+        assert mix[i("A"), i(rival)] == 1 and mix[i("A"), i(mate)] == 1 / 8
+
+
 def test_looking_at_the_field_changes_nothing_and_rivals_come_from_what_grew():
     taught = [base.stroke(x, AT) for x in ("AM", "CN", "AM", "CN")]
     plain = pools.teach(5, 16320, taught, alone.share_out("weak", AT, 0))
@@ -121,3 +129,15 @@ def test_looking_at_the_field_changes_nothing_and_rivals_come_from_what_grew():
     watch(np.array([[AT[a], AT[b], 1.0, 5.0] for a, b in ("AM", "CN")]))
     i = chain.NAMES.index
     assert mine.mix[i("M"), i("N")] == 4 and mine.mix[i("A"), i("M")] == 1 / 8
+
+
+def test_taught_twice_looks_once_in_between():
+    """two/X looks once, after the first whole teaching; new/X teaches an untaught field with it."""
+    learned, new, mine = alone.taught_twice("two/link4", AT, 5, "X", 16320)
+    once = [base.stroke(x, AT) for x in chain.lessons("turns", "X", 5)]
+    first = pools.teach(5, 16320, once, alone.share_out("weak", AT, 5))[1]
+    want = alone.found("link4", first, alone.columns(AT), 5).mix
+    assert np.array_equal(mine.mix, want) and len(new)
+    again = alone.taught_twice("new/link4", AT, 5, "X", 16320)
+    assert np.array_equal(again[2].mix, want)
+    assert again[0] == pools.teach(5, 16320, once, again[2])[0] != learned
