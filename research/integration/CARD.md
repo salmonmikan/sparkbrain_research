@@ -5,7 +5,7 @@ question = "別々の場で確かめた仕組みは、1つの場で同時に働�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5", "claude-duet/integration-exp6", "claude-duet/integration-exp7", "claude-duet/integration-wobble"]
+branches = ["claude-duet/integration-exp1", "claude-duet/integration-exp2", "claude-duet/integration-exp3", "claude-duet/integration-exp4", "claude-duet/integration-exp5", "claude-duet/integration-exp6", "claude-duet/integration-exp7", "claude-duet/integration-wobble", "claude-duet/integration-swap"]
 prs = [379, 386, 396, 411, 430, 443, 459]
 runtime = "研究限定"
 updated = 2027-01-02
@@ -47,6 +47,7 @@ updated = 2027-01-02
 - **`src/runtime` は、まだ 24 時間の目標に届いていない。** runtime の 2 つの切り替え（PR #373）は、この場では、あってもなくても違いが見えなかった（12 配線）。要ったのは実験4、6、7 の直しで、PR #373 には入っていない。
 - 弱いところ: 合図がいつも同じ場所に来る。組は 1 時間に 3 つ。寿命の決まりは手で決めた。4 つに 1 つの配線は、どれかの線を落とす。
 - 実験中: 合図の 3 か所のうち 1 か所が毎回欠ける日でも 24 時間続くか（[実験8の計画](notes/exp8_plan_20270102.md)）。共通点を聞き、一部しか聞こえなければ少し待つ Spark を足した場で見る。場所が入れかわる日と、組がとても多い日は、まだ解けていない。
+- 用意した: 合図の 3 か所のうち 1 か所が毎回ちがう場所に入れかわる日（[実験9の計画](notes/exp9_plan_20270102.md)）。実験8 の計算のあとに動かす。
 - 次: runtime に入れるかは、仕組みごとにゆうきさんに聞く。
 
 ## 未決（ゆうきさんに決めてほしいこと）
