@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "休止"
 bench = []
 branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6", "claude-duet/outer-worlds-exp7", "claude-duet/outer-worlds-exp7-card", "claude-duet/outer-worlds-exp8", "claude-duet/outer-worlds-wrapup"]
-prs = [404, 409, 410, 412, 417, 421, 434, 439, 445, 446, 453]
+prs = [404, 409, 410, 412, 417, 421, 434, 439, 445, 446, 453, 464]
 updated = 2027-01-02
 +++
 
