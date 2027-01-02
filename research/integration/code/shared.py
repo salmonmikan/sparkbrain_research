@@ -41,14 +41,34 @@ COUNTED = 0.1  # replay-consolidation, experiments 4 to 6: "f10"
 FIELDS = """    double idle_use, *own;          /* own: use that came without input */
     double reach, need, newborn, *count, *far; int most, *births; char *can, *spent;
     int homes, back, whole, meek; double use_tau;  /* reopen; 0: the record of use never fades */
+    double lasts; int enough;               /* lasting; 0: fades by use like other links */
     double calm, alert, pace;               /* 0: born units go on by themselves at any time */
+    /* only to be fast, see FAST: one push on all at once; what 50 ms leave of a link */
+    double all_t, all_cur; long all_c; char *all_on;
+    double *kept_use, *kept_tau, *kept;
 """
 SPROUT = """
 /* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
  * back to the weight it was born with, from above or below, and not to 0. */
+static double leaves(const Sim *s, int e, double ms, double tau) {
+    if (s->lasts > 0 && s->src[e] >= s->n0 && s->w[e] > 0) {
+        double times = 1.0 + s->use[e];
+        if (times > s->enough) times = s->enough;
+        return exp(-ms * s->enough / (s->lasts * times));
+    }
+    return exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
+}
 static void worn(Sim *s, int e, double ms, double tau) {
-    double home = s->homes && e < s->m0 ? s->w0[e] : 0;
-    double left = exp(-ms / (tau * (1.0 + s->hold * s->use[e])));
+    double home = s->homes && e < s->m0 ? s->w0[e] : 0, left;
+    if (ms != 50.0) left = leaves(s, e, ms, tau);
+    else {
+        /* the sign: a born unit's links that quiet don't last as its others do */
+        double as = s->w[e] > 0 ? tau : -tau;
+        if (s->kept_tau[e] != as || s->kept_use[e] != s->use[e]) {
+            s->kept_tau[e] = as; s->kept_use[e] = s->use[e]; s->kept[e] = leaves(s, e, ms, tau);
+        }
+        left = s->kept[e];
+    }
     if (home != 0) s->w[e] = home + (s->w[e] - home) * left; else s->w[e] *= left;
     if (s->use_tau > 0 && s->src[e] < s->n0 && s->dst[e] < s->n0) {
         double kept = exp(-ms / s->use_tau); s->use[e] *= kept; s->own[e] *= kept;
@@ -77,6 +97,12 @@ void sim_whole(Sim *s, int on) { s->whole = on; }
 void sim_calm(Sim *s, double ms, double alert) { s->calm = ms; s->alert = alert; }
 /* A born unit quiets others only while it answers (CALM), not when it fires by itself. */
 void sim_meek(Sim *s, int on) { s->meek = on; }
+/* A born unit's links fade by how often what it says came true (sim_hit): ``enough`` times, its
+ * birth being the first, and they have the time constant ``lasts``; fewer, as much less. Until it
+ * goes it speaks as loud as on its first day. */
+void sim_lasting(Sim *s, double lasts, int enough) {
+    s->lasts = lasts; s->enough = enough; memset(s->kept_tau, 0, 8 * s->cap_m);
+}
 /* v keeps firing just before u: a link of the field's own appears. The lists keep the order the
  * replay family's field has: old links, then new ones by source and target, then born units'. */
 static int after(const Sim *s, int a, int b) {
@@ -159,13 +185,19 @@ EDITS = [  # (what is there, how often, what stands there now)
      "s->h_eta * (r - (u >= s->n0 && s->pace > 0 ? s->pace : s->h_target))"),
     ("double thr = s->base[u] + (s->adapt", 1,
      "double thr = (CALM(s, u) && s->base[u] < s->alert ? s->alert : s->base[u]) + (s->adapt"),
-    ("s->use = calloc(cap_m, 8);", 1, "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);"),
-    ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m);\n"
+    ("s->use = calloc(cap_m, 8);", 1,
+     "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);\n"
+     "    s->all_t = INFINITY; s->all_on = calloc(cap_n, 1);\n"
+     "    s->kept_use = calloc(cap_m, 8); s->kept_tau = calloc(cap_m, 8);"
+     " s->kept = calloc(cap_m, 8);"),
+    ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m); D(all_on, n);\n"
+     "    D(kept_use, 8*m); D(kept_tau, 8*m); D(kept, 8*m);\n"
      "    if (o->count) {\n        size_t k = (size_t)o->n0 * o->n0;\n"
      "        D(count, 8*k); D(far, 8*k); D(can, k); D(spent, k);\n"
      "        D(births, 4*(size_t)o->n0);\n    }"),
     ("s->use, s->out, s->in, s->q, s->sp, s};", 1,
-     "s->use, s->own, s->count, s->far, s->can, s->spent, s->births,"
+     "s->use, s->own, s->all_on, s->kept_use, s->kept_tau, s->kept,"
+     " s->count, s->far, s->can, s->spent, s->births,"
      " s->out, s->in, s->q, s->sp, s};"),
     ("s->use[e] = 0; s->born[e] = 1;", 3, "s->use[e] = s->own[e] = 0; s->born[e] = 1;"),
     ("s->w[e] = x < c ? x : c; s->use[e] += much; changed = 1;", 1,
@@ -187,12 +219,38 @@ EDITS = [  # (what is there, how often, what stands there now)
     ("!(s->by_hit && s->apart[u])", 1, "!((s->by_hit || s->whole) && s->apart[u])"),
     ("            push(s, t + s->delay[e], s->dst[e], s->w[e], INNER);", 1,
      "            if (s->meek && u >= s->n0 && s->w[e] < 0 && !CALM(s, u)) continue;\n"
-     "            push(s, t + s->delay[e], s->dst[e], s->w[e], INNER);"),
+     "            push(s, t + s->delay[e], s->dst[e],\n"
+     "                 s->lasts > 0 && u >= s->n0 ? s->w0[e] : s->w[e], INNER);"),
     ("            s->since_fade = 0;\n", 1,
      "            if (s->count && isfinite(s->tau)) {\n"
      "                double by = exp(-s->since_fade / s->tau);\n"
      "                for (int i = 0; i < s->n0 * s->n0; i++) s->count[i] *= by;\n            }\n"
      "            if (s->back) leave(s);\n            s->since_fade = 0;\n"),
+    # From here on the same numbers, only faster. What all units are pushed down by together is
+    # kept as one thing and not as an event for each; it is there again when its time comes.
+    ("        for (int u = 0; u < s->n; u++)"
+     " if (s->alive[u]) push(s, end + 1.0, u, c, INHIBIT);", 1,
+     "        s->all_t = end + 1.0; s->all_cur = c; s->all_c = ++s->counter;\n"
+     "        memcpy(s->all_on, s->alive, s->n);"),
+    ("    while (s->qn && s->q[0].t <= end) {\n        double t = s->q[0].t; int k = 0;", 1,
+     "    while ((s->qn && s->q[0].t <= end) || s->all_t <= end) {\n"
+     "        double t = s->qn && s->q[0].t < s->all_t ? s->q[0].t : s->all_t; int k = 0;\n"
+     "        if (t == s->all_t) {\n"
+     "            if (gcap < s->cap_n) { gcap = s->cap_n; g = realloc(g, sizeof(Ev) * gcap); }\n"
+     "            for (int u = 0; u < s->n; u++) if (s->all_on[u]) {\n"
+     "                Ev e = {t, s->all_c, u, INHIBIT, s->all_cur}; g[k++] = e;\n"
+     "            }\n"
+     "            s->all_t = INFINITY;\n        }"),
+    ("    s->alive[u] = 0;\n", 1, "    s->alive[u] = s->all_on[u] = 0;\n"),
+    ("    qsort(g, k, sizeof(Ev), by_target);\n", 1,
+     "    int i = 1;\n    while (i < k && by_target(&g[i - 1], &g[i]) <= 0) i++;\n"
+     "    if (i < k) qsort(g, k, sizeof(Ev), by_target);\n"
+     "    double el0 = 0, fade0 = 0, f = 0, tired = 0; /* many were last reached together */\n"),
+    ("            double f = exp(-el / s->fade[u]);\n", 1,
+     "            if (el != el0 || s->fade[u] != fade0) {\n"
+     "                el0 = el; fade0 = s->fade[u];\n"
+     "                f = exp(-el / fade0); tired = exp(-el / s->fat_tau);\n            }\n"),
+    ("s->adapt[u] *= exp(-el / s->fat_tau);", 1, "s->adapt[u] *= tired;"),
 ]  # fmt: skip
 
 
@@ -268,6 +326,11 @@ class Shared(births.Growing):
     def meek(self, on: bool) -> None:
         """Born units quiet others only until ``calm`` ms after an input, when they answer it."""
         self.lib.sim_meek(self.ptr, int(on))
+
+    def lasting(self, ms: float, enough: int) -> None:
+        """A born unit whose word has come true ``enough`` times lives ``ms`` from the last time
+        on (fewer times: as much shorter), and is as loud as ever until then. 0: as before."""
+        self.lib.sim_lasting(self.ptr, ct.c_double(ms / np.log(1 / turn.OWN.die)), enough)
 
     def pace(self, hz: float) -> None:
         """The rate a born unit's own threshold regulation aims at. 0: the field's."""

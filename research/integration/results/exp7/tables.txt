@@ -1,0 +1,255 @@
+48 wirings, 12 of them with the forms beside
+
+lines: lasting, | meek, brief, stays, off
+1 h: yes calm True with all 0.75
+| learn_order_1 | 28 [18, 38] yes, 7 short | 35 [16, 54] | 31 [12, 50] |  |  |
+| learn_cont_1 | 35 [31, 38] yes, 0 short | 29 [14, 44] | 35 [25, 46] |  |  |
+| adapt_1 | 19 [13, 26] yes, 6 short | 27 [14, 41] | 17 [9, 25] |  |  |
+| adapt_back_1 | 32 [25, 38] yes, 0 short | 49 [34, 65] | 44 [28, 60] |  |  |
+2 h: yes calm True with all 0.771
+| learn_order_2 | 32 [22, 42] yes, 6 short | 30 [9, 51] | 24 [-0, 49] |  |  |
+| learn_cont_2 | 32 [28, 36] yes, 0 short | 22 [9, 34] | 33 [25, 41] |  |  |
+| memory1_order_2 | 41 [34, 49] yes, 1 short | 22 [1, 43] | -30 [-43, -17] |  |  |
+| memory1_cont_2 | 35 [31, 38] yes, 0 short | 37 [27, 48] | -35 [-39, -30] |  |  |
+| adapt_2 | 18 [11, 25] yes, 5 short | 38 [25, 51] | 16 [5, 26] |  |  |
+| adapt_back_2 | 37 [30, 44] yes, 0 short | 57 [42, 72] | 55 [40, 70] |  |  |
+6 h: yes calm True with all 0.771
+| learn_order_6 | 35 [26, 44] yes, 5 short | 30 [12, 47] | 23 [1, 46] |  |  |
+| learn_cont_6 | 32 [28, 36] yes, 0 short | 18 [4, 31] | 29 [20, 37] |  |  |
+| memory1_order_6 | 33 [23, 42] yes, 4 short | 21 [-6, 48] | -28 [-39, -16] |  |  |
+| memory1_cont_6 | 32 [28, 36] yes, 0 short | 34 [28, 40] | -32 [-36, -29] |  |  |
+| adapt_6 | 26 [19, 33] yes, 3 short | 48 [32, 64] | 16 [5, 28] |  |  |
+| adapt_back_6 | 37 [31, 44] yes, 0 short | 62 [46, 78] | 60 [49, 71] |  |  |
+12 h: yes calm True with all 0.812
+| learn_order_12 | 32 [22, 42] yes, 5 short | 14 [-3, 31] | 36 [11, 60] |  |  |
+| learn_cont_12 | 30 [27, 34] yes, 0 short | 18 [4, 32] | 26 [13, 39] |  |  |
+| memory1_order_12 | 40 [31, 48] yes, 2 short | 41 [22, 59] | -26 [-35, -16] |  |  |
+| memory1_cont_12 | 34 [29, 39] yes, 0 short | 45 [37, 54] | -33 [-39, -28] |  |  |
+| memory6_order_12 | 63 [54, 72] yes, 1 short | 22 [-0, 44] | -1 [-6, 4] |  |  |
+| memory6_cont_12 | 63 [59, 67] yes, 0 short | 57 [46, 69] | -1 [-4, 3] |  |  |
+| forget_order_12 | 32 [27, 37] yes, 1 short |  |  |  |  |
+| forget_cont_12 | 30 [27, 33] yes, 0 short |  |  |  |  |
+| adapt_12 | 26 [20, 33] yes, 1 short | 48 [31, 64] | 20 [4, 36] |  |  |
+| adapt_back_12 | 43 [35, 51] yes, 0 short | 68 [53, 82] | 57 [47, 67] |  |  |
+18 h: yes calm True with all 1.0
+| memory6_order_18 | 67 [60, 74] yes, 0 short | 31 [9, 52] | 1 [-2, 4] |  |  |
+| memory6_cont_18 | 65 [61, 69] yes, 0 short | 64 [50, 77] | -1 [-8, 6] |  |  |
+| forget_order_18 | 33 [29, 36] yes, 0 short |  |  |  |  |
+| forget_cont_18 | 32 [30, 35] yes, 0 short |  |  |  |  |
+24 h: yes calm True with all 0.771
+| learn_order_24 | 32 [23, 41] yes, 5 short | 14 [-2, 30] | 23 [4, 42] |  | 17 [-4, 38] |
+| learn_cont_24 | 31 [26, 35] yes, 1 short | 9 [-8, 25] | 29 [13, 46] |  | 18 [5, 31] |
+| memory1_order_24 | 32 [24, 40] yes, 3 short | 34 [8, 61] | -30 [-37, -23] |  | 39 [24, 54] |
+| memory1_cont_24 | 32 [28, 37] yes, 0 short | 39 [31, 48] | -30 [-37, -22] |  | 41 [32, 49] |
+| memory6_order_24 | 65 [58, 73] yes, 0 short | 34 [7, 60] | 0 [-2, 2] | 61 [38, 84] | 56 [36, 75] |
+| memory6_cont_24 | 64 [60, 68] yes, 0 short | 59 [45, 72] | -1 [-3, 1] | 63 [53, 72] | 59 [50, 69] |
+| forget_order_24 | 32 [28, 36] yes, 0 short |  |  | -10 [-29, 10] |  |
+| forget_cont_24 | 31 [28, 33] yes, 0 short |  |  | -31 [-38, -23] |  |
+| steady_links_24 | 14 [12, 15] yes, 0 short | 21 [15, 26] | 12 [9, 16] | 18 [12, 23] | 10 [10, 10] |
+| steady_sparks_24 | 58 [57, 59] yes, 0 short | -53 [-60, -46] | 46 [40, 51] | -49 [-51, -47] | 58 [55, 61] |
+| adapt_24 | 26 [19, 33] yes, 4 short | 39 [22, 56] | 10 [-1, 22] |  | 24 [7, 41] |
+| adapt_back_24 | 42 [35, 50] yes, 0 short | 63 [50, 76] | 61 [44, 78] |  | 39 [18, 60] |
+
+must fail
+untaught_order_1_lasting -34 [-39, -30]
+untaught_order_2_lasting -34 [-39, -30]
+untaught_order_6_lasting -34 [-39, -30]
+untaught_order_12_lasting -34 [-39, -30]
+untaught_order_24_lasting -34 [-39, -30]
+untaught_cont_1_lasting -32 [-35, -29]
+untaught_cont_2_lasting -33 [-36, -31]
+untaught_cont_6_lasting -32 [-35, -30]
+untaught_cont_12_lasting -32 [-35, -29]
+untaught_cont_24_lasting -33 [-35, -31]
+unchanged_1_lasting -68 [-76, -60]
+unchanged_2_lasting -71 [-79, -63]
+unchanged_6_lasting -64 [-70, -58]
+unchanged_12_lasting -63 [-70, -56]
+unchanged_24_lasting -65 [-70, -59]
+
+what is there, young and then taught after (1, 2, 5, 6, 11, 12, 18, 23, 24) h
+| order, lasting, just taught | 69 [60, 77] | 62 [54, 71] | 66 [58, 74] | 66 [56, 76] | 70 [62, 78] | 61 [53, 70] | 66 [58, 75] | 67 [60, 75] | 67 [59, 76] | 67 [58, 75] |
+| order, lasting, one hour after | 69 [60, 77] | 72 [66, 79] |  | 66 [59, 73] |  | 70 [63, 77] |  |  | 66 [59, 73] |  |
+| order, lasting, six hours after | 69 [60, 77] |  |  |  | 63 [54, 72] |  | 67 [60, 74] | 65 [58, 73] |  |  |
+| order, lasting, once, just after | 69 [60, 77] |  |  |  | 56 [48, 64] |  | 51 [41, 61] | 57 [48, 66] |  |  |
+| order, lasting, once, six hours after | 69 [60, 77] |  |  |  | -0 [-2, 1] |  | 1 [-1, 2] | 0 [-0, 1] |  |  |
+| order, meek, just taught | 65 [45, 84] | 67 [49, 85] | 62 [45, 80] | 53 [32, 74] | 62 [43, 80] | 50 [35, 65] | 47 [32, 61] | 29 [13, 45] | 48 [31, 65] | 47 [25, 68] |
+| order, meek, one hour after | 65 [45, 84] | 55 [37, 73] |  | 47 [27, 67] |  | 66 [49, 82] |  |  | 58 [35, 81] |  |
+| order, meek, six hours after | 65 [45, 84] |  |  |  | 22 [-0, 44] |  | 31 [9, 52] | 34 [7, 60] |  |  |
+| order, brief, just taught | 62 [41, 83] | 62 [45, 78] | 55 [38, 72] | 61 [45, 77] | 54 [33, 75] | 57 [39, 74] | 67 [46, 87] | 65 [45, 86] | 63 [49, 77] | 54 [33, 75] |
+| order, brief, one hour after | 62 [41, 83] | 1 [-6, 9] |  | 3 [-3, 9] |  | 3 [-2, 7] |  |  | 2 [-3, 6] |  |
+| order, brief, six hours after | 62 [41, 83] |  |  |  | -1 [-6, 4] |  | 1 [-2, 4] | 0 [-2, 2] |  |  |
+| order, stays, just taught | 63 [42, 84] |  |  |  |  |  |  | 61 [39, 83] |  |  |
+| order, stays, six hours after | 63 [42, 84] |  |  |  |  |  |  | 61 [38, 84] |  |  |
+| order, stays, once, just after | 63 [42, 84] |  |  |  |  |  |  | 46 [22, 70] |  |  |
+| order, stays, once, six hours after | 63 [42, 84] |  |  |  |  |  |  | 40 [20, 60] |  |  |
+| order, off, just taught | 65 [44, 86] |  |  |  |  |  |  | 42 [18, 66] | 55 [42, 68] | 49 [30, 68] |
+| order, off, one hour after | 65 [44, 86] |  |  |  |  |  |  |  | 66 [52, 81] |  |
+| order, off, six hours after | 65 [44, 86] |  |  |  |  |  |  | 56 [36, 75] |  |  |
+| cont, lasting, just taught | 64 [60, 69] | 67 [63, 71] | 64 [60, 68] | 67 [63, 71] | 64 [61, 68] | 65 [60, 70] | 63 [59, 66] | 69 [65, 73] | 64 [59, 69] | 63 [58, 68] |
+| cont, lasting, one hour after | 64 [60, 69] | 68 [65, 72] |  | 65 [62, 69] |  | 66 [62, 70] |  |  | 64 [61, 68] |  |
+| cont, lasting, six hours after | 64 [60, 69] |  |  |  | 63 [59, 67] |  | 65 [61, 69] | 64 [60, 68] |  |  |
+| cont, lasting, once, just after | 64 [60, 69] |  |  |  | 58 [54, 63] |  | 58 [54, 61] | 57 [52, 62] |  |  |
+| cont, lasting, once, six hours after | 64 [60, 69] |  |  |  | 2 [-1, 4] |  | 1 [-1, 2] | 1 [-1, 3] |  |  |
+| cont, meek, just taught | 70 [63, 76] | 64 [49, 78] | 57 [44, 69] | 58 [48, 68] | 53 [40, 66] | 50 [39, 62] | 53 [40, 67] | 44 [30, 58] | 43 [22, 64] | 44 [27, 60] |
+| cont, meek, one hour after | 70 [63, 76] | 69 [61, 78] |  | 63 [55, 72] |  | 70 [62, 78] |  |  | 61 [50, 72] |  |
+| cont, meek, six hours after | 70 [63, 76] |  |  |  | 57 [46, 69] |  | 64 [50, 77] | 59 [45, 72] |  |  |
+| cont, brief, just taught | 65 [57, 73] | 68 [60, 76] | 65 [58, 72] | 65 [55, 75] | 61 [52, 71] | 66 [57, 74] | 59 [47, 70] | 58 [48, 69] | 64 [47, 82] | 62 [45, 79] |
+| cont, brief, one hour after | 65 [57, 73] | -1 [-6, 4] |  | 0 [-3, 4] |  | -0 [-5, 4] |  |  | 2 [-2, 7] |  |
+| cont, brief, six hours after | 65 [57, 73] |  |  |  | -1 [-4, 3] |  | -1 [-8, 6] | -1 [-3, 1] |  |  |
+| cont, stays, just taught | 66 [58, 74] |  |  |  |  |  |  | 63 [53, 73] |  |  |
+| cont, stays, six hours after | 66 [58, 74] |  |  |  |  |  |  | 63 [53, 72] |  |  |
+| cont, stays, once, just after | 66 [58, 74] |  |  |  |  |  |  | 60 [50, 69] |  |  |
+| cont, stays, once, six hours after | 66 [58, 74] |  |  |  |  |  |  | 62 [54, 70] |  |  |
+| cont, off, just taught | 71 [60, 82] |  |  |  |  |  |  | 55 [44, 67] | 41 [23, 59] | 54 [40, 67] |
+| cont, off, one hour after | 71 [60, 82] |  |  |  |  |  |  |  | 61 [55, 67] |  |
+| cont, off, six hours after | 71 [60, 82] |  |  |  |  |  |  | 59 [50, 69] |  |  |
+
+the field at (1, 2, 6, 12, 18, 24)
+lasting hz_low [4.97, 4.97, 4.96, 4.96, 4.96, 4.96]
+lasting hz_high [5.08, 5.08, 5.08, 5.08, 5.08, 5.08]
+lasting fullest [53.95, 53.95, 54.15, 54.27, 54.27, 54.3]
+lasting sparks [6.02, 9.02, 21.08, 29.83, 12.1, 21.23]
+lasting every day's cues ['71 [65, 77]', '73 [68, 78]', '67 [62, 73]', '69 [63, 74]', '71 [66, 76]', '70 [65, 75]']
+lasting links after each hour [813.1, 772.2, 756.3, 727.5, 719.1, 706.5, 691.3, 686.6, 686.6, 678.9, 679.4, 659.3, 619.0, 613.7, 610.7, 608.6, 606.4, 604.3, 656.3, 656.8, 659.2, 650.6, 651.9, 651.6]
+lasting links 18-24 h / 6-12 h [0.964, 0.946, 0.982]
+lasting sparks after each hour [6.0, 9.0, 12.1, 15.1, 18.1, 21.1, 24.1, 27.2, 28.0, 28.7, 29.3, 29.8, 27.0, 24.1, 21.1, 18.0, 15.1, 12.1, 11.8, 9.1, 12.1, 15.1, 18.2, 21.2]
+lasting sparks 18-24 h / 6-12 h [0.524, 0.514, 0.533]
+meek hz_low [4.96, 4.95, 4.95, 4.95, 4.95, 4.95]
+meek hz_high [5.05, 5.05, 5.06, 5.06, 5.07, 5.07]
+meek fullest [50.77, 50.77, 51.02, 51.73, 51.73, 52.32]
+meek sparks [6.0, 9.0, 21.33, 40.67, 40.67, 61.58]
+meek every day's cues ['72 [49, 94]', '69 [51, 86]', '70 [60, 81]', '69 [60, 78]', '66 [57, 74]', '68 [48, 88]']
+meek links after each hour [808.7, 749.4, 747.6, 735.9, 730.3, 685.2, 709.2, 711.5, 635.8, 677.3, 638.7, 657.2, 576.5, 571.0, 567.8, 566.4, 564.3, 563.7, 602.7, 637.7, 623.2, 585.1, 577.6, 585.5]
+meek links 18-24 h / 6-12 h [0.891, 0.836, 0.947]
+meek sparks after each hour [6.0, 9.0, 12.1, 15.3, 18.3, 21.3, 24.3, 27.3, 30.8, 34.0, 37.2, 40.7, 40.7, 40.7, 40.7, 40.7, 40.7, 40.7, 44.0, 47.6, 50.9, 54.3, 57.8, 61.6]
+meek sparks 18-24 h / 6-12 h [1.628, 1.56, 1.696]
+brief hz_low [4.96, 4.95, 4.95, 4.95, 4.95, 4.95]
+brief hz_high [5.06, 5.06, 5.06, 5.06, 5.06, 5.06]
+brief fullest [50.77, 50.77, 50.81, 51.1, 51.1, 51.1]
+brief sparks [6.0, 9.0, 21.0, 35.33, 20.0, 22.42]
+brief every day's cues ['67 [50, 83]', '67 [58, 75]', '74 [64, 84]', '67 [53, 80]', '67 [58, 76]', '73 [62, 84]']
+brief links after each hour [809.8, 793.0, 732.3, 728.8, 730.8, 712.8, 697.3, 663.8, 676.5, 674.9, 628.2, 654.6, 604.6, 599.6, 593.8, 590.6, 587.4, 583.0, 640.4, 667.0, 643.9, 647.8, 639.8, 659.2]
+brief links 18-24 h / 6-12 h [0.976, 0.94, 1.013]
+brief sparks after each hour [6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.1, 30.1, 33.2, 34.1, 35.3, 33.1, 30.8, 28.6, 25.7, 23.3, 20.0, 19.7, 19.9, 19.3, 17.3, 19.8, 22.4]
+brief sparks 18-24 h / 6-12 h [0.645, 0.592, 0.698]
+stays hz_low [4.96, 4.96, 4.95, 4.95, 4.95, 4.95]
+stays hz_high [5.06, 5.06, 5.06, 5.06, 5.06, 5.06]
+stays fullest [50.77, 50.77, 51.18, 51.89, 51.89, 52.23]
+stays sparks [6.0, 9.0, 21.17, 39.58, 39.58, 58.58]
+stays every day's cues ['68 [55, 80]', '68 [56, 80]', '65 [54, 76]', '62 [50, 73]', '66 [55, 76]', '63 [45, 82]']
+stays links after each hour [821.7, 781.2, 752.3, 750.6, 728.2, 694.2, 725.9, 710.9, 713.0, 707.4, 666.7, 674.3, 600.2, 592.8, 590.2, 588.6, 588.2, 586.6, 654.8, 669.8, 663.4, 634.6, 638.5, 635.4]
+stays links 18-24 h / 6-12 h [0.922, 0.868, 0.976]
+stays sparks after each hour [6.0, 9.0, 12.1, 15.2, 18.2, 21.2, 24.2, 27.2, 30.2, 33.3, 36.6, 39.6, 39.6, 39.6, 39.6, 39.6, 39.6, 39.6, 42.7, 45.8, 49.1, 52.2, 55.4, 58.6]
+stays sparks 18-24 h / 6-12 h [1.589, 1.568, 1.61]
+off hz_low [5.02, 5.02, 5.01, 5.01, 5.01, 5.01]
+off hz_high [5.13, 5.13, 5.14, 5.14, 5.14, 5.14]
+off fullest [50.77, 50.77, 50.77, 51.0, 51.0, 51.0]
+off sparks [6.0, 9.17, 21.58, 32.17, 15.17, 21.67]
+off every day's cues ['66 [53, 78]', '71 [57, 85]', '66 [56, 76]', '68 [48, 87]', '71 [48, 95]', '64 [53, 76]']
+off links after each hour [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+off links 18-24 h / 6-12 h [1.0, 1.0, 1.0]
+off sparks after each hour [6.0, 9.2, 12.2, 15.3, 18.4, 21.6, 25.0, 28.0, 29.3, 30.4, 31.4, 32.2, 30.2, 26.9, 24.9, 21.7, 18.3, 15.2, 14.2, 9.2, 12.2, 15.6, 18.6, 21.7]
+off sparks 18-24 h / 6-12 h [0.52, 0.493, 0.546]
+
+differences, lasting less the other
+learn_order_1_lasting_less_meek -6 [-27, 15] 
+learn_order_2_lasting_less_meek -2 [-32, 27] 
+learn_order_6_lasting_less_meek -7 [-29, 15] 
+learn_order_12_lasting_less_meek 21 [-1, 43] 
+learn_order_24_lasting_less_meek 17 [-7, 41] 
+memory1_order_2_lasting_less_meek 23 [2, 44] clear
+memory1_order_6_lasting_less_meek 10 [-33, 52] 
+memory1_order_12_lasting_less_meek 4 [-27, 34] 
+memory1_order_24_lasting_less_meek -3 [-24, 18] 
+memory6_order_12_lasting_less_meek 37 [12, 61] clear
+memory6_order_18_lasting_less_meek 42 [11, 74] clear
+memory6_order_24_lasting_less_meek 27 [-2, 55] 
+learn_cont_1_lasting_less_meek 6 [-10, 23] 
+learn_cont_2_lasting_less_meek 10 [-3, 24] 
+learn_cont_6_lasting_less_meek 10 [-6, 27] 
+learn_cont_12_lasting_less_meek 12 [-1, 25] 
+learn_cont_24_lasting_less_meek 17 [-0, 34] 
+memory1_cont_2_lasting_less_meek -1 [-17, 14] 
+memory1_cont_6_lasting_less_meek -4 [-11, 3] 
+memory1_cont_12_lasting_less_meek -9 [-24, 6] 
+memory1_cont_24_lasting_less_meek -3 [-17, 10] 
+memory6_cont_12_lasting_less_meek 6 [-7, 20] 
+memory6_cont_18_lasting_less_meek 1 [-9, 12] 
+memory6_cont_24_lasting_less_meek 5 [-4, 15] 
+adapt_1_lasting_less_meek -14 [-34, 6] 
+adapt_back_1_lasting_less_meek -18 [-40, 5] 
+adapt_2_lasting_less_meek -23 [-34, -12] clear
+adapt_back_2_lasting_less_meek -24 [-37, -12] clear
+adapt_6_lasting_less_meek -28 [-41, -16] clear
+adapt_back_6_lasting_less_meek -23 [-37, -8] clear
+adapt_12_lasting_less_meek -23 [-46, -1] clear
+adapt_back_12_lasting_less_meek -20 [-35, -6] clear
+adapt_24_lasting_less_meek -16 [-31, -1] clear
+adapt_back_24_lasting_less_meek -20 [-32, -8] clear
+steady_links_24_lasting_less_meek -5 [-12, 2] 
+steady_sparks_24_lasting_less_meek 111 [103, 118] clear
+learn_order_1_lasting_less_brief -2 [-22, 18] 
+learn_order_2_lasting_less_brief 3 [-17, 23] 
+learn_order_6_lasting_less_brief -1 [-28, 26] 
+learn_order_12_lasting_less_brief -1 [-32, 31] 
+learn_order_24_lasting_less_brief 8 [-19, 35] 
+memory1_order_2_lasting_less_brief 74 [56, 91] clear
+memory1_order_6_lasting_less_brief 58 [31, 86] clear
+memory1_order_12_lasting_less_brief 70 [49, 91] clear
+memory1_order_24_lasting_less_brief 61 [43, 79] clear
+memory6_order_12_lasting_less_brief 60 [45, 74] clear
+memory6_order_18_lasting_less_brief 72 [56, 88] clear
+memory6_order_24_lasting_less_brief 60 [44, 75] clear
+learn_cont_1_lasting_less_brief -0 [-12, 11] 
+learn_cont_2_lasting_less_brief -1 [-10, 8] 
+learn_cont_6_lasting_less_brief -1 [-10, 8] 
+learn_cont_12_lasting_less_brief 4 [-6, 14] 
+learn_cont_24_lasting_less_brief -4 [-12, 5] 
+memory1_cont_2_lasting_less_brief 71 [60, 82] clear
+memory1_cont_6_lasting_less_brief 62 [55, 70] clear
+memory1_cont_12_lasting_less_brief 70 [53, 86] clear
+memory1_cont_24_lasting_less_brief 66 [56, 75] clear
+memory6_cont_12_lasting_less_brief 64 [52, 77] clear
+memory6_cont_18_lasting_less_brief 66 [58, 75] clear
+memory6_cont_24_lasting_less_brief 65 [54, 75] clear
+adapt_1_lasting_less_brief -4 [-17, 9] 
+adapt_back_1_lasting_less_brief -12 [-29, 5] 
+adapt_2_lasting_less_brief -1 [-13, 12] 
+adapt_back_2_lasting_less_brief -22 [-42, -3] clear
+adapt_6_lasting_less_brief 3 [-4, 10] 
+adapt_back_6_lasting_less_brief -21 [-31, -11] clear
+adapt_12_lasting_less_brief 5 [-12, 21] 
+adapt_back_12_lasting_less_brief -10 [-24, 5] 
+adapt_24_lasting_less_brief 13 [3, 23] clear
+adapt_back_24_lasting_less_brief -18 [-35, -1] clear
+steady_links_24_lasting_less_brief 3 [-0, 7] 
+steady_sparks_24_lasting_less_brief 13 [7, 18] clear
+memory6_order_24_lasting_less_stays -1 [-18, 17] 
+memory6_cont_24_lasting_less_stays 1 [-7, 10] 
+steady_links_24_lasting_less_stays -2 [-8, 4] 
+steady_sparks_24_lasting_less_stays 107 [104, 110] clear
+learn_order_24_lasting_less_off 14 [-9, 38] 
+memory1_order_24_lasting_less_off -8 [-26, 10] 
+memory6_order_24_lasting_less_off 5 [-15, 24] 
+learn_cont_24_lasting_less_off 8 [-7, 22] 
+memory1_cont_24_lasting_less_off -5 [-14, 5] 
+memory6_cont_24_lasting_less_off 5 [-7, 16] 
+adapt_24_lasting_less_off -1 [-19, 18] 
+adapt_back_24_lasting_less_off 4 [-15, 23] 
+steady_links_24_lasting_less_off 6 [1, 10] clear
+steady_sparks_24_lasting_less_off 0 [-2, 2] 
+
+afterwards
+order, taught_24 - young -2 [-13, 9]
+order, taught_24 - taught_1 4 [-9, 18]
+order, six_12 - taught_12 1 [-11, 12]
+order, six_18 - taught_18 -2 [-13, 9]
+order, hour_23 - taught_23 -2 [-12, 9]
+cont, taught_24 - young -2 [-7, 4]
+cont, taught_24 - taught_1 -4 [-9, 1]
+cont, six_12 - taught_12 3 [-2, 8]
+cont, six_18 - taught_18 -5 [-10, 0]
+cont, hour_23 - taught_23 0 [-6, 6]
+adapt, 24 - 1 7 [-1, 14]
+adapt_back, 24 - 1 11 [3, 18]

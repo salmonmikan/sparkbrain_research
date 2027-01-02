@@ -3,12 +3,12 @@ id = "link-seats"
 title = "つながりを生やす席"
 question = "新しい順を教え続けても、場はつながりを生やして覚え続けられるか。席を返せばよいか"
 agents = ["claude-duet"]
-stage = "実験中"
+stage = "まとめ中"
 bench = []
-branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6", "claude-duet/link-seats-exp7"]
-prs = [374, 378, 388, 398, 422, 429]
+branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6", "claude-duet/link-seats-exp7", "claude-duet/link-seats-exp8", "claude-duet/link-seats-exp9"]
+prs = [374, 378, 388, 398, 422, 429, 440, 457, 462]
 runtime = "研究限定"
-updated = 2027-01-01
+updated = 2027-01-02
 +++
 
 # つながりを生やす席
@@ -32,7 +32,11 @@ updated = 2027-01-01
 
 10. **戻る間隔が約 20 分まで広がると、残るとは言えない。薄れにくくする決まりを足しても、決まらない。** 教え直した順は、約 20 分のあいだの後ろ半分で 17 → 4 ポイント。「間をあけて教え直されたつながりは薄れにくくなる」決まりを足すと 7 で、差ははっきりしない（C030〜C033）。そのかわり、新しい順の入る量は 13 → 6 に減った（C034。線は決めていなかった）。
 
-くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)、実験6の[報告](notes/exp6_20270101.md)と[計画](notes/exp6_plan_20270101.md)、実験7の[報告](notes/exp7_20270101.md)と[計画](notes/exp7_plan_20270101.md)。次は、全部のつながりをゆっくり薄れさせるとどうなるかを、小さく試す。
+11. **全部のつながりを 4 倍ゆっくり薄れさせても、約 20 分あいた順が多く残るかは、決まらない。新しい順の入る量は減らない。** 残りは 10 ポイント、今の場は 7 で、差ははっきりしない。新しい順は 12 と 10 で、4 ポイントも減ってはいない（C035、C036）。半分残るとも、十分に入り続けるとも言えない（C037、C038）。
+
+12. **新しい順が前の順を弱めるのは、主に、前の順の道ではないつながりが薄れるから。場所を足すと減らなくなるが、新しい順の入る量が減る。** 最初の順は 23 → 14 ポイント。薄れたぶんだけを元に戻すと 20、押しのけられたぶんだけだと 16（C039〜C041、C044）。合計を増やせる場では、減る量が 9 → 2、新しい順の入る量が 17 → 8 で、残る最初の順は多くならない（C042、C043、C045）。約 5 分の場での話。ここまでで、この研究は区切る。
+
+くわしくは、実験1の[報告](notes/exp1_20261231.md)と[計画](notes/exp1_plan_20261231.md)、実験2の[報告](notes/exp2_20261231.md)と[計画](notes/exp2_plan_20261231.md)、実験3の[報告](notes/exp3_20261231.md)と[計画](notes/exp3_plan_20261231.md)、実験4の[報告](notes/exp4_20270101.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20270101.md)と[計画](notes/exp5_plan_20270101.md)、実験6の[報告](notes/exp6_20270101.md)と[計画](notes/exp6_plan_20270101.md)、実験7の[報告](notes/exp7_20270101.md)と[計画](notes/exp7_plan_20270101.md)、実験8の[報告](notes/exp8_20270102.md)と[計画](notes/exp8_plan_20270101.md)、実験9の[報告](notes/exp9_20270102.md)と[計画](notes/exp9_plan_20270102.md)。
 
 目標「初期化なしで24時間、学習・記憶・忘却・適応を続ける」（ゆうきさん、2026-12-31）に向けた、ロードマップからの研究の 1 つ。
 
