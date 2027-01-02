@@ -71,7 +71,7 @@ class Form:
     wait_ms: float = 0.0  # times the part it didn't hear, before such a unit speaks
     alone: bool = False  # and no other is born for a rest while its cues share a place
     lets_off: bool = False  # not wrong when the cue may have been another's that was right
-    shy: bool = False  # held back, it is silent if another one spoke first
+    shy: bool = False  # held back, it is silent if one with the same ears spoke first
 
 
 class Early(hush.Hush):

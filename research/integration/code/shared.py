@@ -46,7 +46,8 @@ FIELDS = """    double idle_use, *own;          /* own: use that came without in
     /* only to be fast, see FAST: one push on all at once; what 50 ms leave of a link */
     double all_t, all_cur; long all_c; char *all_on;
     double *kept_use, *kept_tau, *kept;
-    double race, spoke, spoke_before, *full, *ready, *since, *shy;  /* race; 0: nobody waits */
+    double race, spoke, spoke_before;  /* race; 0: nobody waits */
+    double *full, *ready, *since, *shy, *said;
 """
 SPROUT = """
 /* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
@@ -104,8 +105,24 @@ void sim_meek(Sim *s, int on) { s->meek = on; }
 void sim_race(Sim *s, double ms) { s->race = ms; }
 /* How many times its threshold unit ``u`` gets when all its places come. 0: it never waits. */
 void sim_full(Sim *s, int u, double times) { s->full[u] = times; s->ready[u] = 0; }
-/* Unit ``u`` waits so much longer before it speaks, all its places there or not. */
+/* Unit ``u`` waits so much longer before it speaks, all its places there or not, and for that long
+ * it is silent only if one spoke that listens to the same places, or to some of them only. */
 void sim_shy(Sim *s, int u, double ms) { s->shy[u] = ms; }
+static int within(const Sim *s, int u, int v) {
+    for (int i = 0; i < s->in[u].n; i++) {
+        int a = s->in[u].e[i], j = 0;
+        if (s->src[a] < 0 || s->src[a] >= s->n0) continue;
+        while (j < s->in[v].n && s->src[s->in[v].e[j]] != s->src[a]) j++;
+        if (j == s->in[v].n) return 0;
+    }
+    return 1;
+}
+static int beaten(const Sim *s, int u, double since, double t) {
+    for (int v = s->n0; v < s->n; v++)
+        if (v != u && s->said[v] >= since && s->said[v] < t - 0.5
+            && (within(s, u, v) || within(s, v, u))) return 1;
+    return 0;
+}
 static int waits(Sim *s, int u, double t, double thr, double *waited) {
     double miss = s->full[u] > 0 ? 1.0 - s->pot[u] / (thr * s->full[u]) : 0;
     double ms = (miss > SLACK ? s->race * miss : 0) + s->shy[u];
@@ -114,8 +131,12 @@ static int waits(Sim *s, int u, double t, double thr, double *waited) {
         if (t < s->ready[u] && ms > 0) return 1;
         double since = s->since[u] - 3.0;
         *waited = t - s->since[u]; s->ready[u] = 0;
-        if (ms > 0 && ((s->spoke >= since && s->spoke < t - 0.5)
-                       || (s->spoke_before >= since && s->spoke_before < t - 0.5))) {
+        double to = t - 0.5 - s->shy[u];
+        if (ms > s->shy[u] && ((s->spoke >= since && s->spoke < to)
+                               || (s->spoke_before >= since && s->spoke_before < to))) {
+            s->pot[u] = 0; return 1;
+        }
+        if (s->shy[u] > 0 && beaten(s, u, since, t)) {
             s->pot[u] = 0; return 1;
         }
     } else {
@@ -126,6 +147,7 @@ static int waits(Sim *s, int u, double t, double thr, double *waited) {
         }
     }
     if (t > s->spoke + 0.5) { s->spoke_before = s->spoke; s->spoke = t; }
+    s->said[u] = t;
     return 0;
 }
 /* A born unit's links fade by how often what it says came true (sim_hit): ``enough`` times, its
@@ -224,16 +246,16 @@ EDITS = [  # (what is there, how often, what stands there now)
      "    s->kept_use = calloc(cap_m, 8); s->kept_tau = calloc(cap_m, 8);"
      " s->kept = calloc(cap_m, 8);\n"
      "    s->full = calloc(cap_n, 8); s->ready = calloc(cap_n, 8); s->since = calloc(cap_n, 8);\n"
-     "    s->shy = calloc(cap_n, 8);\n"
+     "    s->shy = calloc(cap_n, 8); s->said = calloc(cap_n, 8);\n"
      "    s->spoke = s->spoke_before = -1e9;"),
     ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m); D(all_on, n);\n"
      "    D(kept_use, 8*m); D(kept_tau, 8*m); D(kept, 8*m);\n"
-     "    D(full, 8*n); D(ready, 8*n); D(since, 8*n); D(shy, 8*n);\n"
+     "    D(full, 8*n); D(ready, 8*n); D(since, 8*n); D(shy, 8*n); D(said, 8*n);\n"
      "    if (o->count) {\n        size_t k = (size_t)o->n0 * o->n0;\n"
      "        D(count, 8*k); D(far, 8*k); D(can, k); D(spent, k);\n"
      "        D(births, 4*(size_t)o->n0);\n    }"),
     ("s->use, s->out, s->in, s->q, s->sp, s};", 1,
-     "s->use, s->own, s->all_on, s->full, s->ready, s->since, s->shy,"
+     "s->use, s->own, s->all_on, s->full, s->ready, s->since, s->shy, s->said,"
      " s->kept_use, s->kept_tau, s->kept, s->count, s->far, s->can, s->spent, s->births,"
      " s->out, s->in, s->q, s->sp, s};"),
     ("s->use[e] = 0; s->born[e] = 1;", 3, "s->use[e] = s->own[e] = 0; s->born[e] = 1;"),
@@ -279,7 +301,8 @@ EDITS = [  # (what is there, how often, what stands there now)
      "            }\n"
      "            s->all_t = INFINITY;\n        }"),
     ("    s->alive[u] = 0;\n", 1,
-     "    s->alive[u] = s->all_on[u] = 0;\n    s->full[u] = s->ready[u] = s->shy[u] = 0;\n"),
+     "    s->alive[u] = s->all_on[u] = 0;\n"
+     "    s->full[u] = s->ready[u] = s->shy[u] = s->said[u] = 0;\n"),
     ("        if (s->pot[u] + 1e-12 < thr) continue;\n", 1,
      "        double waited = 0;\n"
      "        if (s->race > 0 && CALM(s, u)) {\n"
@@ -380,8 +403,8 @@ class Shared(births.Growing):
         self.lib.sim_full(self.ptr, unit, ct.c_double(times))
 
     def shy(self, unit: int, ms: float) -> None:
-        """This unit waits ``ms`` before it speaks, and is silent if another one spoke meanwhile
-        (only with ``race``)."""
+        """This unit waits ``ms`` before it speaks, and is silent if one spoke meanwhile that
+        listens to the same places, or to some of them only (only with ``race``)."""
         self.lib.sim_shy(self.ptr, unit, ct.c_double(ms))
 
     def lasting(self, ms: float, enough: int) -> None:
