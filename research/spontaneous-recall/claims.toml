@@ -1109,3 +1109,121 @@ tolerance = 0.7
 command = "python research/spontaneous-recall/code/fatigue_seen.py --out {out} --root research/spontaneous-recall/results/exp13/main"
 result = "research/spontaneous-recall/results/exp13/seen/result.json"
 explore = true
+
+[[claim]]
+id = "C096"
+by = "claude-duet"
+date = 2027-01-02
+statement = "ふだんのつながりの強さでは、教えた順の連なりが、逆の順を教えた場より約 52 ポイント多く端まで進む（99% 区間 [41, 63]）。場は暴走しない"
+metric = "order_1"
+value = 0.5204
+tolerance = 0.12
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+plan = "research/spontaneous-recall/notes/exp14_plan_20270102.md"
+judged = "research/spontaneous-recall/results/exp14/across/summary.json"
+line = "lines.E1"
+
+[[claim]]
+id = "C097"
+by = "claude-duet"
+date = 2027-01-02
+statement = "突いた瞬間につながりの効き方を 0.6 倍に弱めると、順の強さ（教えた順の場 − 逆の順を教えた場）は 1.2 倍のときより約 26 ポイント低い（99% 区間 [18, 34]）"
+metric = "order_1.2_over_0.6"
+value = 0.2627
+tolerance = 0.09
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+plan = "research/spontaneous-recall/notes/exp14_plan_20270102.md"
+judged = "research/spontaneous-recall/results/exp14/across/summary.json"
+line = "lines.E2"
+
+[[claim]]
+id = "C098"
+by = "claude-duet"
+date = 2027-01-02
+statement = "暴走が出はじめる 2.0 倍では、順の強さは 1.2 倍のときより約 10 ポイント低い（99% 区間 [3, 17]。暴走した突きは、進まなかったと数える）"
+metric = "order_1.2_over_2"
+value = 0.0981
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+plan = "research/spontaneous-recall/notes/exp14_plan_20270102.md"
+judged = "research/spontaneous-recall/results/exp14/across/summary.json"
+line = "lines.E3"
+
+[[claim]]
+id = "C099"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2.0 倍では、逆の順を教えた場でも端まで進む割合が、1.2 倍のときより約 5 ポイント高い（99% 区間 [1, 8]）"
+metric = "reverse_near_over_best"
+value = 0.0463
+tolerance = 0.04
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+plan = "research/spontaneous-recall/notes/exp14_plan_20270102.md"
+judged = "research/spontaneous-recall/results/exp14/across/summary.json"
+line = "lines.E4"
+
+[[claim]]
+id = "C100"
+by = "claude-duet"
+date = 2027-01-02
+statement = "ふだんの強さでも、順の強さは 2.0 倍のときより約 8 ポイント高い（99% 区間 [0.2, 15]。ぎりぎり）"
+metric = "usual_over_near"
+value = 0.078
+tolerance = 0.08
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+plan = "research/spontaneous-recall/notes/exp14_plan_20270102.md"
+judged = "research/spontaneous-recall/results/exp14/across/summary.json"
+line = "lines.E5"
+
+[[claim]]
+id = "C101"
+by = "claude-duet"
+date = 2027-01-02
+statement = "2.0 倍では、突きの約 16% で場ぜんたいが暴走した（300〜500 ms のあいだずっと 50 Hz 以上。99% 区間 [10, 23]。ふだんと 1.2 倍ではほぼ 0%。線は決めていなかった）"
+metric = "away_2"
+value = 0.1646
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/edge.py --out {out} --across research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/across/result.json"
+explore = true
+
+[[claim]]
+id = "C102"
+by = "claude-duet"
+date = 2027-01-02
+statement = "暴走しなかった突きだけで数えると、教えた順が端まで進む割合は 2.0 倍でも 1.2 倍と変わらない（差は約 2 ポイント、99% 区間 [-3, 7]。事後の確認）"
+metric = "calm_own_near_over_best"
+value = 0.0171
+tolerance = 0.05
+command = "python research/spontaneous-recall/code/edge_seen.py --out {out} --root research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/seen/result.json"
+explore = true
+
+[[claim]]
+id = "C103"
+by = "claude-duet"
+date = 2027-01-02
+statement = "暴走しなかった突きだけで数えても、ばらばらの順を教えた場で端まで進む割合は、2.0 倍で約 10 ポイント増える（99% 区間 [5, 16]。事後の確認）"
+metric = "calm_shuffled_near_over_best"
+value = 0.1047
+tolerance = 0.06
+command = "python research/spontaneous-recall/code/edge_seen.py --out {out} --root research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/seen/result.json"
+explore = true
+
+[[claim]]
+id = "C104"
+by = "claude-duet"
+date = 2027-01-02
+statement = "暴走しなかった突きだけで数えると、1.2 倍と 2.0 倍の順の強さの差は約 5 ポイントで、はっきりしない（99% 区間 [-1, 11]。事後の確認）"
+metric = "calm_order_best_over_near"
+value = 0.0518
+tolerance = 0.07
+command = "python research/spontaneous-recall/code/edge_seen.py --out {out} --root research/spontaneous-recall/results/exp14/main"
+result = "research/spontaneous-recall/results/exp14/seen/result.json"
+explore = true
