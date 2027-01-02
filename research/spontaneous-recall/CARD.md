@@ -5,8 +5,8 @@ question = "入力を完全に止めたあと、教えた順の連なりが場�
 agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
-branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5", "claude-duet/spontaneous-recall-exp6", "claude-duet/spontaneous-recall-exp7", "claude-duet/spontaneous-recall-exp8", "claude-duet/spontaneous-recall-exp9", "claude-duet/spontaneous-recall-exp10", "claude-duet/spontaneous-recall-exp11", "claude-duet/spontaneous-recall-exp12", "claude-duet/fatigue-in-order"]
-prs = [296, 305, 313, 324, 334, 344, 350, 359, 367, 370, 438, 444]
+branches = ["claude-duet/spontaneous-recall-exp1", "claude-duet/spontaneous-recall-exp2", "claude-duet/spontaneous-recall-exp3", "claude-duet/spontaneous-recall-exp4", "claude-duet/spontaneous-recall-exp5", "claude-duet/spontaneous-recall-exp6", "claude-duet/spontaneous-recall-exp7", "claude-duet/spontaneous-recall-exp8", "claude-duet/spontaneous-recall-exp9", "claude-duet/spontaneous-recall-exp10", "claude-duet/spontaneous-recall-exp11", "claude-duet/spontaneous-recall-exp12", "claude-duet/fatigue-in-order", "claude-duet/spontaneous-recall-exp14"]
+prs = [296, 305, 313, 324, 334, 344, 350, 359, 367, 370, 438, 444, 452, 465]
 updated = 2027-01-02
 +++
 
@@ -31,11 +31,12 @@ updated = 2027-01-02
 15. **小さなゆらぎは始まりのきっかけで、続きには要らない。** 止めると教えた順は出なくなり（C074）、戻すとまた出る（C075、C076）。ゆらぎがなくても、始まりを短く突けば 46% で端まで続き、ばらばらの順を教えた場より高い（C077、C078）。突きでも始まるので、きっかけになれるのがゆらぎだけとは言えない。30 秒止めてから戻すと、768 のうち 14 の場が暴走した（C079、事後の確認）。
 16. **連なりが走ると、次の刺激への反応が変わる。** 100 ms 後に通り道の中を突くと、反応は約 48% 減る（C080、C081）。逆の順やばらばらの順を教えた場より大きく減る（C082、C083）。変化は 300 ms 後にも見え（C084）、1 秒後に消えているかは決まらない（C085）。場ぜんたいで見た変化の大きさは、ばらばらの順を教えた場でも同じくらい（C086、事後の確認）。役に立つ変わり方かは見ていない。
 17. **疲れは、連なりを次へ運ぶ役ではない。** なくしても 2 倍にしても、教えた順が端まで進む割合は変わらない（C087、C091、C093）。運ぶのは覚えたつながりで、疲れがなくても教えた順にだけ進む（C088、C089）。疲れがないと、突いた場所に発火が残る（C090、C092）。残るのはそこだけでなく場ぜんたいで、突いた瞬間に疲れをなくすと、突きの約 20% で場が激しく発火し続けた（C094、C095、事後の確認）。教えるときの疲れはそのままなので、覚えるのに要るかは見ていない。
-18. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
+18. **教えた順がいちばんよく出るのは、消えると暴走するの境目ではなく、その手前。** 突いた瞬間につながりの効き方を変えると、ふだんから 1.4 倍まではほとんど同じ（C096）で、弱めると出にくくなり（C097）、暴走が出はじめる 2.0 倍では順の強さが下がる（C098、C100、C101）。教えた順が進まなくなるのではなく、教えていない順にも進むようになるから（C099、C102、C103、後の 2 つは事後の確認）。暴走しなかった突きだけで数えると、この差ははっきりしない（C104、事後の確認）。長く回り続けることや学ぶことに境目のほうがよいかは見ていない。
+19. 弱いところ: 「先→後」の向きは、つながりを生やす決まりに作り手が入れたもの。2 つの向きの片方だけが強い配線が 32 のうち 10。実験1と2では場の広さが違う。「思考」が起きたとは言っていない。
 
-くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)、実験6の[報告](notes/exp6_20261231.md)と[計画](notes/exp6_plan_20261231.md)、実験7の[報告](notes/exp7_20261231.md)と[計画](notes/exp7_plan_20261231.md)、実験8の[報告](notes/exp8_20261231.md)と[計画](notes/exp8_plan_20261231.md)、実験9の[報告](notes/exp9_20261231.md)と[計画](notes/exp9_plan_20261231.md)、実験10の[報告](notes/exp10_20261231.md)と[計画](notes/exp10_plan_20261231.md)、実験11の[報告](notes/exp11_20270101.md)と[計画](notes/exp11_plan_20270101.md)、実験12の[報告](notes/exp12_20270101.md)と[計画](notes/exp12_plan_20270101.md)、実験13の[報告](notes/exp13_20270102.md)と[計画](notes/exp13_plan_20270101.md)。
+くわしくは、実験1の[報告](notes/exp1_20261229.md)と[計画](notes/exp1_plan_20261229.md)、実験2の[報告](notes/exp2_20261230.md)と[計画](notes/exp2_plan_20261230.md)、実験3の[報告](notes/exp3_20261230.md)と[計画](notes/exp3_plan_20261230.md)、実験4の[報告](notes/exp4_20261231.md)と[計画](notes/exp4_plan_20261231.md)、実験5の[報告](notes/exp5_20261231.md)と[計画](notes/exp5_plan_20261231.md)、実験6の[報告](notes/exp6_20261231.md)と[計画](notes/exp6_plan_20261231.md)、実験7の[報告](notes/exp7_20261231.md)と[計画](notes/exp7_plan_20261231.md)、実験8の[報告](notes/exp8_20261231.md)と[計画](notes/exp8_plan_20261231.md)、実験9の[報告](notes/exp9_20261231.md)と[計画](notes/exp9_plan_20261231.md)、実験10の[報告](notes/exp10_20261231.md)と[計画](notes/exp10_plan_20261231.md)、実験11の[報告](notes/exp11_20270101.md)と[計画](notes/exp11_plan_20270101.md)、実験12の[報告](notes/exp12_20270101.md)と[計画](notes/exp12_plan_20270101.md)、実験13の[報告](notes/exp13_20270102.md)と[計画](notes/exp13_plan_20270101.md)、実験14の[報告](notes/exp14_20270102.md)と[計画](notes/exp14_plan_20270102.md)。
 
-2 つの順を出し分ける続きの実験は、実験10で区切った（実験11は思考の仕様の草案 4 章のゆらぎの役目を、実験12は 7 章の「測り方」の後半を、実験13は 4 章の疲れの役目を確かめるために足したもの）。残る問い「足りない所を、場が自分で埋められるか」は `research/assembly-chain/` の実験16と試し17が調べ、よい決まりはまだ見つかっていない。
+2 つの順を出し分ける続きの実験は、実験10で区切った（実験11は思考の仕様の草案 4 章のゆらぎの役目を、実験12は 7 章の「測り方」の後半を、実験13は 4 章の疲れの役目を、実験14は 4 章の「境目」を確かめるために足したもの）。残る問い「足りない所を、場が自分で埋められるか」は `research/assembly-chain/` の実験16と試し17が調べ、よい決まりはまだ見つかっていない。
 
 ## 決まったこと
 

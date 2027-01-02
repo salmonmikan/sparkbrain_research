@@ -509,3 +509,97 @@ result = "research/link-seats/results/exp8/main/result.json"
 plan = "research/link-seats/notes/exp8_plan_20270101.md"
 judged = "research/link-seats/results/exp8/main/judged.json"
 line = "learns"
+
+[[claim]]
+id = "C039"
+by = "claude-duet"
+date = 2027-01-02
+statement = "新しい順を 1 つ教えると、場所を 1 つ分け合う最初の順は弱まる（23 → 14 ポイント。減った量 8.7、99% 区間 [5.2, 12.2]、120 配線）"
+metric = "loses"
+value = 0.0869
+tolerance = 0.035
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+plan = "research/link-seats/notes/exp9_plan_20270102.md"
+judged = "research/link-seats/results/exp9/main/judged.json"
+line = "loses"
+
+[[claim]]
+id = "C040"
+by = "claude-duet"
+date = 2027-01-02
+statement = "そのとき弱まったつながりを、薄れて減ったぶんだけ元に戻すと、最初の順が戻る（14 → 20 ポイント。差 +5.5、99% 区間 [2.5, 8.6]、120 配線）"
+metric = "faded"
+value = 0.0555
+tolerance = 0.031
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+plan = "research/link-seats/notes/exp9_plan_20270102.md"
+judged = "research/link-seats/results/exp9/main/judged.json"
+line = "faded"
+
+[[claim]]
+id = "C041"
+by = "claude-duet"
+date = 2027-01-02
+statement = "戻りが大きいのは、最初の順の道ではないつながりを戻したとき（21 ポイント）で、道だけを戻したとき（15）ではない（差 +5.5、99% 区間 [2.4, 8.7]、120 配線）"
+metric = "others_not_route"
+value = 0.0554
+tolerance = 0.032
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+plan = "research/link-seats/notes/exp9_plan_20270102.md"
+judged = "research/link-seats/results/exp9/main/judged.json"
+line = "others_not_route"
+
+[[claim]]
+id = "C042"
+by = "claude-duet"
+date = 2027-01-02
+statement = "教えられたぶんだけ、細胞が受けるつながりの合計を増やす（1.5 倍まで）と、最初の順の減る量が小さくなる（9 → 2 ポイント。差 +6.3、99% 区間 [2.6, 10.1]、120 配線）"
+metric = "room_keeps"
+value = 0.0634
+tolerance = 0.038
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+plan = "research/link-seats/notes/exp9_plan_20270102.md"
+judged = "research/link-seats/results/exp9/main/judged.json"
+line = "room_keeps"
+
+[[claim]]
+id = "C043"
+by = "claude-duet"
+date = 2027-01-02
+statement = "そのかわり、新しい順の入る量が減る（17 → 8 ポイント。差 8.8、99% 区間 [3.8, 13.9]、120 配線）"
+metric = "room_costs"
+value = 0.0881
+tolerance = 0.051
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+plan = "research/link-seats/notes/exp9_plan_20270102.md"
+judged = "research/link-seats/results/exp9/main/judged.json"
+line = "room_costs"
+
+[[claim]]
+id = "C044"
+by = "claude-duet"
+date = 2027-01-02
+statement = "薄れて減ったぶんを戻すほうが、押しのけられて減ったぶんを戻すより、最初の順が多く戻る（20 と 16 ポイント。差 +3.4、99% 区間 [0.3, 6.4]、120 配線。線は決めていなかった）"
+metric = "faded_not_pushed"
+value = 0.0338
+tolerance = 0.031
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+explore = true
+
+[[claim]]
+id = "C045"
+by = "claude-duet"
+date = 2027-01-02
+statement = "合計を増やしても、新しい順のあとに残る最初の順が多いとは言えない（13 と 14 ポイント。差 −1.1、99% 区間 [−4.9, 2.6]、120 配線。線は決めていなかった）"
+metric = "more_left_with_room"
+value = -0.0115
+tolerance = 0.038
+command = "python research/link-seats/code/aside.py --out {out} --needed 120"
+result = "research/link-seats/results/exp9/main/result.json"
+explore = true

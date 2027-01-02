@@ -105,9 +105,11 @@ class Spark:
 
 
 class Life:
+    width = 16  # of the field; it has as many places to touch
+
     def __init__(self, arm: Arm, noise_seed: int, topology_seed: int = 41) -> None:
         self.arm, self.birth = arm, BirthRule()
-        p = self.physics = FieldPhysics()
+        p = self.physics = FieldPhysics(width=self.width)
         live = LiveField(p, noise_seed=noise_seed, topology_seed=topology_seed)
         fld, n = live.field, p.n_units
         conns = list(fld.connections.values())
