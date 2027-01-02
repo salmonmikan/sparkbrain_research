@@ -1061,3 +1061,73 @@ result = "research/scene-or-rule/results/exp11_a/result.json"
 plan = "research/scene-or-rule/notes/exp11_plan_20270102.md"
 judged = "research/scene-or-rule/results/exp11_judged.json"
 line = "final.L8_the_sparks_do_not_pile_up"
+
+[[claim]]
+id = "C083"
+by = "claude-duet"
+date = 2027-01-02
+statement = "場面 4 つに合図がなく、続きが 1 割外れ、決まりが 4 回変わったあと、1 つの場面が 3 時間ほど来ずに戻る一生で、来ないだけの場面の覚えを薄れにくくした形（kin11）では、戻って最初の訪問に、まだ来ていない 3 つめの手がかりで、いまの続きがいちばん出る割合は約 69%（ほかの 3 組では 50%・44%・49%、4 組を合わせて 53%）。でたらめなら 33%"
+metric = "return1__kin11"
+value = 0.6944
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long12 --seeds 15776 15800 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp12_a/result.json"
+plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp12_judged.json"
+line = "final.L1_its_rests_come_first_sooner_on_its_first_visit"
+
+[[claim]]
+id = "C084"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ瞬間に、残した覚えの Spark だけを黙らせて読むと、その割合は約 29% に落ちる（ほかの 3 組では 35%・21%・28%、4 組を合わせて 28%）"
+metric = "return1_cut__kin11"
+value = 0.2917
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long12 --seeds 15776 15800 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp12_a/result.json"
+plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp12_judged.json"
+line = "final.L2_without_what_was_kept_they_do_not"
+
+[[claim]]
+id = "C085"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生を、来ない覚えが薄れる前の形（firm11）で過ごすと、その割合は約 26%（ほかの 3 組では 35%・28%・24%、4 組を合わせて 28%）"
+metric = "return1__firm11"
+value = 0.2639
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long12 --seeds 15776 15800 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp12_a/result.json"
+plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp12_judged.json"
+line = "final.L1_its_rests_come_first_sooner_on_its_first_visit"
+
+[[claim]]
+id = "C086"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ瞬間に、別の 1 つの場面の覚えの Spark を黙らせて読んでも、kin11 のその割合は約 69% のまま（ほかの 3 組では 50%・50%・51%、4 組を合わせて 55%）"
+metric = "return1_other__kin11"
+value = 0.6944
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long12 --seeds 15776 15800 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp12_a/result.json"
+plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp12_judged.json"
+line = "final.L3_without_as_much_of_another_scene_they_do"
+
+[[claim]]
+id = "C087"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生で、戻る直前にその場面の覚えの Spark が生きている組の割合は、kin11 で約 89%（ほかの 3 組では 83%・89%・99%。前の形 firm11 は 4 組で 25%・18%・24%・26%）"
+metric = "away_lives__kin11"
+value = 0.8889
+tolerance = 0.15
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part long12 --seeds 15776 15800 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp12_a/result.json"
+plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp12_judged.json"
+line = "final.L5_the_sparks_of_a_scene_away_live"
