@@ -3,10 +3,10 @@ id = "outer-worlds"
 title = "外の世界の違いから働きの分担が育つか"
 question = "同じ生まれの場を、違う外の世界で育てると、違う働きの分担が育つか。その前に、今の場の発火は方向とリズムをそもそも運んでいるか"
 agents = ["claude-duet"]
-stage = "実験中"
+stage = "休止"
 bench = []
-branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6", "claude-duet/outer-worlds-exp7", "claude-duet/outer-worlds-exp7-card", "claude-duet/outer-worlds-exp8"]
-prs = [404, 409, 410, 412, 417, 421, 434, 439, 445, 446, 453]
+branches = ["claude-duet/outer-worlds-exp0", "claude-duet/outer-worlds-exp1", "claude-duet/outer-worlds-exp2", "claude-duet/outer-worlds-exp3", "claude-duet/outer-worlds-exp4", "claude-duet/outer-worlds-exp5", "claude-duet/outer-worlds-exp6", "claude-duet/outer-worlds-exp7", "claude-duet/outer-worlds-exp7-card", "claude-duet/outer-worlds-exp8", "claude-duet/outer-worlds-wrapup"]
+prs = [404, 409, 410, 412, 417, 421, 434, 439, 445, 446, 453, 464]
 updated = 2027-01-02
 +++
 
@@ -14,6 +14,11 @@ updated = 2027-01-02
 
 ## いまの要点
 
+- 2027-01-02、ゆうきさんの「一区切りにする」で、このテーマを休止にした。動いている実験はない。
+  - 8 つの実験（実験1〜8）と予備の実験0 を通して: この大きさの場（内側 112 個、最長 64 分）では、「違う外の世界から違う働きの分担が育つ」ことは確かめられなかった。
+  - 出たこと: 経験した割合で細胞の取り分が動く（今の規則のままで 2 度。実験7、実験8）。今の規則は向きを書き込まないが、first30 の変種なら細胞の好みに残る（実験3〜5）。
+  - 出なかったこと: 集団を止めたときの分かれ方が、世界の違いから育つこと。見えた分かれ方は、生まれつきの配置（実験7）か、触られること自体（実験8）で説明がついた。
+  - 確かめていないこと: 大きい場、性質の違う入力、リズムを運べる場、変種の規則がほかの働きに与える影響。再開するにはゆうきさんの言葉が要る。
 - 2027-01-01、ゆうきさんの「予備実験から始める」で始めた。同じ日の「方向だけで育てる」で、育てる実験（実験1）まで済んだ。
 - 実験8（`notes/exp8_20270102.md`、C076〜C091）: ゆうきさんの「入口を混ぜて試す」で、2 種類の入力の受け口を混ぜて並べた（A B B A の並び。2 種類は同じ場所を違う受け口から触る。新しい 32 配線、今の規則と first30、世界 6 つ、384 本、240 秒）。
   - 入口を混ぜると、生まれたての場は種類でほとんど分かれていない（止めたときの落ち方が 自分 11%、もう一方 7%。実験7 の場所では 33% と 3%）。
@@ -77,7 +82,7 @@ updated = 2027-01-02
 
 ## 未決（ゆうきさんに決めてほしいこと）
 
-- 実験8 のあとの段階。8 つの実験で、経験した割合で細胞の取り分が動くことは 2 度出たが、「違う世界から違う分担が育つ」はこの大きさの場では出なかった。ここで一区切りにしてまとめるか、場の作りを変えて試すか（大きい場など）。向きを強く書く方向と長く育てる方向は、実験5・6 で止める理由が出た。
+- 実験8 のあとの段階は決まった（2027-01-02、「一区切りにする」）。場の作りを変えて試す（大きい場など）のは、再開するときにゆうきさんが決める。向きを強く書く方向と長く育てる方向は、実験5・6 で止める理由が出た。
 - 変種の規則を `src/runtime` に入れるか。この結果だけでは勧めない。
 - このテーマを主研究にするか。24 時間の目標（`integration`）との順番は変えていない。
 
