@@ -1,0 +1,73 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "link-seats",
+ "agent": "claude-duet",
+ "commit": "2684016c4",
+ "metrics": {
+  "wirings": 120,
+  "tried": 207,
+  "again_differs": 0.0,
+  "before_plain": 0.2291,
+  "after_plain": 0.1422,
+  "first_in_plain": 0.1768,
+  "new_in_plain": 0.1729,
+  "lost_plain": 0.0869,
+  "before_room": 0.1542,
+  "after_room": 0.1306,
+  "first_in_room": 0.1176,
+  "new_in_room": 0.0848,
+  "lost_room": 0.0236,
+  "back": 0.21,
+  "unpushed": 0.1639,
+  "unfaded": 0.1977,
+  "route": 0.1531,
+  "others": 0.2085,
+  "loses": 0.0869,
+  "won_back": 0.0678,
+  "by_route": 0.0109,
+  "by_others": 0.0663,
+  "others_not_route": 0.0554,
+  "pushed": 0.0218,
+  "faded": 0.0555,
+  "faded_not_pushed": 0.0338,
+  "room_keeps": 0.0634,
+  "room_costs": 0.0881,
+  "more_left_with_room": -0.0115
+ },
+ "created": "2027-01-02T10:30:30+09:00",
+ "command": "python research/link-seats/code/aside.py --out research/link-seats/results/exp9/main --topologies 15601 16001 --seed 6200 --needed 120",
+ "seeds": [
+  6200
+ ],
+ "config": {
+  "field": [
+   "30000.0",
+   "True",
+   "True",
+   "told"
+  ],
+  "arms": {
+   "plain": 1.0,
+   "room": 1.5
+  },
+  "sets": [
+   "before",
+   "after",
+   "back",
+   "unpushed",
+   "unfaded",
+   "route",
+   "others",
+   "again"
+  ],
+  "rounds": 2,
+  "cycles": 20,
+  "level": 0.99,
+  "width": 48,
+  "looks": 20,
+  "inhibition": 2.0
+ },
+ "raw": [
+  "research/link-seats/results/exp9/main/raw.npz"
+ ]
+}

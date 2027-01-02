@@ -1,0 +1,86 @@
+plain: lead of the first order
+  before    20.1 [ 12.1,  28.2]
+  after     12.8 [  5.3,  20.3]
+  back      19.6 [ 12.4,  26.8]
+  apart     11.5 [  4.6,  18.3]
+  again     12.8 [  5.3,  20.3]
+  'again' differs from 'after' by at most 0.0
+  lost        -7.3 [-11.6,  -3.0]
+  won back when what weakened is put back        6.8 [  2.3,  11.3]
+  won back when what grew is taken away         -1.4 [ -4.9,   2.1]
+  its links, sum of weights per step: before, after, grown, faded, pushed
+       0.65     0.55     0.05     0.07     0.09
+       0.46     0.36     0.04    -0.23     0.37
+slow: lead of the first order
+  before    22.9 [ 15.2,  30.5]
+  after     18.3 [ 11.6,  25.0]
+  back      24.9 [ 17.2,  32.5]
+  apart     15.9 [  9.3,  22.4]
+  again     18.3 [ 11.6,  25.0]
+  'again' differs from 'after' by at most 0.0
+  lost        -4.6 [ -9.0,  -0.1]
+  won back when what weakened is put back        6.6 [  1.8,  11.3]
+  won back when what grew is taken away         -2.4 [ -5.3,   0.5]
+  its links, sum of weights per step: before, after, grown, faded, pushed
+       0.70     0.55     0.08     0.05     0.19
+       0.45     0.33     0.07    -0.18     0.36
+
+== near_2
+48 wirings, 2 rounds             today                    changed                  difference
+first taught                  15.7 [  9.1,  22.3]     15.5 [  8.1,  22.9]     -0.2 [ -6.4,   6.0]
+first new taught              13.3 [  8.4,  18.2]     11.2 [  5.0,  17.3]     -2.1 [ -7.7,   3.5]
+first, before the new one     20.1 [ 12.1,  28.2]     17.0 [ 10.2,  23.8]     -3.1 [ -9.8,   3.6]
+first, after it               12.8 [  5.3,  20.3]     13.4 [  7.3,  19.5]      0.5 [ -5.4,   6.4]
+first, lost to the new one     7.3 [  3.0,  11.6]      3.6 [ -0.1,   7.3]     -3.7 [ -8.8,   1.5]
+
+== near_27
+24 wirings, 27 rounds            today                    changed                  difference
+first taught                  18.6 [  7.7,  29.5]     17.3 [  7.3,  27.2]     -1.3 [ -9.7,   7.1]
+first new taught              17.1 [ 11.1,  23.1]     17.0 [  7.3,  26.6]     -0.1 [ -8.7,   8.4]
+first, before the new one     27.2 [ 14.8,  39.5]     20.3 [  9.7,  30.9]     -6.8 [-16.3,   2.6]
+first, after it               14.8 [  2.9,  26.8]     14.9 [  5.1,  24.8]      0.1 [ -8.7,   8.9]
+first, lost to the new one    12.3 [  4.6,  20.1]      5.4 [ -0.3,  11.1]     -6.9 [-15.1,   1.3]
+left ~20 min later             3.4 [ -2.9,   9.8]      5.3 [ -0.2,  10.9]      1.9 [ -6.0,   9.9]
+new ones, late                 9.6 [  5.8,  13.4]      2.7 [  0.7,   4.7]     -6.9 [-10.6,  -3.2]
+
+== wide1.5_2
+48 wirings, 2 rounds             today                    changed                  difference
+first taught                  15.7 [  9.1,  22.3]     -3.6 [-11.2,   4.0]    -19.3 [-28.7,  -9.9]
+first new taught              13.3 [  8.4,  18.2]      7.3 [ -0.1,  14.8]     -6.0 [-16.1,   4.1]
+first, before the new one     20.1 [ 12.1,  28.2]      2.5 [ -4.8,   9.9]    -17.6 [-28.2,  -7.0]
+first, after it               12.8 [  5.3,  20.3]     -3.4 [-10.0,   3.2]    -16.2 [-24.3,  -8.2]
+first, lost to the new one     7.3 [  3.0,  11.6]      5.9 [ -2.5,  14.4]     -1.4 [-10.7,   8.0]
+
+== room1.5_2
+48 wirings, 2 rounds             today                    changed                  difference
+first taught                  15.7 [  9.1,  22.3]      8.7 [  4.0,  13.5]     -7.0 [-12.6,  -1.3]
+first new taught              13.3 [  8.4,  18.2]      4.8 [  0.9,   8.8]     -8.5 [-13.5,  -3.5]
+first, before the new one     20.1 [ 12.1,  28.2]     10.4 [  4.6,  16.2]     -9.7 [-15.5,  -4.0]
+first, after it               12.8 [  5.3,  20.3]     10.3 [  5.0,  15.6]     -2.5 [ -8.5,   3.5]
+first, lost to the new one     7.3 [  3.0,  11.6]      0.1 [ -2.8,   3.0]     -7.2 [-12.1,  -2.3]
+
+== room_step3_2
+48 wirings, 2 rounds             today                    changed                  difference
+first taught                  15.7 [  9.1,  22.3]      7.7 [  3.5,  11.9]     -8.0 [-14.2,  -1.7]
+first new taught              13.3 [  8.4,  18.2]      5.6 [  0.3,  10.8]     -7.7 [-14.4,  -1.0]
+first, before the new one     20.1 [ 12.1,  28.2]      8.5 [  4.3,  12.6]    -11.7 [-19.4,  -3.9]
+first, after it               12.8 [  5.3,  20.3]      8.0 [  3.8,  12.2]     -4.8 [-13.0,   3.4]
+first, lost to the new one     7.3 [  3.0,  11.6]      0.4 [ -2.2,   3.1]     -6.8 [-12.3,  -1.4]
+
+== room_most6_2
+48 wirings, 2 rounds             today                    changed                  difference
+first taught                  15.7 [  9.1,  22.3]     11.7 [  6.6,  16.9]     -4.0 [-10.8,   2.8]
+first new taught              13.3 [  8.4,  18.2]      5.4 [  2.2,   8.7]     -7.9 [-12.7,  -3.1]
+first, before the new one     20.1 [ 12.1,  28.2]     10.5 [  5.1,  15.8]     -9.7 [-17.8,  -1.6]
+first, after it               12.8 [  5.3,  20.3]      9.6 [  4.6,  14.7]     -3.2 [-11.2,   4.8]
+first, lost to the new one     7.3 [  3.0,  11.6]      0.8 [ -2.1,   3.8]     -6.5 [-11.0,  -1.9]
+
+== room2.5_27
+24 wirings, 27 rounds            today                    changed                  difference
+first taught                  18.6 [  7.7,  29.5]     14.0 [  6.8,  21.3]     -4.5 [-13.5,   4.4]
+first new taught              17.1 [ 11.1,  23.1]      8.7 [  2.4,  15.0]     -8.4 [-15.3,  -1.5]
+first, before the new one     27.2 [ 14.8,  39.5]     14.5 [  5.1,  24.0]    -12.6 [-20.6,  -4.6]
+first, after it               14.8 [  2.9,  26.8]     11.2 [  3.0,  19.4]     -3.6 [-13.8,   6.6]
+first, lost to the new one    12.3 [  4.6,  20.1]      3.3 [ -3.2,   9.8]     -9.0 [-17.6,  -0.4]
+left ~20 min later             3.4 [ -2.9,   9.8]      4.4 [ -2.1,  10.9]      1.0 [ -8.5,  10.4]
+new ones, late                 9.6 [  5.8,  13.4]      0.4 [ -2.5,   3.4]     -9.1 [-14.4,  -3.9]
