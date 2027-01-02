@@ -82,7 +82,8 @@ class Whole(days.Days):
         """A tenth of an order, and a set of cues for ten seconds."""
         for _ in range(SHORT_CYCLES):
             for k, p in enumerate(way):
-                life.touch(tuple(order.PLACES[p]), "order")
+                places = tuple(order.PLACES[p])
+                life.touch(self.comes(life, places) if k == 0 else places, "order")
                 life.run(used.STEP if k < 2 else used.NEXT)
         life.run(order.REST_MS)
         self.rounds(life, which, False, 10**6, SHORT_MS, 98)
@@ -142,12 +143,14 @@ def arm_life(u: Whole, look: Look) -> dict[str, Any]:
     return out
 
 
-def wiring(topology: int, arms: dict[str, tuple[used.Form, Look]]) -> dict[str, Any]:
+def wiring(
+    topology: int, arms: dict[str, tuple[used.Form, Look]], days: Any = Whole
+) -> dict[str, Any]:
     found = both.usable(topology)
     if found is None:
         return {"topology": topology, "usable": False}
     lives = {
-        a: arm_life(Whole(2 * topology, topology, f, *found, True), look)
+        a: arm_life(days(2 * topology, topology, f, *found, True), look)
         for a, (f, look) in arms.items()
     }
     return {"topology": topology, "usable": True, "lives": lives} | summarise(lives, arms)
@@ -161,14 +164,18 @@ def values(seen: dict[str, Any], look: Look) -> dict[str, float]:
     """The values that the lines are laid on, above 0 meaning that it is met."""
     v: dict[str, float] = {}
 
-    def two(at: str) -> None:
+    def two(at: str, part: bool = False) -> None:
         x, y = (seen[f"{at}_{way}"] for way in used.WAYS)
+        if part:  # read with one place of the touch missing, see wobble.py
+            x, y, at = x["part"], y["part"], f"part_{at}"
         lead = [s["runs_on"][0] - s["runs_on"][1] for s in (x, y)]
         v[f"order_{at}"] = (lead[0] - lead[1]) / 2
         v[f"cont_{at}"] = (by_sparks(x, "old") + by_sparks(y, "old")) / 2
 
     for at in (k[:-4] for k in seen if k.endswith("_LMR") and not k.startswith("before")):
         two(at)
+        if "part" in seen[f"{at}_LMR"]:
+            two(at, True)
     for k in KINDS:
         young = v[f"{k}_young"] / 2
         for h in look.hours:
@@ -194,7 +201,10 @@ def values(seen: dict[str, Any], look: Look) -> dict[str, float]:
         v[f"steady_{k}_24"] = MORE - v[f"ratio_{k}_24"]
     for h in (1, 2, 6, 12, 18, 24):
         v |= {f"{k}_{h}": x for k, x in seen[f"field_{h}"].items()}
-        v[f"cont_everyday_{h}"] = by_sparks(seen[f"everyday_{h}"], "old")
+        x = seen[f"everyday_{h}"]
+        v[f"cont_everyday_{h}"] = by_sparks(x, "old")
+        if "part" in x:
+            v[f"cont_part_everyday_{h}"] = by_sparks(x["part"], "old")
     return v
 
 
@@ -223,13 +233,13 @@ def word(x: list[float]) -> str:
     return "yes" if x[1] > 0 else "no" if x[2] < 0 else "undecided"
 
 
-def unfit(line: str, main: dict[str, Any], others: dict[str, Any]) -> bool:
+def unfit(line: str, main: dict[str, Any], others: dict[str, Any], name: str = "lasting") -> bool:
     """Whether what has to miss this line didn't, so that the line says nothing."""
     what, _, rest = line.partition("_")
     if what == "learn":
-        return word(main[f"untaught_{rest}_lasting"]) != "no"
+        return word(main[f"untaught_{rest}_{name}"]) != "no"
     if line.startswith("adapt_") and "back" not in line:
-        return word(main[f"unchanged_{rest}_lasting"]) != "no"
+        return word(main[f"unchanged_{rest}_{name}"]) != "no"
     if what == "memory1":
         return word(others[f"{line}_brief"]) != "no"
     if what == "memory6":
@@ -247,30 +257,33 @@ def intervals(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return {k: both.amount.interval(np.array([r[k] for r in rows]), LEVEL) for k in keys}
 
 
-def verdict(rows: list[dict[str, Any]], beside: list[dict[str, Any]]) -> dict[str, Any]:
-    """The lines on the form that is asked about, and what it is set beside."""
+def verdict(
+    rows: list[dict[str, Any]], beside: list[dict[str, Any]],
+    name: str = "lasting", forms: Any = BESIDE,
+) -> dict[str, Any]:  # fmt: skip
+    """The lines on the form that is asked about, ``name``, and what it is set beside."""
     main, others = intervals(rows), intervals(beside)
     out: dict[str, Any] = {"wirings": len(rows), "beside": len(beside)} | main | others
     said: dict[str, Any] = {}
     for h, lines in READ.items():
-        words = {k: "no use" if unfit(k, main, others) else word(main[f"{k}_lasting"])
+        words = {k: "no use" if unfit(k, main, others, name) else word(main[f"{k}_{name}"])
                  for k in lines}  # fmt: skip
         calm = all(
-            r[f"hz_low_{h}_lasting"] >= 1 and r[f"hz_high_{h}_lasting"] <= 20
-            and r[f"fullest_{h}_lasting"] < 100 for r in rows
+            r[f"hz_low_{h}_{name}"] >= 1 and r[f"hz_high_{h}_{name}"] <= 20
+            and r[f"fullest_{h}_{name}"] < 100 for r in rows
         )  # fmt: skip
-        met = np.mean([all(r[f"{k}_lasting"] > 0 for k in lines) for r in rows])
+        met = np.mean([all(r[f"{k}_{name}"] > 0 for k in lines) for r in rows])
         said[str(h)] = {
             "answer": "no" if "no" in words.values() else
             "yes" if calm and set(words.values()) == {"yes"} else "undecided",
             "lines": words, "calm": calm, "wirings_with_all": round(float(met), 3),
         }  # fmt: skip
     of = {r["topology"]: r for r in rows}
-    for a in BESIDE:
+    for a in forms:
         for k in (x[: -len(a) - 1] for x in beside[0] if x.endswith(f"_{a}")):
-            if f"{k}_lasting" in main:
-                x = np.array([of[r["topology"]][f"{k}_lasting"] - r[f"{k}_{a}"] for r in beside])
-                out[f"{k}_lasting_less_{a}"] = both.amount.interval(x, LEVEL)
+            if f"{k}_{name}" in main:
+                x = np.array([of[r["topology"]][f"{k}_{name}"] - r[f"{k}_{a}"] for r in beside])
+                out[f"{k}_{name}_less_{a}"] = both.amount.interval(x, LEVEL)
     return out | {"verdict": said}
 
 
@@ -278,10 +291,23 @@ def good(rows: Any) -> Iterator[dict[str, Any]]:
     return (r for r in rows if r["usable"])
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
+@dataclass(frozen=True)
+class Setup:
+    """What a day's program is about: the form asked about comes alone in ``main``."""
+
+    file: str
+    doc: str | None
+    first: int
+    main: dict[str, tuple[used.Form, Look]]
+    beside: dict[str, tuple[used.Form, Look]]
+    days: Any = Whole
+
+
+def main(setup: Setup) -> None:
+    (name,) = setup.main
+    p = argparse.ArgumentParser(description=setup.doc)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--first", type=int, default=FIRST)
+    p.add_argument("--first", type=int, default=setup.first)
     p.add_argument("--need", type=int)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--beside", action="store_true", help="the forms it is set beside")
@@ -289,10 +315,10 @@ def main() -> None:
     p.add_argument("--others", type=Path, help="with --across: where those of --beside are")
     p.add_argument("--rerun", type=int, nargs="+", help="live only these wirings")
     a = p.parse_args()
-    arms = BESIDE if a.beside else MAIN
+    arms = setup.beside if a.beside else setup.main
     need = a.need or (FEW if a.beside else NEED)
     both.births.kicks = noise.kicks
-    one = partial(wiring, arms=arms)
+    one = partial(wiring, arms=arms, days=setup.days)
     if a.rerun:
         with both.Pool(a.jobs, both.keep_noise) as pool:
             for x in pool.imap_unordered(one, a.rerun):
@@ -303,26 +329,29 @@ def main() -> None:
         return
     rows = both.cut(both.read(a.across), a.first, need)
     beside = both.cut(both.read(a.others), a.first, FEW)
-    for r, forms in [*((r, MAIN) for r in good(rows)), *((r, BESIDE) for r in good(beside))]:
-        if r | summarise(r["lives"], forms) != r:
+    for some, forms in ((rows, setup.main), (beside, setup.beside)):
+        if any(r | summarise(r["lives"], forms) != r for r in good(some)):
             raise SystemExit("a life.json does not match its lives")
     fit = list(good(rows))
-    summary = {"run": len(rows), "usable": len(fit)} | verdict(fit, list(good(beside)))
-    name = order.exp1.shown
+    arms = setup.main | setup.beside
+    summary = {"run": len(rows), "usable": len(fit)} | verdict(
+        fit, list(good(beside)), name, setup.beside
+    )
+    shown = order.exp1.shown
     a.out.mkdir(parents=True, exist_ok=True)
     order.record(a.out, summary, {
         "theme": "integration",
-        "command": f"python research/integration/code/whole.py --out {name(a.out)} --first "
-                   f"{a.first} --need {need} --across {name(a.across)} --others {name(a.others)}",
+        "command": f"python research/integration/code/{setup.file} --out {shown(a.out)} --first "
+                   f"{a.first} --need {need} --across {shown(a.across)} --others {shown(a.others)}",
         "seeds": [2 * r["topology"] for r in fit],
         "config": {"level": LEVEL, "judge": both.JUDGE, "silent": SILENT,
-                   "arms": {k: [asdict(f), asdict(x)] for k, (f, x) in (MAIN | BESIDE).items()},
+                   "arms": {k: [asdict(f), asdict(x)] for k, (f, x) in arms.items()},
                    "wirings": [r["topology"] for r in fit]},
-        "raw": [f"{name(at)}/topology{r['topology']}/life.json"
+        "raw": [f"{shown(at)}/topology{r['topology']}/life.json"
                 for at, some in ((a.across, rows), (a.others, beside)) for r in some],
     })  # fmt: skip
     print(json.dumps(summary["verdict"], indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(Setup("whole.py", __doc__, FIRST, MAIN, BESIDE))

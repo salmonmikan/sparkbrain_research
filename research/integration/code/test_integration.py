@@ -1,5 +1,7 @@
 """The shared field is the replay family's field; and the lines of experiment 1."""
 
+import copy
+import subprocess
 import sys
 from dataclasses import replace
 from functools import lru_cache
@@ -15,6 +17,7 @@ import days
 import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
+import listen
 import meek
 import noise
 import pair
@@ -22,6 +25,7 @@ import regate
 import shared
 import used
 import whole
+import wobble
 from families import births, keep
 
 
@@ -690,3 +694,110 @@ def test_the_words_of_the_day(quick):
         said = day_rows(**{passes: 0.1})["verdict"][at]
         assert said["lines"][line] == "no use" and said["answer"] == "undecided"
     assert day_rows()["learn_order_24_lasting_less_off"][0] == pytest.approx(0)
+
+
+# ---- experiment 8: cues that never come complete
+
+
+def wobbling(form, hours=0.2, topology=11204):
+    u = wobble.Wobble(23002, topology, form, *usable(topology), True)
+    return u, used.born(u.seed, topology, form, hours)
+
+
+def test_one_place_stays_away_each_time():
+    u, life = wobbling(wobble.WAITS, 0.4)
+    came, touch = {}, life.touch
+
+    def noted(places, label):
+        came.setdefault((life.g.t // used.BUSY_MS, label), set()).add(places)
+        return touch(places, label)
+
+    life.touch = noted
+    u.everyday(life, 1)
+    for block, which in ((0, 0), (1, 3)):
+        cues = [c for c, _ in u.sets[which][:3]]
+        parts = {tuple(p for p in c if p != away) for c in cues for away in c}
+        assert came[block, "cue"] == parts
+        assert came[block, "rest"] == {r for _, r in u.sets[which][:3]}
+
+
+def test_a_born_unit_listens_to_what_its_cues_have_in_common():
+    """One unit for each rest, all three places, two of them enough; else one for each mixture."""
+    units = {}
+    for form in (wobble.WAITS, whole.LASTING):
+        u, life = wobbling(form)
+        u.rounds(life, 1, False, 30, 0, 0)
+        rests = [set(life.row[list(r)].tolist()) for _, r in u.sets[1][:3]]
+        cues = [set(life.row[list(c)].tolist()) for c, _ in u.sets[1][:3]]
+        units[form.listens] = [
+            [s for s in life.at.values() if set(s.target.tolist()) == r] for r in rests
+        ]
+    for some, cue in zip(units[True], cues, strict=True):
+        assert set(some[0].source.tolist()) == cue and some[0].source.need == 2
+    assert sum(map(len, units[True])) < sum(map(len, units[False]))
+
+
+def test_read_with_whole_cues_and_with_each_place_missing():
+    u, life = wobbling(wobble.WAITS)
+    for _ in range(2):
+        u.teach(life, "LMR", 1)
+    plain = whole.Whole(u.seed, u.topology, whole.LASTING, u.owner, u.who, True)
+    x, was = u.look(life, 1), plain.look(life, 1)
+    assert {k: x[k] for k in was} == was  # as in experiment 7
+    one = [plain.brings(life, 1, i)["old"] for i in range(3)]
+    assert x["part"]["old"] == pytest.approx(np.mean(one)) and len(set(one)) > 1
+    assert x["part"]["runs_on"] != x["runs_on"]
+
+
+def test_values_of_what_was_read_with_a_part():
+    look, seen = whole.Look(), day_seen(whole.Look())
+    plain = whole.values(seen, look)
+    for k in [k for k in seen if not k.startswith(("field", "count"))]:
+        seen[k] = {**seen[k], "part": {**seen[k], "old": seen[k]["old"] / 2}}
+    v = whole.values(seen, look)
+    assert plain.items() <= v.items()
+    assert v["cont_part_taught_24"] == pytest.approx(plain["cont_taught_24"] / 2)
+    assert v["order_part_six_18"] == plain["order_six_18"]
+    assert v["cont_part_everyday_6"] == pytest.approx(0.3)
+
+
+def test_who_hears_a_part_waits_and_is_silent_if_another_spoke():
+    """Two of three places: late. All three: at once. And not at all after someone else."""
+    first = {}
+    for wait in (0.0, 12.0):
+        u, life = wobbling(replace(wobble.WAITS, wait_ms=wait))
+        u.rounds(life, 1, False, 20, 0, 0)
+        cue, rest = u.sets[1][0]
+        mine = next(s for s in life.at.values() if set(s.target) == set(life.row[list(rest)]))
+        assert len(mine.source) == 3 and mine.source.need == 2
+        life.run(1000)
+        for n in (2, 3):
+            g = used.twin(life).g
+            t = g.t
+            g.inject([(0, r, used.turn.CURRENT) for r in cue[:n]])
+            times, units, _ = g.run(30)
+            first[wait, n] = times[units == mine.unit].min() - t
+    assert first[12.0, 3] == first[0.0, 3] <= first[0.0, 2] + 1
+    assert 2 <= first[12.0, 2] - first[0.0, 2] <= 6
+
+
+def test_ears_are_copied_with_what_they_need():
+    x = listen.ears([3, 5, 9], 2)
+    assert copy.deepcopy(x).need == 2 and x[:2].need == 2 and listen.ears([1], None).need is None
+
+
+def test_the_forms_of_the_wobbling_day():
+    waits = wobble.WAITS
+    assert replace(waits, listens=False, wait_ms=0.0) == whole.LASTING
+    forms = {a: f for a, (f, _) in wobble.BESIDE.items()}
+    assert forms["listens"] == replace(waits, wait_ms=0.0) and forms["lasting"] == whole.LASTING
+    assert forms["brief"] == replace(waits, lives_h=0)
+    assert forms["stays"] == replace(waits, lives_h=8000)
+
+
+@pytest.mark.parametrize("name", ["whole.py", "wobble.py"])
+def test_the_programs_of_the_day_start(name):
+    """Alone, and not after what this file imports."""
+    of = Path(whole.__file__).with_name(name)
+    done = subprocess.run([sys.executable, of, "-h"], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr

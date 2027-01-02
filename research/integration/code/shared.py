@@ -46,6 +46,7 @@ FIELDS = """    double idle_use, *own;          /* own: use that came without in
     /* only to be fast, see FAST: one push on all at once; what 50 ms leave of a link */
     double all_t, all_cur; long all_c; char *all_on;
     double *kept_use, *kept_tau, *kept;
+    double race, spoke, spoke_before, *full, *ready, *since;  /* race; 0: nobody waits */
 """
 SPROUT = """
 /* What ``ms`` of time does to one link. With ``homes`` a link that was there from the start goes
@@ -97,6 +98,34 @@ void sim_whole(Sim *s, int on) { s->whole = on; }
 void sim_calm(Sim *s, double ms, double alert) { s->calm = ms; s->alert = alert; }
 /* A born unit quiets others only while it answers (CALM), not when it fires by itself. */
 void sim_meek(Sim *s, int on) { s->meek = on; }
+/* A born unit that answers (CALM) and has heard only a part of its places waits ``ms`` times the
+ * part that is missing. It speaks at once when the rest comes, and not at all if another born
+ * unit spoke since; what it says arrives when it would have without the wait, if it still can. */
+void sim_race(Sim *s, double ms) { s->race = ms; }
+/* How many times its threshold unit ``u`` gets when all its places come. 0: it never waits. */
+void sim_full(Sim *s, int u, double times) { s->full[u] = times; s->ready[u] = 0; }
+static int waits(Sim *s, int u, double t, double thr, double *waited) {
+    double miss = s->full[u] > 0 ? 1.0 - s->pot[u] / (thr * s->full[u]) : 0;
+    double ms = miss > SLACK ? s->race * miss : 0;
+    if (s->ready[u] > 0 && t > s->ready[u] + 1.0) s->ready[u] = 0;
+    if (s->ready[u] > 0) {
+        if (t < s->ready[u] && ms > 0) return 1;
+        double since = s->since[u] - 3.0;
+        *waited = t - s->since[u]; s->ready[u] = 0;
+        if (ms > 0 && ((s->spoke >= since && s->spoke < t - 0.5)
+                       || (s->spoke_before >= since && s->spoke_before < t - 0.5))) {
+            s->pot[u] = 0; return 1;
+        }
+    } else {
+        if (s->pot[u] + 1e-12 < thr) return 1;
+        if (ms > 0) {
+            s->since[u] = t; s->ready[u] = t + ms; push(s, s->ready[u], u, 0.0, INNER);
+            return 1;
+        }
+    }
+    if (t > s->spoke + 0.5) { s->spoke_before = s->spoke; s->spoke = t; }
+    return 0;
+}
 /* A born unit's links fade by how often what it says came true (sim_hit): ``enough`` times, its
  * birth being the first, and they have the time constant ``lasts``; fewer, as much less. Until it
  * goes it speaks as loud as on its first day. */
@@ -177,7 +206,9 @@ EDITS = [  # (what is there, how often, what stands there now)
     ("    Spike *sp; int spn, spcap;\n} Sim;", 1,
      "    Spike *sp; int spn, spcap;\n" + FIELDS + "} Sim;\n"
      "#define CALM(s, u) ((u) >= (s)->n0 && (s)->calm > 0 \\\n"
-     "                    && (s)->t <= (s)->busy_until + (s)->calm)"),
+     "                    && (s)->t <= (s)->busy_until + (s)->calm)\n"
+     "#define SLACK 0.08  /* so small a part missing is none: what came first has faded a bit */\n"
+     "static int waits(Sim *s, int u, double t, double thr, double *waited);"),
     ("s->homeo[s->nk_unit[j]])", 1, "s->homeo[s->nk_unit[j]] && !CALM(s, s->nk_unit[j]))"),
     ("            if (!s->homeo[u]) continue;", 1,
      "            if (!s->homeo[u] || CALM(s, u)) continue;"),
@@ -189,14 +220,17 @@ EDITS = [  # (what is there, how often, what stands there now)
      "s->use = calloc(cap_m, 8); s->own = calloc(cap_m, 8);\n"
      "    s->all_t = INFINITY; s->all_on = calloc(cap_n, 1);\n"
      "    s->kept_use = calloc(cap_m, 8); s->kept_tau = calloc(cap_m, 8);"
-     " s->kept = calloc(cap_m, 8);"),
+     " s->kept = calloc(cap_m, 8);\n"
+     "    s->full = calloc(cap_n, 8); s->ready = calloc(cap_n, 8); s->since = calloc(cap_n, 8);\n"
+     "    s->spoke = s->spoke_before = -1e9;"),
     ("D(use, 8*m);", 1, "D(use, 8*m); D(own, 8*m); D(all_on, n);\n"
      "    D(kept_use, 8*m); D(kept_tau, 8*m); D(kept, 8*m);\n"
+     "    D(full, 8*n); D(ready, 8*n); D(since, 8*n);\n"
      "    if (o->count) {\n        size_t k = (size_t)o->n0 * o->n0;\n"
      "        D(count, 8*k); D(far, 8*k); D(can, k); D(spent, k);\n"
      "        D(births, 4*(size_t)o->n0);\n    }"),
     ("s->use, s->out, s->in, s->q, s->sp, s};", 1,
-     "s->use, s->own, s->all_on, s->kept_use, s->kept_tau, s->kept,"
+     "s->use, s->own, s->all_on, s->full, s->ready, s->since, s->kept_use, s->kept_tau, s->kept,"
      " s->count, s->far, s->can, s->spent, s->births,"
      " s->out, s->in, s->q, s->sp, s};"),
     ("s->use[e] = 0; s->born[e] = 1;", 3, "s->use[e] = s->own[e] = 0; s->born[e] = 1;"),
@@ -219,7 +253,7 @@ EDITS = [  # (what is there, how often, what stands there now)
     ("!(s->by_hit && s->apart[u])", 1, "!((s->by_hit || s->whole) && s->apart[u])"),
     ("            push(s, t + s->delay[e], s->dst[e], s->w[e], INNER);", 1,
      "            if (s->meek && u >= s->n0 && s->w[e] < 0 && !CALM(s, u)) continue;\n"
-     "            push(s, t + s->delay[e], s->dst[e],\n"
+     "            push(s, t + (s->delay[e] > waited ? s->delay[e] - waited : 0.0), s->dst[e],\n"
      "                 s->lasts > 0 && u >= s->n0 ? s->w0[e] : s->w[e], INNER);"),
     ("            s->since_fade = 0;\n", 1,
      "            if (s->count && isfinite(s->tau)) {\n"
@@ -241,7 +275,13 @@ EDITS = [  # (what is there, how often, what stands there now)
      "                Ev e = {t, s->all_c, u, INHIBIT, s->all_cur}; g[k++] = e;\n"
      "            }\n"
      "            s->all_t = INFINITY;\n        }"),
-    ("    s->alive[u] = 0;\n", 1, "    s->alive[u] = s->all_on[u] = 0;\n"),
+    ("    s->alive[u] = 0;\n", 1,
+     "    s->alive[u] = s->all_on[u] = 0;\n    s->full[u] = s->ready[u] = 0;\n"),
+    ("        if (s->pot[u] + 1e-12 < thr) continue;\n", 1,
+     "        double waited = 0;\n"
+     "        if (s->race > 0 && CALM(s, u)) {\n"
+     "            if (waits(s, u, t, thr, &waited)) continue;\n"
+     "        } else if (s->pot[u] + 1e-12 < thr) continue;\n"),
     ("    qsort(g, k, sizeof(Ev), by_target);\n", 1,
      "    int i = 1;\n    while (i < k && by_target(&g[i - 1], &g[i]) <= 0) i++;\n"
      "    if (i < k) qsort(g, k, sizeof(Ev), by_target);\n"
@@ -326,6 +366,15 @@ class Shared(births.Growing):
     def meek(self, on: bool) -> None:
         """Born units quiet others only until ``calm`` ms after an input, when they answer it."""
         self.lib.sim_meek(self.ptr, int(on))
+
+    def race(self, ms: float) -> None:
+        """A born unit that answers and has heard only a part of its places (see ``full``) waits
+        ``ms`` times the missing part, and is silent if another one spoke meanwhile. 0: never."""
+        self.lib.sim_race(self.ptr, ct.c_double(ms))
+
+    def full(self, unit: int, times: float) -> None:
+        """All its places together bring this unit so many times its threshold."""
+        self.lib.sim_full(self.ptr, unit, ct.c_double(times))
 
     def lasting(self, ms: float, enough: int) -> None:
         """A born unit whose word has come true ``enough`` times lives ``ms`` from the last time
