@@ -867,8 +867,33 @@ def test_a_cue_that_may_be_anothers(lets_off):
     assert comes(12) == {"old": 0.3, "new": -0.3, "other": 0.3 * (not lets_off)}
 
 
+def test_who_is_held_back_is_silent_if_another_spoke_first():
+    """Held back it says the same 7 ms later, or, if another one spoke meanwhile, nothing."""
+    u, life = wobbling(swap.ALONE)
+    u.rounds(life, 1, False, 20, 0, 0)
+    cue, rest = u.sets[1][0]
+    mine = next(s for s in life.at.values() if set(s.target) == set(life.row[list(rest)]))
+    other = next(s for s in life.at.values() if s is not mine)
+    life.run(1000)
+    first = {}
+    for held in (False, True):
+        for too in (False, True):
+            x = used.twin(life)
+            x.hinder(x.at[mine.unit], held)
+            t = x.g.t
+            x.g.inject([(0, r, used.turn.CURRENT) for r in cue])
+            x.g.receptors = [*x.g.receptors, other.unit]
+            x.g.inject([(5, 16, used.turn.CURRENT)] * too)
+            times, units, _ = x.g.run(40)
+            assert (other.unit in units) == too
+            first[held, too] = [*(times[units == mine.unit] - t)][:1]
+    assert first[False, True] == first[False, False]
+    assert first[True, False][0] - first[False, False][0] in (6, 7, 8)
+    assert first[True, True] == []
+
+
 def test_the_forms_of_the_day_with_a_wrong_place():
-    bare = replace(swap.ALONE, alone=False, lets_off=False)
+    bare = replace(swap.ALONE, alone=False, lets_off=False, shy=False)
     assert bare == wobble.WAITS == swap.BESIDE["waits"][0]
     assert swap.BESIDE["brief"][0] == replace(swap.ALONE, lives_h=0)
     assert swap.BESIDE["stays"][0] == replace(swap.ALONE, lives_h=8000)

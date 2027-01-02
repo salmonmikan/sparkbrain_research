@@ -71,6 +71,7 @@ class Form:
     wait_ms: float = 0.0  # times the part it didn't hear, before such a unit speaks
     alone: bool = False  # and no other is born for a rest while its cues share a place
     lets_off: bool = False  # not wrong when the cue may have been another's that was right
+    shy: bool = False  # held back, it is silent if another one spoke first
 
 
 class Early(hush.Hush):
@@ -80,6 +81,12 @@ class Early(hush.Hush):
     early = 0
     alone = False
     lets_off = False
+    shy = False
+
+    def hinder(self, spark: Any, on: bool) -> None:
+        super().hinder(spark, on)
+        if self.shy:
+            self.g.shy(spark.unit, self.way.later * on)
 
     def touch(self, places: tuple[int, ...], label: str) -> dict[str, Any]:
         t = self.g.t
@@ -108,6 +115,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.early = form.early
     life.alone = form.alone
     life.lets_off = form.lets_off
+    life.shy = form.shy
     return life
 
 
