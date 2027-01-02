@@ -16,10 +16,12 @@ import gate
 import give  # noqa: E402  the replay family's own library, found once keep is there
 import hour
 import meek
+import noise
 import pair
 import regate
 import shared
 import used
+import whole
 from families import births, keep
 
 
@@ -333,12 +335,12 @@ def test_a_born_unit_can_keep_its_ears():
     ears = np.isin(was["dst"], list(life.at)) & (was["w"] > 0)
     mouths = np.isin(was["src"], list(life.at)) & (was["w"] > 0)
     assert ears.any() and mouths.any()
-    for whole in (False, True):
+    for kept in (False, True):
         twin = used.twin(life)
-        twin.g.whole(whole)
+        twin.g.whole(kept)
         twin.g.wither(600_000)
         now = twin.g.state()
-        left[whole] = [now["w"][x] / was["w"][x] for x in (ears, mouths)]
+        left[kept] = [now["w"][x] / was["w"][x] for x in (ears, mouths)]
     assert np.all(left[True][0] == 1) and np.all(left[False][0] < 0.9)
     assert np.array_equal(left[True][1], left[False][1])
 
@@ -512,3 +514,179 @@ def test_meek_differs_from_ready_in_one_thing_only():
     assert (exp.hours, exp.touched) == (days.SIX.hours, days.SIX.touched)
     assert dict(exp.days) == dict.fromkeys(exp.arms, days.Days)
     assert exp.first > days.SIX.first + 112  # no wiring of experiment 5
+
+
+# ---- experiment 7: a whole day
+
+
+def test_the_long_noise_is_kicks_at_the_same_rate(monkeypatch):
+    monkeypatch.setattr(noise, "LONG_MS", 0)
+    first, unit, time = noise.kicks(5, 128, 0.002, 1_500_000)
+    wide = 128 + births.SPARE
+    assert len(first) == 1_500_001 and first[0] == 0 and first[-1] == len(unit) == len(time)
+    assert len(unit) / (wide * 1500) == pytest.approx(2, rel=0.01)
+    each = np.bincount(unit, minlength=wide)
+    assert len(each) == wide and each.min() > 2700 and each.max() < 3300  # 3000, give or take 55
+    ms = np.repeat(np.arange(1_500_000), np.diff(first))
+    assert np.array_equal(np.floor(time).astype(int), ms)
+    twice = unit[1:][np.diff(ms) == 0] <= unit[:-1][np.diff(ms) == 0]
+    assert not twice.any()  # nobody is kicked twice in one ms
+    again = noise.kicks(5, 128, 0.002, 1_500_000)
+    assert all(np.array_equal(a, b) for a, b in zip((first, unit, time), again, strict=True))
+
+
+def test_short_noise_is_as_ever():
+    for a, b in zip(
+        noise.kicks(5, 128, 0.002, 3000), births.kicks(5, 128, 0.002, 3000), strict=True
+    ):
+        assert np.array_equal(a, b)
+
+
+def waits(life, hours):
+    """A copy after so long without anything, born units that went taken away."""
+    x = used.twin(life)
+    x.g.reopen(True, 0, True)  # the record of use doesn't fade: one step instead of thousands
+    x.g.wither(int(hours * used.HOUR))
+    x.reap()
+    return x
+
+
+def test_what_was_right_often_lives_longer_and_as_loud():
+    """Nothing comes. How long a born unit lives goes by how often it was right, and until it
+    goes it says what it said, though its links are weaker."""
+    for form, lasts in ((whole.LASTING, True), (whole.BESIDE["brief"][0], False)):
+        u, life = used_life(form)
+        u.rounds(life, 1, False, 1, 0, 0)
+        once = set(life.at)
+        u.rounds(life, 2, False, 16, 0, 0)
+        often = set(life.at) - once
+        later = {hours: waits(life, hours) for hours in (0.25, 3, 7, 9)}
+        left = {h: (len(once & set(x.at)), len(often & set(x.at))) for h, x in later.items()}
+        assert once and often and left[9] == (0, 0)
+        if not lasts:
+            assert left[3] == (0, 0)
+            continue
+        assert left[0.25][0] and not left[3][0] and left[7][1]
+        now, then = life.g.more(), later[3].g.more()
+        out = np.isin(then["src"], list(later[3].at)) & (then["w0"] > 0) & (then["w"] > 0)
+        assert np.all(then["w"][out] < 0.6 * now["w0"][out])
+        assert u.brings(later[3], 2)["old"] > 0.7 * u.brings(life, 2)["old"] > 0.2
+
+
+def test_trimming_changes_nothing_that_is_to_come():
+    u, life = used_life(whole.LASTING)
+    u.rounds(life, 0, False, 6, 0, 0)
+    x = used.twin(life)
+    used.trim(x)
+    assert not x.touches and life.touches
+    for y in (life, x):
+        u.rounds(y, 1, False, 4, 0, 1)
+    assert list(x.at) == list(life.at) and x.rate == life.rate
+    assert np.array_equal(x.g.state()["w"], life.g.state()["w"])
+
+
+def test_nothing_comes_from_twelve_to_eighteen():
+    u = whole.Whole(23002, 11204, whole.LASTING, None, None, True)
+    life = Heard(whole.SETTLE + 11 * used.HOUR)
+    u.lives(life, 8 * 6)
+    hours = {(t - whole.SETTLE) // used.HOUR for t, _ in life.came}
+    assert hours == {11, 18} and life.g.t == whole.SETTLE + 19 * used.HOUR
+    assert u.sets[3 + 23] == days.Days(23002, 11204, whole.LASTING, None, None, True).sets[3 + 23]
+    assert len(u.sets) == 3 + whole.DAY + 2
+
+
+def test_once_is_a_tenth_of_an_order_and_ten_seconds():
+    u, life = whole.Whole(23002, 11204, whole.LASTING, None, None, True), Heard(0)
+    u.once(life, "LMR", 1)
+    places = [p for _, p in life.came]
+    want = [tuple(used.order.PLACES[k]) for k in "LMRLMR"]
+    assert places[:6] == want and life.g.t == life.came[6][0] + whole.SHORT_MS
+
+
+def test_the_forms_of_the_day():
+    w, lasting = whole.BESIDE, whole.LASTING
+    assert w["meek"][0] == meek.ARMS["meek"] and lasting.meek and lasting.lives_h == 8
+    assert replace(lasting, lives_h=0, arm=replace(lasting.arm, fire=True)) == w["meek"][0]
+    assert replace(w["brief"][0], lives_h=8) == lasting == replace(w["stays"][0], lives_h=8)
+    off = w["off"][0]
+    assert not off.grows and off.arm.counted == 0
+    assert replace(off, grows=True, arm=lasting.arm) == lasting
+    assert whole.FIRST > meek.MEEK.first + 92  # no wiring of experiment 6
+
+
+def day_seen(look):
+    """A life in which everything holds."""
+    good = {"old": 0.6, "new": 0.0, "bare_old": 0.0, "bare_new": 0.0}
+    seen = {"count": [[20, 10]] * 24}
+    short = {"runs_on": [0.1, 0.1], **good, "old": 0.1}
+    at = ["young", *(f"taught_{h}" for h in {*look.hours, *look.hour, *look.six})]
+    at += [*(f"hour_{h}" for h in look.hour), *(f"six_{h}" for h in look.six)]
+    for i, way in enumerate(used.WAYS):
+        on = {"runs_on": [0.8, 0.0][:: 1 - 2 * i], **good}
+        seen |= {f"{x}_{way}": on for x in at}
+        seen |= {f"before_{x}_{way}": short for x in at if x[0] in "yt"}
+        if look.once:
+            seen |= {f"{x}_{h}_{way}": short for h in look.six for x in ("once", "oncesix")}
+    for h in (1, 2, 6, 12, 18, 24):
+        seen |= {f"field_{h}": {"hz_low": 2.0, "hz_high": 5.0, "fullest": 40.0}}
+        seen |= {f"everyday_{h}": good, f"back_{h}": good, f"changed_{h}": {**good, "old": -0.5}}
+    return seen
+
+
+def test_the_values_of_the_day():
+    look = whole.Look()
+    seen = day_seen(look)
+    seen["count"] = [[1, 1]] * 6 + [[20, 10]] * 6 + [[99, 99]] * 6 + [[21, 13]] * 6
+    seen["oncesix_12_LMR"] = {**seen["oncesix_12_LMR"], "runs_on": [0.4, 0.0], "old": 0.5}
+    v = whole.values(seen, look)
+    want = {"learn_order_24": 0.4, "learn_cont_1": 0.3, "untaught_order_6": -0.4,
+            "untaught_cont_6": -0.2, "memory1_order_24": 0.4, "memory6_cont_18": 0.6,
+            "forget_order_12": 0.4, "forget_order_18": 0.2, "forget_cont_18": 0.0,
+            "adapt_12": 0.5, "adapt_back_24": 0.6, "unchanged_2": -0.6, "ratio_links_24": 1.05,
+            "steady_links_24": 0.05, "steady_sparks_24": -0.2}  # fmt: skip
+    assert {k: v[k] for k in want} == pytest.approx(want)
+    lines = {k for h in whole.READ.values() for k in h}
+    assert lines <= v.keys() and len(lines) == 4 + 6 + 6 + 10 + 4 + 12
+
+
+@pytest.fixture
+def quick(monkeypatch):
+    """The same quantile, worked out once and not for every value."""
+    monkeypatch.setattr(both.amount.weaker, "t_quantile", lru_cache(both.amount.weaker.t_quantile))
+
+
+def day_rows(**changed):
+    rows, beside = [], []
+    for k in range(8):
+        v = whole.values(day_seen(whole.Look()), whole.Look())
+        row = {f"{x}_lasting": y + k / 1000 for x, y in v.items()}
+        few = {}
+        for a, (_, look) in whole.BESIDE.items():
+            few |= {f"{x}_{a}": y + k / 1000 for x, y in whole.values(day_seen(look), look).items()}
+        few |= {x: -0.2 + k / 1000 for x in few if x.endswith("_brief")}
+        few |= {f"{x}_24_stays": -0.2 + k / 1000
+                for x in ("forget_order", "forget_cont", "steady_sparks")}  # fmt: skip
+        row |= {x: y + k / 1000 for x, y in changed.items() if x in row}
+        few |= {x: y + k / 1000 for x, y in changed.items() if x in few}
+        rows.append({"topology": k, "usable": True, "lives": {}} | row)
+        beside.append({"topology": k, "usable": True, "lives": {}} | few)
+    return whole.verdict(rows, beside)
+
+
+def test_the_words_of_the_day(quick):
+    said = day_rows()["verdict"]
+    assert {h: x["answer"] for h, x in said.items()} == dict.fromkeys(map(str, whole.READ), "yes")
+    assert day_rows(forget_order_18_lasting=-0.1)["verdict"]["18"]["answer"] == "no"
+    assert day_rows(steady_links_24_lasting=-0.0035)["verdict"]["24"]["answer"] == "undecided"
+    assert day_rows(hz_low_24_lasting=0.5)["verdict"]["24"]["answer"] == "undecided"
+    for passes, line, at in (
+        ("memory1_order_6_brief", "memory1_order_6", "6"),
+        ("memory6_cont_18_brief", "memory6_cont_18", "18"),
+        ("forget_cont_24_stays", "forget_cont_12", "12"),
+        ("steady_sparks_24_stays", "steady_sparks_24", "24"),
+        ("untaught_order_2_lasting", "learn_order_2", "2"),
+        ("unchanged_12_lasting", "adapt_12", "12"),
+    ):
+        said = day_rows(**{passes: 0.1})["verdict"][at]
+        assert said["lines"][line] == "no use" and said["answer"] == "undecided"
+    assert day_rows()["learn_order_24_lasting_less_off"][0] == pytest.approx(0)

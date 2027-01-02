@@ -314,7 +314,8 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     just before it went away
     away_seat: just before it comes back, a seat has the three rules of the scene that was away
     old_left: share of the Sparks of rules given up still alive ten minutes later (those given up
-    at least that long before the end)
+    at least that long before the end); old_left_20: the same, twenty minutes later
+    seat_wait: minutes until the first seat was taken (never: until the end)
 
     From experiment 6 on: with ``rounds`` every scene goes away in turn; what is said above of the
     scene that was away is then the mean over the rounds. away_had: right before it went; away_lost:
@@ -411,10 +412,12 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
                     put("kept", float(seated(x, sets[k], k)))
         q |= {k: float(np.mean(got[k])) for k in ("kept", "unseated") if k in got}
         q |= dict(zip(("bends_to", "bends_off", "bends_else"), bends(row), strict=True))
-    ten = 600_000
-    old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
+    for name, ten in ("old_left_20", 1_200_000), ("old_left", 600_000):
+        old = [(d is not None and d < t + ten) for t, _, d, _ in row["old"] if t + ten < row["end"]]
+        if old:
+            q[name] = 1.0 - float(np.mean(old))
+    q["seat_wait"] = min((t for t, *_ in row["taken"]), default=row["end"]) / 60_000
     if old:
-        q["old_left"] = 1.0 - float(np.mean(old))
         q["old_right"] = float(np.mean([n for *_, n in row["old"]]))
     return q | {"bent": float(len(row["bent"])), "max_hz": max(row["hz"])}
 
