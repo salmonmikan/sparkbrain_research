@@ -70,6 +70,7 @@ class Form:
     listens: bool = False  # one born unit per rest and what its cues share, see listen.py
     wait_ms: float = 0.0  # times the part it didn't hear, before such a unit speaks
     alone: bool = False  # and no other is born for a rest while its cues share a place
+    lets_off: bool = False  # not wrong when the cue may have been another's that was right
 
 
 class Early(hush.Hush):
@@ -78,6 +79,7 @@ class Early(hush.Hush):
 
     early = 0
     alone = False
+    lets_off = False
 
     def touch(self, places: tuple[int, ...], label: str) -> dict[str, Any]:
         t = self.g.t
@@ -105,6 +107,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
     life.g.race(form.wait_ms)
     life.early = form.early
     life.alone = form.alone
+    life.lets_off = form.lets_off
     return life
 
 

@@ -111,15 +111,24 @@ class Listen(used.Early):
 
     def judge(self, early: list[int], units: np.ndarray) -> None:
         """Another unit that was right and knows the cue better: then this one wasn't meant, and
-        isn't held back for it."""
-        knows = {
-            s.unit: np.isin(s.source, early).mean()
-            for s in self.at.values()
-            if self.shares(s.source, early)
+        isn't held back for it. With Form.lets_off it isn't either when the other knows the cue
+        as well and each listens to a place the other doesn't: two cues that look alike. The old
+        and the new rest of one cue listen to the same places, so a changed rule is still seen."""
+        heard = {s.unit: s for s in self.at.values() if self.shares(s.source, early)}
+        knows = {u: np.isin(s.source, early).mean() for u, s in heard.items()}
+        ears_of = {u: set(s.source.tolist()) for u, s in heard.items()}
+        right = [u for u, s in heard.items() if self.shares(s.target, units)]
+
+        def spares(r: int, u: int) -> bool:
+            if knows[r] != knows[u] or not self.lets_off:
+                return bool(knows[r] > knows[u])
+            return bool(ears_of[r] - ears_of[u] and ears_of[u] - ears_of[r])
+
+        spared = {
+            u: self.held.get(u, 0.0)
+            for u in heard
+            if u not in right and any(spares(r, u) for r in right)
         }
-        right = {u for u in knows if self.shares(self.at[u].target, units)}
-        best = max((knows[u] for u in right), default=0)
-        spared = {u: self.held.get(u, 0.0) for u in knows if u not in right and knows[u] < best}
         super().judge(early, units)
         for u, held in spared.items():
             if u in self.at:

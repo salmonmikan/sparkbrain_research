@@ -53,7 +53,7 @@ class Swap(wobble.Wobble):
         return super().brings(life, which, away)
 
 
-ALONE = replace(wobble.WAITS, alone=True)
+ALONE = replace(wobble.WAITS, alone=True, lets_off=True)
 MAIN = {"alone": (ALONE, whole.Look())}
 BESIDE = {
     "waits": (wobble.WAITS, whole.Look(once=False)),  # the form of experiment 8

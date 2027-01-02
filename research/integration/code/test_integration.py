@@ -841,8 +841,35 @@ def test_one_born_unit_for_each_rest():
     assert n[True] < n[False]
 
 
+@pytest.mark.parametrize("lets_off", [True, False])
+def test_a_cue_that_may_be_anothers(lets_off):
+    """Three cues alike: 0 1 2 and 1 2 3 share what came, 0 1 2 has an old and a new rest."""
+    _, life = wobbling(replace(swap.ALONE, lets_off=lets_off))
+    hears = {"old": (0, 1, 2), "new": (0, 1, 2), "other": (1, 2, 3)}
+    says = {"old": 9, "new": 12, "other": 6}
+    at = {
+        n: SimpleNamespace(
+            unit=i,
+            source=listen.ears(life.row[list(hears[n])], 2),
+            target=life.row[says[n] : says[n] + 3],
+            fired=[],
+        )
+        for i, n in enumerate(hears)
+    }
+    life.at, life.hinder = {s.unit: s for s in at.values()}, lambda spark, on: None
+
+    def comes(rest):
+        life.judge(life.row[[1, 2]].tolist(), life.row[[rest, rest + 1, rest + 2]])
+        return {n: round(life.held.get(s.unit, 0.0), 1) for n, s in at.items()}
+
+    assert comes(6) == {"old": 0.3 * (not lets_off), "new": 0.3 * (not lets_off), "other": -0.3}
+    life.held = {}
+    assert comes(12) == {"old": 0.3, "new": -0.3, "other": 0.3 * (not lets_off)}
+
+
 def test_the_forms_of_the_day_with_a_wrong_place():
-    assert replace(swap.ALONE, alone=False) == wobble.WAITS == swap.BESIDE["waits"][0]
+    bare = replace(swap.ALONE, alone=False, lets_off=False)
+    assert bare == wobble.WAITS == swap.BESIDE["waits"][0]
     assert swap.BESIDE["brief"][0] == replace(swap.ALONE, lives_h=0)
     assert swap.BESIDE["stays"][0] == replace(swap.ALONE, lives_h=8000)
 
