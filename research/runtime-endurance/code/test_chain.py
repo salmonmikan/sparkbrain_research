@@ -177,7 +177,7 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
         life.run(ms)
 
     def note(what: Callable[[Any], Any]) -> Callable[..., Any]:
-        def look(life: Clock, its: Any, _: int) -> Any:
+        def look(life: Clock, its: Any, *_: Any) -> Any:
             read.setdefault((life.t - 10_001) // chain.HOUR, []).extend(what(its))
             return [[0.0, 0.0]] * 2
 
@@ -189,7 +189,8 @@ def test_six_hours_later_the_sets_of_then_are_read(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(chain, "ask", note(lambda its: its))
     monkeypatch.setattr(chain, "goes", note(lambda its: [its]))
     monkeypatch.setattr(chain, "field_links", lambda _: (np.ones(1), None))
-    chain.lived(("any", 3, False, 0.0, "more", 16, 0))
+    monkeypatch.setattr(chain, "alike", lambda *_: {})
+    chain.lived(("any", 3, False, 0.0, "more", 16, 0, 1))
     for then in chain.LONG:
         assert read[then + 6][-4:] == [came[k, then] for k in "MTPU"]
 
@@ -222,6 +223,46 @@ def test_a_wider_field_has_more_places_and_the_old_one_is_as_it_was() -> None:
             assert set(order[0]) <= set(halves[0]) and set(order[1]) <= set(halves[1])
     assert chain.named("a", 1.0, "less", 32, 16) == "a-w32p16-less"
     assert chain.named("a", 1.0, "less") == "a-less"
+
+
+def test_twice_as_many_things_come_twice_as_often_and_one_time_is_as_it_was() -> None:
+    once, asked, twice = (
+        chain.Sets(5, False, 32),
+        chain.Sets(5, False, 32, 0, 1),
+        chain.Sets(5, False, 32, 0, 2),
+    )
+    for name in ("N", "M"):
+        assert once.pairs(name) == asked.pairs(name)
+        assert len(twice.pairs(name)) == 2 * len(once.now[name])
+    assert once.orders("O") == asked.orders("O")
+    orders = twice.orders("O")
+    assert len(orders) == 2 * len(once.now["O"])
+    ends = [touch for o in orders for touch in (o[0], o[2])]
+    assert len(set(ends)) == len(ends) and all(not set(o[0]) & set(o[2]) for o in orders)
+    assert chain.Walker(FORM, 5, width=32).hurry == 1
+    assert chain.Walker(FORM, 5, width=32, many=2).hurry == 2
+    assert chain.named("a", 1.0, "less", 32, 24, 2) == "a-w32p24x2-less"
+    assert chain.named("a", 1.0, "less", 32, 0, 1) == "a-w32-less"
+
+
+def test_alike_counts_the_sparks_that_listen_to_the_ends_of_an_order() -> None:
+    life = chain.Walker(FORM, 5, width=32)
+    life.run(10_000)
+    order = chain.Sets(5, False, 32).orders("O")[0]
+    nobody = {"hear": [[0, 0, 0]] * 2, "step": [[0, 0]] * 4}
+    assert chain.alike(life, order) == nobody
+    chain.walk(life, [order], "O", 60_000, np.random.default_rng(1))
+    its = chain.alike(life, order)
+    assert its["hear"][0][2] >= 1 and sum(its["hear"][0]) <= len(life.sparks)
+    assert its["step"][0][0] >= 1 and its["step"][1][0] >= 1  # the two steps as taught
+    assert its["step"][2] == its["step"][3] == [0, 0]  # nobody was taught the other way
+    half = sorted(set(life.half) - set(order[0]))
+    near = ((*order[0][:2], half[0]), order[1], (half[1], half[2], half[3]))
+    assert chain.alike(life, near)["hear"][0][1] >= 1  # the same Spark, one place off
+    each: list[list[float]] = []
+    both = chain.goes(life, [order, order[::-1]], 3, each)
+    assert len(each) == 2 and both == [round(sum(x) / 2, 4) for x in zip(*each, strict=True)]
+    assert both == chain.goes(life, [order, order[::-1]], 3)
 
 
 @pytest.mark.parametrize("how, n, stay", [("less", 2, 2), ("other", 3, 2)])

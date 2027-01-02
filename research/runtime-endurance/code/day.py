@@ -57,13 +57,13 @@ TRIES = 10  # frozen copies asked, with other noise
 DAY_MS = 86_400_000.0
 
 
-def draw(rng: np.random.Generator, halves: np.ndarray) -> list[Pair]:
-    """Three pairs; no two first (second) touches of a set share more than one place."""
+def draw(rng: np.random.Generator, halves: np.ndarray, size: int = 3) -> list[Pair]:
+    """So many pairs; no two first (second) touches of a set share more than one place."""
 
     def three(half: np.ndarray) -> list[tuple[int, ...]]:
         while True:
-            got = [tuple(sorted(rng.choice(half, 3, replace=False).tolist())) for _ in range(3)]
-            if all(len(set(got[i]) & set(got[j])) <= 1 for i in range(3) for j in range(i)):
+            got = [tuple(sorted(rng.choice(half, 3, replace=False).tolist())) for _ in range(size)]
+            if all(len(set(got[i]) & set(got[j])) <= 1 for i in range(size) for j in range(i)):
                 return got
 
     return list(zip(three(halves[0]), three(halves[1]), strict=True))
@@ -102,7 +102,7 @@ def come(life: Life, which: list[Pair], label: str, ms: int, rng: np.random.Gene
     while life.t < end - 1600:
         i = int(rng.integers(len(which)))
         life.pair(which[i], f"{label}_{i}")
-        life.run(int(rng.integers(900, 1500)))
+        life.run(int(rng.integers(900, 1500)) // life.hurry)
     life.run(end - life.t)
 
 

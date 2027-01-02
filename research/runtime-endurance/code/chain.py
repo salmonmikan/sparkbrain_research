@@ -64,10 +64,12 @@ YOUNG = 10  # comings in which a Spark finds out what its cue is
 
 class Walker(Day):
     def __init__(self, arm: str, wiring: int, chance: float = 0.0, how: str = "more",
-                 width: int = 16, places: int = 0) -> None:  # fmt: skip
+                 width: int = 16, places: int = 0,
+                 many: int = 1) -> None:  # fmt: skip
         base = arm
         for its in (STRICT, ONE, WARY, HUSH, TURN):
             base = base.replace(its, "")
+        self.hurry = many  # so many times as often something comes
         self.width = width  # before the field is made
         super().__init__(base, wiring, chance)
         self.half = World(wiring, width, places).halves[0]
@@ -117,14 +119,18 @@ def walk(life: Walker, which: list[Order], label: str, ms: int, rng: np.random.G
     while life.t < end - 1600:
         i = int(rng.integers(len(which)))
         life.three(which[i], f"{label}_{i}")
-        life.run(int(rng.integers(900, 1500)))
+        life.run(int(rng.integers(900, 1500)) // life.hurry)
     life.run(end - life.t)
 
 
-def goes(life: Walker, orders: list[Order], seed: int) -> list[float]:
-    """[as taught, the other way]: share of tries that run through, over the orders of a set"""
+def goes(
+    life: Walker, orders: list[Order], seed: int, each: list[list[float]] | None = None
+) -> list[float]:
+    """[as taught, the other way]: share of tries that run through, over the orders of a set;
+    ``each`` gets the two of every order"""
     out = np.zeros(2)
     for o in orders:
+        its = [0.0, 0.0]
         for way, (end, middle, far) in enumerate((o, o[::-1])):
             for k in range(TRIES):
                 noise = int(np.random.SeedSequence([seed, k]).generate_state(1)[0])
@@ -138,16 +144,44 @@ def goes(life: Walker, orders: list[Order], seed: int) -> list[float]:
                     units = {life.receptors[p] for p in places}
                     through &= len({u for t, u in spikes if a <= t - at <= b} & units) >= 2
                 out[way] += through / TRIES / len(orders)
+                its[way] += through
+        if each is not None:
+            each.append([round(x / TRIES, 4) for x in its])
     return [round(float(x), 4) for x in out]
+
+
+def alike(life: Walker, order: Order) -> dict[str, list[list[int]]]:
+    """How many living Sparks are like the ones an order needs. ``hear``: of its first touch and of
+    its last one, those that listen to one, to two and to three of the places. ``step``: of first to
+    middle, middle to last, last to middle, middle to first, those that listen to two or three
+    places of the one and call two or three (and: at least one) of the other. A place is listened to
+    if it came in a third of the Spark's comings."""
+    units = [{life.receptors[p] for p in touch} for touch in order]
+    hear, step = [[0, 0, 0] for _ in range(2)], [[0, 0] for _ in range(4)]
+    for s in life.sparks:
+        comings = sum(s.cue.sizes)
+        known = {int(u) for u, k, _ in s.cue.count if 3 * k >= comings}
+        for row, end in zip(hear, (0, 2), strict=True):
+            n = len(known & units[end])
+            if n:
+                row[n - 1] += 1
+        for row, (a, b) in zip(step, ((0, 1), (1, 2), (2, 1), (1, 0)), strict=True):
+            if len(known & units[a]) >= 2:
+                called = len(units[b] & set(s.target))
+                row[0] += called >= 2
+                row[1] += called >= 1
+    return {"hear": hear, "step": step}
 
 
 class Sets:
     """No touch of a set is one of those still to be read."""
 
-    def __init__(self, wiring: int, back: bool, width: int = 16, places: int = 0) -> None:
+    def __init__(
+        self, wiring: int, back: bool, width: int = 16, places: int = 0, many: int = 1
+    ) -> None:
         self.rng = np.random.default_rng([wiring, 8])
         self.halves = World(wiring, width, places).halves
-        self.back = back
+        self.back, self.many, self.size = back, many, 3 * many
         self.now: dict[str, list[Any]] = {}
         self.pairs("R")
         self.pairs("S")
@@ -165,16 +199,21 @@ class Sets:
         raise RuntimeError("no such set left")
 
     def pairs(self, name: str) -> list[Pair]:
-        self.now[name] = self._new(lambda: draw(self.rng, self.halves))
+        self.now[name] = self._new(lambda: draw(self.rng, self.halves, self.size))
         return self.now[name]
 
     def orders(self, name: str) -> list[Order]:
+        orders = ORDERS * self.many
+
         def make() -> list[Any]:
             while True:
-                ab, cd = draw(self.rng, self.halves)[:ORDERS], draw(self.rng, self.halves)[:ORDERS]
+                ab, cd = (
+                    draw(self.rng, self.halves, self.size)[:orders],
+                    draw(self.rng, self.halves, self.size)[:orders],
+                )
                 new = [(a, b, c) for (a, b), (c, _) in zip(ab, cd, strict=True)]
                 ends = {x for o in new for x in (o[0], o[2])}
-                if len(ends) == 2 * ORDERS and all(not set(o[0]) & set(o[2]) for o in new):
+                if len(ends) == 2 * orders and all(not set(o[0]) & set(o[2]) for o in new):
                     return new
 
         new = self._new(make)
@@ -186,23 +225,29 @@ class Sets:
         one and the last one."""
         first, last = self.r[0], self.r[-1]
         while True:
-            new = draw(self.rng, self.halves)
+            new = draw(self.rng, self.halves, self.size)
             if all(len(set(n[1]) & set(o[1])) <= 1 for r in (first, last)
                    for n, o in zip(new, r, strict=True)):  # fmt: skip
                 self.r.append([(o[0], n[1]) for o, n in zip(first, new, strict=True)])
                 return self.r[-1]
 
 
-def named(arm: str, chance: float, how: str = "more", width: int = 16, places: int = 0) -> str:
-    size = (f"-w{width}" if width != 16 else "") + (f"p{places}" if places else "")
+def named(
+    arm: str, chance: float, how: str = "more", width: int = 16, places: int = 0, many: int = 1
+) -> str:
+    size = (
+        (f"-w{width}" if width != 16 else "")
+        + (f"p{places}" if places else "")
+        + (f"x{many}" if many > 1 else "")
+    )
     return arm + size + (f"-{how}" if chance else "")
 
 
-def lived(args: tuple[str, int, bool, float, str, int, int]) -> dict[str, Any]:
-    arm, wiring, back, chance, kind, width, places = args
+def lived(args: tuple[str, int, bool, float, str, int, int, int]) -> dict[str, Any]:
+    arm, wiring, back, chance, kind, width, places, many = args
     began = time.time()
-    sets, rng = Sets(wiring, back, width, places), np.random.default_rng([wiring, 4])
-    life = Walker(arm, wiring, chance, kind, width, places)
+    sets, rng = Sets(wiring, back, width, places, many), np.random.default_rng([wiring, 4])
+    life = Walker(arm, wiring, chance, kind, width, places, many)
     life.run(10_000)
     life.counts[:] = 0
     rows: list[dict[str, Any]] = []
@@ -235,19 +280,27 @@ def lived(args: tuple[str, int, bool, float, str, int, int]) -> dict[str, Any]:
     def learn(hour: int) -> dict[str, Any]:
         """in this field, in a newborn one, and in this one if nothing is taught"""
         out: dict[str, Any] = {}
+        ways: list[list[list[float]]] = []
+
+        def one_by_one(x: Walker, its: list[Order], seed: int) -> list[float]:
+            ways.append([])
+            return goes(x, its, seed, ways[-1])
+
         for name, its, how, read in (
             ("pairs", sets.pairs("L"), come, lambda x, i, s: ask(x, [i], s)[0]),
-            ("orders", sets.orders("L"), walk, goes),
+            ("orders", sets.orders("L"), walk, one_by_one),
         ):
             seed = wiring * 1000 + 500 + hour
             got = []
-            newborn = Walker(arm, wiring, chance, kind, width, places)
+            newborn = Walker(arm, wiring, chance, kind, width, places, many)
             for twin in (life.copy(wiring * 1000 + hour, learns=True), newborn):
                 if twin.t == 0:
                     twin.run(10_000)
                 how(twin, its, "new", 2 * MINUTE, np.random.default_rng([wiring, 5, hour]))
                 got.append(read(twin, its, seed))
             out[name] = [*got, read(life, its, seed)]
+            if name == "orders":  # of every order, here and in the newborn field
+                out["each"] = {"alike": [alike(life, x) for x in its], "ways": ways[:2]}
         del sets.now["L"]
         return out
 
@@ -315,7 +368,7 @@ def lived(args: tuple[str, int, bool, float, str, int, int]) -> dict[str, Any]:
                 "links": round(float((rel >= 0.01).mean()), 4)}  # fmt: skip
         rows.append(row)
     assert life.t == 10_000 + HOURS * HOUR
-    return {"arm": named(arm, chance, kind, width, places), "wiring": wiring, "back": back,
+    return {"arm": named(arm, chance, kind, width, places, many), "wiring": wiring, "back": back,
             "chance": chance, "hours": rows, "hz": hz, "top_hz": life.top / life.n * 1000 / WINDOW,
             "took_s": time.time() - began}  # fmt: skip
 
@@ -330,6 +383,7 @@ def main() -> None:
     ap.add_argument("--how", default="more", choices=HOW, help="a place other, less or more")
     ap.add_argument("--width", type=int, default=16, help="of the field, 8 units deep")
     ap.add_argument("--places", type=int, default=0, help="touched ones; 0: all of the width")
+    ap.add_argument("--many", type=int, default=1, help="times as many things, as often each")
     a = ap.parse_args()
     lives = a.out / "lives"
     lives.mkdir(parents=True, exist_ok=True)
@@ -337,15 +391,15 @@ def main() -> None:
     def at(name: str, back: bool, wiring: int) -> Path:
         return lives / f"{name}_{'back' if back else 'on'}_{wiring}.json.gz"
 
-    for path in (at(named(arm, a.chance, a.how, a.width, a.places), b, w)
+    how = (a.chance, a.how, a.width, a.places, a.many)
+    for path in (at(named(arm, *how), b, w)
                  for w in a.wirings for arm in a.arms for b in (False, True)):  # fmt: skip
         if path.exists():  # the name does not say how often a cue came changed
             was = json.loads(gzip.decompress(path.read_bytes())).get("chance", 0.0)
             if was != a.chance:
                 raise SystemExit(f"{path.name}: --chance was {was}, not {a.chance}")
-    todo = [(arm, w, b, a.chance, a.how, a.width, a.places)
-            for w in a.wirings for arm in a.arms for b in (False, True)
-            if not at(named(arm, a.chance, a.how, a.width, a.places), b, w).exists()]  # fmt: skip
+    todo = [(arm, w, b, *how) for w in a.wirings for arm in a.arms for b in (False, True)
+            if not at(named(arm, *how), b, w).exists()]  # fmt: skip
     with Pool(a.jobs, maxtasksperchild=1) as pool:
         for r in pool.imap_unordered(lived, todo):
             path = at(r["arm"], r["back"], r["wiring"])

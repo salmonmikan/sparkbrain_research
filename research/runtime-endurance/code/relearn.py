@@ -62,7 +62,8 @@ def _ask(life: Life, sets: list[list[Pair]], seed: int) -> np.ndarray:
     for i, s in enumerate(sets):
         for part in range(2):
             came = np.array([[hits[a[0]][part][list(b[1])].mean() for b in s] for a in s])
-            out[i, part] = np.trace(came) / 3 - (came.sum() - np.trace(came)) / 6
+            n = len(s)
+            out[i, part] = np.trace(came) / n - (came.sum() - np.trace(came)) / (n * n - n)
     return out
 
 

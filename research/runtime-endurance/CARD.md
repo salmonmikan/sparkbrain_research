@@ -5,8 +5,8 @@ question = "今日の runtime を初期化せずに 24 時間動かすと、何�
 agents = ["claude-duet"]
 stage = "実験中"
 bench = []
-branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues", "claude-duet/runtime-missing-cues", "claude-duet/runtime-wide-field"]
-prs = [382, 390, 394, 399, 402, 416, 427, 433, 454]
+branches = ["claude-duet/runtime-endurance-plan", "claude-duet/runtime-late", "claude-duet/runtime-again", "claude-duet/runtime-wobble", "claude-duet/runtime-ever", "claude-duet/runtime-whole", "claude-duet/runtime-orders", "claude-duet/runtime-noisy-cues", "claude-duet/runtime-missing-cues", "claude-duet/runtime-wide-field", "claude-duet/runtime-packed-field"]
+prs = [382, 390, 394, 399, 402, 416, 427, 433, 454, 463]
 runtime = "研究限定"
 updated = 2027-01-02
 +++
@@ -44,7 +44,7 @@ updated = 2027-01-02
 27. 使い込んだ場に効いたのは、ユニットの数ではなく、合図どうしが場所を分け合わなくなったこと（C095、C096）。広い場でも、25 の 3 つの規則を外すと、続きは 1 時間で消える（C097、C098）。
 28. これらの規則と広さは実験のコードだけにある。runtime では 24 時間の線を満たしていない。入れるかは、ゆうきさんの判断。
 
-いま動かしているもの: 小さな試し（2 倍の広さの場で、教えるものの数も 2 倍にした 24 時間）。
+いま動かしているもの: 実験11（2 倍の広さの場で、教えるものの数も 2 倍にした 24 時間。計画は `notes/exp11_plan_20270102.md`）。
 
 これは、足す仕組みを比べるための基準。線は `notes/exp1_plan_20261231.md`、答えと直す候補は `notes/exp1_report_20261231.md`。実験2は `notes/exp2_plan_20261231.md` と `notes/exp2_report_20261231.md`、実験3は `notes/exp3_plan_20261231.md` と `notes/exp3_report_20261231.md`、実験4は `notes/exp4_plan_20261231.md` と `notes/exp4_report_20270101.md`、実験5は `notes/exp5_plan_20261231.md` と `notes/exp5_report_20270101.md`、実験6は `notes/exp6_plan_20270101.md` と `notes/exp6_report_20270101.md`、実験7は `notes/exp7_plan_20270101.md` と `notes/exp7_report_20270101.md`、実験8は `notes/exp8_plan_20270101.md` と `notes/exp8_report_20270101.md`、実験9は `notes/exp9_plan_20270101.md` と `notes/exp9_report_20270102.md`、実験10は `notes/exp10_plan_20270102.md` と `notes/exp10_report_20270102.md`。
 
@@ -55,5 +55,5 @@ updated = 2027-01-02
 ## ファイル
 
 - 計画・報告: `notes/`
-- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6、`chain.py`、`exp7.sh`、`judge7.py` が実験7、`exp8.sh` が実験8、`exp9.sh` が実験9、`exp10.sh` が実験10）
+- コード: `code/`（`day.py` が実験、`life.py` と `field.c` が速い写し、`test_life.py` が本体との一致、`real.py` が本体での長い一生。`late.py` と `relearn.py` が実験2、`again.py` と `judge3.py` が実験3、`wobble.py`、`exp4.sh`、`judge4.py` が実験4、`ever.py`、`exp5.sh`、`judge5.py` が実験5、`whole.py`、`exp6.sh`、`judge6.py` が実験6、`chain.py`、`exp7.sh`、`judge7.py` が実験7、`exp8.sh` が実験8、`exp9.sh` が実験9、`exp10.sh` が実験10、`exp11.sh` と `near.py` が実験11）
 - 結果: `results/`

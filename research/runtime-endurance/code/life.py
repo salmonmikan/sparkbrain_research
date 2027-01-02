@@ -106,6 +106,7 @@ class Spark:
 
 class Life:
     width = 16  # of the field; it has as many places to touch
+    hurry = 1  # so many times as often something comes
 
     def __init__(self, arm: Arm, noise_seed: int, topology_seed: int = 41) -> None:
         self.arm, self.birth = arm, BirthRule()
