@@ -20,3 +20,99 @@
 # line = "final.L1_good_enough"                            # その中の線の名前（入れ子は . でつなぐ）
 #   線を決めずに試した → 探索
 # explore = true
+
+[[claim]]
+id = "C001"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間使った場に教えた 2 つの記憶は、生まれたての場の半分より 16.2 ポイント強くつながる（99.17% 区間 [5.0, 27.3]。自分の鎖の終わり − ほかの鎖の終わり: 24 時間 39、生まれたて 46）"
+metric = "links"
+value = 0.1615
+tolerance = 0.112
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "links"
+
+[[claim]]
+id = "C002"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間使った場で、記憶 2 を逆向きに教えたときより、A だけから B に着く差が 44.5 ポイント大きい（99.17% 区間 [34.7, 54.4]）"
+metric = "by_direction"
+value = 0.4453
+tolerance = 0.098
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "by_direction"
+
+[[claim]]
+id = "C003"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間使った場で、途中の M の細胞を死なせると、A から B に着く差が 38.8 ポイント減る（99.17% 区間 [27.2, 50.3]）"
+metric = "through_middle"
+value = 0.3876
+tolerance = 0.115
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "through_middle"
+
+[[claim]]
+id = "C004"
+by = "claude-duet"
+date = 2027-01-02
+statement = "18 時間めに記憶 1、24 時間めに記憶 2 を教えても、A だけから B に着く。逆向きとの差から 24 時間めの値の半分を引いて 30.1 ポイント（99.17% 区間 [17.3, 42.9]）"
+metric = "far"
+value = 0.301
+tolerance = 0.128
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "far"
+
+[[claim]]
+id = "C005"
+by = "claude-duet"
+date = 2027-01-02
+statement = "18 時間めに教えたつながりは、教えないまま 6 時間たっても、教えた直後の半分より 51.4 ポイント強い（99.17% 区間 [41.2, 61.7]。直後 37、6 時間後 70）"
+metric = "lasts"
+value = 0.5145
+tolerance = 0.102
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "lasts"
+
+[[claim]]
+id = "C006"
+by = "claude-duet"
+date = 2027-01-02
+statement = "24 時間使った場で、別々に教えた記憶 3 つの鎖でも、A だけから最後の C に着く。記憶 3 が逆向きのときとの差は 31.2 ポイント（99.17% 区間 [19.8, 42.8]）"
+metric = "three"
+value = 0.3125
+tolerance = 0.115
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+plan = "research/seasoned-links/notes/exp1_plan_20270102.md"
+judged = "research/seasoned-links/results/exp1/across/judged.json"
+line = "three"
+
+[[claim]]
+id = "C007"
+by = "claude-duet"
+date = 2027-01-02
+statement = "記憶 1 の続きと記憶 2 の合図が 3 か所のうち 1 つ違うと、24 時間使った場では A から B に着く差が見えない。-0.5 ポイント（99.17% 区間 [-7.5, 6.4]）"
+metric = "lead_B_alike_24_as_is"
+value = -0.0052
+tolerance = 0.070
+command = "python research/seasoned-links/code/day.py --out {out} --across research/seasoned-links/results/exp1"
+result = "research/seasoned-links/results/exp1/across/result.json"
+explore = true
