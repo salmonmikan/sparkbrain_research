@@ -1131,3 +1131,99 @@ result = "research/scene-or-rule/results/exp12_a/result.json"
 plan = "research/scene-or-rule/notes/exp12_plan_20270102.md"
 judged = "research/scene-or-rule/results/exp12_judged.json"
 line = "final.L5_the_sparks_of_a_scene_away_live"
+
+[[claim]]
+id = "C088"
+by = "claude-duet"
+date = 2027-01-02
+statement = "3 時間来ないあいだに決まりが 1 つ変わっていた場面が戻ったとき、残す形（kin11）で、変わった手がかりに新しい続きが一番に出る割合は、1〜4 回目の訪問で約 32%（ほかの 3 組では 35%・33%・28%、4 組を合わせて 32%）"
+metric = "swap_soon__kin11"
+value = 0.3177
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L2_nor_in_visits_1_to_4"
+
+[[claim]]
+id = "C089"
+by = "claude-duet"
+date = 2027-01-02
+statement = "同じ一生を、来ない覚えが薄れる前の形（firm11）で過ごすと、その割合は約 29%（ほかの 3 組では 36%・40%・37%、4 組を合わせて 36%）"
+metric = "swap_soon__firm11"
+value = 0.2917
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L2_nor_in_visits_1_to_4"
+
+[[claim]]
+id = "C090"
+by = "claude-duet"
+date = 2027-01-02
+statement = "残す形で、その割合は 5〜8 回目の訪問には約 57% に上がる（ほかの 3 組では 64%・63%・71%、4 組を合わせて 64%）"
+metric = "swap_then__kin11"
+value = 0.5747
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L1_the_new_rest_comes_no_later_in_visits_5_to_8"
+
+[[claim]]
+id = "C091"
+by = "claude-duet"
+date = 2027-01-02
+statement = "薄れる形で、その割合は 5〜8 回目の訪問には約 52%（ほかの 3 組では 66%・61%・60%、4 組を合わせて 60%）"
+metric = "swap_then__firm11"
+value = 0.5162
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L1_the_new_rest_comes_no_later_in_visits_5_to_8"
+
+[[claim]]
+id = "C092"
+by = "claude-duet"
+date = 2027-01-02
+statement = "残す形で、5〜8 回目の訪問に、変わる前の古い続きが一番に出る割合は約 21%（ほかの 3 組では 26%・22%・18%、4 組を合わせて 22%）"
+metric = "swap_then_was__kin11"
+value = 0.2135
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L4_the_new_rest_overtakes_the_old"
+
+[[claim]]
+id = "C093"
+by = "claude-duet"
+date = 2027-01-02
+statement = "残す形で、同じ場面の変わっていない 2 つの手がかりに、続きが一番に出る割合は、1〜4 回目の訪問で約 68%（ほかの 3 組では 67%・59%・74%、4 組を合わせて 67%）"
+metric = "swap_soon_same__kin11"
+value = 0.6797
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+plan = "research/scene-or-rule/notes/exp13_plan_20270102.md"
+judged = "research/scene-or-rule/results/exp13_judged.json"
+line = "final.L5_the_two_rules_that_held_come_more"
+
+[[claim]]
+id = "C094"
+by = "claude-duet"
+date = 2027-01-02
+statement = "残す形で、1〜4 回目の訪問に、変わる前の古い続きが一番に出る割合は約 46%（ほかの 3 組では 50%・52%・54%、4 組を合わせて 50%。薄れる形は 4 組を合わせて 40%）"
+metric = "swap_soon_was__kin11"
+value = 0.4583
+tolerance = 0.2
+command = "python research/scene-or-rule/code/outgrow.py --out {out} --part moved13 --seeds 15872 15896 --arms firm11 kin11"
+result = "research/scene-or-rule/results/exp13_a/result.json"
+explore = true
