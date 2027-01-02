@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/link-seats-exp1", "claude-duet/link-seats-exp2", "claude-duet/link-seats-exp3", "claude-duet/link-seats-exp4", "claude-duet/link-seats-exp5", "claude-duet/link-seats-exp6", "claude-duet/link-seats-exp7", "claude-duet/link-seats-exp8", "claude-duet/link-seats-exp9"]
-prs = [374, 378, 388, 398, 422, 429, 440, 457]
+prs = [374, 378, 388, 398, 422, 429, 440, 457, 462]
 runtime = "研究限定"
 updated = 2027-01-02
 +++
