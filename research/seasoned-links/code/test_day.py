@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import day
@@ -33,7 +34,18 @@ def test_came_counts_two_of_three_places_at_the_right_time(monkeypatch):
         h[i, 2, c["C"][i][0]] = 5  # one place only
     monkeypatch.setattr(links, "hits", lambda *a, **k: h)
     got = day.came(None, c, 0)
-    assert got.tolist() == [[1, 0], [0.5, 0], [0, 0]]
+    assert got["B"][0] == "1" * 6 + "0" * 6 and len(got["B"]) == 9
+    assert day.shares(got) == {"M": [1, 0], "B": [0.5, 0], "C": [0, 0]}
+
+
+def test_shares_are_counted_again_from_the_tries():
+    tries = {w: ["110", "000", "000"] * 3 for w in "MBC"}
+    row = {"topology": 1, "arm": {r: day.shares(tries) for r in day.READS}}
+    row["arm"]["tries"] = dict.fromkeys(day.READS, tries)
+    day.counted([row])
+    row["arm"]["cut"] = {"M": [0, 0], "B": [0, 0], "C": [0, 0]}
+    with pytest.raises(SystemExit):
+        day.counted([row])
 
 
 def rows(**over: float) -> list[dict]:

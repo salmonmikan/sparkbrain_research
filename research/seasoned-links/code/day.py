@@ -42,24 +42,32 @@ READS = ("as_is", "bare", "cut")
 ENOUGH = 2  # of a memory's three places: it has come on
 
 
-def came(life: Any, c: dict[str, Any], seed: int, mute: Any = None) -> np.ndarray:
-    """Share of tries in which the places of M_j, B_j, C_j were on after A_i, each at its own
-    time: (what, own or other)."""
-    out = np.zeros((3, 2))
+def came(life: Any, c: dict[str, Any], seed: int, mute: Any = None) -> dict[str, list[str]]:
+    """In which tries the places of M_j, B_j, C_j were on after A_i, each at its own time: for
+    every i, and in it every j, a word with a 1 or a 0 for each try."""
     on = links.hits(life, c["A"], seed, mute, each=True) > 0  # cue, step, place, try
-    for s, what in enumerate("MBC"):
-        m = np.array([[(on[i, s, list(r)].sum(0) >= ENOUGH).mean() for r in c[what]]
-                      for i in range(3)])  # fmt: skip
-        out[s] = np.trace(m) / 3, (m.sum() - np.trace(m)) / 6
+    return {
+        what: ["".join(str(int(n >= ENOUGH)) for n in on[i, s, list(r)].sum(0))
+               for i in range(3) for r in c[what]]
+        for s, what in enumerate("MBC")
+    }  # fmt: skip
+
+
+def shares(tries: dict[str, list[str]]) -> dict[str, list[float]]:
+    """The share of tries in which the own places came on, and the same for the others'."""
+    out = {}
+    for what, words in tries.items():
+        m = np.array([w.count("1") / len(w) for w in words]).reshape(3, 3)
+        out[what] = [round(float(v), 4) for v in (np.trace(m) / 3, (m.sum() - np.trace(m)) / 6)]
     return out
 
 
 def look(life: Any, c: dict[str, Any], seed: int) -> dict[str, Any]:
-    out: dict[str, Any] = {"sparks": len(life.at)}
+    out: dict[str, Any] = {"sparks": len(life.at), "tries": {}}
     for read, x, mute in zip(READS, (life, used.bare(life), life), (None, None, c["M"]),
                              strict=True):  # fmt: skip
-        out[read] = {w: [round(float(v), 4) for v in two]
-                     for w, two in zip("MBC", came(x, c, seed, mute), strict=True)}  # fmt: skip
+        out["tries"][read] = came(x, c, seed, mute)
+        out[read] = shares(out["tries"][read])
     return out
 
 
@@ -119,6 +127,15 @@ def lead(rows: list[dict[str, Any]], arm: str, what: str = "B", read: str = "as_
     return np.array([r[arm][read][what][0] - r[arm][read][what][1] for r in rows])
 
 
+def counted(rows: list[dict[str, Any]]) -> None:
+    """Every share of every wiring, counted again from its single tries."""
+    for r in rows:
+        for arm, v in r.items():
+            if isinstance(v, dict) and "tries" in v:
+                if any(shares(v["tries"][read]) != v[read] for read in READS):
+                    raise SystemExit(f"{r['topology']} {arm}: the shares don't match the tries")
+
+
 def verdict(rows: list[dict[str, Any]]) -> dict[str, Any]:
     now, young = lead(rows, "turns_24"), lead(rows, "turns_0")
     values = {  # each above 0: met
@@ -159,6 +176,7 @@ def main() -> None:
         return
     rows = both.cut(both.read(a.across), a.first, a.need)
     good = [r for r in rows if r["usable"]]
+    counted(good)
     summary: dict[str, Any] = {"run": len(rows), "usable": len(good)}
     if len(good) >= a.need:  # the plan: fewer, no verdict
         summary |= verdict(good)

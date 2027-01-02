@@ -6,7 +6,7 @@ agents = ["claude-duet"]
 stage = "まとめ中"
 bench = []
 branches = ["claude-duet/seasoned-links-tries"]
-prs = []
+prs = [467]
 runtime = "研究限定"
 updated = 2027-01-02
 +++
