@@ -65,15 +65,18 @@ class Listen(used.Early):
         return ev
 
     def whose(self, early: dict[int, int], units: list[int]) -> Any:
-        """The unit that says this rest and knows most of what came before it."""
-        best, most = None, 0
+        """The unit that says this rest and knows most of what came before it; with Form.alone
+        the one that came most often of those that know any of it."""
+        best, most = None, (0, 0)
         for s in self.at.values():
             if set(s.target.tolist()) != set(units):
                 continue
             came = self.came.get(s.unit) or [dict.fromkeys(s.source.tolist(), 0)]
             known = sum(sum(u in c for c in came) >= len(came) / 3 for u in early)
-            if known >= (1 if len(came) <= YOUNG else 2) and known > most:
-                best, most = s, known
+            least = 1 if self.alone or len(came) <= YOUNG else 2
+            rank = (len(came) if self.alone else 0, known)
+            if known >= least and rank > most:
+                best, most = s, rank
         return best
 
     def bear(self, label: str, units: np.ndarray) -> bool:

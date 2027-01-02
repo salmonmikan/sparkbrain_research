@@ -69,6 +69,7 @@ class Form:
     early: int = 0  # a touched place that had fired up to so many ms before was felt too
     listens: bool = False  # one born unit per rest and what its cues share, see listen.py
     wait_ms: float = 0.0  # times the part it didn't hear, before such a unit speaks
+    alone: bool = False  # and no other is born for a rest while its cues share a place
 
 
 class Early(hush.Hush):
@@ -76,6 +77,7 @@ class Early(hush.Hush):
     touch comes, so for births it was not felt, and nothing is born that goes on from there."""
 
     early = 0
+    alone = False
 
     def touch(self, places: tuple[int, ...], label: str) -> dict[str, Any]:
         t = self.g.t
@@ -102,6 +104,7 @@ def born(seed: int, topology: int, form: Form, hours: float) -> Any:
         life.g.lasting(form.lives_h * HOUR, ENOUGH)
     life.g.race(form.wait_ms)
     life.early = form.early
+    life.alone = form.alone
     return life
 
 
@@ -118,6 +121,10 @@ class Used:
     def comes(self, life: Any, cue: tuple[int, ...]) -> tuple[int, ...]:
         """What of a cue, or of the first touch of an order, comes this time."""
         return cue
+
+    def part(self, cue: tuple[int, ...], away: int) -> tuple[int, ...]:
+        """What is touched to read it when place number ``away`` isn't."""
+        return tuple(p for i, p in enumerate(cue) if i != away)
 
     def rounds(self, life: Any, which: int, new: bool, rounds: int, ms: int, tag: int) -> None:
         """``rounds`` rounds of a set, or as many as fit into ``ms``."""
@@ -173,7 +180,7 @@ class Used:
             for i, (first, last) in enumerate(ENDS):
                 g = life.g.frozen(noise, 400)
                 g.run(200)
-                come = [r for i, r in enumerate(order.PLACES[first]) if i != away]
+                come = self.part(tuple(order.PLACES[first]), away)
                 g.inject([(0, r, turn.CURRENT) for r in come])
                 t, u, _ = g.run(80)
                 for j, (p, lo, hi) in enumerate((("M", 210, 240), (last, 230, 275))):
@@ -192,7 +199,7 @@ class Used:
         without born units; ``old`` and ``new`` for the two rests a cue can have. ``away``:
         this place of each cue isn't touched."""
         pairs = self.sets[which]
-        cues = [tuple(r for i, r in enumerate(p[0]) if i != away) for p in pairs[:3]]
+        cues = [self.part(p[0], away) for p in pairs[:3]]
         out = {}
         for name, x in (("", life), ("bare_", bare(life))):
             hits = x.read(cues, TRIES, self.seed).sum(2)

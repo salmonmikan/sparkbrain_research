@@ -23,6 +23,7 @@ import noise
 import pair
 import regate
 import shared
+import swap
 import used
 import whole
 import wobble
@@ -699,8 +700,8 @@ def test_the_words_of_the_day(quick):
 # ---- experiment 8: cues that never come complete
 
 
-def wobbling(form, hours=0.2, topology=11204):
-    u = wobble.Wobble(23002, topology, form, *usable(topology), True)
+def wobbling(form, hours=0.2, topology=11204, days=wobble.Wobble):
+    u = days(23002, topology, form, *usable(topology), True)
     return u, used.born(u.seed, topology, form, hours)
 
 
@@ -795,7 +796,58 @@ def test_the_forms_of_the_wobbling_day():
     assert forms["stays"] == replace(waits, lives_h=8000)
 
 
-@pytest.mark.parametrize("name", ["whole.py", "wobble.py"])
+def test_another_place_comes_instead_of_one():
+    u, life = wobbling(swap.ALONE, 0.4, days=swap.Swap)
+    came, touch = {}, life.touch
+
+    def noted(places, label):
+        came.setdefault(label, set()).add(places)
+        return touch(places, label)
+
+    life.touch = noted
+    u.rounds(life, 1, False, 20, 0, 0)
+    u.order(life, "LMR")
+    cues = [set(c) for c, _ in u.sets[1][:3]]
+    near = set(u.half(1))
+    assert set().union(*cues) <= near and not near & {p for _, r in u.sets[1] for p in r}
+    for c in came["cue"]:
+        assert len(c) == 3 and set(c) <= near and max(len(set(c) & x) for x in cues) == 2
+    assert {len(set(c) & set(both.order.PLACES["L"])) for c in came["order"]} == {0, 3}
+    assert came["rest"] == {r for _, r in u.sets[1][:3]}
+
+
+def test_read_with_another_place_instead():
+    u, _ = wobbling(swap.ALONE, days=swap.Swap)
+    cue = u.sets[1][0][0]
+    u.near = u.half(1)
+    assert u.part(cue, -1) == cue
+    for away in range(3):
+        x = u.part(cue, away)
+        assert x == u.part(cue, away) and set(cue) - set(x) == {cue[away]} and len(x) == 3
+
+
+def test_one_born_unit_for_each_rest():
+    """With a wrong place each time others are born for the same rest, else."""
+    n = {}
+    for form in (swap.ALONE, wobble.WAITS):
+        u, life = wobbling(form, 0.4, days=swap.Swap)
+        u.rounds(life, 1, False, 50, 0, 0)
+        says = [frozenset(s.target.tolist()) for s in life.at.values()]
+        n[form.alone] = len(says)
+        if form.alone:
+            assert len(set(says)) == len(says)
+            own = {frozenset(life.row[list(r)].tolist()) for _, r in u.sets[1][:3]}
+            assert own <= set(says)
+    assert n[True] < n[False]
+
+
+def test_the_forms_of_the_day_with_a_wrong_place():
+    assert replace(swap.ALONE, alone=False) == wobble.WAITS == swap.BESIDE["waits"][0]
+    assert swap.BESIDE["brief"][0] == replace(swap.ALONE, lives_h=0)
+    assert swap.BESIDE["stays"][0] == replace(swap.ALONE, lives_h=8000)
+
+
+@pytest.mark.parametrize("name", ["whole.py", "wobble.py", "swap.py"])
 def test_the_programs_of_the_day_start(name):
     """Alone, and not after what this file imports."""
     of = Path(whole.__file__).with_name(name)
