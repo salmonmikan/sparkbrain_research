@@ -2,7 +2,7 @@
  "schema": "sparkbrain-result/1",
  "theme": "seasoned-links",
  "agent": "claude-duet",
- "commit": "205cd8439",
+ "commit": "28b82dc1b",
  "metrics": {
   "run": 49,
   "usable": 32,
@@ -379,7 +379,7 @@
   "other_C_alike_24_cut": 0.0156,
   "with_all": 20
  },
- "created": "2027-01-02T16:09:07+09:00",
+ "created": "2027-01-02T17:57:24+09:00",
  "command": "python research/seasoned-links/code/day.py --out research/seasoned-links/results/exp1/across --first 18500 --need 32 --across research/seasoned-links/results/exp1",
  "seeds": [
   37000,
