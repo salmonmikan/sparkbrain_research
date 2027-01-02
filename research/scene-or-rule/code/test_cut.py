@@ -72,3 +72,23 @@ def test_the_sparks_of_a_seat_are_those_that_hear_its_ring() -> None:
         found += len(got)
     assert found and which
     assert not outgrow.of_seat(life, [(0, 1)], [[(2, 3)]], [0])
+
+
+def test_the_lines_can_be_read_from_rows(tmp_path: Path) -> None:
+    import gzip
+    import json
+
+    import judge12
+
+    outgrow.PLANS["tiny"] = replace(TINY, cut=True)
+    try:
+        rows = [outgrow.job((SEED, arm, "tiny")) for arm in judge12.ARMS]
+        with gzip.open(tmp_path / "raw.jsonl.gz", "wt") as f:
+            f.writelines(json.dumps(r) + "\n" for r in rows)
+        n = judge12.count(judge12.table(tmp_path, judge12.ARMS))
+        q = outgrow.quantities(rows[1])
+    finally:
+        del outgrow.PLANS["tiny"]
+    assert n["kin11_return1_whole-cut"][0] == q["return1"] - q["return1_cut"]
+    n |= {k: [0.0, 0.0, 0.0] for k in ("old_left_20_kin11-firm11", "then_kin11-firm11")}
+    assert set(judge12.MAIN) < {k[:2] for k in judge12.lines(n)}
