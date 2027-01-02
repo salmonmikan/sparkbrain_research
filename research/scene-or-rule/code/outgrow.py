@@ -45,6 +45,7 @@ class Away(Plan):
     #                   rule's, one of the two others by lot, though no rule has changed
     rounds: int = 1  # experiment 6: so many times a scene goes away and comes back, each in turn
     unmet: bool = False  # experiment 9: the scene that "comes back" has never come before
+    cut: bool = False  # experiment 12: on its return, also read with what was kept of it silenced
 
 
 PLANS = {
@@ -70,6 +71,8 @@ PLANS = {
     "unmet9": Away(160, 60, 4, 20, ("firm",), odd=0.1, back=40, away=1200, unmet=True),
     # experiment 10: three hours again; what is only away is kept
     "long10": Away(160, 60, 4, 20, ("firm", "kind"), odd=0.1, back=40, away=1200),
+    # experiment 12: the same lives to the bit; is what was kept what helps on the return?
+    "long12": Away(160, 60, 4, 20, ("firm11", "kin11"), odd=0.1, back=40, away=1200, cut=True),
 }
 WAYS: dict[str, Shedding] = {
     "shed": Shedding(), "keep": Shedding(row=0), "most": Shedding(row=0, most=10.0),
@@ -131,6 +134,32 @@ def told(life: Shed, cues: list[Any], rests: list[Any], scenes: Any, seed: int) 
                 hits[i] += count(one, cue)
         out.append(hits.tolist())
     return out
+
+
+def of_seat(life: Shed, cues: list[Any], rests: list[Any], scene: Any) -> list[Any]:
+    """The Sparks that hear the ring of the seat with this scene's rules (no such seat: none)."""
+    want = {(tuple(cues[i]), tuple(rests[i][r])) for i, r in enumerate(scene)}
+    rings = {
+        r
+        for r, e in life.ear_of.items()
+        if e not in life.free
+        and {life.witness[u][1:] for u, w in life.says.items() if w[e] > 0} == want
+    }
+    return [s for s in life.at.values() if rings & set(s.source.tolist())]
+
+
+def muted(life: Shed, cues: list[Any], seed: int, sparks: list[Any]) -> list[Any]:
+    """As now(), with the same noise, but those of these Sparks that still live say nothing."""
+    out = np.zeros((len(cues), 16, 2), int)
+    for k in range(TRIES):
+        noise = int(np.random.SeedSequence([seed, k]).generate_state(1)[0])
+        for i, cue in enumerate(cues):
+            one = life.g.frozen(noise, 40)
+            for s in sparks:
+                if life.at.get(s.unit) is s:
+                    one.retune(s.unit, 1e9, life.shape.fade, 1.0)
+            out[i] += count(one, cue)
+    return out.tolist()
 
 
 def back(plan: Away, v: int) -> int:
@@ -195,12 +224,22 @@ def live(seed: int, name: str, plan: Away) -> dict[str, Any]:
         if since == 0:
             strong = strength(life, cues, rests, lives[part])
             held = strong if plan.rounds == 1 else [*held, strong[where[v]]]
+            if plan.cut:  # of the scene that comes back; of one that comes only in the fourth visit
+                kept = [of_seat(life, cues, rests, lives[part][where[v + k]]) for k in (0, 3)]
         for k, i in enumerate(i for cycle in order[v] for i in cycle):
             r = life.stands
             half = end - plan.last <= v < end and part > plan.times // 2
             if k == 2 and (half or 0 <= since < 4):
                 reads.append({"v": v, "third": i, "seen": 0, "late": False,
                               "hits": now(life, cues, seed + 10**6)})  # fmt: skip
+                if plan.cut and since in (0, 2):
+                    less = [muted(life, cues, seed + 10**6, x) for x in kept]
+                    reads[-1] |= {
+                        "cut": less[0],
+                        "other": less[1],
+                        "kept": [sum(life.at.get(x.unit) is x for x in y) for y in kept],
+                        "stood": ears.index(life.ear_of[r]) if r in life.ear_of else -1,
+                    }
             if k == 5:
                 stood.append(ears.index(life.ear_of[r]) if r in life.ear_of else -1)
                 on = [life.ear_of[x] for x in beating(life) if x in life.ear_of]
@@ -327,6 +366,9 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
     From experiment 7 on: unseated: share of the changes after which, at the end of the stretch, no
     seat has exactly the three rules that the changed scene has now
     With one round only: regain_: see regained()
+    From experiment 12 on: return, return1: as away_third, in the first two visits and in the first
+    only; _cut: with the Sparks silenced that its seat had before it came back; _other: with those
+    of another scene's seat silenced
     alive_more: Sparks more alive just before the scene comes back than just before it went"""
     plan, q = PLANS[row["part"]], {}
     ends = [plan.first + k * plan.then for k in range(plan.times + 1)]
@@ -358,6 +400,12 @@ def quantities(row: dict[str, Any]) -> dict[str, float]:
         if "third" in r:
             who = "" if v < turn else "away_" if lone else "stay_"
             put(f"{who}third", w[r["third"]])
+            if "cut" in r:
+                for name in ("hits", "cut", "other"):
+                    x, more = won(row, r[name], here, part)[r["third"]], name.replace("hits", "")
+                    put(f"return_{more}".strip("_"), x)
+                    if since == 0:
+                        put(f"return1_{more}".strip("_"), x)
             continue
         if r["late"] and part > plan.times // 2:
             put("stands", stands)
