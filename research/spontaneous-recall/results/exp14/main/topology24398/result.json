@@ -1,0 +1,39 @@
+{
+ "schema": "sparkbrain-result/1",
+ "theme": "spontaneous-recall",
+ "agent": "claude-duet",
+ "commit": "c3738c45",
+ "metrics": {
+  "topology": 24398
+ },
+ "created": "2027-01-02T14:25:38+09:00",
+ "command": "python research/spontaneous-recall/code/edge.py --out research/spontaneous-recall/results/exp14/main/topology24398 --topology 24398 --seeds 6700 6708",
+ "seeds": [
+  6700,
+  6701,
+  6702,
+  6703,
+  6704,
+  6705,
+  6706,
+  6707
+ ],
+ "config": {
+  "gains": [
+   0.6,
+   0.8,
+   1.0,
+   1.2,
+   1.4,
+   2.0,
+   2.5,
+   3.0
+  ],
+  "see_ms": 500,
+  "repetitions": 16,
+  "level": 0.99
+ },
+ "raw": [
+  "research/spontaneous-recall/results/exp14/main/topology24398/raw.npz"
+ ]
+}
